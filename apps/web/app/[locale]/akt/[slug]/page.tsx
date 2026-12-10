@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActFindings, ActTree, TimelineStrip } from "@/components/act-client";
-import { DayScope } from "@/components/day";
+import { DayLink, DayScope } from "@/components/day";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
@@ -45,6 +45,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const tkind = await getTranslations("actKind");
   const ts = await getTranslations("scrubber");
   const tr = await getTranslations("review");
+  const tread = await getTranslations("reader");
   const index = getIndex();
   const s = act.summary;
   const h = s.health;
@@ -83,6 +84,10 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         </p>
         <h1 className="mt-2 max-w-4xl text-[length:var(--text-display-sm)] leading-tight">{actTitle(act, lang)}</h1>
         {lang === "en" ? <p className="mt-1 text-text-secondary">{s.title}</p> : null}
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px]">
+          <DayLink href={`/akt/${slug}/tekst`} className="mc-link font-medium">{tread("read")}</DayLink>
+          <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{tread("changes")}</Link>
+        </p>
         <dl className="mt-6 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-3 text-[13px] sm:grid-cols-4">
           <div>
             <dt className="vx-eyebrow">{t("status")}</dt>

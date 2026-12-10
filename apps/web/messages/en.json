@@ -461,5 +461,18 @@
     "next": "Next →",
     "page": "{page} of {pages}",
     "partial": "No provision contains every word. Showing the closest matches."
+  },
+  "reader": {
+    "eyebrow": "Text",
+    "title": "{act}: text on a date",
+    "onDay": "The text in force on {date}",
+    "lastChange": "last amended before that by",
+    "dateLabel": "On date",
+    "show": "Show",
+    "changes": "Amendments word by word",
+    "note": "Consolidated by us from the official ДВ issues, data as of {asOf}. Not an official text: when in doubt, check ДВ. Underlined references are marked by where they lead on this day.",
+    "repealed": "repealed",
+    "voided": "declared unconstitutional",
+    "read": "Read the full text on a date"
   }
 }

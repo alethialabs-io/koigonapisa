@@ -23,7 +23,9 @@ from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export
 from murtvi.model import DvIssue, Interval, dump
 from murtvi.parse.amending import classify_act, extract_in_force
+from murtvi.parse.dvpdf import issue_text, pdf_material_lines
 from murtvi.parse.normalize import normalize_text
+from murtvi.parse.seed import sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, to_schema_units
 from murtvi.refs.extract import extract_refs, to_references
 from murtvi.refs.registry import load_registry
@@ -204,6 +206,34 @@ def parse_dv_material(
         typer.echo(f"{a['kind']:14} {len(a['units']):4} units {len(ops):3} ops  {a['title']}")
         for u in a["units"]:
             typer.echo(f"  {u['slug']:32} {(u['heading'] or u['text'])[:70]}")
+
+
+@parse_app.command("dv-pdf")
+def parse_dv_pdf(
+    idfileatt: Annotated[int, typer.Argument(help="idFileAtt of a whole-issue PDF.")],
+    *,
+    start: Annotated[str, typer.Option(help="Regex of the act's first line (its УКАЗ).")],
+    end: Annotated[str, typer.Option(help="Regex of its last line.")] = (
+        r"^Председател на Народното"
+    ),
+    out: Annotated[Path | None, typer.Option(help="Write the lines here.")] = None,
+    pdftotext: Annotated[str, typer.Option(help="pdftotext (poppler) binary.")] = "pdftotext",
+    refresh: Refresh = False,
+) -> None:
+    """Cut one act out of a pre-2003 ДВ issue PDF (parse.dvpdf), one provision per line.
+
+    Prints the issue PDF's sha256 and the text's sha256 for consolidation.yaml.
+    """
+    fetcher = _fetcher(refresh)
+    f = fetcher.get(dv.issue_pdf_url(idfileatt))
+    _status(f)
+    text = issue_text(fetcher.store.path_for(f.sha256), pdftotext)
+    body = "\n".join(pdf_material_lines(text, start=start, end=end)) + "\n"
+    if out is None:
+        sys.stdout.write(body)
+    else:
+        out.write_text(body, encoding="utf-8")
+    typer.echo(f"sha256={f.sha256} textSha256={sha256_text(body)}", err=True)
 
 
 @app.command("refs")

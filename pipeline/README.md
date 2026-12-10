@@ -28,6 +28,8 @@ uv run murtvi fetch constcourt-index [--limit N]       # all КС acts with thei
 uv run murtvi fetch constcourt-act 10473
 uv run murtvi parse dv-material 246208 --json          # units, ЗИД ops, in-force clauses, schema Units
 uv run murtvi parse dv-material --file some.html
+uv run murtvi parse dv-pdf 173575 --start '^УКАЗ № 60$' --out ../data/dvpdf/zdvp-1999-20.txt
+                                                       # pre-2003 issue PDF → one act's lines
 uv run murtvi refs tests/fixtures/dv/material-246285.html --act naredba-iems   # JSONL of schema References
 uv run murtvi export zzlpspoin [--as-of 2026-12-10]   # rebuild from ДВ → data/export/{acts,index,graph}
 uv run murtvi certify ../data/export --write          # Lean kernel checks every finding
@@ -58,6 +60,7 @@ Every fetch reads the manifest first. A URL that is already listed is served fro
 | `sources/` | `PoliteClient`, the cache-first `Fetcher`, and parsers for the parliament.bg API, ДВ TOC / material / RSS, and constcourt.bg index and act pages |
 | `model/` | pydantic v2 models for every object `$def` of the schema. A contract test checks that exports validate and that property and required sets match |
 | `legal/` | Path grammar. Labels (`чл. 12а, ал. 3, т. 2, б. „в“`, `§ 5а от ПЗР`, headings in ordinal words or Roman numerals), citations (`ал. 1 и 3`, `чл. 5–8`, multi-branch), slugs (`chl-12a/al-3/t-2/b-v`, `pzr/par-5a`), the alphabet, official transliteration, and ordinals. Round-trips are checked with hypothesis |
+| `parse/dvpdf` | ДВ issues before 2003 exist only as whole-issue PDFs (PageMaker, a font that maps windows-1251 bytes to Latin-1). `pdftotext -tsv` keeps the physical lines with their hyphens; the act is cut out by its УКАЗ, page furniture dropped, provisions rebuilt one per line, a line-end hyphen kept or closed up by the issue's own vocabulary. The text is committed under `data/dvpdf/` and pinned by sha256 next to the PDF's |
 | `parse/` | Normalization (NBSP, soft hyphen, quotes, Latin homoglyphs). Word-HTML → lines → acts → units (Част, Дял, Глава, Раздел, чл., ал., т., б., § with zones). Quoted new text in amending acts, closing formulas and annexes are kept apart. A ЗИД op classifier with typed stubs, plus in-force clauses |
 | `amend/` | Amending-act instruction tree (§ → т. → б. → подбуква, each with its own quoted new text) and the consolidation engine. Every op checks its precondition (old words present, unit exists, slot free) before applying. A failed check leaves the text unchanged and marks the unit `partial`. Lineage: kept by text edits, moved by renumbering, fresh for inserted units |
 | `timeline/` | Entry into force (ЗНА чл. 40, ал. 1 default; whole-act and per-§ overrides; "N дни/месеца след обнародването"), application in in-force order, per-unit versions with `pending` spans |

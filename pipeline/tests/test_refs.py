@@ -18,13 +18,13 @@ SLICE = {
 
 
 def test_registry_covers_the_slice(registry):
-    # the benchmark slice plus the first end-to-end consolidation target (M3)
-    assert {a.slug for a in registry.acts} == SLICE | {"zzlpspoin"}
+    # the benchmark slice plus the first end-to-end consolidation target (M3) and ЗДвП
+    assert {a.slug for a in registry.acts} == SLICE | {"zzlpspoin", "zdvp"}
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
     assert registry.resolve("Конституцията") == "konstitutsiya"
     verified = {a.slug for a in registry.acts if a.promulgated and a.promulgated.verified}
-    assert verified == {"apk", "gpk", "ppzop", "zop", "zsv", "zzlpspoin"}
+    assert verified == {"apk", "gpk", "ppzop", "zdvp", "zop", "zsv", "zzlpspoin"}
     assert registry.get("gpk").promulgated.number == 59  # type: ignore[union-attr]
 
 
@@ -91,8 +91,10 @@ def test_whole_act_mention_and_unknown_act(registry):
     assert [(r.act, r.path, r.quote) for r in rs] == [
         ("apk", (), "Административнопроцесуалния кодекс"),
     ]
-    (u,) = refs("по чл. 80а, ал. 5 от ЗДвП", registry)
-    assert (u.act, u.act_text, format_path(u.path)) == (UNRESOLVED, "ЗДвП", "чл. 80а, ал. 5")
+    (z,) = refs("по чл. 80а, ал. 5 от ЗДвП", registry)
+    assert (z.act, z.act_text, format_path(z.path)) == ("zdvp", "ЗДвП", "чл. 80а, ал. 5")
+    (u,) = refs("по чл. 12, ал. 5 от ЗМДТ", registry)
+    assert (u.act, u.act_text, format_path(u.path)) == (UNRESOLVED, "ЗМДТ", "чл. 12, ал. 5")
     (e,) = refs("по чл. 5 от Регламент (ЕС) 2016/679 на Европейския парламент", registry)
     assert e.act_text == "Регламент (ЕС) 2016/679 на Европейския парламент"
 
@@ -108,7 +110,7 @@ def test_real_fixture_text(naredba_iems, zid_gpk, registry):
     # "Тази наредба се приема на основание чл. 80а, ал. 9 от ЗДвП."
     self_ref, zr1 = by_unit["zr/par-1"]
     assert (self_ref.kind, self_ref.quote) == ("self", "Тази наредба")
-    assert (zr1.act, zr1.act_text, format_path(zr1.path)) == (UNRESOLVED, "ЗДвП", "чл. 80а, ал. 9")
+    assert (zr1.act, zr1.act_text, format_path(zr1.path)) == ("zdvp", "ЗДвП", "чл. 80а, ал. 9")
     defs = [r for r in by_unit["chl-1"] if r.kind == "definition"]
     assert defs and defs[0].act_text == "Закона за движението по пътищата"
     assert format_path(defs[0].path) == "§ 6, т. 18б от ДР"

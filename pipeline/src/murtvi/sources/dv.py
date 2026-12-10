@@ -45,6 +45,13 @@ def material_url(id_mat: int) -> str:
     return f"{BASE}/showMaterialDV.jsp?idMat={id_mat}"
 
 
+def issue_pdf_url(id_file_att: int) -> str:
+    """The PDF of a whole issue ("Изтегли броя"); the only form of issues before 2003."""
+    return (
+        f"{BASE}/fileUploadShowing.jsp?idFileAtt={id_file_att}&allowCache=true&openDirectly=false"
+    )
+
+
 # --------------------------------------------------------------------------- decoding
 
 _META_CHARSET_RE = re.compile(rb"""<meta[^>]+charset\s*=\s*["']?([A-Za-z0-9_-]+)""", re.I)

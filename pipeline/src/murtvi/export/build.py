@@ -64,12 +64,13 @@ from murtvi.model import (
     dump,
 )
 from murtvi.parse.amending import _CTX_ACT_RE, _MONTHS, extract_in_force
+from murtvi.parse.dvpdf import denominate_leva
 from murtvi.parse.ks import ks_ops
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
 from murtvi.refs.extract import extract_refs
 from murtvi.refs.registry import Registry, load_registry
-from murtvi.sources.dv import Material, fetch_material, material_url
+from murtvi.sources.dv import Material, fetch_material, issue_pdf_url, material_url
 from murtvi.sources.fetcher import Fetcher
 from murtvi.store import RawStore
 from murtvi.timeline import History, Source, VersionRec, build_groups, resolve_in_force, run
@@ -123,6 +124,53 @@ def _source_slug(short: str, dv: DvIssue) -> str:
     s = transliterate(short.replace(" на ", " "))
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return f"{s}-{dv.year}-{dv.number}"
+
+
+def load_pdf_lines(spec: dict[str, Any]) -> list[str]:
+    """Committed text of one act cut from a pre-2003 ДВ issue PDF (parse.dvpdf),
+    checked against its recorded sha256. With ``denominate: true`` amounts in old leva
+    are read as denominated (parse.dvpdf.denominate_leva); the committed text stays
+    the ДВ's own."""
+    path = config.data_dir() / str(spec["text"])
+    text: str = path.read_text(encoding="utf-8")
+    if (got := sha256_text(text)) != spec["textSha256"]:
+        raise ValueError(f"ДВ PDF text {path}: sha256 {got} != recorded {spec['textSha256']}")
+    lines: list[str] = text.splitlines()
+    if spec.get("denominate"):
+        lines = [denominate_leva(x) for x in lines]
+    return lines
+
+
+def _load_pdf(
+    fetcher: Fetcher, spec: dict[str, Any], short: str, slug: str | None
+) -> tuple[Source, list[str]]:
+    pdf = spec["pdf"]
+    url = issue_pdf_url(int(pdf["idFileAtt"]))
+    f = fetcher.get(url)  # cache-first; the bytes must be the pinned issue PDF
+    if f.sha256 != pdf["sha256"]:
+        raise ValueError(f"{url}: sha256 {f.sha256} != recorded {pdf['sha256']}")
+    dv = DvIssue(
+        year=int(pdf["year"]), number=int(pdf["number"]), date=pdf["date"], idObj=pdf.get("idObj")
+    )
+    src = Source(
+        id=slug or _source_slug(short, dv),
+        title=spec.get("act") or short,
+        short=short,
+        dv=dv,
+        url=url,
+        sha256=f.sha256,
+        id_mat=0,
+    )
+    return src, load_pdf_lines(pdf)
+
+
+def _load_lines(
+    fetcher: Fetcher, spec: dict[str, Any], short: str, slug: str | None
+) -> tuple[Source, list[str]]:
+    if "pdf" in spec:
+        return _load_pdf(fetcher, spec, short, slug)
+    src, mat = _load(fetcher, spec, short, slug)
+    return src, mat.lines
 
 
 def _load(
@@ -252,10 +300,10 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
     ract = registry.get(slug)
     amendments = []
     for spec in recipe.amendments:
-        src, mat = _load(fetcher, spec, spec.get("short") or "ЗИД", None)
+        src, lines = _load_lines(fetcher, spec, spec.get("short") or "ЗИД", None)
         if spec.get("ks"):
             src = replace(src, ks=True)
-        amendments.append((src, mat.lines))
+        amendments.append((src, lines))
     if recipe.seed is not None:
         seed_src, doc = load_seed({**recipe.seed, "slug": slug}, ract.kind)
         return consolidate_sources(
@@ -270,13 +318,13 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             genitive=ract.genitive,
             ks_names=list(ract.forms),
         )
-    base_src, base_mat = _load(fetcher, recipe.base, ract.short, slug)
+    base_src, base_lines = _load_lines(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
         slug=slug,
         short=ract.short,
         title=ract.title,
         kind=ract.kind,
-        base=(base_src, base_mat.lines),
+        base=(base_src, base_lines),
         amendments=amendments,
         recipe=recipe,
         genitive=ract.genitive,

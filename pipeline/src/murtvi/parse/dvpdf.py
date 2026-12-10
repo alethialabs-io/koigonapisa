@@ -1,0 +1,240 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""ДВ issues before 2003: the official PDF of the issue, turned into material lines.
+
+dv.parliament.bg has Word-HTML materials from 2003 on. Older issues (from 1990) are
+offered only as the PDF of the whole issue ("Изтегли броя", ``fileUploadShowing.jsp?
+idFileAtt=…``). Those PDFs were typeset in PageMaker with a Cyrillic font whose
+cmap maps windows-1251 bytes to Latin-1 code points, so ``pdftotext`` prints
+"ÇÀÊÎÍ" for "ЗАКОН"; :func:`fix_cp1251` undoes that.
+
+:func:`pdf_material_lines` cuts one act out of the issue's text and rebuilds the
+paragraph structure of a Word-HTML material (one provision per line): page
+furniture ("СТР. 2", "ДЪРЖАВЕН", "ВЕСТНИК", "Б Р О Й 20") is dropped, letter-spaced
+headings ("Г л а в а / п ъ р в а") are closed up, words hyphenated across lines are
+joined, and wrapped lines are merged back into their provision.
+
+The text is the ДВ's own: nothing is added. The issue PDF and the extracted text
+are both pinned by sha256 in ``data/registry/consolidation.yaml``.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+from pathlib import Path
+
+from murtvi.parse.normalize import normalize_text
+
+#: ``pdftotext`` is run with ``-tsv``: its plain-text mode joins the lines of a block
+#: and drops a hyphen at the end of a line, so "по-" + "малко" came out "помалко".
+#: The TSV keeps every physical line with its hyphen; :func:`tsv_text` rebuilds them.
+PDFTOTEXT_ARGS = ("-tsv",)
+
+
+def tsv_text(tsv: str) -> str:
+    """Physical lines from ``pdftotext -tsv`` output, in its reading order: words of a
+    line joined by one space, an empty line between text flows."""
+    out: list[str] = []
+    words: list[str] = []
+    for row in tsv.splitlines()[1:]:
+        cols = row.split("\t")
+        if len(cols) < 12:
+            continue
+        level, text = cols[0], "\t".join(cols[11:])
+        if level == "5":
+            words.append(text)
+            continue
+        if words:
+            out.append(" ".join(words))
+            words = []
+        if level in ("1", "3"):  # a new page or a new flow
+            out.append("")
+    if words:
+        out.append(" ".join(words))
+    return "\n".join(out) + "\n"
+
+
+def issue_text(pdf: Path, pdftotext: str = "pdftotext") -> str:
+    """Text of a whole pre-2003 issue PDF, one physical line per line, in Cyrillic."""
+    proc = subprocess.run(
+        [pdftotext, *PDFTOTEXT_ARGS, str(pdf), "-"], capture_output=True, check=True
+    )
+    return fix_cp1251(tsv_text(proc.stdout.decode("utf-8")))
+
+
+def fix_cp1251(text: str) -> str:
+    """Undo the Latin-1 rendering of windows-1251 bytes (see module doc)."""
+    out = bytearray()
+    for ch in text:
+        o = ord(ch)
+        if o < 256:
+            out.append(o)
+            continue
+        try:
+            out += ch.encode("cp1252")  # “ ” – — were mapped through WinAnsi
+        except UnicodeEncodeError:
+            out += ch.encode("cp1251", errors="replace")
+    return out.decode("cp1251", errors="replace")
+
+
+_FURNITURE_RE = re.compile(
+    r"^(?:С\s*Т\s*Р\s*\.\s*\d+|ДЪРЖАВЕН|ВЕСТНИК|ДЪРЖАВЕН\s+ВЕСТНИК|Б\s*Р\s*О\s*Й\s+\d+|"
+    r"[^\w\s]{1,6})$"
+)
+_SPACED_RE = re.compile(r"^(?:[А-Яа-я]\s){2,}[А-Яа-я]$")
+#: A zone heading set in lower case ("Заключителна разпоредба").
+_ZONE = (
+    r"(?:Преходн|Заключителн|Допълнителн|Отменителн)[а-я]*(?:\s+и\s+[а-я]+)?\s+разпоредб[аи]\s*$"
+)
+#: A line that starts a new paragraph in the issue.
+_START_RE = re.compile(
+    r"^(?:Чл\.\s*\d|\(\d+[а-я]?\)\s|\d+[а-я]?\.\s|[а-я]\)\s|§\s*\d|Глава\s|Раздел\s|"
+    r"Приложение\s|Законът\s+е\s+приет|Председател\s+на\s+Народното|" + _ZONE + ")"
+)
+#: An abbreviation that a wrapped number continues ("по чл. 5, ал." + "2. …").
+_ABBREV_END_RE = re.compile(r"(?:\b(?:чл|ал|т|бр|б|изр|г|ст|№)\.?|№)\s*$")
+_UPPER_RE = re.compile(r"^[А-ЯЁIVXХ0-9„“”\"\s,.;:–—-]+$")
+
+
+def _is_heading_caps(line: str) -> bool:
+    letters = re.sub(r"[^А-Яа-я]", "", line)
+    return (
+        len(letters) >= 4
+        and re.match(r"^[А-Я]", line) is not None
+        and _UPPER_RE.match(line) is not None
+        and letters.isupper()
+    )
+
+
+_WORD_RE = re.compile(r"[А-Яа-я]+(?:-[А-Яа-я]+)*")
+
+
+def _vocabulary(lines: list[str]) -> set[str]:
+    """Lower-cased words of the whole issue that are not cut by a line-end hyphen."""
+    vocab: set[str] = set()
+    for k, x in enumerate(lines):
+        words = _WORD_RE.findall(x)
+        if x.endswith("-") and words:
+            words = words[:-1]
+        if k > 0 and lines[k - 1].endswith("-") and words:
+            words = words[1:]
+        vocab.update(w.lower() for w in words)
+    return vocab
+
+
+def _keeps_hyphen(head: str, tail: str, vocab: set[str]) -> bool:
+    """Whether a hyphen at the end of a line is part of the word ("по-голям",
+    "строително-ремонтни") rather than a break inside it ("сред-ство"). The issue's
+    own words decide: the hyphenated form, then the closed-up form; failing both, only
+    the comparative prefixes "по"/"най" keep it."""
+    a = re.search(r"([А-Яа-я]+(?:-[А-Яа-я]+)*)$", head)
+    b = _WORD_RE.match(tail)
+    if a is None or b is None:
+        return False
+    hyph, closed = f"{a.group(1)}-{b.group(0)}".lower(), (a.group(1) + b.group(0)).lower()
+    if hyph in vocab:
+        return True
+    if closed in vocab:
+        return False
+    return a.group(1).lower() in ("по", "най") and not closed.startswith("полу")
+
+
+def pdf_material_lines(text: str, *, start: str, end: str) -> list[str]:
+    """Lines of the act that begins at the first line matching ``start`` and ends
+    at the first later line matching ``end`` (both regexes; the ``end`` line is kept)."""
+    raw = [normalize_text(x).strip() for x in text.replace("\f", "\n").splitlines()]
+    i0 = next(k for k, x in enumerate(raw) if re.search(start, x))
+    i1 = next(k for k in range(i0 + 1, len(raw)) if re.search(end, raw[k]))
+    src = [x for x in raw[i0 : i1 + 1] if x and not _FURNITURE_RE.match(x)]
+    vocab = _vocabulary(raw)
+    # letter-spaced headings: "Г л а в а" + "п ъ р в а" → "Глава първа"
+    merged: list[str] = []
+    for x in src:
+        if _SPACED_RE.match(x):
+            word = x.replace(" ", "")
+            if merged and merged[-1].startswith("\x00"):
+                merged[-1] += " " + word
+            else:
+                merged.append("\x00" + word)
+            continue
+        merged.append(x)
+    out: list[str] = []
+    new_para = True
+    for x in merged:
+        if x.startswith("\x00"):
+            out.append(x[1:])
+            new_para = True  # the heading's title follows on its own line
+            continue
+        caps = _is_heading_caps(x)
+        starts = _START_RE.match(x) is not None
+        if starts and out and _ABBREV_END_RE.search(out[-1]) and re.match(r"^\d", x):
+            starts = False
+        if out and out[-1].endswith("-") and not new_para and not starts:
+            head = out[-1][:-1]
+            out[-1] = (out[-1] if _keeps_hyphen(head, x, vocab) else head) + x
+            continue
+        if caps and not starts and out and _is_heading_caps(out[-1]):
+            out[-1] += " " + x  # a heading wrapped over two lines
+            continue
+        if new_para or starts or caps or not out:
+            out.append(x)
+            new_para = bool(re.match(r"^(?:Раздел|Глава)\s", x) or re.match(_ZONE, x)) or (
+                caps and not starts
+            )
+            continue
+        out[-1] += " " + x
+        new_para = False
+    # the 1999 typesetting sets a dash closed up ("категория М—мотопеди"); later ДВ
+    # materials, which amend this text, print it spaced ("категория М – мотопеди")
+    out = [re.sub(r"\s{2,}", " ", re.sub(r"\s*—\s*", " – ", x)).strip() for x in out]
+    # Word-HTML materials set an amendment's quoted new text on lines of its own
+    # ("Създава се ал. 2:" / "„(2) …“"); the issue runs it on after the colon
+    return [y for x in out for y in _split_new_text(x)]
+
+
+_NEW_TEXT_RE = re.compile(
+    r"^(?P<head>.*\b(?:създава|създават|изменя|изменят|добавя|добавят|допълва|допълват|"
+    r"вмъква|вмъкват|чете)\b[^:]*:)\s*(?P<new>„.*)$",
+    re.IGNORECASE,
+)
+
+
+def _split_new_text(line: str) -> list[str]:
+    m = _NEW_TEXT_RE.match(line)
+    if m is None:
+        return [line]
+    return [m.group("head"), *_split_new_text(m.group("new"))]
+
+
+_NUM = r"\d{1,3}(?:\s\d{3})+|\d{4,}"
+_LEVA_RE = re.compile(rf"(?:(?P<a>{_NUM})(?P<mid>\s+до\s+))?(?P<b>{_NUM})(?P<tail>\s+лв\.|\s+лева)")
+
+
+def _thousandth(num: str) -> str:
+    n = int(re.sub(r"\s", "", num))
+    whole, rest = divmod(n, 1000)
+    return str(whole) if rest == 0 else f"{whole},{rest:03d}".rstrip("0")
+
+
+def denominate_leva(line: str) -> str:
+    """Amounts in old leva as the denominated amounts: "глоба от 50 000 до 150 000 лв."
+    → "глоба от 50 до 150 лв." (Закон за деноминация на лева, ДВ бр. 20/1999, чл. 1–2:
+    from 5 July 1999, 1000 old leva are 1 new lev, by force of law, for every amount
+    fixed in leva). Used for acts promulgated before and in force after that day."""
+
+    def one(m: re.Match[str]) -> str:
+        a = f"{_thousandth(m['a'])}{m['mid']}" if m["a"] else ""
+        return f"{a}{_thousandth(m['b'])}{m['tail']}"
+
+    return _LEVA_RE.sub(one, line)
+
+
+__all__ = [
+    "PDFTOTEXT_ARGS",
+    "denominate_leva",
+    "fix_cp1251",
+    "issue_text",
+    "pdf_material_lines",
+    "tsv_text",
+]

@@ -225,3 +225,16 @@ acts:
       number: 11
       verified: true
       evidence: "ДВ бр. 11/2023, idMat=185482 (the act itself); history note of ДВ бр. 38/2025, idMat=234478"
+
+  - slug: zdvp
+    kind: zakon
+    title: Закон за движението по пътищата
+    short: ЗДвП
+    forms: [Закона за движението по пътищата]
+    predecessors:
+      - {title: Закон за движението по пътищата (1973), note: "обн. ДВ бр. 53/1973; отм. с § 9 ПЗР на ЗДвП от 1999 г.; same title"}
+    promulgated:
+      year: 1999
+      number: 20
+      verified: true
+      evidence: "ДВ бр. 20/1999 (5.03.1999), idObj=4650 — the issue PDF; history note in ДВ бр. 55/2026, idMat=243857"

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# Consolidation recipes: which Държавен вестник materials rebuild an act.
+#
+#   base        the promulgated act (ДВ material idMat, issue idObj)
+#   amendments  every later material that changes it, any order (the engine sorts by
+#               entry into force). `act` names the amending act; for an amendment made
+#               in the ПЗР of another act the engine finds the § by the target's name.
+#   complete    how completeness was established. The engine never infers it.
+#
+# Join path, all official: parliament.bg /api/v1/act/{id} → L_Act_dv_ID (= ДВ idObj)
+# → ДВ issue TOC → idMat. No commercial consolidation (lex.bg, APIS, Ciela) is used.
+
+acts:
+  zzlpspoin:
+    base: {idMat: 185482, idObj: 11098, parliament: 164632}
+    amendments:
+      - {idMat: 197544, idObj: 11298, parliament: 164824, short: ЗИД на ЗПФИ,
+         act: "Закон за изменение и допълнение на Закона за пазарите на финансови инструменти"}
+      - {idMat: 199935, idObj: 11359, parliament: 164884, short: ЗПК,
+         act: "Закон за противодействие на корупцията"}
+      - {idMat: 200380, idObj: 11363, parliament: 165129, short: ЗИД на ЗЗЛПСПОИН,
+         act: "Закон за изменение и допълнение на Закона за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения"}
+      - {idMat: 234478, idObj: 12001, parliament: 165927, short: ЗИД на ЗЗЛПСПОИН,
+         act: "Закон за изменение и допълнение на Закона за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения"}
+    complete:
+      through: "2025-05-09"
+      evidence: >-
+        History note of ДВ бр. 38/2025 (idMat=234478): "(обн., ДВ, бр. 11 от 2023 г.;
+        изм., бр. 65, 84 и 88 от 2023 г.)". Later changes made through the ПЗР of other
+        acts are not detectable from titles; only parliament.bg titles were checked
+        after that date.

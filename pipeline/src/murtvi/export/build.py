@@ -1,0 +1,912 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Rebuild an act from ДВ, extract its references, judge them, write the export.
+
+``murtvi export ACT`` → ``data/export/acts/{slug}.json`` + ``index.json`` +
+``graph.json`` (schema-valid), and ``data/export/consolidation/{slug}.json``,
+the step log: every amendment op, whether it applied, and why not.
+
+Findings are the kernel's verdicts (``certify.semantics.check``, the mirror of
+``Check.lean``) on every reference live at ``asOf``. Out-of-scope citations
+(acts outside the corpus) are never findings (METHODOLOGY §2). Tiers follow
+METHODOLOGY §4: nothing is ``proven`` before the first human review round.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path as FsPath
+from typing import Any
+
+import jsonschema
+import yaml
+from referencing import Registry as SchemaRegistry
+from referencing import Resource
+
+from murtvi import config
+from murtvi.amend.engine import ActState, order_key
+from murtvi.amend.instructions import act_genitive, ops_for_act, split_instructions
+from murtvi.certify import lean
+from murtvi.certify import semantics as sem
+from murtvi.legal.alphabet import index_letter, transliterate
+from murtvi.legal.paths import format_path, path_slug
+from murtvi.model import (
+    Act,
+    ActSummary,
+    Anchor,
+    BrokenSince,
+    Cause,
+    DvIssue,
+    Explanation,
+    Finding,
+    FindingCounts,
+    Graph,
+    GraphEdge,
+    GraphNode,
+    Health,
+    Index,
+    Path,
+    Reference,
+    TimelineEntry,
+    Totals,
+    Unit,
+    UnitRef,
+    Version,
+    dump,
+)
+from murtvi.parse.amending import _CTX_ACT_RE, extract_in_force
+from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
+from murtvi.refs.extract import extract_refs
+from murtvi.refs.registry import Registry, load_registry
+from murtvi.sources.dv import Material, fetch_material, material_url
+from murtvi.sources.fetcher import Fetcher
+from murtvi.store import RawStore
+from murtvi.timeline import History, Source, VersionRec, build_groups, resolve_in_force, run
+
+# METHODOLOGY §6
+WEIGHT = {
+    "act-repealed": 1.0,
+    "dangling": 1.0,
+    "repealed": 1.0,
+    "ks-voided": 1.0,
+    "orphan-delegation": 1.0,
+    "misdirected": 0.8,
+    "pending": 0.5,
+    "absent": 0.5,
+}
+TIER_WEIGHT = {"proven": 1.0, "probable": 0.7, "signal": 0.2}
+
+
+# --------------------------------------------------------------------------- recipe
+
+
+@dataclass
+class Recipe:
+    slug: str
+    base: dict[str, Any]
+    amendments: list[dict[str, Any]]
+    complete: dict[str, Any] = field(default_factory=dict)
+
+
+def load_recipes(path: FsPath | None = None) -> dict[str, Recipe]:
+    p = path or config.registry_path().parent / "consolidation.yaml"
+    raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {
+        slug: Recipe(slug, d["base"], list(d.get("amendments", [])), dict(d.get("complete", {})))
+        for slug, d in (raw.get("acts") or {}).items()
+    }
+
+
+def _source_slug(short: str, dv: DvIssue) -> str:
+    s = transliterate(short.replace(" на ", " "))
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return f"{s}-{dv.year}-{dv.number}"
+
+
+def _load(
+    fetcher: Fetcher, spec: dict[str, Any], short: str, slug: str | None
+) -> tuple[Source, Material]:
+    f, mat = fetch_material(fetcher, int(spec["idMat"]))
+    if mat.issue_number is None or mat.issue_date is None:
+        raise ValueError(f"idMat={spec['idMat']}: issue number/date not found")
+    dv = DvIssue(
+        year=int(mat.issue_date[:4]),
+        number=mat.issue_number,
+        date=mat.issue_date,
+        idObj=spec.get("idObj"),
+    )
+    src = Source(
+        id=slug or _source_slug(short, dv),
+        title=spec.get("act") or mat.title,
+        short=short,
+        dv=dv,
+        url=material_url(int(spec["idMat"])),
+        sha256=f.sha256,
+        id_mat=int(spec["idMat"]),
+    )
+    return src, mat
+
+
+# --------------------------------------------------------------------------- consolidate
+
+
+@dataclass
+class Consolidated:
+    slug: str
+    short: str
+    title: str
+    kind: str
+    base: Source
+    base_act: ParsedAct
+    history: History
+    recipe: Recipe
+
+    @property
+    def failed(self) -> list[dict[str, Any]]:
+        return [s for s in self.step_log() if not s["ok"]]
+
+    def step_log(self) -> list[dict[str, Any]]:
+        out = []
+        for g, s in self.history.steps:
+            out.append(
+                {
+                    "source": g.source.id,
+                    "dv": f"бр. {g.source.dv.number}/{g.source.dv.year}",
+                    "url": g.source.url,
+                    "instruction": g.top_label,
+                    "inForce": g.in_force,
+                    "inForceRule": g.rule,
+                    "op": s.op.to_json(),
+                    "ok": s.ok,
+                    "reason": s.reason,
+                    "touched": s.touched,
+                    "warnings": s.warnings,
+                }
+            )
+        return out
+
+
+def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe) -> Consolidated:
+    ract = registry.get(slug)
+    base_src, base_mat = _load(fetcher, recipe.base, ract.short, slug)
+    amendments = []
+    for spec in recipe.amendments:
+        src, mat = _load(fetcher, spec, spec.get("short") or "ЗИД", None)
+        amendments.append((src, mat.lines))
+    return consolidate_sources(
+        slug=slug,
+        short=ract.short,
+        title=ract.title,
+        kind=ract.kind,
+        base=(base_src, base_mat.lines),
+        amendments=amendments,
+        recipe=recipe,
+    )
+
+
+def consolidate_sources(
+    *,
+    slug: str,
+    short: str,
+    title: str,
+    kind: str,
+    base: tuple[Source, list[str]],
+    amendments: list[tuple[Source, list[str]]],
+    recipe: Recipe | None = None,
+) -> Consolidated:
+    """Pure core of :func:`consolidate`: material lines in, history out."""
+    base_src, lines = base
+    base_act = next((a for a in parse_structure(lines) if not a.amending), None)
+    if base_act is None:
+        raise ValueError(f"{slug}: no base act in {base_src.url}")
+    state = ActState.from_parsed(base_act, base_src.id)
+    base_in_force, _ = resolve_in_force(base_src.promulgated, extract_in_force(base_act), ())
+    groups = []
+    target_gen = act_genitive(title)
+    for i, (src, am_lines) in enumerate(amendments):
+        own = target_gen in src.title
+        located, clauses = ops_for_act(split_instructions(am_lines), own=own, target_title=title)
+        groups += build_groups(src, located, [c.op for c in clauses], order0=i * 100_000)
+    hist = run(state, base_src, base_in_force, groups)
+    return Consolidated(
+        slug, short, title, kind, base_src, base_act, hist, recipe or Recipe(slug, {}, [])
+    )
+
+
+# --------------------------------------------------------------------------- units
+
+
+_ZONE_EN = {
+    "dr": "Additional Provisions",
+    "pr": "Transitional Provisions",
+    "zr": "Final Provisions",
+    "pzr": "Transitional and Final Provisions",
+    "pdr": "Transitional and Additional Provisions",
+}
+
+
+def en_label(path: Path, short: str) -> str:
+    """English citation: "Art. 19(1), item 3 of ЗЗЛПСПОИН", "§ 9 of the Final Provisions"."""
+    out = ""
+    zone = None
+    for seg in path:
+        sfx = index_letter(seg.s) if seg.s else ""
+        if seg.t == "art":
+            out += f"Art. {seg.n}{sfx}"
+        elif seg.t == "sec":
+            out += f"§ {seg.n}{sfx}"
+            zone = seg.zone
+        elif seg.t == "para":
+            out += f"({seg.n}{sfx})"
+        elif seg.t == "item":
+            out += f", item {seg.n}{sfx}"
+        elif seg.t == "letter":
+            out += f", letter „{index_letter(seg.n)}“"
+        else:
+            out += f"{seg.t} {seg.n}{sfx} "
+    out = out.strip()
+    if zone:
+        out += f" of the {_ZONE_EN[zone]}"
+    return f"{out} of {short}" if out else short
+
+
+def unit_label(path: Path, short: str) -> str:
+    lab = format_path(path)
+    if not lab:
+        return short
+    return f"{lab} {'на' if '§' in lab and ' от ' in lab else 'от'} {short}"
+
+
+def _cause(rec: VersionRec, short_of: dict[str, str]) -> Cause:
+    ch = rec.node.change
+    typ = ch.type if ch else "enacted"
+    by = None
+    if ch and ch.by:
+        by = UnitRef(
+            act=rec.source.id,
+            path=list(ch.by),
+            slug=path_slug(ch.by),
+            label=f"{ch.by_label} от {rec.source.short} (ДВ, бр. {rec.source.dv.number}"
+            f" от {rec.source.dv.year} г.)",
+        )
+    prev = list(ch.prev) if ch and ch.prev is not None and typ == "renumbered" else None
+    doc: dict[str, Any] = {"type": typ, "dv": dump(rec.source.dv)}
+    if by:
+        doc["by"] = dump(by)
+    if prev:
+        doc["from"] = [dump(s) for s in prev]
+    return Cause.model_validate(doc)
+
+
+def _version(rec: VersionRec, short_of: dict[str, str]) -> Version:
+    n = rec.node
+    text = n.text if rec.status != "repealed" and n.text else None
+    return Version.model_validate(
+        {
+            "span": {"from": rec.start, **({"to": rec.stop} if rec.stop else {})},
+            "published": rec.published,
+            "status": rec.status,
+            "cause": dump(_cause(rec, short_of)),
+            **({"text": text, "textSha256": text_sha256(text)} if text else {}),
+            "consolidation": n.consolidation,
+            "lineage": n.lineage,
+        }
+    )
+
+
+def build_units(c: Consolidated) -> list[Unit]:
+    st = c.history.final
+    assert st is not None
+    short_of = {s.id: s.short for s in c.history.sources.values()}
+    final_order = [n.slug for n in st.ordered()]
+    gone = sorted(
+        (s for s in c.history.versions if s not in st.nodes),
+        key=lambda s: order_key(c.history.versions[s][-1].node.path),
+    )
+    units = []
+    for slug in [*final_order, *gone]:
+        recs = c.history.versions.get(slug, [])
+        if not recs:
+            continue
+        last = recs[-1].node
+        units.append(
+            Unit(
+                slug=slug,
+                path=list(last.path),
+                label=format_path(last.path),
+                heading=last.heading,
+                parent=last.parent,
+                versions=[_version(r, short_of) for r in recs],
+            )
+        )
+    return units
+
+
+# --------------------------------------------------------------------------- references
+
+
+@dataclass
+class _Span:
+    start: str
+    stop: str | None
+    enactment: int
+    rec: VersionRec
+
+
+def _lineage_at(units: dict[str, Unit], slug: str, date: str) -> int | None:
+    u = units.get(slug)
+    if u is None:
+        return None
+    for v in u.versions:
+        if v.span.from_ <= date and (v.span.to is None or date < v.span.to):
+            return v.lineage
+    return None
+
+
+def build_references(
+    c: Consolidated, units: list[Unit], registry: Registry
+) -> tuple[list[Reference], dict[str, VersionRec]]:
+    by_slug = {u.slug: u for u in units}
+    refs: list[Reference] = []
+    origin: dict[str, VersionRec] = {}
+    spent = _amending_units(c)
+    # When were these words enacted? A renumbered unit carries its words (same lineage,
+    # same enactment) to a new path; the legislator's intent dates from the first day.
+    enacted: dict[tuple[int, int], str] = {}
+    for recs in c.history.versions.values():
+        for rec in recs:
+            k = (rec.node.lineage, rec.node.enactment)
+            if k not in enacted or rec.start < enacted[k]:
+                enacted[k] = rec.start
+
+    def exists(p: Path) -> bool:
+        return path_slug(p) in by_slug
+
+    for slug, recs in c.history.versions.items():
+        if slug in spent:
+            continue
+        keyed: dict[tuple[str, str, str, str], list[_Span]] = {}
+        meta: dict[tuple[str, str, str, str], tuple[Any, int]] = {}
+        for rec in recs:
+            if rec.status != "live" or not rec.node.text:
+                continue
+            for m in extract_refs(
+                rec.node.text, act=c.slug, src=rec.node.path, registry=registry, exists=exists
+            ):
+                key = (m.act, path_slug(m.path), m.kind, m.quote)
+                spans = keyed.setdefault(key, [])
+                meta.setdefault(key, (m, m.start))
+                if (
+                    spans
+                    and spans[-1].stop == rec.start
+                    and spans[-1].enactment == rec.node.enactment
+                ):
+                    spans[-1].stop = rec.stop
+                    continue
+                if spans and spans[-1].start == rec.start:
+                    continue  # the same citation twice in one text
+                spans.append(_Span(rec.start, rec.stop, rec.node.enactment, rec))
+        items = sorted(
+            ((sp.start, meta[k][1], k, sp) for k, sps in keyed.items() for sp in sps),
+            key=lambda x: (x[0], x[1]),
+        )
+        src_path = recs[-1].node.path
+        for i, (_, _, ikey, sp) in enumerate(items, start=1):
+            m, _ = meta[ikey]
+            rid = f"{c.slug}-{slug.replace('/', '-')}--r{i}"
+            tgt_label_act = (
+                c.short
+                if m.act == c.slug
+                else (m.act_text if m.act == "unresolved" else registry.get(m.act).short)
+            )
+            intended = None
+            if m.act == c.slug and m.path:
+                since = enacted.get((sp.rec.node.lineage, sp.rec.node.enactment), sp.start)
+                intended = _lineage_at(by_slug, path_slug(m.path), min(since, sp.start))
+            refs.append(
+                Reference.model_validate(
+                    {
+                        "id": rid,
+                        "src": dump(
+                            UnitRef(
+                                act=c.slug,
+                                path=list(src_path),
+                                slug=slug,
+                                label=unit_label(src_path, c.short),
+                            )
+                        ),
+                        "tgt": dump(
+                            UnitRef(
+                                act=m.act,
+                                path=list(m.path),
+                                slug=path_slug(m.path),
+                                label=unit_label(m.path, tgt_label_act or m.act),
+                            )
+                        ),
+                        "kind": m.kind,
+                        "quote": m.quote,
+                        "start": m.start,
+                        "end": m.end,
+                        "live": {"from": sp.start, **({"to": sp.stop} if sp.stop else {})},
+                        **({"intended": intended} if intended is not None else {}),
+                    }
+                )
+            )
+            origin[rid] = sp.rec
+    return refs, origin
+
+
+def _amending_units(c: Consolidated) -> set[str]:
+    """§§ of the act that amend *other* acts ("В Закона за … (обн., …) се правят …")
+    and everything under them. Their citations point into the amended act and they
+    are spent once in force, so they carry no live references of this act."""
+    out: set[str] = set()
+    for slug, recs in c.history.versions.items():
+        n = recs[-1].node
+        if len(n.path) == 1 and n.path[0].t == "sec" and _CTX_ACT_RE.match(n.text):
+            out.add(slug)
+    return {s for s in c.history.versions if any(s == o or s.startswith(o + "/") for o in out)}
+
+
+# --------------------------------------------------------------------------- findings
+
+KIND_BG = {
+    "dangling": "несъществуваща разпоредба",
+    "absent": "липсваща към датата",
+    "repealed": "отменена разпоредба",
+    "pending": "невлязла в сила",
+    "misdirected": "пренасочена",
+    "act-repealed": "отменен акт",
+    "ks-voided": "противоконституционна",
+    "orphan-delegation": "осиротял подзаконов акт",
+}
+
+_UNREVIEWED_BG = (
+    "Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“."
+)
+_UNREVIEWED_EN = (
+    "Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+)
+
+
+def _fmt_date(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day:02d}.{d.month:02d}.{d.year}"
+
+
+def _dv(src: Source) -> tuple[str, str]:
+    return (
+        f"ДВ, бр. {src.dv.number} от {src.dv.year} г.",
+        f"State Gazette No. {src.dv.number}/{src.dv.year}",
+    )
+
+
+def _where_now(units: list[Unit], lineage: int | None, as_of: str) -> Unit | None:
+    if lineage is None:
+        return None
+    for u in units:
+        for v in u.versions:
+            if (
+                v.lineage == lineage
+                and v.status == "live"
+                and v.span.from_ <= as_of
+                and (v.span.to is None or as_of < v.span.to)
+            ):
+                return u
+    return None
+
+
+def _version_at(u: Unit | None, date: str) -> Version | None:
+    if u is None:
+        return None
+    for v in u.versions:
+        if v.span.from_ <= date and (v.span.to is None or date < v.span.to):
+            return v
+    return None
+
+
+def build_findings(
+    c: Consolidated,
+    *,
+    units: list[Unit],
+    refs: list[Reference],
+    origin: dict[str, VersionRec],
+    summary: ActSummary,
+    as_of: str,
+) -> list[Finding]:
+    act = Act(summary=summary, timeline=[], units=units, references=refs, findings=[])
+    corpus = lean.build_corpus([act])
+    d = sem.day(as_of)
+    by_slug = {u.slug: u for u in units}
+    out: list[Finding] = []
+    for r in refs:
+        if r.tgt.act != c.slug or not r.tgt.path:
+            continue  # out of scope, or the act as a whole ("този закон")
+        stop = None if r.live.to is None else sem.day(r.live.to)
+        sr = sem.Ref(
+            r.id,
+            lean.unit_key(r.src.act, r.src.path),
+            lean.unit_key(r.tgt.act, r.tgt.path),
+            r.kind,
+            sem.Span(sem.day(r.live.from_), stop),
+            r.intended,
+        )
+        verdict = sem.check(corpus, sr, d)
+        if not isinstance(verdict, tuple):
+            continue
+        kind = lean.LEAN_TO_KIND[verdict[1]]
+        if r.kind == "delegation":
+            kind = "orphan-delegation"
+        fb = sem.first_break(corpus, sr)
+        broken = None if fb is None else (sem.EPOCH + dt.timedelta(days=fb)).isoformat()
+        src_rec = origin[r.id]
+        tgt_unit = by_slug.get(r.tgt.slug)
+        tgt_v = _version_at(tgt_unit, broken) if broken else None
+        src_unit = by_slug.get(r.src.slug)
+        facts: list[str | None] = [src_rec.node.consolidation]
+        if src_unit is not None:  # every version of the citing text up to asOf
+            facts += [
+                v.consolidation
+                for v in src_unit.versions
+                if v.span.from_ <= as_of and (v.span.to is None or v.span.to > r.live.from_)
+            ]
+        if tgt_unit is not None:
+            facts += [
+                v.consolidation or "verbatim" for v in tgt_unit.versions if v.span.from_ <= as_of
+            ]
+        elif kind == "dangling":
+            # "never existed" rests on the whole history of the enclosing unit
+            facts += [
+                v.consolidation for u in units if u.path[:1] == r.tgt.path[:1] for v in u.versions
+            ]
+        out.append(
+            _finding(
+                c,
+                r=r,
+                kind=kind,
+                as_of=as_of,
+                broken=broken,
+                tgt_v=tgt_v,
+                src_rec=src_rec,
+                units=units,
+                facts=facts,
+            )
+        )
+    return out
+
+
+def _finding(
+    c: Consolidated,
+    *,
+    r: Reference,
+    kind: str,
+    as_of: str,
+    broken: str | None,
+    tgt_v: Version | None,
+    src_rec: VersionRec,
+    units: list[Unit],
+    facts: list[str | None],
+) -> Finding:
+    srcs = c.history.sources
+    cause_src = None
+    if tgt_v is not None and tgt_v.cause.dv is not None:
+        cause_src = next(
+            (
+                s
+                for s in srcs.values()
+                if s.dv.number == tgt_v.cause.dv.number and s.dv.year == tgt_v.cause.dv.year
+            ),
+            None,
+        )
+    src_l, tgt_l = r.src.label, r.tgt.label
+    src_e, tgt_e = en_label(tuple(r.src.path), c.short), en_label(tuple(r.tgt.path), c.short)
+    bg = en = ""
+    if kind == "dangling":
+        bg = (
+            f"{src_l} препраща към {tgt_l}, но такава разпоредба няма в нито една "
+            f"редакция на закона, възстановена от Държавен вестник."
+        )
+        en = (
+            f"{src_e} cites {tgt_e}, but no such provision exists in any version of the act "
+            f"rebuilt from the State Gazette."
+        )
+    elif kind == "absent":
+        now = _where_now(units, r.intended, as_of)
+        bg = f"{src_l} препраща към {tgt_l}, която към {_fmt_date(as_of)} не съществува."
+        en = f"{src_e} cites {tgt_e}, which does not exist on {as_of}."
+        if broken and cause_src:
+            b, e = _dv(cause_src)
+            bg += f" Отпаднала е от {_fmt_date(broken)} с {b}."
+            en += f" It ceased on {broken} through {e}."
+        if now is not None and now.slug != r.tgt.slug:
+            bg += f" Текстът, към който препратката е сочела, сега е {now.label}."
+            en += f" The text it originally pointed to is now {en_label(tuple(now.path), c.short)}."
+    elif kind == "repealed":
+        bg = f"{src_l} препраща към {tgt_l}, която е отменена"
+        en = f"{src_e} cites {tgt_e}, which has been repealed"
+        if cause_src:
+            b, e = _dv(cause_src)
+            bg += f" с {b}"
+            en += f" by {e}"
+        bg += ". Препратката не води до действаща разпоредба."
+        en += ". The reference leads to no provision in force."
+    elif kind == "pending":
+        bg = f"{src_l} препраща към {tgt_l}, която е обнародвана, но още не е влязла в сила."
+        en = f"{src_e} cites {tgt_e}, which is promulgated but not yet in force."
+    elif kind == "misdirected":
+        now = _where_now(units, r.intended, as_of)
+        bg = f"{src_l} препраща към {tgt_l}. Когато препратката е приета, там е стоял друг текст"
+        en = f"{src_e} cites {tgt_e}. When the reference was enacted, a different text stood there"
+        if now is not None:
+            bg += f"; след преномериране той е {now.label}"
+            en += f"; after renumbering it is now {en_label(tuple(now.path), c.short)}"
+        if broken and cause_src:
+            b, e = _dv(cause_src)
+            bg += f" (от {_fmt_date(broken)}, {b})"
+            en += f" (since {broken}, {e})"
+        bg += ". Препратката вероятно трябва да бъде актуализирана."
+        en += ". The reference probably needs updating."
+    else:
+        bg = f"{src_l} → {tgt_l}: {KIND_BG.get(kind, kind)}."
+        en = f"{src_e} → {tgt_e}: {kind}."
+    if "partial" in facts:
+        bg += " Част от фактите са непълни: стъпка от консолидацията не е приложена."
+        en += " Some facts are partial: a consolidation step could not be applied."
+    elif "derived" in facts:
+        bg += " Фактите са получени чрез прилагане на измененията от ДВ."
+        en += " The facts were derived by applying the ДВ amendments."
+    else:
+        bg += " Фактите са прочетени дословно от ДВ."
+        en += " The facts were read verbatim from ДВ."
+    bg += " " + _UNREVIEWED_BG
+    en += " " + _UNREVIEWED_EN
+
+    anchors = [
+        Anchor(
+            source="dv",
+            url=src_rec.source.url,
+            sha256=src_rec.source.sha256,
+            quote=r.quote,
+            fact=f"{src_l} препраща към {tgt_l}",
+        )
+    ]
+    if cause_src is not None and tgt_v is not None and tgt_v.cause.type != "enacted":
+        raw = _raw_for(c, cause_src, r.tgt.slug)
+        anchors.append(
+            Anchor(
+                source="dv",
+                url=cause_src.url,
+                sha256=cause_src.sha256,
+                quote=raw,
+                fact=f"{tgt_l}: {tgt_v.cause.type}, {_dv(cause_src)[0]}",
+            )
+        )
+    elif kind == "dangling":
+        anchors.append(
+            Anchor(
+                source="dv",
+                url=c.base.url,
+                sha256=c.base.sha256,
+                fact=f"{tgt_l} не е създадена нито в обнародвания текст, нито с изменение",
+            )
+        )
+    cause = tgt_v.cause if tgt_v is not None else None
+    return Finding(
+        id=r.id,
+        act=c.slug,
+        reference=r.id,
+        src=r.src,
+        tgt=r.tgt,
+        kind=kind,
+        tier="probable",
+        asOf=as_of,
+        brokenSince=BrokenSince(date=broken, cause=cause) if broken else None,
+        anchors=anchors,
+        explanation=Explanation(bg=bg, en=en),
+    )
+
+
+def _raw_for(c: Consolidated, src: Source, slug: str) -> str | None:
+    for g, s in c.history.steps:
+        if g.source.id == src.id and slug in s.touched:
+            return s.op.raw[:400]
+    return None
+
+
+# --------------------------------------------------------------------------- assemble
+
+
+def health(refs_live: int, findings: list[Finding]) -> Health:
+    counts = {"proven": 0, "probable": 0, "signal": 0}
+    loss = 0.0
+    for f in findings:
+        counts[f.tier] += 1
+        loss += WEIGHT.get(f.kind, 1.0) * TIER_WEIGHT[f.tier]
+    score = 100.0 if refs_live == 0 else max(0.0, 100.0 * (1 - loss / refs_live))
+    return Health(score=round(score, 1), references=refs_live, findings=FindingCounts(**counts))
+
+
+def _live_at(r: Reference, as_of: str) -> bool:
+    return r.live.from_ <= as_of and (r.live.to is None or as_of < r.live.to)
+
+
+def timeline(c: Consolidated) -> list[TimelineEntry]:
+    out = [TimelineEntry(dv=c.base.dv, change="Обнародван")]
+    seen: dict[str, list[str]] = {}
+    fails: dict[str, int] = {}
+    for g, s in c.history.steps:
+        seen.setdefault(g.source.id, [])
+        seen[g.source.id] += [t for t in s.touched if t not in seen[g.source.id]]
+        fails[g.source.id] = fails.get(g.source.id, 0) + (0 if s.ok else 1)
+    for sid in sorted(seen, key=lambda k: c.history.sources[k].dv.date):
+        src = c.history.sources[sid]
+        n_ok = sum(1 for g, s in c.history.steps if g.source.id == sid and s.ok)
+        change = f"Изменен с {src.short}: {n_ok} приложени промени"
+        if fails[sid]:
+            change += f", {fails[sid]} неприложени (частична консолидация)"
+        out.append(TimelineEntry(dv=src.dv, change=change, units=seen[sid]))
+    return out
+
+
+def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
+    units = build_units(c)
+    refs, origin = build_references(c, units, registry)
+    last = max((s.dv for s in c.history.sources.values()), key=lambda d: d.date)
+    status = "in-force" if c.history.base_in_force <= as_of else "pending"
+    summary = ActSummary(
+        slug=c.slug,
+        kind=c.kind,
+        title=c.title,
+        short=c.short,
+        promulgated=c.base.dv,
+        lastAmended=last,
+        status=status,
+        consolidation="partial" if c.failed else "complete",
+        health=health(0, []),
+    )
+    findings = build_findings(
+        c, units=units, refs=refs, origin=origin, summary=summary, as_of=as_of
+    )
+    summary.health = health(sum(1 for r in refs if _live_at(r, as_of)), findings)
+    return Act(
+        summary=summary, timeline=timeline(c), units=units, references=refs, findings=findings
+    )
+
+
+def build_graph(acts: list[Act], as_of: str) -> Graph:
+    in_corpus = {a.summary.slug for a in acts}
+    nodes: dict[str, GraphNode] = {}
+    edges: list[GraphEdge] = []
+    for a in acts:
+        found = {f.reference: f for f in a.findings}
+        for r in a.references:
+            if r.tgt.act not in in_corpus or not r.tgt.path or not _live_at(r, as_of):
+                continue
+            s, t = f"{r.src.act}/{r.src.slug}", f"{r.tgt.act}/{r.tgt.slug}"
+            nodes.setdefault(s, GraphNode(id=s, act=r.src.act, label=r.src.label, inDegree=0))
+            nodes.setdefault(t, GraphNode(id=t, act=r.tgt.act, label=r.tgt.label, inDegree=0))
+            nodes[t].inDegree = (nodes[t].inDegree or 0) + 1
+            f = found.get(r.id)
+            edges.append(
+                GraphEdge(
+                    source=s,
+                    target=t,
+                    status="defect" if f else "ok",
+                    finding=f.id if f else None,
+                    live=r.live,
+                )
+            )
+    return Graph(nodes=list(nodes.values()), edges=edges)
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def build_index(acts: list[Act], as_of: str) -> Index:
+    tot = {"proven": 0, "probable": 0, "signal": 0}
+    for a in acts:
+        for k in tot:
+            tot[k] += getattr(a.summary.health.findings, k)
+    return Index(
+        generatedAt=_now(),
+        asOf=as_of,
+        demo=False,
+        acts=[a.summary for a in acts],
+        totals=Totals(
+            acts=len(acts), references=sum(a.summary.health.references for a in acts), **tot
+        ),
+    )
+
+
+# --------------------------------------------------------------------------- validate & write
+
+
+def _validator(defname: str) -> jsonschema.Draft202012Validator:
+    schema = json.loads(config.schema_path().read_text(encoding="utf-8"))
+    reg: SchemaRegistry[Any] = SchemaRegistry().with_resource(
+        schema["$id"], Resource.from_contents(schema)
+    )
+    return jsonschema.Draft202012Validator(
+        {"$ref": f"{schema['$id']}#/$defs/{defname}"}, registry=reg
+    )
+
+
+def validate(obj: dict[str, Any], defname: str) -> None:
+    errors = sorted(_validator(defname).iter_errors(obj), key=lambda e: list(e.path))
+    if errors:
+        e = errors[0]
+        raise ValueError(f"{defname} invalid at {list(e.path)}: {e.message}")
+
+
+def write_json(path: FsPath, obj: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+@dataclass
+class ExportResult:
+    acts: list[Act]
+    consolidated: list[Consolidated]
+    out: FsPath
+
+
+def export(
+    slugs: list[str],
+    *,
+    out: FsPath | None = None,
+    as_of: str | None = None,
+    fetcher: Fetcher | None = None,
+    registry: Registry | None = None,
+) -> ExportResult:
+    out = out or config.data_dir() / "export"
+    as_of = as_of or dt.date.today().isoformat()
+    registry = registry or load_registry()
+    fetcher = fetcher or Fetcher(RawStore(config.raw_dir()), config.manifests_dir())
+    recipes = load_recipes()
+    acts: list[Act] = []
+    cons: list[Consolidated] = []
+    for slug in slugs:
+        if slug not in recipes:
+            raise KeyError(f"no consolidation recipe for '{slug}' in consolidation.yaml")
+        c = consolidate(slug, fetcher, registry, recipes[slug])
+        a = build_act(c, registry, as_of)
+        doc = dump(a)
+        validate(doc, "Act")
+        write_json(out / "acts" / f"{slug}.json", doc)
+        write_json(
+            out / "consolidation" / f"{slug}.json",
+            {
+                "act": slug,
+                "asOf": as_of,
+                "complete": c.recipe.complete,
+                "baseInForce": c.history.base_in_force,
+                "steps": c.step_log(),
+            },
+        )
+        acts.append(a)
+        cons.append(c)
+    present = sorted((out / "acts").glob("*.json"))
+    all_acts = [Act.model_validate_json(p.read_text(encoding="utf-8")) for p in present]
+    index, graph = dump(build_index(all_acts, as_of)), dump(build_graph(all_acts, as_of))
+    validate(index, "Index")
+    validate(graph, "Graph")
+    write_json(out / "index.json", index)
+    write_json(out / "graph.json", graph)
+    return ExportResult(acts, cons, out)
+
+
+__all__ = [
+    "Consolidated",
+    "ExportResult",
+    "Recipe",
+    "build_act",
+    "consolidate",
+    "export",
+    "health",
+    "load_recipes",
+    "validate",
+]

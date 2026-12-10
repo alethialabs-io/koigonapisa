@@ -240,7 +240,8 @@ _KW_RE: list[tuple[SegType, re.Pattern[str]]] = [
     ("sec", re.compile(r"(?:§§?|параграф\b)\s*", re.IGNORECASE)),
 ]
 _NUM_RE = re.compile(r"(\d+)([а-я])?(?![а-яА-Я\d])")
-_LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])")
+# An unquoted letter followed by ". 3" is the keyword "т. 3", not a буква ("„а“ и т. 3").
+_LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s*\d)")
 _ENUM_SEP_RE = re.compile(r"\s*,\s*|\s+(?:и|или)\s+")
 _RANGE_SEP_RE = re.compile(r"\s*[–—‒-]\s*")
 _ZONE_TAIL_RE = re.compile(r"\s+от\s+" + ZONE_PHRASE, re.IGNORECASE)

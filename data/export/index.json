@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-10T12:35:28Z",
+  "asOf": "2026-12-10",
+  "demo": false,
+  "acts": [
+    {
+      "slug": "zzlpspoin",
+      "kind": "zakon",
+      "title": "Закон за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения",
+      "short": "ЗЗЛПСПОИН",
+      "promulgated": {
+        "year": 2023,
+        "number": 11,
+        "date": "2023-02-02",
+        "idObj": 11098
+      },
+      "lastAmended": {
+        "year": 2025,
+        "number": 38,
+        "date": "2025-05-09",
+        "idObj": 12001
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.7,
+        "references": 211,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
+          "signal": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "acts": 1,
+    "references": 211,
+    "proven": 0,
+    "probable": 1,
+    "signal": 0
+  }
+}

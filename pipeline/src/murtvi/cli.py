@@ -19,6 +19,7 @@ import typer
 
 from murtvi import config
 from murtvi.certify.run import CertifyError, certify
+from murtvi.export.build import export
 from murtvi.model import DvIssue, Interval, dump
 from murtvi.parse.amending import classify_act, extract_in_force
 from murtvi.parse.normalize import normalize_text
@@ -232,6 +233,30 @@ def refs_cmd(
     matches = extract_refs(text, act=act, src=(), registry=registry)
     for r in to_references(matches, act=act, src=(), live=live, registry=registry):
         sys.stdout.write(json.dumps(dump(r), ensure_ascii=False) + "\n")
+
+
+@app.command("export")
+def export_cmd(
+    acts: Annotated[list[str], typer.Argument(help="Act slugs with a consolidation recipe.")],
+    as_of: Annotated[
+        str | None, typer.Option("--as-of", help="Judge references on this day.")
+    ] = None,
+    out: Annotated[Path | None, typer.Option(help="Export dir; default <data>/export.")] = None,
+) -> None:
+    """Rebuild acts from ДВ, extract references, judge them, write schema-valid JSON."""
+    res = export(acts, out=out, as_of=as_of)
+    for a, c in zip(res.acts, res.consolidated, strict=True):
+        steps = c.step_log()
+        kinds: dict[str, int] = {}
+        for f in a.findings:
+            kinds[f"{f.kind}/{f.tier}"] = kinds.get(f"{f.kind}/{f.tier}", 0) + 1
+        typer.echo(
+            f"{a.summary.slug}: {len(c.history.sources) - 1} amending sources, "
+            f"{len(steps)} ops ({len(c.failed)} not applied), {len(a.units)} units, "
+            f"{len(a.references)} references, findings {kinds or 'none'}, "
+            f"health {a.summary.health.score}"
+        )
+    typer.echo(f"wrote {res.out}")
 
 
 @app.command("certify")

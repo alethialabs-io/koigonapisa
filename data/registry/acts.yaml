@@ -199,3 +199,17 @@ acts:
     forms: [Правилника за прилагане на Закона за обществените поръчки]
     basis: zop
     promulgated: {year: 2016, number: 28, verified: false}
+
+  # First end-to-end consolidation target (M3), rebuilt from ДВ alone; recipe in
+  # data/registry/consolidation.yaml.
+  - slug: zzlpspoin
+    kind: zakon
+    title: Закон за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения
+    short: ЗЗЛПСПОИН
+    forms:
+      - Закона за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения
+    promulgated:
+      year: 2023
+      number: 11
+      verified: true
+      evidence: "ДВ бр. 11/2023, idMat=185482 (the act itself); history note of ДВ бр. 38/2025, idMat=234478"

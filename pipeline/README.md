@@ -29,7 +29,11 @@ uv run murtvi fetch constcourt-act 10473
 uv run murtvi parse dv-material 246208 --json          # units, ЗИД ops, in-force clauses, schema Units
 uv run murtvi parse dv-material --file some.html
 uv run murtvi refs tests/fixtures/dv/material-246285.html --act naredba-iems   # JSONL of schema References
+uv run murtvi export zzlpspoin [--as-of 2026-12-10]   # rebuild from ДВ → data/export/{acts,index,graph}
+uv run murtvi certify ../data/export --write          # Lean kernel checks every finding
 ```
+
+`export` reads the recipe in `data/registry/consolidation.yaml` (which ДВ materials rebuild the act) and writes, besides the schema files, `data/export/consolidation/{slug}.json`: every amendment op, whether it applied, and why not.
 
 Every fetch reads the manifest first. A URL that is already listed is served from `data/raw/` and is **never requested again** unless you pass `--refresh`. Set `MURTVI_DATA` to use a different data directory.
 
@@ -55,6 +59,9 @@ Every fetch reads the manifest first. A URL that is already listed is served fro
 | `model/` | pydantic v2 models for every object `$def` of the schema. A contract test checks that exports validate and that property and required sets match |
 | `legal/` | Path grammar. Labels (`чл. 12а, ал. 3, т. 2, б. „в“`, `§ 5а от ПЗР`, headings in ordinal words or Roman numerals), citations (`ал. 1 и 3`, `чл. 5–8`, multi-branch), slugs (`chl-12a/al-3/t-2/b-v`, `pzr/par-5a`), the alphabet, official transliteration, and ordinals. Round-trips are checked with hypothesis |
 | `parse/` | Normalization (NBSP, soft hyphen, quotes, Latin homoglyphs). Word-HTML → lines → acts → units (Част, Дял, Глава, Раздел, чл., ал., т., б., § with zones). Quoted new text in amending acts, closing formulas and annexes are kept apart. A ЗИД op classifier with typed stubs, plus in-force clauses |
+| `amend/` | Amending-act instruction tree (§ → т. → б. → подбуква, each with its own quoted new text) and the consolidation engine. Every op checks its precondition (old words present, unit exists, slot free) before applying. A failed check leaves the text unchanged and marks the unit `partial`. Lineage: kept by text edits, moved by renumbering, fresh for inserted units |
+| `timeline/` | Entry into force (ЗНА чл. 40, ал. 1 default; whole-act and per-§ overrides; "N дни/месеца след обнародването"), application in in-force order, per-unit versions with `pending` spans |
+| `export/` | References with `intended` lineage, findings from `certify.semantics.check`, tiers and health per `docs/METHODOLOGY.md`, bg/en explanations, ДВ anchors (URL + sha256 + quote), `index.json`, `graph.json`, schema validation before writing |
 | `refs/` | Reference extractor v0 (explicit, self, ДР definitions, whole-act mentions) with char offsets. The act registry is `data/registry/acts.yaml` |
 
 ## Verified source facts (2026-12-10)
@@ -73,6 +80,7 @@ Every fetch reads the manifest first. A URL that is already listed is served fro
 ## Known gaps (next milestone)
 
 - Stacked suffixes (`чл. 143я1`, printed as 143я¹) do not fit `Segment` (only one `s`). Such ops are flagged `stacked suffix unsupported`. The schema needs a decision.
-- The amendment grammar has typed stubs only. Anaphora ("и в нея думите …"), sentence-level targets (`изречение второ`) and "навсякъде" scopes are recorded but not resolved.
-- Annexes (Приложения) are captured as raw lines, not units.
+- Anaphora in amending text ("досегашната т. 4 става т. 5 и в нея думите …") is not resolved. Sentence insertions ("създава се изречение второ") and compound punctuation edits ("след … се поставя запетая, добавя се … и се поставя запетая") fail as `partial`.
+- Annexes (Приложения) are captured as raw lines, not units; amendments to them fail as `partial`.
+- Completeness of a recipe is established by hand (the history note of the latest amending act). Amendments made later through another act's ПЗР are not discovered automatically.
 - `promulgated` in `acts.yaml` is verified for ГПК and ЗСВ only. The others still need checking against ДВ.

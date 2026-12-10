@@ -18,12 +18,13 @@ SLICE = {
 
 
 def test_registry_covers_the_slice(registry):
-    assert {a.slug for a in registry.acts} == SLICE
+    # the benchmark slice plus the first end-to-end consolidation target (M3)
+    assert {a.slug for a in registry.acts} == SLICE | {"zzlpspoin"}
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
     assert registry.resolve("Конституцията") == "konstitutsiya"
     verified = {a.slug for a in registry.acts if a.promulgated and a.promulgated.verified}
-    assert verified == {"gpk", "zsv"}
+    assert verified == {"gpk", "zsv", "zzlpspoin"}
     assert registry.get("gpk").promulgated.number == 59  # type: ignore[union-attr]
 
 

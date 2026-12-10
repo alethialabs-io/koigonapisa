@@ -1,0 +1,2239 @@
+{
+  "nodes": [
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-5",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 5 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-5",
+      "act": "zzlpspoin",
+      "label": "чл. 5 от ЗЗЛПСПОИН",
+      "inDegree": 15
+    },
+    {
+      "id": "zzlpspoin/chl-5/al-2/t-7",
+      "act": "zzlpspoin",
+      "label": "чл. 5, ал. 2, т. 7 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-5/al-2/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 5, ал. 2, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-5/al-2/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 5, ал. 2, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-5/al-2/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 5, ал. 2, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-5/al-2/t-4",
+      "act": "zzlpspoin",
+      "label": "чл. 5, ал. 2, т. 4 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-5/al-2/t-5",
+      "act": "zzlpspoin",
+      "label": "чл. 5, ал. 2, т. 5 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-6/al-1/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 6, ал. 1, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3",
+      "act": "zzlpspoin",
+      "label": "чл. 3 от ЗЗЛПСПОИН",
+      "inDegree": 6
+    },
+    {
+      "id": "zzlpspoin/chl-6/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 6, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-6/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 6, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-7",
+      "act": "zzlpspoin",
+      "label": "чл. 7 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-10",
+      "act": "zzlpspoin",
+      "label": "чл. 10 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-12/al-1/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 12, ал. 1, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-12/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 12, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-12/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 12, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-12/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 12, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-12/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 12, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-13/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 13, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-12/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 12, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 13
+    },
+    {
+      "id": "zzlpspoin/chl-14/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 14, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-14/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 14, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-14/al-5",
+      "act": "zzlpspoin",
+      "label": "чл. 14, ал. 5 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-15/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 15, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-12",
+      "act": "zzlpspoin",
+      "label": "чл. 12 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-15/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 15, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-15/al-5",
+      "act": "zzlpspoin",
+      "label": "чл. 15, ал. 5 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-15/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 15, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-16/t-4",
+      "act": "zzlpspoin",
+      "label": "чл. 16, т. 4 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-16/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 16, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-16/t-11/b-b",
+      "act": "zzlpspoin",
+      "label": "чл. 16, т. 11, б. „б“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-1/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 1, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-1/t-3/b-a",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 1, т. 3, б. „а“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-1/t-3/b-b",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 1, т. 3, б. „б“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-18/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 18, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-18/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 18, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-19/al-2/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 19, ал. 2, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-20",
+      "act": "zzlpspoin",
+      "label": "чл. 20 от ЗЗЛПСПОИН",
+      "inDegree": 7
+    },
+    {
+      "id": "zzlpspoin/chl-19/al-2/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 19, ал. 2, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-a",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „а“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-b",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „б“ от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-v",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „в“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-4",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-g",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „г“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-5",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 5 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-d",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „д“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-6",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 6 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-e",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „е“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-7",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 7 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-zh",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „ж“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-8",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 8 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-z",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „з“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-9",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 9 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-i",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „и“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-10",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 10 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-1/b-l",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 1, б. „л“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-11",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 11 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-12",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 12 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-1/t-4",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 1, т. 4 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-2/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 2, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-13",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 13 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-2/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 2, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-3/al-2/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 3, ал. 2, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 6
+    },
+    {
+      "id": "zzlpspoin/chl-23/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 23, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-21/t-7",
+      "act": "zzlpspoin",
+      "label": "чл. 21, т. 7 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-36/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 36, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-22/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 22, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-13",
+      "act": "zzlpspoin",
+      "label": "чл. 13 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-22/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 22, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-23/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 23, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-15",
+      "act": "zzlpspoin",
+      "label": "чл. 15 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-23/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 23, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-16",
+      "act": "zzlpspoin",
+      "label": "чл. 16 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-24",
+      "act": "zzlpspoin",
+      "label": "чл. 24 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-22",
+      "act": "zzlpspoin",
+      "label": "чл. 22 от ЗЗЛПСПОИН",
+      "inDegree": 3
+    },
+    {
+      "id": "zzlpspoin/chl-24/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 24, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-24/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 24, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-5/b-v",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 5, б. „в“ от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-4",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 4 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-26/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 26, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-26/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 26, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-26/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 26, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-28/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 28, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-29/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 29, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-18/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 18, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-18/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 18, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-29/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 29, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-29/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 29, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-29/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 29, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-30/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 30, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-31/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 31, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 4
+    },
+    {
+      "id": "zzlpspoin/chl-31/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 31, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-31/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 31, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-31/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 31, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-31/al-5",
+      "act": "zzlpspoin",
+      "label": "чл. 31, ал. 5 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-31/al-6",
+      "act": "zzlpspoin",
+      "label": "чл. 31, ал. 6 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-33/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 33, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-33/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 33, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-34",
+      "act": "zzlpspoin",
+      "label": "чл. 34 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-33",
+      "act": "zzlpspoin",
+      "label": "чл. 33 от ЗЗЛПСПОИН",
+      "inDegree": 3
+    },
+    {
+      "id": "zzlpspoin/chl-35/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 35, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-35/al-1/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 35, ал. 1, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-34a",
+      "act": "zzlpspoin",
+      "label": "чл. 34а от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-36",
+      "act": "zzlpspoin",
+      "label": "чл. 36 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-37",
+      "act": "zzlpspoin",
+      "label": "чл. 37 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-38",
+      "act": "zzlpspoin",
+      "label": "чл. 38 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-39",
+      "act": "zzlpspoin",
+      "label": "чл. 39 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-35/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 35, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-35/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 35, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-35/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 35, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-35/al-1/t-4",
+      "act": "zzlpspoin",
+      "label": "чл. 35, ал. 1, т. 4 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-39/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 39, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-40/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 40, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-41/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 41, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 2
+    },
+    {
+      "id": "zzlpspoin/chl-13/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 13, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-41/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 41, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-41/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 41, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-43/t-1",
+      "act": "zzlpspoin",
+      "label": "чл. 43, т. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/dr/par-1/t-1/b-a",
+      "act": "zzlpspoin",
+      "label": "§ 1, т. 1, б. „а“ от ДР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/dr/par-1/t-1/b-b",
+      "act": "zzlpspoin",
+      "label": "§ 1, т. 1, б. „б“ от ДР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/dr/par-1/t-11",
+      "act": "zzlpspoin",
+      "label": "§ 1, т. 11 от ДР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/dr/par-1/t-18",
+      "act": "zzlpspoin",
+      "label": "§ 1, т. 18 от ДР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/zr/par-9",
+      "act": "zzlpspoin",
+      "label": "§ 9 от ЗР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-19/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/zr/par-10",
+      "act": "zzlpspoin",
+      "label": "§ 10 от ЗР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-14",
+      "act": "zzlpspoin",
+      "label": "чл. 14 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-17",
+      "act": "zzlpspoin",
+      "label": "чл. 17 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-18",
+      "act": "zzlpspoin",
+      "label": "чл. 18 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-20/al-1/t-15",
+      "act": "zzlpspoin",
+      "label": "чл. 20, ал. 1, т. 15 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-28/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 28, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-28/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 28, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-5/b-a",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 5, б. „а“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-25/al-1/t-5/b-b",
+      "act": "zzlpspoin",
+      "label": "чл. 25, ал. 1, т. 5, б. „б“ от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-33/al-3",
+      "act": "zzlpspoin",
+      "label": "чл. 33, ал. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-33/al-4",
+      "act": "zzlpspoin",
+      "label": "чл. 33, ал. 4 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-33/al-5",
+      "act": "zzlpspoin",
+      "label": "чл. 33, ал. 5 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-34a/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 34а, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-34a/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 34а, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/dr/par-1/t-20",
+      "act": "zzlpspoin",
+      "label": "§ 1, т. 20 от ДР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/dr/par-1/t-21",
+      "act": "zzlpspoin",
+      "label": "§ 1, т. 21 от ДР на ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-42/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 42, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-1/t-2",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 1, т. 2 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-17/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 17, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-42/al-1/t-3",
+      "act": "zzlpspoin",
+      "label": "чл. 42, ал. 1, т. 3 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-42/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 42, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    },
+    {
+      "id": "zzlpspoin/chl-44/al-1",
+      "act": "zzlpspoin",
+      "label": "чл. 44, ал. 1 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-31",
+      "act": "zzlpspoin",
+      "label": "чл. 31 от ЗЗЛПСПОИН",
+      "inDegree": 1
+    },
+    {
+      "id": "zzlpspoin/chl-44/al-2",
+      "act": "zzlpspoin",
+      "label": "чл. 44, ал. 2 от ЗЗЛПСПОИН",
+      "inDegree": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "zzlpspoin/chl-3/al-1/t-5",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-5/al-2/t-7",
+      "target": "zzlpspoin/chl-5/al-2/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-5/al-2/t-7",
+      "target": "zzlpspoin/chl-5/al-2/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-5/al-2/t-7",
+      "target": "zzlpspoin/chl-5/al-2/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-5/al-2/t-7",
+      "target": "zzlpspoin/chl-5/al-2/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-5/al-2/t-7",
+      "target": "zzlpspoin/chl-5/al-2/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-6/al-1/t-1",
+      "target": "zzlpspoin/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-6/al-2",
+      "target": "zzlpspoin/chl-6/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-6/al-2",
+      "target": "zzlpspoin/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-7",
+      "target": "zzlpspoin/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-10",
+      "target": "zzlpspoin/chl-6/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-10",
+      "target": "zzlpspoin/chl-7",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-12/al-1/t-1",
+      "target": "zzlpspoin/chl-12/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-12/al-1/t-3",
+      "target": "zzlpspoin/chl-3/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-12/al-1/t-3",
+      "target": "zzlpspoin/chl-3/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-12/al-3",
+      "target": "zzlpspoin/chl-12/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-13/al-1",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-14/al-1",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-14/al-2",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-14/al-5",
+      "target": "zzlpspoin/chl-12/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-14/al-5",
+      "target": "zzlpspoin/chl-12/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-15/al-2",
+      "target": "zzlpspoin/chl-12",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-15/al-3",
+      "target": "zzlpspoin/chl-15/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-15/al-5",
+      "target": "zzlpspoin/chl-15/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-16/t-4",
+      "target": "zzlpspoin/chl-16/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-16/t-11/b-b",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-17/al-1",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-17/al-1/t-1",
+      "target": "zzlpspoin/chl-16/t-11/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-17/al-2",
+      "target": "zzlpspoin/chl-17/al-1/t-3/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-17/al-2",
+      "target": "zzlpspoin/chl-17/al-1/t-3/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-18/al-1",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-18/al-4",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-19/al-2/t-2",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-19/al-2/t-3",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-19/al-2/t-3",
+      "target": "zzlpspoin/chl-18/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-1",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-1",
+      "target": "zzlpspoin/chl-3/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-2",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-3",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-v",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-4",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-g",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-5",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-d",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-6",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-e",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-7",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-zh",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-8",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-z",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-9",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-i",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-10",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-l",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-11",
+      "target": "zzlpspoin/chl-3/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-12",
+      "target": "zzlpspoin/chl-3/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-12",
+      "target": "zzlpspoin/chl-3/al-2/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-13",
+      "target": "zzlpspoin/chl-3/al-2/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-13",
+      "target": "zzlpspoin/chl-3/al-2/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-2",
+      "target": "zzlpspoin/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-2",
+      "target": "zzlpspoin/chl-23/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-2",
+      "target": "zzlpspoin/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-3",
+      "target": "zzlpspoin/chl-20/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-4",
+      "target": "zzlpspoin/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-21/t-7",
+      "target": "zzlpspoin/chl-36/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-22/al-1",
+      "target": "zzlpspoin/chl-13",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-22/al-4",
+      "target": "zzlpspoin/chl-22/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-23/al-1",
+      "target": "zzlpspoin/chl-15",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-23/al-2",
+      "target": "zzlpspoin/chl-16",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-24",
+      "target": "zzlpspoin/chl-22",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-24/t-1",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-24/t-3",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-24/t-3",
+      "target": "zzlpspoin/chl-20/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-1/t-5/b-v",
+      "target": "zzlpspoin/chl-25/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-1/t-5/b-v",
+      "target": "zzlpspoin/chl-25/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-1/t-5/b-v",
+      "target": "zzlpspoin/chl-25/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-1/t-5/b-v",
+      "target": "zzlpspoin/chl-25/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-2",
+      "target": "zzlpspoin/chl-25/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-26/al-2",
+      "target": "zzlpspoin/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-26/al-2",
+      "target": "zzlpspoin/chl-25/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-26/al-3",
+      "target": "zzlpspoin/chl-22",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-26/al-3",
+      "target": "zzlpspoin/chl-23/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-28/al-1",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-28/al-1",
+      "target": "zzlpspoin/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-29/al-1",
+      "target": "zzlpspoin/chl-18/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-29/al-1",
+      "target": "zzlpspoin/chl-18/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-29/al-1",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-29/al-3",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-29/al-3",
+      "target": "zzlpspoin/chl-29/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-29/al-4",
+      "target": "zzlpspoin/chl-29/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-30/al-2",
+      "target": "zzlpspoin/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-30/al-2",
+      "target": "zzlpspoin/chl-22",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-1",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-1",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-2",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-3",
+      "target": "zzlpspoin/chl-31/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-3",
+      "target": "zzlpspoin/chl-31/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-4",
+      "target": "zzlpspoin/chl-31/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-5",
+      "target": "zzlpspoin/chl-31/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-6",
+      "target": "zzlpspoin/chl-31/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-6",
+      "target": "zzlpspoin/chl-31/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-31/al-6",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-1",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-2",
+      "target": "zzlpspoin/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-2",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-34",
+      "target": "zzlpspoin/chl-33",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-34",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-1",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-1/t-1",
+      "target": "zzlpspoin/chl-34a",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-1/t-1",
+      "target": "zzlpspoin/chl-36",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-1/t-1",
+      "target": "zzlpspoin/chl-37",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-1/t-1",
+      "target": "zzlpspoin/chl-38",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-1/t-1",
+      "target": "zzlpspoin/chl-39",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-2",
+      "target": "zzlpspoin/chl-35/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-2",
+      "target": "zzlpspoin/chl-35/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-2",
+      "target": "zzlpspoin/chl-35/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-35/al-2",
+      "target": "zzlpspoin/chl-35/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-39/al-2",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-40/al-2",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-40/al-2",
+      "target": "zzlpspoin/chl-33",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-41/al-1",
+      "target": "zzlpspoin/chl-13/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-41/al-1",
+      "target": "zzlpspoin/chl-13/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-41/al-2",
+      "target": "zzlpspoin/chl-41/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-41/al-3",
+      "target": "zzlpspoin/chl-41/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-41/al-3",
+      "target": "zzlpspoin/chl-41/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-43/t-1",
+      "target": "zzlpspoin/chl-33",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-1/b-a",
+      "target": "zzlpspoin/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-1/b-b",
+      "target": "zzlpspoin/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-11",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-18",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-9",
+      "target": "zzlpspoin/chl-19/al-1/t-3",
+      "status": "defect",
+      "finding": "zzlpspoin-zr-par-9--r2",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-9",
+      "target": "zzlpspoin/chl-12/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-12",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-13",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-14",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-15",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-16",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-17",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/zr/par-10",
+      "target": "zzlpspoin/chl-18",
+      "status": "ok",
+      "live": {
+        "from": "2023-05-04"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-20/al-1/t-15",
+      "target": "zzlpspoin/chl-3/al-2/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-28/al-4",
+      "target": "zzlpspoin/chl-28/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-28/al-4",
+      "target": "zzlpspoin/chl-3/al-1/t-1/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-3",
+      "target": "zzlpspoin/chl-25/al-1/t-5/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-25/al-3",
+      "target": "zzlpspoin/chl-25/al-1/t-5/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-3",
+      "target": "zzlpspoin/chl-33/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-3",
+      "target": "zzlpspoin/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-4",
+      "target": "zzlpspoin/chl-33/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-4",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-33/al-5",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-34a/al-1",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-34a/al-2",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-20",
+      "target": "zzlpspoin/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-20",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/dr/par-1/t-21",
+      "target": "zzlpspoin/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-10-24"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-42/al-1/t-2",
+      "target": "zzlpspoin/chl-17/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-42/al-1/t-2",
+      "target": "zzlpspoin/chl-17/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-42/al-1/t-2",
+      "target": "zzlpspoin/chl-17/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-42/al-1/t-3",
+      "target": "zzlpspoin/chl-16/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-42/al-2",
+      "target": "zzlpspoin/chl-42/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-44/al-1",
+      "target": "zzlpspoin/chl-31",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
+      "source": "zzlpspoin/chl-44/al-2",
+      "target": "zzlpspoin/chl-44/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    }
+  ]
+}

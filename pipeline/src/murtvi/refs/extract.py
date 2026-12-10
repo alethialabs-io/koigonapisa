@@ -24,6 +24,7 @@ the name in the label, so nothing is dropped silently.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from murtvi.legal.paths import RANK, format_path, parse_citation, path_slug
@@ -96,9 +97,23 @@ def _act_tail(
     return None
 
 
-def extract_refs(text: str, *, act: str, src: Path, registry: Registry) -> list[RefMatch]:
-    """All references in one unit's normalized text, in order of appearance."""
+def extract_refs(
+    text: str,
+    *,
+    act: str,
+    src: Path,
+    registry: Registry,
+    exists: Callable[[Path], bool] | None = None,
+) -> list[RefMatch]:
+    """All references in one unit's normalized text, in order of appearance.
+
+    ``exists`` (optional) tells whether a unit of this act ever existed. It settles
+    elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
+    the bare "т. 3" continues "ал. 1" rather than the citing unit, when only that
+    reading names a real unit.
+    """
     out: list[RefMatch] = []
+    prev_same: Path | None = None
     covered: list[tuple[int, int]] = []
     pos = 0
     while (k := _KW_START.search(text, pos)) is not None:
@@ -128,7 +143,19 @@ def extract_refs(text: str, *, act: str, src: Path, registry: Registry) -> list[
         for t in cm.targets:
             for p in t.expand():
                 path = _complete(src, p) if same_act and tail is None else p
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and prev_same is not None
+                    and path != p
+                    and not exists(path)
+                    and exists(alt := _complete(prev_same, p))
+                ):
+                    path = alt
                 out.append(RefMatch(start, end, text[start:end], kind, target_act, act_text, path))
+                if same_act:
+                    prev_same = path
         covered.append((start, end))
         pos = end
 

@@ -1,0 +1,206 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Split an amending material into its instruction tree, then into typed ops.
+
+The structural parser (``parse.structure``) is built for *base* acts. Amending
+texts need something stricter: every instruction (§ → точка → буква → подбуква
+"аа)") keeps the quoted new text that follows *it*, in document order, so that
+"аа) точка 2 се изменя така: „…“  бб) точка 11 се изменя така: „…“" pairs each
+payload with its own instruction. Context ("В чл. 20:" → "а) в ал. 1:" →
+"аа) точка 2 …") is inherited down the tree through ``parse.amending.classify_text``.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+
+from murtvi.legal.alphabet import index_letter, letter_index
+from murtvi.legal.paths import parse_heading, parse_zone
+from murtvi.model import Path, Segment, Zone
+from murtvi.parse.amending import AmendOp, _Ctx, classify_text
+from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance
+
+_SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?\.\s*(.*)$")
+_ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
+_LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
+_SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
+_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+[а-я]?\.")
+
+
+def _suffix(ch: str | None) -> int:
+    return letter_index(ch) if ch else 0
+
+
+@dataclass
+class Instruction:
+    """One § / точка / буква / подбуква of an amending act, with its own new text."""
+
+    path: Path  # inside the amending act
+    text: str
+    line: int
+    zone: Zone | None = None
+    sub: bool = False  # a подбуква ("аа)")
+    payload: list[str] = field(default_factory=list)
+    children: list[Instruction] = field(default_factory=list)
+
+    @property
+    def label(self) -> str:
+        parts: list[str] = []
+        for s in self.path:
+            if s.t == "sec":
+                parts.append(f"§ {s.n}")
+            elif s.t == "item":
+                parts.append(f"т. {s.n}")
+            elif parts and parts[-1].startswith("б."):
+                parts.append(f"{index_letter(s.n) * 2})")  # подбуква "аа)"
+            else:
+                parts.append(f"б. „{index_letter(s.n)}“")
+        return ", ".join(parts)
+
+    def walk(self) -> Iterator[Instruction]:
+        yield self
+        for c in self.children:
+            yield from c.walk()
+
+
+def split_instructions(lines: list[str]) -> list[Instruction]:
+    """Top-level § instructions of every act in a material, in document order.
+
+    Article bodies of non-amending acts (a new law whose ПЗР amends ours) are skipped:
+    only § units carry amendments.
+    """
+    tops: list[Instruction] = []
+    stack: list[Instruction] = []  # sec, item, letter, subletter
+    zone: Zone | None = None
+    depth = 0
+    for i, line in enumerate(lines):
+        if depth > 0:
+            if _CLOSING_RE.match(line) or _INSTRUCTION_RE.match(line):
+                depth = 0  # the source dropped a closing quote
+            else:
+                if stack:
+                    stack[-1].payload.append(line)
+                depth += _quote_balance(line)
+                continue
+        if _CLOSING_RE.match(line):
+            stack = []
+            zone = None
+            continue
+        if line.startswith("„") and stack:
+            stack[-1].payload.append(line)
+            depth = _quote_balance(line)
+            continue
+        z = parse_zone(line)
+        if z is not None:
+            zone, stack = z, []
+            continue
+        if _ART_RE.match(line) or parse_heading(line) is not None:
+            stack = []
+            continue
+        node: Instruction | None = None
+        if m := _SEC_RE.match(line):
+            seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)), zone=zone)
+            node = Instruction(path=(seg,), text=m.group(3), line=i, zone=zone)
+            tops.append(node)
+            stack = [node]
+        elif stack and (m := _SUBLETTER_RE.match(line)):
+            parent = next(
+                (x for x in reversed(stack) if x.path[-1].t == "letter" and not x.sub), None
+            )
+            if parent is not None:
+                seg = Segment(t="letter", n=letter_index(m.group(1)))
+                node = Instruction((*parent.path, seg), m.group(2), i, zone, sub=True)
+                parent.children.append(node)
+                stack = [*stack[: stack.index(parent) + 1], node]
+        elif stack and (m := _LETTER_RE.match(line)):
+            parent = next((x for x in reversed(stack) if x.path[-1].t in ("item", "sec")), None)
+            if parent is not None:
+                seg = Segment(t="letter", n=letter_index(m.group(1)))
+                node = Instruction((*parent.path, seg), m.group(2), i, zone)
+                parent.children.append(node)
+                stack = [*stack[: stack.index(parent) + 1], node]
+        elif stack and (m := _ITEM_RE.match(line)):
+            parent = stack[0]
+            seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
+            node = Instruction((*parent.path, seg), m.group(3), i, zone)
+            parent.children.append(node)
+            stack = [parent, node]
+        if node is None:
+            if stack:
+                stack[-1].text += " " + line  # wrapped instruction text
+                node = stack[-1]
+            else:
+                continue
+        # A quote opened mid-line and left open ("… се изменя така: „Сметката включва:")
+        # starts the payload on this very line.
+        bal = _quote_balance(node.text)
+        if bal > 0 and node.text.rstrip().endswith(":"):
+            node.payload.append(node.text[node.text.rfind("„") :])
+            depth = bal
+    return tops
+
+
+@dataclass
+class Located:
+    """An op together with the instruction it came from."""
+
+    op: AmendOp
+    instruction: Instruction
+    top: Instruction
+
+
+def _norm_name(s: str) -> str:
+    return " ".join(s.replace("„", "").replace("“", "").split()).rstrip(" ,").lower()
+
+
+def act_genitive(title: str) -> str:
+    """ "Закон за X" → "Закона за X"; "Кодекс за X" → "Кодекса за X"."""
+    for nom, gen in (("Закон ", "Закона "), ("Кодекс ", "Кодекса ")):
+        if title.startswith(nom):
+            return gen + title[len(nom) :]
+    return title
+
+
+def ops_for_act(
+    tops: list[Instruction], *, own: bool, target_title: str
+) -> tuple[list[Located], list[Located]]:
+    """Ops that amend the target act, and the material's own in-force clauses.
+
+    ``own`` = the material *is* an amending act of the target (a ЗИД), so ops in its
+    main body without an act context apply to the target. Otherwise only ops under
+    a "В <target> (…)" context count.
+    """
+    want = _norm_name(act_genitive(target_title))
+    mine: list[Located] = []
+    in_force: list[Located] = []
+
+    def visit(ins: Instruction, ctx: _Ctx, top: Instruction) -> None:
+        text = ins.text[:1].upper() + ins.text[1:]
+        ops, sub = classify_text(
+            text,
+            ctx,
+            unit=ins.label,
+            payload=ins.payload,
+            in_supplementary=ins.zone is not None,
+        )
+        for o in ops:
+            if o.kind == "set-in-force":
+                if o.act is None:
+                    in_force.append(Located(o, ins, top))
+                continue
+            targets_us = (o.act is None and own and ins.zone is None) or (
+                o.act is not None and _norm_name(o.act) == want
+            )
+            if targets_us:
+                mine.append(Located(o, ins, top))
+        for c in ins.children:
+            visit(c, sub, top)
+
+    for t in tops:
+        visit(t, _Ctx(), t)
+    return mine, in_force
+
+
+__all__ = ["Instruction", "Located", "act_genitive", "ops_for_act", "split_instructions"]

@@ -53,6 +53,7 @@ OpKind = Literal[
     "replace-words",
     "append-words",
     "insert-words",
+    "prepend-words",
     "delete-words",
     "insert",
     "renumber",
@@ -118,14 +119,14 @@ RE_REPLACE_WORDS = _rx(
     _WORDS
     + r"\s+(?P<old>"
     + _Q
-    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:с|със)\s+(?P<new>"
+    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:с|със)\s*(?P<new>"
     + _Q
     + ")"
 )
 #: Fallback for unbalanced nested quotes: ДВ often closes an inner and the outer
 #: quote with a single “ ("думите „… буква „б“ се заменят с „…“").
 RE_REPLACE_WORDS_LOOSE = _rx(
-    _WORDS + r"\s+„(?P<old>.+?)“\s+(?:се\s+)?заменя(?:т)?\s+(?:съответно\s+)?(?:с|със)\s+"
+    _WORDS + r"\s+„(?P<old>.+?)“\s+(?:се\s+)?заменя(?:т)?\s+(?:съответно\s+)?(?:с|със)\s*"
     r"„(?P<new>.+)“"
 )
 RE_DELETE_WORDS = _rx(
@@ -142,7 +143,11 @@ RE_INSERT_WORDS = _rx(
     + _Q
     + ")"
 )
-RE_APPEND_WORDS = _rx(r"накрая\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")")
+_END = r"(?:накрая|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
+RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")")
+RE_PREPEND_WORDS = _rx(
+    r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")"
+)
 RE_REPLACE = _rx(r"се\s+изменя(?:т)?(?:\s+и\s+допълва(?:т)?)?\s+така\s*:")
 RE_INSERT = _rx(
     r"(?:се\s+)?създава(?:т)?(?:\s+се)?\s+(?:(?:нов|нова|ново|нови)\s+)?(?P<what>.*?)(?::|$|\.\s*$)"
@@ -171,7 +176,7 @@ _NUM_WORDS = {"един": 1, "два": 2, "две": 2, "три": 3, "четир�
 
 _CTX_ACT_RE = regex.compile(
     r"^(?:Във|В)\s+(?P<act>(?:Закона|Кодекса|Конституцията|Правилника|Наредбата|Наредба|"
-    r"[А-Я][а-я-]+(?:ия|ния|ския|ния)\s+[^()]*?)[^()]*?)\s*\((?:обн|обнародван)"
+    r"[А-Я][а-я-]+(?:ия|ния|ския|ния)\s+[^()]*?)[^()]*?)\s*\((?:обн|обнародван|ДВ)"
 )
 _ZONE_RX = re.compile(ZONE_PHRASE, re.IGNORECASE)
 _KW_START = regex.compile(
@@ -200,12 +205,23 @@ def _skip_parens(text: str, start: int) -> int:
     return len(text)
 
 
+#: Quoted letter designators ("буква „а“", "букви „а“ и „б“") are citations, not wording.
+_LETTER_DESIG_RE = regex.compile(
+    r"(?:буква|букви|б\.)\s*„[а-я]“(?:\s*(?:,|и|или|–|-)\s*„[а-я]“)*", regex.IGNORECASE
+)
+
+
 def mask_quotes(text: str) -> str:
     """Blank out „quoted“ spans (keeping offsets), so citations inside new or old
-    wording ("думите „т. 1 – 3“ се заменят …") are not mistaken for targets."""
+    wording ("думите „т. 1 – 3“ се заменят …") are not mistaken for targets.
+    Quoted letter designators ("буква „а“") stay visible."""
+    keep = [m.span() for m in _LETTER_DESIG_RE.finditer(text)]
     out: list[str] = []
     depth = 0
-    for ch in text:
+    for i, ch in enumerate(text):
+        if any(a <= i < b for a, b in keep):
+            out.append(ch)
+            continue
         if ch == "„":
             depth += 1
         masked = depth > 0
@@ -267,11 +283,13 @@ class _Ctx:
     zone: Zone | None = None
     #: The context names a unit with a stacked suffix ("чл. 143п1") we cannot encode.
     stacked: bool = False
+    #: All units an enumerated context names ("В т. 4 и 9 думата …"); ``path`` is the last.
+    many: tuple[Path, ...] = ()
 
 
 def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     """Strip a leading "В <act> (обн. …)" / "В чл. X, ал. Y" / "В <zone>" context."""
-    ctx = _Ctx(inherited.act, inherited.path, inherited.zone, inherited.stacked)
+    ctx = _Ctx(inherited.act, inherited.path, inherited.zone, inherited.stacked, inherited.many)
     rest = text
     if m := _CTX_ACT_RE.match(rest):
         ctx = _Ctx(act=" ".join(m.group("act").split()), path=(), zone=None, stacked=False)
@@ -288,9 +306,10 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         ctx.stacked = True
     km = _KW_START.match(body)
     if km is not None and (cm := parse_citation(body, 0)) is not None and cm.targets:
-        local = cm.targets[-1].start
-        path = _merge(ctx.path, _apply_zone(local, cm.zone or ctx.zone))
-        ctx = _Ctx(ctx.act, path, cm.zone or ctx.zone, ctx.stacked)
+        zone = cm.zone or ctx.zone
+        many = tuple(_merge(ctx.path, _apply_zone(p, zone)) for p in _expand(list(cm.targets)))
+        path = _merge(ctx.path, _apply_zone(cm.targets[-1].start, zone))
+        ctx = _Ctx(ctx.act, path, zone, ctx.stacked, many if len(many) > 1 else ())
         rest = body[cm.end :].strip(" ,")
         return ctx, rest
     if (zm := _ZONE_RX.match(body)) is not None:
@@ -334,7 +353,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     ctx, rest = _read_context(text, ctx)
     ops: list[AmendOp] = []
     everywhere = bool(RE_EVERYWHERE.search(rest))
-    here = [ctx.path] if ctx.path else []
+    here = list(ctx.many) if ctx.many else ([ctx.path] if ctx.path else [])
 
     def op(kind: OpKind, **kw: Any) -> AmendOp:
         o = AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, everywhere=everywhere, **kw)
@@ -370,6 +389,12 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         consumed.append(m.span())
         before = _citations(rest[: m.start()])
         op("append-words", targets=_resolve(ctx, before) or here, new=_unquote(m.group("new")))
+    for m in RE_PREPEND_WORDS.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        before = _citations(rest[: m.start()])
+        op("prepend-words", targets=_resolve(ctx, before) or here, new=_unquote(m.group("new")))
     for m in RE_DELETE_WORDS.finditer(rest):
         if not free(m):
             continue
@@ -434,6 +459,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                     targets=heads + _expand(tg), in_force=iso, in_force_rule=rule)  # fmt: skip
         ops.append(o)
 
+    # "в текста преди т. 1" = the lead-in of the unit, not т. 1 itself.
+    if regex.search(r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
+        for o in ops:
+            if o.kind in ("replace-words", "delete-words", "insert-words", "append-words"):
+                o.note = "; ".join(x for x in (o.note, "lead text") if x)
     if ctx.stacked or _STACKED_RE.search(mask_quotes(rest)):
         for o in ops:
             o.note = "; ".join(x for x in (o.note, "stacked suffix unsupported") if x)
@@ -446,7 +476,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         elif in_supplementary and ctx.act is None:
             op("provision")
         else:
-            op("unparsed")
+            op("unparsed", targets=here)
     return ops, ctx
 
 

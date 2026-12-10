@@ -1,0 +1,202 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""In-force resolution, per-unit versions, and the export → certify round trip."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from murtvi.certify.run import certify
+from murtvi.export.build import (
+    build_act,
+    build_graph,
+    build_index,
+    consolidate_sources,
+    en_label,
+    health,
+    validate,
+    write_json,
+)
+from murtvi.legal.paths import parse_slug
+from murtvi.model import DvIssue, Finding, dump
+from murtvi.parse.amending import AmendOp
+from murtvi.refs.registry import Registry
+from murtvi.timeline import Source, add_months, in_force_date, resolve_in_force
+
+TITLE = "Закон за примерните препратки"
+
+
+def src(sid: str, number: int, date: str, title: str = TITLE) -> Source:
+    return Source(
+        id=sid,
+        title=title,
+        short="ЗПП" if sid == "zpp" else "ЗИД на ЗПП",
+        dv=DvIssue(year=int(date[:4]), number=number, date=date),
+        url=f"https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat={number}",
+        sha256="0" * 64,
+        id_mat=number,
+    )
+
+
+# --------------------------------------------------------------------------- timeline
+
+
+def test_in_force_rules() -> None:
+    # ЗНА чл. 40, ал. 1: ДВ бр. 27/27.03.2018 → 31.03.2018
+    assert in_force_date("2018-03-27", None, None)[0] == "2018-03-31"
+    # "три месеца след обнародването": ДВ бр. 11/02.02.2023 → 04.05.2023
+    assert in_force_date("2023-02-02", "promulgation+3m", None)[0] == "2023-05-04"
+    assert in_force_date("2023-10-06", "promulgation", None)[0] == "2023-10-06"
+    assert in_force_date("2023-10-06", "date", "2024-03-01")[0] == "2024-03-01"
+    assert add_months(dt_date("2024-01-31"), 1).isoformat() == "2024-02-29"
+
+
+def dt_date(s: str):  # type: ignore[no-untyped-def]
+    import datetime as dt
+
+    return dt.date.fromisoformat(s)
+
+
+def test_section_override_beats_whole_act_clause() -> None:
+    whole = AmendOp("set-in-force", "§ 79", "", in_force_rule="promulgation")
+    nine = AmendOp(
+        "set-in-force",
+        "§ 79",
+        "",
+        targets=[parse_slug("par-9")],
+        in_force="2024-03-01",
+        in_force_rule="date",
+    )
+    assert resolve_in_force("2023-10-06", [whole, nine], parse_slug("par-9"))[0] == "2024-03-01"
+    assert resolve_in_force("2023-10-06", [whole, nine], parse_slug("par-77"))[0] == "2023-10-06"
+    assert resolve_in_force("2023-10-06", [], parse_slug("par-1"))[0] == "2023-10-10"
+
+
+# --------------------------------------------------------------------------- end to end
+
+BASE = [
+    "ЗАКОН",
+    "за примерните препратки",
+    "Чл. 1. (1) Мерките по ал. 2 се прилагат от органа.",
+    "(2) Органът е Комисията.",
+    "(3) Мерките по ал. 2 се отчитат ежегодно.",
+    "Чл. 2. Срокът по чл. 1, ал. 3 е 7 дни.",
+    "Чл. 3. Сигнал по чл. 9 не се разглежда.",
+    "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+    "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+    "Законът е приет от 44-тото Народно събрание на 1 януари 2019 г.",
+]
+ZID = [
+    "ЗАКОН",
+    "за изменение и допълнение на Закона за примерните препратки",
+    "(обн., ДВ, бр. 12 от 2019 г.)",
+    "§ 1. В чл. 1 се правят следните изменения:",
+    "1. Създава се нова ал. 2:",
+    "„(2) Нов текст.“",
+    "2. Досегашните ал. 2 и 3 стават съответно ал. 3 и 4.",
+    "§ 2. В чл. 2 думите „7 дни“ се заменят с „14 дни“.",
+    "§ 3. В чл. 2 думите „несъществуващ текст“ се заменят с „нещо“.",
+    "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+    "§ 4. Законът влиза в сила от 1 юли 2023 г.",
+    "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г.",
+]
+
+
+@pytest.fixture
+def consolidated(registry: Registry):  # type: ignore[no-untyped-def]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    return consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), BASE),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), ZID)],
+    )
+
+
+def test_versions_lineage_and_pending(consolidated) -> None:  # type: ignore[no-untyped-def]
+    h = consolidated.history
+    assert h.base_in_force == "2019-02-08"
+    al2 = h.versions["chl-1/al-2"]
+    # base text until the ЗИД takes effect, then the new ал. 2 with a fresh lineage
+    assert [(v.start, v.stop, v.status) for v in al2] == [
+        ("2019-02-08", "2023-07-01", "live"),
+        ("2023-07-01", None, "live"),
+    ]
+    assert al2[0].node.lineage != al2[1].node.lineage
+    al4 = h.versions["chl-1/al-4"]
+    assert al4[0].status == "pending" and (al4[0].start, al4[0].stop) == (
+        "2023-06-20",
+        "2023-07-01",
+    )
+    assert al4[-1].node.lineage == h.versions["chl-1/al-3"][0].node.lineage
+    failed = [s for _, s in h.steps if not s.ok]
+    assert len(failed) == 1 and "несъществуващ текст" in (failed[0].reason or "")
+
+
+def test_export_is_schema_valid_and_kernel_mirror_agrees(
+    consolidated,
+    registry: Registry,
+    tmp_path: Path,  # type: ignore[no-untyped-def]
+) -> None:
+    act = build_act(consolidated, registry, "2026-12-10")
+    doc = dump(act)
+    validate(doc, "Act")
+    assert act.summary.consolidation == "partial"
+    kinds = sorted((f.src.slug, f.tgt.slug, f.kind) for f in act.findings)
+    assert kinds == [
+        ("chl-1/al-1", "chl-1/al-2", "misdirected"),
+        ("chl-1/al-4", "chl-1/al-2", "misdirected"),
+        ("chl-2", "chl-1/al-3", "misdirected"),
+        ("chl-3", "chl-9", "dangling"),
+    ]
+    assert all(f.tier == "probable" for f in act.findings)
+    chl2 = next(f for f in act.findings if f.src.slug == "chl-2")
+    assert "непълни" in chl2.explanation.bg and "partial" in chl2.explanation.en
+    assert "Art. 1(4)" in chl2.explanation.en  # where the cited text went
+    assert all("Not yet reviewed" in f.explanation.en for f in act.findings)
+    assert chl2.brokenSince is not None and chl2.brokenSince.date == "2023-07-01"
+    # METHODOLOGY §6: 3 × misdirected 0.8 + 1 × dangling 1.0, all at tier 0.7
+    live = act.summary.health.references
+    assert act.summary.health.score == round(100 * (1 - (3 * 0.8 + 1.0) * 0.7 / live), 1)
+    exp = tmp_path / "export"
+    write_json(exp / "acts" / "zpp.json", doc)
+    index, graph = dump(build_index([act], "2026-12-10")), dump(build_graph([act], "2026-12-10"))
+    validate(index, "Index")
+    validate(graph, "Graph")
+    write_json(exp / "index.json", index)
+    em = certify(exp, tmp_path / "kernel", build=False)
+    assert not em.mismatches
+    assert set(em.proofs) == {f.id for f in act.findings}
+    assert json.loads((exp / "index.json").read_text(encoding="utf-8"))["demo"] is False
+
+
+def test_health_floor_and_weights() -> None:
+    f = Finding.model_validate(
+        {
+            "id": "x",
+            "act": "zpp",
+            "reference": "x",
+            "kind": "dangling",
+            "tier": "probable",
+            "asOf": "2026-12-10",
+            "anchors": [],
+            "explanation": {"bg": "-", "en": "-"},
+            "src": {"act": "zpp", "path": [], "label": "-", "slug": ""},
+            "tgt": {"act": "zpp", "path": [], "label": "-", "slug": ""},
+        }
+    )
+    assert health(1, [f, f]).score == 0.0
+    assert health(10, [f]).score == 93.0
+    assert health(0, []).score == 100.0
+
+
+def test_en_label() -> None:
+    assert en_label(parse_slug("chl-19/al-1/t-3"), "ЗЗЛПСПОИН") == "Art. 19(1), item 3 of ЗЗЛПСПОИН"
+    assert (
+        en_label(parse_slug("zr/par-9"), "ЗЗЛПСПОИН") == "§ 9 of the Final Provisions of ЗЗЛПСПОИН"
+    )

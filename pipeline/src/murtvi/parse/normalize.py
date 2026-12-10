@@ -73,6 +73,9 @@ def normalize_text(text: str) -> str:
     """Normalize one line (or paragraph) of official text. Idempotent."""
     t = unicodedata.normalize("NFC", text).translate(_DROP)
     t = t.translate(_QUOTE_MAP)
+    # Doubled single quotes / commas typed in place of „ and “ ("мерки‘‘", ",,Да").
+    t = t.replace("\u2018\u2018", "\u201c").replace("\u2019\u2019", "\u201c")
+    t = re.sub(r"(^|[\s(]),,(?=\w)", "\\1\u201e", t)
     t = _ascii_quotes(t)
     t = _WORD_RE.sub(_fix_word, t)
     t = _SPACE_RE.sub(" ", t)

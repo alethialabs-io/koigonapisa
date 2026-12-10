@@ -155,6 +155,17 @@ def _quote_balance(line: str) -> int:
     return line.count("„") - line.count("“")
 
 
+# A numbered amending instruction ("2. В чл. 127 се създават ал. 3 и 4:"). Inside a quoted
+# block this can only mean the source dropped a closing quote (ДВ бр. 65/2023 does), so the
+# block ends here rather than swallowing the rest of the act.
+_INSTRUCTION_RE = re.compile(
+    r"^(?:§\s*\d+[а-я]?\.|\d+[а-я]?\.|[а-я]{1,2}\))\s+"
+    r"(?:[Вв]\s.*\sсе\s(?:правят|създава|създават|изменя|изменят|заменя|заменят|отменя"
+    r"|отменят|заличава|заличават|добавя|добавят|поставя)\b"
+    r"|(?:[Сс]ъздава|[Сс]ъздават)\sсе\s|(?:[Чч]лен|[Аа]линея|[Тт]очка)\s\S+\sсе\s(?:изменя|отменя))"
+)
+
+
 # --------------------------------------------------------------------------- parser
 
 
@@ -301,7 +312,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
 
         # Quoted block continuation (new text inside an amending act). An unbalanced
         # quote must not swallow the closing formula of the act.
-        if quote_depth > 0 and _CLOSING_RE.match(line):
+        if quote_depth > 0 and (_CLOSING_RE.match(line) or _INSTRUCTION_RE.match(line)):
             quote_depth, quote_owner = 0, None
         if quote_depth > 0:
             if quote_owner is not None:

@@ -7,7 +7,9 @@ Layout written under ``out`` (a Lake library root, normally ``kernel/Corpus``):
 - ``Facts.lean``: the corpus (act and unit records) and ``asOf``
 - ``<Act>.lean``: per act, one ``Reference`` and theorem(s) per finding
 
-Every theorem is closed by ``decide`` and so is checked by the Lean kernel. Through
+Every theorem is closed by ``decide +kernel``: the decision procedure is evaluated by the
+kernel itself (no elaborator ``whnf``, so real corpora of hundreds of records stay within
+recursion limits) and adds no axioms beyond Lean's standard three. Through
 ``check_sound`` and ``firstBreak_spec`` each one is a statement about the declarative
 specification, not just about the checker.
 """
@@ -170,7 +172,7 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         ),
         "  ]",
         "",
-        "theorem corpus_wf : corpus.WF := by decide",
+        "theorem corpus_wf : corpus.WF := by decide +kernel",
         "",
         f"/-- The day the findings are stated for: {as_of}. -/",
         f"def asOf : Nat := {lean_date(d)}",
@@ -230,20 +232,20 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
                 f"def r_{n} : Reference :=",
                 f"  ⟨{uid(sr.src)}, {uid(sr.tgt)}, .{REFKIND[r.kind]}, "
                 f"{lean_span(sr.live)}, {intended}⟩",
-                f"theorem {thm} : {stmt} := by decide",
+                f"theorem {thm} : {stmt} := by decide +kernel",
             ]
             theorems = [f"{lib}.{mod}.{thm}"]
             if r.kind == "delegation":
                 block.append(
                     f"theorem {thm}_orphan : classify r_{n} .{lk} = .orphanDelegation .{lk} := "
-                    "by decide"
+                    "by decide +kernel"
                 )
                 theorems.append(f"{lib}.{mod}.{thm}_orphan")
             fb = sem.first_break(corpus, sr)
             if fb is not None:
                 block.append(
                     f"theorem {thm}_blame : firstBreak corpus r_{n} = some {lean_date(fb)} := "
-                    "by decide"
+                    "by decide +kernel"
                 )
                 theorems.append(f"{lib}.{mod}.{thm}_blame")
                 stmt += f"\nfirstBreak corpus r_{n} = some {lean_date(fb)}"

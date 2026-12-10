@@ -1,0 +1,95 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Container } from "@/components/marks";
+import { Link } from "@/i18n/navigation";
+import { coveredRow, FINE_QUEUE } from "@/lib/coverage";
+import { getConsolidation, getIndex } from "@/lib/data";
+import { formatDate, localePath } from "@/lib/format";
+import type { Lang } from "@/lib/trust";
+
+type Params = Promise<{ locale: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "coverage" });
+  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/pokritie") } };
+}
+
+/** „Покритие“: what the checkers vouch for, how each act was rebuilt, and what comes next. */
+export default async function CoveragePage({ params }: { params: Params }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const lang = locale as Lang;
+  const t = await getTranslations("coverage");
+  const index = getIndex();
+  const rows = index.acts.map((a) => coveredRow(a, getConsolidation(a.slug))).sort((x, y) => x.short.localeCompare(y.short, "bg"));
+  const covered = new Set(rows.map((r) => r.short));
+  const queue = FINE_QUEUE.filter((q) => !covered.has(q.short));
+  const dv = (i?: { year: number; number: number }) => (i ? t("dvIssue", { number: i.number, year: i.year }) : "—");
+  return (
+    <Container className="py-14">
+      <p className="vx-eyebrow">{t("eyebrow")}</p>
+      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
+      <p className="mt-2 font-mono text-[12px] tabular text-text-tertiary">{t("asOf", { date: formatDate(index.asOf, lang), count: rows.length })}</p>
+
+      <div className="mt-10 overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
+          <thead>
+            <tr className="border-b border-border-strong">
+              {(["act", "source", "complete", "steps", "findings"] as const).map((h) => (
+                <th key={h} scope="col" className="vx-eyebrow py-2 pr-4 font-normal">{t(`col.${h}`)}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.slug} className="border-b border-border align-top">
+                <td className="py-3 pr-4">
+                  <Link href={`/akt/${r.slug}`} className="mc-link font-medium">{r.short}</Link>
+                  <span className="block text-[12.5px] text-text-secondary">{r.title}</span>
+                </td>
+                <td className="py-3 pr-4">
+                  {r.source === "dv" ? (
+                    t("fromDv", { issue: dv(r.promulgated) })
+                  ) : (
+                    <>
+                      {t("fromSeed", { publisher: r.seed?.publisher ?? "—", issue: dv(r.seed?.through) })}
+                      <span className="block text-[12px] text-text-tertiary">{t("seedCap")}</span>
+                    </>
+                  )}
+                </td>
+                <td className="py-3 pr-4 font-mono text-[12.5px] tabular">{r.completeThrough ? formatDate(r.completeThrough, lang) : "—"}</td>
+                <td className="py-3 pr-4 font-mono text-[12.5px] tabular">{r.steps}</td>
+                <td className="py-3 pr-4 font-mono text-[12.5px] tabular">{r.findings}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("completeNote")}</p>
+
+      <h2 className="mt-14 text-xl tracking-tight">{t("outside")}</h2>
+      <p className="mt-2 max-w-2xl text-[14px] text-text-secondary">{t("outsideText")}</p>
+
+      <h2 className="mt-14 text-xl tracking-tight">{t("next")}</h2>
+      <p className="mt-2 max-w-2xl text-[14px] text-text-secondary">{t("nextText")}</p>
+      <ol className="mt-4 max-w-3xl divide-y divide-border border-y border-border text-[13.5px]">
+        {queue.map((q, i) => (
+          <li key={q.title} className="flex flex-wrap items-baseline gap-x-4 py-2.5">
+            <span className="w-6 font-mono text-[12px] tabular text-text-tertiary">{i + 1}</span>
+            <span className="w-14 font-medium">{q.short}</span>
+            <span className="flex-1">{q.title}</span>
+            <span className="text-[12.5px] text-text-secondary">{q.fines}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-6 text-[14px]">
+        <Link href="/proveri/np" className="mc-link font-medium">{t("toChecker")}</Link>
+      </p>
+    </Container>
+  );
+}

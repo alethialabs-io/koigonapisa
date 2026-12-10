@@ -309,7 +309,12 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { re
       {r.truncated ? <p className="mt-3 text-[12.5px] text-text-tertiary">{t("truncated")}</p> : null}
       {r.date > r.asOf ? <p className="mt-3 text-[12.5px] text-text-tertiary">{tc("afterAsOf", { date: formatDate(r.asOf, lang) })}</p> : null}
       <p className="mt-4 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-3 text-[13px]">{t("disclaimer")}</p>
-      {acts.length ? <p className="mt-3 text-[12.5px] text-text-tertiary">{t("coverage", { acts: acts.map((a) => a.short).join(", ") })}</p> : null}
+      {acts.length ? (
+        <p className="mt-3 text-[12.5px] text-text-tertiary">
+          {t("coverage", { acts: acts.map((a) => a.short).join(", ") })}{" "}
+          <Link href="/pokritie" className="mc-link print:hidden">{t("coverageLink")}</Link>
+        </p>
+      ) : null}
       <div className="mt-4 flex flex-wrap gap-3 print:hidden">
         <CopyButton text={reportText(r, t, tc, lang, acts)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
         <button

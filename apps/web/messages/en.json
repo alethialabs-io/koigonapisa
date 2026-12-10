@@ -20,7 +20,8 @@
     "theme": "Theme",
     "themeLight": "Light theme",
     "themeDark": "Dark theme",
-    "themeSystem": "System theme"
+    "themeSystem": "System theme",
+    "coverage": "Coverage"
   },
   "demo": {
     "banner": "Demo data — fictional acts",
@@ -400,6 +401,30 @@
     "print": "Print or PDF",
     "coverage": "Coverage: we check only these acts: {acts}. Citations of other acts are marked “outside the corpus” and are not checked.",
     "dataAsOf": "Data as of {date}",
-    "printedFrom": "Prepared with murtvichlenove.bg on {date}"
+    "printedFrom": "Prepared with murtvichlenove.bg on {date}",
+    "coverageLink": "What we check"
+  },
+  "coverage": {
+    "eyebrow": "Coverage",
+    "title": "What we check",
+    "lede": "Checks reach only the acts in the corpus. For each: where the text was rebuilt from, how far it is complete, and how many amendments we applied.",
+    "asOf": "Data as of {date} · {count} acts",
+    "col": {
+      "act": "Act",
+      "source": "Source of the text",
+      "complete": "Complete through",
+      "steps": "Amendments applied",
+      "findings": "Findings"
+    },
+    "fromDv": "The promulgated text in ДВ, {issue}, and every amendment since",
+    "fromSeed": "An official consolidated text ({publisher}) through {issue}, then every amendment from ДВ",
+    "seedCap": "Findings are at most “Probable” until the text is rebuilt from ДВ alone.",
+    "dvIssue": "no. {number}/{year}",
+    "completeNote": "“Complete through” is the date of the last ДВ issue for which we checked that no amendment is missing (from the act's history note). Amendments made later through the transitional provisions of other acts may be missing.",
+    "outside": "Outside the corpus",
+    "outsideText": "A citation of an act not listed is always shown as “outside the corpus”. We do not say it is in order, and we do not say it is defective.",
+    "next": "Next for checking fines",
+    "nextText": "Ordered by how often they appear in penalty decrees (our estimate, not a measurement). Corrections welcome.",
+    "toChecker": "Check a penalty decree"
   }
 }

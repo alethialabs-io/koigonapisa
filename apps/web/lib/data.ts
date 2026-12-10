@@ -10,6 +10,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import type { ConsolidationFile } from "./coverage";
 import { indexTimeline, type KernelIndex, type KernelTimelineFile } from "./legal/kernel-timeline";
 import {
   Act as ActSchema,
@@ -84,6 +85,12 @@ export function getTimelines(act: string): KernelIndex | undefined {
     timelines.set(act, existsSync(file) ? indexTimeline(readJson(file) as KernelTimelineFile) : undefined);
   }
   return timelines.get(act);
+}
+
+/** How an act was rebuilt (`consolidation/<act>.json`): base or seed, completeness, steps. */
+export function getConsolidation(act: string): ConsolidationFile | undefined {
+  const file = path.join(load().dir, "consolidation", `${act}.json`);
+  return existsSync(file) ? (readJson(file) as ConsolidationFile) : undefined;
 }
 
 export function getIndex(): Index {

@@ -141,7 +141,7 @@ export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}
   out.push("## Tiers", "");
   for (const t of TIERS) out.push(`- ${TIER_LABEL[t].en} / ${TIER_LABEL[t].bg}: ${TIER_DEFINITION[t].en}`);
   out.push("", "## Machine interfaces", "");
-  out.push(`- [MCP server (Streamable HTTP)](${SITE_URL}/mcp): tools search, get_act, get_provision, resolve_citation, list_findings, get_finding`);
+  out.push(`- [MCP server (Streamable HTTP)](${SITE_URL}/mcp): tools search, get_act, get_provision, resolve_citation, check_decree, list_findings, get_finding`);
   out.push(`- [JSON index](${SITE_URL}/api/v1/index.json)`, `- [Citation graph](${SITE_URL}/api/v1/graph.json)`, `- [OpenAPI 3.1](${SITE_URL}/api/openapi.json)`);
   out.push(`- [JSON Schema](${SITE_URL}/api/v1/schema.json)`, `- Markdown twin of any page: append \`.md\` (e.g. ${SITE_URL}/akt/${acts[0]?.summary.slug ?? "zpp"}.md)`);
   out.push(`- [Full text for LLMs](${SITE_URL}/llms-full.txt)`);

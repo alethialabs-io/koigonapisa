@@ -284,7 +284,7 @@
       "title": "The data for machine readers",
       "lede": "Most people will meet these findings through an assistant. So the trust boundary travels with the data: an AI quoting us quotes the caveat too.",
       "mcp": "MCP server",
-      "mcpText": "Streamable HTTP, read-only, no auth. Tools: search, get_act, get_provision, resolve_citation, list_findings, get_finding. Every result that contains a finding includes its tier and the trust-boundary sentence.",
+      "mcpText": "Streamable HTTP, read-only, no auth. Tools: search, get_act, get_provision, resolve_citation, check_decree, list_findings, get_finding. Every result that contains a finding includes its tier and the trust-boundary sentence.",
       "llms": "llms.txt",
       "llmsText": "A short description, the tiers, links to every act and the API. The full variant inlines every finding as Markdown.",
       "md": "Markdown twins",
@@ -342,5 +342,56 @@
     "covered": "Acts covered ({count})",
     "error": "The check failed. Please try again.",
     "demo": "Demo data: the acts are fictional."
+  },
+  "decree": {
+    "title": "Check a penalty decree",
+    "lede": "Paste the decree's text. We find every provision it relies on and check whether each was in force on the date of the violation.",
+    "cta": "Check a whole penalty decree",
+    "label": "Decree text",
+    "placeholder": "Paste the text here: „… на 02.02.2024 г. … в нарушение на чл. 6, т. 1 от ЗДвП … на основание чл. 183, ал. 1 …“",
+    "dateLabel": "Date of the violation",
+    "dateHint": "By default we read it from the text.",
+    "privacy": "The text is sent only for the check. We do not record or keep it. You can remove names first.",
+    "submit": "Check the decree",
+    "checking": "Checking…",
+    "error": "The check failed. Please try again.",
+    "empty": "Paste some text.",
+    "badDate": "Invalid date.",
+    "noCitations": "No citations found",
+    "noCitationsDetail": "We found no „чл.“ or „§“ with a number. Check that the text is complete.",
+    "checkedOn": "Checked on {date}",
+    "dateGiven": "the date you gave",
+    "dateFound": "the violation date in the text",
+    "dateToday": "today: we found no violation date in the text, please give one",
+    "decreeDate": "The decree is dated {date}.",
+    "datesFound": "Dates in the text",
+    "useDate": "Check on this date",
+    "dateKind": {
+      "violation": "violation",
+      "decree": "decree",
+      "other": "other"
+    },
+    "summary": "{links, plural, one {# provision} other {# provisions}}: {ok} in force, {defects} defective, {uncovered} outside the corpus, {unresolved} unread",
+    "role": {
+      "violation": "violated",
+      "basis": "basis for the penalty"
+    },
+    "times": "cited {count} times",
+    "later": "On {date} ({when}): {verdict}",
+    "when": {
+      "decree": "the decree date",
+      "today": "today"
+    },
+    "laterNote": "The provision changed after the violation. If the new law is milder, that can matter (чл. 3, ал. 2 ЗАНН).",
+    "uncovered": "Outside the corpus: we cannot say whether it is in order",
+    "noAct": "No act named",
+    "ambiguous": "Several paragraphs with this number",
+    "copy": "Copy the report",
+    "copied": "Copied",
+    "copyFailed": "Failed",
+    "reportTitle": "Citations in a penalty decree: report",
+    "reportFooter": "Source: murtvichlenove.bg. Information, not legal advice.",
+    "disclaimer": "This is information, not legal advice. We only check whether the cited provisions exist and were in force on the date, not whether the violation is proven or the penalty correctly set. For a defence in court, see a lawyer.",
+    "truncated": "The text is longer than 20,000 characters; only the first part was checked."
   }
 }

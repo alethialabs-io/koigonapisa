@@ -1,0 +1,279 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useRef, useState, type FormEvent } from "react";
+import { Link } from "@/i18n/navigation";
+import { formatDate, formatDv, SITE_URL } from "@/lib/format";
+import type { CheckResult, CheckVerdict } from "@/lib/legal/check";
+import type { DecreeCheck, DecreeLink, DecreeResult } from "@/lib/legal/decree";
+import { pathLabel } from "@/lib/legal/path";
+import { checkTrustBoundary, type Lang } from "@/lib/trust";
+import { CopyButton } from "./copy-button";
+import { StateMark, TierMark } from "./marks";
+
+/**
+ * „Провери наказателно постановление“. The text goes to /api/v1/check-decree in a POST body,
+ * never in a URL: a decree carries names and addresses. Nothing is kept in the browser either.
+ */
+export function DecreeBox({ lang, demo }: { lang: Lang; demo: boolean }) {
+  const t = useTranslations("decree");
+  const [text, setText] = useState("");
+  const [date, setDate] = useState("");
+  const [result, setResult] = useState<DecreeResult | undefined>();
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const abort = useRef<AbortController | null>(null);
+
+  async function run(d: string) {
+    abort.current?.abort();
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    setPending(true);
+    try {
+      const res = await fetch("/api/v1/check-decree", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, ...(d ? { date: d } : {}) }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setResult(((await res.json()) as { result: DecreeResult }).result);
+      setFailed(false);
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") setFailed(true);
+    } finally {
+      if (abort.current === ctrl) setPending(false);
+    }
+  }
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    void run(date);
+  }
+
+  function pickDate(d: string) {
+    setDate(d);
+    void run(d);
+  }
+
+  return (
+    <div>
+      <form onSubmit={onSubmit} aria-labelledby="decree-h">
+        <label className="block">
+          <span className="vx-eyebrow">{t("label")}</span>
+          <textarea
+            name="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder={t("placeholder")}
+            rows={10}
+            maxLength={40000}
+            spellCheck={false}
+            autoComplete="off"
+            className="vx-clamp mt-1.5 block w-full resize-y border border-input bg-background p-3 text-[14px] leading-relaxed outline-none focus-visible:border-text-primary"
+          />
+        </label>
+        <p className="mt-1.5 text-[12px] text-text-tertiary">{t("privacy")}</p>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+          <label className="sm:w-52">
+            <span className="vx-eyebrow">{t("dateLabel")}</span>
+            <input
+              name="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              aria-describedby="decree-date-hint"
+              className="vx-clamp mt-1.5 block h-11 w-full border border-input bg-background px-3 font-mono text-[13px] tabular outline-none focus-visible:border-text-primary"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={!text.trim() || pending}
+            className="vx-clamp inline-flex h-11 items-center justify-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+          >
+            {pending ? t("checking") : t("submit")}
+          </button>
+        </div>
+        <p id="decree-date-hint" className="mt-1.5 text-[12px] text-text-tertiary">{t("dateHint")}</p>
+      </form>
+      <div className="mt-6" aria-live="polite" aria-busy={pending}>
+        {failed ? <p className="text-[13px] text-text-secondary" role="alert">{t("error")}</p> : null}
+        {result ? (
+          <div className={pending ? "opacity-60 transition-opacity" : undefined}>
+            <DecreeResultView result={result} lang={lang} demo={demo} onDate={pickDate} />
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function verdictWord(t: ReturnType<typeof useTranslations>, v: CheckVerdict) {
+  return t(`verdict.${v}`);
+}
+
+function linkLabel(l: DecreeLink): string {
+  const r = l.result;
+  if (r.type === "verdict") return r.label;
+  const act = l.citation.actText ? ` от ${l.citation.actText}` : "";
+  return `${pathLabel(l.citation.path)}${act}`;
+}
+
+/** The plain-text report, for pasting into an objection or a letter to a lawyer. */
+function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang): string {
+  const lines = [t("reportTitle"), t("checkedOn", { date: formatDate(r.date, lang) }), ""];
+  for (const l of r.links) {
+    const res = l.result;
+    let line = `• ${linkLabel(l)}: `;
+    if (res.type === "verdict") {
+      line += verdictWord(tc, res.verdict);
+      if (res.source) line += ` (${formatDv(res.source.dv, lang)}${res.source.url ? `, ${res.source.url}` : ""})`;
+      if (res.kernel?.agrees) line += ` [Lean: ${res.kernel.theorem}]`;
+      if (res.finding) line += ` ${SITE_URL}/nahodka/${res.finding.id}`;
+      for (const x of l.later) line += `; ${t("later", { date: formatDate(x.date, lang), when: t(`when.${x.when}`), verdict: verdictWord(tc, x.verdict) })}`;
+    } else if (res.type === "uncovered") line += t("uncovered");
+    else if (res.type === "no-act") line += t("noAct");
+    else if (res.type === "ambiguous") line += t("ambiguous");
+    lines.push(line);
+  }
+  lines.push("", t("disclaimer"), t("reportFooter"));
+  return lines.join("\n");
+}
+
+function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
+  const t = useTranslations("decree");
+  const tc = useTranslations("check");
+  const tt = useTranslations("tier");
+  const r: CheckResult = link.result;
+  const meta = (
+    <span className="font-mono text-[11.5px] text-text-tertiary">
+      {link.citation.role ? t(`role.${link.citation.role}`) : null}
+      {link.citation.role && link.count > 1 ? " · " : null}
+      {link.count > 1 ? t("times", { count: link.count }) : null}
+    </span>
+  );
+  if (r.type !== "verdict") {
+    const note = r.type === "uncovered" ? t("uncovered") : r.type === "no-act" ? t("noAct") : r.type === "ambiguous" ? t("ambiguous") : "";
+    return (
+      <li className="py-4" data-verdict={r.type}>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <StateMark state="signal" label="" />
+          <span className="font-medium">{linkLabel(link)}</span>
+          {meta}
+        </div>
+        <p className="mt-1 text-[13.5px] text-text-secondary">{note}</p>
+        {r.type === "ambiguous" ? (
+          <ul className="mt-1 text-[13px]">
+            {r.candidates.map((c) => (
+              <li key={c.href}>
+                <Link href={c.href} className="mc-link">{c.label}</Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </li>
+    );
+  }
+  const ok = r.verdict === "ok";
+  const tb = checkTrustBoundary(r, lang);
+  return (
+    <li className="py-4" data-verdict={r.verdict}>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <StateMark state={ok ? "ok" : r.finding && r.tier !== "signal" ? "defect" : "signal"} label="" />
+        <Link href={r.href} className="mc-link font-medium">{r.label}</Link>
+        {meta}
+      </div>
+      <p className="mt-1 text-[14px]">{verdictWord(tc, r.verdict)}</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-text-secondary">
+        {r.finding ? <TierMark tier={r.tier} label={tt(r.tier)} /> : null}
+        {r.kernel?.agrees ? (
+          <span>
+            {tc("kernelChecked")}{" "}
+            <code className="font-mono text-[11.5px]" title={`${r.kernel.lemma} · Lean ${r.kernel.lean}`}>{r.kernel.theorem}</code>
+          </span>
+        ) : r.finding ? null : (
+          <span>{tc("uncertified")}</span>
+        )}
+        {r.source ? (
+          <span>
+            {r.source.url ? (
+              <a href={r.source.url} className="mc-link" rel="noopener nofollow">{formatDv(r.source.dv, lang)}</a>
+            ) : (
+              formatDv(r.source.dv, lang)
+            )}
+          </span>
+        ) : null}
+      </div>
+      {link.later.length ? (
+        <div className="mt-2 border-l border-border-strong pl-3 text-[13px]">
+          {link.later.map((x) => (
+            <p key={x.when}>{t("later", { date: formatDate(x.date, lang), when: t(`when.${x.when}`), verdict: verdictWord(tc, x.verdict) })}</p>
+          ))}
+          <p className="mt-1 text-[12.5px] text-text-tertiary">{t("laterNote")}</p>
+        </div>
+      ) : null}
+      <p className="mt-2 text-[12px] text-text-tertiary">{tb.proves}</p>
+    </li>
+  );
+}
+
+export function DecreeResultView({ result, lang, demo, onDate }: { result: DecreeResult; lang: Lang; demo?: boolean; onDate?: (d: string) => void }) {
+  const t = useTranslations("decree");
+  const tc = useTranslations("check");
+  if (result.type === "empty") return <p className="text-[13px] text-text-secondary">{t("empty")}</p>;
+  if (result.type === "bad-date") return <p className="text-[13px] text-text-secondary">{t("badDate")}</p>;
+  if (result.type === "no-citations") {
+    return (
+      <div className="mc-panel p-5" role="status">
+        <p className="text-[16px] font-medium tracking-tight">{t("noCitations")}</p>
+        <p className="mt-2 text-[14px] text-text-secondary">{t("noCitationsDetail")}</p>
+      </div>
+    );
+  }
+  const r = result;
+  const source = r.dateSource === "given" ? t("dateGiven") : r.dateSource === "found" ? t("dateFound") : t("dateToday");
+  return (
+    <article className="mc-panel p-5" aria-labelledby="decree-result-h">
+      <h2 id="decree-result-h" className="text-[17px] font-medium tracking-tight">
+        {t("checkedOn", { date: formatDate(r.date, lang) })}
+      </h2>
+      <p className="mt-1 text-[13px] text-text-secondary">
+        {source}
+        {r.decreeDate ? ` · ${t("decreeDate", { date: formatDate(r.decreeDate, lang) })}` : ""}
+      </p>
+      <p className="mt-3 font-mono text-[12px] tabular text-text-secondary">{t("summary", r.counts)}</p>
+      {r.dates.length > 1 && onDate ? (
+        <details className="mt-3 text-[13px]">
+          <summary className="cursor-pointer text-text-secondary">{t("datesFound")}</summary>
+          <ul className="mt-2 space-y-1.5">
+            {r.dates.map((d, i) => (
+              <li key={`${d.iso}-${i}`} className="flex flex-wrap items-baseline gap-x-3">
+                <span className="font-mono tabular">{formatDate(d.iso, lang)}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t(`dateKind.${d.kind}`)}</span>
+                <span className="text-text-tertiary">…{d.context}…</span>
+                {d.iso !== r.date ? (
+                  <button type="button" className="mc-link" onClick={() => onDate(d.iso)}>{t("useDate")}</button>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+      <ul className="mt-2 divide-y divide-border">
+        {r.links.map((l) => (
+          <LinkRow key={`${l.citation.act ?? l.citation.actText ?? ""}-${JSON.stringify(l.citation.path)}`} link={l} lang={lang} />
+        ))}
+      </ul>
+      {r.truncated ? <p className="mt-3 text-[12.5px] text-text-tertiary">{t("truncated")}</p> : null}
+      {r.date > r.asOf ? <p className="mt-3 text-[12.5px] text-text-tertiary">{tc("afterAsOf", { date: formatDate(r.asOf, lang) })}</p> : null}
+      <p className="mt-4 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-3 text-[13px]">{t("disclaimer")}</p>
+      <div className="mt-4">
+        <CopyButton text={reportText(r, t, tc, lang)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
+      </div>
+      {demo ? <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{tc("demo")}</p> : null}
+    </article>
+  );
+}

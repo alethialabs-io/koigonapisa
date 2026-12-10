@@ -3,7 +3,9 @@
 
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
-import { getActs, getIndex } from "@/lib/data";
+import { getActs, getIndex, getTimelines } from "@/lib/data";
+import { todayInSofia } from "@/lib/legal/check";
+import { checkDecree } from "@/lib/legal/decree";
 import {
   toolGetAct,
   toolGetFinding,
@@ -70,6 +72,24 @@ const handler = createMcpHandler(
         annotations: readOnly,
       },
       async ({ text, date: d }) => result(toolResolveCitation(dataset(), text, d)),
+    );
+    server.registerTool(
+      "check_decree",
+      {
+        title: "Check a penalty decree",
+        description:
+          "Find every provision a Bulgarian penalty decree (наказателно постановление) or similar text cites, and check each on the violation date: in force, repealed, declared unconstitutional, not yet in force, or never existed. The violation date is read from the text unless given. Acts outside the corpus come back as 'uncovered', never as in order. Each verdict names its Lean theorem when one exists. Information, not legal advice.",
+        inputSchema: z.object({
+          text: z.string().min(1).max(20000),
+          date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Violation date, YYYY-MM-DD. Default: read from the text, else today."),
+        }),
+        annotations: readOnly,
+      },
+      async ({ text, date: d }) => {
+        const ds = dataset();
+        const r = checkDecree({ ...ds, timelines: getTimelines }, text, d, todayInSofia());
+        return result(ds.index.demo ? { notice: "DEMO DATA: every act in this dataset is fictional.", demo: true, result: r } : { demo: false, result: r });
+      },
     );
     server.registerTool(
       "list_findings",

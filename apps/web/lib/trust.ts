@@ -90,9 +90,24 @@ export function trustSentence(f: Pick<Finding, "kind" | "tier">, lang: Lang): st
  * is that finding's boundary; otherwise nothing about this input was checked by Lean, and the
  * sentence says so whether the answer is "in order" or a defect.
  */
-export function checkTrustBoundary(check: { verdict: "ok" | DefectKind; finding?: Pick<Finding, "kind" | "tier"> }, lang: Lang): TrustBoundary {
+export function checkTrustBoundary(
+  check: { verdict: "ok" | DefectKind; finding?: Pick<Finding, "kind" | "tier">; kernel?: { theorem: string; agrees: boolean } },
+  lang: Lang,
+): TrustBoundary {
   if (check.finding) return trustBoundary(check.finding.kind, check.finding.tier, lang);
   const ok = check.verdict === "ok";
+  if (check.kernel?.agrees) {
+    const v = check.verdict === "ok" ? (lang === "bg" ? "в сила" : "in force") : VERDICT[check.verdict][lang];
+    return lang === "bg"
+      ? {
+          proves: `Lean доказва: при фактите в корпуса правилото дава „${v}“ за тази разпоредба на тази дата (теорема ${check.kernel.theorem}).`,
+          doesNotProve: "Lean не доказва: че фактите са прочетени вярно от ДВ. Проверете източника.",
+        }
+      : {
+          proves: `Lean proves: given the corpus facts, the rule returns “${v}” for this provision on this day (theorem ${check.kernel.theorem}).`,
+          doesNotProve: "Lean does not prove: that the facts were read correctly from ДВ. Check the source.",
+        };
+  }
   return lang === "bg"
     ? {
         proves: `Lean доказва: нищо за тази заявка. Отговорът е изчислен по същото правило като сертифицираните находки, но без теорема за тази препратка.`,

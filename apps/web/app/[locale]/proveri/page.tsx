@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckBox } from "@/components/check-box";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/marks";
 import { getActs, getIndex, getTimelines } from "@/lib/data";
 import { localePath } from "@/lib/format";
@@ -31,6 +32,7 @@ export default async function CheckPage({ params, searchParams }: { params: Para
   const q = one(sp.q).slice(0, 300);
   const den = one(sp.den);
   const t = await getTranslations("check");
+  const td = await getTranslations("decree");
   const index = getIndex();
   const result = checkCitation({ index, acts: getActs(), timelines: getTimelines }, q, den, todayInSofia());
   return (
@@ -39,6 +41,9 @@ export default async function CheckPage({ params, searchParams }: { params: Para
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
       <div className="mt-8 max-w-3xl">
         <CheckBox lang={lang} demo={index.demo} initialQuery={q} initialDate={den} initialResult={result} headingId="check-h" example={checkExample()} />
+        <p className="mt-6 text-[14px]">
+          <Link href="/proveri/np" className="mc-link font-medium">{td("cta")}</Link>
+        </p>
       </div>
     </Container>
   );

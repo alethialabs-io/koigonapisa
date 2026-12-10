@@ -80,48 +80,79 @@ export function resolveActName(text: string, acts: ActName[]): string | undefine
  * `actText` holding the words.
  */
 export function parseCitation(input: string, acts: ActName[] = []): ParsedCitation | null {
-  let rest = input.replace(/\s+/g, " ").trim();
-  const path: Seg[] = [];
-  for (;;) {
-    rest = rest.replace(/^[\s,]+/, "");
-    let matched = false;
-    for (const { t, re } of SEGMENT_PATTERNS) {
-      const m = re.exec(rest);
-      if (!m) continue;
-      if (t === "letter") {
-        const n = indexOfLetter(m[1]!);
-        if (!n) return null;
-        path.push({ t, n });
-      } else {
-        const seg: Seg = { t, n: Number(m[1]) };
-        if (m[2]) seg.s = indexOfLetter(m[2]);
-        const sup = m[3] ?? (m[4] ? [...m[4]].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("") : undefined);
-        if (sup && Number(sup) > 0) seg.sup = Number(sup);
-        path.push(seg);
-      }
-      rest = rest.slice(m[0].length);
-      matched = true;
-      break;
-    }
-    if (!matched) break;
-  }
-  if (path.length === 0) return null;
+  const lead = parsePathPrefix(input.replace(/\s+/g, " ").trim());
+  if (!lead) return null;
+  const { path } = lead;
+  let rest = lead.rest;
 
   // Optional zone: „от ДР на ЗПП“, „от преходните и заключителните разпоредби на …“
-  const zoneLead = /^(?:от|на)\s+/iu.exec(rest);
-  if (zoneLead) {
-    const after = rest.slice(zoneLead[0].length);
-    for (const { zone, re } of ZONE_PATTERNS) {
-      const m = re.exec(after);
-      if (!m) continue;
-      for (const seg of path) if (seg.t === "sec") seg.zone = zone;
-      rest = after.slice(m[0].length);
-      break;
-    }
+  const zone = parseZone(rest);
+  if (zone) {
+    for (const seg of path) if (seg.t === "sec") seg.zone = zone.zone;
+    rest = zone.rest;
   }
 
   const actText = clean(rest.replace(/^\s*(?:от|на)\s+/iu, ""));
   if (!actText) return { path };
   const act = resolveActName(actText, acts);
   return act ? { act, actText, path } : { actText, path };
+}
+
+/** „от ДР на …“ and the like at the start of `rest`: the zone and what follows it. */
+export function parseZone(rest: string): { zone: Zone; rest: string } | null {
+  const zoneLead = /^\s*(?:от|на)\s+/iu.exec(rest);
+  if (!zoneLead) return null;
+  const after = rest.slice(zoneLead[0].length);
+  for (const { zone, re } of ZONE_PATTERNS) {
+    const m = re.exec(after);
+    if (m) return { zone, rest: after.slice(m[0].length) };
+  }
+  return null;
+}
+
+/** One structural segment (чл./ал./т./б./§) at the very start of `rest`, or null. */
+export function parseSegment(rest: string): { seg: Seg; len: number } | null {
+  for (const { t, re } of SEGMENT_PATTERNS) {
+    const m = re.exec(rest);
+    if (!m) continue;
+    if (t === "letter") {
+      const n = indexOfLetter(m[1]!);
+      return n ? { seg: { t, n }, len: m[0].length } : null;
+    }
+    return { seg: numbered(t, m), len: m[0].length };
+  }
+  return null;
+}
+
+function numbered(t: Seg["t"], m: RegExpExecArray): Seg {
+  const seg: Seg = { t, n: Number(m[1]) };
+  if (m[2]) seg.s = indexOfLetter(m[2]);
+  const sup = m[3] ?? (m[4] ? [...m[4]].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("") : undefined);
+  if (sup && Number(sup) > 0) seg.sup = Number(sup);
+  return seg;
+}
+
+/** A bare number with optional letter suffix (the „2“ in „ал. 1 и 2“), as a segment of type `t`. */
+export function parseBare(t: Seg["t"], rest: string): { seg: Seg; len: number } | null {
+  if (t === "letter") {
+    const m = new RegExp(`^[„"“'«]?(${L})[“"”'»]?(?!${L})`, "iu").exec(rest);
+    const n = m ? indexOfLetter(m[1]!) : 0;
+    return m && n ? { seg: { t, n }, len: m[0].length } : null;
+  }
+  const m = new RegExp(`^${NUM}`, "iu").exec(rest);
+  return m ? { seg: numbered(t, m), len: m[0].length } : null;
+}
+
+/** The structural segments at the start of `input` and the text after them. */
+export function parsePathPrefix(input: string): { path: Seg[]; rest: string } | null {
+  let rest = input;
+  const path: Seg[] = [];
+  for (;;) {
+    const stripped = rest.replace(/^[\s,]+/, "");
+    const hit = parseSegment(stripped);
+    if (!hit) break;
+    path.push(hit.seg);
+    rest = stripped.slice(hit.len);
+  }
+  return path.length ? { path, rest } : null;
 }

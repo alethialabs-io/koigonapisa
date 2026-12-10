@@ -16,6 +16,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const lang = locale as Lang;
   const t = await getTranslations("home");
   const tc = await getTranslations("check");
+  const td = await getTranslations("decree");
   const ta = await getTranslations("acts");
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
@@ -48,6 +49,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div className="mt-5">
               <CheckBox lang={lang} demo={index.demo} headingId="check-h" example={checkExample()} />
             </div>
+            <p className="mt-4 text-[13.5px]">
+              <Link href="/proveri/np" className="mc-link font-medium">{td("cta")}</Link>
+            </p>
           </section>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/aktove" className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">

@@ -14,7 +14,7 @@
  */
 
 import type { Act, DefectKind, DvIssue, Finding, Index, Tier, Unit, Version } from "@murtvi/schema";
-import { parseCitation, type ActName } from "./citation";
+import { parseCitation, type ActName, type ParsedCitation } from "./citation";
 import { pathLabel, pathSlug, samePath, type Seg, type Zone } from "./path";
 import { kernelVerdictAt, type KernelIndex } from "./kernel-timeline";
 import { findingActiveAt, inSpan, isIsoDate, versionAt } from "./timeline";
@@ -105,7 +105,7 @@ export function coveredActs(ds: CheckDataset): CoveredAct[] {
   return ds.acts.map(({ summary: s }) => ({ slug: s.slug, short: s.short, title: s.title, ...(s.titleEn ? { titleEn: s.titleEn } : {}) }));
 }
 
-function actNames(ds: CheckDataset): ActName[] {
+export function actNames(ds: CheckDataset): ActName[] {
   return ds.acts.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title }));
 }
 
@@ -200,6 +200,11 @@ export function checkCitation(ds: CheckDataset, input: string, date: string | un
   if (!isIsoDate(d)) return { type: "bad-date", input: text, date: d };
   const parsed = parseCitation(text, actNames(ds));
   if (!parsed) return { type: "unparsed", input: text };
+  return checkParsed(ds, text, parsed, d);
+}
+
+/** The verdict for an already parsed citation on an ISO day `d`. Shared with the decree check. */
+export function checkParsed(ds: CheckDataset, text: string, parsed: ParsedCitation, d: string): CheckResult {
   const covered = coveredActs(ds);
   if (!parsed.act) {
     if (!parsed.actText) return { type: "no-act", input: text, label: pathLabel(parsed.path), covered };

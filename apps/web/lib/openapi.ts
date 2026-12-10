@@ -86,6 +86,50 @@ export function openApi(siteUrl: string, demo: boolean) {
           },
         },
       },
+      "/api/v1/check-decree": {
+        post: {
+          operationId: "checkDecree",
+          summary: "Check every citation in a penalty decree („Провери наказателно постановление“)",
+          description:
+            "Reads a pasted наказателно постановление (or any text), finds every provision it cites (chains such as „чл. 6, ал. 1 и ал. 2 вр. чл. 183 от …“, „от същия закон“), finds the violation and decree dates, and checks each provision on the violation date with the rule of /api/v1/check. `later` lists a different verdict on the decree date or today. Acts outside the corpus are 'uncovered'. The text is neither logged nor stored; send it in the body, never in a URL.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["text"],
+                  properties: { text: { type: "string", maxLength: 20000 }, date: { type: "string", format: "date", description: "Violation date; default: read from the text" } },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": json(
+              {
+                type: "object",
+                required: ["demo", "result"],
+                properties: {
+                  demo: { type: "boolean" },
+                  result: {
+                    type: "object",
+                    required: ["type"],
+                    properties: {
+                      type: { enum: ["empty", "bad-date", "no-citations", "decree"] },
+                      date: { type: "string", format: "date" },
+                      dateSource: { enum: ["given", "found", "today"] },
+                      links: { type: "array", items: { type: "object", properties: { citation: { type: "object" }, count: { type: "integer" }, result: { type: "object" }, later: { type: "array" } } } },
+                    },
+                  },
+                },
+              },
+              "Decree check",
+            ),
+            "400": { description: "Malformed body" },
+            "413": { description: "Text too long" },
+          },
+        },
+      },
       "/api/v1/graph.json": { get: { operationId: "getGraph", summary: "Citation graph", responses: { "200": json(schema("Graph"), "Graph") } } },
       "/api/v1/schema.json": { get: { operationId: "getSchema", summary: "JSON Schema 2020-12 of the export contract", responses: { "200": { description: "JSON Schema" } } } },
     },

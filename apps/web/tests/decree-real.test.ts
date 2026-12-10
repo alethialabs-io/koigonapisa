@@ -46,8 +46,14 @@ const read = (id: string) => {
   const citations = [...new Set(extractCitations(t, names).map((c) => `${pathLabel(c.path)} | ${c.act ?? c.actText ?? "-"}`))].sort();
   return { citations, date: violationDate(findDates(t)) ?? null };
 };
+/** An expected „path | act as written“: the act becomes its slug when the corpus has it, as the reader reports it. */
+const expectedLabel = (label: string) => {
+  const [p, act] = normaliseDecree(label).split(" | ") as [string, string];
+  const known = extractCitations(`чл. 1 от ${act}`, names)[0]?.act;
+  return `${p} | ${known ?? act}`;
+};
 const want = (id: string) => ({
-  citations: [...new Set(expected[id]!.citations.map(normaliseDecree))].sort(),
+  citations: [...new Set(expected[id]!.citations.map(expectedLabel))].sort(),
   date: expected[id]!.violationDate,
 });
 

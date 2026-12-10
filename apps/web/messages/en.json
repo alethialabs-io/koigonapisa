@@ -426,5 +426,24 @@
     "next": "Next for checking fines",
     "nextText": "Ordered by how often they appear in penalty decrees (our estimate, not a measurement). Corrections welcome.",
     "toChecker": "Check a penalty decree"
+  },
+  "changes": {
+    "eyebrow": "Amendments",
+    "listTitle": "Amendments to {act} in ДВ",
+    "listLede": "Every issue of the State Gazette that changed the {title}. Open an issue to see the change word by word.",
+    "issueTitle": "What {dv} changed in {act}",
+    "source": "ДВ issue",
+    "count": "{count, plural, one {# provision} other {# provisions}}",
+    "from": "from {date}",
+    "legend": "Struck-through text was removed, underlined text was added. Texts are from our consolidation; check them against the ДВ issue.",
+    "kind": {
+      "inserted": "new",
+      "amended": "amended",
+      "repealed": "repealed",
+      "voided": "declared unconstitutional",
+      "other": "changed"
+    },
+    "open": "What changed",
+    "all": "All amendments, word by word"
   }
 }

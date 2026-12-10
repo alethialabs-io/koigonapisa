@@ -5,6 +5,7 @@
 
 import type { Act, Finding, Reference, Unit } from "@murtvi/schema";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { formatDate, formatDv } from "@/lib/format";
 import { findingActiveAt, versionAt, type RefState } from "@/lib/legal/timeline";
 import type { Lang } from "@/lib/trust";
@@ -110,9 +111,11 @@ export function ActFindings({ act, targets, lang }: { act: Pick<Act, "findings" 
 }
 
 /** Amendment timeline strip: every ДВ issue that touched the act, positioned in time. */
-export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "units">; lang: Lang }) {
+export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "units" | "summary">; lang: Lang }) {
   const { day, setDay } = useDay();
   const t = useTranslations("act");
+  const tc = useTranslations("changes");
+  const slug = act.summary.slug;
   const tl = act.timeline;
   if (!tl.length) return null;
   const t0 = Date.parse(tl[0]!.dv.date);
@@ -126,9 +129,12 @@ export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "unit
       .sort()[0] ?? dv.date;
   return (
     <section aria-labelledby="timeline-h">
-      <h2 id="timeline-h" className="text-xl tracking-tight">
-        {t("timeline")}
-      </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="timeline-h" className="text-xl tracking-tight">
+          {t("timeline")}
+        </h2>
+        <Link href={`/akt/${slug}/izmenenia`} className="mc-link text-[13px]">{tc("all")}</Link>
+      </div>
       <div className="relative mt-6 h-10" aria-hidden="true">
         <div className="absolute inset-x-0 top-4 h-px bg-border-strong" />
         {tl.map((e) => (
@@ -151,6 +157,11 @@ export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "unit
                 <span className="block font-mono text-[10.5px] text-text-tertiary">{formatDate(e.dv.date, lang)}</span>
                 <span className="mt-1 block text-text-secondary">{e.change}</span>
               </button>
+              {e.dv.number ? (
+                <Link href={`/akt/${slug}/izmenenia/${e.dv.year}-${e.dv.number}`} className="mc-link mt-1 inline-block text-[12px]">
+                  {tc("open")}
+                </Link>
+              ) : null}
             </li>
           );
         })}

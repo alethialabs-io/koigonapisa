@@ -143,6 +143,9 @@ export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}
   out.push("", "## Machine interfaces", "");
   out.push(`- [MCP server (Streamable HTTP)](${SITE_URL}/mcp): tools search, get_act, get_provision, resolve_citation, check_decree, validate_citations, list_findings, get_finding`);
   out.push(`- [JSON index](${SITE_URL}/api/v1/index.json)`, `- [Citation graph](${SITE_URL}/api/v1/graph.json)`, `- [OpenAPI 3.1](${SITE_URL}/api/openapi.json)`);
+  out.push(`- [Search](${SITE_URL}/api/v1/search?q=срок+за+обжалване): stemmed full text over every version of every provision`);
+  out.push(`- [Check a citation](${SITE_URL}/api/v1/check?q=чл.+78а+от+ГПК&date=2025-01-15) and POST ${SITE_URL}/api/v1/check-decree {"text": "…"} for a whole penalty decree`);
+  out.push(`- Full text of an act on a date: ${SITE_URL}/akt/<act>/tekst?den=YYYY-MM-DD; what one ДВ issue changed: ${SITE_URL}/akt/<act>/izmenenia/<year>-<number>`);
   out.push(`- [JSON Schema](${SITE_URL}/api/v1/schema.json)`, `- Markdown twin of any page: append \`.md\` (e.g. ${SITE_URL}/akt/${acts[0]?.summary.slug ?? "zpp"}.md)`);
   out.push(`- [Full text for LLMs](${SITE_URL}/llms-full.txt)`);
   out.push("", "## Acts", "");

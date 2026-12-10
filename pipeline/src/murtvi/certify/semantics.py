@@ -1,0 +1,114 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""A line-for-line Python mirror of ``kernel/Murtvi/Defects/Check.lean`` and ``Blame.lean``.
+
+The pipeline uses it to *predict* each verdict; the generated Lean theorems then make the
+kernel confirm every prediction independently. If the two ever disagree, ``lake build``
+fails. The mirror is never trusted on its own.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from dataclasses import dataclass
+from typing import Literal
+
+EPOCH = dt.date(1879, 1, 1)
+
+UStatus = Literal["live", "repealed", "voided", "pending"]
+AStatus = Literal["inForce", "repealed", "pending"]
+DefectKind = Literal[
+    "actRepealed", "dangling", "repealed", "voided", "pending", "absent", "misdirected"
+]
+SegKey = tuple[str, int, int, int, str]  # (t, n, s, sup, zone)
+UnitKey = tuple[str, tuple[SegKey, ...]]  # (act slug, path)
+
+
+def day(d: str | dt.date) -> int:
+    """Days since 1879-01-01, matching ``Murtvi.Date.ymd``."""
+    if isinstance(d, str):
+        d = dt.date.fromisoformat(d)
+    return (d - EPOCH).days
+
+
+@dataclass(frozen=True)
+class Span:
+    start: int
+    stop: int | None
+
+    def contains(self, d: int) -> bool:
+        return self.start <= d and (self.stop is None or d < self.stop)
+
+    def endpoints(self) -> list[int]:
+        return [self.start] if self.stop is None else [self.start, self.stop]
+
+
+@dataclass(frozen=True)
+class Rec:
+    unit: UnitKey
+    span: Span
+    status: UStatus
+    lineage: int
+
+
+@dataclass(frozen=True)
+class ActRec:
+    act: str
+    span: Span
+    status: AStatus
+
+
+@dataclass(frozen=True)
+class Ref:
+    id: str
+    src: UnitKey
+    tgt: UnitKey
+    kind: str
+    live: Span
+    intended: int | None
+
+
+@dataclass(frozen=True)
+class Corpus:
+    acts: tuple[ActRec, ...]
+    records: tuple[Rec, ...]
+
+
+Verdict = Literal["inactive", "outOfScope", "ok"] | tuple[Literal["defect"], DefectKind]
+
+
+def check(c: Corpus, r: Ref, d: int) -> Verdict:
+    if not r.live.contains(d):
+        return "inactive"
+    if any(a.act == r.tgt[0] and a.span.contains(d) and a.status == "repealed" for a in c.acts):
+        return ("defect", "actRepealed")
+    if not any(a.act == r.tgt[0] for a in c.acts):
+        return "outOfScope"
+    mine = [v for v in c.records if v.unit == r.tgt]
+    if not mine:
+        return ("defect", "dangling")
+    now = [v for v in mine if v.span.contains(d)]
+    for status in ("repealed", "voided", "pending"):
+        if any(v.status == status for v in now):
+            return ("defect", status)
+    if not now:
+        return ("defect", "absent")
+    if r.intended is not None and not any(v.lineage == r.intended for v in now):
+        return ("defect", "misdirected")
+    return "ok"
+
+
+def breakpoints(c: Corpus, r: Ref) -> list[int]:
+    out = list(r.live.endpoints())
+    for a in c.acts:
+        out += a.span.endpoints()
+    for v in c.records:
+        out += v.span.endpoints()
+    return out
+
+
+def first_break(c: Corpus, r: Ref) -> int | None:
+    cands = [
+        b for b in breakpoints(c, r) if r.live.start <= b and isinstance(check(c, r, b), tuple)
+    ]
+    return min(cands) if cands else None

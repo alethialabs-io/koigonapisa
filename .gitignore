@@ -17,3 +17,5 @@ data/raw/
 .DS_Store
 .env*
 !.env.example
+# Generated Lean corpus (rebuilt by `murtvi certify`)
+kernel/Corpus/

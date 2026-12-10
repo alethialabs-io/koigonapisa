@@ -1,0 +1,126 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Certify: the Python mirror predicts verdicts; the Lean kernel must confirm them."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from murtvi.certify import semantics as sem
+from murtvi.certify.run import CertifyError, certify
+from murtvi.config import repo_root
+
+ART = lambda n, s=0: {"t": "art", "n": n, "s": s}  # noqa: E731
+PARA = lambda n: {"t": "para", "n": n, "s": 0}  # noqa: E731
+
+
+def ref(act: str, path: list[dict[str, Any]], label: str) -> dict[str, Any]:
+    return {"act": act, "path": path, "label": label, "slug": label}
+
+
+def version(frm: str, to: str | None, status: str, lineage: int) -> dict[str, Any]:
+    v: dict[str, Any] = {"span": {"from": frm}, "status": status, "cause": {"type": "seed"},
+                         "lineage": lineage}  # fmt: skip
+    if to:
+        v["span"]["to"] = to
+    return v
+
+
+def unit(path: list[dict[str, Any]], slug: str, versions: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"slug": slug, "path": path, "label": slug, "versions": versions}
+
+
+def finding(fid: str, r: dict[str, Any], kind: str) -> dict[str, Any]:
+    return {"id": fid, "act": r["src"]["act"], "reference": r["id"], "src": r["src"],
+            "tgt": r["tgt"], "kind": kind, "tier": "probable", "asOf": "2026-12-10",
+            "anchors": [], "explanation": {"bg": "-", "en": "-"}}  # fmt: skip
+
+
+def summary(slug: str, short: str) -> dict[str, Any]:
+    return {"slug": slug, "kind": "zakon", "title": slug, "short": short,
+            "promulgated": {"year": 2001, "number": 1, "date": "2001-01-01"},
+            "lastAmended": {"year": 2023, "number": 50, "date": "2023-06-28"},
+            "consolidation": "complete",
+            "health": {"score": 90, "references": 3,
+                       "findings": {"proven": 0, "probable": 3, "signal": 0}}}  # fmt: skip
+
+
+def fictional_export(tmp: Path) -> Path:
+    zpp_ref = {"id": "r-basis", "src": ref("ppzpp", [ART(1)], "чл. 1 ППЗПП"),
+               "tgt": ref("zpp", [ART(7)], "чл. 7 ЗПП"), "kind": "delegation",
+               "quote": "чл. 7", "live": {"from": "2002-01-01"}, "intended": 70}  # fmt: skip
+    renum = {"id": "r-renum", "src": ref("zpp", [ART(20)], "чл. 20 ЗПП"),
+             "tgt": ref("zpp", [ART(9), PARA(3)], "чл. 9, ал. 3 ЗПП"), "kind": "explicit",
+             "quote": "чл. 9, ал. 3", "live": {"from": "2010-01-01"}, "intended": 93}  # fmt: skip
+    phantom = {"id": "r-phantom", "src": ref("zpp", [ART(5)], "чл. 5 ЗПП"),
+               "tgt": ref("zpp", [ART(40)], "чл. 40 ЗПП"), "kind": "explicit",
+               "quote": "чл. 40", "live": {"from": "2001-01-01"}}  # fmt: skip
+    zpp = {"summary": summary("zpp", "ЗПП"), "timeline": [],
+           "units": [unit([ART(7)], "chl-7", [version("2001-01-01", "2020-03-01", "live", 70),
+                                              version("2020-03-01", None, "repealed", 70)]),
+                     unit([ART(9), PARA(3)], "chl-9/al-3",
+                          [version("2001-01-01", "2023-07-01", "live", 93),
+                           version("2023-07-01", None, "live", 94)]),
+                     unit([ART(9), PARA(4)], "chl-9/al-4",
+                          [version("2023-07-01", None, "live", 93)])],
+           "references": [renum, phantom],
+           "findings": [finding("zpp-renum", renum, "misdirected"),
+                        finding("zpp-phantom", phantom, "dangling")]}  # fmt: skip
+    pp = {"summary": summary("ppzpp", "ППЗПП"), "timeline": [],
+          "units": [unit([ART(1)], "chl-1", [version("2002-01-01", None, "live", 900)])],
+          "references": [zpp_ref],
+          "findings": [finding("ppzpp-basis", zpp_ref, "orphan-delegation")]}  # fmt: skip
+    index = {"generatedAt": "2026-12-10T00:00:00Z", "asOf": "2026-12-10", "demo": True,
+             "acts": [zpp["summary"], pp["summary"]],
+             "totals": {"acts": 2, "references": 3, "proven": 0, "probable": 3,
+                        "signal": 0}}  # fmt: skip
+    (tmp / "acts").mkdir(parents=True)
+    (tmp / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    for a in (zpp, pp):
+        p = tmp / "acts" / f"{a['summary']['slug']}.json"  # type: ignore[index]
+        p.write_text(json.dumps(a, ensure_ascii=False), encoding="utf-8")
+    return tmp
+
+
+def test_day_matches_lean_epoch() -> None:
+    assert sem.day("1879-01-01") == 0
+    assert sem.day("2026-12-10") - sem.day("1970-01-01") == 20797  # same as Date.lean
+
+
+def test_mirror_predicts_and_mismatch_is_rejected(tmp_path: Path) -> None:
+    exp = fictional_export(tmp_path / "export")
+    em = certify(exp, tmp_path / "kernel", build=False)
+    assert set(em.proofs) == {"zpp-renum", "zpp-phantom", "ppzpp-basis"}
+    assert (
+        "firstBreak corpus r_zpp_renum = some (ymd 2023 7 1)" in em.proofs["zpp-renum"]["statement"]
+    )
+    assert "orphanDelegation" in em.proofs["ppzpp-basis"]["source"]
+    # Claiming a kind the data does not imply must fail loudly.
+    act = json.loads((exp / "acts" / "zpp.json").read_text(encoding="utf-8"))
+    act["findings"][1]["kind"] = "repealed"
+    (exp / "acts" / "zpp.json").write_text(json.dumps(act, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(CertifyError, match="data implies dangling"):
+        certify(exp, tmp_path / "kernel", build=False)
+
+
+@pytest.mark.skipif(
+    shutil.which("lake") is None and not (Path.home() / ".elan/bin/lake").exists(),
+    reason="Lean toolchain not installed",
+)
+def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
+    exp = fictional_export(tmp_path / "export")
+    kernel = tmp_path / "kernel"
+    src = repo_root() / "kernel"
+    shutil.copytree(src, kernel, ignore=shutil.ignore_patterns("Corpus"), symlinks=True)
+    em = certify(exp, kernel, build=True, write=True)
+    assert len(em.proofs) == 3
+    out = json.loads((exp / "acts" / "zpp.json").read_text(encoding="utf-8"))
+    proof = out["findings"][0]["proof"]
+    assert proof["theorem"] == "Corpus.Zpp.f_zpp_renum"
+    assert set(proof["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
+    assert out["findings"][0]["brokenSince"]["date"] == "2023-07-01"

@@ -228,6 +228,11 @@
             "partial"
           ],
           "description": "verbatim = read from an official text; derived = produced by applying amendments; partial = an amendment step could not be parsed."
+        },
+        "lineage": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Content identity across renumbering, assigned by consolidation. Renumbering moves the lineage to the new path."
         }
       }
     },
@@ -352,6 +357,11 @@
         "live": {
           "$ref": "#/$defs/Interval",
           "description": "When the citing text is in force."
+        },
+        "intended": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lineage of the target unit when the citing words were enacted (what the legislator meant). Enables the 'misdirected' check."
         }
       }
     },

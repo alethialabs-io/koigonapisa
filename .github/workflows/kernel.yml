@@ -4,9 +4,9 @@ name: kernel
 on:
   push:
     branches: [main]
-    paths: ["kernel/**", ".github/workflows/kernel.yml"]
+    paths: ["kernel/**", "pipeline/src/murtvi/certify/**", ".github/workflows/kernel.yml"]
   pull_request:
-    paths: ["kernel/**", ".github/workflows/kernel.yml"]
+    paths: ["kernel/**", "pipeline/src/murtvi/certify/**", ".github/workflows/kernel.yml"]
 permissions:
   contents: read
 jobs:
@@ -31,3 +31,7 @@ jobs:
         run: lake build
       - name: Proof guards (no sorry/admit/native_decide; standard axioms only)
         run: ./scripts/guards.sh
+      - uses: astral-sh/setup-uv@v5
+      - name: Certify round-trip (pipeline predicts, kernel confirms)
+        working-directory: pipeline
+        run: uv run pytest -q tests/test_certify.py

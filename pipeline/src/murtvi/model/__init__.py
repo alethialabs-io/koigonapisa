@@ -108,6 +108,7 @@ class Version(_Model):
     text: str | None = None
     textSha256: Sha256 | None = None  # noqa: N815
     consolidation: Literal["verbatim", "derived", "partial"] | None = None
+    lineage: int | None = Field(default=None, ge=0)
 
 
 class Unit(_Model):
@@ -138,6 +139,7 @@ class Reference(_Model):
     start: int | None = None
     end: int | None = None
     live: Interval
+    intended: int | None = Field(default=None, ge=0)
 
 
 class Proof(_Model):

@@ -18,6 +18,7 @@ from typing import Annotated, Any
 import typer
 
 from murtvi import config
+from murtvi.certify.run import CertifyError, certify
 from murtvi.model import DvIssue, Interval, dump
 from murtvi.parse.amending import classify_act, extract_in_force
 from murtvi.parse.normalize import normalize_text
@@ -231,6 +232,26 @@ def refs_cmd(
     matches = extract_refs(text, act=act, src=(), registry=registry)
     for r in to_references(matches, act=act, src=(), live=live, registry=registry):
         sys.stdout.write(json.dumps(dump(r), ensure_ascii=False) + "\n")
+
+
+@app.command("certify")
+def certify_cmd(
+    export: Annotated[Path, typer.Argument(help="Export dir with index.json and acts/*.json.")],
+    kernel: Annotated[
+        Path | None, typer.Option(help="Lean kernel (Lake package); default <repo>/kernel.")
+    ] = None,
+    build: Annotated[bool, typer.Option(help="Run `lake build` on the generated modules.")] = True,
+    write: Annotated[bool, typer.Option(help="Write proof metadata back into the export.")] = False,
+) -> None:
+    """Emit Lean facts + one theorem per finding, have the kernel check them, annotate."""
+    try:
+        em = certify(export, kernel or config.repo_root() / "kernel", build=build, write=write)
+    except CertifyError as e:
+        typer.echo(f"certify: {e}", err=True)
+        raise typer.Exit(1) from e
+    n = len(em.proofs)
+    typer.echo(f"certify: {n} findings {'kernel-checked' if build else 'emitted'}"
+               f" across {len(em.files) - 1} act modules")  # fmt: skip
 
 
 if __name__ == "__main__":  # pragma: no cover

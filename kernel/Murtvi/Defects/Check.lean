@@ -33,12 +33,20 @@ def unitHas (c : Corpus) (r : Reference) (d : Nat) (s : UStatus) : Bool :=
 def exists_ (c : Corpus) (r : Reference) (d : Nat) : Bool :=
   c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d
 
+def meant (c : Corpus) (r : Reference) (d : Nat) (l : Nat) : Bool :=
+  c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d && decide (v.lineage = l)
+
+def intendedOk (c : Corpus) (r : Reference) (d : Nat) : Bool :=
+  match r.intended with
+  | none => true
+  | some l => meant c r d l
+
 end Check
 
 open Check in
 /-- Judge reference `r` on day `d`. When several defects hold at once, the most
 fundamental is reported: act repealed › never existed › repealed › voided › pending ›
-absent. Completeness (`check_complete`) guarantees no defect is ever reported as `ok`. -/
+absent › misdirected. Completeness (`check_complete`) guarantees no defect is ever reported as `ok`. -/
 def check (c : Corpus) (r : Reference) (d : Nat) : Verdict :=
   if r.live.contains d = false then .inactive
   else if actHas c r d .repealed then .defect .actRepealed
@@ -48,6 +56,7 @@ def check (c : Corpus) (r : Reference) (d : Nat) : Verdict :=
   else if unitHas c r d .voided then .defect .voided
   else if unitHas c r d .pending then .defect .pending
   else if exists_ c r d = false then .defect .absent
+  else if intendedOk c r d = false then .defect .misdirected
   else .ok
 
 end Murtvi

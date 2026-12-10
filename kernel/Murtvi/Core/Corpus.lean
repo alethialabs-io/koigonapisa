@@ -22,9 +22,13 @@ inductive UStatus where
 /-- One period of a unit's life with a single status. A unit has a record for every
 period of its existence; a day covered by no record is a day the unit did not exist. -/
 structure Record where
-  unit   : UnitId
-  span   : Interval
-  status : UStatus
+  unit    : UnitId
+  span    : Interval
+  status  : UStatus
+  /-- Content identity assigned by the consolidation engine. Amendments that rewrite a
+  unit's text keep its lineage; renumbering („досегашната ал. 3 става ал. 4“) moves the
+  lineage to the new path, and the old path gets the lineage of whatever takes its place. -/
+  lineage : Nat
   deriving DecidableEq, Repr
 
 inductive AStatus where
@@ -56,6 +60,9 @@ structure Reference where
   tgt  : UnitId
   kind : RefKind
   live : Interval
+  /-- Lineage of the unit at `tgt` when the citing words were enacted, if known: what
+  the legislator meant. `none` disables the renumbering check for this reference. -/
+  intended : Option Nat
   deriving DecidableEq, Repr
 
 structure Corpus where

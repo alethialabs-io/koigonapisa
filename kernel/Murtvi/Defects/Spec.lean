@@ -19,6 +19,7 @@ inductive DefectKind where
   | voided       -- the cited unit was declared unconstitutional
   | pending      -- the cited unit is promulgated but not yet in force
   | absent       -- the cited unit exists at other times, but not on this day
+  | misdirected  -- the path resolves, but to different content than the legislator cited
   deriving DecidableEq, Repr
 
 /-- The cited act is covered by the corpus (we never call a unit of an unknown act
@@ -54,6 +55,11 @@ inductive Defect (c : Corpus) (r : Reference) (d : Nat) : DefectKind → Prop wh
       (∃ v ∈ c.records, v.unit = r.tgt) →
       (∀ v ∈ c.records, v.unit = r.tgt → v.span.contains d = false) →
       Defect c r d .absent
+  | misdirected (l : Nat) :
+      r.live.contains d = true → r.intended = some l →
+      (∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true) →
+      (∀ v ∈ c.records, v.unit = r.tgt → v.span.contains d = true → v.lineage ≠ l) →
+      Defect c r d .misdirected
 
 /-- Finding kinds shown to readers. A defective *delegation* reference means the secondary
 act has lost its statutory basis: an orphaned regulation. -/

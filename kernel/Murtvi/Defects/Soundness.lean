@@ -75,13 +75,31 @@ theorem check_sound {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
       simp only [exists_, List.any_eq_false, Bool.and_eq_true, decide_eq_true_eq,
         not_and] at hE
       simpa using hE v hv heq
+  next hEx =>
+  split at h
+  next hI =>
+    injection h with h; subst h
+    cases hin : r.intended with
+    | none => simp [intendedOk, hin] at hI
+    | some l =>
+      simp only [intendedOk, hin] at hI
+      refine .misdirected l hl hin ?_ ?_
+      · simp only [exists_, Bool.not_eq_false, List.any_eq_true, Bool.and_eq_true,
+          decide_eq_true_eq] at hEx
+        exact hEx
+      · intro v hv h1 h2
+        simp only [meant, List.any_eq_false, Bool.and_eq_true, decide_eq_true_eq,
+          not_and] at hI
+        exact hI v hv ⟨h1, h2⟩
   · cases h
 
 /-- What an `ok` verdict means, positively: the citing text is in force, and on that day
 the cited unit has a record that is in force. -/
 theorem check_ok {c : Corpus} {r : Reference} {d : Nat} (h : check c r d = .ok) :
     r.live.contains d = true ∧
-    ∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true ∧ v.status = .live := by
+    (∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true ∧ v.status = .live) ∧
+    (∀ l, r.intended = some l →
+      ∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true ∧ v.lineage = l) := by
   unfold check at h
   split at h; · cases h
   next hlive =>
@@ -97,17 +115,25 @@ theorem check_ok {c : Corpus} {r : Reference} {d : Nat} (h : check c r d = .ok) 
   next hP =>
   split at h; · cases h
   next hE =>
-  simp only [exists_, Bool.not_eq_false, List.any_eq_true, Bool.and_eq_true,
-    decide_eq_true_eq] at hE
-  obtain ⟨v, hv, h1, h2⟩ := hE
-  refine ⟨v, hv, h1, h2, ?_⟩
-  simp only [unitHas, Bool.not_eq_true, List.any_eq_false, Bool.and_eq_true,
-    decide_eq_true_eq, not_and] at hR hV hP
-  cases hs : v.status
-  · rfl
-  · exact absurd hs (hR v hv ⟨h1, h2⟩)
-  · exact absurd hs (hV v hv ⟨h1, h2⟩)
-  · exact absurd hs (hP v hv ⟨h1, h2⟩)
+  split at h; · cases h
+  next hI =>
+  refine ⟨?_, ?_⟩
+  · simp only [exists_, Bool.not_eq_false, List.any_eq_true, Bool.and_eq_true,
+      decide_eq_true_eq] at hE
+    obtain ⟨v, hv, h1, h2⟩ := hE
+    refine ⟨v, hv, h1, h2, ?_⟩
+    simp only [unitHas, Bool.not_eq_true, List.any_eq_false, Bool.and_eq_true,
+      decide_eq_true_eq, not_and] at hR hV hP
+    cases hs : v.status
+    · rfl
+    · exact absurd hs (hR v hv ⟨h1, h2⟩)
+    · exact absurd hs (hV v hv ⟨h1, h2⟩)
+    · exact absurd hs (hP v hv ⟨h1, h2⟩)
+  · intro l hin
+    simp only [intendedOk, hin, Bool.not_eq_false, meant, List.any_eq_true,
+      Bool.and_eq_true, decide_eq_true_eq] at hI
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hI
+    exact ⟨v, hv, h1, h2, h3⟩
 
 /-- **Completeness.** On a well-formed corpus, whenever the specification says a reference
 is defective, `check` reports a defect (possibly a more fundamental one). -/
@@ -126,6 +152,9 @@ theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
     | absent _ hex =>
       obtain ⟨v, hv, h1⟩ := hex
       exact h1 ▸ hwf v hv
+    | misdirected _ _ _ hex =>
+      obtain ⟨v, hv, h1, _⟩ := hex
+      exact h1 ▸ hwf v hv
   cases hc : check c r d with
   | defect k' => exact ⟨k', rfl⟩
   | inactive =>
@@ -136,7 +165,7 @@ theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
     repeat (first | split at hc | skip) <;> simp_all
   | ok =>
     exfalso
-    obtain ⟨_, v, hv, h1, h2, h3⟩ := check_ok hc
+    obtain ⟨_, ⟨v, hv, h1, h2, h3⟩, hint⟩ := check_ok hc
     cases hD with
     | actRepealed a _ ha ha1 ha2 ha3 =>
       unfold check at hc
@@ -167,6 +196,9 @@ theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
       simp [hlive, this] at hc
       repeat (first | split at hc | skip) <;> simp_all
     | absent _ _ hall => simp [hall v hv h1] at h2
+    | misdirected l _ hin _ hall =>
+      obtain ⟨w, hw, hw1, hw2, hw3⟩ := hint l hin
+      exact hall w hw hw1 hw2 hw3
 
 /-- No reference is both `ok` and defective (on a well-formed corpus). -/
 theorem ok_iff_no_defect {c : Corpus} {r : Reference} {d : Nat} (hwf : c.WF)

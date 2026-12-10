@@ -51,7 +51,11 @@ theorem check_stable (c : Corpus) (r : Reference) {d₁ d₂ : Nat} (hle : d₁ 
     any_congr_mem fun v hmem => by rw [hv v hmem]
   have e3 : exists_ c r d₁ = exists_ c r d₂ :=
     any_congr_mem fun v hmem => by rw [hv v hmem]
-  simp only [check, hr, e1, e2, e3]
+  have e4 : intendedOk c r d₁ = intendedOk c r d₂ := by
+    unfold intendedOk; split
+    · rfl
+    · exact any_congr_mem fun v hmem => by rw [hv v hmem]
+  simp only [check, hr, e1, e2, e3, e4]
 
 /-! ### Minimum and maximum of a list of days, with their specifications -/
 

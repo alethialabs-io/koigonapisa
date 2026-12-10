@@ -403,7 +403,10 @@
     "coverage": "Coverage: we check only these acts: {acts}. Citations of other acts are marked “outside the corpus” and are not checked.",
     "dataAsOf": "Data as of {date}",
     "printedFrom": "Prepared with murtvichlenove.bg on {date}",
-    "coverageLink": "What we check"
+    "coverageLink": "What we check",
+    "homeTitle": "Got a penalty decree?",
+    "homeText": "Paste its text. We check every provision it relies on, on the date of the violation: does it exist, was it in force, was it repealed or declared unconstitutional. The text never leaves your browser.",
+    "homeCta": "Check a decree"
   },
   "coverage": {
     "eyebrow": "Coverage",

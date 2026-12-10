@@ -64,6 +64,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Container>
       </section>
 
+      <section aria-labelledby="np-h" className="border-b border-border">
+        <Container className="grid gap-6 py-12 md:grid-cols-[3fr_2fr] md:items-center">
+          <div>
+            <h2 id="np-h" className="text-2xl tracking-tight">{td("homeTitle")}</h2>
+            <p className="mt-3 max-w-2xl text-[15px] text-text-secondary">{td("homeText")}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 md:justify-end">
+            <Link href="/proveri/np" className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+              {td("homeCta")}
+            </Link>
+            <Link href="/pokritie" className="mc-link text-[13px]">{td("coverageLink")}</Link>
+          </div>
+        </Container>
+      </section>
+
       <Container className="grid gap-14 py-16 lg:grid-cols-[3fr_2fr]">
         <section aria-labelledby="lb-h">
           <div className="flex items-baseline justify-between">
@@ -74,10 +89,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <thead>
               <tr className="border-b border-border text-left">
                 <th scope="col" className="vx-eyebrow py-2 font-medium">{ta("act")}</th>
-                <th scope="col" className="vx-eyebrow py-2 text-right font-medium" title={ta("healthLabel")}>{ta("health")}</th>
-                <th scope="col" className="vx-eyebrow py-2 text-right font-medium">{tt("proven")}</th>
-                <th scope="col" className="vx-eyebrow py-2 text-right font-medium">{tt("probable")}</th>
-                <th scope="col" className="vx-eyebrow py-2 text-right font-medium">{tt("signal")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium" title={ta("healthLabel")}>{ta("health")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("proven")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("probable")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("signal")}</th>
               </tr>
             </thead>
             <tbody>
@@ -89,10 +104,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       <span className="text-text-secondary">{lang === "en" ? (a.titleEn ?? a.title) : a.title}</span>
                     </Link>
                   </td>
-                  <td className="py-2.5 text-right font-mono tabular">{a.health.score}</td>
-                  <td className="py-2.5 text-right font-mono tabular">{a.health.findings.proven}</td>
-                  <td className="py-2.5 text-right font-mono tabular">{a.health.findings.probable}</td>
-                  <td className="py-2.5 text-right font-mono tabular">{a.health.findings.signal}</td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.score}</td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.findings.proven}</td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.findings.probable}</td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.findings.signal}</td>
                 </tr>
               ))}
             </tbody>

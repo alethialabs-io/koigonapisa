@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:29:29Z",
+  "generatedAt": "2026-12-10T22:43:06Z",
   "asOf": "2026-12-10",
   "demo": false,
   "acts": [
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 2139,
+        "references": 2143,
         "findings": {
           "proven": 0,
           "probable": 5,
@@ -79,7 +79,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 1154,
+        "references": 1160,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -115,6 +115,35 @@
       }
     },
     {
+      "slug": "zdvp",
+      "kind": "zakon",
+      "title": "Закон за движението по пътищата",
+      "short": "ЗДвП",
+      "promulgated": {
+        "year": 1999,
+        "number": 20,
+        "date": "1999-03-05",
+        "idObj": 4650
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 55,
+        "date": "2026-06-16",
+        "idObj": 12562
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.9,
+        "references": 1169,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
+          "signal": 0
+        }
+      }
+    },
+    {
       "slug": "zop",
       "kind": "zakon",
       "title": "Закон за обществените поръчки",
@@ -135,7 +164,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1831,
+        "references": 1832,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -174,10 +203,10 @@
     }
   ],
   "totals": {
-    "acts": 6,
-    "references": 6415,
+    "acts": 7,
+    "references": 7595,
     "proven": 0,
-    "probable": 19,
+    "probable": 22,
     "signal": 0
   }
 }

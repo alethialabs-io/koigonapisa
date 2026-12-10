@@ -77,7 +77,23 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     stack: list[Instruction] = []  # sec, item, letter, subletter
     zone: Zone | None = None
     depth = 0
+    bare = False  # an article set as new text without its opening quote (ДВ бр. 43/2002)
     for i, line in enumerate(lines):
+        if bare:
+            if _SEC_RE.match(line) or _CLOSING_RE.match(line) or parse_zone(line) is not None:
+                bare = False
+            else:
+                stack[-1].payload.append(line)
+                continue
+        if (
+            stack
+            and not stack[-1].payload
+            and _ART_RE.match(line)
+            and re.search(r"(?:изменя\s+така|създава\s+(?:нов\s+)?чл\.\s*\S+):$", stack[-1].text)
+        ):
+            stack[-1].payload.append(line)
+            bare = True
+            continue
         if depth > 0:
             if _CLOSING_RE.match(line) or _INSTRUCTION_RE.match(line):
                 depth = 0  # the source dropped a closing quote
@@ -171,6 +187,11 @@ def act_genitive(title: str) -> str:
     return title
 
 
+_IN_THE_ACT_RE = re.compile(
+    r"^(?:Навсякъде|В\s+останалите\s+(?:текстове|разпоредби))\s+(?:в|на)\s+(?:закона|кодекса)\b"
+)
+
+
 def ops_for_act(
     tops: list[Instruction], *, own: bool, target_title: str, target_genitive: str | None = None
 ) -> tuple[list[Located], list[Located]]:
@@ -198,8 +219,16 @@ def ops_for_act(
                 if o.act is None:
                     in_force.append(Located(o, ins, top))
                 continue
-            targets_us = (o.act is None and own and ins.zone is None) or (
-                o.act is not None and _norm_name(o.act) == want
+            targets_us = (
+                (o.act is None and own and ins.zone is None)
+                or (o.act is not None and _norm_name(o.act) == want)
+                # "Навсякъде в закона думите …" in the ЗИД's own ДР (ДВ бр. 51/2007, § 63)
+                or (
+                    o.act is None
+                    and own
+                    and o.everywhere
+                    and _IN_THE_ACT_RE.match(text) is not None
+                )
             )
             if targets_us:
                 mine.append(Located(o, ins, top))

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -200,3 +201,62 @@ def test_en_label() -> None:
     assert (
         en_label(parse_slug("zr/par-9"), "ЗЗЛПСПОИН") == "§ 9 of the Final Provisions of ЗЗЛПСПОИН"
     )
+
+
+def test_article_cascade_across_sections(registry: Registry) -> None:
+    # ДВ бр. 51/2007, §§ 33 – 35 (ЗДвП): the new чл. 3а is created before the old чл. 3а
+    # and чл. 3б move on; one cascade across three §§
+    base = [*BASE[:7], "Чл. 3а. Старо а.", "Чл. 3б. Старо б.", *BASE[7:]]
+    zid = [
+        *ZID[:3],
+        "§ 1. Създава се нов чл. 3а:",
+        "„Чл. 3а. Ново.“",
+        "§ 2. Досегашният чл. 3а става чл. 3б.",
+        "§ 3. Досегашният чл. 3б става чл. 3в и в него думите „Старо б“ се заменят с „Б“.",
+        *ZID[-3:],
+    ]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid)],
+    )
+    assert all(s.ok for _, s in c.history.steps)
+    final = c.history.final
+    assert final is not None
+    assert [final.nodes[k].text for k in ("chl-3a", "chl-3b", "chl-3v")] == [
+        "Ново.",
+        "Старо а.",
+        "Б.",
+    ]
+
+
+def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:
+    # КС Решение № 3/2026 (ДВ бр. 23/2026) voids § 45, т. 3 of the ЗИД на ЗДвП (бр. 64/2025),
+    # which created чл. 147, ал. 9а before it entered into force
+    zid = [*ZID[:3], "§ 1. Създава се чл. 4:", "„Чл. 4. Ново.“", *ZID[-3:]]
+    ruling = [
+        "РЕШЕНИЕ № 1",
+        "РЕШИ:",
+        "Обявява за противоконституционна разпоредбата на § 1 от Закона за изменение и "
+        "допълнение на Закона за примерните препратки (ДВ, бр. 50 от 2023 г.).",
+        "Председател: А",
+    ]
+    ks = replace(src("ks-2023-55", 55, "2023-06-25", "Решение № 1"), ks=True)
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), BASE),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid), (ks, ruling)],
+    )
+    v = c.history.versions["chl-4"]
+    assert [(r.start, r.stop, r.status) for r in v] == [
+        ("2023-06-20", "2023-07-01", "pending"),
+        ("2023-07-01", None, "voided"),
+    ]

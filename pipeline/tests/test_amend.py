@@ -360,3 +360,13 @@ def test_unknown_text_marks_partial_and_changes_nothing(needle: str) -> None:
     assert not s.ok
     assert {k: (v.text, v.lineage) for k, v in st_.nodes.items()} == before
     assert st_.nodes[path_slug(target)].consolidation == "partial"
+
+
+def test_payload_section_with_first_paragraph() -> None:
+    # ДВ бр. 18/2021, § 1: "§ 12б. (1) …" opens ал. 1 of the new §
+    nodes = parse_payload(["„§ 12б. (1) Първо.", "(2) Второ по ал. 1.“"], ())
+    assert [(path_slug(n.path), n.text) for n in nodes] == [
+        ("par-12b", ""),
+        ("par-12b/al-1", "Първо."),
+        ("par-12b/al-2", "Второ по ал. 1."),
+    ]

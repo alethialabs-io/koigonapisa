@@ -28,7 +28,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from murtvi.legal.paths import RANK, Target, format_path, parse_citation, path_slug
-from murtvi.model import Interval, Path, Reference, ReferenceKind, UnitRef
+from murtvi.model import Interval, Path, Reference, ReferenceKind, Segment, UnitRef
 from murtvi.refs.registry import Registry
 
 UNRESOLVED = "unresolved"
@@ -52,7 +52,11 @@ _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление)"
     r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?)?"
-    r"(?:\s+(?:№|за|на|относно)[^,;.()]*)?|[А-Я]{2,}[а-я]?[А-Я]+(?![\w-])"
+    # the name stops before "или"/"се" and before the word that leads into the next
+    # citation ("… от Закона за пътищата или на наредбата по чл. 139, ал. 3")
+    r"(?:\s+(?:№|(?:за|на|относно)(?=\s))"
+    r"(?:(?!\s+(?:или|се|не|както)\s)(?!\s+\w+\s+(?:чл\.|ал\.|т\.|§|член\s))[^,;.()])*)?"
+    r"|[А-Я]{2,}[а-я]?[А-Я]+(?![\w-])"
     # "на FATCA споразумението", "от Многостранното споразумение", "от спогодбата"
     r"|(?:[A-ZА-Я][\w-]*\s+){0,2}(?:споразумени|спогодба|спогодбата|конвенция|договора|"
     r"регламента|директивата|протокола)\w*)"
@@ -65,7 +69,12 @@ _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|�
 _FORMER_ACT_RE = re.compile(
     r"(?:отменения|отменената|отмененото|отменените|досегашния|предишния)\s+[А-Я][^,;.()]*"
 )
-_BEFORE_ACT_RE = re.compile(r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:\s*„[а-я]{1,2}“)*")
+_BEFORE_ACT_RE = re.compile(
+    r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:,?\s*подбуква\s*„\w{1,4}“)?(?:\s*„[а-я]{1,2}“)*"
+)
+#: "при условията на чл. IV, буква „а“ от него": "от него" names an act cited before in
+#: words, never the citing act.
+_ANAPHOR_RE = re.compile(r"\s*,?\s*от\s+(?:него|нея|тях)\b")
 _EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
 #: A designator our paths cannot hold: a double letter ("буква „гг“"). The citation is
@@ -184,6 +193,8 @@ def extract_refs(
     out: list[RefMatch] = []
     prev_same: Path | None = None
     last_other: tuple[str, str | None] | None = None
+    #: the article last cited from another act, with that act
+    last_other_art: tuple[Segment, str, str | None] | None = None
     covered: list[tuple[int, int]] = []
     pos = 0
     while (k := _KW_START.search(text, pos)) is not None:
@@ -218,6 +229,10 @@ def extract_refs(
         target_act, act_text, is_self = act, None, False
         if tail is not None:
             target_act, act_text, end, is_self = tail
+        elif (man := _ANAPHOR_RE.match(text, end)) is not None:
+            target_act, act_text = UNRESOLVED, man.group(0).strip(" ,")
+            end = man.end()
+            tail = (target_act, act_text, end, False)
         elif (msa := _SAME_ACT_RE.match(text, end)) is not None:
             # "… от същия регламент": the act cited just before, or, when that act was
             # named without a citation ("Регламент (ЕС) 2016/679 …"), an act not ours
@@ -258,8 +273,22 @@ def extract_refs(
             # 307д" (ГПК, § 61): units of the act being repealed, which this act never had
             target_act, act_text = UNRESOLVED, "отменен акт"
             tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and last_other_art is not None
+            and cm.targets[0].start[0] == last_other_art[0]
+            and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+        ):
+            # "… по чл. 574, ал. 11 от Кодекса за застраховането. … по реда на чл. 574,
+            # ал. 6" (ЗДвП, чл. 143, ал. 10): the article just cited from another act,
+            # which this act does not have
+            target_act, act_text = last_other_art[1], last_other_art[2]
+            tail = (target_act, act_text, end, False)
         if target_act != act:
             last_other = (target_act, act_text)
+            if cm.targets[0].start and cm.targets[0].start[0].t == "art":
+                last_other_art = (cm.targets[0].start[0], target_act, act_text)
         before = text[: k.start()]
         start = k.start()
         if mp := _PREP_RE.search(before):

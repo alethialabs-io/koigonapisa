@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 1831,
+      "references": 1832,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -249206,13 +249206,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 13, ал. 1 от Закона за трудовата миграция и трудовата мобилност или аналогични задължения",
+        "label": "чл. 13, ал. 1 от Закона за трудовата миграция и трудовата мобилност",
         "slug": "chl-13/al-1"
       },
       "kind": "explicit",
-      "quote": "чл. 13, ал. 1 от Закона за трудовата миграция и трудовата мобилност или аналогични задължения",
+      "quote": "чл. 13, ал. 1 от Закона за трудовата миграция и трудовата мобилност",
       "start": 229,
-      "end": 322,
+      "end": 296,
       "live": {
         "from": "2018-05-23"
       }
@@ -331150,13 +331150,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 2, ал. 3 от Закона за предотвратяване и установяване на конфликт на интереси и за който би могло да се приеме",
+        "label": "чл. 2, ал. 3 от Закона за предотвратяване и установяване на конфликт на интереси и за който би могло да",
         "slug": "chl-2/al-3"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 2, ал. 3 от Закона за предотвратяване и установяване на конфликт на интереси и за който би могло да се приеме",
+      "quote": "по смисъла на чл. 2, ал. 3 от Закона за предотвратяване и установяване на конфликт на интереси и за който би могло да",
       "start": 276,
-      "end": 403,
+      "end": 393,
       "live": {
         "from": "2016-04-15",
         "to": "2018-01-23"
@@ -331194,13 +331194,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 54 от Закона за противодействие на корупцията и за отнемане на незаконно придобитото имущество и за който би могло да се приеме",
+        "label": "чл. 54 от Закона за противодействие на корупцията и за отнемане на незаконно придобитото имущество и за който би могло да",
         "slug": "chl-54"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 54 от Закона за противодействие на корупцията и за отнемане на незаконно придобитото имущество и за който би могло да се приеме",
+      "quote": "по смисъла на чл. 54 от Закона за противодействие на корупцията и за отнемане на незаконно придобитото имущество и за който би могло да",
       "start": 276,
-      "end": 421,
+      "end": 411,
       "live": {
         "from": "2018-01-23",
         "to": "2023-10-06"
@@ -331238,13 +331238,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 72 от Закона за противодействие на корупцията и за който би могло да се приеме",
+        "label": "чл. 72 от Закона за противодействие на корупцията и за който би могло да",
         "slug": "chl-72"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 72 от Закона за противодействие на корупцията и за който би могло да се приеме",
+      "quote": "по смисъла на чл. 72 от Закона за противодействие на корупцията и за който би могло да",
       "start": 276,
-      "end": 372,
+      "end": 362,
       "live": {
         "from": "2023-10-06",
         "to": "2026-02-14"
@@ -331282,13 +331282,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 98 от Закона за Сметната палата и за който би могло да се приеме",
+        "label": "чл. 98 от Закона за Сметната палата и за който би могло да",
         "slug": "chl-98"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 98 от Закона за Сметната палата и за който би могло да се приеме",
+      "quote": "по смисъла на чл. 98 от Закона за Сметната палата и за който би могло да",
       "start": 276,
-      "end": 358,
+      "end": 348,
       "live": {
         "from": "2026-02-14",
         "to": "2026-06-05"
@@ -331511,13 +331511,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 2, ал. 3 от Закона за радиото и телевизията или радиопредаване по чл",
+        "label": "чл. 2, ал. 3 от Закона за радиото и телевизията",
         "slug": "chl-2/al-3"
       },
       "kind": "explicit",
-      "quote": "по чл. 2, ал. 3 от Закона за радиото и телевизията или радиопредаване по чл",
+      "quote": "по чл. 2, ал. 3 от Закона за радиото и телевизията",
       "start": 39,
-      "end": 114,
+      "end": 89,
       "live": {
         "from": "2016-04-15"
       }
@@ -331548,18 +331548,24 @@
         "act": "unresolved",
         "path": [
           {
+            "t": "art",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от Закона за радиото и телевизията",
-        "slug": "al-4"
+        "label": "чл. 2, ал. 4 от Закона за радиото и телевизията",
+        "slug": "chl-2/al-4"
       },
       "kind": "explicit",
-      "quote": "ал. 4 от Закона за радиото и телевизията",
-      "start": 119,
+      "quote": "по чл. 2, ал. 4 от Закона за радиото и телевизията",
+      "start": 109,
       "end": 159,
       "live": {
         "from": "2016-04-15"
@@ -333355,13 +333361,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 28, ал. 1 от Закона за интеграция на хората с увреждания или техният еквивалент съгласно законодателството на държава членка",
+        "label": "чл. 28, ал. 1 от Закона за интеграция на хората с увреждания",
         "slug": "chl-28/al-1"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 28, ал. 1 от Закона за интеграция на хората с увреждания или техният еквивалент съгласно законодателството на държава членка",
+      "quote": "по смисъла на чл. 28, ал. 1 от Закона за интеграция на хората с увреждания",
       "start": 73,
-      "end": 215,
+      "end": 147,
       "live": {
         "from": "2016-04-15",
         "to": "2019-01-01"
@@ -333405,13 +333411,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 48, ал. 1 от Закона за хората с увреждания или техният еквивалент съгласно законодателството на държава членка",
+        "label": "чл. 48, ал. 1 от Закона за хората с увреждания",
         "slug": "chl-48/al-1"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 48, ал. 1 от Закона за хората с увреждания или техният еквивалент съгласно законодателството на държава членка",
+      "quote": "по смисъла на чл. 48, ал. 1 от Закона за хората с увреждания",
       "start": 73,
-      "end": 201,
+      "end": 133,
       "live": {
         "from": "2019-01-01"
       }
@@ -333924,13 +333930,13 @@
             "sup": 0
           }
         ],
-        "label": "§ 1, ал. 1, т. 32 от ДР на Закона за водите – за дейностите по чл",
+        "label": "§ 1, ал. 1, т. 32 от ДР на Закона за водите – за дейностите",
         "slug": "dr/par-1/al-1/t-32"
       },
       "kind": "definition",
-      "quote": "по смисъла на § 1, ал. 1, т. 32 и 33 от допълнителните разпоредби на Закона за водите – за дейностите по чл",
+      "quote": "по смисъла на § 1, ал. 1, т. 32 и 33 от допълнителните разпоредби на Закона за водите – за дейностите",
       "start": 49,
-      "end": 156,
+      "end": 150,
       "live": {
         "from": "2016-04-15"
       }
@@ -333986,16 +333992,66 @@
             "sup": 0
           }
         ],
-        "label": "§ 1, ал. 1, т. 33 от ДР на Закона за водите – за дейностите по чл",
+        "label": "§ 1, ал. 1, т. 33 от ДР на Закона за водите – за дейностите",
         "slug": "dr/par-1/al-1/t-33"
       },
       "kind": "definition",
-      "quote": "по смисъла на § 1, ал. 1, т. 32 и 33 от допълнителните разпоредби на Закона за водите – за дейностите по чл",
+      "quote": "по смисъла на § 1, ал. 1, т. 32 и 33 от допълнителните разпоредби на Закона за водите – за дейностите",
       "start": 49,
-      "end": 156,
+      "end": 150,
       "live": {
         "from": "2016-04-15"
       }
+    },
+    {
+      "id": "zop-dr-par-2-t-60-b-b--r3",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "sec",
+            "n": 2,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 60,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 2, т. 60, б. „б“ от ДР на ЗОП",
+        "slug": "dr/par-2/t-60/b-b"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 124,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 124 от ЗОП",
+        "slug": "chl-124"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 124",
+      "start": 151,
+      "end": 161,
+      "live": {
+        "from": "2016-04-15"
+      },
+      "intended": 1301
     },
     {
       "id": "zop-dr-par-2-t-62--r1",
@@ -339541,7 +339597,7 @@
         "slug": "chl-47/al-5"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdvp",
         "path": [
           {
             "t": "art",
@@ -339556,7 +339612,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 149, ал. 1 от Закона за движението по пътищата",
+        "label": "чл. 149, ал. 1 от ЗДвП",
         "slug": "chl-149/al-1"
       },
       "kind": "explicit",
@@ -339590,7 +339646,7 @@
         "slug": "chl-47/al-5"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdvp",
         "path": [
           {
             "t": "art",
@@ -339605,7 +339661,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 149, ал. 1 от Закона за движението по пътищата",
+        "label": "чл. 149, ал. 1 от ЗДвП",
         "slug": "chl-149/al-1"
       },
       "kind": "explicit",
@@ -340179,7 +340235,7 @@
         "slug": "chl-47/al-6/t-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdvp",
         "path": [
           {
             "t": "art",
@@ -340194,7 +340250,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 149, ал. 2 от Закона за движението по пътищата",
+        "label": "чл. 149, ал. 2 от ЗДвП",
         "slug": "chl-149/al-2"
       },
       "kind": "explicit",
@@ -340233,7 +340289,7 @@
         "slug": "chl-47/al-6/t-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdvp",
         "path": [
           {
             "t": "art",
@@ -340248,7 +340304,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 149, ал. 3 от Закона за движението по пътищата",
+        "label": "чл. 149, ал. 3 от ЗДвП",
         "slug": "chl-149/al-3"
       },
       "kind": "explicit",
@@ -340331,7 +340387,7 @@
         "slug": "chl-47/al-7"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdvp",
         "path": [
           {
             "t": "art",
@@ -340346,7 +340402,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 138, ал. 4 от Закона за движението по пътищата",
+        "label": "чл. 138, ал. 4 от ЗДвП",
         "slug": "chl-138/al-4"
       },
       "kind": "explicit",
@@ -360741,13 +360797,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 7с от Закона за електронното управление и чл",
+        "label": "чл. 7с от Закона за електронното управление",
         "slug": "chl-7s"
       },
       "kind": "explicit",
-      "quote": "чл. 7с от Закона за електронното управление и чл",
+      "quote": "чл. 7с от Закона за електронното управление",
       "start": 271,
-      "end": 319,
+      "end": 314,
       "live": {
         "from": "2023-12-22"
       }
@@ -360789,18 +360845,24 @@
         "act": "unresolved",
         "path": [
           {
+            "t": "art",
+            "n": 53,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 10,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 10 от Закона за гражданското въздухоплаване",
-        "slug": "al-10"
+        "label": "чл. 53, ал. 10 от Закона за гражданското въздухоплаване",
+        "slug": "chl-53/al-10"
       },
       "kind": "explicit",
-      "quote": "ал. 10 от Закона за гражданското въздухоплаване",
-      "start": 325,
+      "quote": "чл. 53, ал. 10 от Закона за гражданското въздухоплаване",
+      "start": 317,
       "end": 372,
       "live": {
         "from": "2023-12-22"
@@ -365198,13 +365260,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 2, ал. 2 от Закона за финансовото управление и контрол в публичния сектор осигуряват предварителен контрол за законосъобразност при условията и по реда на чл",
+        "label": "чл. 2, ал. 2 от Закона за финансовото управление и контрол в публичния сектор осигуряват предварителен контрол за законосъобразност при условията и по реда",
         "slug": "chl-2/al-2"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 2, ал. 2 от Закона за финансовото управление и контрол в публичния сектор осигуряват предварителен контрол за законосъобразност при условията и по реда на чл",
+      "quote": "по смисъла на чл. 2, ал. 2 от Закона за финансовото управление и контрол в публичния сектор осигуряват предварителен контрол за законосъобразност при условията и по реда",
       "start": 49,
-      "end": 224,
+      "end": 218,
       "live": {
         "from": "2024-01-01"
       }
@@ -365234,6 +365296,12 @@
         "act": "unresolved",
         "path": [
           {
+            "t": "art",
+            "n": 13,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 3,
             "s": 0,
@@ -365246,12 +365314,12 @@
             "sup": 0
           }
         ],
-        "label": "ал. 3, т. 3 от Закона за финансовото управление и контрол в публичния сектор",
-        "slug": "al-3/t-3"
+        "label": "чл. 13, ал. 3, т. 3 от Закона за финансовото управление и контрол в публичния сектор",
+        "slug": "chl-13/al-3/t-3"
       },
       "kind": "explicit",
-      "quote": "ал. 3, т. 3 от Закона за финансовото управление и контрол в публичния сектор",
-      "start": 230,
+      "quote": "по реда на чл. 13, ал. 3, т. 3 от Закона за финансовото управление и контрол в публичния сектор",
+      "start": 211,
       "end": 306,
       "live": {
         "from": "2024-01-01"
@@ -366278,13 +366346,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_27__r1",
         "statement": "check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 10) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22)",
-        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 27 0 0]⟩, ⟨5, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000036352, g5000036352)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000036352, g5000036352)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨6, [.sec .pzr 27 0 0]⟩, ⟨6, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000036352, g6000036352)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 77) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000036352, g6000036352)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 77) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-10T15:33:01+00:00",
+        "checked": "2026-12-10T22:45:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366377,13 +366445,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_1__r2",
         "statement": "check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 10) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 1 от ПЗР на ЗОП → чл. 39 от ЗОП -/\ndef r_zop_pzr_par_29_t_1__r2 : Reference :=\n  ⟨⟨5, [.sec .pzr 29 0 0, .item 1 0 0]⟩, ⟨5, [.art 39 0 0]⟩, .explicit, ⟨(ymd 2017 6 30), none⟩, some 437⟩\ntheorem f_zop_pzr_par_29_t_1__r2 : check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000019968, g5000019968)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_1__r2_blame : firstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000019968, g5000019968)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 1 от ПЗР на ЗОП → чл. 39 от ЗОП -/\ndef r_zop_pzr_par_29_t_1__r2 : Reference :=\n  ⟨⟨6, [.sec .pzr 29 0 0, .item 1 0 0]⟩, ⟨6, [.art 39 0 0]⟩, .explicit, ⟨(ymd 2017 6 30), none⟩, some 437⟩\ntheorem f_zop_pzr_par_29_t_1__r2 : check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000019968, g6000019968)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_1__r2_blame : firstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000019968, g6000019968)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-10T15:33:01+00:00",
+        "checked": "2026-12-10T22:45:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366465,13 +366533,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_5_b_b__r1",
         "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 10) = .defect .absent\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
-        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨5, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 10) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (5000034304, g5000034304)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 80) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000034304, g5000034304)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 80) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨6, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨6, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 10) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (6000034304, g6000034304)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000034304, g6000034304)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-10T15:33:01+00:00",
+        "checked": "2026-12-10T22:45:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366564,13 +366632,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_6__r1",
         "statement": "check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 10) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨5, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000049664, g5000049664)) (List.mem_flatten.mpr ⟨p_21, List.mem_of_getElem? (i := 21) rfl, List.mem_of_getElem? (i := 10) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000049664, g5000049664)) (List.mem_flatten.mpr ⟨p_21, List.mem_of_getElem? (i := 21) rfl, List.mem_of_getElem? (i := 10) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨6, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨6, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000049664, g6000049664)) (List.mem_flatten.mpr ⟨p_24, List.mem_of_getElem? (i := 24) rfl, List.mem_of_getElem? (i := 3) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000049664, g6000049664)) (List.mem_flatten.mpr ⟨p_24, List.mem_of_getElem? (i := 24) rfl, List.mem_of_getElem? (i := 3) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-10T15:33:01+00:00",
+        "checked": "2026-12-10T22:45:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -145,6 +145,8 @@ class VersionRec:
     node: Node
     published: str
     source: Source
+    #: the record of the act that created the unit, when another changed it the same day
+    pending_from: VersionRec | None = None
 
 
 @dataclass
@@ -171,6 +173,23 @@ def build_groups(
     return list(groups.values())
 
 
+def _moves_articles(g: Group, *, some: bool = False) -> bool:
+    """The § only creates or renumbers whole articles (``some``: it renumbers one, and
+    may then amend it: "Досегашният чл. 148б става чл. 148в и в него …")."""
+    if some:
+        return any(
+            loc.op.kind == "renumber"
+            and all(len(t) == 1 and t[0].t == "art" for t in loc.op.targets)
+            for loc in g.ops
+        )
+    return bool(g.ops) and all(
+        loc.op.kind in ("insert", "renumber")
+        and not loc.op.sentence
+        and all(len(t) == 1 and t[0].t == "art" for t in loc.op.targets)
+        for loc in g.ops
+    )
+
+
 def run(
     base: ActState,
     base_source: Source,
@@ -188,13 +207,35 @@ def run(
     while i < len(ordered):
         date = ordered[i].in_force
         while i < len(ordered) and ordered[i].in_force == date:
-            g = ordered[i]
-            pairs = [
-                (loc.op, Change("amended", g.source.id, g.top, g.top_label, loc.op.raw))
-                for loc in g.ops
-            ]
-            hist.steps += [(g, s) for s in apply_group(base, pairs)]
-            i += 1
+            if ordered[i].source.ks and i > 0 and ordered[i - 1].in_force == date:
+                # a ruling that voids units created the same day (a point of an amending
+                # act voided before it entered into force): record them as created first,
+                # so their pending period dates from that act's promulgation
+                snaps.append((date, _snapshot(base)))
+            # "§ 33. Създава се нов чл. 148а … § 34. Досегашният чл. 148а става чл. 148б …
+            # § 35. Досегашният чл. 148б става чл. 148в" (ДВ бр. 51/2007): a cascade of
+            # whole articles spread over §§ of one act is one group for ordering
+            run_ = [ordered[i]]
+            while (
+                _moves_articles(run_[-1])
+                and i + len(run_) < len(ordered)
+                and (nx := ordered[i + len(run_)]).in_force == date
+                and nx.source.id == run_[0].source.id
+                and (_moves_articles(nx) or _moves_articles(nx, some=True))
+            ):
+                run_.append(nx)
+            if len(run_) == 1 or not _moves_articles(run_[0]):
+                run_ = run_[:1]
+            owner: dict[int, Group] = {}
+            pairs = []
+            for g in run_:
+                for loc in g.ops:
+                    owner[id(loc.op)] = g
+                    pairs.append(
+                        (loc.op, Change("amended", g.source.id, g.top, g.top_label, loc.op.raw))
+                    )
+            hist.steps += [(owner[id(s.op)], s) for s in apply_group(base, pairs)]
+            i += len(run_)
         snaps.append((date, _snapshot(base)))
     hist.final = base
     hist.versions = _versions(snaps, hist, base_source)
@@ -227,7 +268,12 @@ def _versions(
                 )
                 recs.append(VersionRec(date, None, cur.node.status, cur.node, src.promulgated, src))
             prev = cur
+        orig = recs[0] if recs else None
         recs = [r for r in recs if r.stop is None or r.stop > r.start]
+        if recs and orig is not None and orig is not recs[0] and orig.start == recs[0].start:
+            # created and changed on one day: the pending period is the creating act's
+            recs[0] = VersionRec(recs[0].start, recs[0].stop, recs[0].status, recs[0].node,
+                                 recs[0].published, recs[0].source, pending_from=orig)  # fmt: skip
         _pending(recs)
         out[slug] = recs
     return out
@@ -238,12 +284,13 @@ def _pending(recs: list[VersionRec]) -> None:
     if not recs:
         return
     first = recs[0]
+    made = first.pending_from or first
     # A seed's units were in force before the seed was taken; they were never pending.
-    if first.published < first.start and not first.source.seed:
+    if made.published < first.start and not made.source.seed:
         recs.insert(
             0,
             VersionRec(
-                first.published, first.start, "pending", first.node, first.published, first.source
+                made.published, first.start, "pending", made.node, made.published, made.source
             ),
         )
     for k in range(len(recs) - 1, 0, -1):

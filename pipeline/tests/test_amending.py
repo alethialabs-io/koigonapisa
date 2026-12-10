@@ -156,7 +156,21 @@ def test_delete_words_with_adjacent_punctuation():
 def test_replace_words_with_unbalanced_nested_quotes_and_sas():
     o = one("в т. 32, в изречение първо думите „освен когато тя е считана за съществуваща сметка "
             "по смисъла на т. 31, буква „б“ се заменят с „както и финансова сметка“;")  # fmt: skip
-    assert (o.kind, o.note, labels(o.targets)) == ("replace-words", "unbalanced quotes", ["т. 32"])
+    # the dropped outer quote is restored before "се заменят" (parse.amending._close_nested)
+    assert (o.kind, labels(o.targets)) == ("replace-words", ["т. 32"])
+    assert (
+        o.old == "освен когато тя е считана за съществуваща сметка по смисъла на т. 31, буква „б“"
+    )
+    assert o.new == "както и финансова сметка"
+    o, _ = classify_text(
+        "В т. 1 думите „чл. 149, ал. 1, т. 1, букви „б“ и „г“ се заменят с „чл. 4, параграф 2, "
+        "букви „а“ и „б“ от Регламент (ЕС) № 168/2013“, а думите „чл. 149, ал. 1, т. 1, буква "
+        "„л“ се заменят с „чл. 4, параграф 2, буква „е“ и приложение I от Регламент (ЕС) "
+        "№ 168/2013“.",
+        _Ctx(),
+        unit="x",
+    )[0]  # ДВ бр. 9/2017, § 12 (ЗДвП): the first of two ops
+    assert o.new == "чл. 4, параграф 2, букви „а“ и „б“ от Регламент (ЕС) № 168/2013"
     o = one("в т. 52 думите „двете образувания“ се заменят със „за целите на глава шестнадесета“;")
     assert (o.kind, o.new) == ("replace-words", "за целите на глава шестнадесета")
 

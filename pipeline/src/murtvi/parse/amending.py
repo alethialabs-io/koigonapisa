@@ -134,7 +134,8 @@ RE_REPLACE_WORDS = _rx(
     _WORDS
     + r"\s+(?P<old>"
     + _Q
-    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:с|със)\s*(?P<new>"
+    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:с|със)\s*"
+    + r"(?:числото\s+|думите\s+)?(?P<new>"
     + _Q
     + ")"
 )
@@ -196,7 +197,11 @@ RE_RENUMBER = _rx(
     r"(?:нова\s+|нов\s+|нови\s+)?"  # "Досегашната ал. 2 става нова ал. 3." (бр. 107/2020)
 )
 RE_REPEAL = _rx(r"(?P<subject>.*?)\s*се\s+отменя(?:т)?\b")
-RE_EVERYWHERE = _rx(r"^навсякъде\b")
+#: "В останалите текстове на закона думите …" (ДВ бр. 93/2009) acts everywhere too: the
+#: units the same act amends by name no longer hold the old words.
+RE_EVERYWHERE = _rx(
+    r"^(?:навсякъде\b|в\s+останалите\s+(?:текстове|разпоредби)\s+на\s+(?:закона|кодекса)\b)"
+)
 _MONTHS = {
     "януари": 1, "февруари": 2, "март": 3, "април": 4, "май": 5, "юни": 6, "юли": 7,
     "август": 8, "септември": 9, "октомври": 10, "ноември": 11, "декември": 12,
@@ -245,10 +250,21 @@ _KW_START = regex.compile(
 
 
 def _unquote(q: str) -> str:
-    return q[1:-1].strip() if q.startswith("„") and q.endswith("“") else q
+    if not (q.startswith("„") and q.endswith("“")):
+        return q
+    inner = q[1:-1].strip()
+    # „букви „б“ и „е“ with the outer quote dropped (ДВ бр. 101/2016, § 24): the last “
+    # closes the outer quote, so the inner one lost its own; give it back
+    if inner.count("„") > inner.count("“") and inner[-1:] != "“":
+        inner += "“"
+    return inner
 
 
-_NEXT_CLAUSE_RE = regex.compile(r"\s*(?:,\s*)?(?:и|а)\s+(?:думите|думата|след|числото|накрая)\b")
+_NEXT_CLAUSE_RE = regex.compile(
+    r"\s*(?:,\s*)?(?:и|а)\s+(?:думите|думата|след|числото|накрая)\b"
+    # "думите „…, букви „б“ и „г“ се заменят с …" (ДВ бр. 9/2017, § 12)
+    r"|\s+се\s+(?:заменя(?:т)?|заличава(?:т)?)\b"
+)
 
 
 def _close_nested(text: str) -> str:
@@ -394,7 +410,11 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     if (zo := _ZONE_OF_ACT_RE.match(rest)) is not None:
         # "В преходните и заключителните разпоредби на Закона за изменение … (обн., …)"
         # amends *that* act's provisions, not ours.
-        ctx = _Ctx(act=" ".join(zo.group("act").split()), path=(), zone=None)
+        # "В преходните и заключителните разпоредби на Закона за движението по пътищата
+        # (обн., …) се създава § 7а" (ДВ бр. 22/2003, § 32): new §§ go into that zone
+        zm_ = None if "§" in rest[: zo.start("act")] else _ZONE_RX.search(rest, 0, zo.start("act"))
+        zone = zone_from_match(zm_) if zm_ is not None else None
+        ctx = _Ctx(act=" ".join(zo.group("act").split()), path=(), zone=zone)
         paren = rest.find("(", zo.start("act"))
         return ctx, rest[_skip_parens(rest, paren) :].strip()
     mv = regex.match(r"^(?:Във|В)\s+", rest)
@@ -521,7 +541,8 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     if not consumed and (ml := RE_REPLACE_WORDS_LOOSE.search(rest)):
         consumed.append(ml.span())
         found.append((ml.start(), ml.end(), "replace-words",
-                      {"old": ml.group("old"), "new": ml.group("new"),
+                      {"old": _unquote(f"„{ml.group('old')}“"),
+                       "new": _unquote(f"„{ml.group('new')}“"),
                        "note": "unbalanced quotes"}))  # fmt: skip
     for m in RE_INSERT_WORDS.finditer(rest):
         if not free(m):

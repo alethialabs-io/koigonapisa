@@ -106,7 +106,7 @@ def order_key(path: Path) -> tuple[tuple[int, int, int, int, int], ...]:
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
-_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)(?:\s?([а-я])(\d+)?)?\.\s*(.*)$")
+_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)(?:\s?([а-я])(\d+)?)?(?:\.\s*|\s+(?=\(1\)))(.*)$")
 _SEC_RE = re.compile(r"^§\s*(\d+)(?:([а-я])(\d+)?)?\.\s*(.*)$")
 
 
@@ -172,7 +172,13 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
                         zone=zone),
             )  # fmt: skip
             para = item = None
-            nodes.append(PNode(art, m.group(4)))
+            rest = m.group(4)
+            nodes.append(PNode(art, rest))
+            if mp := _PARA_RE.match(rest):
+                # "§ 12б. (1) Прехвърлителят …" (ДВ бр. 18/2021, § 1): its first алинея
+                nodes[-1].text = ""
+                para = (*art, Segment(t="para", n=int(mp.group(1)), s=_sfx(mp.group(2))))
+                nodes.append(PNode(para, mp.group(3)))
         elif m := _PARA_RE.match(line):
             parent = art if art is not None else anchor
             para = (*parent, Segment(t="para", n=int(m.group(1)), s=_sfx(m.group(2))))
@@ -452,6 +458,25 @@ class ActState:
         return hits
 
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
+        if op.everywhere and op.kind == "replace-words" and op.old and op.old[:1].islower():
+            # "Навсякъде в закона думите „министърът на …“ се заменят с „министърът на …“"
+            # also reaches a sentence that starts with them: "Министърът на …"
+            cap = replace(op, old=op.old[:1].upper() + op.old[1:],
+                          new=(op.new or "")[:1].upper() + (op.new or "")[1:])  # fmt: skip
+            try:
+                self._words_once(cap, change, step)
+                found = True
+            except StepError:
+                found = False
+            try:
+                self._words_once(op, change, step)
+            except StepError:
+                if not found:
+                    raise
+            return
+        self._words_once(op, change, step)
+
+    def _words_once(self, op: AmendOp, change: Change, step: Step) -> None:
         scope = self._scope(op)
         needle = op.anchor if op.kind == "insert-words" else op.old
         if op.kind in ("append-words", "prepend-words"):
@@ -462,6 +487,12 @@ class ActState:
             return
         assert needle is not None
         hits = self._occurrences(scope, needle, op)
+        if op.kind == "replace-words" and op.new and op.old and op.new.startswith(op.old):
+            # "министъра на транспорта" → "министъра на транспорта, информационните …":
+            # an occurrence that already reads the new words was changed by name earlier
+            # in the same act ("В останалите текстове на закона …", ДВ бр. 93/2009)
+            new = _fold(op.new)
+            hits = [(n, i) for n, i in hits if not _fold(n.text).startswith(new, i)]
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if not op.everywhere:
@@ -502,6 +533,12 @@ class ActState:
             return text[:start] + " " + text[j:]
         # insert-words
         new = op.new or ""
+        if needle.count("„") > needle.count("“") and text[j : j + 1] == "“":
+            # "след думите „букви „б“ се поставя запетая и се добавя „д“" (ДВ бр. 105/2018,
+            # § 13): the anchor's own closing quote was dropped; insert after the letter's
+            j += 1
+            if re.fullmatch(r"[а-я]", new):
+                new = f"„{new}“"  # a letter designator, quoted like its neighbours
         if op.note and op.note.startswith("пред"):
             return text[:i] + new + " " + text[i:]
         sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "

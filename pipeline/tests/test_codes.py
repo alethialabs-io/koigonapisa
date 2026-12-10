@@ -241,3 +241,66 @@ def test_extractor_acronym_same_regulation_and_lead_in_bases() -> None:
     ]
     # the act after "изречение второ" still closes the citation: no completion from src
     assert refs("по чл. 80, ал. 7, изречение второ от ЗОП") == [("zop", "chl-80/al-7")]
+
+
+# --------------------------------------------------------------------------- ЗДвП
+
+
+def test_zdvp_extractor_other_acts() -> None:
+    reg = load_registry()
+    known = {"chl-139/al-3", "chl-177/al-3/t-1", "chl-179/al-3"}
+
+    def refs(text: str) -> list[tuple[str, str, str]]:
+        found = extract_refs(text, act="zdvp", src=parse_slug("chl-171/t-2/b-o"), registry=reg,
+                             exists=lambda p: path_slug(p) in known)  # fmt: skip
+        return [(m.act, path_slug(m.path), m.quote) for m in found]
+
+    # an act name ends before "или на наредбата по чл. 139, ал. 3" (чл. 171, т. 2, б. „о“)
+    got = refs("по реда на наредбата по чл. 26 от Закона за пътищата или на наредбата по "
+               "чл. 139, ал. 3 – до отстраняване")  # fmt: skip
+    assert got == [
+        (UNRESOLVED, "chl-26", "по чл. 26 от Закона за пътищата"),
+        ("zdvp", "chl-139/al-3", "по чл. 139, ал. 3"),
+    ]
+    # … and before the words that lead to the next citation (чл. 167а, ал. 3)
+    got = refs("по чл. 10, ал. 1 от Закона за пътищата създава доклади за нарушенията по "
+               "чл. 177, ал. 3, т. 1 от този закон")  # fmt: skip
+    assert got[1][:2] == ("zdvp", "chl-177/al-3/t-1")
+    # "подбуква „i“, от Регламент (ЕС) № 168/2013" (чл. 143, ал. 5, т. 6)
+    assert (
+        refs("в чл. 4, т. 2, буква „а“, подбуква „i“, от Регламент (ЕС) № 168/2013")[0][0]
+        == UNRESOLVED
+    )
+    # "чл. IV, буква „а“ от него": the treaty named before (чл. 161, т. 2)
+    assert refs("при условията на чл. IV, буква „а“ от него")[0][0] == UNRESOLVED
+    # "… по чл. 574, ал. 11 от Кодекса за застраховането. … по реда на чл. 574, ал. 6"
+    # (чл. 143, ал. 10): the article just cited from the КЗ, which ЗДвП does not have
+    got = refs("от Гаранционния фонд по чл. 574, ал. 11 от Кодекса за застраховането. "
+               "Регистрацията се възстановява по реда на чл. 574, ал. 6.")  # fmt: skip
+    assert [g[0] for g in got] == [UNRESOLVED, UNRESOLVED]
+
+
+def test_zdvp_dropped_outer_quotes() -> None:
+    # ДВ бр. 101/2016, § 24: „буква „б“ … „букви „б“ и „е“ with the outer quotes dropped
+    ops, _ = classify_text("В ал. 3 думите „буква „б“ се заменят с „букви „б“ и „е“.",
+                           _Ctx(path=parse_slug("chl-172")), unit="§ 24")  # fmt: skip
+    assert [(o.old, o.new) for o in ops] == [("буква „б“", "букви „б“ и „е“")]
+    # ДВ бр. 105/2018, § 13: after the anchor „букви „б“ a comma and the letter „д“
+    lines = ["ЗАКОН", "за примера", "Чл. 1. В случаите по букви „б“, „е“ и „ж“ се прилага."]
+    st_ = ActState.from_parsed(parse_structure(lines)[0], "base")
+    ops, _ = classify_text("В чл. 1 след думите „букви „б“ се поставя запетая и се добавя „д“.",
+                           _Ctx(), unit="§ 13")  # fmt: skip
+    ch = Change("amended", "zid", (Segment(t="sec", n=13),), "§ 13")
+    assert all(s.ok for s in apply_group(st_, [(o, ch) for o in ops]))
+    assert st_.nodes["chl-1"].text == "В случаите по букви „б“, „д“, „е“ и „ж“ се прилага."
+
+
+def test_zone_of_the_target_act_named_in_full() -> None:
+    # ДВ бр. 22/2003, § 32: a new § in the ПЗР of ЗДвП, the act named with its history
+    ops, _ = classify_text(
+        "В преходните и заключителните разпоредби на Закона за движението по пътищата (обн., ДВ, "
+        "бр. 20 от 1999 г.; изм., бр. 1 от 2000 г.) се създава § 7а:",
+        _Ctx(),
+        unit="§ 32",
+    )
+    assert [path_slug(t) for t in ops[0].targets] == ["pzr/par-7a"]

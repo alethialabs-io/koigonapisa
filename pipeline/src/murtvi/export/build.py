@@ -63,9 +63,10 @@ from murtvi.model import (
     Version,
     dump,
 )
-from murtvi.parse.amending import _CTX_ACT_RE, _MONTHS, extract_in_force
+from murtvi.parse.amending import _CTX_ACT_RE, _MONTHS, AmendOp, extract_in_force
 from murtvi.parse.dvpdf import denominate_leva
 from murtvi.parse.ks import ks_ops
+from murtvi.parse.normalize import normalize_inline
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
 from murtvi.refs.extract import extract_refs
@@ -73,7 +74,15 @@ from murtvi.refs.registry import Registry, load_registry
 from murtvi.sources.dv import Material, fetch_material, issue_pdf_url, material_url
 from murtvi.sources.fetcher import Fetcher
 from murtvi.store import RawStore
-from murtvi.timeline import History, Source, VersionRec, build_groups, resolve_in_force, run
+from murtvi.timeline import (
+    Group,
+    History,
+    Source,
+    VersionRec,
+    build_groups,
+    resolve_in_force,
+    run,
+)
 
 # METHODOLOGY §6
 WEIGHT = {
@@ -336,6 +345,13 @@ _POSTPONE_HEAD_RE = re.compile(
     r"разпоредби\s+на\s+Закона\s+за\s+(?:изменение|допълнение)[^()]*?\s+на\s+(?P<act>[^()]+?)"
     r"\s*\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)"
 )
+_POSTPONE_OWN_RE = re.compile(
+    r"^за\s+изменение(?:\s+и\s+допълнение)?\s+на\s+(?P<act>[^()]+?)"
+    r"\s*\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)\s*$"
+)
+_POSTPONE_OWN_SEC_RE = re.compile(
+    r"^§\s*\d+\.\s*В\s+§\s*(\d+)\s+от\s+преходните\s+и\s+заключителните\s+разпоредби\s+думите"
+)
 _POSTPONE_RE = re.compile(
     r"(?:\b[Вв]\s+§\s*(?P<sec>\d+)[^„]*?)?думите\s+„(?P<old>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“\s+"
     r"се\s+заменят\s+с\s+„(?P<new>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“"
@@ -361,11 +377,20 @@ def postponements(
     out: dict[tuple[int, int], list[tuple[int, str, str, str]]] = {}
     for src, lines in amendments:
         cur: tuple[int, int, int | None] | None = None
+        # "Закон за изменение на Закона за търговския регистър (ДВ, бр. 34 от 2006 г.)":
+        # "В § 56 от преходните и заключителните разпоредби думите „1 октомври 2006 г.“
+        # се заменят с „1 юли 2007 г.“" moves the date of another amending act of ours
+        own = next((m for x in lines[:20] if (m := _POSTPONE_OWN_RE.match(x))), None)
+        if own is not None and any(own.group("act").startswith(n) for n in names):
+            own = None
         for line in lines:
             h = _POSTPONE_HEAD_RE.search(line)
+            mo = _POSTPONE_OWN_SEC_RE.match(line) if own is not None else None
             if h is not None and any(h.group("act").strip().startswith(n) for n in names):
                 ms = re.match(r"(?:§\s*\d+\.\s*)?В\s+§\s*(\d+)", line)
                 cur = (int(h.group("n")), int(h.group("y")), int(ms.group(1)) if ms else None)
+            elif own is not None and mo is not None:
+                cur = (int(own.group("n")), int(own.group("y")), int(mo.group(1)))
             elif re.match(r"§\s*\d+\.", line):
                 cur = None
             if cur is None:
@@ -407,16 +432,33 @@ def consolidate_sources(
     else:
         state = ActState.from_parsed(base_act, base_src.id)
         base_in_force, _ = resolve_in_force(base_src.promulgated, extract_in_force(base_act), ())
-    groups = []
+    groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
     names = sorted({target_gen, *(ks_names or [])}, key=len, reverse=True)
     moved = postponements([(src, ls) for src, ls in amendments if not src.ks], names)
+    seen: dict[tuple[int, int], list[Located]] = {}
     for i, (src, am_lines) in enumerate(amendments):
         if src.ks:
             # Конституция чл. 151, ал. 2: in force three days after promulgation (the default)
             ins = Instruction(path=(), text="", line=0)
-            located = [Located(o, ins, ins) for o in ks_ops(am_lines, names)]
-            groups += build_groups(src, located, [], order0=i * 100_000)
+            kops = [_ks_amending(o, am_lines, seen) for o in ks_ops(am_lines, names)]
+            located = [Located(o, ins, ins) for o in kops]
+            kgroups = build_groups(src, located, [], order0=i * 100_000)
+            for g in kgroups:
+                # a voided point not yet in force is voided on the day it would enter into
+                # force (бр. 64/2025, § 45, т. 3: чл. 147, ал. 9а from 7.05.2026)
+                later = [
+                    h.in_force
+                    for h in groups
+                    for loc in h.ops
+                    for kl in g.ops
+                    if kl.op.note == "ks-voided" and kl.op.raw.startswith("§")
+                    and any(t in loc.op.targets for t in kl.op.targets)
+                    and loc.op.kind == "insert"
+                ]  # fmt: skip
+                if later and max(later) > g.in_force:
+                    g.in_force = max(later)
+            groups += kgroups
             continue
         own = target_gen in src.title
         located, clauses = ops_for_act(
@@ -427,6 +469,7 @@ def consolidate_sources(
             for k, o in enumerate(ops):
                 if o.in_force == old_date and re.match(rf"§\s*{sec}\b", o.unit):
                     ops[k] = replace(o, in_force=new_date, raw=f"{o.raw} [{by}]")
+        seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
     hist = run(state, base_src, base_in_force, groups)
     return Consolidated(
@@ -441,6 +484,42 @@ def consolidate_sources(
         promulgated=promulgated,
         seed=seed,
     )
+
+
+#: "§ 45, т. 3 от Закона за изменение и допълнение на … (ДВ, бр. 64 от 2025 г.)"
+_KS_AMENDING_RE = re.compile(
+    r"§\s*(?P<sec>\d+)(?:,\s*т\.\s*(?P<item>\d+))?\s+от\s+Закона\s+за\s+изменение[^()]*"
+    r"\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)"
+)
+
+
+def _ks_amending(
+    op: AmendOp, lines: list[str], seen: dict[tuple[int, int], list[Located]]
+) -> AmendOp:
+    """A ruling that voids a point of an amending act ("§ 45, т. 3 от Закона за
+    изменение … (ДВ, бр. 64 от 2025 г.)", КС Решение № 3/2026). When that point only
+    created units ("Създава се ал. 9а"), those units are voided; a point that changed
+    existing text would revive the old text, which the engine cannot replay, so it stays
+    ``unparsed``."""
+    if op.kind != "unparsed" or op.note != "voids an amending provision":
+        return op
+    m = _KS_AMENDING_RE.search(normalize_inline(" ".join(lines)))
+    if m is None:
+        return op
+    sec, item = int(m.group("sec")), m.group("item")
+    point = [
+        loc
+        for loc in seen.get((int(m.group("n")), int(m.group("y"))), [])
+        if loc.instruction.path[:1] and loc.instruction.path[0].t == "sec"
+        and loc.instruction.path[0].n == sec
+        and (item is None or (len(loc.instruction.path) > 1
+                              and loc.instruction.path[1].n == int(item)))
+    ]  # fmt: skip
+    if not point or any(loc.op.kind != "insert" or loc.op.sentence for loc in point):
+        return op
+    targets = [t for loc in point for t in loc.op.targets]
+    raw = f"{m.group(0)}: {'; '.join(loc.op.raw for loc in point)}"
+    return replace(op, kind="repeal", targets=targets, note="ks-voided", raw=raw)
 
 
 # --------------------------------------------------------------------------- units
@@ -659,7 +738,7 @@ def build_references(
                 else (m.act_text if m.act == "unresolved" else registry.get(m.act).short)
             )
             intended = None
-            if m.act == c.slug and m.path:
+            if m.act == c.slug and m.path and not _COMMENCEMENT_RE.match(sp.rec.node.text):
                 since = enacted.get((sp.rec.node.lineage, sp.rec.node.enactment), sp.start)
                 intended = _lineage_at(by_slug, path_slug(m.path), min(since, sp.start))
             refs.append(
@@ -693,6 +772,15 @@ def build_references(
             )
             origin[rid] = sp.rec
     return refs, origin
+
+
+#: "Законът влиза в сила от 1 септември 1999 г., с изключение на разпоредбите на чл. 143,
+#: ал. 6 …" (ЗДвП, § 13): it names units as numbered when it was enacted and is spent once
+#: they are in force, so a later renumbering does not misdirect it.
+_COMMENCEMENT_RE = re.compile(
+    r"^(?:\(1\)\s*)?(?:Законът|Кодексът|Правилникът|Наредбата|Този закон|Настоящият закон)"
+    r"\s+влиза\s+в\s+сила\b"
+)
 
 
 def _amending_units(c: Consolidated) -> set[str]:

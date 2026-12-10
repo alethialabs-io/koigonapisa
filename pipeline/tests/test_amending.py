@@ -1,0 +1,177 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+from __future__ import annotations
+
+import pytest
+
+from murtvi.legal.paths import format_path
+from murtvi.parse.amending import _Ctx, classify_act, classify_text, extract_in_force
+
+from .conftest import acts_of
+
+
+def labels(paths):
+    return [format_path(p) for p in paths]
+
+
+def one(text, **kw):
+    ops, _ = classify_text(text, _Ctx(), unit="x", **kw)
+    assert len(ops) == 1, ops
+    return ops[0]
+
+
+def test_zid_gpk_operations(zid_gpk):
+    ops = {(o.unit, o.kind): o for o in classify_act(zid_gpk)}
+    o = ops[("par-1", "insert")]
+    assert labels(o.targets) == ["глава тридесет и трета „б“", "чл. 388с", "чл. 388ч"]
+    assert o.payload and o.payload[0].startswith("„Глава тридесет и трета")
+    assert labels(ops[("par-2", "insert")].targets) == ["чл. 391, ал. 6"]
+    assert labels(ops[("par-3", "insert")].targets) == ["чл. 394а"]
+    rw = ops[("par-4", "replace-words")]
+    assert labels(rw.targets) == ["чл. 403, ал. 2"] and rw.old == "и"
+    assert rw.new and rw.new.startswith("като поиска тя да се освободи")
+    iw = ops[("par-4", "insert-words")]
+    assert (iw.anchor, iw.new, iw.note) == ("и", "съответно", "след")
+    assert labels(ops[("par-5/t-1", "insert")].targets) == ["§ 1, т. 5 от ДР", "§ 1, т. 6 от ДР"]
+    aw = ops[("par-5/t-2", "append-words")]
+    assert labels(aw.targets) == ["§ 1а от ДР"] and aw.new and aw.new.startswith("и на Директива")
+    assert ops[("pzr/par-6", "provision")].act is None
+    adv = ops[("pzr/par-7/t-1", "insert")]
+    assert adv.act == "Закона за адвокатурата" and labels(adv.targets) == ["чл. 38, ал. 1, т. 4"]
+    assert ops[("pzr/par-8", "insert")].act == "Закона за съдебната власт"
+    rn = ops[("pzr/par-9/t-2/b-b", "renumber")]
+    assert rn.act == "Кодекса на международното частно право"
+    assert labels(rn.targets) == ["чл. 121, ал. 2", "чл. 121, ал. 3"]
+    assert labels(rn.to) == ["чл. 121, ал. 3", "чл. 121, ал. 4"]
+    assert not [o for o in ops.values() if o.kind == "unparsed"]
+
+
+def test_zid_zads_in_force_and_zone_context():
+    (a,) = acts_of("dv/material-246125.html")
+    assert a.amending and a.amends == "Закона за акцизите и данъчните складове"
+    ops = classify_act(a)
+    assert [(o.kind, labels(o.targets)) for o in ops] == [
+        ("insert", ["§ 6д от ПЗР"]),
+        ("set-in-force", []),
+    ]
+    assert (ops[1].in_force, ops[1].in_force_rule) == ("2026-10-01", "date")
+
+
+def test_in_force_of_base_act_with_exceptions(naredba_iems):
+    ops = extract_in_force(naredba_iems)
+    assert [(o.in_force_rule, labels(o.targets)) for o in ops] == [
+        ("promulgation+3d", []),
+        ("promulgation+12m", ["глава втора", "глава четвърта"]),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "targets"),
+    [
+        ("Член 12 се изменя така:", "replace", ["чл. 12"]),
+        ("Член 7 се изменя и допълва така:", "replace", ["чл. 7"]),
+        ("В чл. 5 ал. 2 се изменя така:", "replace", ["чл. 5, ал. 2"]),
+        ("Член 12 се отменя.", "repeal", ["чл. 12"]),
+        ("Точки 3 и 4 се отменят.", "repeal", ["т. 3", "т. 4"]),
+        ("В чл. 12 се създава нова ал. 3:", "insert", ["чл. 12, ал. 3"]),
+        ("Създава се нова ал. 3:", "insert", ["ал. 3"]),
+        ("Създава се чл. 12а:", "insert", ["чл. 12а"]),
+        ("В чл. 7, ал. 1 думите „в 7-дневен срок“ се заличават.", "delete-words", ["чл. 7, ал. 1"]),
+    ],
+)
+def test_idioms(text, kind, targets):
+    o = one(text)
+    assert o.kind == kind and labels(o.targets) == targets
+
+
+def test_replace_words_with_nested_quotes_and_everywhere():
+    o = one("Навсякъде в закона думите „Държавен вестник“ се заменят с „„Държавен вестник“ – "
+            "официално издание“.")  # fmt: skip
+    assert o.kind == "replace-words" and o.everywhere and o.targets == []
+    assert o.old == "Държавен вестник" and o.new == "„Държавен вестник“ – официално издание"
+
+
+def test_renumber_singular():
+    o = one("Досегашната ал. 3 става ал. 4.")
+    assert labels(o.targets) == ["ал. 3"] and labels(o.to) == ["ал. 4"]
+
+
+@pytest.mark.parametrize(
+    ("text", "date", "rule", "targets"),
+    [
+        ("Законът влиза в сила от 1 януари 2027 г.", "2027-01-01", "date", []),
+        ("Параграф 3 влиза в сила от 1.07.2027 г.", "2027-07-01", "date", ["§ 3"]),
+        (
+            "Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+            None,
+            "promulgation",
+            [],
+        ),
+        ("Законът влиза в сила три дни след обнародването му.", None, "promulgation+3d", []),
+    ],
+)
+def test_in_force(text, date, rule, targets):
+    o = one(text)
+    assert (o.kind, o.in_force, o.in_force_rule, labels(o.targets)) == (
+        "set-in-force", date, rule, targets,
+    )  # fmt: skip
+
+
+def test_in_force_with_exception_clause():
+    ops, _ = classify_text(
+        "Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с изключение "
+        "на § 3 и 5, които влизат в сила от 1 юли 2027 г.", _Ctx(), unit="x",
+    )  # fmt: skip
+    assert [(o.in_force_rule, o.in_force, labels(o.targets)) for o in ops] == [
+        ("promulgation", None, []),
+        ("date", "2027-07-01", ["§ 3", "§ 5"]),
+    ]
+
+
+def test_unrecognized_main_body_is_flagged_not_dropped():
+    assert one("Член 5 се чете по нов начин.").kind == "unparsed"
+    assert one("Започнатите производства се довършват по досегашния ред.",
+               in_supplementary=True).kind == "provision"  # fmt: skip
+
+
+# Idioms below are quoted from the ЗИД на ДОПК, ДВ бр. 85/2026 (idMat 245886).
+
+
+def test_punctuation_then_append_or_insert_words():
+    o = one("В т. 1 накрая се поставя запетая и се добавя „както и дали титулярят на сметка е "
+            "представил валидна декларация по чл. 142т“;")  # fmt: skip
+    assert o.kind == "append-words" and labels(o.targets) == ["т. 1"]
+    assert o.new and o.new.startswith("както и дали")
+    o = one("В т. 1 след думата „консултантите“ се поставя запетая и се добавя „с изключение "
+            "на освободените по чл. 143я, ал. 10, т. 3“.")  # fmt: skip
+    assert (o.kind, o.anchor) == ("insert-words", "консултантите")
+
+
+def test_delete_words_with_adjacent_punctuation():
+    o = one("В чл. 142ч думите „предоставен на Европейската комисия съгласно чл. 142г, ал. 2, на "
+            "всеки три години“ и запетаята пред тях се заличават.")  # fmt: skip
+    assert o.kind == "delete-words" and labels(o.targets) == ["чл. 142ч"]
+
+
+def test_replace_words_with_unbalanced_nested_quotes_and_sas():
+    o = one("в т. 32, в изречение първо думите „освен когато тя е считана за съществуваща сметка "
+            "по смисъла на т. 31, буква „б“ се заменят с „както и финансова сметка“;")  # fmt: skip
+    assert (o.kind, o.note, labels(o.targets)) == ("replace-words", "unbalanced quotes", ["т. 32"])
+    o = one("в т. 52 думите „двете образувания“ се заменят със „за целите на глава шестнадесета“;")
+    assert (o.kind, o.new) == ("replace-words", "за целите на глава шестнадесета")
+
+
+def test_citations_inside_quotes_are_not_targets():
+    ctx = _Ctx(path=())
+    ops, _ = classify_text(
+        "В чл. 143п, ал. 4 думите „т. 1 – 3“ се заменят с „т. 1 – 4“, а думите „ал. 2, т. 4“ "
+        "се заменят с „ал. 2, т. 5“.", ctx, unit="x",
+    )  # fmt: skip
+    assert [labels(o.targets) for o in ops] == [["чл. 143п, ал. 4"], ["чл. 143п, ал. 4"]]
+
+
+def test_stacked_suffix_context_is_flagged():
+    _, ctx = classify_text("В чл. 143п1 се правят следните изменения и допълнения:", _Ctx())
+    assert ctx.stacked
+    ops, _ = classify_text("В ал. 2 след думите „X“ се добавя „Y“.", ctx, unit="x")
+    assert ops[0].note == "след; stacked suffix unsupported"

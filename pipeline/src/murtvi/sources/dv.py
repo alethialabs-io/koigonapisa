@@ -1,0 +1,281 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Държавен вестник (dv.parliament.bg): issue TOC, materials, RSS.
+
+Verified 2026-12-10 (see pipeline/README.md for the full list):
+
+* All pages are served as UTF-8 (``Content-Type: text/html;charset=utf-8`` and a
+  matching ``<meta>``); no windows-1251 seen. :func:`decode_html` still honors
+  header → meta → BOM → strict UTF-8 → windows-1251, in that order.
+* ``materiali.faces?idObj=N`` (TOC) works with a plain GET, no JSF session. Its
+  header line ("брой: 46, от дата 10.12.2026") is **wrong**: it shows the same
+  value for every idObj. The real issue number and date are on each material
+  page ("брой: 90, от дата 30.9.2026 г."), so take them from there.
+* ``showMaterialDV.jsp?idMat=N`` wraps the Word-HTML of one act in site chrome;
+  the act body is the ``<div style="width: 100%">`` after ``span.tdHead1``.
+* ``robots.txt`` is 404 (no restrictions). The F5 WAF refused TCP connections
+  once after ~2 s spacing; the client backs off and retries.
+* ``rss_newspaper.jsp``: items are fine UTF-8, but the channel title is
+  double-encoded (UTF-8 read as Latin-1) and the description contains the
+  unrendered JSP expression ``br.getNomer()``. Items link to ``materiali.faces``
+  (issue level), not to materials.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from lxml import etree
+from lxml import html as lhtml
+
+from murtvi.parse.normalize import normalize_inline, normalize_text
+from murtvi.sources.fetcher import Fetched, Fetcher
+from murtvi.sources.xml import elems, first
+
+BASE = "https://dv.parliament.bg/DVWeb"
+RSS_URL = f"{BASE}/rss_newspaper.jsp"
+
+
+def issue_url(id_obj: int) -> str:
+    return f"{BASE}/materiali.faces?idObj={id_obj}"
+
+
+def material_url(id_mat: int) -> str:
+    return f"{BASE}/showMaterialDV.jsp?idMat={id_mat}"
+
+
+# --------------------------------------------------------------------------- decoding
+
+_META_CHARSET_RE = re.compile(rb"""<meta[^>]+charset\s*=\s*["']?([A-Za-z0-9_-]+)""", re.I)
+_HEADER_CHARSET_RE = re.compile(r"charset\s*=\s*\"?([A-Za-z0-9_-]+)", re.I)
+
+
+def detect_charset(raw: bytes, content_type: str | None = None) -> str:
+    """Charset by precedence: HTTP header, <meta>, BOM, valid UTF-8, windows-1251."""
+    if content_type and (m := _HEADER_CHARSET_RE.search(content_type)):
+        return m.group(1).lower()
+    if m2 := _META_CHARSET_RE.search(raw[:4096]):
+        return m2.group(1).decode("ascii").lower()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return "utf-8"
+    try:
+        raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return "windows-1251"
+    return "utf-8"
+
+
+def decode_html(raw: bytes, content_type: str | None = None) -> str:
+    charset = detect_charset(raw, content_type)
+    try:
+        return raw.decode(charset)
+    except (LookupError, UnicodeDecodeError):
+        # Header lied (or unknown codec): fall back to content sniffing.
+        return raw.decode(detect_charset(raw, None), errors="replace")
+
+
+def fix_mojibake(text: str) -> str:
+    """Undo UTF-8-read-as-Latin-1 double encoding ("ÐÑÑÐ¶Ð°Ð²ÐµÐ½" → "Държавен")."""
+    if not re.search("[\u00d0\u00d1][\u0080-\u00bf]", text):
+        return text
+    try:
+        return text.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return text
+
+
+# --------------------------------------------------------------------------- TOC
+
+
+@dataclass(frozen=True)
+class TocMaterial:
+    issuer: str
+    title: str
+    id_mat: int
+    page: int | None
+
+
+@dataclass(frozen=True)
+class IssueToc:
+    materials: list[TocMaterial]
+    #: The page's own "брой: N, от дата D" line. Unreliable (constant across issues).
+    header_unreliable: str | None = None
+    result_count: int | None = None
+
+
+_PAGE_RE = re.compile(r"стр\.\s*(\d+)")
+_IDMAT_RE = re.compile(r"idMat=(\d+)")
+
+
+def parse_issue_toc(text: str) -> IssueToc:
+    doc = lhtml.fromstring(text)
+    materials: list[TocMaterial] = []
+    rows = elems(doc, '//table[@id="material_form:dataTable1"]/tbody/tr/td')
+    for td in rows:
+        strong = first(td, ".//strong")
+        link = elems(td, './/a[contains(@href, "idMat=")]')
+        if strong is None or not link:
+            continue
+        m = _IDMAT_RE.search(link[0].get("href", ""))
+        if not m:
+            continue
+        # Title = text between <strong>…</strong><br> and the next <br>.
+        title_parts: list[str] = []
+        node = strong.getnext()
+        tail = strong.tail or ""
+        if node is not None and node.tag == "br":
+            tail = node.tail or ""
+        title_parts.append(tail)
+        cell_text = " ".join(td.itertext())
+        pm = _PAGE_RE.search(cell_text)
+        materials.append(
+            TocMaterial(
+                issuer=normalize_inline(strong.text_content()),
+                title=normalize_inline(" ".join(title_parts)),
+                id_mat=int(m.group(1)),
+                page=int(pm.group(1)) if pm else None,
+            )
+        )
+    marks = [normalize_inline(e.text_content()) for e in elems(doc, '//span[@class="mark"]')]
+    header = " ".join(x for x in marks if x.startswith("брой") or re.match(r"\d", x)) or None
+    count = next(
+        (int(m.group(1)) for x in marks if (m := re.search(r"Намерени резултати:\s*(\d+)", x))),
+        None,
+    )
+    return IssueToc(materials=materials, header_unreliable=header, result_count=count)
+
+
+# --------------------------------------------------------------------------- material
+
+
+@dataclass
+class Material:
+    title: str
+    issue_number: int | None
+    issue_date: str | None  # ISO
+    section: str | None
+    issuer: str | None
+    page: int | None
+    #: Normalized lines in document order; ``<br>`` inside a paragraph splits lines.
+    lines: list[str] = field(default_factory=list)
+
+
+_ISSUE_RE = re.compile(r"брой:\s*(\d+),\s*от дата\s*(\d{1,2})\.(\d{1,2})\.(\d{4})")
+_BR = "\x0b"
+_WS_RE = re.compile(r"\s+")
+_BLOCK_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "li"}
+
+
+def _element_lines(el: lhtml.HtmlElement) -> list[str]:
+    """Paragraph → lines, with raw source whitespace folded and <br> as a break."""
+    buf: list[str] = []
+
+    def walk(node: lhtml.HtmlElement) -> None:
+        if node.tag == "br":
+            buf.append(_BR)
+        elif isinstance(node.tag, str) and node.text:
+            buf.append(_WS_RE.sub(" ", node.text))
+        for child in node:
+            if isinstance(child.tag, str) and child.tag.lower() in _BLOCK_TAGS:
+                continue  # nested blocks are emitted on their own
+            walk(child)
+            if child.tail:
+                buf.append(_WS_RE.sub(" ", child.tail))
+
+    walk(el)
+    return [t for piece in "".join(buf).split(_BR) if (t := normalize_text(piece))]
+
+
+def material_lines(body: lhtml.HtmlElement) -> list[str]:
+    lines: list[str] = []
+    for el in body.iter():
+        if isinstance(el.tag, str) and el.tag.lower() in _BLOCK_TAGS:
+            lines.extend(_element_lines(el))
+    return lines
+
+
+def parse_material(text: str) -> Material:
+    """Parse a ``showMaterialDV.jsp`` page (already decoded)."""
+    doc = lhtml.fromstring(text)
+    etree.strip_elements(doc, etree.Comment, "script", "style", with_tail=False)
+    title_el = elems(doc, '//span[@class="tdHead1"]')
+    title = normalize_inline(title_el[0].text_content()) if title_el else ""
+    issuer_el = elems(doc, '//div[@class="titleHead"]')
+    issuer = normalize_inline(issuer_el[0].text_content()) if issuer_el else None
+    issue_number = issue_date = section = None
+    page = None
+    for mark in elems(doc, '//span[@class="mark"]'):
+        t = normalize_inline(mark.text_content())
+        if m := _ISSUE_RE.search(t):
+            issue_number = int(m.group(1))
+            issue_date = f"{m.group(4)}-{int(m.group(3)):02d}-{int(m.group(2)):02d}"
+            rest = t[m.end() :].strip(" г.")
+            section = rest.strip() or None
+        elif pm := re.match(r"стр\.\s*(\d+)", t):
+            page = int(pm.group(1))
+    bodies = elems(doc, '//div[contains(translate(@style, " ", ""), "width:100%")]')
+    body = bodies[0] if bodies else doc
+    return Material(
+        title=title,
+        issue_number=issue_number,
+        issue_date=issue_date,
+        section=section,
+        issuer=issuer,
+        page=page,
+        lines=material_lines(body),
+    )
+
+
+# --------------------------------------------------------------------------- RSS
+
+
+@dataclass(frozen=True)
+class RssItem:
+    issuer: str
+    title: str
+    id_obj: int | None
+    category: str | None
+    pub_date: str | None  # ISO date
+
+
+def parse_rss(raw: bytes) -> list[RssItem]:
+    root = etree.fromstring(raw, parser=etree.XMLParser(recover=True))
+    items: list[RssItem] = []
+    for it in root.iter("item"):
+        link = it.findtext("link") or ""
+        m = re.search(r"idObj=(\d+)", link)
+        pub = (it.findtext("pubDate") or "").strip()
+        items.append(
+            RssItem(
+                issuer=normalize_inline(fix_mojibake(it.findtext("title") or "")),
+                title=normalize_inline(fix_mojibake(it.findtext("description") or "")),
+                id_obj=int(m.group(1)) if m else None,
+                category=normalize_inline(it.findtext("category") or "") or None,
+                pub_date=pub[:10] if re.match(r"\d{4}-\d{2}-\d{2}", pub) else None,
+            )
+        )
+    return items
+
+
+def parse_rss_channel_title(raw: bytes) -> str:
+    root = etree.fromstring(raw, parser=etree.XMLParser(recover=True))
+    return normalize_inline(fix_mojibake(root.findtext("channel/title") or ""))
+
+
+# --------------------------------------------------------------------------- fetch
+
+
+def fetch_issue(fetcher: Fetcher, id_obj: int) -> tuple[Fetched, IssueToc]:
+    f = fetcher.get(issue_url(id_obj))
+    return f, parse_issue_toc(decode_html(f.content, f.content_type))
+
+
+def fetch_material(fetcher: Fetcher, id_mat: int) -> tuple[Fetched, Material]:
+    f = fetcher.get(material_url(id_mat))
+    return f, parse_material(decode_html(f.content, f.content_type))
+
+
+def fetch_rss(fetcher: Fetcher) -> tuple[Fetched, list[RssItem]]:
+    f = fetcher.get(RSS_URL)
+    return f, parse_rss(f.content)

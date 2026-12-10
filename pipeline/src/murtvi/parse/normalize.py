@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Text normalization for official Bulgarian texts.
+
+Applied to every line before structural parsing, so offsets in references and
+anchors are offsets into *normalized* text. The transformation is deterministic
+and documented here:
+
+* NBSP, narrow NBSP, figure space, tabs → space; runs of whitespace → one space;
+* soft hyphen (U+00AD), zero-width space/joiners, BOM → removed;
+* quotes: Bulgarian typography uses „…“. ”/″/« → “ or „; ASCII ``"`` becomes „
+  when it opens (start of line or after whitespace/opening bracket) and “ otherwise;
+* Latin look-alike letters inside an otherwise Cyrillic word are mapped to
+  Cyrillic (the ДВ text of ГПК's ЗИД in бр. 92/2026 spells "oбн." with a Latin o).
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+
+_SPACE_RE = re.compile("[ \\t\\u00a0\\u2007\\u202f\\u2009\\u200a\\u3000]+")
+_DROP = dict.fromkeys(map(ord, "\u00ad\u200b\u200c\u200d\ufeff\u2060"), None)
+_QUOTE_MAP = str.maketrans({"”": "“", "″": "“", "«": "„", "»": "“", "‟": "„"})
+_ASCII_QUOTE_RE = re.compile(r'(^|[\s(\[„])"|"')
+
+#: Latin letters that are visually identical to Cyrillic ones.
+_HOMOGLYPHS = str.maketrans(
+    {
+        "a": "а",
+        "e": "е",
+        "o": "о",
+        "p": "р",
+        "c": "с",
+        "x": "х",
+        "y": "у",
+        "A": "А",
+        "B": "В",
+        "E": "Е",
+        "K": "К",
+        "M": "М",
+        "H": "Н",
+        "O": "О",
+        "P": "Р",
+        "C": "С",
+        "T": "Т",
+        "X": "Х",
+    }
+)
+_WORD_RE = re.compile(r"[^\W\d_]+")
+_CYR_RE = re.compile(r"[а-яА-ЯѝЍ]")
+_LAT_RE = re.compile(r"[A-Za-z]")
+_HOMOGLYPH_LATIN = set("aeopcxyABEKMHOPCTX")
+
+
+def _fix_word(m: re.Match[str]) -> str:
+    w = m.group(0)
+    if not (_CYR_RE.search(w) and _LAT_RE.search(w)):
+        return w
+    if any(ch.isascii() and ch.isalpha() and ch not in _HOMOGLYPH_LATIN for ch in w):
+        return w  # a genuine mixed token (e.g. "IRIS-Tсистеми"), leave it alone
+    return w.translate(_HOMOGLYPHS)
+
+
+def _ascii_quotes(text: str) -> str:
+    def repl(m: re.Match[str]) -> str:
+        return (m.group(1) + "„") if m.group(1) is not None else "“"
+
+    return _ASCII_QUOTE_RE.sub(repl, text)
+
+
+def normalize_text(text: str) -> str:
+    """Normalize one line (or paragraph) of official text. Idempotent."""
+    t = unicodedata.normalize("NFC", text).translate(_DROP)
+    t = t.translate(_QUOTE_MAP)
+    t = _ascii_quotes(t)
+    t = _WORD_RE.sub(_fix_word, t)
+    t = _SPACE_RE.sub(" ", t)
+    t = re.sub(r" *\n *", "\n", t)
+    return t.strip()
+
+
+def normalize_inline(text: str) -> str:
+    """Like :func:`normalize_text` but also folds newlines (titles, TOC entries)."""
+    return " ".join(normalize_text(text).split())
+
+
+__all__ = ["normalize_inline", "normalize_text"]

@@ -19,18 +19,19 @@ inductive Zone where
   deriving DecidableEq, Repr
 
 /-- One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the
-Bulgarian alphabet (а = 1, б = 2, …), `0` for none: чл. 12а = `.art 12 1`.
+Bulgarian alphabet (а = 1, б = 2, …), `0` for none: чл. 12а = `.art 12 1`. `sup` is a
+superscript on a stacked suffix: чл. 143я¹ = `.art 143 30 1`.
 For `.letter c` (буква), `c` is the letter's index: б. „в“ = `.letter 3`. -/
 inductive Seg where
-  | part     (n : Nat)        -- Част
-  | division (n : Nat)        -- Дял
-  | chapter  (n s : Nat)      -- Глава
-  | section  (n s : Nat)      -- Раздел
-  | art      (n s : Nat)      -- Член
-  | para     (n s : Nat)      -- Алинея
-  | item     (n s : Nat)      -- Точка
-  | letter   (c : Nat)        -- Буква
-  | sec      (z : Zone) (n s : Nat)  -- § in a supplementary zone
+  | part     (n : Nat)                                    -- Част
+  | division (n : Nat)                                    -- Дял
+  | chapter  (n : Nat) (s : Nat := 0)                     -- Глава
+  | section  (n : Nat) (s : Nat := 0)                     -- Раздел
+  | art      (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Член
+  | para     (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Алинея
+  | item     (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Точка
+  | letter   (c : Nat)                                    -- Буква
+  | sec      (z : Zone) (n : Nat) (s : Nat := 0) (sup : Nat := 0)  -- § in a supplementary zone
   deriving DecidableEq, Repr
 
 abbrev Path := List Seg

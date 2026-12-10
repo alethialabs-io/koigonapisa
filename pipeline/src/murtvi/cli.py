@@ -1,0 +1,237 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""``murtvi`` command line.
+
+Every ``fetch`` goes through the manifest: a URL already fetched is served from
+``data/raw`` and never requested again unless ``--refresh`` is given.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from dataclasses import asdict
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+
+from murtvi import config
+from murtvi.model import DvIssue, Interval, dump
+from murtvi.parse.amending import classify_act, extract_in_force
+from murtvi.parse.normalize import normalize_text
+from murtvi.parse.structure import ParsedAct, parse_structure, to_schema_units
+from murtvi.refs.extract import extract_refs, to_references
+from murtvi.refs.registry import load_registry
+from murtvi.sources import constcourt, dv, parliament
+from murtvi.sources.fetcher import Fetched, Fetcher
+from murtvi.store import RawStore
+
+app = typer.Typer(no_args_is_help=True, help="Мъртви членове ingestion pipeline.")
+fetch_app = typer.Typer(no_args_is_help=True, help="Fetch official sources (cache-first).")
+parse_app = typer.Typer(no_args_is_help=True, help="Parse fetched material.")
+app.add_typer(fetch_app, name="fetch")
+app.add_typer(parse_app, name="parse")
+
+Refresh = Annotated[bool, typer.Option("--refresh", help="Fetch again even if in the manifest.")]
+
+
+def _fetcher(refresh: bool = False) -> Fetcher:
+    return Fetcher(RawStore(config.raw_dir()), config.manifests_dir(), refresh=refresh)
+
+
+def _emit(obj: Any) -> None:
+    sys.stdout.write(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+
+
+def _status(f: Fetched) -> None:
+    state = "cached" if f.cached else "fetched"
+    typer.echo(f"{state} {f.entry.method} {f.entry.url} sha256={f.sha256} size={f.entry.size}",
+               err=True)  # fmt: skip
+
+
+# --------------------------------------------------------------------------- fetch
+
+
+@fetch_app.command("parliament-acts")
+def fetch_parliament_acts(
+    assembly: Annotated[int | None, typer.Option(help="Народно събрание id (A_ns_id).")] = None,
+    refresh: Refresh = False,
+) -> None:
+    """Adopted laws of the current (or given) Народно събрание."""
+    f, acts = parliament.fetch_acts(_fetcher(refresh), assembly)
+    _status(f)
+    _emit([a.model_dump() for a in acts])
+
+
+@fetch_app.command("parliament-act")
+def fetch_parliament_act(act_id: int, refresh: Refresh = False) -> None:
+    """One adopted law, incl. L_Act_dv_ID (= ДВ idObj). Word-HTML body omitted from output."""
+    f, act = parliament.fetch_act(_fetcher(refresh), act_id)
+    _status(f)
+    _emit(act.model_dump(include={"id", "title", "bill_title", "date", "date2", "dv_number",
+                                  "dv_year", "dv_id", "sign"}))  # fmt: skip
+
+
+@fetch_app.command("assemblies")
+def fetch_assemblies(refresh: Refresh = False) -> None:
+    f, items = parliament.fetch_assemblies(_fetcher(refresh))
+    _status(f)
+    _emit([a.model_dump() for a in items])
+
+
+@fetch_app.command("dv-issue")
+def fetch_dv_issue(idobj: int, refresh: Refresh = False) -> None:
+    """ДВ issue table of contents (materials with idMat)."""
+    f, toc = dv.fetch_issue(_fetcher(refresh), idobj)
+    _status(f)
+    _emit({"idObj": idobj, **asdict(toc)})
+
+
+@fetch_app.command("dv-material")
+def fetch_dv_material(idmat: int, refresh: Refresh = False) -> None:
+    """One ДВ material (Word-HTML act text)."""
+    f, mat = dv.fetch_material(_fetcher(refresh), idmat)
+    _status(f)
+    d = asdict(mat)
+    d["lines"] = len(mat.lines)
+    _emit({"idMat": idmat, **d})
+
+
+@fetch_app.command("dv-rss")
+def fetch_dv_rss(refresh: Refresh = False) -> None:
+    f, items = dv.fetch_rss(_fetcher(refresh))
+    _status(f)
+    _emit([asdict(i) for i in items])
+
+
+@fetch_app.command("constcourt-index")
+def fetch_constcourt_index(
+    refresh: Refresh = False,
+    limit: Annotated[int | None, typer.Option(help="Print only the first N entries.")] = None,
+) -> None:
+    """All Constitutional Court acts with their Диспозитив (one ~2 MB page)."""
+    f, entries = constcourt.fetch_index(_fetcher(refresh))
+    _status(f)
+    typer.echo(f"{len(entries)} acts", err=True)
+    _emit([asdict(e) for e in entries[:limit]])
+
+
+@fetch_app.command("constcourt-act")
+def fetch_constcourt_act(act_id: int, refresh: Refresh = False) -> None:
+    f, act = constcourt.fetch_act(_fetcher(refresh), act_id)
+    _status(f)
+    d = asdict(act)
+    d["lines"] = len(act.lines)
+    _emit({"act_id": act_id, **d})
+
+
+# --------------------------------------------------------------------------- parse
+
+
+def _act_json(a: ParsedAct, mat: dv.Material) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "title": a.title,
+        "kind": a.kind,
+        "amending": a.amending,
+        "amends": a.amends,
+        "historyNote": a.history_note,
+        "units": [
+            {
+                "slug": u.slug,
+                "label": u.label,
+                "parent": u.parent,
+                "heading": u.heading,
+                "text": u.text,
+                "quoted": u.quoted or None,
+                "line": u.line,
+            }
+            for u in a.units
+        ],
+        "closing": a.closing,
+        "annexes": [{"title": x.title, "lines": len(x.lines)} for x in a.annexes],
+        "inForce": [o.to_json() for o in extract_in_force(a)],
+    }
+    if a.amending:
+        out["operations"] = [o.to_json() for o in classify_act(a)]
+    if mat.issue_date:
+        published = mat.issue_date
+        default = (date.fromisoformat(published) + timedelta(days=3)).isoformat()
+        issue = DvIssue(year=int(published[:4]), number=mat.issue_number or 0, date=published)
+        out["schemaUnits"] = [
+            dump(u) for u in to_schema_units(a, published=published, in_force=default, dv=issue)
+        ]
+    return out
+
+
+@parse_app.command("dv-material")
+def parse_dv_material(
+    idmat: Annotated[int | None, typer.Argument(help="idMat (fetched cache-first).")] = None,
+    file: Annotated[Path | None, typer.Option(help="Parse a local HTML file instead.")] = None,
+    as_json: Annotated[bool, typer.Option("--json", help="Full JSON output.")] = False,
+    refresh: Refresh = False,
+) -> None:
+    """Structure (units with paths), ЗИД operations and in-force clauses of a material.
+
+    ``schemaUnits`` use the ЗНА чл. 40, ал. 1 default (ДВ date + 3 days) as the
+    in-force date; per-provision overrides are listed under ``inForce``.
+    """
+    if file is not None:
+        mat = dv.parse_material(dv.decode_html(file.read_bytes()))
+        source = str(file)
+    elif idmat is not None:
+        f, mat = dv.fetch_material(_fetcher(refresh), idmat)
+        _status(f)
+        source = dv.material_url(idmat)
+    else:
+        raise typer.BadParameter("give IDMAT or --file")
+    acts = parse_structure(mat.lines)
+    result: dict[str, Any] = {
+        "source": source,
+        "title": mat.title,
+        "issue": {"number": mat.issue_number, "date": mat.issue_date, "section": mat.section},
+        "acts": [_act_json(a, mat) for a in acts],
+    }
+    if as_json:
+        _emit(result)
+        return
+    for a in result["acts"]:
+        ops = a.get("operations", [])
+        typer.echo(f"{a['kind']:14} {len(a['units']):4} units {len(ops):3} ops  {a['title']}")
+        for u in a["units"]:
+            typer.echo(f"  {u['slug']:32} {(u['heading'] or u['text'])[:70]}")
+
+
+@app.command("refs")
+def refs_cmd(
+    file: Annotated[Path, typer.Argument(help="ДВ material HTML or a plain-text file.")],
+    act: Annotated[str, typer.Option(help="Slug of the citing act (for self-references).")] = (
+        "self"
+    ),
+    live_from: Annotated[str, typer.Option(help="Start of the citing text's life.")] = (
+        "1879-01-01"
+    ),
+) -> None:
+    """Extract references; prints one schema ``Reference`` per line (JSONL)."""
+    registry = load_registry()
+    raw = file.read_bytes()
+    live = Interval(**{"from": live_from})
+    sniff = raw[:2048].lower()
+    if b"<html" in sniff or b"<p" in sniff:
+        mat = dv.parse_material(dv.decode_html(raw))
+        for parsed in parse_structure(mat.lines):
+            for u in parsed.units:
+                matches = extract_refs(u.text, act=act, src=u.path, registry=registry)
+                for r in to_references(matches, act=act, src=u.path, live=live,
+                                       registry=registry):  # fmt: skip
+                    sys.stdout.write(json.dumps(dump(r), ensure_ascii=False) + "\n")
+        return
+    text = normalize_text(raw.decode("utf-8"))
+    matches = extract_refs(text, act=act, src=(), registry=registry)
+    for r in to_references(matches, act=act, src=(), live=live, registry=registry):
+        sys.stdout.write(json.dumps(dump(r), ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":  # pragma: no cover
+    app()

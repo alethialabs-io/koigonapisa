@@ -4,247 +4,798 @@
   "title": "Мъртви членове — export contract",
   "description": "Single source of truth for data exchanged between pipeline (Python), kernel (Lean) and web (TypeScript). The pipeline's `export` stage writes files matching these definitions into data/export/. Dates are ISO-8601 calendar dates (Europe/Sofia).",
   "$defs": {
-    "Date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-    "Sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "Date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "ActSlug": {
       "description": "Stable lowercase Latin slug, e.g. 'zzd', 'konstitutsiya', 'zid-dopk-2026-105'.",
-      "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
     "ActKind": {
-      "enum": ["konstitutsiya", "kodeks", "zakon", "zid", "pravilnik", "naredba", "postanovlenie", "reshenie-ks", "other"]
+      "enum": [
+        "konstitutsiya",
+        "kodeks",
+        "zakon",
+        "zid",
+        "pravilnik",
+        "naredba",
+        "postanovlenie",
+        "reshenie-ks",
+        "other"
+      ]
     },
     "Zone": {
       "description": "Supplementary-provision zone for § units: ДР, ПР, ЗР, ПЗР, ПДР.",
-      "enum": ["dr", "pr", "zr", "pzr", "pdr"]
+      "enum": [
+        "dr",
+        "pr",
+        "zr",
+        "pzr",
+        "pdr"
+      ]
     },
     "Segment": {
       "description": "One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the Bulgarian alphabet (а=1, б=2, …), so чл. 12а = {t:'art', n:12, s:1}. For 'letter' (буква), n is the letter's index.",
       "type": "object",
-      "required": ["t", "n"],
+      "required": [
+        "t",
+        "n"
+      ],
       "additionalProperties": false,
       "properties": {
-        "t": { "enum": ["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec"] },
-        "n": { "type": "integer", "minimum": 0 },
-        "s": { "type": "integer", "minimum": 0, "default": 0 },
-        "zone": { "$ref": "#/$defs/Zone" }
+        "t": {
+          "enum": [
+            "part",
+            "division",
+            "chapter",
+            "section",
+            "art",
+            "para",
+            "item",
+            "letter",
+            "sec"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "s": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "zone": {
+          "$ref": "#/$defs/Zone"
+        },
+        "sup": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Superscript index on a stacked suffix: чл. 143я¹ = {t:'art', n:143, s:30, sup:1}."
+        }
       }
     },
     "UnitRef": {
       "type": "object",
-      "required": ["act", "path", "label", "slug"],
+      "required": [
+        "act",
+        "path",
+        "label",
+        "slug"
+      ],
       "additionalProperties": false,
       "properties": {
-        "act": { "$ref": "#/$defs/ActSlug" },
-        "path": { "type": "array", "items": { "$ref": "#/$defs/Segment" } },
-        "label": { "description": "Bulgarian citation form, e.g. 'чл. 12а, ал. 3, т. 2, б. „в“ от ЗЗД'.", "type": "string" },
-        "slug": { "description": "URL slug, e.g. 'chl-12a/al-3/t-2/b-v'. Empty string = whole act.", "type": "string" }
+        "act": {
+          "$ref": "#/$defs/ActSlug"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Segment"
+          }
+        },
+        "label": {
+          "description": "Bulgarian citation form, e.g. 'чл. 12а, ал. 3, т. 2, б. „в“ от ЗЗД'.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug, e.g. 'chl-12a/al-3/t-2/b-v'. Empty string = whole act.",
+          "type": "string"
+        }
       }
     },
     "DvIssue": {
       "description": "Държавен вестник issue. idObj is dv.parliament.bg's issue id (= parliament.bg L_Act_dv_ID).",
       "type": "object",
-      "required": ["year", "number", "date"],
+      "required": [
+        "year",
+        "number",
+        "date"
+      ],
       "additionalProperties": false,
       "properties": {
-        "year": { "type": "integer" },
-        "number": { "type": "integer" },
-        "date": { "$ref": "#/$defs/Date" },
-        "idObj": { "type": "integer" }
+        "year": {
+          "type": "integer"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "date": {
+          "$ref": "#/$defs/Date"
+        },
+        "idObj": {
+          "type": "integer"
+        }
       }
     },
     "Interval": {
       "description": "Half-open [from, to). Missing `to` = open-ended.",
       "type": "object",
-      "required": ["from"],
+      "required": [
+        "from"
+      ],
       "additionalProperties": false,
-      "properties": { "from": { "$ref": "#/$defs/Date" }, "to": { "$ref": "#/$defs/Date" } }
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/Date"
+        },
+        "to": {
+          "$ref": "#/$defs/Date"
+        }
+      }
     },
     "Cause": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "enum": ["enacted", "amended", "inserted", "renumbered", "repealed", "ks-voided", "lapsed", "seed"] },
-        "dv": { "$ref": "#/$defs/DvIssue" },
-        "by": { "$ref": "#/$defs/UnitRef" },
-        "ruling": { "type": "string", "description": "КС ruling label, e.g. 'Решение № 8 от 23.06.2026 г. по к.д. № 19/2025 г.'" },
-        "from": { "type": "array", "items": { "$ref": "#/$defs/Segment" }, "description": "Previous path, for 'renumbered'." }
+        "type": {
+          "enum": [
+            "enacted",
+            "amended",
+            "inserted",
+            "renumbered",
+            "repealed",
+            "ks-voided",
+            "lapsed",
+            "seed"
+          ]
+        },
+        "dv": {
+          "$ref": "#/$defs/DvIssue"
+        },
+        "by": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "ruling": {
+          "type": "string",
+          "description": "КС ruling label, e.g. 'Решение № 8 от 23.06.2026 г. по к.д. № 19/2025 г.'"
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "description": "Previous path, for 'renumbered'."
+        }
       }
     },
     "Version": {
       "type": "object",
-      "required": ["span", "status", "cause"],
+      "required": [
+        "span",
+        "status",
+        "cause"
+      ],
       "additionalProperties": false,
       "properties": {
-        "span": { "$ref": "#/$defs/Interval" },
-        "published": { "$ref": "#/$defs/Date" },
-        "status": { "enum": ["live", "repealed", "voided", "pending"] },
-        "cause": { "$ref": "#/$defs/Cause" },
-        "text": { "type": "string" },
-        "textSha256": { "$ref": "#/$defs/Sha256" },
-        "consolidation": { "enum": ["verbatim", "derived", "partial"], "description": "verbatim = read from an official text; derived = produced by applying amendments; partial = an amendment step could not be parsed." }
+        "span": {
+          "$ref": "#/$defs/Interval"
+        },
+        "published": {
+          "$ref": "#/$defs/Date"
+        },
+        "status": {
+          "enum": [
+            "live",
+            "repealed",
+            "voided",
+            "pending"
+          ]
+        },
+        "cause": {
+          "$ref": "#/$defs/Cause"
+        },
+        "text": {
+          "type": "string"
+        },
+        "textSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "consolidation": {
+          "enum": [
+            "verbatim",
+            "derived",
+            "partial"
+          ],
+          "description": "verbatim = read from an official text; derived = produced by applying amendments; partial = an amendment step could not be parsed."
+        }
       }
     },
     "Unit": {
       "type": "object",
-      "required": ["slug", "path", "label", "versions"],
+      "required": [
+        "slug",
+        "path",
+        "label",
+        "versions"
+      ],
       "additionalProperties": false,
       "properties": {
-        "slug": { "type": "string" },
-        "path": { "type": "array", "items": { "$ref": "#/$defs/Segment" } },
-        "label": { "type": "string" },
-        "heading": { "type": "string" },
-        "parent": { "type": "string", "description": "Parent unit slug; absent for top level." },
-        "versions": { "type": "array", "items": { "$ref": "#/$defs/Version" } }
+        "slug": {
+          "type": "string"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Segment"
+          }
+        },
+        "label": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "string",
+          "description": "Parent unit slug; absent for top level."
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Version"
+          }
+        }
       }
     },
     "Anchor": {
       "description": "Where a fact was read. Every Proven finding has at least one official anchor.",
       "type": "object",
-      "required": ["source", "url"],
+      "required": [
+        "source",
+        "url"
+      ],
       "additionalProperties": false,
       "properties": {
-        "source": { "enum": ["dv", "parliament", "constcourt", "derived"] },
-        "url": { "type": "string" },
-        "sha256": { "$ref": "#/$defs/Sha256" },
-        "start": { "type": "integer" },
-        "end": { "type": "integer" },
-        "quote": { "type": "string" },
-        "fact": { "type": "string", "description": "Which fact this anchors, e.g. 'чл. 7 отменен, ДВ бр. 46/2007'." }
+        "source": {
+          "enum": [
+            "dv",
+            "parliament",
+            "constcourt",
+            "derived"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "fact": {
+          "type": "string",
+          "description": "Which fact this anchors, e.g. 'чл. 7 отменен, ДВ бр. 46/2007'."
+        }
       }
     },
-    "ReferenceKind": { "enum": ["explicit", "self", "definition", "delegation", "deadline"] },
+    "ReferenceKind": {
+      "enum": [
+        "explicit",
+        "self",
+        "definition",
+        "delegation",
+        "deadline"
+      ]
+    },
     "Reference": {
       "type": "object",
-      "required": ["id", "src", "tgt", "kind", "quote", "live"],
+      "required": [
+        "id",
+        "src",
+        "tgt",
+        "kind",
+        "quote",
+        "live"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string" },
-        "src": { "$ref": "#/$defs/UnitRef" },
-        "tgt": { "$ref": "#/$defs/UnitRef" },
-        "kind": { "$ref": "#/$defs/ReferenceKind" },
-        "quote": { "type": "string", "description": "The citing words as they appear, e.g. 'по чл. 45, ал. 2'." },
-        "start": { "type": "integer" },
-        "end": { "type": "integer" },
-        "live": { "$ref": "#/$defs/Interval", "description": "When the citing text is in force." }
+        "id": {
+          "type": "string"
+        },
+        "src": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "tgt": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "kind": {
+          "$ref": "#/$defs/ReferenceKind"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The citing words as they appear, e.g. 'по чл. 45, ал. 2'."
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "live": {
+          "$ref": "#/$defs/Interval",
+          "description": "When the citing text is in force."
+        }
       }
     },
     "DefectKind": {
-      "enum": ["dangling", "absent", "repealed", "act-repealed", "pending", "ks-voided", "ks-partial", "misdirected", "orphan-delegation", "expired-deadline", "cycle"]
+      "enum": [
+        "dangling",
+        "absent",
+        "repealed",
+        "act-repealed",
+        "pending",
+        "ks-voided",
+        "ks-partial",
+        "misdirected",
+        "orphan-delegation",
+        "expired-deadline",
+        "cycle"
+      ]
     },
-    "Tier": { "enum": ["proven", "probable", "signal"] },
+    "Tier": {
+      "enum": [
+        "proven",
+        "probable",
+        "signal"
+      ]
+    },
     "Proof": {
       "type": "object",
-      "required": ["module", "theorem", "statement"],
+      "required": [
+        "module",
+        "theorem",
+        "statement"
+      ],
       "additionalProperties": false,
       "properties": {
-        "module": { "type": "string", "description": "Lean module, e.g. 'Corpus.Zzd.Findings'." },
-        "theorem": { "type": "string" },
-        "statement": { "type": "string", "description": "Pretty-printed Lean statement." },
-        "source": { "type": "string", "description": "Full Lean source of the theorem and its certificate." },
-        "axioms": { "type": "array", "items": { "type": "string" } },
-        "checked": { "type": "string", "description": "ISO timestamp of the kernel check." },
-        "leanVersion": { "type": "string" }
+        "module": {
+          "type": "string",
+          "description": "Lean module, e.g. 'Corpus.Zzd.Findings'."
+        },
+        "theorem": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string",
+          "description": "Pretty-printed Lean statement."
+        },
+        "source": {
+          "type": "string",
+          "description": "Full Lean source of the theorem and its certificate."
+        },
+        "axioms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checked": {
+          "type": "string",
+          "description": "ISO timestamp of the kernel check."
+        },
+        "leanVersion": {
+          "type": "string"
+        }
       }
     },
     "Finding": {
       "type": "object",
-      "required": ["id", "act", "reference", "src", "tgt", "kind", "tier", "asOf", "anchors", "explanation"],
+      "required": [
+        "id",
+        "act",
+        "reference",
+        "src",
+        "tgt",
+        "kind",
+        "tier",
+        "asOf",
+        "anchors",
+        "explanation"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "description": "Stable, citable id, e.g. 'zzd-chl-45-al-2--r3'." },
-        "act": { "$ref": "#/$defs/ActSlug" },
-        "reference": { "type": "string" },
-        "src": { "$ref": "#/$defs/UnitRef" },
-        "tgt": { "$ref": "#/$defs/UnitRef" },
-        "kind": { "$ref": "#/$defs/DefectKind" },
-        "tier": { "$ref": "#/$defs/Tier" },
-        "asOf": { "$ref": "#/$defs/Date" },
+        "id": {
+          "type": "string",
+          "description": "Stable, citable id, e.g. 'zzd-chl-45-al-2--r3'."
+        },
+        "act": {
+          "$ref": "#/$defs/ActSlug"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "src": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "tgt": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "kind": {
+          "$ref": "#/$defs/DefectKind"
+        },
+        "tier": {
+          "$ref": "#/$defs/Tier"
+        },
+        "asOf": {
+          "$ref": "#/$defs/Date"
+        },
         "brokenSince": {
           "type": "object",
-          "required": ["date"],
+          "required": [
+            "date"
+          ],
           "additionalProperties": false,
-          "properties": { "date": { "$ref": "#/$defs/Date" }, "cause": { "$ref": "#/$defs/Cause" } }
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/Date"
+            },
+            "cause": {
+              "$ref": "#/$defs/Cause"
+            }
+          }
         },
-        "anchors": { "type": "array", "items": { "$ref": "#/$defs/Anchor" } },
-        "proof": { "$ref": "#/$defs/Proof" },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Anchor"
+          }
+        },
+        "proof": {
+          "$ref": "#/$defs/Proof"
+        },
         "explanation": {
-          "type": "object", "required": ["bg", "en"], "additionalProperties": false,
-          "properties": { "bg": { "type": "string" }, "en": { "type": "string" } }
+          "type": "object",
+          "required": [
+            "bg",
+            "en"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bg": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
         }
       }
     },
     "Health": {
       "type": "object",
-      "required": ["score", "references", "findings"],
+      "required": [
+        "score",
+        "references",
+        "findings"
+      ],
       "additionalProperties": false,
       "properties": {
-        "score": { "type": "number", "minimum": 0, "maximum": 100 },
-        "references": { "type": "integer" },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "references": {
+          "type": "integer"
+        },
         "findings": {
-          "type": "object", "required": ["proven", "probable", "signal"], "additionalProperties": false,
-          "properties": { "proven": { "type": "integer" }, "probable": { "type": "integer" }, "signal": { "type": "integer" } }
+          "type": "object",
+          "required": [
+            "proven",
+            "probable",
+            "signal"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "proven": {
+              "type": "integer"
+            },
+            "probable": {
+              "type": "integer"
+            },
+            "signal": {
+              "type": "integer"
+            }
+          }
         },
         "labyrinth": {
-          "type": "object", "additionalProperties": false,
-          "properties": { "median": { "type": "number" }, "p90": { "type": "number" }, "maxDepth": { "type": "integer" } }
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "median": {
+              "type": "number"
+            },
+            "p90": {
+              "type": "number"
+            },
+            "maxDepth": {
+              "type": "integer"
+            }
+          }
         }
       }
     },
     "ActSummary": {
       "type": "object",
-      "required": ["slug", "kind", "title", "short", "health", "lastAmended", "consolidation"],
+      "required": [
+        "slug",
+        "kind",
+        "title",
+        "short",
+        "health",
+        "lastAmended",
+        "consolidation"
+      ],
       "additionalProperties": false,
       "properties": {
-        "slug": { "$ref": "#/$defs/ActSlug" },
-        "kind": { "$ref": "#/$defs/ActKind" },
-        "title": { "type": "string" },
-        "titleEn": { "type": "string" },
-        "short": { "type": "string", "description": "Acronym, e.g. 'ЗЗД'." },
-        "promulgated": { "$ref": "#/$defs/DvIssue" },
-        "lastAmended": { "$ref": "#/$defs/DvIssue" },
-        "status": { "enum": ["in-force", "repealed", "pending"] },
-        "consolidation": { "enum": ["complete", "partial"] },
-        "health": { "$ref": "#/$defs/Health" }
+        "slug": {
+          "$ref": "#/$defs/ActSlug"
+        },
+        "kind": {
+          "$ref": "#/$defs/ActKind"
+        },
+        "title": {
+          "type": "string"
+        },
+        "titleEn": {
+          "type": "string"
+        },
+        "short": {
+          "type": "string",
+          "description": "Acronym, e.g. 'ЗЗД'."
+        },
+        "promulgated": {
+          "$ref": "#/$defs/DvIssue"
+        },
+        "lastAmended": {
+          "$ref": "#/$defs/DvIssue"
+        },
+        "status": {
+          "enum": [
+            "in-force",
+            "repealed",
+            "pending"
+          ]
+        },
+        "consolidation": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "health": {
+          "$ref": "#/$defs/Health"
+        }
       }
     },
     "Act": {
       "type": "object",
-      "required": ["summary", "units", "references", "findings", "timeline"],
+      "required": [
+        "summary",
+        "units",
+        "references",
+        "findings",
+        "timeline"
+      ],
       "additionalProperties": false,
       "properties": {
-        "summary": { "$ref": "#/$defs/ActSummary" },
-        "timeline": { "description": "Every ДВ issue that touched this act, oldest first.", "type": "array", "items": {
-          "type": "object", "required": ["dv", "change"], "additionalProperties": false,
-          "properties": { "dv": { "$ref": "#/$defs/DvIssue" }, "change": { "type": "string" }, "by": { "$ref": "#/$defs/UnitRef" }, "units": { "type": "array", "items": { "type": "string" } } }
-        } },
-        "units": { "type": "array", "items": { "$ref": "#/$defs/Unit" } },
-        "references": { "type": "array", "items": { "$ref": "#/$defs/Reference" } },
-        "findings": { "type": "array", "items": { "$ref": "#/$defs/Finding" } }
+        "summary": {
+          "$ref": "#/$defs/ActSummary"
+        },
+        "timeline": {
+          "description": "Every ДВ issue that touched this act, oldest first.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dv",
+              "change"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dv": {
+                "$ref": "#/$defs/DvIssue"
+              },
+              "change": {
+                "type": "string"
+              },
+              "by": {
+                "$ref": "#/$defs/UnitRef"
+              },
+              "units": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Unit"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        }
       }
     },
     "Graph": {
       "type": "object",
-      "required": ["nodes", "edges"],
+      "required": [
+        "nodes",
+        "edges"
+      ],
       "additionalProperties": false,
       "properties": {
-        "nodes": { "type": "array", "items": { "type": "object", "required": ["id", "act", "label"], "additionalProperties": false,
-          "properties": { "id": { "type": "string" }, "act": { "type": "string" }, "label": { "type": "string" }, "inDegree": { "type": "integer" }, "depth": { "type": "integer" } } } },
-        "edges": { "type": "array", "items": { "type": "object", "required": ["source", "target", "status"], "additionalProperties": false,
-          "properties": { "source": { "type": "string" }, "target": { "type": "string" }, "status": { "enum": ["ok", "defect", "signal"] }, "finding": { "type": "string" }, "live": { "$ref": "#/$defs/Interval" } } } }
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "act",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "act": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "inDegree": {
+                "type": "integer"
+              },
+              "depth": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "target",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "ok",
+                  "defect",
+                  "signal"
+                ]
+              },
+              "finding": {
+                "type": "string"
+              },
+              "live": {
+                "$ref": "#/$defs/Interval"
+              }
+            }
+          }
+        }
       }
     },
     "Index": {
       "type": "object",
-      "required": ["generatedAt", "asOf", "demo", "acts", "totals"],
+      "required": [
+        "generatedAt",
+        "asOf",
+        "demo",
+        "acts",
+        "totals"
+      ],
       "additionalProperties": false,
       "properties": {
-        "generatedAt": { "type": "string" },
-        "asOf": { "$ref": "#/$defs/Date" },
-        "demo": { "type": "boolean", "description": "true = synthetic demonstration data, never real law. The UI must show a banner." },
-        "acts": { "type": "array", "items": { "$ref": "#/$defs/ActSummary" } },
-        "totals": { "type": "object", "required": ["acts", "references", "proven", "probable", "signal"], "additionalProperties": false,
-          "properties": { "acts": { "type": "integer" }, "references": { "type": "integer" }, "proven": { "type": "integer" }, "probable": { "type": "integer" }, "signal": { "type": "integer" } } }
+        "generatedAt": {
+          "type": "string"
+        },
+        "asOf": {
+          "$ref": "#/$defs/Date"
+        },
+        "demo": {
+          "type": "boolean",
+          "description": "true = synthetic demonstration data, never real law. The UI must show a banner."
+        },
+        "acts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActSummary"
+          }
+        },
+        "totals": {
+          "type": "object",
+          "required": [
+            "acts",
+            "references",
+            "proven",
+            "probable",
+            "signal"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "acts": {
+              "type": "integer"
+            },
+            "references": {
+              "type": "integer"
+            },
+            "proven": {
+              "type": "integer"
+            },
+            "probable": {
+              "type": "integer"
+            },
+            "signal": {
+              "type": "integer"
+            }
+          }
+        }
       }
     }
   }

@@ -1,0 +1,201 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# Benchmark slice (docs/BLUEPRINT.md §5): 20 acts.
+#
+#   slug        stable lowercase Latin id (official transliteration of the acronym)
+#   kind        schema ActKind
+#   title       full title, nominative, as in force
+#   short       acronym used in Bulgarian legal citation
+#   aliases     other ways statutes cite the act: short forms in the
+#               nominative/genitive/dative-of-article ("от Конституцията").
+#               Matching is case-sensitive and on whole words.
+#   forms       inflected full titles as they appear in citations ("от Закона за …")
+#   former      earlier titles of the *same* act (renamed by amendment)
+#   predecessors different, repealed acts the current one replaced. A citation of a
+#               predecessor is NOT a citation of this act; listed so the resolver can
+#               flag references that still point at the repealed act.
+#   promulgated ДВ issue of the original promulgation. `verified: true` only where the
+#               issue was read in an official text fetched by this pipeline (the
+#               "(обн., ДВ, бр. …)" history note of an amending act); otherwise the
+#               value is from general legal knowledge and must be confirmed against
+#               dv.parliament.bg before it is used as a fact (follow-up task).
+#
+# Inflection: Bulgarian titles change in citations — "Закон за X" → "Закона за X",
+# "Граждански процесуален кодекс" → "Гражданския процесуален кодекс". The full-title
+# forms below are written out by hand rather than generated.
+
+acts:
+  - slug: konstitutsiya
+    kind: konstitutsiya
+    title: Конституция на Република България
+    short: КРБ
+    aliases: [Конституцията, Конституция]
+    forms: [Конституцията на Република България]
+    promulgated: {year: 1991, number: 56, verified: false}
+
+  - slug: zna
+    kind: zakon
+    title: Закон за нормативните актове
+    short: ЗНА
+    forms: [Закона за нормативните актове]
+    promulgated: {year: 1973, number: 27, verified: false}
+
+  - slug: zzd
+    kind: zakon
+    title: Закон за задълженията и договорите
+    short: ЗЗД
+    forms: [Закона за задълженията и договорите]
+    promulgated: {year: 1950, number: 275, verified: false}
+
+  - slug: tz
+    kind: zakon
+    title: Търговски закон
+    short: ТЗ
+    forms: [Търговския закон]
+    promulgated: {year: 1991, number: 48, verified: false}
+
+  - slug: gpk
+    kind: kodeks
+    title: Граждански процесуален кодекс
+    short: ГПК
+    forms: [Гражданския процесуален кодекс, Гражданският процесуален кодекс]
+    predecessors:
+      - {title: Граждански процесуален кодекс (1952), note: "отм. с ГПК от 2007 г."}
+    promulgated:
+      year: 2007
+      number: 59
+      verified: true
+      evidence: "ДВ бр. 92/2026, idMat=246208 — history note of the ЗИД на ГПК"
+
+  - slug: nk
+    kind: kodeks
+    title: Наказателен кодекс
+    short: НК
+    forms: [Наказателния кодекс, Наказателният кодекс]
+    promulgated: {year: 1968, number: 26, verified: false}
+
+  - slug: npk
+    kind: kodeks
+    title: Наказателно-процесуален кодекс
+    short: НПК
+    forms: [Наказателно-процесуалния кодекс, Наказателно-процесуалният кодекс]
+    predecessors:
+      - {title: Наказателно-процесуален кодекс (1974), note: "отм. с НПК от 2005 г."}
+    promulgated: {year: 2005, number: 86, verified: false}
+
+  - slug: kt
+    kind: kodeks
+    title: Кодекс на труда
+    short: КТ
+    forms: [Кодекса на труда, Кодексът на труда]
+    promulgated: {year: 1986, number: 26, verified: false}
+
+  - slug: apk
+    kind: kodeks
+    title: Административнопроцесуален кодекс
+    short: АПК
+    forms: [Административнопроцесуалния кодекс, Административнопроцесуалният кодекс]
+    promulgated: {year: 2006, number: 30, verified: false}
+
+  - slug: dopk
+    kind: kodeks
+    title: Данъчно-осигурителен процесуален кодекс
+    short: ДОПК
+    forms: [Данъчно-осигурителния процесуален кодекс, Данъчно-осигурителният процесуален кодекс]
+    predecessors:
+      - {title: Данъчен процесуален кодекс, short: ДПК, note: "отм. с ДОПК"}
+    promulgated: {year: 2005, number: 105, verified: false}
+
+  - slug: zdds
+    kind: zakon
+    title: Закон за данък върху добавената стойност
+    short: ЗДДС
+    forms: [Закона за данък върху добавената стойност]
+    predecessors:
+      - {title: Закон за данък върху добавената стойност (1999), note: "отм. с ЗДДС от 2006 г."}
+    promulgated: {year: 2006, number: 63, verified: false}
+
+  - slug: zkpo
+    kind: zakon
+    title: Закон за корпоративното подоходно облагане
+    short: ЗКПО
+    forms: [Закона за корпоративното подоходно облагане]
+    predecessors:
+      - {title: Закон за корпоративното подоходно облагане (1997), note: "отм. с ЗКПО от 2006 г."}
+    promulgated: {year: 2006, number: 105, verified: false}
+
+  - slug: zdfl
+    kind: zakon
+    title: Закон за данъците върху доходите на физическите лица
+    short: ЗДДФЛ
+    aliases: [ЗДФЛ]
+    forms: [Закона за данъците върху доходите на физическите лица]
+    predecessors:
+      - {title: Закон за облагане доходите на физическите лица, short: ЗОДФЛ, note: "отм. с ЗДДФЛ"}
+    promulgated: {year: 2006, number: 95, verified: false}
+
+  - slug: zop
+    kind: zakon
+    title: Закон за обществените поръчки
+    short: ЗОП
+    forms: [Закона за обществените поръчки]
+    predecessors:
+      - {title: Закон за обществените поръчки (2004), note: "отм. с ЗОП от 2016 г.; same title and acronym"}
+    promulgated: {year: 2016, number: 13, verified: false}
+
+  - slug: zut
+    kind: zakon
+    title: Закон за устройство на територията
+    short: ЗУТ
+    forms: [Закона за устройство на територията]
+    predecessors:
+      - {title: Закон за териториално и селищно устройство, short: ЗТСУ, note: "отм. със ЗУТ"}
+    promulgated: {year: 2001, number: 1, verified: false}
+
+  - slug: kso
+    kind: kodeks
+    title: Кодекс за социалното осигуряване
+    short: КСО
+    forms: [Кодекса за социалното осигуряване, Кодексът за социалното осигуряване]
+    former:
+      - {title: Кодекс за задължителното обществено осигуряване, short: КЗОО, note: "renamed in 2003; unverified"}
+    promulgated: {year: 1999, number: 110, verified: false}
+
+  - slug: zsv
+    kind: zakon
+    title: Закон за съдебната власт
+    short: ЗСВ
+    forms: [Закона за съдебната власт]
+    predecessors:
+      - {title: Закон за съдебната власт (1994), note: "отм. със ЗСВ от 2007 г.; same title and acronym"}
+    promulgated:
+      year: 2007
+      number: 64
+      verified: true
+      evidence: "ДВ бр. 92/2026, idMat=246208, § 8 — history note of ЗСВ"
+
+  - slug: sk
+    kind: kodeks
+    title: Семеен кодекс
+    short: СК
+    forms: [Семейния кодекс, Семейният кодекс]
+    predecessors:
+      - {title: Семеен кодекс (1985), note: "отм. със СК от 2009 г."}
+    promulgated: {year: 2009, number: 47, verified: false}
+
+  - slug: ppzdds
+    kind: pravilnik
+    title: Правилник за прилагане на Закона за данък върху добавената стойност
+    short: ППЗДДС
+    forms: [Правилника за прилагане на Закона за данък върху добавената стойност]
+    basis: zdds
+    promulgated: {year: 2006, number: 76, verified: false}
+
+  - slug: ppzop
+    kind: pravilnik
+    title: Правилник за прилагане на Закона за обществените поръчки
+    short: ППЗОП
+    forms: [Правилника за прилагане на Закона за обществените поръчки]
+    basis: zop
+    promulgated: {year: 2016, number: 28, verified: false}

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+name: pipeline
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "packages/schema/**"
+      - "data/registry/**"
+      - ".github/workflows/pipeline.yml"
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - "packages/schema/**"
+      - "data/registry/**"
+      - ".github/workflows/pipeline.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: uv sync (locked)
+        run: uv sync --locked
+      - name: ruff format
+        run: uv run ruff format --check .
+      - name: ruff check
+        run: uv run ruff check .
+      - name: mypy (strict)
+        run: uv run mypy
+      - name: pytest (offline; live tests are opt-in with -m live)
+        run: uv run pytest

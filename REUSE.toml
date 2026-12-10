@@ -2,15 +2,23 @@ version = 1
 
 [[annotations]]
 path = ["apps/**"]
+precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Alethia Labs"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
 path = ["kernel/**", "pipeline/**", "packages/**"]
+precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Alethia Labs"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["data/**", "docs/**", "review/**", "README.md", "REUSE.toml", ".gitignore"]
+path = ["data/**", "docs/**", "review/**", "README.md", "REUSE.toml", ".gitignore", ".nvmrc", "package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml", "turbo.json", "Makefile", ".github/**"]
 SPDX-FileCopyrightText = "2026 Alethia Labs"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["pipeline/tests/fixtures/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Official texts of the Republic of Bulgaria (ЗАПСП чл. 4, т. 1); compilation 2026 Alethia Labs"
 SPDX-License-Identifier = "CC0-1.0"

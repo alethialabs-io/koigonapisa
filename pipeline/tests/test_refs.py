@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+from __future__ import annotations
+
+import pytest
+
+from murtvi.legal.paths import format_path
+from murtvi.model import Interval, dump
+from murtvi.refs.extract import UNRESOLVED, extract_refs, to_references
+from murtvi.refs.registry import load_registry
+
+from .test_model_schema import validator_for
+
+SLICE = {
+    "konstitutsiya", "zna", "zzd", "tz", "gpk", "nk", "npk", "kt", "apk", "dopk", "zdds",
+    "zkpo", "zdfl", "zop", "zut", "kso", "zsv", "sk", "ppzdds", "ppzop",
+}  # fmt: skip
+
+
+def test_registry_covers_the_slice(registry):
+    assert {a.slug for a in registry.acts} == SLICE
+    assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
+    assert registry.resolve("ЗЗД") == "zzd"
+    assert registry.resolve("Конституцията") == "konstitutsiya"
+    verified = {a.slug for a in registry.acts if a.promulgated and a.promulgated.verified}
+    assert verified == {"gpk", "zsv"}
+    assert registry.get("gpk").promulgated.number == 59  # type: ignore[union-attr]
+
+
+def test_registry_rejects_ambiguous_names(tmp_path):
+    p = tmp_path / "acts.yaml"
+    p.write_text(
+        "acts:\n"
+        "  - {slug: a, kind: zakon, title: Закон А, short: ЗА}\n"
+        "  - {slug: b, kind: zakon, title: Закон Б, short: ЗА}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="ambiguous"):
+        load_registry(p)
+
+
+def refs(text, registry, src=(), act="self"):
+    return extract_refs(text, act=act, src=src, registry=registry)
+
+
+def test_explicit_with_registry_act(registry):
+    text = "съгласно чл. 45, ал. 2 от Закона за задълженията и договорите и чл. 5 от ГПК"
+    r1, r2 = refs(text, registry)
+    assert (r1.kind, r1.act, format_path(r1.path)) == ("explicit", "zzd", "чл. 45, ал. 2")
+    assert r1.quote == "съгласно чл. 45, ал. 2 от Закона за задълженията и договорите"
+    assert text[r1.start : r1.end] == r1.quote
+    assert (r2.act, format_path(r2.path), r2.quote) == ("gpk", "чл. 5", "чл. 5 от ГПК")
+
+
+def test_constitution_and_enumeration(registry):
+    (r,) = refs("На основание чл. 98, т. 4 от Конституцията на Република България", registry)
+    assert (r.act, format_path(r.path)) == ("konstitutsiya", "чл. 98, т. 4")
+    assert r.quote.startswith("На основание чл. 98")
+    rs = refs("по чл. 388т, ал. 3 и чл. 388х, ал. 2 от Гражданския процесуален кодекс", registry)
+    assert [(r.act, format_path(r.path)) for r in rs] == [
+        ("gpk", "чл. 388т, ал. 3"),
+        ("gpk", "чл. 388х, ал. 2"),
+    ]
+
+
+def test_relative_citations_complete_from_source(registry):
+    from murtvi.legal.paths import parse_path
+
+    src = parse_path("чл. 5, ал. 3")
+    rs = refs("документът по ал. 2, т. 1 и по т. 4, както и по чл. 7", registry, src=src)
+    assert [format_path(r.path) for r in rs] == [
+        "чл. 5, ал. 2, т. 1", "чл. 5, ал. 3, т. 4", "чл. 7",
+    ]  # fmt: skip
+    assert {r.act for r in rs} == {"self"}
+
+
+def test_self_and_definition(registry):
+    text = "по смисъла на § 1, т. 5 от допълнителните разпоредби на този закон"
+    (r,) = refs(text, registry, act="gpk")
+    assert (r.kind, r.act, format_path(r.path)) == ("definition", "gpk", "§ 1, т. 5 от ДР")
+    assert r.quote == text
+    (s,) = refs("Правилата на настоящия кодекс се прилагат", registry, act="gpk")
+    assert (s.kind, s.act, s.path, s.quote) == ("self", "gpk", (), "настоящия кодекс")
+    (p,) = refs("по чл. 12 от този правилник", registry, act="ppzop")
+    assert (p.kind, p.act, format_path(p.path)) == ("self", "ppzop", "чл. 12")
+
+
+def test_whole_act_mention_and_unknown_act(registry):
+    rs = refs("подлежи на обжалване по реда на Административнопроцесуалния кодекс", registry)
+    assert [(r.act, r.path, r.quote) for r in rs] == [
+        ("apk", (), "Административнопроцесуалния кодекс"),
+    ]
+    (u,) = refs("по чл. 80а, ал. 5 от ЗДвП", registry)
+    assert (u.act, u.act_text, format_path(u.path)) == (UNRESOLVED, "ЗДвП", "чл. 80а, ал. 5")
+    (e,) = refs("по чл. 5 от Регламент (ЕС) 2016/679 на Европейския парламент", registry)
+    assert e.act_text == "Регламент (ЕС) 2016/679 на Европейския парламент"
+
+
+def test_real_fixture_text(naredba_iems, zid_gpk, registry):
+    """References in the real Наредба (ДВ бр. 92/2026) and the ЗИД на ГПК."""
+    by_unit = {
+        u.slug: extract_refs(u.text, act="naredba-iems", src=u.path, registry=registry)
+        for u in naredba_iems.units
+    }
+    total = sum(len(v) for v in by_unit.values())
+    assert total >= 100
+    # "Тази наредба се приема на основание чл. 80а, ал. 9 от ЗДвП."
+    self_ref, zr1 = by_unit["zr/par-1"]
+    assert (self_ref.kind, self_ref.quote) == ("self", "Тази наредба")
+    assert (zr1.act, zr1.act_text, format_path(zr1.path)) == (UNRESOLVED, "ЗДвП", "чл. 80а, ал. 9")
+    defs = [r for r in by_unit["chl-1"] if r.kind == "definition"]
+    assert defs and defs[0].act_text == "Закона за движението по пътищата"
+    assert format_path(defs[0].path) == "§ 6, т. 18б от ДР"
+    rel = [format_path(r.path) for r in by_unit["chl-5/al-6"]]
+    assert rel == ["чл. 5, ал. 2, т. 1"]
+    apk = [r for v in by_unit.values() for r in v if r.act == "apk"]
+    assert apk, "the Наредба cites АПК for appeals"
+    p9 = zid_gpk.unit("pzr/par-9/t-2/b-a").quoted[0]
+    assert "Алинея 1" in p9  # quoted new text is kept for the amend stage, not for refs
+
+
+def test_references_export_validates(naredba_iems, registry):
+    v = validator_for("Reference")
+    live = Interval(**{"from": "2026-10-09"})
+    n = 0
+    for u in naredba_iems.units:
+        ms = extract_refs(u.text, act="naredba-iems", src=u.path, registry=registry)
+        for r in to_references(ms, act="naredba-iems", src=u.path, live=live, registry=registry):
+            v.validate(dump(r))
+            assert u.text[r.start : r.end] == r.quote  # type: ignore[index]
+            n += 1
+    assert n >= 100

@@ -1,0 +1,94 @@
+<!--
+SPDX-FileCopyrightText: 2026 Alethia Labs
+SPDX-License-Identifier: CC0-1.0
+-->
+
+# Методология / Methodology
+
+This document defines what a finding on Мъртви членове means, how it is produced, and what is and is not proved. It is written for lawyers, journalists, and AI systems that quote our findings. The formal definitions live in the Lean kernel (`kernel/Murtvi/Defects/Spec.lean`); this document is their plain-language counterpart and must not contradict them.
+
+## 1. The question
+
+For a reference *r*, the words in one provision that cite another, and a day *d*:
+
+> **On day *d*, does *r* lead to law that is in force?**
+
+A reference is judged **only on days when its own citing text is in force** (`Reference.live`). If the citing provision itself is repealed, its references are not "broken"; they are simply not law.
+
+## 2. Defect kinds
+
+| Kind (bg) | Kind (en) | Lean | Definition |
+|---|---|---|---|
+| Отменен акт | Act repealed | `actRepealed` | The cited act as a whole is repealed on *d* |
+| Несъществуваща разпоредба | Dangling | `dangling` | The cited act is covered, but the cited unit never existed in it at any time |
+| Отменена разпоредба | Repealed | `repealed` | The cited unit exists but is отменена on *d* |
+| Противоконституционна | Unconstitutional | `voided` | The Constitutional Court declared the cited unit unconstitutional, effective on *d* |
+| Невлязла в сила | Not yet in force | `pending` | The cited unit is promulgated but not yet in force on *d* |
+| Липсваща към датата | Absent on that day | `absent` | The cited unit exists at other times, but not on *d* |
+| Пренасочена | Misdirected | `misdirected` | The citation still resolves, but after renumbering it now points to different content than when the citing words were enacted |
+| Осиротял подзаконов акт | Orphaned regulation | `classify … = orphanDelegation` | Any of the above, where the reference is the statutory basis of a secondary act (правилник, наредба) |
+
+When several hold at once, the most fundamental is reported, in the order shown. The kernel proves that **no defective reference is ever reported as in order** (`check_complete`).
+
+**Never a defect:** a citation of an act outside the corpus. It is reported as *out of scope*, not as broken.
+
+**Not yet modelled** (planned): phrase-level Constitutional Court invalidation (`ks-partial`), expired deadlines, and blanket-referral cycles.
+
+## 3. What is proved, and what is not
+
+**Proved by the Lean 4 kernel, once, for all inputs:**
+- the checker agrees with the definitions above (`check_sound`, `check_complete`, `ok_iff_no_defect`);
+- verdicts can change only on days when some relevant record starts or ends (`check_stable`);
+- the reported breaking day is exact: broken on that day, and not broken on any earlier day since the citing text took effect (`firstBreak_spec`).
+
+**Proved by the kernel, per finding:** for the extracted facts, the checker returns this defect on this day, and the reference first broke on this day. Each finding links to its theorem, and the `#print axioms` audit lists only Lean's three standard axioms.
+
+**Not proved by Lean:** that the facts were read correctly from Държавен вестник. That covers:
+- that the parser found the right reference;
+- that a phrase like „думите … се заменят“ was applied to the right text;
+- that we attributed a citation to the right act.
+
+That is the **reading**, and it is checked by:
+1. **Source anchors.** Every fact links to the official ДВ material (URL, sha256 and quoted span), so anyone can verify it in one click.
+2. **Consolidation discipline.** Each amendment step checks that the text it changes is actually there. If it is not, the version is marked `partial`, and every finding that depends on it is capped at Вероятно.
+3. **Human legal review.** Lawyers confirm or dispute findings through `/pregled`. Reviews are public GitHub issues. We report precision and inter-reviewer agreement (κ) per defect kind.
+
+> **Lean доказва:** при тези факти правилото дава този резултат.
+> **Lean не доказва:** че фактите са прочетени вярно. Тях проверяват източниците и човешкият преглед.
+
+## 4. Tiers
+
+| Tier | Mark | Requirements |
+|---|---|---|
+| **Доказано / Proven** | solid dot | Kernel-checked, **and** every fact is read verbatim from an official ДВ or КС text, **and** the defect kind's human-reviewed precision is ≥ 98% (Wilson 95% lower bound ≥ 95%) |
+| **Вероятно / Probable** | haloed dot | Kernel-checked, but at least one fact is derived by our consolidation, or the kind's precision has not yet met the bar |
+| **Сигнал / Signal** | ring | Heuristic, not kernel-checked (e.g. the cited act could not be identified) |
+
+Until the first human review round is complete, **no finding is shown as Доказано**, however strong the kernel proof.
+
+## 5. Sources
+
+- **Държавен вестник** (dv.parliament.bg): canonical text of every promulgated act and amendment.
+- **Народно събрание** (parliament.bg JSON API): adopted laws and the ДВ issue that published them.
+- **Конституционен съд** (constcourt.bg): rulings and their диспозитив.
+
+Commercial consolidations (lex.bg, APIS, Ciela) are **not used**: their robots.txt and database rights forbid it, and we need an independent reconstruction anyway. Normative texts are free of copyright under ЗАПСП чл. 4, т. 1. Our data is CC0.
+
+## 6. Act health
+
+For act *A* on day *d*:
+
+`H(A) = 100 · (1 − Σ_f w(f.kind) · t(f.tier) / refs(A))`, floored at 0.
+
+| | weight |
+|---|---|
+| `w`: actRepealed, dangling, repealed, voided, orphanDelegation | 1.0 |
+| `w`: misdirected | 0.8 |
+| `w`: pending, absent | 0.5 |
+| `t`: proven / probable / signal | 1.0 / 0.7 / 0.2 |
+
+Labyrinth metrics (reach, depth, rot exposure) are defined in `docs/BLUEPRINT.md` §2.7 and will be published with kernel certificates in a later milestone.
+
+## 7. Corrections
+
+Found an error? Use **„Оспори / потвърди“** on any finding, or `/pregled`. Every review is a public, permanent record. A confirmed error in the reading produces a correction, and also a regression test so the same mistake cannot recur.

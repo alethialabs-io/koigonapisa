@@ -21,6 +21,7 @@ import hashlib
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from murtvi.certify import semantics as sem
 from murtvi.model import Act, Finding, Proof, Segment
@@ -142,6 +143,42 @@ def _fallback_lineage(act: str, unit_slug: str) -> int:
     return int.from_bytes(hashlib.sha256(f"{act}/{unit_slug}".encode()).digest()[:6], "big")
 
 
+CHUNK = 200
+"""Records per generated definition; keeps every term shallow for the elaborator and kernel."""
+
+
+def _chunks(corpus: Any, ids: dict[str, int]) -> dict[str, list[list[Any]]]:
+    out: dict[str, list[list[Any]]] = {slug: [] for slug in ids}
+    for slug in ids:
+        recs = [v for v in corpus.records if v.unit[0] == slug]
+        out[slug] = [recs[i : i + CHUNK] for i in range(0, len(recs), CHUNK)]
+    return out
+
+
+def chunk_names(corpus: Any, ids: dict[str, int]) -> dict[str, list[str]]:
+    return {
+        slug: [f"recs_{ids[slug]}_{k}" for k in range(len(cs))]
+        for slug, cs in _chunks(corpus, ids).items()
+    }
+
+
+def chunk_defs(corpus: Any, ids: dict[str, int], uid: Any) -> list[str]:
+    out: list[str] = []
+    for slug, cs in _chunks(corpus, ids).items():
+        for k, recs in enumerate(cs):
+            out.append(f"def recs_{ids[slug]}_{k} : List Record := [")
+            out.append(
+                ",\n".join(
+                    f"    ⟨{uid(v.unit)}, {lean_span(v.span)}, "
+                    f".{UNIT_STATUS[v.status]}, {v.lineage}⟩"
+                    for v in recs
+                )
+            )
+            out.append("  ]")
+            out.append("")
+    return out
+
+
 def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted:
     slugs = sorted(a.summary.slug for a in acts)
     ids = {s: i + 1 for i, s in enumerate(slugs)}
@@ -166,24 +203,20 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         "  ]",
         "",
         "/-- Unit records grouped by act: each finding's proof evaluates only its cited act",
-        "(`check_parts`, `firstBreak_parts`). -/",
+        "(`check_parts`, `firstBreak_parts`). Records are split into chunks so that no",
+        "single term nests thousands of list cells deep. -/",
+        *chunk_defs(corpus, ids, uid),
         "def parts : Parts := [",
         ",\n".join(
-            f"    ({ids[slug]}, [\n"
-            + ",\n".join(
-                f"      ⟨{uid(v.unit)}, {lean_span(v.span)}, .{UNIT_STATUS[v.status]}, {v.lineage}⟩"
-                for v in corpus.records
-                if v.unit[0] == slug
-            )
-            + "\n    ])"
-            for slug in ids
+            f"    ({ids[slug]}, {' ++ '.join(names) if names else '[]'})"
+            for slug, names in chunk_names(corpus, ids).items()
         ),
         "  ]",
         "",
         "def corpus : Corpus := Corpus.ofParts acts parts",
         "",
-        "theorem parts_ok : PartsOk parts := by decide +kernel",
-        "theorem corpus_wf : corpus.WF := by decide +kernel",
+        "theorem parts_ok : PartsOk parts := partsOk_of_partsOkB (by decide +kernel)",
+        "theorem corpus_wf : corpus.WF := wf_of_wfB (by decide +kernel)",
         "",
         f"/-- The day the findings are stated for: {as_of}. -/",
         f"def asOf : Nat := {lean_date(d)}",

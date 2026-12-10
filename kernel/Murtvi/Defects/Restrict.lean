@@ -23,6 +23,25 @@ def PartsOk (parts : Parts) : Prop := ∀ p ∈ parts, ∀ v ∈ p.2, v.unit.act
 instance (parts : Parts) : Decidable (PartsOk parts) := by
   unfold PartsOk; infer_instance
 
+/-- `PartsOk` as a Bool, for large generated corpora: `List.all` reduces iteratively in the
+kernel, where the generic decidability instance would recurse once per record. -/
+def partsOkB (parts : Parts) : Bool :=
+  parts.all fun p => p.2.all fun v => decide (v.unit.act = p.1)
+
+theorem partsOk_of_partsOkB {parts : Parts} (h : partsOkB parts = true) : PartsOk parts := by
+  intro p hp v hv
+  simp only [partsOkB, List.all_eq_true, decide_eq_true_eq] at h
+  exact h p hp v hv
+
+/-- `Corpus.WF` as a Bool, for the same reason. -/
+def wfB (c : Corpus) : Bool :=
+  c.records.all fun v => c.acts.any fun a => decide (a.act = v.unit.act)
+
+theorem wf_of_wfB {c : Corpus} (h : wfB c = true) : c.WF := by
+  intro v hv
+  simp only [wfB, List.all_eq_true, List.any_eq_true, decide_eq_true_eq] at h
+  exact h v hv
+
 def Corpus.ofParts (acts : List ActRecord) (parts : Parts) : Corpus :=
   ⟨acts, parts.flatMap (·.2)⟩
 

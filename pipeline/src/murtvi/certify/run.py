@@ -44,6 +44,9 @@ MIN_FREE_GIB = float(os.environ.get("MURTVI_MIN_FREE_GB", "5"))
 
 
 def disk_guard(path: Path) -> None:
+    # The kernel directory may not exist yet (tests certify into a fresh tmp dir).
+    while not path.exists() and path != path.parent:
+        path = path.parent
     free = shutil.disk_usage(path).free / 2**30
     if free < MIN_FREE_GIB:
         raise CertifyError(f"only {free:.1f} GiB free (< {MIN_FREE_GIB:g} GiB); free space first")

@@ -106,7 +106,14 @@ export function CheckResultView({ result, lang, demo }: { result: CheckResult; l
         {/* A tier belongs to a certified finding. An uncertified answer, "ok" included, gets no tier mark:
             Сигнал means "suspected defect", which would mislabel an in-order citation. */}
         {r.finding ? <TierMark tier={r.tier} label={tt(r.tier)} /> : null}
-        <span className="text-[12.5px] text-text-secondary">{r.finding ? `${t("certified")} · ${r.finding.id}` : t("uncertified")}</span>
+        <span className="text-[12.5px] text-text-secondary">
+          {r.finding ? `${t("certified")} · ${r.finding.id}` : r.kernel?.agrees ? t("kernelChecked") : t("uncertified")}
+        </span>
+        {r.kernel?.agrees ? (
+          <code className="font-mono text-[11.5px] text-text-secondary" title={`${r.kernel.lemma} · Lean ${r.kernel.lean}`}>
+            {r.kernel.theorem}
+          </code>
+        ) : null}
       </div>
       {r.text ? <p className="mc-text mt-3 line-clamp-3 border-l border-border pl-3 text-[13.5px] text-text-secondary">{r.text}</p> : null}
 

@@ -10,6 +10,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { indexTimeline, type KernelIndex, type KernelTimelineFile } from "./legal/kernel-timeline";
 import {
   Act as ActSchema,
   Graph as GraphSchema,
@@ -72,6 +73,17 @@ function load(): Store {
   const graph = existsSync(graphFile) ? GraphSchema.parse(readJson(graphFile)) : { nodes: [], edges: [] };
   store = { dir, index, acts, graph, findings };
   return store;
+}
+
+const timelines = new Map<string, KernelIndex | undefined>();
+
+/** Kernel-checked unit timelines of one act (`timelines/<act>.json`), loaded on first use. */
+export function getTimelines(act: string): KernelIndex | undefined {
+  if (!timelines.has(act)) {
+    const file = path.join(load().dir, "timelines", `${act}.json`);
+    timelines.set(act, existsSync(file) ? indexTimeline(readJson(file) as KernelTimelineFile) : undefined);
+  }
+  return timelines.get(act);
 }
 
 export function getIndex(): Index {

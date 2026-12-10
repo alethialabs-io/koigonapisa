@@ -321,6 +321,7 @@
     "onDate": "on {date}",
     "certified": "certified finding",
     "uncertified": "not checked by Lean for this query",
+    "kernelChecked": "checked by the Lean kernel",
     "trust": "Trust boundary",
     "openFinding": "Open the finding",
     "openProvision": "Open the provision",

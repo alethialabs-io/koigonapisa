@@ -321,6 +321,7 @@
     "onDate": "към {date}",
     "certified": "сертифицирана находка",
     "uncertified": "не е проверено от Lean за тази заявка",
+    "kernelChecked": "проверено от ядрото на Lean",
     "trust": "Граница на доверие",
     "openFinding": "Към находката",
     "openProvision": "Към разпоредбата",

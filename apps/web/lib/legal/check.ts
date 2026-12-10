@@ -16,11 +16,24 @@
 import type { Act, DefectKind, DvIssue, Finding, Index, Tier, Unit, Version } from "@murtvi/schema";
 import { parseCitation, type ActName } from "./citation";
 import { pathLabel, pathSlug, samePath, type Seg, type Zone } from "./path";
+import { kernelVerdictAt, type KernelIndex } from "./kernel-timeline";
 import { findingActiveAt, inSpan, isIsoDate, versionAt } from "./timeline";
 
 export interface CheckDataset {
   index: Index;
   acts: Act[];
+  /** Kernel-checked unit timelines per act, when certify produced them. */
+  timelines?: (act: string) => KernelIndex | undefined;
+}
+
+/** The Lean theorem that decides this verdict, when the unit has a certified timeline. */
+export interface KernelBacking {
+  theorem: string;
+  lemma: string;
+  lean: string;
+  verdict: CheckVerdict;
+  /** False would mean the site and the kernel disagree: then the site's verdict is not shown as checked. */
+  agrees: boolean;
 }
 
 /** What a citation leads to on the day: "ok" or one of the defect kinds the checker can return. */
@@ -63,6 +76,8 @@ export interface CheckVerdictResult {
   href: string;
   /** Set when a § was cited without its zone and the act has exactly one such §. */
   zoneAssumed?: Zone;
+  /** The kernel theorem behind the verdict (`timeline_at`), when there is one. */
+  kernel?: KernelBacking;
 }
 
 export type CheckResult =
@@ -212,6 +227,11 @@ export function checkCitation(ds: CheckDataset, input: string, date: string | un
   const dayQuery = d === ds.index.asOf ? "" : `?den=${d}`;
   const href = finding ? `/nahodka/${finding.id}` : unit ? `/akt/${act.summary.slug}/${unit.slug}${dayQuery}` : `/akt/${act.summary.slug}${dayQuery}`;
   const shown = version ?? (unit ? versionAt(unit, d) : undefined);
+  const tl = unit ? ds.timelines?.(act.summary.slug) : undefined;
+  const tu = unit ? tl?.bySlug.get(unit.slug) : undefined;
+  const kv = tu ? kernelVerdictAt(tu, d) : undefined;
+  const kernel: KernelBacking | undefined =
+    tl && tu && kv ? { theorem: tu.theorem, lemma: tl.file.lemma, lean: tl.file.lean, verdict: kv, agrees: kv === verdict } : undefined;
   return {
     type: "verdict",
     input: text,
@@ -228,5 +248,6 @@ export function checkCitation(ds: CheckDataset, input: string, date: string | un
     source: sourceFor(act, verdict, version),
     href,
     ...(zoneAssumed ? { zoneAssumed } : {}),
+    ...(kernel ? { kernel } : {}),
   };
 }

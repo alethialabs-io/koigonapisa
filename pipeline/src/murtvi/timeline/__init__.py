@@ -44,6 +44,8 @@ class Source:
     id_mat: int
     #: An official consolidated text (not ДВ) used as the starting state; see parse.seed.
     seed: bool = False
+    #: A Constitutional Court ruling (parse.ks), not an amending act.
+    ks: bool = False
 
     @property
     def promulgated(self) -> str:

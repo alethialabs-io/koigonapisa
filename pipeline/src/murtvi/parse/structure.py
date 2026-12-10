@@ -111,7 +111,12 @@ _TYPE_WORDS = {
     "УСТАВ": "other",
     "РЕШЕНИЕ": "other",
 }
-_TITLE_RE = re.compile(r"^(?P<w>" + "|".join(_TYPE_WORDS) + r"|УКАЗ)(?P<rest>(?:\s+№.*)?)$")
+#: Codes are titled by adjectives before the type word: "АДМИНИСТРАТИВНОПРОЦЕСУАЛЕН КОДЕКС",
+#: "ГРАЖДАНСКИ ПРОЦЕСУАЛЕН КОДЕКС".
+_TITLE_RE = re.compile(
+    r"^(?:(?P<pre>(?:[А-Я][А-Я-]+\s+){1,3})(?=КОДЕКС$))?"
+    r"(?P<w>" + "|".join(_TYPE_WORDS) + r"|УКАЗ)(?P<rest>(?:\s+№.*)?)$"
+)
 _TITLE_CONT_RE = re.compile(r"^(за|на|относно)\s")
 _HISTORY_RE = re.compile(r"^\((обн\.|обнародван)")
 _AMENDING_RE = re.compile(
@@ -166,7 +171,9 @@ _INSTRUCTION_RE = re.compile(
     r"^(?:§\s*\d+[а-я]?\.|\d+[а-я]?\.|[а-я]{1,2}\))\s+"
     r"(?:[Вв]\s.*\sсе\s(?:правят|създава|създават|изменя|изменят|заменя|заменят|отменя"
     r"|отменят|заличава|заличават|добавя|добавят|поставя)\b"
-    r"|(?:[Сс]ъздава|[Сс]ъздават)\sсе\s|(?:[Чч]лен|[Аа]линея|[Тт]очка)\s\S+\sсе\s(?:изменя|отменя))"
+    r"|(?:[Сс]ъздава|[Сс]ъздават)\sсе\s|(?:[Чч]лен|[Аа]линея|[Тт]очка)\s\S+\sсе\s(?:изменя|отменя)"
+    # "з) досегашната т. 6 става т. 8 и се изменя така:" after an unclosed quote (бр. 102/2019)
+    r"|[Дд]осегашн\w+\s+(?:чл\.|ал\.|т\.|б\.|буква|алинея|точка)\s*\S+(?:\s+и\s+\S+)?\s+стават?\s)"
 )
 
 
@@ -261,8 +268,8 @@ class _ActBuilder:
         self.letter = self.add((*parent.path, seg), m.group(2), parent, line)
 
 
-def _act_from_title(word: str, rest: str, cont: str | None) -> ParsedAct:
-    head = word.capitalize() + rest
+def _act_from_title(word: str, rest: str, cont: str | None, pre: str = "") -> ParsedAct:
+    head = (pre + word).capitalize() + rest
     title = f"{head} {cont}" if cont else head
     kind: ActKind = _TYPE_WORDS.get(word, "other")  # type: ignore[assignment]
     act = ParsedAct(type_word=word, title=title, kind=kind)
@@ -300,7 +307,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
                 b, mode = None, "decree"
                 i += 1
                 continue
-            act = _act_from_title(word, rest, cont)
+            act = _act_from_title(word, rest, cont, mt.group("pre") or "")
             act.decree, decree = decree, []
             acts.append(act)
             b, mode = _ActBuilder(act), "pre"

@@ -23,14 +23,16 @@ from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from murtvi.legal.alphabet import letter_index
-from murtvi.legal.paths import RANK, ZONES, parse_heading, path_slug
+from murtvi.legal.paths import RANK, ZONES, parse_heading, parse_zone, path_slug
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
 from murtvi.parse.structure import ParsedAct
 
-Status = Literal["live", "repealed"]
+Status = Literal["live", "repealed", "voided"]
 Consolidation = Literal["verbatim", "derived", "partial"]
-ChangeType = Literal["enacted", "amended", "inserted", "renumbered", "repealed", "seed"]
+ChangeType = Literal[
+    "enacted", "amended", "inserted", "renumbered", "repealed", "ks-voided", "seed"
+]
 
 
 @dataclass(frozen=True)
@@ -150,6 +152,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     para: Path | None = None
     item: Path | None = None
     pending: str | None = None
+    chap: Path = ()
     for i, line in enumerate(body):
         nxt = body[i + 1] if i + 1 < len(body) else ""
         if m := _ART_RE.match(line):
@@ -185,7 +188,17 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
                 PNode((*parent, Segment(t="letter", n=letter_index(m.group(1)))), m.group(2))
             )
         elif (h := parse_heading(line)) is not None and RANK[h[0].t] < 0:
-            nodes.append(PNode((h[0],), "", h[1] or None))
+            # a раздел sits inside its глава (base slugs "glava-56/razdel-1"): nest it
+            # under the глава this payload opened, or under the anchor's глава
+            hp: Path = (h[0],)
+            if h[0].t == "section":
+                ch = chap or tuple(s for s in anchor[:1] if s.t == "chapter")
+                hp = (*ch, h[0])
+            elif h[0].t == "chapter":
+                chap = (h[0],)
+            else:
+                chap = ()
+            nodes.append(PNode(hp, "", h[1] or None))
         elif _ART_RE.match(nxt) and not line.endswith((".", ";", ":", ",")):
             pending = line  # article heading ("Временни мерки")
         elif nodes:
@@ -208,10 +221,16 @@ def _sentence_span(text: str, which: str) -> tuple[int, int] | None:
     return spans[k - 1] if 0 < k <= len(spans) else None
 
 
+_NUMBER_RE = re.compile(r"\d+[а-я]?(?:\s*(?:[–-]|и)\s*\d+[а-я]?)?")
+_DESIGNATOR = r"(?<![\w.])(?:чл\.|ал\.|т\.|§|алинея|алинеи|точка|точки|член|параграф)"
 _CITES_RE = re.compile(r"(?<![\w.])(?:чл\.|ал\.|т\.|§|б\.|букв|точк|алине|член|параграф)", re.I)
 
 
-_HOMOGLYPHS = str.maketrans("ABCEHKMOPTXaceopxy", "АВСЕНКМОРТХасеорху")
+#: Per-character folds for matching quoted old words against the text, so indices hold:
+#: Latin/Cyrillic look-alikes; the dashes (ДВ until about 2010 prints "т. 4 и 5 - в"
+#: where later amending acts quote "т. 4 и 5 – в"); the pronoun ѝ, printed й before the
+#: 2012 orthography and ù in some later ДВ texts ("разрешаването ù").
+_HOMOGLYPHS = str.maketrans("ABCEHKMOPTXaceopxy-—ùѝ", "АВСЕНКМОРТХасеорху––йй")
 
 
 def _fold(text: str) -> str:
@@ -227,10 +246,21 @@ def _cuts_number(text: str, end: int, needle: str) -> bool:
     return needle[-1:].isdigit() and _RANGE_ON_RE.match(text, end) is not None
 
 
+def _cuts_word(text: str, i: int, needle: str) -> bool:
+    """Quoted words are whole words: „тълковник“ is not found in "тълковникът"."""
+    j = i + len(needle)
+    after = needle[-1:].isalpha() and j < len(text) and text[j].isalpha()
+    before = needle[:1].isalpha() and i > 0 and text[i - 1].isalpha()
+    return after or before
+
+
 def _tidy(text: str) -> str:
     t = re.sub(r"\s{2,}", " ", text)
     t = re.sub(r"\s+([,.;:])", r"\1", t)
     t = re.sub(r",\s*,", ",", t)
+    # deleting the last words of a sentence leaves the comma before them ("… направили,
+    # а разноските … се заплащат …" with those words struck, ДВ бр. 55/2025)
+    t = re.sub(r",(?=[.;])", "", t)
     t = re.sub(r"([;,:])\1+", r"\1", t)
     return t.strip()
 
@@ -394,6 +424,9 @@ class ActState:
             nodes = [n for n in nodes if any(n.path == t for t in op.targets)]
             for n in nodes:
                 h = n.heading or ""
+                if op.kind == "insert-words" and h.startswith(needle.capitalize()):
+                    # "след думата „прекратяване“" in "Прекратяване на изпълнението" (бр. 86/2017)
+                    h = needle[:1] + h[1:]
                 i = h.find(needle)
                 while i != -1:
                     hits.append((n, i))
@@ -413,7 +446,7 @@ class ActState:
             text, ndl = _fold(n.text), _fold(needle)
             i = text.find(ndl, lo)
             while i != -1 and i + len(ndl) <= hi:
-                if not _cuts_number(text, i + len(ndl), ndl):
+                if not _cuts_number(text, i + len(ndl), ndl) and not _cuts_word(text, i, ndl):
                     hits.append((n, i))
                 i = text.find(ndl, i + len(ndl))
         return hits
@@ -423,6 +456,9 @@ class ActState:
         needle = op.anchor if op.kind == "insert-words" else op.old
         if op.kind in ("append-words", "prepend-words"):
             self._edge_words(op, change, step, scope)
+            return
+        if op.kind == "delete-words" and needle is None and op.sentence:
+            self._delete_sentence(op, change, step)
             return
         assert needle is not None
         hits = self._occurrences(scope, needle, op)
@@ -476,7 +512,12 @@ class ActState:
         new = op.new or ""
         for n in targets:
             if op.heading:
-                raise StepError("appending to a heading is not supported")
+                if not n.heading:
+                    raise StepError(f"{n.slug} has no heading")
+                h = n.heading.rstrip()
+                n.heading = _tidy(new + " " + h if op.kind == "prepend-words" else h + " " + new)
+                self._touch(n, change, step)
+                continue
             text = n.text
             lo, hi = 0, len(text)
             if op.sentence:
@@ -502,8 +543,25 @@ class ActState:
     def _reenact_if_cites(self, n: Node, op: AmendOp) -> None:
         """New words that cite ("думите „т. 1 – 3“ се заменят с „т. 1 – 4“") are a new act
         of the legislator: the citation's intent dates from this amendment, not from the
-        unit's first enactment (``Reference.intended``)."""
-        if op.new and _CITES_RE.search(op.new):
+        unit's first enactment (``Reference.intended``). So is a bare number put into a
+        citation ("в нея числото „11“ се заменя с „12“" in "Алинея 11 не се прилага")."""
+        if not op.new:
+            return
+        new = op.new.strip()
+        bare = re.sub(r"^(?:,\s*|и\s+|или\s+)", "", new)
+        if (
+            op.kind == "insert-words"
+            and op.anchor
+            and (_CITES_RE.search(op.anchor) or _NUMBER_RE.fullmatch(op.anchor.strip()))
+            and _NUMBER_RE.fullmatch(bare)
+        ):
+            # "след думите „ал. 3“ се добавя „или 4“" (ДВ бр. 86/2018, чл. 179 ЗОП)
+            n.enactment = self._enact()
+            return
+        if _CITES_RE.search(new) or (
+            _NUMBER_RE.fullmatch(new)
+            and re.search(_DESIGNATOR + r"\s*" + re.escape(new) + r"(?![\d])", n.text, re.I)
+        ):
             n.enactment = self._enact()
 
     def _touch(self, n: Node, change: Change, step: Step, typ: ChangeType = "amended") -> None:
@@ -519,6 +577,20 @@ class ActState:
         m = re.search(r"(?:така|следния текст)\s*:\s*(„.*)$", op.raw)
         return [m.group(1)] if m else []
 
+    def _replace_lead(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
+        """ "В ал. 1 текстът преди т. 1 се изменя така: „(1) Възложителят … начини:“": the
+        text of the unit that holds т. 1, its points kept."""
+        n = self.live(op.targets[0])  # _resolved: already the unit that holds т. 1
+        if n is None:
+            raise StepError("lead text: no enclosing unit")
+        line = " ".join(strip_outer_quotes([" ".join(payload)]))
+        pn = parse_payload([line], n.path[:-1], n.path[0].zone if n.path else None)
+        if pn and pn[0].path and pn[0].path != n.path:
+            raise StepError(f"new text is for {path_slug(pn[0].path)}, not {n.slug}")
+        n.text = _tidy(pn[0].text if pn else line)
+        n.enactment = self._enact()
+        self._touch(n, change, step)
+
     def _replace(self, op: AmendOp, change: Change, step: Step) -> None:
         if not op.targets:
             raise StepError("no target unit")
@@ -528,8 +600,14 @@ class ActState:
         payload = self._payload(op)
         if not payload:
             raise StepError("no new text")
+        if op.heading:
+            self._replace_heading(op, change, step, payload)
+            return
         if op.sentence:
             self._replace_sentence(op, change, step, payload)
+            return
+        if op.note and "lead text" in op.note:
+            self._replace_lead(op, change, step, payload)
             return
         anchor = op.targets[0][:-1]
         zone = op.targets[0][0].zone if op.targets[0] else None
@@ -570,6 +648,35 @@ class ActState:
                 self.nodes[node.slug] = node
                 step.touched.append(node.slug)
 
+    def _replace_heading(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
+        """ "Наименованието на глава трета се изменя така: „…“" / "Заглавието на чл. 5 …"."""
+        if len(op.targets) != 1 or len(payload) != 1:
+            raise StepError("heading replacement needs one unit and one line of new text")
+        n = self.live(op.targets[0])
+        assert n is not None
+        line = payload[0].strip()
+        if not line.startswith("„") or "“" not in line:
+            raise StepError("new heading is not quoted")
+        # the whole quote, first „ to last “: ДВ collapses an inner and the outer closing
+        # quote ("…, наричан по-нататък „Регламент (ЕС) 2020/1784“.")
+        n.heading = line[1 : line.rindex("“")].strip()
+        self._touch(n, change, step)
+
+    def _delete_sentence(self, op: AmendOp, change: Change, step: Step) -> None:
+        """ "В ал. 1 изречение второ се заличава"."""
+        if len(op.targets) != 1:
+            raise StepError("sentence deletion needs exactly one unit")
+        n = self.live(op.targets[0])
+        if n is None:
+            raise StepError(f"target {path_slug(op.targets[0])} does not exist")
+        assert op.sentence is not None
+        span = _sentence_span(n.text, op.sentence)
+        if span is None:
+            raise StepError(f"sentence '{op.sentence}' not found in {n.slug}")
+        lo, hi = span
+        n.text = _tidy(n.text[:lo] + n.text[hi:])
+        self._touch(n, change, step)
+
     def _replace_sentence(
         self, op: AmendOp, change: Change, step: Step, payload: list[str]
     ) -> None:
@@ -600,10 +707,14 @@ class ActState:
         n = self.live(op.targets[0])
         if n is None:
             raise StepError(f"target {path_slug(op.targets[0])} does not exist")
-        m = re.search(r"изречени[ея]\s+[\w\s]+?:\s*(„(?:[^„“]|„[^„“]*“)*“)", op.raw)
-        if m is None:
+        m = re.search(r"изречени[ея]\s+[\w\s,]+?:\s*(„(?:[^„“]|„[^„“]*“)*“)", op.raw)
+        if m is not None:
+            new = m.group(1)[1:-1].strip()
+        elif len(op.payload) == 1 and re.match(r"„.*“\W*$", op.payload[0].strip()):
+            line = op.payload[0].strip()
+            new = line[1 : line.rindex("“")].strip()
+        else:
             raise StepError("new sentence text not found")
-        new = m.group(1)[1:-1].strip()
         k = _SENTENCE_ORD.get(op.sentence or "", 0)
         starts = [0, *(x.end() for x in _SPLIT_RE.finditer(n.text))]
         if op.sentence == "последно" or k == len(starts) + 1:
@@ -613,6 +724,7 @@ class ActState:
             n.text = _tidy(n.text[:i] + new + " " + n.text[i:])
         else:
             raise StepError(f"{n.slug} has {len(starts)} sentences; cannot create sentence {k}")
+        self._reenact_if_cites(n, replace(op, new=new))
         self._touch(n, change, step)
 
     def _insert(self, op: AmendOp, change: Change, step: Step) -> None:
@@ -634,6 +746,8 @@ class ActState:
                 f"no parent unit for {path_slug(op.targets[0])} (annex or unresolved context)"
             )
         zone = op.targets[0][0].zone if op.targets[0] else None
+        if zone is not None and payload and parse_zone(payload[0].lstrip("„").strip()):
+            payload = ["„" + payload[1].lstrip("„"), *payload[2:]] if len(payload) > 1 else []
         pnodes = parse_payload(payload, anchor, zone)
         if any(p.path == () for p in pnodes):
             raise StepError("new text has no designator")
@@ -728,6 +842,17 @@ class ActState:
         if art is None:
             raise StepError(f"{path_slug(dst[:-1])} does not exist")
         kids = [n for n in self.subtree(art.path) if n is not art]
+        # "1. Създава се ал. 1: … 2. Досегашният текст става ал. 2." (ДВ бр. 86/2017,
+        # чл. 434 ГПК): a paragraph the same § just created stays where it is
+        fresh = {
+            k.slug
+            for k in kids
+            if k.change is not None
+            and k.change.source == change.source
+            and k.path[len(art.path)].t == "para"
+            and k.path[len(art.path)] != dst[-1]
+        }
+        kids = [k for k in kids if k.slug not in fresh]
         if any(len(k.path) == len(art.path) + 1 and k.path[-1].t == "para" for k in kids):
             raise StepError(f"{art.slug} already has paragraphs")
         if not art.text and not kids:
@@ -766,13 +891,15 @@ class ActState:
             n = self.get(t)
             if n is None:
                 raise StepError(f"{path_slug(t)} does not exist")
-            if n.status == "repealed":
-                raise StepError(f"{n.slug} is already repealed")
+            if n.status != "live":
+                raise StepError(f"{n.slug} is already {n.status}")
+        # A Constitutional Court ruling voids a provision (parse.ks); the legislator repeals.
+        voided = op.note == "ks-voided"
         for t in op.targets:
             for n in self.subtree(t):
                 if n.status == "live":
-                    n.status = "repealed"
-                    self._touch(n, change, step, "repealed")
+                    n.status = "voided" if voided else "repealed"
+                    self._touch(n, change, step, "ks-voided" if voided else "repealed")
 
 
 def _is_heading(n: Node) -> bool:
@@ -828,7 +955,10 @@ def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[
             return False
         if op.raw and op.raw == w.raw:
             return True
-        return bool({path_slug(p) for p in op.targets} & {path_slug(p) for p in w.to})
+        if "досегашн" in op.raw.lower():
+            return False  # "досегашната ал. 2 … се отменя" names the old number
+        # a unit under the new number counts too ("ал. 7, т. 1" after "ал. 6 става ал. 7")
+        return any(is_prefix(d, t) for t in op.targets for d in w.to)
 
     steps: list[Step] = []
     waiting: list[tuple[AmendOp, Change]] = []

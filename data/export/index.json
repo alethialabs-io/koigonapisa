@@ -1,8 +1,36 @@
 {
-  "generatedAt": "2026-12-10T14:11:19Z",
+  "generatedAt": "2026-12-10T15:29:29Z",
   "asOf": "2026-12-10",
   "demo": false,
   "acts": [
+    {
+      "slug": "apk",
+      "kind": "kodeks",
+      "title": "Административнопроцесуален кодекс",
+      "short": "АПК",
+      "promulgated": {
+        "year": 2006,
+        "number": 30,
+        "date": "2006-04-11"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 17,
+        "date": "2026-02-13",
+        "idObj": 12382
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.7,
+        "references": 454,
+        "findings": {
+          "proven": 0,
+          "probable": 2,
+          "signal": 0
+        }
+      }
+    },
     {
       "slug": "dopk",
       "kind": "kodeks",
@@ -23,10 +51,94 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 2107,
+        "references": 2139,
         "findings": {
           "proven": 0,
           "probable": 5,
+          "signal": 0
+        }
+      }
+    },
+    {
+      "slug": "gpk",
+      "kind": "kodeks",
+      "title": "Граждански процесуален кодекс",
+      "short": "ГПК",
+      "promulgated": {
+        "year": 2007,
+        "number": 59,
+        "date": "2007-07-20"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 92,
+        "date": "2026-10-06",
+        "idObj": 12700
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.8,
+        "references": 1154,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
+          "signal": 0
+        }
+      }
+    },
+    {
+      "slug": "ppzop",
+      "kind": "pravilnik",
+      "title": "Правилник за прилагане на Закона за обществените поръчки",
+      "short": "ППЗОП",
+      "promulgated": {
+        "year": 2016,
+        "number": 28,
+        "date": "2016-04-08"
+      },
+      "lastAmended": {
+        "year": 2024,
+        "number": 62,
+        "date": "2024-07-23"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 99.6,
+        "references": 626,
+        "findings": {
+          "proven": 0,
+          "probable": 4,
+          "signal": 0
+        }
+      }
+    },
+    {
+      "slug": "zop",
+      "kind": "zakon",
+      "title": "Закон за обществените поръчки",
+      "short": "ЗОП",
+      "promulgated": {
+        "year": 2016,
+        "number": 13,
+        "date": "2016-02-16",
+        "idObj": 5684
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 51,
+        "date": "2026-06-05",
+        "idObj": 12559
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.9,
+        "references": 1831,
+        "findings": {
+          "proven": 0,
+          "probable": 4,
           "signal": 0
         }
       }
@@ -62,10 +174,10 @@
     }
   ],
   "totals": {
-    "acts": 2,
-    "references": 2318,
+    "acts": 6,
+    "references": 6415,
     "proven": 0,
-    "probable": 6,
+    "probable": 19,
     "signal": 0
   }
 }

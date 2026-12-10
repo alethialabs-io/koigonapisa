@@ -10,8 +10,10 @@ and documented here:
 * soft hyphen (U+00AD), zero-width space/joiners, BOM → removed;
 * quotes: Bulgarian typography uses „…“. ”/″/« → “ or „; ASCII ``"`` becomes „
   when it opens (start of line or after whitespace/opening bracket) and “ otherwise;
+  an opening “ (ДВ until about 2009 prints “…“) becomes „;
 * Latin look-alike letters inside an otherwise Cyrillic word are mapped to
-  Cyrillic (the ДВ text of ГПК's ЗИД in бр. 92/2026 spells "oбн." with a Latin o).
+  Cyrillic (the ДВ text of ГПК's ЗИД in бр. 92/2026 spells "oбн." with a Latin o),
+  and so is a Latin letter suffix of a designator number ("Чл. 388a." in ДВ бр. 13/2026).
 """
 
 from __future__ import annotations
@@ -23,6 +25,9 @@ _SPACE_RE = re.compile("[ \\t\\u00a0\\u2007\\u202f\\u2009\\u200a\\u3000]+")
 _DROP = dict.fromkeys(map(ord, "\u00ad\u200b\u200c\u200d\ufeff\u2060"), None)
 _QUOTE_MAP = str.maketrans({"”": "“", "″": "“", "«": "„", "»": "“", "‟": "„"})
 _ASCII_QUOTE_RE = re.compile(r'(^|[\s(\[„])"|"')
+#: “ in opening position: ДВ issues before about 2009 open quotes with “ ("думите “а“"),
+#: sometimes padded ("след думата “ граждански“": a closing “ follows before any „).
+_OPEN_CURLY_RE = re.compile(r"(^|[\s(\[])“(?:(?=[^\s“.,;:)])| (?=[а-яА-Я][^„“]*“))")
 
 #: Latin letters that are visually identical to Cyrillic ones.
 _HOMOGLYPHS = str.maketrans(
@@ -62,6 +67,12 @@ def _fix_word(m: re.Match[str]) -> str:
     return w.translate(_HOMOGLYPHS)
 
 
+#: "Чл. 388a." / "т. 2a" with a Latin suffix letter.
+_LATIN_SUFFIX_RE = re.compile(
+    r"((?<![\w.])(?:Чл|чл|ал|т|§)\.?\s*\d+)([aeopcxy])(?=[\s.,;:)–-]|\d|$)"
+)
+
+
 def _ascii_quotes(text: str) -> str:
     def repl(m: re.Match[str]) -> str:
         return (m.group(1) + "„") if m.group(1) is not None else "“"
@@ -77,7 +88,9 @@ def normalize_text(text: str) -> str:
     t = t.replace("\u2018\u2018", "\u201c").replace("\u2019\u2019", "\u201c")
     t = re.sub(r"(^|[\s(]),,(?=\w)", "\\1\u201e", t)
     t = _ascii_quotes(t)
+    t = _OPEN_CURLY_RE.sub("\\1„", t)
     t = _WORD_RE.sub(_fix_word, t)
+    t = _LATIN_SUFFIX_RE.sub(lambda m: m.group(1) + m.group(2).translate(_HOMOGLYPHS), t)
     t = _SPACE_RE.sub(" ", t)
     t = re.sub(r" *\n *", "\n", t)
     return t.strip()

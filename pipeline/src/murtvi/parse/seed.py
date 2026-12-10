@@ -210,6 +210,28 @@ def read_seed(text: str, *, type_word: str) -> SeedDoc:
     return SeedDoc(lines=lines, history=history, notes=notes, dropped=dropped, leftovers=leftovers)
 
 
+#: A line that starts a provision, heading or history entry in a consolidated text.
+_PROVISION_START_RE = re.compile(
+    r"^(?:Чл\.\s*\d|\(\d+[а-я]?\)\s|\d+[а-я]?\.\s|[а-я]{1,2}\)\s|§\s*\d|Глава\s|Раздел\s|"
+    r"Приложение\s|Преходни\s|Заключителни\s|Допълнителн|В сила от|Обн\.)"
+)
+
+
+def unwrap_pdf_text(text: str) -> str:
+    """One provision per line from ``pdftotext`` output of a consolidated text (the
+    АОП's ППЗОП PDF): a line that does not start a provision continues the one before."""
+    out: list[str] = []
+    for raw in text.replace("\f", "\n").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if not out or _PROVISION_START_RE.match(line):
+            out.append(line)
+        else:
+            out[-1] += " " + line
+    return "\n".join(out) + "\n"
+
+
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -222,4 +244,5 @@ __all__ = [
     "read_note",
     "read_seed",
     "strip_notes",
+    "unwrap_pdf_text",
 ]

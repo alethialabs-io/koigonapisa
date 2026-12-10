@@ -222,10 +222,20 @@ class Target:
         if self.end is None:
             return [self.start]
         a, b = self.start[-1], self.end[-1]
-        if a.t != b.t or a.t == "letter" or a.s or b.s or a.n > b.n:
+        if a.t != b.t or a.s or b.s or a.n > b.n or self.start[:-1] != self.end[:-1]:
             return [self.start, self.end]
         prefix = self.start[:-1]
-        return [(*prefix, Segment(t=a.t, n=k, zone=a.zone)) for k in range(a.n, b.n + 1)]
+        ks = [
+            k
+            for k in range(a.n, b.n + 1)
+            # букви „д“ – „н“: points are lettered without й, ъ and ь
+            if a.t != "letter" or k not in _NO_POINT_LETTERS or k in (a.n, b.n)
+        ]
+        return [(*prefix, Segment(t=a.t, n=k, zone=a.zone)) for k in ks]
+
+
+#: й, ъ, ь (alphabet indices): never a point letter ("и) … к)").
+_NO_POINT_LETTERS = frozenset({10, 27, 28})
 
 
 @dataclass(frozen=True)

@@ -60,6 +60,12 @@ _UNKNOWN_ACT_RE = re.compile(
 #: "от същия закон" names the act cited just before.
 _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
                           r"правилник|акт|регламент|директива)\b", re.IGNORECASE)  # fmt: skip
+#: "от отменения Граждански процесуален кодекс": the act this one replaced, which may
+#: share its title; never the citing act, and not in the registry.
+_FORMER_ACT_RE = re.compile(
+    r"(?:отменения|отменената|отмененото|отменените|досегашния|предишния)\s+[А-Я][^,;.()]*"
+)
+_BEFORE_ACT_RE = re.compile(r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:\s*„[а-я]{1,2}“)*")
 _EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
 #: A designator our paths cannot hold: a double letter ("буква „гг“"). The citation is
@@ -83,6 +89,9 @@ def _complete(src: Path, cited: Path) -> Path:
     if not cited or not src:
         return cited
     r = RANK[cited[0].t]
+    if cited[0].t == "sec" and cited[0].zone is None and src[0].t == "sec" and src[0].zone:
+        # a bare "§ 2, т. 1" inside the ПЗР is that zone's § 2 (each zone numbers its own §§)
+        return (cited[0].model_copy(update={"zone": src[0].zone}), *cited[1:])
     if r <= 0:
         return cited
     prefix = [s for s in src if 0 <= RANK[s.t] < r]
@@ -97,14 +106,57 @@ def _act_tail(
     """Act designation right after a citation: (slug, text, end, is_self)."""
     m = _LINK_RE.match(text, pos)
     if not m:
-        return None
+        # "съгласно чл. 346 ДФЕС": an acronym straight after the citation
+        ma = re.match(r"\s+(?=[А-Я]{2,}[а-я]?[А-Я]*(?![\w-]))", text[pos:])
+        if ma is None:
+            return None
+        at = pos + ma.end()
+        if nm := registry.match_at(text, at):
+            return nm.slug, nm.text, nm.end, False
+        mu = re.match(r"[А-Я]{2,}[а-я]?[А-Я]*", text[at:])
+        assert mu is not None
+        return UNRESOLVED, mu.group(0), at + mu.end(), False
     at = m.end()
     if ms := _SELF_RE.match(text, at):
         return self_slug, ms.group(0), ms.end(), True
+    if mf := _FORMER_ACT_RE.match(text, at):
+        return UNRESOLVED, mf.group(0).strip(), at + len(mf.group(0).rstrip()), False
     if nm := registry.match_at(text, at):
         return nm.slug, nm.text, nm.end, False
     if mu := _UNKNOWN_ACT_RE.match(text, at):
         return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
+    return None
+
+
+_REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
+
+
+def _sentence_start(text: str, pos: int) -> int:
+    ends = [m.end() for m in re.finditer(r"[;:]|\.\s+(?=[А-Я])", text[:pos])]
+    return ends[-1] if ends else 0
+
+
+def _next_act(
+    text: str, pos: int, registry: Registry, self_slug: str
+) -> tuple[str, str | None] | None:
+    """The foreign act named after the next citation in the same sentence, if that
+    citation is followed by one: (slug, text)."""
+    stop = len(text)
+    if (ms := re.compile(r"[;:]|\.(?:\s+[А-Я]|$)").search(text, pos)) is not None:
+        stop = ms.start()
+    k = _KW_START.search(text, pos, stop)
+    while k is not None:
+        cm = parse_citation(text, k.start())
+        if cm is None:
+            k = _KW_START.search(text, k.end(), stop)
+            continue
+        tail = _act_tail(text, cm.end, registry, self_slug)
+        if tail is None:
+            k = _KW_START.search(text, cm.end, stop)
+            continue
+        if tail[3] or tail[0] == self_slug:
+            return None
+        return tail[0], tail[1]
     return None
 
 
@@ -115,8 +167,14 @@ def extract_refs(
     src: Path,
     registry: Registry,
     exists: Callable[[Path], bool] | None = None,
+    bases: tuple[Path, ...] = (),
 ) -> list[RefMatch]:
     """All references in one unit's normalized text, in order of appearance.
+
+    ``bases`` are the units the enclosing lead-in cites ("5. член 67: а) алинея 4 …",
+    "Контролът по ал. 1, т. 2, букви „г“ и „д“ …: 1. … по буква „г“"): an elliptical
+    citation that names no unit from the citing unit is read against them, when exactly
+    one reading names a unit that ever existed.
 
     ``exists`` (optional) tells whether a unit of this act ever existed. It settles
     elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
@@ -145,23 +203,60 @@ def extract_refs(
                     for t in cm.targets
                 ))  # fmt: skip
         end = cm.end
+        if re.match(r"\.\d", text[end : end + 2]):
+            pos = end + 2  # "приложение I, част А, точки 5.2": a foreign numbering
+            continue
         if md := _DOUBLE_LETTER_RE.match(text, end):
             end = md.end()
+        # "чл. 80, ал. 7, изречение второ от ЗОП"; "букви „г“ „ж“ от ЗОП" (a dropped "и"):
+        # the act named after them is still the act of the citation
+        if (mskip := _BEFORE_ACT_RE.match(text, end)) and _LINK_RE.match(text, mskip.end()):
+            tail = _act_tail(text, mskip.end(), registry, act)
+            if tail is not None:
+                end = mskip.end()
         tail = _act_tail(text, end, registry, act)
         target_act, act_text, is_self = act, None, False
         if tail is not None:
             target_act, act_text, end, is_self = tail
-        elif (msa := _SAME_ACT_RE.match(text, end)) is not None and last_other is not None:
-            target_act, act_text = last_other
+        elif (msa := _SAME_ACT_RE.match(text, end)) is not None:
+            # "… от същия регламент": the act cited just before, or, when that act was
+            # named without a citation ("Регламент (ЕС) 2016/679 …"), an act not ours
+            target_act, act_text = last_other or (UNRESOLVED, msa.group(0).strip(" ,"))
             end = msa.end()
             tail = (target_act, act_text, end, False)
-        if tail is None and _EU_PARAGRAPH_RE.search(text, k.start(), end):
+        if tail is None and (
+            _EU_PARAGRAPH_RE.search(text, k.start(), end)
+            or (
+                re.match(r"параграф", text[k.start() :], re.I)
+                and _EU_PARAGRAPH_RE.search(text[_sentence_start(text, k.start()) : k.start()])
+            )
+        ):
             # "чл. 14, параграф 1": Bulgarian acts number алинеи, EU acts and treaties
             # number "параграфи"; the act is named further on ("… от Регламент (ЕС) …")
             target_act, act_text = UNRESOLVED, "акт на ЕС или международен договор"
             tail = (target_act, act_text, end, False)
         if md is not None and tail is None:
             target_act, act_text = UNRESOLVED, text[k.start() : end] + " (двойна буква)"
+            tail = (target_act, act_text, end, False)
+        if tail is None and exists is not None:
+            # "производства по чл. 126, ал. 2, чл. 127а, и чл. 130, ал. 3 от Семейния
+            # кодекс": a list the act name closes further on in the sentence. Read it so
+            # only when the self-reading names a unit that never existed.
+            ahead = _next_act(text, end, registry, act)
+            if ahead is not None and not all(
+                exists(_complete(src, p)) for t in cm.targets for p in t.expand()
+            ):
+                target_act, act_text = ahead
+                tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and _REPEAL_CTX_RE.search(text[_sentence_start(text, k.start()) : k.start()])
+            and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+        ):
+            # "параграф 3 относно отмяната на глава тридесет и втора „а“ … с чл. 307а -
+            # 307д" (ГПК, § 61): units of the act being repealed, which this act never had
+            target_act, act_text = UNRESOLVED, "отменен акт"
             tail = (target_act, act_text, end, False)
         if target_act != act:
             last_other = (target_act, act_text)
@@ -192,6 +287,17 @@ def extract_refs(
                     and exists(alt := _complete(prev_same, p))
                 ):
                     path = alt
+                if (
+                    exists is not None
+                    and bases
+                    and same_act
+                    and tail is None
+                    and path != p
+                    and not exists(path)
+                ):
+                    alts = {c for b in bases if exists(c := _complete(b, p))}
+                    if len(alts) == 1:
+                        path = alts.pop()
                 out.append(RefMatch(start, end, text[start:end], kind, target_act, act_text, path))
                 if same_act:
                     prev_same = path

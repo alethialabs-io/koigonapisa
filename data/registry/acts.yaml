@@ -96,7 +96,11 @@ acts:
     title: Административнопроцесуален кодекс
     short: АПК
     forms: [Административнопроцесуалния кодекс, Административнопроцесуалният кодекс]
-    promulgated: {year: 2006, number: 30, verified: false}
+    promulgated:
+      year: 2006
+      number: 30
+      verified: true
+      evidence: "ДВ бр. 30/2006, idMat=1655 — the promulgated text; history note in ДВ бр. 17/2026, idMat=241067"
 
   - slug: dopk
     kind: kodeks
@@ -142,7 +146,11 @@ acts:
     forms: [Закона за обществените поръчки]
     predecessors:
       - {title: Закон за обществените поръчки (2004), note: "отм. с ЗОП от 2016 г.; same title and acronym"}
-    promulgated: {year: 2016, number: 13, verified: false}
+    promulgated:
+      year: 2016
+      number: 13
+      verified: true
+      evidence: "ДВ бр. 13/2016, idMat=100862 — the promulgated text; history note in ДВ бр. 51/2026, idMat=243769"
 
   - slug: zut
     kind: zakon
@@ -198,7 +206,11 @@ acts:
     short: ППЗОП
     forms: [Правилника за прилагане на Закона за обществените поръчки]
     basis: zop
-    promulgated: {year: 2016, number: 28, verified: false}
+    promulgated:
+      year: 2016
+      number: 28
+      verified: true
+      evidence: "ДВ бр. 28/2016, idMat=102518 — ПМС № 73 от 5.04.2016, which adopts the Правилник"
 
   # First end-to-end consolidation target (M3), rebuilt from ДВ alone; recipe in
   # data/registry/consolidation.yaml.

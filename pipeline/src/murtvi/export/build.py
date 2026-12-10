@@ -17,7 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path as FsPath
 from typing import Any, Literal
 
@@ -28,7 +28,13 @@ from referencing import Resource
 
 from murtvi import config
 from murtvi.amend.engine import ActState, Change, order_key
-from murtvi.amend.instructions import act_genitive, ops_for_act, split_instructions
+from murtvi.amend.instructions import (
+    Instruction,
+    Located,
+    act_genitive,
+    ops_for_act,
+    split_instructions,
+)
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, transliterate
@@ -57,7 +63,8 @@ from murtvi.model import (
     Version,
     dump,
 )
-from murtvi.parse.amending import _CTX_ACT_RE, extract_in_force
+from murtvi.parse.amending import _CTX_ACT_RE, _MONTHS, extract_in_force
+from murtvi.parse.ks import ks_ops
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
 from murtvi.refs.extract import extract_refs
@@ -246,6 +253,8 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
     amendments = []
     for spec in recipe.amendments:
         src, mat = _load(fetcher, spec, spec.get("short") or "ЗИД", None)
+        if spec.get("ks"):
+            src = replace(src, ks=True)
         amendments.append((src, mat.lines))
     if recipe.seed is not None:
         seed_src, doc = load_seed({**recipe.seed, "slug": slug}, ract.kind)
@@ -259,6 +268,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             recipe=recipe,
             seed=doc,
             genitive=ract.genitive,
+            ks_names=list(ract.forms),
         )
     base_src, base_mat = _load(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
@@ -270,7 +280,55 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
         amendments=amendments,
         recipe=recipe,
         genitive=ract.genitive,
+        ks_names=list(ract.forms),
     )
+
+
+_POSTPONE_HEAD_RE = re.compile(
+    r"разпоредби\s+на\s+Закона\s+за\s+(?:изменение|допълнение)[^()]*?\s+на\s+(?P<act>[^()]+?)"
+    r"\s*\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)"
+)
+_POSTPONE_RE = re.compile(
+    r"(?:\b[Вв]\s+§\s*(?P<sec>\d+)[^„]*?)?думите\s+„(?P<old>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“\s+"
+    r"се\s+заменят\s+с\s+„(?P<new>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“"
+)
+
+
+def _bg_date(text: str) -> str | None:
+    m = re.fullmatch(r"(\d{1,2})\s+(\w+)\s+(\d{4})\s*г\.", text.strip())
+    if m is None or m.group(2) not in _MONTHS:
+        return None
+    return f"{m.group(3)}-{_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def postponements(
+    amendments: list[tuple[Source, list[str]]], names: list[str]
+) -> dict[tuple[int, int], list[tuple[int, str, str, str]]]:
+    """Dates moved in an earlier amending act's ПЗР: "В § 25 от преходните и
+    заключителните разпоредби на Закона за изменение и допълнение на Гражданския
+    процесуален кодекс (ДВ, бр. 11 от 2023 г.) думите „1 юли 2024 г.“ се заменят с „1 юли
+    2025 г.“" (ДВ бр. 67/2024). Keyed by that act's issue: (§, old ISO date, new ISO date,
+    the moving act). Only an in-force clause of that § is moved (in consolidate_sources);
+    a transitional deadline with the same words is not a clause and is left alone."""
+    out: dict[tuple[int, int], list[tuple[int, str, str, str]]] = {}
+    for src, lines in amendments:
+        cur: tuple[int, int, int | None] | None = None
+        for line in lines:
+            h = _POSTPONE_HEAD_RE.search(line)
+            if h is not None and any(h.group("act").strip().startswith(n) for n in names):
+                ms = re.match(r"(?:§\s*\d+\.\s*)?В\s+§\s*(\d+)", line)
+                cur = (int(h.group("n")), int(h.group("y")), int(ms.group(1)) if ms else None)
+            elif re.match(r"§\s*\d+\.", line):
+                cur = None
+            if cur is None:
+                continue
+            for m in _POSTPONE_RE.finditer(line):
+                sec = int(m.group("sec")) if m.group("sec") else cur[2]
+                old, new = _bg_date(m.group("old")), _bg_date(m.group("new"))
+                if sec is not None and old and new:
+                    by = f"срокът е изменен с ДВ, бр. {src.dv.number}/{src.dv.year}"
+                    out.setdefault((cur[0], cur[1]), []).append((sec, old, new, by))
+    return out
 
 
 def consolidate_sources(
@@ -284,6 +342,7 @@ def consolidate_sources(
     recipe: Recipe | None = None,
     seed: SeedDoc | None = None,
     genitive: str | None = None,
+    ks_names: list[str] | None = None,
 ) -> Consolidated:
     """Pure core of :func:`consolidate`: material lines in, history out."""
     base_src, lines = base
@@ -302,12 +361,25 @@ def consolidate_sources(
         base_in_force, _ = resolve_in_force(base_src.promulgated, extract_in_force(base_act), ())
     groups = []
     target_gen = genitive or act_genitive(title)
+    names = sorted({target_gen, *(ks_names or [])}, key=len, reverse=True)
+    moved = postponements([(src, ls) for src, ls in amendments if not src.ks], names)
     for i, (src, am_lines) in enumerate(amendments):
+        if src.ks:
+            # Конституция чл. 151, ал. 2: in force three days after promulgation (the default)
+            ins = Instruction(path=(), text="", line=0)
+            located = [Located(o, ins, ins) for o in ks_ops(am_lines, names)]
+            groups += build_groups(src, located, [], order0=i * 100_000)
+            continue
         own = target_gen in src.title
         located, clauses = ops_for_act(
             split_instructions(am_lines), own=own, target_title=title, target_genitive=target_gen
         )
-        groups += build_groups(src, located, [c.op for c in clauses], order0=i * 100_000)
+        ops = [c.op for c in clauses]
+        for sec, old_date, new_date, by in moved.get((src.dv.number, src.dv.year), []):
+            for k, o in enumerate(ops):
+                if o.in_force == old_date and re.match(rf"§\s*{sec}\b", o.unit):
+                    ops[k] = replace(o, in_force=new_date, raw=f"{o.raw} [{by}]")
+        groups += build_groups(src, located, ops, order0=i * 100_000)
     hist = run(state, base_src, base_in_force, groups)
     return Consolidated(
         slug,
@@ -383,6 +455,8 @@ def _cause(rec: VersionRec, short_of: dict[str, str]) -> Cause:
     doc: dict[str, Any] = {"type": typ, "dv": dump(ch.dv if ch and ch.dv else rec.source.dv)}
     if by:
         doc["by"] = dump(by)
+    if typ == "ks-voided":
+        doc["ruling"] = rec.source.title
     if prev:
         doc["from"] = [dump(s) for s in prev]
     return Cause.model_validate(doc)
@@ -461,16 +535,38 @@ def build_references(
     origin: dict[str, VersionRec] = {}
     spent = _amending_units(c)
     # When were these words enacted? A renumbered unit carries its words (same lineage,
-    # same enactment) to a new path; the legislator's intent dates from the first day.
+    # same enactment) to a new path; the legislator's intent dates from the first day the
+    # words are in force. Not from publication: an amendment that inserts ал. 4 and in
+    # the same act rewrites "ал. 1 – 3" as "ал. 1 – 4" (both in force later) means the
+    # new ал. 4, not the one that stands there while the change is pending.
     enacted: dict[tuple[int, int], str] = {}
     for recs in c.history.versions.values():
         for rec in recs:
+            if rec.status != "live":
+                continue
             k = (rec.node.lineage, rec.node.enactment)
             if k not in enacted or rec.start < enacted[k]:
                 enacted[k] = rec.start
 
     def exists(p: Path) -> bool:
         return path_slug(p) in by_slug
+
+    def lead_bases(path: Path, date: str) -> tuple[Path, ...]:
+        """Units cited by the lead-in ("… :") of the citing unit's parent on ``date``."""
+        if len(path) < 2:
+            return ()
+        parent = by_slug.get(path_slug(path[:-1]))
+        if parent is None:
+            return ()
+        v = next(
+            (x for x in parent.versions
+             if x.span.from_ <= date and (x.span.to is None or date < x.span.to)),
+            None,
+        )  # fmt: skip
+        if v is None or not v.text or not v.text.rstrip().endswith(":"):
+            return ()
+        found = extract_refs(v.text, act=c.slug, src=path[:-1], registry=registry)
+        return tuple(m.path for m in found if m.act == c.slug and m.path)
 
     for slug, recs in c.history.versions.items():
         if slug in spent:
@@ -481,7 +577,12 @@ def build_references(
             if rec.status != "live" or not rec.node.text:
                 continue
             for m in extract_refs(
-                rec.node.text, act=c.slug, src=rec.node.path, registry=registry, exists=exists
+                rec.node.text,
+                act=c.slug,
+                src=rec.node.path,
+                registry=registry,
+                exists=exists,
+                bases=lead_bases(rec.node.path, rec.start),
             ):
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])
@@ -744,6 +845,15 @@ def _finding(
             en += f" by State Gazette No. {d.number}/{d.year} (per a note in the seed text)"
         bg += ". Препратката не води до действаща разпоредба."
         en += ". The reference leads to no provision in force."
+    elif kind == "ks-voided":
+        bg = f"{src_l} препраща към {tgt_l}, която е обявена за противоконституционна"
+        en = f"{src_e} cites {tgt_e}, which has been declared unconstitutional"
+        if cause_src:
+            b, e = _dv(cause_src)
+            bg += f" ({cause_src.title}, {b})"
+            en += f" ({cause_src.title}, {e})"
+        bg += " и не се прилага."
+        en += " and does not apply."
     elif kind == "pending":
         bg = f"{src_l} препраща към {tgt_l}, която е обнародвана, но още не е влязла в сила."
         en = f"{src_e} cites {tgt_e}, which is promulgated but not yet in force."

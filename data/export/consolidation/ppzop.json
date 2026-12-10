@@ -1,0 +1,27 @@
+{
+  "act": "ppzop",
+  "asOf": "2026-12-10",
+  "complete": {
+    "through": "2025-09-30",
+    "evidence": "The seed's history ends with ДВ бр. 62/2024 (ПМС № 257 от 22.07.2024). The АОП's national-legislation page (www2.aop.bg, read 2026-12-10, last updated September 2025: it lists ЗОП through бр. 61/2025) names бр. 62/2024 as the latest amendment of the Правилник. No later decree amending the Правилник was found; ДВ issues after September 2025 were not scanned, so a decree published after that date would be missed."
+  },
+  "seed": {
+    "url": "https://www2.aop.bg/wp-content/uploads/2024/08/PPZOP_23-07-2024.pdf",
+    "original": "https://www2.aop.bg/wp-content/uploads/2024/08/PPZOP_23-07-2024.pdf",
+    "publisher": "АОП",
+    "captured": "2024-08-16",
+    "fetched": "2026-12-10",
+    "sha256": "6d17429e6600056df9057e34d7004601091583b37c7a047f5c5aad3ce3138e5a",
+    "format": "application/pdf",
+    "converter": "pdftotext 26.09.0 (no -layout), then murtvi.parse.seed.unwrap_pdf_text",
+    "text": "seeds/ppzop.txt",
+    "textSha256": "9adee5e83ec7cdff888f2147482f934ce5fc48ecf9b0ddc341486c6bd2cd09ac",
+    "through": {
+      "year": 2024,
+      "number": 62
+    },
+    "inForce": "2024-07-23"
+  },
+  "baseInForce": "2024-07-23",
+  "steps": []
+}

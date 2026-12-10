@@ -144,11 +144,19 @@ RE_REPLACE_WORDS_LOOSE = _rx(
     _WORDS + r"\s+„(?P<old>.+?)“\s+(?:се\s+)?заменя(?:т)?\s+(?:съответно\s+)?(?:с|със)\s*"
     r"„(?P<new>.+)“"
 )
+_QLIST = _Q + r"(?:\s*(?:,|и)\s*" + _Q + r")+"
+#: "думите „A“ и „B“ се заменят съответно с „C“ и „D“" / "… „A“ и „B“ се заменят с „C“".
+RE_REPLACE_WORDS_LIST = _rx(
+    _WORDS + r"\s+(?P<olds>" + _QLIST + r")\s+се\s+заменят\s+(?P<resp>съответно\s+)?"
+    r"(?:с|със)\s*(?P<news>" + _QLIST + r"|" + _Q + r")"
+)
+#: "думите „A“, „B“ и „C“ се заличават" / "думите „A“ и „B“ се заличават".
+RE_DELETE_WORDS_LIST = _rx(_WORDS + r"\s+(?P<olds>" + _QLIST + r")\s+се\s+заличават")
 RE_DELETE_WORDS = _rx(
     _WORDS + r"\s+(?P<old>" + _Q + r")(?:\s+и\s+[^„“]{0,40}?)?\s+се\s+заличава(?:т)?"
 )
 RE_INSERT_WORDS = _rx(
-    r"(?P<pos>след|пред)\s+"
+    r"(?P<pos>след|преди|пред)\s+"
     + _WORDS
     + r"\s+(?P<anchor>"
     + _Q
@@ -160,7 +168,7 @@ RE_INSERT_WORDS = _rx(
 )
 #: Fallback for collapsed nested quotes ("след думите „управление „Банково“ се …").
 RE_INSERT_WORDS_LOOSE = _rx(
-    r"(?P<pos>след|пред)\s+"
+    r"(?P<pos>след|преди|пред)\s+"
     + _WORDS
     + r"\s+„(?P<anchor>.+?)“\s+"
     + _PUNCT
@@ -171,12 +179,21 @@ RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?
 RE_PREPEND_WORDS = _rx(
     r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")"
 )
+#: "В ал. 1 изречение второ се заличава" (a whole sentence, no quoted words).
+RE_DELETE_SENTENCE = _rx(
+    r"изречение\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличава\b"
+)
+#: "Наименованието на глава трета се изменя така:", "Заглавието на чл. 5 се изменя така:".
+_HEADING_OF_RE = regex.compile(
+    r"(?:наименованието|заглавието)(?:\s+(?:на|към)\s+(?P<of>.*?))?[\s,]*$", regex.IGNORECASE
+)
 RE_REPLACE = _rx(r"се\s+изменя(?:т)?(?:\s+и\s+допълва(?:т)?)?\s+така\s*:")
 RE_INSERT = _rx(
     r"(?:се\s+)?създава(?:т)?(?:\s+се)?\s+(?:(?:нов|нова|ново|нови)\s+)?(?P<what>.*?)(?::|$|\.\s*$)"
 )
 RE_RENUMBER = _rx(
     r"досегашн(?:ата|ият|ото|ите|ия)\s+(?P<from>.+?)\s+(?:става|стават)\s+(?:съответно\s+)?"
+    r"(?:нова\s+|нов\s+|нови\s+)?"  # "Досегашната ал. 2 става нова ал. 3." (бр. 107/2020)
 )
 RE_REPEAL = _rx(r"(?P<subject>.*?)\s*се\s+отменя(?:т)?\b")
 RE_EVERYWHERE = _rx(r"^навсякъде\b")
@@ -184,6 +201,8 @@ _MONTHS = {
     "януари": 1, "февруари": 2, "март": 3, "април": 4, "май": 5, "юни": 6, "юли": 7,
     "август": 8, "септември": 9, "октомври": 10, "ноември": 11, "декември": 12,
 }  # fmt: skip
+_MONTH_PREFIX = {"едно": 1, "дву": 2, "три": 3, "четири": 4, "пет": 5, "шест": 6, "девет": 9,
+                 "дванадесет": 12}  # fmt: skip
 RE_IN_FORCE = _rx(
     r"влиза(?:т)?\s+в\s+сила\s+"
     r"(?:"
@@ -192,6 +211,9 @@ RE_IN_FORCE = _rx(
     r"|от\s+(?:деня|датата)\s+на\s+обнародването"
     r"|(?P<n>\d+|един|два|две|три|четири|пет|шест|седем|осем|девет|десет|дванадесет)\s+"
     r"(?P<unit>дни|ден|месеца|месец|години|година)\s+след\s+обнародването"
+    # "в едномесечен срок от обнародването", "в 12-месечен срок …" (ЗК, ДВ бр. 96/2017)
+    r"|в\s+(?P<mn>\d+-|едно|дву|три|четири|пет|шест|девет|дванадесет)месечен\s+срок\s+от"
+    r"\s+(?:деня\s+на\s+)?обнародването"
     r")"
 )
 _NUM_WORDS = {"един": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5, "шест": 6,
@@ -203,7 +225,10 @@ _CTX_ACT_RE = regex.compile(
 )
 _ZONE_RX = re.compile(ZONE_PHRASE, re.IGNORECASE)
 _ZONE_OF_ACT_RE = regex.compile(
-    r"^(?:Във|В)\s+" + ZONE_PHRASE + r"\s+(?:на|към)\s+(?P<act>(?:Закона|Кодекса|Правилника|"
+    # "В § 25 от преходните и заключителните разпоредби на Закона за изменение … (ДВ, …)"
+    r"^(?:Във|В)\s+(?:§\s*\d+[а-я]?(?:,\s*(?:ал|т)\.\s*\d+[а-я]?)*\s+от\s+)?"
+    + ZONE_PHRASE
+    + r"\s+(?:на|към)\s+(?P<act>(?:Закона|Кодекса|Правилника|"
     r"Наредбата)[^()]*?)\s*\((?:обн|ДВ)",
     regex.IGNORECASE,
 )
@@ -220,7 +245,44 @@ _KW_START = regex.compile(
 
 
 def _unquote(q: str) -> str:
-    return q[1:-1] if q.startswith("„") and q.endswith("“") else q
+    return q[1:-1].strip() if q.startswith("„") and q.endswith("“") else q
+
+
+_NEXT_CLAUSE_RE = regex.compile(r"\s*(?:,\s*)?(?:и|а)\s+(?:думите|думата|след|числото|накрая)\b")
+
+
+def _close_nested(text: str) -> str:
+    """ДВ drops the outer closing quote after a nested one: „чл. 229, т. 2, буква „д“ и
+    думите … (бр. 86/2018, § 109). Where a nested quote closes right before the next
+    clause of the instruction, close the outer one too."""
+    out: list[str] = []
+    depth = 0
+    for i, ch in enumerate(text):
+        out.append(ch)
+        if ch == "„":
+            depth += 1
+        elif ch == "“" and depth > 0:
+            depth -= 1
+            if depth == 1 and _NEXT_CLAUSE_RE.match(text, i + 1):
+                out.append("“")
+                depth = 0
+    return "".join(out)
+
+
+def _top_quotes(text: str) -> list[str]:
+    """The top-level „…“ groups of a list ("„A“, „B“ и „C“")."""
+    out: list[str] = []
+    depth, start = 0, 0
+    for i, ch in enumerate(text):
+        if ch == "„":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "“" and depth > 0:
+            depth -= 1
+            if depth == 0:
+                out.append(text[start : i + 1])
+    return out
 
 
 def _skip_parens(text: str, start: int) -> int:
@@ -348,10 +410,21 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         path = _merge(ctx.path, _apply_zone(cm.targets[-1].start, zone))
         ctx = _Ctx(ctx.act, path, zone, ctx.stacked, many if len(many) > 1 else ())
         rest = body[cm.end :].strip(" ,")
+        # "В чл. 536 от Гражданския процесуален кодекс (обн., …) се създава ал. 3" (ДВ бр.
+        # 15/2013): a unit of another act, named after the citation
+        if (ma := _CTX_ACT_RE.match("В " + regex.sub(r"^от\s+", "", rest))) is not None and (
+            rest.startswith("от ")
+        ):
+            ctx.act = " ".join(ma.group("act").split())
+            paren = rest.find("(")
+            rest = rest[_skip_parens(rest, paren) :].strip()
         return ctx, rest
     if (zm := _ZONE_RX.match(body)) is not None:
         ctx = _Ctx(ctx.act, (), zone_from_match(zm), ctx.stacked)
         rest = body[zm.end() :].strip(" ,")
+        # "В допълнителната разпоредба в § 1 се създават т. 9, 10 и 11:"
+        if (mi := regex.match(r"^(?:във|в)\s+(?=(?:§|чл\.|параграф))", rest, regex.I)) is not None:
+            return _read_context("В " + rest[mi.end() :], ctx)
         return ctx, rest
     if (h := parse_heading(body)) is not None:
         seg, tail = h
@@ -388,6 +461,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
     ctx, rest = _read_context(text, ctx)
+    rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
+    rest = _close_nested(rest)
+    # "думите по „чл. 234 и 235“ се заменят" (ДВ бр. 86/2018, § 112): a misplaced quote
+    rest = regex.sub(r"\b(думите|думата)\s+по\s+(?=„)", r"\1 ", rest)
     ops: list[AmendOp] = []
     everywhere = bool(RE_EVERYWHERE.search(rest))
     here = list(ctx.many) if ctx.many else ([ctx.path] if ctx.path else [])
@@ -419,6 +496,22 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             "note": "след",
         }
         found.append((m.start(), m.end(), "insert-words", kw_comma))
+    for m in RE_REPLACE_WORDS_LIST.finditer(rest):
+        olds = [_unquote(q) for q in _top_quotes(m.group("olds"))]
+        news = [_unquote(q) for q in _top_quotes(m.group("news"))]
+        if len(news) == 1:
+            news = news * len(olds)
+        if len(olds) != len(news):
+            continue
+        consumed.append(m.span())
+        for old_w, new_w in zip(olds, news, strict=True):
+            found.append((m.start(), m.end(), "replace-words", {"old": old_w, "new": new_w}))
+    for m in RE_DELETE_WORDS_LIST.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        for q in _top_quotes(m.group("olds")):
+            found.append((m.start(), m.end(), "delete-words", {"old": _unquote(q)}))
     for m in RE_REPLACE_WORDS.finditer(rest):
         if not free(m):
             continue
@@ -457,12 +550,19 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             continue
         consumed.append(m.span())
         found.append((m.start(), m.end(), "delete-words", {"old": _unquote(m.group("old"))}))
+    for m in RE_DELETE_SENTENCE.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        found.append((m.start(), m.end(), "delete-words", {"sentence": m.group("w").lower()}))
+    implied = False
     for m in RE_RENUMBER.finditer(rest):
         if not free(m):
             continue
         consumed.append(m.span())
         if regex.search(r"изречени", m.group("from"), regex.I):
-            continue  # "досегашното изречение трето става изречение четвърто": implied
+            implied = True  # "досегашното изречение трето става изречение четвърто"
+            continue
         src = _citations(m.group("from"))
         cm = parse_citation(rest, m.end())
         dst = list(cm.targets) if cm else []
@@ -478,6 +578,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             tgts = _citations(what)
             heading = parse_heading(what)
             paths = _resolve(ctx, tgts)
+            if (zd := regex.search(r"подразделение\s+„([^“]+)“", what)) is not None and (
+                zm := _ZONE_RX.search(zd.group(1))
+            ) is not None:
+                paths = [_apply_zone(p, zone_from_match(zm)) for p in paths]
             if heading is not None:
                 paths = [(heading[0],), *paths]
             kw: dict[str, Any] = {"payload": payload, "note": None if paths else what.strip()}
@@ -490,9 +594,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         if not free(m):
             continue
         consumed.append(m.span())
-        local = _citations(m.group("subject"))
-        kw = {"targets": _resolve(ctx, local)} if local else {}
-        found.append((m.start("subject"), m.end(), "repeal", kw))
+        subject = m.group("subject")
+        if regex.match(r"\s*(?:в\s+)?приложени[ея]\b", subject, regex.I):
+            # "Приложение № 11 към чл. 71, ал. 5 се отменя": an annex, which our paths do
+            # not model; never the unit it is attached to
+            found.append(
+                (m.start("subject"), m.end(), "unparsed", {"targets": [], "note": "annex"})
+            )
+            continue
+        local = _citations(subject)
+        kw_rep: dict[str, Any] = {"targets": _resolve(ctx, local)} if local else {}
+        if sms := regex.search(
+            r"\bизречени(?:е|я)\s+(?P<a>\w+)(?:\s+и\s+(?P<b>\w+))?\s*$", subject.strip(), regex.I
+        ):
+            # "В чл. 201, ал. 2 изречение второ се отменя": the sentence, not the алинея;
+            # "изречения второ и трето" — the later one first, so the numbering holds
+            for w in [x for x in (sms.group("b"), sms.group("a")) if x]:
+                found.append((m.start("subject"), m.end(), "delete-words",
+                              {**kw_rep, "sentence": w.lower()}))  # fmt: skip
+            continue
+        found.append((m.start("subject"), m.end(), "repeal", kw_rep))
 
     prev_end = 0
     prev_targets: list[Path] | None = None
@@ -505,6 +626,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             pass
         if "targets" not in kw and not (kind == "insert" and "sentence" not in kw):
             kw["targets"] = _resolve(ctx, cits) if cits else (prev_targets or here)
+            if cits and prev_targets and regex.search(r"\bв\s+нея\b", seg):
+                # "Досегашната ал. 10 става ал. 13 и в нея в текста преди т. 1 думите …"
+                # (бр. 107/2020): "т. 1" of the renumbered unit
+                kw["targets"] = [_merge(prev_targets[-1], p) for p in _expand(cits)]
         elif kind == "insert" and "targets" not in kw:
             kw["targets"] = []
         if kind != "insert" and "sentence" not in kw:
@@ -514,8 +639,17 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                 kw["sentence"] = prev_sentence
         if kind == "insert" and kw.get("sentence"):
             kw["targets"] = _resolve(ctx, cits) if cits else (prev_targets or here)
-        if regex.search(r"(?:в|във)\s+заглавието", seg, regex.I):
+        if regex.search(r"(?:в|във)\s+(?:заглавието|наименованието)", seg, regex.I):
             kw["heading"] = True
+        if (kind == "replace" or kw.get("heading")) and (
+            hm := _HEADING_OF_RE.search(seg)
+        ) is not None:
+            kw["heading"] = True
+            of = (hm.group("of") or "").strip()
+            if not cits and of and (h := parse_heading(of)) is not None:
+                # "В глава петдесет и шеста наименованието на раздел I …": the раздел of
+                # that глава
+                kw["targets"] = [_merge(ctx.path, (h[0],))]
         o = op(kind, **kw)
         prev_targets = list(o.to) if kind == "renumber" else list(o.targets)
         prev_sentence = o.sentence
@@ -530,7 +664,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     for m in RE_IN_FORCE.finditer(rest):
         subject = rest[: m.start()]
         # Only the clause right before "влиза в сила" names its subject.
-        cut = max(subject.rfind(". "), subject.rfind("с изключение на"), subject.rfind(", а "))
+        # a sentence end, not the period of "чл. 192" (ЗК, ДВ бр. 96/2017, § 41, т. 2)
+        stops = [x.start() for x in regex.finditer(r"(?<!\b(?:чл|ал|т|б|бр|г|изр))\.\s", subject)]
+        cut = max(stops[-1] if stops else -1, subject.rfind("с изключение на"),
+                  subject.rfind(", а "))  # fmt: skip
         clause = subject[cut + 1 :] if cut >= 0 else subject
         tg = _citations(clause)
         iso = rule = None
@@ -540,6 +677,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         elif m.group("dd"):
             iso = f"{m.group('yy')}-{int(m.group('mm')):02d}-{int(m.group('dd')):02d}"
             rule = "date"
+        elif m.group("mn"):
+            k = m.group("mn").rstrip("-").lower()
+            num = int(k) if k.isdigit() else _MONTH_PREFIX[k]
+            rule = f"promulgation+{num}m"
         elif m.group("unit"):
             k = m.group("n").lower()
             num = int(k) if k.isdigit() else _NUM_WORDS[k]
@@ -561,16 +702,27 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         for o in ops:
             if o.kind in ("replace-words", "delete-words", "insert-words", "append-words"):
                 o.note = "; ".join(x for x in (o.note, "lead text") if x)
+    # "текстът преди т. 1 се изменя така: „…“" replaces the lead-in alone (ДВ бр. 86/2018)
+    if regex.search(r"текстът\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
+        for o in ops:
+            if o.kind == "replace":
+                o.note = "; ".join(x for x in (o.note, "lead text") if x)
     if not ops:
         is_context_only = text.rstrip().endswith(":") and (
             rest != text or regex.search(r"се\s+правят\s+следните", text) is not None
         )
-        if is_context_only or regex.search(r"се\s+правят\s+следните", rest):
+        if is_context_only or implied or regex.search(r"се\s+правят\s+следните", rest):
             pass
         elif in_supplementary and ctx.act is None:
             op("provision")
         else:
             op("unparsed", targets=here)
+    # "7. Досегашната ал. 6 става ал. 7 и в нея:" — its points (а), б), …) speak of ал. 7
+    ren = [o for o in ops if o.kind == "renumber" and len(o.to) == 1]
+    if ren and regex.search(
+        r"и\s+в\s+нея(?:\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?)?\s*:\s*$", text
+    ):
+        ctx = _Ctx(ctx.act, ren[-1].to[0], ctx.zone, ctx.stacked)
     return ops, ctx
 
 

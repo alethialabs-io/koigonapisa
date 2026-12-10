@@ -260,7 +260,7 @@ def export_cmd(
     typer.echo(f"wrote {res.out}")
 
 
-_ASSEMBLIES = "1,2,7,50,51,52,55,56,57,58,59,60,61"
+_ASSEMBLIES = "1,2,7,50,51,52,55,56,57,58,59,60,61,62"
 
 
 @app.command("discover")

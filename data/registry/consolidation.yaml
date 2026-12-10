@@ -114,3 +114,359 @@ acts:
         бр. 28/2020 (ЗМДВИП, § 29 suspends ДОПК deadlines during the emergency; no textual
         amendment, and the seed does not list it). Later amendments made through the ПЗР
         of other acts after бр. 85/2026 are not detected.
+
+  apk:
+    # Rebuilt from ДВ alone (issue #18): the promulgated text (ДВ бр. 30/2006) plus every
+    # amendment. No official consolidated text was found that is not a commercial
+    # database export (the court-hosted PDFs carry "Източник: … Сиела" on every page).
+    # Issues before mid-2009 have no parliament.bg entries: their idObj came from the ДВ
+    # issue list (broeveList.faces, searched by number and year), their idMat from the TOC.
+    base: {idMat: 1655, idObj: null, parliament: null}
+    amendments:
+      - {idMat: 3951, idObj: null, parliament: null, short: ГПК,
+         act: "Граждански процесуален кодекс"}
+      - {idMat: 4034, idObj: null, parliament: null, short: ЗСВ,
+         act: "Закон за съдебната власт"}
+      - {idMat: 10141, idObj: 806, parliament: null, short: ЗПРКИ,
+         act: "Закон за предотвратяване и разкриване на конфликт на интереси"}
+      - {idMat: 20303, idObj: 1053, parliament: null, short: ЗОВСРБ,
+         act: "Закон за отбраната и въоръжените сили на Република България"}
+      - {idMat: 41673, idObj: 2384, parliament: 10048, short: ЗИД на ЗЕДЕП,
+         act: "Закон за изменение и допълнение на Закона за електронния документ и електронния подпис"}
+      - {idMat: 50214, idObj: 2665, parliament: 9859, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 68830, idObj: 3074, parliament: 14074, short: ЗИД на ЗАНН,
+         act: "Закон за изменение на Закона за административните нарушения и наказания"}
+      - {idMat: 80751, idObj: 3914, parliament: 14606, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 83504, idObj: 4075, parliament: 14692, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 107549, idObj: 6121, parliament: 42033, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 111584, idObj: 6550, parliament: null, short: ЗИД на ЗИНЗПС,
+         act: "Закон за изменение и допълнение на Закона за изпълнение на наказанията и задържането под стража"}
+      - {idMat: 115968, idObj: 7102, parliament: 68416, short: ЗИД на ЗБАБХ,
+         act: "Закон за изменение на Закона за Българската агенция по безопасност на храните"}
+      - {idMat: 116789, idObj: 7107, parliament: 75326, short: ЗИД на НПК,
+         act: "Закон за изменение и допълнение на Наказателно-процесуалния кодекс"}
+      - {idMat: 118838, idObj: 7381, parliament: 71846, short: ЗИД на ЗЕДЕП,
+         act: "Закон за изменение и допълнение на Закона за електронния документ и електронния подпис"}
+      - {idMat: 121172, idObj: 7679, parliament: 77824, short: ЗИД на ЗОАРАКВСД,
+         act: "Закон за допълнение на Закона за ограничаване на административното регулиране и административния контрол върху стопанската дейност"}
+      - {idMat: 126432, idObj: 7999, parliament: 77994, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 129004, idObj: 8118, parliament: 78091, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 130127, idObj: 8278, parliament: 66637, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 143213, idObj: 9849, parliament: 157025, short: ЗИД на ЗОДОВ,
+         act: "Закон за изменение и допълнение на Закона за отговорността на държавата и общините за вреди"}
+      - {idMat: 148005, idObj: 10123, parliament: 157427, short: ЗИД на ЗЗ,
+         act: "Закон за изменение и допълнение на Закона за здравето"}
+      - {idMat: 153496, idObj: 10262, parliament: 163325, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 155333, idObj: 10338, parliament: 163380, short: ЗБЖЕ,
+         act: "Закон за българския жестов език"}
+      - {idMat: 155923, idObj: 10344, parliament: 163487, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 181943, idObj: 10984, parliament: 164499, short: ЗИД на ЗПЗП,
+         act: "Закон за изменение и допълнение на Закона за подпомагане на земеделските производители"}
+      - {idMat: 199540, idObj: 11323, parliament: 164748, short: ЗИД на ЗЕУ,
+         act: "Закон за изменение и допълнение на Закона за електронното управление"}
+      - {idMat: 201486, idObj: 11400, parliament: 164718, short: ЗИД на ЗЗР,
+         act: "Закон за изменение и допълнение на Закона за защита на растенията"}
+      - {idMat: 236378, idObj: 12058, parliament: 166520, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 241067, idObj: 12382, parliament: 166682, short: ЗИД на ЗА,
+         act: "Закон за изменение и допълнение на Закона за адвокатурата"}
+      # Constitutional Court rulings (parse.ks): units voided three days after promulgation
+      - {idMat: 137127, idObj: 9258, parliament: null, ks: true, short: Решение № 5 на КС,
+         act: "Решение № 5 от 19 април 2019 г. по конституционно дело № 12 от 2018 г."}
+    complete:
+      through: "2026-02-13"
+      evidence: >-
+        History note of АПК in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): "(обн., ДВ, бр. 30
+        от 2006 г.; изм., бр. 59 и 64 от 2007 г., бр. 94 от 2008 г., бр. 35 от 2009 г., бр. 100
+        от 2010 г., бр. 39 от 2011 г., бр. 77 от 2012 г., бр. 104 от 2013 г., бр. 27 от 2014 г.,
+        бр. 74 от 2016 г., бр. 13, 58, 63, 85 и 103 от 2017 г., бр. 42, 65 и 77 от 2018 г.;
+        Решение № 5 на Конституционния съд от 2019 г. – бр. 36 от 2019 г.; изм., бр. 94 от
+        2019 г., бр. 44 и 98 от 2020 г., бр. 9 и 15 от 2021 г., бр. 102 от 2022 г., бр. 80 и
+        102 от 2023 г. и бр. 63 от 2025 г.)" plus бр. 17/2026 itself. Each issue's material was
+        found with `murtvi discover` (2010 onwards) or the ДВ issue list and TOC (2007–2009);
+        the material page's issue number was checked. One material per issue. бр. 58/2017,
+        102/2022 and 102/2023 (ЗИД на ЗБАБХ, ЗПЗП, ЗЗР) only amend § 19 of the ПЗР of the
+        ЗИД на АПК (бр. 39/2011) and change no unit of АПК. КС Решение № 5/2019 (бр. 36/2019)
+        voids чл. 217, ал. 2 и 4 (applied); чл. 217, ал. 3 only in part (logged, not
+        applied). No parliament.bg law adopted after бр. 17/2026 names АПК in its title;
+        amendments made through the ПЗР of other laws after that issue are not detected.
+
+  gpk:
+    # Rebuilt from ДВ alone (issue #14): the promulgated text (ДВ бр. 59/2007) plus every
+    # amendment. No official consolidated text was found that is not a commercial database
+    # export. Issues before mid-2009 have no parliament.bg entries: their idObj came from
+    # the ДВ issue list (broeveList.faces, searched by number and year), their idMat from
+    # the TOC; the material page's issue number was checked.
+    base: {idMat: 3951, idObj: null, parliament: null}
+    amendments:
+      - {idMat: 5259, idObj: 520, parliament: null, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 7316, idObj: 701, parliament: null, short: ЗИД на ЗМВР,
+         act: "Закон за изменение и допълнение на Закона за Министерството на вътрешните работи"}
+      - {idMat: 16044, idObj: 983, parliament: null, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      - {idMat: 16782, idObj: 1012, parliament: null, short: ЗД на ЗГР,
+         act: "Закон за допълнение на Закона за гражданската регистрация"}
+      - {idMat: 21751, idObj: 1501, parliament: null, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 25652, idObj: 1823, parliament: null, short: ЗИД на ЗБДС,
+         act: "Закон за изменение и допълнение на Закона за българските документи за самоличност"}
+      - {idMat: 29663, idObj: 2025, parliament: 9819, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 41671, idObj: 2384, parliament: 9954, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 65225, idObj: 3015, parliament: 13692, short: ЗПЧП,
+         act: "Закон за публично-частното партньорство"}
+      - {idMat: 65696, idObj: 3019, parliament: 13850, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 71038, idObj: 3130, parliament: 14067, short: ЗИД на ЗТР,
+         act: "Закон за изменение и допълнение на Закона за търговския регистър"}
+      - {idMat: 72906, idObj: 3352, parliament: 14142, short: ЗПФ,
+         act: "Закон за публичните финанси"}
+      - {idMat: 77670, idObj: 3545, parliament: 14467, short: ЗИД на ЗУТ,
+         act: "Закон за изменение и допълнение на Закона за устройство на територията"}
+      - {idMat: 86030, idObj: 4271, parliament: 14662, short: ЗМВР,
+         act: "Закон за Министерството на вътрешните работи"}
+      - {idMat: 90097, idObj: 4393, parliament: 15061, short: ЗИД на ЗУТ,
+         act: "Закон за изменение и допълнение на Закона за устройство на територията"}
+      - {idMat: 95439, idObj: 4827, parliament: 15337, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 101015, idObj: 5686, parliament: 15341, short: ЗИД на ГПК,
+         act: "Закон за допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 104194, idObj: 5865, parliament: 28950, short: ЗИД на ЗПФ,
+         act: "Закон за изменение и допълнение на Закона за публичните финанси"}
+      - {idMat: 111154, idObj: 6503, parliament: 66453, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 111589, idObj: 6550, parliament: 66464, short: ЗИД на ГПК,
+         act: "Закон за допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 116789, idObj: 7107, parliament: 75326, short: ЗИД на НПК,
+         act: "Закон за изменение и допълнение на Наказателно-процесуалния кодекс"}
+      - {idMat: 119036, idObj: 7382, parliament: 77724, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 120044, idObj: 7559, parliament: 66626, short: ЗК,
+         act: "Закон за концесиите"}
+      - {idMat: 120933, idObj: 7642, parliament: 75410, short: ЗИД на КТ,
+         act: "Закон за изменение и допълнение на Кодекса на труда"}
+      - {idMat: 126432, idObj: 7999, parliament: 77994, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 129004, idObj: 8118, parliament: 78091, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 137218, idObj: 9260, parliament: 156924, short: ЗИД на ЗТРРЮЛНЦ,
+         act: "Закон за изменение и допълнение на Закона за търговския регистър и регистъра на юридическите лица с нестопанска цел"}
+      - {idMat: 142074, idObj: 9800, parliament: 157133, short: ЗИД на ЗПФИ,
+         act: "Закон за изменение и допълнение на Закона за пазарите на финансови инструменти"}
+      - {idMat: 143373, idObj: 9919, parliament: 157029, short: ЗМГО,
+         act: "Закон за марките и географските означения"}
+      - {idMat: 143722, idObj: 9921, parliament: 156887, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 150056, idObj: 10187, parliament: 157309, short: ЗИД на ГПК,
+         act: "Закон за допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 153496, idObj: 10262, parliament: 163325, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 154571, idObj: 10318, parliament: 163449, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 155333, idObj: 10338, parliament: 163380, short: ЗБЖЕ,
+         act: "Закон за българския жестов език"}
+      - {idMat: 155923, idObj: 10344, parliament: 163487, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 169449, idObj: 10744, parliament: 163992, short: ЗИД на ЗЕУ,
+         act: "Закон за изменение и допълнение на Закона за електронното управление"}
+      - {idMat: 175341, idObj: 10898, parliament: 164257, short: ЗИД на ГПК,
+         act: "Закон за допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 181907, idObj: 10984, parliament: null, short: ЗИД на ЗПП,
+         act: "Закон за изменение и допълнение на Закона за правната помощ"}
+      - {idMat: 185262, idObj: 11098, parliament: 164423, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      # second law of бр. 11/2023 that amends ГПК (§ 6), found by reading the issue's TOC
+      - {idMat: 185263, idObj: 11098, parliament: null, short: ЗИД на ЗМед,
+         act: "Закон за изменение и допълнение на Закона за медиацията"}
+      - {idMat: 197682, idObj: 11299, parliament: 164899, short: ЗИД на ТЗ,
+         act: "Закон за изменение и допълнение на Търговския закон"}
+      - {idMat: 199540, idObj: 11323, parliament: 164748, short: ЗИД на ЗЕУ,
+         act: "Закон за изменение и допълнение на Закона за електронното управление"}
+      - {idMat: 199995, idObj: 11360, parliament: 164801, short: ЗИД на КТ,
+         act: "Закон за изменение и допълнение на Кодекса на труда"}
+      - {idMat: 201486, idObj: 11400, parliament: 164718, short: ЗИД на ЗЗР,
+         act: "Закон за изменение и допълнение на Закона за защита на растенията"}
+      - {idMat: 214105, idObj: 11598, parliament: 165089, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 224080, idObj: 11740, parliament: 165653, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 233694, idObj: 11945, parliament: 166100, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2025 г."}
+      - {idMat: 235736, idObj: 12040, parliament: 166491, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      - {idMat: 236377, idObj: 12058, parliament: 166503, short: ЗИД на ЗМТА,
+         act: "Закон за изменение и допълнение на Закона за международния търговски арбитраж"}
+      - {idMat: 240237, idObj: 12225, parliament: 166330, short: ЗИД на СК,
+         act: "Закон за изменение и допълнение на Семейния кодекс"}
+      - {idMat: 240866, idObj: 12379, parliament: 166584, short: ЗИД на ЗЗП,
+         act: "Закон за изменение и допълнение на Закона за защита на потребителите"}
+      - {idMat: 241067, idObj: 12382, parliament: 166682, short: ЗИД на ЗА,
+         act: "Закон за изменение и допълнение на Закона за адвокатурата"}
+      - {idMat: 243857, idObj: 12562, parliament: 167004, short: ЗИД на ЗНИ,
+         act: "Закон за изменение и допълнение на Закона за насърчаване на инвестициите"}
+      - {idMat: 246208, idObj: 12700, parliament: 167503, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      # Constitutional Court rulings (parse.ks): units voided three days after promulgation
+      - {idMat: 6259, idObj: 662, parliament: null, ks: true, short: Решение № 3 на КС,
+         act: "Решение № 3 от 8 юли 2008 г. по конституционно дело № 3 от 2008 г."}
+      - {idMat: 22676, idObj: 1544, parliament: null, ks: true, short: Решение № 4 на КС,
+         act: "Решение № 4 от 16 юни 2009 г. по конституционно дело № 4 от 2009 г."}
+      - {idMat: 43079, idObj: 2502, parliament: null, ks: true, short: Решение № 15 на КС,
+         act: "Решение № 15 от 21 декември 2010 г. по конституционно дело № 9 от 2010 г."}
+      - {idMat: 220620, idObj: 11719, parliament: null, ks: true, short: Решение № 11 на КС,
+         act: "Решение № 11 от 1 юли 2024 г. по конституционно дело № 11 от 2024 г."}
+    complete:
+      through: "2026-10-06"
+      evidence: >-
+        History note of ГПК in ДВ бр. 92/2026 (idMat=246208, ЗИД на ГПК), 62 amending issues
+        from бр. 50/2008 to бр. 55/2026, plus бр. 92/2026 itself; every issue resolved to one
+        material, the material page's issue number checked; бр. 11/2023 carries a second law
+        that amends ГПК (ЗИД на Закона за медиацията, § 6), found from the issue's TOC.
+        Constitutional Court rulings: Решение № 11/2024 (бр. 57/2024) voids чл. 78а, 140а,
+        140б, 267, ал. 3, 314а, 341а и 374а (applied); Решение № 4/2009 voids чл. 280, ал. 1
+        only in part (logged); Решение № 3/2008 voids § 1 of the ЗИД (бр. 50/2008), which had
+        struck words from чл. 84, т. 1 — the revived words are not restored (logged, not
+        applied); Решение № 15/2010 only "establishes" the unconstitutionality of §§ 1–2 of
+        the ЗИД (бр. 13/2010), already replaced, and changes nothing. ДВ бр. 67/2024, § 2
+        moves the entry into force of the ЗИД of бр. 11/2023 (its § 25) from 1.07.2024 to
+        1.07.2025, itself in force retroactively from 1.07.2024: applied (export.build
+        postponements). Not applied: бр. 32/2009 (Закон за допълнение на ДОПК, idMat=19420), which only
+        postpones to 1.01.2010 the entry into force of § 37 of ДВ бр. 12/2009 (the ГПК
+        amendment in чл. 431, ал. 3 and чл. 458): the engine dates that change 1.05.2009.
+        Amendments made through the ПЗР of other laws after бр. 92/2026 are not detected.
+
+  zop:
+    # Rebuilt from ДВ alone (issue #23): the promulgated text (ДВ бр. 13/2016) plus every
+    # amendment. No official consolidated text was found: aop.bg publishes the act only as
+    # a link to commercial databases, and the court-hosted PDFs (e.g. through бр. 51/2026)
+    # carry "Източник: … Сиела" on every page.
+    base: {idMat: 100862, idObj: 5684, parliament: null}
+    amendments:
+      - {idMat: 103268, idObj: 5759, parliament: 42096, short: ЗИД на ЗОП,
+         act: "Закон за допълнение на Закона за обществените поръчки"}
+      - {idMat: 116448, idObj: 7107, parliament: 66641, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      - {idMat: 118838, idObj: 7381, parliament: 71846, short: ЗИД на ЗЕДЕП,
+         act: "Закон за изменение и допълнение на Закона за електронния документ и електронния подпис"}
+      - {idMat: 120044, idObj: 7559, parliament: 66626, short: ЗК,
+         act: "Закон за концесиите"}
+      - {idMat: 120933, idObj: 7642, parliament: 75410, short: ЗИД на КТ,
+         act: "Закон за изменение и допълнение на Кодекса на труда"}
+      - {idMat: 121757, idObj: 7758, parliament: 77820, short: ЗПКОНПИ,
+         act: "Закон за противодействие на корупцията и за отнемане на незаконно придобитото имущество"}
+      - {idMat: 122475, idObj: 7799, parliament: 77846, short: ЗПФИ,
+         act: "Закон за пазарите на финансови инструменти"}
+      - {idMat: 122793, idObj: 7819, parliament: 77950, short: ЗИД на ЗОП,
+         act: "Закон за допълнение на Закона за обществените поръчки"}
+      - {idMat: 123923, idObj: 7880, parliament: 77936, short: ЗИД на ЗТМТМ,
+         act: "Закон за изменение и допълнение на Закона за трудовата миграция и трудовата мобилност"}
+      - {idMat: 124668, idObj: 7900, parliament: 77974, short: ЗИД на ЗОП,
+         act: "Закон за допълнение на Закона за обществените поръчки"}
+      - {idMat: 127080, idObj: 8040, parliament: 78066, short: ЗИД на ЗОП,
+         act: "Закон за изменение и допълнение на Закона за обществените поръчки"}
+      - {idMat: 130127, idObj: 8278, parliament: 66637, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      - {idMat: 130146, idObj: 8281, parliament: 78172, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      - {idMat: 130598, idObj: 8358, parliament: 78190, short: ЗИД на ЗОП,
+         act: "Закон за изменение и допълнение на Закона за обществените поръчки"}
+      - {idMat: 132509, idObj: 8681, parliament: 78260, short: ЗБНЗКГ,
+         act: "Закон за бюджета на Националната здравноосигурителна каса за 2019 г."}
+      - {idMat: 132871, idObj: 8699, parliament: 78250, short: ЗХУ,
+         act: "Закон за хората с увреждания"}
+      - {idMat: 135056, idObj: 9000, parliament: 78179, short: ЗИД на ЗЗЛД,
+         act: "Закон за изменение и допълнение на Закона за защита на личните данни"}
+      - {idMat: 142074, idObj: 9800, parliament: 157133, short: ЗИД на ЗПФИ,
+         act: "Закон за изменение и допълнение на Закона за пазарите на финансови инструменти"}
+      - {idMat: 144178, idObj: 9958, parliament: 157206, short: ЗИД на ЗОП,
+         act: "Закон за изменение и допълнение на Закона за обществените поръчки"}
+      - {idMat: 146941, idObj: 10023, parliament: 157375, short: ЗИД на ЗЗ,
+         act: "Закон за изменение и допълнение на Закона за здравето"}
+      - {idMat: 154394, idObj: 10283, parliament: 163388, short: ЗИД на ЗОП,
+         act: "Закон за изменение и допълнение на Закона за обществените поръчки"}
+      - {idMat: 175342, idObj: 10898, parliament: 164294, short: ЗИД на ЗОП,
+         act: "Закон за допълнение на Закона за обществените поръчки"}
+      - {idMat: 199935, idObj: 11359, parliament: 164884, short: ЗПК,
+         act: "Закон за противодействие на корупцията"}
+      - {idMat: 200211, idObj: 11361, parliament: 164715, short: ЗИД на ЗЕВИ,
+         act: "Закон за изменение и допълнение на Закона за енергията от възобновяеми източници"}
+      - {idMat: 200381, idObj: 11363, parliament: 165108, short: ЗИД на ЗОП,
+         act: "Закон за изменение и допълнение на Закона за обществените поръчки"}
+      - {idMat: 201798, idObj: 11403, parliament: 165170, short: ЗИД на ЗС,
+         act: "Закон за изменение и допълнение на Закона за счетоводството"}
+      - {idMat: 202168, idObj: 11438, parliament: 165235, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2024 г."}
+      - {idMat: 204926, idObj: 11479, parliament: 164879, short: ЗИД на ЗДФИ,
+         act: "Закон за изменение и допълнение на Закона за държавната финансова инспекция"}
+      # бр. 67/2024: found in the issue's TOC (discover matched no title)
+      - {idMat: 223984, idObj: 11740, parliament: null, short: ЗИД на ЗДБРБ,
+         act: "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2024 г."}
+      - {idMat: 236209, idObj: 12046, parliament: 166498, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      - {idMat: 241044, idObj: 12381, parliament: 166794, short: ЗИД на ЗСП,
+         act: "Закон за изменение и допълнение на Закона за Сметната палата"}
+      - {idMat: 243769, idObj: 12559, parliament: 166967, short: ЗПКСЛЗПД,
+         act: "Закон за противодействие на корупцията сред лица, заемащи публични длъжности"}
+    complete:
+      through: "2026-06-05"
+      evidence: >-
+        History note of ЗОП in ДВ бр. 51/2026 (idMat=243769, ЗПКСЛЗПД, § 68): "(обн., ДВ,
+        бр. 13 от 2016 г.; изм., бр. 34 от 2016 г., бр. 63, 85, 96 и 102 от 2017 г., бр. 7,
+        15, 17, 24, 30, 49, 77, 80, 86, 102 и 105 от 2018 г., бр. 17, 83 и 102 от 2019 г.,
+        бр. 23 и 107 от 2020 г., бр. 62 от 2022 г., бр. 84, 86, 88, 105 и 108 от 2023 г.,
+        бр. 11 и 67 от 2024 г., бр. 61 от 2025 г. и бр. 16 от 2026 г.)" plus бр. 51/2026
+        itself. Each issue's material was found with `murtvi discover`; бр. 67/2024 (§ 3 of
+        the ЗИД на ЗДБРБ за 2024 г.) from the issue's TOC. One material per issue. No law of
+        the 52nd National Assembly (parliament.bg, through ДВ бр. 107/2026) amends ЗОП by its
+        title; amendments made through the ПЗР of other laws after бр. 51/2026 are not
+        detected. Known limits: ДВ бр. 83/2019 (ЗИД на ЗПФИ, § 77) rewrites § 131 and § 137
+        of the ЗИД на ЗОП (бр. 86/2018) so that some of its provisions enter into force by
+        a Council of Ministers schedule instead of on 1.11.2019; the engine keeps
+        1.11.2019. Amendments to units promulgated but not yet in force (ЗИД на ЗЗЛД, бр.
+        17/2019, § 49 on чл. 36а and чл. 42; ЗИД на ЗОП, бр. 102/2019, § 13 on чл. 36а)
+        and amendments to the annexes (приложения) are logged, not applied.
+
+  ppzop:
+    # Seed (issue #29): the АОП's consolidated text "PPZOP_23-07-2024.pdf" (Агенция по
+    # обществени поръчки, the body the ЗОП charges with the act's methodology), current
+    # through ДВ бр. 62/2024. No ДВ rebuild: the Правилник was adopted by ПМС № 73/2016
+    # and amended only by Council of Ministers decrees, which have no parliament.bg
+    # entries to discover them. The PDF is converted once to plain text (committed as
+    # data/seeds/ppzop.txt); both are pinned by sha256. Its notes have the same "Обн. ДВ.
+    # бр.28 от 8 Април 2016г." form as the НАП seed of ДОПК.
+    seed:
+      url: "https://www2.aop.bg/wp-content/uploads/2024/08/PPZOP_23-07-2024.pdf"
+      original: "https://www2.aop.bg/wp-content/uploads/2024/08/PPZOP_23-07-2024.pdf"
+      publisher: АОП
+      captured: "2024-08-16"
+      fetched: "2026-12-10"
+      sha256: 6d17429e6600056df9057e34d7004601091583b37c7a047f5c5aad3ce3138e5a
+      format: "application/pdf"
+      converter: "pdftotext 26.09.0 (no -layout), then murtvi.parse.seed.unwrap_pdf_text"
+      text: seeds/ppzop.txt
+      textSha256: 9adee5e83ec7cdff888f2147482f934ce5fc48ecf9b0ddc341486c6bd2cd09ac
+      through: {year: 2024, number: 62}
+      # latest "в сила от" in the seed's own notes (ДВ бр. 62/2024 → 23.07.2024)
+      inForce: "2024-07-23"
+    base: {}
+    amendments: []
+    complete:
+      through: "2025-09-30"
+      evidence: >-
+        The seed's history ends with ДВ бр. 62/2024 (ПМС № 257 от 22.07.2024). The АОП's
+        national-legislation page (www2.aop.bg, read 2026-12-10, last updated September
+        2025: it lists ЗОП through бр. 61/2025) names бр. 62/2024 as the latest amendment
+        of the Правилник. No later decree amending the Правилник was found; ДВ issues after
+        September 2025 were not scanned, so a decree published after that date would be
+        missed.

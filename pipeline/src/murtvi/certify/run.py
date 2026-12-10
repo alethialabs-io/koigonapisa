@@ -13,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 from murtvi.certify import lean
+from murtvi.certify import semantics as sem
 from murtvi.model import Act, BrokenSince, Index, dump
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -38,7 +39,18 @@ def load_export(export: Path) -> tuple[Index, list[Act]]:
     return index, acts
 
 
+MIN_FREE_GIB = float(os.environ.get("MURTVI_MIN_FREE_GB", "5"))
+"""Certify refuses to start below this much free disk (shared machines run many sessions)."""
+
+
+def disk_guard(path: Path) -> None:
+    free = shutil.disk_usage(path).free / 2**30
+    if free < MIN_FREE_GIB:
+        raise CertifyError(f"only {free:.1f} GiB free (< {MIN_FREE_GIB:g} GiB); free space first")
+
+
 def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = False) -> lean.Emitted:
+    disk_guard(kernel)
     index, acts = load_export(export)
     out = kernel / "Corpus"
     if out.exists():
@@ -51,7 +63,7 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
         return em
     lake = _lake()
     env = {**os.environ, "PATH": f"{Path(lake).parent}:{os.environ.get('PATH', '')}"}
-    mods = ["Corpus.Facts", *sorted({p["module"] for p in em.proofs.values()})]
+    mods = sorted(f"Corpus.{p.stem}" for p in em.files)
     r = subprocess.run(
         [lake, "build", *mods], cwd=kernel, env=env, capture_output=True, text=True, check=False
     )
@@ -79,6 +91,31 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
                 if p and p["brokenSince"]:
                     cause = f.brokenSince.cause if f.brokenSince else None
                     f.brokenSince = BrokenSince(date=p["brokenSince"], cause=cause)
+            rows = em.timelines.get(a.summary.slug, [])
+            if rows:
+                tl = export / "timelines" / f"{a.summary.slug}.json"
+                tl.parent.mkdir(parents=True, exist_ok=True)
+                doc = {
+                    "act": a.summary.slug,
+                    "lean": m.group(1) if m else version,
+                    "checked": checked,
+                    "lemma": "Murtvi.timeline_at",
+                    "units": [
+                        {
+                            "unit": r["unit"],
+                            "theorem": r["theorem"],
+                            "timeline": [
+                                [
+                                    (sem.EPOCH + dt.timedelta(days=b)).isoformat(),
+                                    v if isinstance(v, str) else f"defect:{v[1]}",
+                                ]
+                                for b, v in r["table"]
+                            ],
+                        }
+                        for r in rows
+                    ],
+                }
+                tl.write_text(json.dumps(doc, ensure_ascii=False) + "\n", encoding="utf-8")
             path = export / "acts" / f"{a.summary.slug}.json"
             path.write_text(
                 json.dumps(dump(a), ensure_ascii=False, indent=2) + "\n",
@@ -90,10 +127,11 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
 def audit_axioms(
     kernel: Path, em: lean.Emitted, lake: str, env: dict[str, str]
 ) -> dict[str, list[str]]:
-    theorems = [t for p in em.proofs.values() for t in p["theorems"].split()]
+    timelines = [r["theorem"] for rows in em.timelines.values() for r in rows]
+    theorems = [t for p in em.proofs.values() for t in p["theorems"].split()] + timelines
     if not theorems:
         return {}
-    mods = sorted({p["module"] for p in em.proofs.values()})
+    mods = sorted({t.rsplit(".", 1)[0] for t in theorems})
     src = "\n".join([*(f"import {m}" for m in mods), *(f"#print axioms {t}" for t in theorems)])
     tmp = kernel / ".lake" / "certify-axioms.lean"
     tmp.parent.mkdir(parents=True, exist_ok=True)
@@ -125,4 +163,8 @@ def audit_axioms(
                 raise CertifyError(f"no axiom report for {t}")
             ax |= set(found[t])
         out[p["theorem"]] = sorted(ax)
+    for t in timelines:
+        if t not in found:
+            raise CertifyError(f"no axiom report for {t}")
+        out[t] = sorted(found[t])
     return out

@@ -99,6 +99,7 @@ class Emitted:
     files: dict[Path, str] = field(default_factory=dict)
     proofs: dict[str, dict[str, str]] = field(default_factory=dict)  # finding id -> proof
     mismatches: list[str] = field(default_factory=list)
+    timelines: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # act -> rows
 
 
 def build_corpus(acts: list[Act]) -> sem.Corpus:
@@ -143,46 +144,67 @@ def _fallback_lineage(act: str, unit_slug: str) -> int:
     return int.from_bytes(hashlib.sha256(f"{act}/{unit_slug}".encode()).digest()[:6], "big")
 
 
-CHUNK = 200
-"""Records per generated definition; keeps every term shallow for the elaborator and kernel."""
+GROUP_CHUNK = 60
+"""Records per generated definition: keeps every term shallow for the elaborator."""
+PARTS_CHUNK = 100
+"""Groups per chunk of the group index."""
+TIMELINES_PER_MODULE = 500
+"""Timeline theorems per generated module, so Lake checks them in parallel."""
+
+_ZONE_IDX = {"dr": 0, "pr": 1, "zr": 2, "pzr": 3, "pdr": 4}
 
 
-def _chunks(corpus: Any, ids: dict[str, int]) -> dict[str, list[list[Any]]]:
-    out: dict[str, list[list[Any]]] = {slug: [] for slug in ids}
-    for slug in ids:
-        recs = [v for v in corpus.records if v.unit[0] == slug]
-        out[slug] = [recs[i : i + CHUNK] for i in range(0, len(recs), CHUNK)]
-    return out
+def seg_code(k: sem.SegKey) -> int:
+    """Mirror of ``Seg.code`` in Keyed.lean."""
+    t, n, s, sup, zone = k
+    if t == "art":
+        return (n * 64 + s) * 8 + sup
+    if t == "sec":
+        return 50000000 + ((_ZONE_IDX[zone] * 100000 + n) * 64 + s) * 8 + sup
+    return 0
 
 
-def chunk_names(corpus: Any, ids: dict[str, int]) -> dict[str, list[str]]:
-    return {
-        slug: [f"recs_{ids[slug]}_{k}" for k in range(len(cs))]
-        for slug, cs in _chunks(corpus, ids).items()
-    }
+def unit_key_code(ids: dict[str, int], k: sem.UnitKey) -> int:
+    """Mirror of ``unitKey`` in Keyed.lean: act and top-level article or §, as one number."""
+    return ids.get(k[0], 0) * 1000000000 + (seg_code(k[1][0]) if k[1] else 0)
 
 
-def chunk_defs(corpus: Any, ids: dict[str, int], uid: Any) -> list[str]:
-    out: list[str] = []
-    for slug, cs in _chunks(corpus, ids).items():
-        for k, recs in enumerate(cs):
-            out.append(f"def recs_{ids[slug]}_{k} : List Record := [")
-            out.append(
-                ",\n".join(
-                    f"    ⟨{uid(v.unit)}, {lean_span(v.span)}, "
-                    f".{UNIT_STATUS[v.status]}, {v.lineage}⟩"
-                    for v in recs
-                )
-            )
-            out.append("  ]")
-            out.append("")
-    return out
+@dataclass
+class Groups:
+    """Records grouped by ``unitKey``, keys ascending (checked once by the kernel)."""
+
+    keys: list[int]
+    records: dict[int, list[sem.Rec]]
+
+    def member(self, k: int) -> str:
+        """Lean proof that group ``k`` is in ``parts``: two short indexed lookups."""
+        i = self.keys.index(k)
+        c, m = divmod(i, PARTS_CHUNK)
+        return (
+            f"(List.mem_flatten.mpr ⟨p_{c}, List.mem_of_getElem? (i := {c}) rfl, "
+            f"List.mem_of_getElem? (i := {m}) rfl⟩)"
+        )
+
+    def restrict(self, lemma: str, k: int) -> str:
+        """The restriction lemma for a target with key ``k`` (``check``/``firstBreak``/
+        ``timeline``), present group or absent."""
+        if k in self.records:
+            return f"{lemma}_member parts_ok parts_asc (p := ({k}, g{k})) {self.member(k)} rfl"
+        return f"{lemma}_absent parts_ok (by decide +kernel)"
+
+
+def group(corpus: sem.Corpus, ids: dict[str, int]) -> Groups:
+    recs: dict[int, list[sem.Rec]] = {}
+    for v in corpus.records:
+        recs.setdefault(unit_key_code(ids, v.unit), []).append(v)
+    return Groups(sorted(recs), recs)
 
 
 def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted:
     slugs = sorted(a.summary.slug for a in acts)
     ids = {s: i + 1 for i, s in enumerate(slugs)}
     corpus = build_corpus(acts)
+    gr = group(corpus, ids)
     em = Emitted(ids)
     d = sem.day(as_of)
 
@@ -195,6 +217,7 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         "import Murtvi",
         f"namespace {lib}",
         "open Murtvi Murtvi.Date",
+        "set_option maxRecDepth 8192",
         "",
         *(f"-- act {i} = {s}" for s, i in ids.items()),
         "",
@@ -202,20 +225,14 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         ",\n".join(f"    ⟨{ids[a.act]}, {lean_span(a.span)}, .{a.status}⟩" for a in corpus.acts),
         "  ]",
         "",
-        "/-- Unit records grouped by act: each finding's proof evaluates only its cited act",
-        "(`check_parts`, `firstBreak_parts`). Records are split into chunks so that no",
-        "single term nests thousands of list cells deep. -/",
-        *chunk_defs(corpus, ids, uid),
-        "def parts : Parts := [",
-        ",\n".join(
-            f"    ({ids[slug]}, {' ++ '.join(names) if names else '[]'})"
-            for slug, names in chunk_names(corpus, ids).items()
-        ),
-        "  ]",
+        "/-- Unit records grouped by act and article (`unitKey`), one definition per group, so",
+        "every proof evaluates only the cited unit's own group (`check_member`,",
+        "`firstBreak_member`, `timeline_member`). -/",
+        *group_defs(gr, uid),
+        "noncomputable def corpus : Corpus := Corpus.ofKParts acts parts",
         "",
-        "def corpus : Corpus := Corpus.ofParts acts parts",
-        "",
-        "theorem parts_ok : PartsOk parts := partsOk_of_partsOkB (by decide +kernel)",
+        "theorem parts_ok : KParts.ok unitKey parts = true := by decide +kernel",
+        "theorem parts_asc : ascending (parts.map (·.1)) = true := by decide +kernel",
         "theorem corpus_wf : corpus.WF := wf_of_wfB (by decide +kernel)",
         "",
         f"/-- The day the findings are stated for: {as_of}. -/",
@@ -277,7 +294,8 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
                 f"  ⟨{uid(sr.src)}, {uid(sr.tgt)}, .{REFKIND[r.kind]}, "
                 f"{lean_span(sr.live)}, {intended}⟩",
                 f"theorem {thm} : {stmt} :=",
-                f"  (check_parts parts_ok r_{n} {day_expr}).trans (by decide +kernel)",
+                f"  ({gr.restrict('check', unit_key_code(ids, sr.tgt))} {day_expr}).trans "
+                "(by decide +kernel)",
             ]
             theorems = [f"{lib}.{mod}.{thm}"]
             if r.kind == "delegation":
@@ -290,7 +308,8 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             if fb is not None:
                 block.append(
                     f"theorem {thm}_blame : firstBreak corpus r_{n} = some {lean_date(fb)} :=\n"
-                    f"  (firstBreak_parts parts_ok r_{n}).trans (by decide +kernel)"
+                    f"  ({gr.restrict('firstBreak', unit_key_code(ids, sr.tgt))}).trans "
+                    "(by decide +kernel)"
                 )
                 theorems.append(f"{lib}.{mod}.{thm}_blame")
                 stmt += f"\nfirstBreak corpus r_{n} = some {lean_date(fb)}"
@@ -307,7 +326,91 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             }
         body += [f"end {lib}.{mod}", ""]
         em.files[out / f"{mod}.lean"] = "\n".join(body)
+        emit_timelines(em, a, corpus=corpus, gr=gr, ids=ids, uid=uid, out=out, lib=lib, mod=mod)
     return em
+
+
+def group_defs(gr: Groups, uid: Any) -> list[str]:
+    out: list[str] = []
+    for k in gr.keys:
+        rs = gr.records[k]
+        names = []
+        for j in range(0, len(rs), GROUP_CHUNK):
+            names.append(f"g{k}_{j // GROUP_CHUNK}")
+            out += [
+                f"noncomputable def {names[-1]} : List Record := [",
+                ",\n".join(
+                    f"  ⟨{uid(v.unit)}, {lean_span(v.span)}, .{UNIT_STATUS[v.status]}, {v.lineage}⟩"
+                    for v in rs[j : j + GROUP_CHUNK]
+                ),
+                "]",
+            ]
+        out += [f"noncomputable def g{k} : List Record := {' ++ '.join(names)}", ""]
+    chunks = []
+    for c in range(0, len(gr.keys), PARTS_CHUNK):
+        chunks.append(f"p_{c // PARTS_CHUNK}")
+        entries = ", ".join(f"({k}, g{k})" for k in gr.keys[c : c + PARTS_CHUNK])
+        out += [f"noncomputable def {chunks[-1]} : KParts Nat := [{entries}]", ""]
+    out += [
+        f"noncomputable def chunks : List (KParts Nat) := [{', '.join(chunks)}]",
+        "noncomputable def parts : KParts Nat := chunks.flatten",
+        "",
+    ]
+    return out
+
+
+def lean_verdict(v: sem.Verdict) -> str:
+    return f".{v}" if isinstance(v, str) else f"(.defect .{v[1]})"
+
+
+def emit_timelines(
+    em: Emitted,
+    a: Act,
+    *,
+    corpus: sem.Corpus,
+    gr: Groups,
+    ids: dict[str, int],
+    uid: Any,
+    out: Path,
+    lib: str,
+    mod: str,
+) -> None:
+    """One theorem per unit: its verdict on every day, as a table (`timeline_at`)."""
+    slug = a.summary.slug
+    rows: list[dict[str, Any]] = []
+    blocks: list[list[str]] = []
+    for u in a.units:
+        if not u.path:
+            continue
+        key = unit_key(slug, u.path)
+        k = unit_key_code(ids, key)
+        sub = sem.Corpus(corpus.acts, tuple(gr.records.get(k, ())))  # = check_member
+        probe = sem.Ref("probe", key, key, "explicit", sem.Span(0, None), None)
+        table = [(b, sem.check(sub, probe, b)) for b in [0, *sem.breakpoints(sub, probe)]]
+        n = len(rows)
+        lit = ", ".join(f"({b}, {lean_verdict(v)})" for b, v in table)
+        blocks.append(
+            [
+                f"theorem t{n} : timeline corpus (probe {uid(key)}) = [{lit}] :=",
+                f"  ({gr.restrict('timeline', k)}).trans (by decide +kernel)",
+            ]
+        )
+        rows.append({"unit": u.slug, "table": table})
+    for c in range(0, len(blocks), TIMELINES_PER_MODULE):
+        tm = f"{mod}Tl{c // TIMELINES_PER_MODULE}"
+        body = [
+            "-- GENERATED by `murtvi certify`. Do not edit.",
+            f"import {lib}.Facts",
+            f"namespace {lib}.{tm}",
+            "open Murtvi",
+            "",
+        ]
+        for n in range(c, min(c + TIMELINES_PER_MODULE, len(blocks))):
+            body += [*blocks[n], ""]
+            rows[n]["theorem"] = f"{lib}.{tm}.t{n}"
+        body += [f"end {lib}.{tm}", ""]
+        em.files[out / f"{tm}.lean"] = "\n".join(body)
+    em.timelines[slug] = rows
 
 
 def write(em: Emitted) -> None:

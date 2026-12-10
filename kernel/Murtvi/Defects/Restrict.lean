@@ -108,7 +108,7 @@ theorem filter_flatMap_parts {parts : Parts} (h : PartsOk parts) {a : ActId}
     have hps : PartsOk ps := fun p' hp' => h p' (List.mem_cons_of_mem _ hp')
     simp only [List.flatMap_cons, List.filter_append, List.filter_cons]
     by_cases hp : p.1 = a
-    · simp only [hp, decide_true, if_true, List.flatMap_cons, List.filter_append, ih hps]
+    · simp only [hp, decide_true, ite_true, List.flatMap_cons, List.filter_append, ih hps]
     · have hnil : p.2.filter q = [] := by
         rw [List.filter_eq_nil_iff]
         intro v hv hqv

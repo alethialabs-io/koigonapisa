@@ -7,3 +7,5 @@ import Murtvi.Defects.Check
 import Murtvi.Defects.Soundness
 import Murtvi.Defects.Blame
 import Murtvi.Defects.Restrict
+import Murtvi.Defects.Timeline
+import Murtvi.Defects.Keyed

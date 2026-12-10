@@ -15,7 +15,7 @@ import { getIndex } from "@/lib/data";
 import { fontVariables } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/format";
 
-const CLIENT_NAMESPACES = ["nav", "status", "tier", "kind", "act", "acts", "inspector", "finding", "graph", "review", "scrubber"] as const;
+const CLIENT_NAMESPACES = ["nav", "status", "tier", "kind", "act", "acts", "inspector", "finding", "graph", "review", "scrubber", "check"] as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

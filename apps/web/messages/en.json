@@ -198,7 +198,11 @@
     "citation": "Citation",
     "activeOnDay": "On {date} this finding applies.",
     "inactiveOnDay": "On {date} this finding does not apply: the reference is not broken yet or has been fixed.",
-    "openInspector": "Open the inspector"
+    "openInspector": "Open the inspector",
+    "whatWrong": "What is wrong",
+    "details": "Details",
+    "downloadCard": "Download card",
+    "cardAlt": "Share card for finding {id} on Dead articles"
   },
   "review": {
     "action": "Dispute / confirm",
@@ -294,5 +298,48 @@
       "title": "This page leads nowhere",
       "text": "Like a dead reference. Check the address or go back to the start."
     }
+  },
+  "check": {
+    "title": "Check a reference",
+    "lede": "Paste a citation and find out whether it leads to a provision in force on the day you choose.",
+    "label": "Citation",
+    "placeholder": "чл. 45, ал. 2 от ЗЗД",
+    "dateLabel": "On date",
+    "dateHint": "Default: today",
+    "submit": "Check",
+    "checking": "Checking…",
+    "examples": "Example:",
+    "verdict": {
+      "ok": "Leads to a provision in force",
+      "dangling": "Leads to a provision no version of the act has contained",
+      "repealed": "Leads to a repealed provision",
+      "ks-voided": "Leads to a provision declared unconstitutional",
+      "pending": "Leads to a provision not yet in force",
+      "absent": "Leads to a provision with no version on that day",
+      "act-repealed": "Leads to a repealed act"
+    },
+    "onDate": "on {date}",
+    "certified": "certified finding",
+    "uncertified": "not checked by Lean for this query",
+    "trust": "Trust boundary",
+    "openFinding": "Open the finding",
+    "openProvision": "Open the provision",
+    "openAct": "Open the act",
+    "sourceVersion": "The text on that day comes from {dv}",
+    "sourceAct": "Checked against the act as amended up to {dv}",
+    "afterAsOf": "Data as of {date}; later amendments are not reflected yet.",
+    "zoneAssumed": "We read this as „{zone}“: the act has only one such paragraph.",
+    "uncovered": "This act is not in the corpus yet",
+    "uncoveredDetail": "We cannot say whether „{act}“ is in order or not: we only check the acts below. No finding here does not mean the reference is sound.",
+    "noAct": "Name the act",
+    "noActDetail": "Add „от …“ with the act's name or acronym, e.g. „{example}“.",
+    "unparsed": "Not a citation we can read",
+    "unparsedDetail": "Start with „чл.“, „ал.“, „т.“, „б.“ or „§“ and name the act, e.g. „чл. 45, ал. 2 от ЗЗД“.",
+    "badDate": "Invalid date",
+    "ambiguous": "Which paragraph?",
+    "ambiguousDetail": "The act has several paragraphs with this number. Pick one:",
+    "covered": "Acts covered ({count})",
+    "error": "The check failed. Please try again.",
+    "demo": "Demo data: the acts are fictional."
   }
 }

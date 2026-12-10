@@ -1,0 +1,232 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/**
+ * „Провери препратка“: check one pasted citation on one day. The verdict uses the certified
+ * checker's semantics, line for line with `kernel/Murtvi/Defects/Check.lean` (and its Python
+ * mirror `pipeline/src/murtvi/certify/semantics.py`): act repealed → out of scope → dangling →
+ * repealed / voided / pending → absent → ok. A citation has no `intended` lineage, so
+ * `misdirected` cannot arise, and a pasted citation is always "in force" as text.
+ *
+ * Out-of-scope is never "ok": an act we do not cover gets its own answer.
+ *
+ * Pure: the dataset and "today" are passed in. Tested in tests/check.test.ts.
+ */
+
+import type { Act, DefectKind, DvIssue, Finding, Index, Tier, Unit, Version } from "@murtvi/schema";
+import { parseCitation, type ActName } from "./citation";
+import { pathLabel, pathSlug, samePath, type Seg, type Zone } from "./path";
+import { findingActiveAt, inSpan, isIsoDate, versionAt } from "./timeline";
+
+export interface CheckDataset {
+  index: Index;
+  acts: Act[];
+}
+
+/** What a citation leads to on the day: "ok" or one of the defect kinds the checker can return. */
+export type CheckVerdict = "ok" | Extract<DefectKind, "act-repealed" | "dangling" | "repealed" | "ks-voided" | "pending" | "absent">;
+
+export interface CoveredAct {
+  slug: string;
+  short: string;
+  title: string;
+  titleEn?: string;
+}
+
+export interface CheckSource {
+  dv: DvIssue;
+  /** Official ДВ page: the issue's table of contents. */
+  url?: string;
+  /** "version": the issue that produced the text in force; "act": the act as amended up to this issue. */
+  role: "version" | "act";
+}
+
+export interface CheckVerdictResult {
+  type: "verdict";
+  input: string;
+  date: string;
+  /** The dataset's evaluation date; later days do not reflect later ДВ issues. */
+  asOf: string;
+  act: CoveredAct;
+  path: Seg[];
+  slug: string;
+  label: string;
+  verdict: CheckVerdict;
+  /** Tier of the certified finding behind this verdict, else "signal" (not kernel-checked for this input). */
+  tier: Tier;
+  /** The certified finding for the same target, defect and day, when there is one. */
+  finding?: { id: string; tier: Tier; kind: DefectKind };
+  /** The text in force on the day, when the provision has one. */
+  text?: string;
+  source?: CheckSource;
+  /** Site path (no locale prefix) of the finding, the provision, or the act. */
+  href: string;
+  /** Set when a § was cited without its zone and the act has exactly one such §. */
+  zoneAssumed?: Zone;
+}
+
+export type CheckResult =
+  | { type: "empty" }
+  | { type: "unparsed"; input: string }
+  | { type: "bad-date"; input: string; date: string }
+  | { type: "no-act"; input: string; label: string; covered: CoveredAct[] }
+  | { type: "uncovered"; input: string; actText: string; label: string; covered: CoveredAct[] }
+  | { type: "ambiguous"; input: string; act: CoveredAct; candidates: { label: string; href: string }[] }
+  | CheckVerdictResult;
+
+const DV_BASE = "https://dv.parliament.bg/DVWeb";
+
+/** The ДВ issue's table of contents, when its idObj is known. */
+export function dvIssueUrl(dv: DvIssue): string | undefined {
+  return dv.idObj ? `${DV_BASE}/materiali.faces?idObj=${dv.idObj}` : undefined;
+}
+
+/** Today's calendar date in Sofia, as YYYY-MM-DD. */
+export function todayInSofia(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sofia", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+export function coveredActs(ds: CheckDataset): CoveredAct[] {
+  return ds.acts.map(({ summary: s }) => ({ slug: s.slug, short: s.short, title: s.title, ...(s.titleEn ? { titleEn: s.titleEn } : {}) }));
+}
+
+function actNames(ds: CheckDataset): ActName[] {
+  return ds.acts.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title }));
+}
+
+interface ActRecord {
+  span: { from: string; to?: string };
+  status: "inForce" | "repealed" | "pending";
+}
+
+/** The act's own records, built as the pipeline builds them for the kernel (`lean.build_corpus`). */
+function actRecords(act: Act): ActRecord[] {
+  const root = act.units.find((u) => u.path.length === 0);
+  if (root) {
+    return root.versions.map((v) => ({
+      span: v.span,
+      status: v.status === "live" ? "inForce" : v.status === "pending" ? "pending" : "repealed",
+    }));
+  }
+  const from = act.summary.promulgated?.date ?? "1879-01-01";
+  return [{ span: { from }, status: act.summary.status === "repealed" ? "repealed" : "inForce" }];
+}
+
+/** `Check.lean`'s `check`, for a citation of a covered act that is in force as text. */
+export function checkUnit(act: Act, path: Seg[], day: string): { verdict: CheckVerdict; unit?: Unit; version?: Version } {
+  if (actRecords(act).some((a) => inSpan(a.span, day) && a.status === "repealed")) return { verdict: "act-repealed" };
+  const unit = act.units.find((u) => u.path.length > 0 && samePath(u.path, path));
+  if (!unit || unit.versions.length === 0) return { verdict: "dangling" };
+  const now = unit.versions.filter((v) => inSpan(v.span, day));
+  for (const [status, verdict] of [
+    ["repealed", "repealed"],
+    ["voided", "ks-voided"],
+    ["pending", "pending"],
+  ] as const) {
+    const v = now.find((x) => x.status === status);
+    if (v) return { verdict, unit, version: v };
+  }
+  if (now.length === 0) return { verdict: "absent", unit };
+  return { verdict: "ok", unit, version: now[0] };
+}
+
+const TIER_RANK: Record<Tier, number> = { proven: 0, probable: 1, signal: 2 };
+
+/** A certified finding with the same target, the same defect, active on the day. */
+function backingFinding(ds: CheckDataset, act: Act, path: Seg[], verdict: CheckVerdict, unit: Unit | undefined, day: string): Finding | undefined {
+  if (verdict === "ok") return undefined;
+  const hits: Finding[] = [];
+  for (const a of ds.acts) {
+    for (const f of a.findings) {
+      if (f.tgt.act !== act.summary.slug || f.kind !== verdict || !samePath(f.tgt.path, path)) continue;
+      const ref = a.references.find((r) => r.id === f.reference);
+      if (findingActiveAt(f, ref, unit, day)) hits.push(f);
+    }
+  }
+  return hits.sort((x, y) => TIER_RANK[x.tier] - TIER_RANK[y.tier])[0];
+}
+
+/** Fill a missing § zone when exactly one zone of the act has that §; report every candidate. */
+function zoneCandidates(act: Act, path: Seg[]): Seg[][] {
+  if (!path.some((s) => s.t === "sec" && !s.zone)) return [path];
+  const zones = new Set<Zone>();
+  for (const u of act.units) {
+    if (u.path.length !== path.length) continue;
+    const zone = u.path.find((s) => s.t === "sec")?.zone;
+    if (!zone) continue;
+    const filled = path.map((s) => (s.t === "sec" && !s.zone ? { ...s, zone } : s));
+    if (samePath(u.path, filled)) zones.add(zone);
+  }
+  if (zones.size === 0) return [path];
+  return [...zones].map((zone) => path.map((s) => (s.t === "sec" && !s.zone ? { ...s, zone } : s)));
+}
+
+function sourceFor(act: Act, verdict: CheckVerdict, version: Version | undefined): CheckSource | undefined {
+  if (verdict === "act-repealed") {
+    const root = act.units.find((u) => u.path.length === 0);
+    const dv = root?.versions.find((v) => v.status !== "live" && v.cause.dv)?.cause.dv;
+    if (dv) return { dv, url: dvIssueUrl(dv), role: "version" };
+  }
+  if (version?.cause.dv) return { dv: version.cause.dv, url: dvIssueUrl(version.cause.dv), role: "version" };
+  // No text to point at (dangling, absent): the act as amended up to its latest issue. A backing
+  // finding's own anchors are one click away on its page.
+  const dv = act.summary.lastAmended;
+  return { dv, url: dvIssueUrl(dv), role: "act" };
+}
+
+/**
+ * Check a pasted citation on `date` (empty = `today`). The dataset decides what is covered;
+ * nothing outside it is ever reported as in order.
+ */
+export function checkCitation(ds: CheckDataset, input: string, date: string | undefined, today: string): CheckResult {
+  const text = input.trim();
+  if (!text) return { type: "empty" };
+  const d = date?.trim() ? date.trim() : today;
+  if (!isIsoDate(d)) return { type: "bad-date", input: text, date: d };
+  const parsed = parseCitation(text, actNames(ds));
+  if (!parsed) return { type: "unparsed", input: text };
+  const covered = coveredActs(ds);
+  if (!parsed.act) {
+    if (!parsed.actText) return { type: "no-act", input: text, label: pathLabel(parsed.path), covered };
+    return { type: "uncovered", input: text, actText: parsed.actText, label: pathLabel(parsed.path), covered };
+  }
+  const act = ds.acts.find((a) => a.summary.slug === parsed.act)!;
+  const actInfo = covered.find((a) => a.slug === act.summary.slug)!;
+  const short = act.summary.short;
+
+  const candidates = zoneCandidates(act, parsed.path);
+  if (candidates.length > 1) {
+    return {
+      type: "ambiguous",
+      input: text,
+      act: actInfo,
+      candidates: candidates.map((p) => ({ label: pathLabel(p, short), href: `/akt/${act.summary.slug}/${pathSlug(p)}` })),
+    };
+  }
+  const path = candidates[0]!;
+  const zoneAssumed = path === parsed.path ? undefined : path.find((s) => s.t === "sec")?.zone;
+
+  const { verdict, unit, version } = checkUnit(act, path, d);
+  const finding = backingFinding(ds, act, path, verdict, unit, d);
+  const slug = pathSlug(path);
+  const dayQuery = d === ds.index.asOf ? "" : `?den=${d}`;
+  const href = finding ? `/nahodka/${finding.id}` : unit ? `/akt/${act.summary.slug}/${unit.slug}${dayQuery}` : `/akt/${act.summary.slug}${dayQuery}`;
+  const shown = version ?? (unit ? versionAt(unit, d) : undefined);
+  return {
+    type: "verdict",
+    input: text,
+    date: d,
+    asOf: ds.index.asOf,
+    act: actInfo,
+    path,
+    slug,
+    label: pathLabel(path, short),
+    verdict,
+    tier: finding?.tier ?? "signal",
+    ...(finding ? { finding: { id: finding.id, tier: finding.tier, kind: finding.kind } } : {}),
+    ...(shown?.text ? { text: shown.text } : {}),
+    source: sourceFor(act, verdict, version),
+    href,
+    ...(zoneAssumed ? { zoneAssumed } : {}),
+  };
+}

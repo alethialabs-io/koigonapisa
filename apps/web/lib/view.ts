@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Act, Finding, Reference, Unit, UnitRef } from "@murtvi/schema";
-import { getAct, getActs, getIndex, hasAct } from "./data";
+import { getAct, getActs, getAllFindings, getIndex, hasAct } from "./data";
 import { scrubberStops, type Stop } from "./legal/timeline";
 import type { Lang } from "./trust";
 
@@ -79,4 +79,13 @@ export function scrubberLabels(t: ((k: string) => string) & { raw: (k: string) =
     noIssue: t("noIssue"),
     inForce: String(t.raw("inForce")),
   };
+}
+
+/** A citation to offer as the „Провери препратка“ example: a finding's target, else an article. */
+export function checkExample(): string | undefined {
+  const f = getAllFindings().find((x) => hasAct(x.tgt.act) && x.tgt.path.length > 0);
+  if (f) return f.tgt.label;
+  const a = getActs()[0];
+  const art = a?.units.find((u) => u.path.length === 1 && u.path[0]!.t === "art");
+  return a && art ? `${art.label} от ${a.summary.short}` : undefined;
 }

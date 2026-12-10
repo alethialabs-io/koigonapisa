@@ -84,3 +84,26 @@ export function trustSentence(f: Pick<Finding, "kind" | "tier">, lang: Lang): st
   const t = trustBoundary(f.kind, f.tier, lang);
   return `${t.proves} ${t.doesNotProve}`;
 }
+
+/**
+ * The boundary for a „Провери препратка“ answer. When a certified finding backs the verdict it
+ * is that finding's boundary; otherwise nothing about this input was checked by Lean, and the
+ * sentence says so whether the answer is "in order" or a defect.
+ */
+export function checkTrustBoundary(check: { verdict: "ok" | DefectKind; finding?: Pick<Finding, "kind" | "tier"> }, lang: Lang): TrustBoundary {
+  if (check.finding) return trustBoundary(check.finding.kind, check.finding.tier, lang);
+  const ok = check.verdict === "ok";
+  return lang === "bg"
+    ? {
+        proves: `Lean доказва: нищо за тази заявка. Отговорът е изчислен по същото правило като сертифицираните находки, но без теорема за тази препратка.`,
+        doesNotProve: ok
+          ? "Lean не доказва: че разпоредбата е в сила, нито че фактите са прочетени вярно. Проверете източника в ДВ."
+          : "Lean не доказва: че препратката е дефектна, нито че фактите са прочетени вярно. Проверете източника в ДВ.",
+      }
+    : {
+        proves: "Lean proves: nothing about this query. The answer is computed with the same rule as the certified findings, but no theorem was checked for this citation.",
+        doesNotProve: ok
+          ? "Lean does not prove: that the provision is in force, or that the facts were read correctly. Check the ДВ source."
+          : "Lean does not prove: that the reference is defective, or that the facts were read correctly. Check the ДВ source.",
+      };
+}

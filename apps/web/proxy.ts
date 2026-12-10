@@ -21,6 +21,9 @@ export default function proxy(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
   if (isPassThrough(request.nextUrl.pathname)) return NextResponse.next();
+  // Next emits og:image/twitter:image URLs with the internal locale segment (`/bg/nahodka/…/
+  // opengraph-image`); serve them as they are instead of redirecting crawlers to the unprefixed path.
+  if (/^\/(bg|en)\/.+\/(opengraph|twitter)-image$/.test(request.nextUrl.pathname)) return NextResponse.next();
   return intl(request);
 }
 

@@ -2,17 +2,20 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CheckBox } from "@/components/check-box";
 import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getIndex, latestBreaks } from "@/lib/data";
 import { formatDate, formatDv } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
+import { checkExample } from "@/lib/view";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const lang = locale as Lang;
   const t = await getTranslations("home");
+  const tc = await getTranslations("check");
   const ta = await getTranslations("acts");
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
@@ -39,6 +42,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               date: formatDate(index.asOf, lang),
             })}
           </p>
+          <section aria-labelledby="check-h" className="mc-panel mt-10 max-w-3xl bg-background p-5 md:p-6">
+            <h2 id="check-h" className="text-xl tracking-tight">{tc("title")}</h2>
+            <p className="mt-1 text-[14px] text-text-secondary">{tc("lede")}</p>
+            <div className="mt-5">
+              <CheckBox lang={lang} demo={index.demo} headingId="check-h" example={checkExample()} />
+            </div>
+          </section>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/aktove" className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
               {t("ctaActs")}

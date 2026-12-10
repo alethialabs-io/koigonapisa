@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { findReference, getAct, getAllFindings, getFinding, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import { findingMarkdown, findingUrl } from "@/lib/markdown";
+import { plainFinding } from "@/lib/plain";
 import { TIER_LABEL, type Lang } from "@/lib/trust";
 import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
 
@@ -28,9 +29,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const f = getFinding(id);
   if (!f) return {};
   const lang = locale as Lang;
+  const plain = plainFinding(f, lang);
+  const title = `${f.src.label} → ${f.tgt.label}`;
+  const description = `${getIndex().demo ? (lang === "bg" ? "ДЕМО (измислени данни). " : "DEMO (fictional data). ") : ""}${plain.what} ${plain.why}`;
   return {
-    title: `${f.src.label} → ${f.tgt.label}`,
-    description: f.explanation[lang],
+    title,
+    description,
+    openGraph: { title: plain.what, description: plain.why, type: "article", url: localePath(lang, `/nahodka/${id}`) },
+    twitter: { card: "summary_large_image", title: plain.what, description: plain.why },
     alternates: {
       canonical: localePath(lang, `/nahodka/${id}`),
       types: { "text/markdown": localePath(lang, `/nahodka/${id}.md`), "application/json": `/api/v1/findings/${id}.json` },
@@ -56,6 +62,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
   const target = targetsFor([f])[tKey];
   const hrefs = targetHrefs([f, { tgt: f.src }]);
   const md = findingMarkdown(f, lang, { demo: index.demo });
+  const plain = plainFinding(f, lang);
   const citation =
     lang === "bg"
       ? `„${f.src.label} → ${f.tgt.label}“, ${TIER_LABEL[f.tier].bg}, Мъртви членове, ${f.asOf}, ${findingUrl(lang, f.id)}`
@@ -78,20 +85,21 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
         <p className="vx-eyebrow">
           {t("eyebrow")} · <span className="normal-case tracking-normal">{f.id}</span>
         </p>
-        <h1 className="mt-2 max-w-4xl text-[length:var(--text-display-sm)] leading-tight">
-          {f.src.label} <span className="text-text-tertiary">→</span> {f.tgt.label}
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-4">
+        <h1 className="mt-3 max-w-4xl text-[26px] leading-[1.18] tracking-tight md:text-[34px]">{plain.what}</h1>
+        <p className="mt-4 max-w-3xl text-[17px] text-text-secondary">{plain.why}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
           <TierMark tier={f.tier} label={tt(f.tier)} />
           <span className="text-[14px] text-text-secondary">{tk(f.kind)}</span>
+          {f.brokenSince ? (
+            <span className="text-[14px]">
+              {f.brokenSince.cause?.dv ? t("blame", { dv: formatDv(f.brokenSince.cause.dv, lang) }) : `${t("brokenSince")} ${formatDate(f.brokenSince.date, lang)}`}
+              {f.brokenSince.cause?.by ? <span className="text-text-secondary">, {f.brokenSince.cause.by.label}</span> : null}
+              {f.brokenSince.cause?.dv ? (
+                <span className="ml-2 font-mono text-[12px] text-text-tertiary">{t("blameDate", { date: formatDate(f.brokenSince.date, lang) })}</span>
+              ) : null}
+            </span>
+          ) : null}
         </div>
-        {f.brokenSince?.cause?.dv ? (
-          <p className="mt-5 text-[17px]">
-            {t("blame", { dv: formatDv(f.brokenSince.cause.dv, lang) })}
-            {f.brokenSince.cause.by ? <span className="text-text-secondary">, {f.brokenSince.cause.by.label}</span> : null}
-            <span className="ml-2 font-mono text-[12px] text-text-tertiary">{t("blameDate", { date: formatDate(f.brokenSince.date, lang) })}</span>
-          </p>
-        ) : null}
         <div className="mt-4">
           <FindingDayNote finding={f} reference={ref} target={target} lang={lang} />
         </div>
@@ -102,9 +110,17 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           <a className="mc-link ml-2 text-[13px]" href={`/api/v1/findings/${f.id}.json`}>{t("json")}</a>
           <a className="mc-link text-[13px]" href={localePath(lang, `/nahodka/${f.id}.md`)}>{t("markdown")}</a>
           <Link className="mc-link text-[13px]" href={`/pregled?target=${encodeURIComponent(f.id)}`}>{tr("action")}</Link>
+          <a className="mc-link text-[13px]" href={localePath(lang, `/nahodka/${f.id}/opengraph-image`)} download={`murtvi-${f.id}.png`}>
+            {t("downloadCard")}
+          </a>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <h2 className="mt-12 text-xl tracking-tight">{t("details")}</h2>
+        <p className="mt-2 font-mono text-[13px] text-text-secondary">
+          {f.src.label} <span className="text-text-tertiary">→</span> {f.tgt.label}
+        </p>
+
+        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <dl className="space-y-4 text-[14px]">
             <div>
               <dt className="vx-eyebrow">{t("from")}</dt>

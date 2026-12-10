@@ -52,6 +52,40 @@ export function openApi(siteUrl: string, demo: boolean) {
           },
         },
       },
+      "/api/v1/check": {
+        get: {
+          operationId: "checkCitation",
+          summary: "Check one citation on one day („Провери препратка“)",
+          description:
+            "Parses a Bulgarian citation and applies the certified checker's rule on the given day. An act outside the corpus returns type 'uncovered', never a verdict. A verdict carries its tier (the backing finding's, else 'signal': not kernel-checked for this query) and the trust boundary.",
+          parameters: [
+            { name: "q", in: "query", required: true, schema: { type: "string", maxLength: 300 }, example: "чл. 45, ал. 2 от ЗЗД" },
+            { name: "date", in: "query", required: false, schema: { type: "string", format: "date" }, description: "Default: today in Sofia" },
+          ],
+          responses: {
+            "200": json(
+              {
+                type: "object",
+                required: ["demo", "result"],
+                properties: {
+                  demo: { type: "boolean" },
+                  result: {
+                    type: "object",
+                    required: ["type"],
+                    properties: {
+                      type: { enum: ["empty", "unparsed", "bad-date", "no-act", "uncovered", "ambiguous", "verdict"] },
+                      verdict: { enum: ["ok", "act-repealed", "dangling", "repealed", "ks-voided", "pending", "absent"] },
+                      tier: schema("Tier"),
+                    },
+                  },
+                  trustBoundary: { type: "object", properties: { bg: { type: "string" }, en: { type: "string" } } },
+                },
+              },
+              "Check result",
+            ),
+          },
+        },
+      },
       "/api/v1/graph.json": { get: { operationId: "getGraph", summary: "Citation graph", responses: { "200": json(schema("Graph"), "Graph") } } },
       "/api/v1/schema.json": { get: { operationId: "getSchema", summary: "JSON Schema 2020-12 of the export contract", responses: { "200": { description: "JSON Schema" } } } },
     },

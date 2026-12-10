@@ -130,6 +130,19 @@ export function openApi(siteUrl: string, demo: boolean) {
           },
         },
       },
+      "/api/v1/search": {
+        get: {
+          operationId: "search",
+          summary: "Full-text search over every version of every provision",
+          description: "Bulgarian light stemming (articles, plurals, final vowels); every term must match. A query that reads as a citation of a covered act also returns `jump`. `historic` marks hits whose words occur only in a version not in force on the dataset date.",
+          parameters: [
+            { name: "q", in: "query", required: true, schema: { type: "string", maxLength: 200 }, example: "срок за обжалване" },
+            { name: "limit", in: "query", required: false, schema: { type: "integer", minimum: 1, maximum: 100 } },
+            { name: "offset", in: "query", required: false, schema: { type: "integer", minimum: 0 } },
+          ],
+          responses: { "200": json({ type: "object", required: ["query", "hits", "total"], properties: { query: { type: "string" }, total: { type: "integer" }, jump: { type: "object" }, hits: { type: "array", items: { type: "object" } } } }, "Search result") },
+        },
+      },
       "/api/v1/graph.json": { get: { operationId: "getGraph", summary: "Citation graph", responses: { "200": json(schema("Graph"), "Graph") } } },
       "/api/v1/schema.json": { get: { operationId: "getSchema", summary: "JSON Schema 2020-12 of the export contract", responses: { "200": { description: "JSON Schema" } } } },
     },

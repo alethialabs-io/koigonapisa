@@ -21,7 +21,8 @@
     "themeLight": "Light theme",
     "themeDark": "Dark theme",
     "themeSystem": "System theme",
-    "coverage": "Coverage"
+    "coverage": "Coverage",
+    "search": "Search"
   },
   "demo": {
     "banner": "Demo data — fictional acts",
@@ -445,5 +446,20 @@
     },
     "open": "What changed",
     "all": "All amendments, word by word"
+  },
+  "search": {
+    "title": "Search",
+    "lede": "Search every version of every provision. Words match in any form („договор“ also finds „договорите“). A citation such as „чл. 45 ЗЗД“ goes straight to the provision.",
+    "placeholder": "срок за обжалване, глоба, чл. 78а ГПК",
+    "submit": "Search",
+    "jump": "Citation:",
+    "check": "check it on a date",
+    "total": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "historic": "in an earlier version",
+    "pages": "Pages",
+    "prev": "← Previous",
+    "next": "Next →",
+    "page": "{page} of {pages}",
+    "partial": "No provision contains every word. Showing the closest matches."
   }
 }

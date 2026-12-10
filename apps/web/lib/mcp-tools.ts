@@ -13,6 +13,7 @@ import type { KernelIndex } from "./legal/kernel-timeline";
 import { parsePathSlug, pathSlug, samePath, type Seg } from "./legal/path";
 import { findingActiveAt, isIsoDate, referenceLiveAt, versionAt } from "./legal/timeline";
 import { SITE_URL } from "./format";
+import { search, searchIndex } from "./search";
 import { findingUrl, unitUrl } from "./markdown";
 import { TIER_DEFINITION, TIER_LABEL, trustSentence } from "./trust";
 
@@ -128,13 +129,6 @@ export function toolSearch(ds: Dataset, query: string, limit = 10) {
     if ([s.title, s.titleEn ?? "", s.short, s.slug].some((x) => x.toLowerCase().includes(q))) {
       results.push({ type: "act", id: s.slug, title: `${s.title} (${s.short})`, url: unitUrl("bg", s.slug, "") });
     }
-    for (const u of a.units) {
-      const text = versionAt(u, ds.index.asOf)?.text ?? "";
-      const label = `${u.label} ${s.short}`;
-      if (label.toLowerCase().includes(q) || text.toLowerCase().includes(q) || (u.heading ?? "").toLowerCase().includes(q)) {
-        results.push({ type: "provision", id: `${s.slug}/${u.slug}`, title: `${u.label} от ${s.short}`, snippet: text.slice(0, 200), url: unitUrl("bg", s.slug, u.slug) });
-      }
-    }
     for (const f of a.findings) {
       const hay = [f.id, f.explanation.bg, f.explanation.en, f.src.label, f.tgt.label, f.kind].join(" ").toLowerCase();
       if (hay.includes(q)) {
@@ -142,7 +136,15 @@ export function toolSearch(ds: Dataset, query: string, limit = 10) {
       }
     }
   }
-  return envelope(ds, { query, results: results.slice(0, limit), total: results.length });
+  // Provisions: the stemmed full-text index (all versions), with citation jumps first.
+  const found = search(searchIndex(ds.acts, ds.index.asOf), query, 200);
+  if (found.jump) {
+    results.unshift({ type: "provision", id: `${found.jump.act}/${found.jump.slug}`, title: found.jump.label, url: unitUrl("bg", found.jump.act, found.jump.slug) });
+  }
+  for (const h of found.hits) {
+    results.push({ type: "provision", id: `${h.act}/${h.slug}`, title: `${h.label} от ${h.short}${h.historic ? " (earlier version)" : ""}`, snippet: h.snippet, url: unitUrl("bg", h.act, h.slug) });
+  }
+  return envelope(ds, { query, results: results.slice(0, limit), total: results.length - found.hits.length + found.total });
 }
 
 export function toolGetAct(ds: Dataset, slug: string, date?: string) {

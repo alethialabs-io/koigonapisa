@@ -8,6 +8,7 @@ import { ThemeSwitch } from "./theme-switch";
 
 const NAV = [
   ["/aktove", "acts"],
+  ["/tarsene", "search"],
   ["/labirint", "graph"],
   ["/metodologia", "method"],
   ["/danni", "data"],

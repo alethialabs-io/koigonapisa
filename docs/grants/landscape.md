@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC0-1.0
 
 | Option | Status | Amount | Eligibility | Fit | Source |
 |---|---|---|---|---|---|
-| **NLnet Restack, 2nd call** | Open; deadline **3 Jan 2027, 12:00 CET** | €5–50k first grant | SME OK; EU dimension | **4** | https://nlnet.nl/restack/ |
+| **NLnet Restack, 2nd call** | Open; deadline **3 Jan 2027, 12:00 CET** | €5–50k first grant | SME OK; EU dimension. **GenAI policy v2.0: no AI-written proposals; no AI-produced artefacts in funded work** | **1 as we work today**; 4 only with human-only writing and grant work | https://nlnet.nl/restack/ |
 | NGI Zero Commons / Core / Entrust | Closed (final calls done) | n/a | n/a | n/a | https://nlnet.nl/commonsfund/ |
 | AI for Math Fund (Renaissance Philanthropy), seed | Rolling | ≤ $100k | Worldwide; company eligibility unclear | 2 | https://www.renaissancephilanthropy.org/ai-for-math-fund |
 | EEA Civil Society Fund Bulgaria | Rolling, 2026–2030 | Small grants | Civil-society orgs, so we need an NGO partner | 3 | https://osis.bg/?p=6058 |

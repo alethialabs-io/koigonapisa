@@ -7,6 +7,12 @@ SPDX-License-Identifier: CC0-1.0
 
 **Deadline: 3 January 2027, 12:00 CET.** Form: https://nlnet.nl/propose/ (fund: *Restack*). Guide: https://nlnet.nl/restack/guideforapplicants/
 
+> **Blocking: NLnet's Generative AI policy v2.0 (20 Oct 2026)**, https://nlnet.nl/foundation/policies/generativeAI/2.0/
+> - Using generative AI to write a proposal is **not allowed**, even disclosed. This includes generating ideas, restructuring, shortening and translation. The only exception is accessibility needs, and then the logs must be submitted.
+> - Inside a funded project, generative AI may **not produce artefacts of any kind** (code, design, documentation). Read-only use (e.g. review) is allowed if disclosed. AI costs are not reimbursable.
+> - This project's codebase is largely AI-generated, which must be disclosed. Any grant-funded work would have to be written by people.
+> - **Apply only if** the proposal is written by people without AI help, **and** the team commits to human-written work for the funded milestones.
+>
 > **Read first.** NLnet requires the proposal to be written by people, in plain-text English. Undisclosed use of generative AI is likely to lead to rejection (https://nlnet.nl/propose/, https://nlnet.nl/restack/faq/).
 >
 > This file is **not** a draft answer. It holds the verified facts, numbers and structure for the people writing the proposal. Write the answers yourselves, and answer the two AI questions truthfully (see §6).

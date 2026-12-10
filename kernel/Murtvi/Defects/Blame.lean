@@ -14,10 +14,13 @@ import Murtvi.Defects.Soundness
 
 namespace Murtvi
 
-/-- Every day on which some interval relevant to `r` starts or ends. -/
+/-- Every day on which some interval relevant to `r` starts or ends: the citing text's
+life, the cited act's records and the cited unit's records. Nothing else can change the
+verdict (`check_stable`), so blame never scans unrelated parts of the corpus. -/
 def Corpus.breakpoints (c : Corpus) (r : Reference) : List Nat :=
-  r.live.endpoints ++ (c.acts.flatMap fun a => a.span.endpoints) ++
-    (c.records.flatMap fun v => v.span.endpoints)
+  r.live.endpoints ++
+    ((c.acts.filter fun a => decide (a.act = r.tgt.act)).flatMap fun a => a.span.endpoints) ++
+    ((c.records.filter fun v => decide (v.unit = r.tgt)).flatMap fun v => v.span.endpoints)
 
 theorem any_congr_mem {α : Type} {l : List α} {f g : α → Bool}
     (h : ∀ x ∈ l, f x = g x) : l.any f = l.any g := by
@@ -35,26 +38,40 @@ theorem check_stable (c : Corpus) (r : Reference) {d₁ d₂ : Nat} (hle : d₁ 
   have hr : r.live.contains d₁ = r.live.contains d₂ :=
     Interval.contains_stable _ hle fun b hb =>
       hgap b (by simp only [Corpus.breakpoints, List.mem_append]; exact Or.inl (Or.inl hb))
-  have ha : ∀ a ∈ c.acts, a.span.contains d₁ = a.span.contains d₂ := fun a hmem =>
-    Interval.contains_stable _ hle fun b hb =>
+  have ha : ∀ a ∈ c.acts, a.act = r.tgt.act → a.span.contains d₁ = a.span.contains d₂ :=
+    fun a hmem hact => Interval.contains_stable _ hle fun b hb =>
       hgap b (by
-        simp only [Corpus.breakpoints, List.mem_append, List.mem_flatMap]
-        exact Or.inl (Or.inr ⟨a, hmem, hb⟩))
-  have hv : ∀ v ∈ c.records, v.span.contains d₁ = v.span.contains d₂ := fun v hmem =>
-    Interval.contains_stable _ hle fun b hb =>
+        simp only [Corpus.breakpoints, List.mem_append, List.mem_flatMap, List.mem_filter,
+          decide_eq_true_eq]
+        exact Or.inl (Or.inr ⟨a, ⟨hmem, hact⟩, hb⟩))
+  have hv : ∀ v ∈ c.records, v.unit = r.tgt → v.span.contains d₁ = v.span.contains d₂ :=
+    fun v hmem hu => Interval.contains_stable _ hle fun b hb =>
       hgap b (by
-        simp only [Corpus.breakpoints, List.mem_append, List.mem_flatMap]
-        exact Or.inr ⟨v, hmem, hb⟩)
+        simp only [Corpus.breakpoints, List.mem_append, List.mem_flatMap, List.mem_filter,
+          decide_eq_true_eq]
+        exact Or.inr ⟨v, ⟨hmem, hu⟩, hb⟩)
   have e1 : ∀ s, actHas c r d₁ s = actHas c r d₂ s := fun s =>
-    any_congr_mem fun a hmem => by rw [ha a hmem]
+    any_congr_mem fun a hmem => by
+      by_cases h : a.act = r.tgt.act
+      · rw [ha a hmem h]
+      · simp [h]
   have e2 : ∀ s, unitHas c r d₁ s = unitHas c r d₂ s := fun s =>
-    any_congr_mem fun v hmem => by rw [hv v hmem]
+    any_congr_mem fun v hmem => by
+      by_cases h : v.unit = r.tgt
+      · rw [hv v hmem h]
+      · simp [h]
   have e3 : exists_ c r d₁ = exists_ c r d₂ :=
-    any_congr_mem fun v hmem => by rw [hv v hmem]
+    any_congr_mem fun v hmem => by
+      by_cases h : v.unit = r.tgt
+      · rw [hv v hmem h]
+      · simp [h]
   have e4 : intendedOk c r d₁ = intendedOk c r d₂ := by
     unfold intendedOk; split
     · rfl
-    · exact any_congr_mem fun v hmem => by rw [hv v hmem]
+    · exact any_congr_mem fun v hmem => by
+        by_cases h : v.unit = r.tgt
+        · rw [hv v hmem h]
+        · simp [h]
   simp only [check, hr, e1, e2, e3, e4]
 
 /-! ### Minimum and maximum of a list of days, with their specifications -/

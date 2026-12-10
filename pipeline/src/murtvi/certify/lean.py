@@ -161,17 +161,28 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         "",
         *(f"-- act {i} = {s}" for s, i in ids.items()),
         "",
-        "def corpus : Corpus where",
-        "  acts := [",
+        "def acts : List ActRecord := [",
         ",\n".join(f"    ⟨{ids[a.act]}, {lean_span(a.span)}, .{a.status}⟩" for a in corpus.acts),
         "  ]",
-        "  records := [",
+        "",
+        "/-- Unit records grouped by act: each finding's proof evaluates only its cited act",
+        "(`check_parts`, `firstBreak_parts`). -/",
+        "def parts : Parts := [",
         ",\n".join(
-            f"    ⟨{uid(v.unit)}, {lean_span(v.span)}, .{UNIT_STATUS[v.status]}, {v.lineage}⟩"
-            for v in corpus.records
+            f"    ({ids[slug]}, [\n"
+            + ",\n".join(
+                f"      ⟨{uid(v.unit)}, {lean_span(v.span)}, .{UNIT_STATUS[v.status]}, {v.lineage}⟩"
+                for v in corpus.records
+                if v.unit[0] == slug
+            )
+            + "\n    ])"
+            for slug in ids
         ),
         "  ]",
         "",
+        "def corpus : Corpus := Corpus.ofParts acts parts",
+        "",
+        "theorem parts_ok : PartsOk parts := by decide +kernel",
         "theorem corpus_wf : corpus.WF := by decide +kernel",
         "",
         f"/-- The day the findings are stated for: {as_of}. -/",
@@ -232,7 +243,8 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
                 f"def r_{n} : Reference :=",
                 f"  ⟨{uid(sr.src)}, {uid(sr.tgt)}, .{REFKIND[r.kind]}, "
                 f"{lean_span(sr.live)}, {intended}⟩",
-                f"theorem {thm} : {stmt} := by decide +kernel",
+                f"theorem {thm} : {stmt} :=",
+                f"  (check_parts parts_ok r_{n} {day_expr}).trans (by decide +kernel)",
             ]
             theorems = [f"{lib}.{mod}.{thm}"]
             if r.kind == "delegation":
@@ -244,8 +256,8 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             fb = sem.first_break(corpus, sr)
             if fb is not None:
                 block.append(
-                    f"theorem {thm}_blame : firstBreak corpus r_{n} = some {lean_date(fb)} := "
-                    "by decide +kernel"
+                    f"theorem {thm}_blame : firstBreak corpus r_{n} = some {lean_date(fb)} :=\n"
+                    f"  (firstBreak_parts parts_ok r_{n}).trans (by decide +kernel)"
                 )
                 theorems.append(f"{lib}.{mod}.{thm}_blame")
                 stmt += f"\nfirstBreak corpus r_{n} = some {lean_date(fb)}"

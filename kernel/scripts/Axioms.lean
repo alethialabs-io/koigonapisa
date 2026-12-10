@@ -6,3 +6,5 @@ import Murtvi
 #print axioms Murtvi.check_stable
 #print axioms Murtvi.firstBreak_spec
 #print axioms Murtvi.firstBreak_none
+#print axioms Murtvi.check_parts
+#print axioms Murtvi.firstBreak_parts

@@ -99,11 +99,14 @@ def check(c: Corpus, r: Ref, d: int) -> Verdict:
 
 
 def breakpoints(c: Corpus, r: Ref) -> list[int]:
+    """Only intervals relevant to ``r`` (mirrors ``Corpus.breakpoints`` in Blame.lean)."""
     out = list(r.live.endpoints())
     for a in c.acts:
-        out += a.span.endpoints()
+        if a.act == r.tgt[0]:
+            out += a.span.endpoints()
     for v in c.records:
-        out += v.span.endpoints()
+        if v.unit == r.tgt:
+            out += v.span.endpoints()
     return out
 
 

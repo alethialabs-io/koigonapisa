@@ -19,7 +19,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path as FsPath
-from typing import Any
+from typing import Any, Literal
 
 import jsonschema
 import yaml
@@ -27,7 +27,7 @@ from referencing import Registry as SchemaRegistry
 from referencing import Resource
 
 from murtvi import config
-from murtvi.amend.engine import ActState, order_key
+from murtvi.amend.engine import ActState, Change, order_key
 from murtvi.amend.instructions import act_genitive, ops_for_act, split_instructions
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
@@ -58,6 +58,7 @@ from murtvi.model import (
     dump,
 )
 from murtvi.parse.amending import _CTX_ACT_RE, extract_in_force
+from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
 from murtvi.refs.extract import extract_refs
 from murtvi.refs.registry import Registry, load_registry
@@ -89,13 +90,24 @@ class Recipe:
     base: dict[str, Any]
     amendments: list[dict[str, Any]]
     complete: dict[str, Any] = field(default_factory=dict)
+    #: Official consolidated text used as the starting state (parse.seed); ``base`` unused.
+    seed: dict[str, Any] | None = None
+    #: Original promulgation (needed when the act starts from a seed).
+    promulgated: dict[str, Any] | None = None
 
 
 def load_recipes(path: FsPath | None = None) -> dict[str, Recipe]:
     p = path or config.registry_path().parent / "consolidation.yaml"
     raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
     return {
-        slug: Recipe(slug, d["base"], list(d.get("amendments", [])), dict(d.get("complete", {})))
+        slug: Recipe(
+            slug,
+            dict(d.get("base") or {}),
+            list(d.get("amendments") or []),
+            dict(d.get("complete") or {}),
+            d.get("seed"),
+            d.get("promulgated"),
+        )
         for slug, d in (raw.get("acts") or {}).items()
     }
 
@@ -143,6 +155,9 @@ class Consolidated:
     base_act: ParsedAct
     history: History
     recipe: Recipe
+    #: Original promulgation; differs from ``base.dv`` when the act starts from a seed.
+    promulgated: DvIssue | None = None
+    seed: SeedDoc | None = None
 
     @property
     def failed(self) -> list[dict[str, Any]]:
@@ -169,13 +184,83 @@ class Consolidated:
         return out
 
 
+_TYPE_WORD = {"kodeks": "КОДЕКС", "zakon": "ЗАКОН", "pravilnik": "ПРАВИЛНИК", "naredba": "НАРЕДБА"}
+
+
+def load_seed(spec: dict[str, Any], kind: str) -> tuple[Source, SeedDoc]:
+    """Read a seed's committed plain text and check it against the recorded sha256."""
+    path = config.data_dir() / spec["text"]
+    text = path.read_text(encoding="utf-8")
+    if (got := sha256_text(text)) != spec["textSha256"]:
+        raise ValueError(f"seed {path}: sha256 {got} != recorded {spec['textSha256']}")
+    doc = read_seed(text, type_word=_TYPE_WORD.get(kind, "ЗАКОН"))
+    last = doc.last
+    want = spec.get("through") or {}
+    if want and (last.year, last.number) != (want.get("year"), want.get("number")):
+        raise ValueError(
+            f"seed {path}: last issue in its history is бр. {last.number}/{last.year}, "
+            f"recipe says бр. {want.get('number')}/{want.get('year')}"
+        )
+    src = Source(
+        id=f"seed-{spec['slug']}",
+        title=f"Консолидиран текст ({spec['publisher']}), към ДВ бр. {last.number}/{last.year}",
+        short=f"seed {spec['publisher']}",
+        dv=last,
+        url=spec["url"],
+        sha256=spec["sha256"],
+        id_mat=0,
+        seed=True,
+    )
+    return src, doc
+
+
+def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
+    """The seed's units as an :class:`ActState`: every unit ``Change("seed")``,
+    consolidation ``derived`` (not read from ДВ); units whose text is only an
+    "Отм." note are repealed, dated by that note's ДВ issue."""
+    st = ActState.from_parsed(parsed, src.id)
+    owner: dict[int, str] = {}
+    for u in parsed.units:  # several units can start on one line: the note is the deepest's
+        owner[u.line] = u.slug
+    for u in parsed.units:
+        n = st.nodes[u.slug]
+        n.text = n.text.replace(REPEALED_MARK, "").strip()
+        n.consolidation = "derived"
+        n.change = Change("seed", src.id)
+        notes = doc.notes.get(u.line, []) if owner.get(u.line) == u.slug else []
+        rep = next((x for x in reversed(notes) if x.repealed), None)
+        if rep is not None and not n.text and not u.is_heading:
+            dv = None
+            if rep.issue is not None:
+                y, num = rep.issue
+                date = doc.date_of(y, num)
+                dv = DvIssue(year=y, number=num, date=date) if date else None
+            for k in st.subtree(n.path):
+                k.status = "repealed"
+                k.change = Change("repealed", src.id, raw=f"({rep.raw})", dv=dv)
+    return st
+
+
 def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe) -> Consolidated:
     ract = registry.get(slug)
-    base_src, base_mat = _load(fetcher, recipe.base, ract.short, slug)
     amendments = []
     for spec in recipe.amendments:
         src, mat = _load(fetcher, spec, spec.get("short") or "ЗИД", None)
         amendments.append((src, mat.lines))
+    if recipe.seed is not None:
+        seed_src, doc = load_seed({**recipe.seed, "slug": slug}, ract.kind)
+        return consolidate_sources(
+            slug=slug,
+            short=ract.short,
+            title=ract.title,
+            kind=ract.kind,
+            base=(seed_src, doc.lines),
+            amendments=amendments,
+            recipe=recipe,
+            seed=doc,
+            genitive=ract.genitive,
+        )
+    base_src, base_mat = _load(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
         slug=slug,
         short=ract.short,
@@ -184,6 +269,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
         base=(base_src, base_mat.lines),
         amendments=amendments,
         recipe=recipe,
+        genitive=ract.genitive,
     )
 
 
@@ -196,23 +282,44 @@ def consolidate_sources(
     base: tuple[Source, list[str]],
     amendments: list[tuple[Source, list[str]]],
     recipe: Recipe | None = None,
+    seed: SeedDoc | None = None,
+    genitive: str | None = None,
 ) -> Consolidated:
     """Pure core of :func:`consolidate`: material lines in, history out."""
     base_src, lines = base
     base_act = next((a for a in parse_structure(lines) if not a.amending), None)
     if base_act is None:
         raise ValueError(f"{slug}: no base act in {base_src.url}")
-    state = ActState.from_parsed(base_act, base_src.id)
-    base_in_force, _ = resolve_in_force(base_src.promulgated, extract_in_force(base_act), ())
+    promulgated = base_src.dv
+    if seed is not None:
+        state = seed_state(base_act, seed, base_src)
+        base_in_force = str((recipe.seed or {}).get("inForce") if recipe else "") or ""
+        if not base_in_force:
+            raise ValueError(f"{slug}: a seed needs 'inForce' (the day its text is in force)")
+        promulgated = seed.history[0]
+    else:
+        state = ActState.from_parsed(base_act, base_src.id)
+        base_in_force, _ = resolve_in_force(base_src.promulgated, extract_in_force(base_act), ())
     groups = []
-    target_gen = act_genitive(title)
+    target_gen = genitive or act_genitive(title)
     for i, (src, am_lines) in enumerate(amendments):
         own = target_gen in src.title
-        located, clauses = ops_for_act(split_instructions(am_lines), own=own, target_title=title)
+        located, clauses = ops_for_act(
+            split_instructions(am_lines), own=own, target_title=title, target_genitive=target_gen
+        )
         groups += build_groups(src, located, [c.op for c in clauses], order0=i * 100_000)
     hist = run(state, base_src, base_in_force, groups)
     return Consolidated(
-        slug, short, title, kind, base_src, base_act, hist, recipe or Recipe(slug, {}, [])
+        slug,
+        short,
+        title,
+        kind,
+        base_src,
+        base_act,
+        hist,
+        recipe or Recipe(slug, {}, []),
+        promulgated=promulgated,
+        seed=seed,
     )
 
 
@@ -233,7 +340,7 @@ def en_label(path: Path, short: str) -> str:
     out = ""
     zone = None
     for seg in path:
-        sfx = index_letter(seg.s) if seg.s else ""
+        sfx = (index_letter(seg.s) if seg.s else "") + (str(seg.sup) if seg.sup else "")
         if seg.t == "art":
             out += f"Art. {seg.n}{sfx}"
         elif seg.t == "sec":
@@ -273,7 +380,7 @@ def _cause(rec: VersionRec, short_of: dict[str, str]) -> Cause:
             f" от {rec.source.dv.year} г.)",
         )
     prev = list(ch.prev) if ch and ch.prev is not None and typ == "renumbered" else None
-    doc: dict[str, Any] = {"type": typ, "dv": dump(rec.source.dv)}
+    doc: dict[str, Any] = {"type": typ, "dv": dump(ch.dv if ch and ch.dv else rec.source.dv)}
     if by:
         doc["by"] = dump(by)
     if prev:
@@ -631,6 +738,10 @@ def _finding(
             b, e = _dv(cause_src)
             bg += f" с {b}"
             en += f" by {e}"
+        elif tgt_v is not None and tgt_v.cause.dv is not None:
+            d = tgt_v.cause.dv
+            bg += f" с ДВ, бр. {d.number} от {d.year} г. (по бележка в seed текста)"
+            en += f" by State Gazette No. {d.number}/{d.year} (per a note in the seed text)"
         bg += ". Препратката не води до действаща разпоредба."
         en += ". The reference leads to no provision in force."
     elif kind == "pending":
@@ -652,13 +763,26 @@ def _finding(
     else:
         bg = f"{src_l} → {tgt_l}: {KIND_BG.get(kind, kind)}."
         en = f"{src_e} → {tgt_e}: {kind}."
+    if c.seed is not None:
+        # Every fact of a seeded act rests on the seed: the citing or cited text, or, for
+        # "never existed", the completeness of the seed's history (METHODOLOGY §4).
+        when = _fmt_date(c.history.base_in_force)
+        bg += (
+            f" Текстът към {when} е взет от официален консолидиран текст ({c.base.short[5:]},"
+            " seed), не от ДВ; измененията след това са приложени от ДВ."
+        )
+        en += (
+            f" The text as of {c.history.base_in_force} comes from an official consolidated"
+            f" text ({c.base.short[5:]}, seed), not from ДВ; later amendments were applied"
+            " from ДВ."
+        )
     if "partial" in facts:
         bg += " Част от фактите са непълни: стъпка от консолидацията не е приложена."
         en += " Some facts are partial: a consolidation step could not be applied."
-    elif "derived" in facts:
+    elif "derived" in facts and c.seed is None:
         bg += " Фактите са получени чрез прилагане на измененията от ДВ."
         en += " The facts were derived by applying the ДВ amendments."
-    else:
+    elif c.seed is None:
         bg += " Фактите са прочетени дословно от ДВ."
         en += " The facts were read verbatim from ДВ."
     bg += " " + _UNREVIEWED_BG
@@ -666,18 +790,18 @@ def _finding(
 
     anchors = [
         Anchor(
-            source="dv",
+            source="derived" if src_rec.source.seed else "dv",
             url=src_rec.source.url,
             sha256=src_rec.source.sha256,
             quote=r.quote,
             fact=f"{src_l} препраща към {tgt_l}",
         )
     ]
-    if cause_src is not None and tgt_v is not None and tgt_v.cause.type != "enacted":
+    if cause_src is not None and tgt_v is not None and tgt_v.cause.type not in ("enacted", "seed"):
         raw = _raw_for(c, cause_src, r.tgt.slug)
         anchors.append(
             Anchor(
-                source="dv",
+                source="derived" if cause_src.seed else "dv",
                 url=cause_src.url,
                 sha256=cause_src.sha256,
                 quote=raw,
@@ -687,7 +811,7 @@ def _finding(
     elif kind == "dangling":
         anchors.append(
             Anchor(
-                source="dv",
+                source="derived" if c.base.seed else "dv",
                 url=c.base.url,
                 sha256=c.base.sha256,
                 fact=f"{tgt_l} не е създадена нито в обнародвания текст, нито с изменение",
@@ -701,7 +825,7 @@ def _finding(
         src=r.src,
         tgt=r.tgt,
         kind=kind,
-        tier="probable",
+        tier=tier(c, facts),
         asOf=as_of,
         brokenSince=BrokenSince(date=broken, cause=cause) if broken else None,
         anchors=anchors,
@@ -734,7 +858,15 @@ def _live_at(r: Reference, as_of: str) -> bool:
 
 
 def timeline(c: Consolidated) -> list[TimelineEntry]:
-    out = [TimelineEntry(dv=c.base.dv, change="Обнародван")]
+    out = [TimelineEntry(dv=c.promulgated or c.base.dv, change="Обнародван")]
+    if c.seed is not None:
+        out.append(
+            TimelineEntry(
+                dv=c.base.dv,
+                change=f"Начален текст (seed): {c.base.title}. Не е прочетен от ДВ; "
+                "находките са най-много „Вероятно“.",
+            )
+        )
     seen: dict[str, list[str]] = {}
     fails: dict[str, int] = {}
     for g, s in c.history.steps:
@@ -751,6 +883,13 @@ def timeline(c: Consolidated) -> list[TimelineEntry]:
     return out
 
 
+def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probable", "signal"]:
+    """METHODOLOGY §4. Nothing is ``proven`` before the first human review round; a
+    seeded act, or a partial fact, can never be (its facts are not all read from ДВ)."""
+    del c, facts  # until review data exists, every kernel-checked finding is probable
+    return "probable"
+
+
 def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
     units = build_units(c)
     refs, origin = build_references(c, units, registry)
@@ -761,7 +900,7 @@ def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
         kind=c.kind,
         title=c.title,
         short=c.short,
-        promulgated=c.base.dv,
+        promulgated=c.promulgated or c.base.dv,
         lastAmended=last,
         status=status,
         consolidation="partial" if c.failed else "complete",
@@ -883,6 +1022,7 @@ def export(
                 "act": slug,
                 "asOf": as_of,
                 "complete": c.recipe.complete,
+                **({"seed": c.recipe.seed} if c.recipe.seed else {}),
                 "baseInForce": c.history.base_in_force,
                 "steps": c.step_log(),
             },

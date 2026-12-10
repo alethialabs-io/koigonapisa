@@ -24,13 +24,13 @@ from typing import Literal
 
 from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import RANK, ZONES, parse_heading, path_slug
-from murtvi.model import Path, Segment, Zone
+from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
 from murtvi.parse.structure import ParsedAct
 
 Status = Literal["live", "repealed"]
 Consolidation = Literal["verbatim", "derived", "partial"]
-ChangeType = Literal["enacted", "amended", "inserted", "renumbered", "repealed"]
+ChangeType = Literal["enacted", "amended", "inserted", "renumbered", "repealed", "seed"]
 
 
 @dataclass(frozen=True)
@@ -43,6 +43,8 @@ class Change:
     by_label: str = ""
     raw: str = ""  # the instruction text, for anchors
     prev: Path | None = None  # previous path, for renumbering
+    #: The ДВ issue of the change when it is not the source's own (a seed's "Отм." note).
+    dv: DvIssue | None = None
 
 
 @dataclass
@@ -102,12 +104,16 @@ def order_key(path: Path) -> tuple[tuple[int, int, int, int, int], ...]:
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
-_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)([а-я])?\.\s*(.*)$")
-_SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?\.\s*(.*)$")
+_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)(?:\s?([а-я])(\d+)?)?\.\s*(.*)$")
+_SEC_RE = re.compile(r"^§\s*(\d+)(?:([а-я])(\d+)?)?\.\s*(.*)$")
 
 
 def _sfx(ch: str | None) -> int:
     return letter_index(ch) if ch else 0
+
+
+def _sup(digits: str | None) -> int:
+    return int(digits) if digits else 0
 
 
 @dataclass
@@ -147,9 +153,9 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     for i, line in enumerate(body):
         nxt = body[i + 1] if i + 1 < len(body) else ""
         if m := _ART_RE.match(line):
-            art = (Segment(t="art", n=int(m.group(1)), s=_sfx(m.group(2))),)
+            art = (Segment(t="art", n=int(m.group(1)), s=_sfx(m.group(2)), sup=_sup(m.group(3))),)
             para = item = None
-            rest = m.group(3)
+            rest = m.group(4)
             nodes.append(PNode(art, "", pending))
             pending = None
             if mp := _PARA_RE.match(rest):
@@ -158,9 +164,12 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
             else:
                 nodes[-1].text = rest
         elif m := _SEC_RE.match(line):
-            art = (Segment(t="sec", n=int(m.group(1)), s=_sfx(m.group(2)), zone=zone),)
+            art = (
+                Segment(t="sec", n=int(m.group(1)), s=_sfx(m.group(2)), sup=_sup(m.group(3)),
+                        zone=zone),
+            )  # fmt: skip
             para = item = None
-            nodes.append(PNode(art, m.group(3)))
+            nodes.append(PNode(art, m.group(4)))
         elif m := _PARA_RE.match(line):
             parent = art if art is not None else anchor
             para = (*parent, Segment(t="para", n=int(m.group(1)), s=_sfx(m.group(2))))
@@ -187,7 +196,6 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
 
 
 _SENTENCE_ORD = {"първо": 1, "второ": 2, "трето": 3, "четвърто": 4, "пето": 5, "шесто": 6}
-_SENTENCE_RE = re.compile(r"изречение\s+(първо|второ|трето|четвърто|пето|шесто|последно)", re.I)
 _SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[А-Я„(])")
 
 
@@ -198,6 +206,25 @@ def _sentence_span(text: str, which: str) -> tuple[int, int] | None:
     ]
     k = len(spans) if which == "последно" else _SENTENCE_ORD[which]
     return spans[k - 1] if 0 < k <= len(spans) else None
+
+
+_CITES_RE = re.compile(r"(?<![\w.])(?:чл\.|ал\.|т\.|§|б\.|букв|точк|алине|член|параграф)", re.I)
+
+
+_HOMOGLYPHS = str.maketrans("ABCEHKMOPTXaceopxy", "АВСЕНКМОРТХасеорху")
+
+
+def _fold(text: str) -> str:
+    return text.translate(_HOMOGLYPHS)
+
+
+_RANGE_ON_RE = re.compile(r"\d|\s*[–-]\s*\d")
+
+
+def _cuts_number(text: str, end: int, needle: str) -> bool:
+    """A needle ending in a number does not match inside a longer number or a range:
+    „чл. 182а, ал. 1“ is not found in "ал. 12" nor in "ал. 1 – 4"."""
+    return needle[-1:].isdigit() and _RANGE_ON_RE.match(text, end) is not None
 
 
 def _tidy(text: str) -> str:
@@ -290,8 +317,6 @@ class ActState:
             handler = _HANDLERS.get(op.kind)
             if handler is None:
                 raise StepError(f"op kind '{op.kind}' cannot be applied")
-            if op.note and "stacked suffix unsupported" in op.note:
-                raise StepError("stacked suffix (чл. 143я¹) not encoded")
             handler(self, self._resolved(op, step), change, step)
         except StepError as e:
             step.ok = False
@@ -360,24 +385,37 @@ class ActState:
     def _occurrences(self, nodes: list[Node], needle: str, op: AmendOp) -> list[tuple[Node, int]]:
         """(node, index) of every occurrence of ``needle`` in scope, honouring
         "изречение второ"."""
-        sm = _SENTENCE_RE.search(op.raw)
+        which = op.sentence
         hits: list[tuple[Node, int]] = []
         if op.note and "lead text" in op.note:
             nodes = [n for n in nodes if any(n.path == t for t in op.targets)]
-            sm = None
+            which = None
+        if op.heading:
+            nodes = [n for n in nodes if any(n.path == t for t in op.targets)]
+            for n in nodes:
+                h = n.heading or ""
+                i = h.find(needle)
+                while i != -1:
+                    hits.append((n, i))
+                    i = h.find(needle, i + len(needle))
+            return hits
         for n in nodes:
             lo, hi = 0, len(n.text)
-            if sm and nodes and n is nodes[0]:
-                span = _sentence_span(n.text, sm.group(1).lower())
+            if which and nodes and n is nodes[0]:
+                span = _sentence_span(n.text, which)
                 if span is None:
                     continue
                 lo, hi = span
-            elif sm:
+            elif which:
                 continue
-            i = n.text.find(needle, lo)
-            while i != -1 and i + len(needle) <= hi:
-                hits.append((n, i))
-                i = n.text.find(needle, i + len(needle))
+            # Latin and Cyrillic look-alikes compare equal ("OB, L 139/1" in ДВ against
+            # "ОВ, L 139/1" in the text); the fold is per character, so indices hold
+            text, ndl = _fold(n.text), _fold(needle)
+            i = text.find(ndl, lo)
+            while i != -1 and i + len(ndl) <= hi:
+                if not _cuts_number(text, i + len(ndl), ndl):
+                    hits.append((n, i))
+                i = text.find(ndl, i + len(ndl))
         return hits
 
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
@@ -402,13 +440,17 @@ class ActState:
             by_node.setdefault(n.slug, []).append(i)
         for slug, idxs in by_node.items():
             n = self.nodes[slug]
-            text = n.text
+            text = (n.heading or "") if op.heading else n.text
             for i in sorted(idxs, reverse=True):
                 text = self._edit(text, i, needle, op)
             after = _tidy(text)
             if op.kind == "replace-words" and op.new and op.new not in after:
                 raise StepError("after-check failed: new words absent")
-            n.text = after
+            if op.heading:
+                n.heading = after
+            else:
+                n.text = after
+                self._reenact_if_cites(n, op)
             self._touch(n, change, step)
 
     @staticmethod
@@ -433,13 +475,14 @@ class ActState:
         targets = [n for n in scope if any(n.path == t for t in op.targets)] or scope[:1]
         new = op.new or ""
         for n in targets:
+            if op.heading:
+                raise StepError("appending to a heading is not supported")
             text = n.text
-            sm = _SENTENCE_RE.search(op.raw)
             lo, hi = 0, len(text)
-            if sm:
-                span = _sentence_span(text, sm.group(1).lower())
+            if op.sentence:
+                span = _sentence_span(text, op.sentence)
                 if span is None:
-                    raise StepError(f"sentence '{sm.group(1)}' not found")
+                    raise StepError(f"sentence '{op.sentence}' not found")
                 lo, hi = span
             seg = text[lo:hi].rstrip()
             if not seg:
@@ -453,7 +496,15 @@ class ActState:
                 sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "
                 out = core + sep + new + ("" if re.search(r"[.;:,]$", new) else trail)
             n.text = _tidy(text[:lo] + out + " " + text[hi:])
+            self._reenact_if_cites(n, op)
             self._touch(n, change, step)
+
+    def _reenact_if_cites(self, n: Node, op: AmendOp) -> None:
+        """New words that cite ("думите „т. 1 – 3“ се заменят с „т. 1 – 4“") are a new act
+        of the legislator: the citation's intent dates from this amendment, not from the
+        unit's first enactment (``Reference.intended``)."""
+        if op.new and _CITES_RE.search(op.new):
+            n.enactment = self._enact()
 
     def _touch(self, n: Node, change: Change, step: Step, typ: ChangeType = "amended") -> None:
         if n.consolidation != "partial":
@@ -477,6 +528,9 @@ class ActState:
         payload = self._payload(op)
         if not payload:
             raise StepError("no new text")
+        if op.sentence:
+            self._replace_sentence(op, change, step, payload)
+            return
         anchor = op.targets[0][:-1]
         zone = op.targets[0][0].zone if op.targets[0] else None
         pnodes = parse_payload(payload, anchor, zone)
@@ -516,7 +570,55 @@ class ActState:
                 self.nodes[node.slug] = node
                 step.touched.append(node.slug)
 
+    def _replace_sentence(
+        self, op: AmendOp, change: Change, step: Step, payload: list[str]
+    ) -> None:
+        """ "В ал. 6 изречение първо се изменя така: „…“": only that sentence changes."""
+        if len(op.targets) != 1:
+            raise StepError("sentence replacement needs exactly one unit")
+        n = self.live(op.targets[0])
+        assert n is not None and op.sentence is not None
+        span = _sentence_span(n.text, op.sentence)
+        if span is None:
+            raise StepError(f"sentence '{op.sentence}' not found in {n.slug}")
+        if len(payload) > 1:
+            raise StepError("the new sentence spans several lines (with sub-units)")
+        q = re.match(r"„(?:[^„“]|„[^„“]*“)*“", payload[0].strip())
+        if q is None:
+            raise StepError("new sentence is not quoted")
+        # inline payload: only the first quote is the sentence ("…“, а в изречение второ …")
+        new = q.group(0)[1:-1].strip()
+        lo, hi = span
+        n.text = _tidy(n.text[:lo] + new + " " + n.text[hi:])
+        self._touch(n, change, step)
+
+    def _insert_sentence(self, op: AmendOp, change: Change, step: Step) -> None:
+        """ "В ал. 3 се създава (ново) изречение трето: „…“" (the sentences after it move
+        down, which the act then states as "досегашното изречение трето става …")."""
+        if len(op.targets) != 1:
+            raise StepError("sentence insertion needs exactly one unit")
+        n = self.live(op.targets[0])
+        if n is None:
+            raise StepError(f"target {path_slug(op.targets[0])} does not exist")
+        m = re.search(r"изречени[ея]\s+[\w\s]+?:\s*(„(?:[^„“]|„[^„“]*“)*“)", op.raw)
+        if m is None:
+            raise StepError("new sentence text not found")
+        new = m.group(1)[1:-1].strip()
+        k = _SENTENCE_ORD.get(op.sentence or "", 0)
+        starts = [0, *(x.end() for x in _SPLIT_RE.finditer(n.text))]
+        if op.sentence == "последно" or k == len(starts) + 1:
+            n.text = _tidy(n.text + " " + new)
+        elif 1 <= k <= len(starts):
+            i = starts[k - 1]
+            n.text = _tidy(n.text[:i] + new + " " + n.text[i:])
+        else:
+            raise StepError(f"{n.slug} has {len(starts)} sentences; cannot create sentence {k}")
+        self._touch(n, change, step)
+
     def _insert(self, op: AmendOp, change: Change, step: Step) -> None:
+        if op.sentence and op.targets:
+            self._insert_sentence(op, change, step)
+            return
         payload = self._payload(op)
         if not op.targets:
             if op.note and op.note.lower().startswith("изречени") and payload:
@@ -699,18 +801,53 @@ _HANDLERS = {
 }
 
 
+def _blocked(state: ActState, op: AmendOp) -> bool:
+    """The op's destination is still taken by a unit that the same § moves away later."""
+    if op.kind == "insert" and not op.sentence:
+        return any(state.live(t) is not None for t in op.targets)
+    if op.kind == "renumber" and op.targets and len(op.targets) == len(op.to):
+        leaving = {n.slug for t in op.targets for n in state.subtree(t)}
+        return any((occ := state.live(d)) is not None and occ.slug not in leaving for d in op.to)
+    return False
+
+
 def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[Step]:
-    """Apply the ops of one amending § in order. An insertion whose slot is still
-    occupied is retried once after the rest of the § (drafters sometimes write
-    "създава се нова ал. 3" before "досегашната ал. 3 става ал. 4")."""
+    """Apply the ops of one amending § in order. Drafters do not always order a § so that
+    every slot is free when it is used ("досегашните ал. 3 – 6 стават ал. 5 – 8" before
+    "досегашната ал. 8 става ал. 10"; "създава се нова ал. 3" before "досегашната ал. 3
+    става ал. 4"). An insertion or renumbering whose destination is still taken waits,
+    together with every later op that names the same units, and is retried after the
+    rest; the waiting ops run in their original order once nothing else can move. Each op
+    still checks its own precondition."""
+
+    def needs(op: AmendOp, w: AmendOp) -> bool:
+        """``op`` must run after the waiting renumbering ``w``: it follows it in one
+        instruction ("… става ал. 6 и се изменя така"), or it names a unit by the number
+        ``w`` gives it. A renumbering's own sources are old numbers ("досегашната ал. 7")."""
+        if w.kind != "renumber" or op.kind == "renumber":
+            return False
+        if op.raw and op.raw == w.raw:
+            return True
+        return bool({path_slug(p) for p in op.targets} & {path_slug(p) for p in w.to})
+
     steps: list[Step] = []
-    deferred: list[tuple[AmendOp, Change]] = []
+    waiting: list[tuple[AmendOp, Change]] = []
     for op, ch in ops:
-        if op.kind == "insert" and any(state.live(t) is not None for t in op.targets):
-            deferred.append((op, ch))
+        if _blocked(state, op) or any(needs(op, w) for w, _ in waiting):
+            waiting.append((op, ch))
             continue
         steps.append(state.apply(op, ch))
-    steps += [state.apply(op, ch) for op, ch in deferred]
+    progress = True
+    while waiting and progress:
+        progress = False
+        for i, (op, ch) in enumerate(waiting):
+            earlier = any(needs(op, w) for w, _ in waiting[:i])
+            if not earlier and not _blocked(state, op):
+                steps.append(state.apply(op, ch))
+                del waiting[i]
+                progress = True
+                break
+    steps += [state.apply(op, ch) for op, ch in waiting]
     return steps
 
 

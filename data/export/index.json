@@ -1,8 +1,36 @@
 {
-  "generatedAt": "2026-12-10T12:35:28Z",
+  "generatedAt": "2026-12-10T14:11:19Z",
   "asOf": "2026-12-10",
   "demo": false,
   "acts": [
+    {
+      "slug": "dopk",
+      "kind": "kodeks",
+      "title": "Данъчно-осигурителен процесуален кодекс",
+      "short": "ДОПК",
+      "promulgated": {
+        "year": 2005,
+        "number": 105,
+        "date": "2005-12-29"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 85,
+        "date": "2026-09-15",
+        "idObj": 12643
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.8,
+        "references": 2107,
+        "findings": {
+          "proven": 0,
+          "probable": 5,
+          "signal": 0
+        }
+      }
+    },
     {
       "slug": "zzlpspoin",
       "kind": "zakon",
@@ -34,10 +62,10 @@
     }
   ],
   "totals": {
-    "acts": 1,
-    "references": 211,
+    "acts": 2,
+    "references": 2318,
     "proven": 0,
-    "probable": 1,
+    "probable": 6,
     "signal": 0
   }
 }

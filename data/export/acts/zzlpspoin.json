@@ -32584,12 +32584,56 @@
       "start": 80,
       "end": 89,
       "live": {
-        "from": "2023-05-04"
+        "from": "2023-05-04",
+        "to": "2023-08-01"
       },
       "intended": 159
     },
     {
       "id": "zzlpspoin-chl-24-t-3--r2",
+      "src": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 24,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 24, т. 3 от ЗЗЛПСПОИН",
+        "slug": "chl-24/t-3"
+      },
+      "tgt": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 20,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 20 от ЗЗЛПСПОИН",
+        "slug": "chl-20"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 20",
+      "start": 80,
+      "end": 89,
+      "live": {
+        "from": "2023-08-01"
+      },
+      "intended": 159
+    },
+    {
+      "id": "zzlpspoin-chl-24-t-3--r3",
       "src": {
         "act": "zzlpspoin",
         "path": [
@@ -33360,12 +33404,56 @@
       "start": 138,
       "end": 147,
       "live": {
-        "from": "2023-05-04"
+        "from": "2023-05-04",
+        "to": "2023-10-24"
       },
       "intended": 159
     },
     {
       "id": "zzlpspoin-chl-28-al-1--r2",
+      "src": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 28,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 28, ал. 1 от ЗЗЛПСПОИН",
+        "slug": "chl-28/al-1"
+      },
+      "tgt": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 20,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 20 от ЗЗЛПСПОИН",
+        "slug": "chl-20"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 20",
+      "start": 138,
+      "end": 147,
+      "live": {
+        "from": "2023-10-24"
+      },
+      "intended": 159
+    },
+    {
+      "id": "zzlpspoin-chl-28-al-1--r3",
       "src": {
         "act": "zzlpspoin",
         "path": [
@@ -33960,12 +34048,62 @@
       "start": 20,
       "end": 36,
       "live": {
-        "from": "2023-05-04"
+        "from": "2023-05-04",
+        "to": "2023-10-24"
       },
       "intended": 78
     },
     {
       "id": "zzlpspoin-chl-31-al-1--r2",
+      "src": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 31,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 31, ал. 1 от ЗЗЛПСПОИН",
+        "slug": "chl-31/al-1"
+      },
+      "tgt": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 12, ал. 1 от ЗЗЛПСПОИН",
+        "slug": "chl-12/al-1"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 12, ал. 1",
+      "start": 20,
+      "end": 36,
+      "live": {
+        "from": "2023-10-24"
+      },
+      "intended": 78
+    },
+    {
+      "id": "zzlpspoin-chl-31-al-1--r3",
       "src": {
         "act": "zzlpspoin",
         "path": [
@@ -34702,12 +34840,50 @@
       "start": 33,
       "end": 42,
       "live": {
-        "from": "2023-05-04"
+        "from": "2023-05-04",
+        "to": "2023-10-24"
       },
       "intended": 251
     },
     {
       "id": "zzlpspoin-chl-34--r2",
+      "src": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 34,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 34 от ЗЗЛПСПОИН",
+        "slug": "chl-34"
+      },
+      "tgt": {
+        "act": "zzlpspoin",
+        "path": [
+          {
+            "t": "art",
+            "n": 33,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 33 от ЗЗЛПСПОИН",
+        "slug": "chl-33"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 33",
+      "start": 33,
+      "end": 42,
+      "live": {
+        "from": "2023-10-24"
+      },
+      "intended": 251
+    },
+    {
+      "id": "zzlpspoin-chl-34--r3",
       "src": {
         "act": "zzlpspoin",
         "path": [
@@ -38307,11 +38483,13 @@
         "module": "Corpus.Zzlpspoin",
         "theorem": "Corpus.Zzlpspoin.f_zzlpspoin_zr_par_9__r2",
         "statement": "check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 10) = .defect .dangling\nfirstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4)",
-        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨1, [.sec .zr 9 0 0]⟩, ⟨1, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 4), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 10) = .defect .dangling := by decide +kernel\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4) := by decide +kernel",
+        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨2, [.sec .zr 9 0 0]⟩, ⟨2, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 4), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 10) = .defect .dangling :=\n  (check_parts parts_ok r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4) :=\n  (firstBreak_parts parts_ok r_zzlpspoin_zr_par_9__r2).trans (by decide +kernel)",
         "axioms": [
+          "Classical.choice",
+          "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-10T12:35:29+00:00",
+        "checked": "2026-12-10T14:14:13+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

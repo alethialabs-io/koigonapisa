@@ -22,11 +22,11 @@ from murtvi.model import Path, Segment, Zone
 from murtvi.parse.amending import AmendOp, _Ctx, classify_text
 from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance
 
-_SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?\.\s*(.*)$")
+_SEC_RE = re.compile(r"^§\s*(\d+)(?:([а-я])(\d+)?)?\.\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
-_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+[а-я]?\.")
+_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*)?\.")
 
 
 def _suffix(ch: str | None) -> int:
@@ -101,8 +101,9 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             continue
         node: Instruction | None = None
         if m := _SEC_RE.match(line):
-            seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)), zone=zone)
-            node = Instruction(path=(seg,), text=m.group(3), line=i, zone=zone)
+            seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)),
+                          sup=int(m.group(3) or 0), zone=zone)  # fmt: skip
+            node = Instruction(path=(seg,), text=m.group(4), line=i, zone=zone)
             tops.append(node)
             stack = [node]
         elif stack and (m := _SUBLETTER_RE.match(line)):
@@ -164,7 +165,7 @@ def act_genitive(title: str) -> str:
 
 
 def ops_for_act(
-    tops: list[Instruction], *, own: bool, target_title: str
+    tops: list[Instruction], *, own: bool, target_title: str, target_genitive: str | None = None
 ) -> tuple[list[Located], list[Located]]:
     """Ops that amend the target act, and the material's own in-force clauses.
 
@@ -172,7 +173,7 @@ def ops_for_act(
     main body without an act context apply to the target. Otherwise only ops under
     a "В <target> (…)" context count.
     """
-    want = _norm_name(act_genitive(target_title))
+    want = _norm_name(target_genitive or act_genitive(target_title))
     mine: list[Located] = []
     in_force: list[Located] = []
 

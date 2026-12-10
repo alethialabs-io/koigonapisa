@@ -31,3 +31,86 @@ acts:
         изм., бр. 65, 84 и 88 от 2023 г.)". Later changes made through the ПЗР of other
         acts are not detectable from titles; only parliament.bg titles were checked
         after that date.
+
+  dopk:
+    # Seed (issue #9): НАП's consolidated text "ДОПК_2021.doc", current through ДВ
+    # бр. 105/2020, captured by the Wayback Machine from nra.bg on 2022-06-20. The .doc is
+    # converted once to plain text (committed as data/seeds/dopk.txt); both are pinned
+    # by sha256. Everything after the seed is rebuilt from ДВ.
+    seed:
+      url: "https://web.archive.org/web/20220620234202id_/https://nra.bg/wps/wcm/connect/nra.bg25863/15dccc3f-e06f-45a8-89af-1f6154566d47/%D0%94%D0%9E%D0%9F%D0%9A_2021.doc?MOD=AJPERES&CACHEID=ROOTWORKSPACE.Z18_PPGAHG8009LJC0QTR5C2HH30I6-15dccc3f-e06f-45a8-89af-1f6154566d47-nSQn0gI"
+      original: "https://nra.bg/wps/wcm/connect/nra.bg25863/15dccc3f-e06f-45a8-89af-1f6154566d47/ДОПК_2021.doc"
+      publisher: НАП
+      captured: "2022-06-20"
+      fetched: "2026-12-10"
+      sha256: 706fa5af4d347ef98c7e57e34ae8504218ed873ce9f02ae9ccb355b44d197753
+      format: "application/msword"
+      converter: "textutil -convert txt -encoding UTF-8 (macOS 26.2)"
+      text: seeds/dopk.txt
+      textSha256: 417ac6b2b39997d3abbba5e9b95886ea7bb7b88d5117aae8e264d461f603e09e
+      through: {year: 2020, number: 105}
+      # latest "в сила от" in the seed's own notes (ДВ бр. 105/2020 → 01.05.2021)
+      inForce: "2021-05-01"
+    amendments:
+      - {idMat: 171269, idObj: 10785, parliament: 163886, short: ЗПО,
+         act: "Закон за покритите облигации"}
+      - {idMat: 174754, idObj: 10864, parliament: 164096, short: ЗИД на ЗПИПАОИ,
+         act: "Закон за изменение и допълнение на Закона за признаване, изпълнение и постановяване на актове за обезпечаване на имущество"}
+      - {idMat: 181522, idObj: 10982, parliament: 164489, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      - {idMat: 181943, idObj: 10984, parliament: 164499, short: ЗИД на ЗПЗП,
+         act: "Закон за изменение и допълнение на Закона за подпомагане на земеделските производители"}
+      - {idMat: 184264, idObj: 11063, parliament: 164530, short: ЗИД на ЗАРИДСНПНП,
+         act: "Закон за изменение и допълнение на Закона за административното регулиране на икономическите дейности, свързани с нефт и продукти от нефтен произход"}
+      - {idMat: 198020, idObj: 11299, parliament: 164945, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2023 г."}
+      - {idMat: 199540, idObj: 11323, parliament: 164748, short: ЗИД на ЗЕУ,
+         act: "Закон за изменение и допълнение на Закона за електронното управление"}
+      - {idMat: 199935, idObj: 11359, parliament: 164884, short: ЗПК,
+         act: "Закон за противодействие на корупцията"}
+      - {idMat: 201486, idObj: 11400, parliament: 164718, short: ЗИД на ЗЗР,
+         act: "Закон за изменение и допълнение на Закона за защита на растенията"}
+      - {idMat: 212723, idObj: 11546, parliament: 165339, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      - {idMat: 224950, idObj: 11743, parliament: 165589, short: ЗВЕРБ,
+         act: "Закон за въвеждане на еврото в Република България"}
+      - {idMat: 228803, idObj: 11798, parliament: 165757, short: ЗИД на ТЗ,
+         act: "Закон за изменение и допълнение на Търговския закон"}
+      - {idMat: 233694, idObj: 11945, parliament: 166100, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2025 г."}
+      - {idMat: 235308, idObj: 12022, parliament: 166129, short: ЗИД на ЗМСФТ,
+         act: "Закон за изменение и допълнение на Закона за мерките срещу финансирането на тероризма"}
+      - {idMat: 235619, idObj: 12039, parliament: 166260, short: ЗНФЛ,
+         act: "Закон за несъстоятелност на физическите лица"}
+      - {idMat: 236377, idObj: 12058, parliament: 166503, short: ЗИД на ЗМТА,
+         act: "Закон за изменение и допълнение на Закона за международния търговски арбитраж"}
+      - {idMat: 236528, idObj: 12060, parliament: 166549, short: ЗИД на ЗВЕРБ,
+         act: "Закон за изменение и допълнение на Закона за въвеждане на еврото в Република България"}
+      - {idMat: 241044, idObj: 12381, parliament: 166794, short: ЗИД на ЗСП,
+         act: "Закон за изменение и допълнение на Закона за Сметната палата"}
+      - {idMat: 241067, idObj: 12382, parliament: 166682, short: ЗИД на ЗА,
+         act: "Закон за изменение и допълнение на Закона за адвокатурата"}
+      - {idMat: 243769, idObj: 12559, parliament: 166967, short: ЗПКСЛЗПД,
+         act: "Закон за противодействие на корупцията сред лица, заемащи публични длъжности"}
+      - {idMat: 244694, idObj: 12604, parliament: 167078, short: ЗИД на ЗКИ,
+         act: "Закон за изменение и допълнение на Закона за кредитните институции"}
+      - {idMat: 245041, idObj: 12606, parliament: 167157, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2026 г."}
+      - {idMat: 245886, idObj: 12643, parliament: 166996, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      - {idMat: 201801, idObj: 11404, parliament: 165174, short: ЗИД на ДОПК,
+         act: "Закон за изменение на Данъчно-осигурителния процесуален кодекс"}
+      - {idMat: 242046, idObj: 12444, parliament: null, short: ЗИД на ЗКПО,
+         act: "Закон за изменение и допълнение на Закона за корпоративното подоходно облагане"}
+    complete:
+      through: "2026-09-15"
+      evidence: >-
+        History note of ДВ бр. 85/2026 (idMat=245886), the issues after the seed's бр. 105/2020:
+        бр. 25, 56, 100, 102/2022; 8, 66, 80, 84, 102, 106/2023; 36, 70, 82/2024;
+        26, 49, 54, 63, 65/2025; 16, 17, 30, 51, 67, 69/2026; and бр. 85/2026 itself.
+        Each issue's material was found with `murtvi discover` (parliament.bg → ДВ TOC →
+        material, issue number checked on the material page). One material per issue: a
+        second law in the same issue that also amends ДОПК would be missed. Not applied:
+        бр. 28/2020 (ЗМДВИП, § 29 suspends ДОПК deadlines during the emergency; no textual
+        amendment, and the seed does not list it). Later amendments made through the ПЗР
+        of other acts after бр. 85/2026 are not detected.

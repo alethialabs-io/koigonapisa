@@ -42,6 +42,8 @@ class Source:
     url: str
     sha256: str
     id_mat: int
+    #: An official consolidated text (not ДВ) used as the starting state; see parse.seed.
+    seed: bool = False
 
     @property
     def promulgated(self) -> str:
@@ -81,21 +83,35 @@ def in_force_date(promulgated: str, rule: str | None, iso: str | None) -> tuple[
     return (end + dt.timedelta(days=1)).isoformat(), "ЗНА чл. 40, ал. 1: три дни след обнародването"
 
 
-def _sec_key(p: Path) -> tuple[int, int] | None:
-    return (p[0].n, p[0].s) if p and p[0].t == "sec" else None
+def _covers(target: Path, path: Path) -> int:
+    """Length of ``target`` if it names ``path`` or an ancestor of it, else 0. Zones are
+    ignored: an in-force clause writes "параграф 34", the instruction sits in the ПЗР."""
+    if not target or len(target) > len(path):
+        return 0
+    for a, b in zip(target, path, strict=False):
+        if (a.t, a.n, a.s) != (b.t, b.n, b.s):
+            return 0
+    return len(target)
 
 
 def resolve_in_force(promulgated: str, clauses: Iterable[AmendOp], top: Path) -> tuple[str, str]:
-    """In-force date of the amending § ``top``: a clause naming it wins over a
-    whole-act clause, which wins over the ЗНА default."""
+    """In-force date of the amending instruction at ``top`` (a § or a point in it).
+
+    The clause naming the most specific enclosing unit wins ("параграф 34, т. 8 …" over
+    "параграф 34 …"); then the act-wide clause ("Законът влиза в сила от …", the first
+    clause without targets); then the ЗНА default."""
     whole: tuple[str, str] | None = None
-    key = _sec_key(top)
+    best: tuple[int, tuple[str, str]] | None = None
     for c in clauses:
-        secs = [_sec_key(t) for t in c.targets]
         if not c.targets:
-            whole = in_force_date(promulgated, c.in_force_rule, c.in_force)
-        elif key is not None and key in secs:
-            return in_force_date(promulgated, c.in_force_rule, c.in_force)
+            if whole is None:
+                whole = in_force_date(promulgated, c.in_force_rule, c.in_force)
+            continue
+        k = max((_covers(t, top) for t in c.targets), default=0)
+        if k and (best is None or k > best[0]):
+            best = (k, in_force_date(promulgated, c.in_force_rule, c.in_force))
+    if best is not None:
+        return best[1]
     return whole or in_force_date(promulgated, None, None)
 
 
@@ -142,14 +158,14 @@ class History:
 def build_groups(
     source: Source, located: list[Located], clauses: list[AmendOp], order0: int
 ) -> list[Group]:
-    groups: dict[str, Group] = {}
+    groups: dict[tuple[str, str], Group] = {}
     for i, loc in enumerate(located):
         top = loc.top.path
-        slug = loc.top.label
-        if slug not in groups:
-            date, rule = resolve_in_force(source.promulgated, clauses, top)
-            groups[slug] = Group(source, top, slug, [], date, rule, order0 + i)
-        groups[slug].ops.append(loc)
+        date, rule = resolve_in_force(source.promulgated, clauses, loc.instruction.path)
+        key = (loc.top.label, date)
+        if key not in groups:
+            groups[key] = Group(source, top, loc.top.label, [], date, rule, order0 + i)
+        groups[key].ops.append(loc)
     return list(groups.values())
 
 
@@ -220,7 +236,8 @@ def _pending(recs: list[VersionRec]) -> None:
     if not recs:
         return
     first = recs[0]
-    if first.published < first.start:
+    # A seed's units were in force before the seed was taken; they were never pending.
+    if first.published < first.start and not first.source.seed:
         recs.insert(
             0,
             VersionRec(

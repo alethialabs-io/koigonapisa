@@ -167,6 +167,11 @@ class PoliteClient:
         host = ensure_allowed_host(url)
         if self.respect_robots and not self._robots_for(url, host).can_fetch(ROBOTS_AGENT, url):
             raise RobotsDisallowedError(f"robots.txt disallows {url}")
+        # Stateless on purpose: the ДВ TOC (a JSF page) keeps the *first* idObj of a
+        # session and serves that issue's materials for every later idObj (observed
+        # 2026-12-10). No official source we use needs a session. Cookies are merged into
+        # the request when it is built, so the jar is emptied before that.
+        self._http.cookies.clear()
         request = self._http.build_request(method, url, content=content, headers=headers)
         return self._send(host, request)
 

@@ -170,8 +170,9 @@ def test_citations_inside_quotes_are_not_targets():
     assert [labels(o.targets) for o in ops] == [["чл. 143п, ал. 4"], ["чл. 143п, ал. 4"]]
 
 
-def test_stacked_suffix_context_is_flagged():
+def test_stacked_suffix_context_is_a_path():
+    # чл. 143п1 is чл. 143п¹: Segment.sup carries the superscript (schema and kernel)
     _, ctx = classify_text("В чл. 143п1 се правят следните изменения и допълнения:", _Ctx())
-    assert ctx.stacked
     ops, _ = classify_text("В ал. 2 след думите „X“ се добавя „Y“.", ctx, unit="x")
-    assert ops[0].note == "след; stacked suffix unsupported"
+    assert labels(ops[0].targets) == ["чл. 143п1, ал. 2"]
+    assert ops[0].targets[0][0].sup == 1 and ops[0].note == "след"

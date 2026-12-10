@@ -36,6 +36,12 @@ class RegistryAct:
     basis: str | None = None
     promulgated: Promulgation | None = None
 
+    @property
+    def genitive(self) -> str:
+        """The title as amending acts cite it ("В Данъчно-осигурителния процесуален
+        кодекс (обн., …)"): the first hand-written inflected form, else the title."""
+        return self.forms[0] if self.forms else self.title
+
     def names(self) -> list[str]:
         """Every surface form that cites *this* act (not its predecessors)."""
         return [self.title, *self.forms, self.short, *self.aliases, *self.former]

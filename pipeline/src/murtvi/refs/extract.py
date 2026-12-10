@@ -25,9 +25,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from murtvi.legal.paths import RANK, format_path, parse_citation, path_slug
+from murtvi.legal.paths import RANK, Target, format_path, parse_citation, path_slug
 from murtvi.model import Interval, Path, Reference, ReferenceKind, UnitRef
 from murtvi.refs.registry import Registry
 
@@ -52,8 +52,19 @@ _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление)"
     r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?)?"
-    r"(?:\s+(?:№|за|на|относно)[^,;.()]*)?|[А-Я]{2,}[а-я]?[А-Я]+(?![\w-]))"
+    r"(?:\s+(?:№|за|на|относно)[^,;.()]*)?|[А-Я]{2,}[а-я]?[А-Я]+(?![\w-])"
+    # "на FATCA споразумението", "от Многостранното споразумение", "от спогодбата"
+    r"|(?:[A-ZА-Я][\w-]*\s+){0,2}(?:споразумени|спогодба|спогодбата|конвенция|договора|"
+    r"регламента|директивата|протокола)\w*)"
 )
+#: "от същия закон" names the act cited just before.
+_SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
+                          r"правилник|акт|регламент|директива)\b", re.IGNORECASE)  # fmt: skip
+_EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
+_BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
+#: A designator our paths cannot hold: a double letter ("буква „гг“"). The citation is
+#: kept, as unresolved, not misread.
+_DOUBLE_LETTER_RE = re.compile(r",?\s*(?:буква|б\.)\s*„[а-я]{2}“")
 
 
 @dataclass(frozen=True)
@@ -114,6 +125,7 @@ def extract_refs(
     """
     out: list[RefMatch] = []
     prev_same: Path | None = None
+    last_other: tuple[str, str | None] | None = None
     covered: list[tuple[int, int]] = []
     pos = 0
     while (k := _KW_START.search(text, pos)) is not None:
@@ -121,11 +133,38 @@ def extract_refs(
         if cm is None:
             pos = k.end()
             continue
+        if (mb := _BARE_ART_RE.search(text[: k.start()])) and cm.targets[0].start[0].t == "para":
+            # "съгласно 143я10, ал. 9 и 10": an article number without "чл." (a drafting
+            # slip); read it as the article rather than completing from the citing unit
+            art = parse_citation("чл. " + mb.group(1), 0)
+            if art is not None and art.targets[0].start[0].t == "art":
+                k = mb
+                aseg = art.targets[0].start
+                cm = replace(cm, targets=tuple(
+                    Target((*aseg, *t.start), (*aseg, *t.end) if t.end else None)
+                    for t in cm.targets
+                ))  # fmt: skip
         end = cm.end
+        if md := _DOUBLE_LETTER_RE.match(text, end):
+            end = md.end()
         tail = _act_tail(text, end, registry, act)
         target_act, act_text, is_self = act, None, False
         if tail is not None:
             target_act, act_text, end, is_self = tail
+        elif (msa := _SAME_ACT_RE.match(text, end)) is not None and last_other is not None:
+            target_act, act_text = last_other
+            end = msa.end()
+            tail = (target_act, act_text, end, False)
+        if tail is None and _EU_PARAGRAPH_RE.search(text, k.start(), end):
+            # "чл. 14, параграф 1": Bulgarian acts number алинеи, EU acts and treaties
+            # number "параграфи"; the act is named further on ("… от Регламент (ЕС) …")
+            target_act, act_text = UNRESOLVED, "акт на ЕС или международен договор"
+            tail = (target_act, act_text, end, False)
+        if md is not None and tail is None:
+            target_act, act_text = UNRESOLVED, text[k.start() : end] + " (двойна буква)"
+            tail = (target_act, act_text, end, False)
+        if target_act != act:
+            last_other = (target_act, act_text)
         before = text[: k.start()]
         start = k.start()
         if mp := _PREP_RE.search(before):

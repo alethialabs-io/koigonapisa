@@ -120,9 +120,9 @@ _AMENDING_RE = re.compile(
     r"(?:\s+и\s+(?:допълнение|отмяна))?\s+(?:на|в)\s+(?P<target>.+)$"
 )
 
-_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)([а-я])?\.\s*(.*)$")
+_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)(?:\s?([а-я])(\d+)?)?\.\s*(.*)$")
 _ART_SOLE_RE = re.compile(r"^Член\s+единствен\.\s*(.*)$")
-_SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?\.\s*(.*)$")
+_SEC_RE = re.compile(r"^§\s*(\d+)(?:([а-я])(\d+)?)?\.\s*(.*)$")
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 # The space after "1." / "а)" is sometimes missing in ДВ HTML ("1.пълнотата …").
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
@@ -136,6 +136,10 @@ _ANNEX_RE = re.compile(r"^Приложение(?:\s*№\s*\d+[а-я]?)?(?:\s+(?:
 
 def _suffix(ch: str | None) -> int:
     return letter_index(ch) if ch else 0
+
+
+def _sup(digits: str | None) -> int:
+    return int(digits) if digits else 0
 
 
 def _is_unit_start(line: str) -> bool:
@@ -379,12 +383,14 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             continue
 
         if m := _ART_RE.match(line):
-            b.top_unit(Segment(t="art", n=int(m.group(1)), s=_suffix(m.group(2))), m.group(3), i)
+            seg = Segment(t="art", n=int(m.group(1)), s=_suffix(m.group(2)), sup=_sup(m.group(3)))
+            b.top_unit(seg, m.group(4), i)
         elif m := _ART_SOLE_RE.match(line):
             b.top_unit(Segment(t="art", n=1), m.group(1), i)
         elif m := _SEC_RE.match(line):
-            seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)), zone=b.zone)
-            b.top_unit(seg, m.group(3), i)
+            seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)), sup=_sup(m.group(3)),
+                          zone=b.zone)  # fmt: skip
+            b.top_unit(seg, m.group(4), i)
         elif b.top is not None and (m := _PARA_RE.match(line)):
             b.para_unit(m, i)
         elif b.top is not None and (m := _ITEM_RE.match(line)):

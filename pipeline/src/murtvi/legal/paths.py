@@ -111,8 +111,9 @@ RANK: dict[SegType, int] = {
 
 
 def format_segment(seg: Segment) -> str:
-    """One segment as Bulgarian citation text (no zone)."""
-    suf = suffix_text(seg.s)
+    """One segment as Bulgarian citation text (no zone). A stacked suffix is written
+    with its superscript as plain digits, as ДВ HTML renders it: чл. 143я1 (= 143я¹)."""
+    suf = suffix_text(seg.s) + (str(seg.sup) if seg.sup else "")
     if seg.t in _UNIT_KW:
         return f"{_UNIT_KW[seg.t]} {seg.n}{suf}"
     if seg.t == "letter":
@@ -147,7 +148,7 @@ def format_path(path: Sequence[Segment], *, zone_style: str = "short") -> str:
 def segment_slug(seg: Segment) -> str:
     if seg.t == "letter":
         return f"b-{suffix_slug(seg.n)}"
-    return f"{_SLUG_KW[seg.t]}-{seg.n}{suffix_slug(seg.s)}"
+    return f"{_SLUG_KW[seg.t]}-{seg.n}{suffix_slug(seg.s)}{seg.sup or ''}"
 
 
 def path_slug(path: Sequence[Segment]) -> str:
@@ -160,7 +161,7 @@ def path_slug(path: Sequence[Segment]) -> str:
     return "/".join(parts)
 
 
-_SLUG_TOKEN_RE = re.compile(r"^([a-z]+)-(\d+)?([a-z]*)$")
+_SLUG_TOKEN_RE = re.compile(r"^([a-z]+)-(\d+)?([a-z]*)(\d*)$")
 
 
 def parse_slug(slug: str) -> Path:
@@ -185,11 +186,14 @@ def parse_slug(slug: str) -> Path:
         if m.group(2) is None:
             raise ValueError(f"missing number in {token!r}")
         n, s = int(m.group(2)), parse_suffix_slug(m.group(3))
+        sup = int(m.group(4)) if m.group(4) and s else 0
+        if m.group(4) and not s:
+            raise ValueError(f"superscript without a suffix in {token!r}")
         if t == "sec":
-            out.append(Segment(t="sec", n=n, s=s, zone=zone))
+            out.append(Segment(t="sec", n=n, s=s, sup=sup, zone=zone))
             zone = None
         else:
-            out.append(Segment(t=t, n=n, s=s))
+            out.append(Segment(t=t, n=n, s=s, sup=sup))
     if zone is not None:
         raise ValueError(f"dangling zone token in {slug!r}")
     return tuple(out)
@@ -237,11 +241,13 @@ _KW_RE: list[tuple[SegType, re.Pattern[str]]] = [
     ("para", re.compile(r"(?:ал\.|алинея\b|алинеи\b)\s*", re.IGNORECASE)),
     ("item", re.compile(r"(?:т\.|точка\b|точки\b)\s*", re.IGNORECASE)),
     ("letter", re.compile(r"(?:б\.|буква\b|букви\b)\s*", re.IGNORECASE)),
-    ("sec", re.compile(r"(?:§§?|параграф\b)\s*", re.IGNORECASE)),
+    ("sec", re.compile(r"(?:§§?|параграф(?:и|а)?\b)\s*", re.IGNORECASE)),
 ]
-_NUM_RE = re.compile(r"(\d+)([а-я])?(?![а-яА-Я\d])")
+#: "143я1" = 143я¹ (stacked suffix); a superscript only ever follows a letter suffix.
+_NUM_RE = re.compile(r"(\d+)(?:([а-я])(\d+)?)?(?![а-яА-Я\d])")
 # An unquoted letter followed by ". 3" is the keyword "т. 3", not a буква ("„а“ и т. 3").
 _LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s*\d)")
+_BARE_LETTER_END_RE = re.compile(r"\s*(?:[,;.:)\]–—-]|$|(?:и|или)\s+[„\"]?[а-я][“\"]?(?![а-я]))")
 _ENUM_SEP_RE = re.compile(r"\s*,\s*|\s+(?:и|или)\s+")
 _RANGE_SEP_RE = re.compile(r"\s*[–—‒-]\s*")
 _ZONE_TAIL_RE = re.compile(r"\s+от\s+" + ZONE_PHRASE, re.IGNORECASE)
@@ -260,12 +266,18 @@ def _match_designator(t: SegType, text: str, pos: int) -> tuple[Segment, int] | 
         m = _LETTER_RE.match(text, pos)
         if not m:
             return None
+        quoted = text[pos] in '„"“'
+        if not quoted and m.group(1) in "иавсоук" and not _BARE_LETTER_END_RE.match(text, m.end()):
+            # "буква „е“, и предоставящата …": a bare "и" (or "а", "в", "с") followed by
+            # a word is the conjunction or preposition, not a буква
+            return None
         return Segment(t="letter", n=letter_index(m.group(1))), m.end()
     m = _NUM_RE.match(text, pos)
     if not m:
         return None
     s = letter_index(m.group(2)) if m.group(2) else 0
-    return Segment(t=t, n=int(m.group(1)), s=s), m.end()
+    sup = int(m.group(3)) if m.group(3) else 0
+    return Segment(t=t, n=int(m.group(1)), s=s, sup=sup), m.end()
 
 
 def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:

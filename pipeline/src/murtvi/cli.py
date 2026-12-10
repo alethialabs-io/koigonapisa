@@ -9,6 +9,7 @@ Every ``fetch`` goes through the manifest: a URL already fetched is served from
 from __future__ import annotations
 
 import json
+import re
 import sys
 from dataclasses import asdict
 from datetime import date, timedelta
@@ -257,6 +258,73 @@ def export_cmd(
             f"health {a.summary.health.score}"
         )
     typer.echo(f"wrote {res.out}")
+
+
+_ASSEMBLIES = "1,2,7,50,51,52,55,56,57,58,59,60,61"
+
+
+@app.command("discover")
+def discover_cmd(
+    slug: Annotated[str, typer.Argument(help="Act slug from acts.yaml.")],
+    note_mat: Annotated[
+        int, typer.Option(help="idMat of a ДВ material that prints the act's history note.")
+    ],
+    after: Annotated[
+        str, typer.Option(help="Only issues after this one, 'N/YYYY' (e.g. a seed's last issue).")
+    ] = "0/0",
+    assemblies: Annotated[str, typer.Option(help="parliament.bg A_ns_id list.")] = _ASSEMBLIES,
+    only: Annotated[str, typer.Option(help="Only these issues, 'N/YYYY,N/YYYY'.")] = "",
+) -> None:
+    """Locate the ДВ material of every amendment in the act's history note (cache-first).
+
+    Prints recipe entries for data/registry/consolidation.yaml; unresolved issues as comments.
+    """
+    from murtvi.sources import discover  # noqa: PLC0415 — only this command needs it
+
+    registry = load_registry()
+    gen = registry.get(slug).genitive
+    fx = _fetcher()
+    _, mat = dv.fetch_material(fx, note_mat)
+    text = " ".join(mat.lines)
+    m = re.search(re.escape(gen) + r"\s*(\((?:обн|ДВ)[^()]*(?:\([^()]*\)[^()]*)*\))", text)
+    if m is None and (parsed := parse_structure(mat.lines)) and parsed[0].history_note:
+        note = parsed[0].history_note
+    elif m is not None:
+        note = m.group(1)
+    else:
+        raise typer.BadParameter(f"no history note of '{gen}' in idMat={note_mat}")
+    an, ay = (int(x) for x in after.split("/"))
+    issues = [i for i in discover.parse_history_note(note)[1:] if (i.year, i.number) > (ay, an)]
+    issues.append(discover.NoteIssue(mat.issue_number or 0, int((mat.issue_date or "0")[:4])))
+    if only:
+        want = {tuple(int(x) for x in t.split("/")) for t in only.split(",")}
+        issues = [i for i in discover.parse_history_note(note) if (i.number, i.year) in want]
+    index = discover.parliament_index(fx, [int(a) for a in assemblies.split(",")])
+    _, current = parliament.fetch_acts(fx, None)
+    for x in current:
+        if x.dv_number and x.dv_year and x not in index.get((x.dv_number, x.dv_year), []):
+            index.setdefault((x.dv_number, x.dv_year), []).append(x)
+    seen: set[tuple[int, int]] = set()
+    for i in issues:
+        if (i.number, i.year) in seen:
+            continue
+        seen.add((i.number, i.year))
+        if i.kind == "ks":
+            typer.echo(
+                f"      # бр. {i.number}/{i.year}: Constitutional Court ruling (not an amendment)"
+            )
+            continue
+        loc = discover.locate(fx, i, index, genitive=gen)
+        if loc.id_mat is None:
+            typer.echo(
+                f"      # бр. {i.number}/{i.year}: UNRESOLVED ({loc.note}; tried {loc.tried})"
+            )
+            continue
+        r = loc.recipe()
+        typer.echo(
+            f"      - {{idMat: {r['idMat']}, idObj: {r['idObj']}, parliament: {r['parliament']},"
+            f' short: {r["short"]},\n         act: "{r["act"]}"}}'
+        )
 
 
 @app.command("certify")

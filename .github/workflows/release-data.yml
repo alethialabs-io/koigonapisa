@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Versioned data release (#82, #57). Push a tag `data-vYYYY.MM.DD` (on a commit whose export is
+# certified) and this publishes: the JSON export, the raw-fetch manifests, the registry and
+# seeds, a SQLite file of the same data, the dataset card, and SHA256SUMS over all of them.
+name: release-data
+on:
+  push:
+    tags: ["data-v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse a demo export
+        run: |
+          test -f data/export/index.json
+          python3 -c "import json,sys; sys.exit(1 if json.load(open('data/export/index.json'))['demo'] else 0)"
+      - name: Build SQLite
+        run: python3 scripts/build-sqlite.py data/export dist/murtvichlenove.sqlite
+      - name: Pack
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner \
+            -czf "dist/murtvichlenove-export-${TAG}.tar.gz" data/export
+          tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner \
+            -czf "dist/murtvichlenove-sources-${TAG}.tar.gz" data/manifests data/registry data/seeds
+          gzip -9n dist/murtvichlenove.sqlite
+          mv dist/murtvichlenove.sqlite.gz "dist/murtvichlenove-${TAG}.sqlite.gz"
+          cp docs/DATASET.md dist/DATASET.md
+          (cd dist && sha256sum * > SHA256SUMS)
+          cat dist/SHA256SUMS
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AS_OF=$(python3 -c "import json; print(json.load(open('data/export/index.json'))['asOf'])")
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "Data ${GITHUB_REF_NAME#data-v} (as of ${AS_OF})" \
+            --notes-file docs/DATASET.md

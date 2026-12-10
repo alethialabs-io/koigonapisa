@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+name = "murtvi"
+version = "0.1.0"
+defaultTargets = ["Murtvi", "MurtviTest"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Murtvi"
+
+[[lean_lib]]
+name = "MurtviTest"
+roots = ["Murtvi.Test.Fixtures"]

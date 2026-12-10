@@ -287,8 +287,39 @@ The design language is Alethia Labs': grayscale OKLCH ink, hairline borders, tig
 | `/metodologia` | Methodology, trust boundary, review κ, formulas (velite MDX) |
 | `/danni` | Downloads: JSONL, Parquet and SQLite releases, Lean sources, API notes |
 | `/za-proekta` | About, open source, the Alethia Labs credit |
+| `/pregled` | Legal review form (see §4.1) |
+| `/za-ai` | How to use the data from AI assistants: MCP endpoint, llms.txt, API (see §4.2) |
 
 **Rendering.** All pages are statically generated from `data/` at build time, with ISR on re-ingest. Search runs client-side with a prebuilt index (Pagefind; it supports Cyrillic stemming poorly, so we add an Orama index with a Bulgarian stemmer if needed). There is no runtime DB for the slice. Deployment is on Vercel under the Alethia Labs team, at the `murtvichlenove.bg` domain (to confirm).
+
+### 4.1 Legal review channel ("Провери като юрист")
+
+Lean checks the reasoning. Law-trained readers check the reading. The two together make a finding **Доказано**. Every finding, provision and act page carries a **„Оспори / потвърди“** (dispute / confirm) action, and `/pregled` has a general form.
+
+- **Fields:**
+  - verdict: `confirm` | `dispute` | `unclear`
+  - the finding or provision id (pre-filled)
+  - legal reasoning (required)
+  - sources (optional)
+  - name and professional role (optional; e.g. адвокат, съдия, юрисконсулт, академик)
+  - email (optional, never published)
+- **Transport.** A server action files a **public GitHub issue** in `alethialabs-io/murtvichlenove`, labeled `legal-review` plus `confirm`, `dispute` or `unclear`. The issue includes the finding JSON, so the review trail is public and auditable. The email, when given, goes privately to the team through Amazon SES (the existing Alethia Labs mail stack). It is never written to the issue.
+- **Abuse.** A honeypot field, a per-IP rate limit and a length cap. Vercel BotID can be added once traffic justifies it.
+- **Feedback into the methodology.** Adjudicated reviews feed `review/`. Each class's precision and κ, and therefore which findings may be shown as Доказано, are computed from these reviews and published on `/metodologia`.
+
+### 4.2 AI-readiness: built for readers who are machines
+
+Most people will meet these findings through an assistant, not the site. We make that path first-class and **carry the trust boundary with the data**, so an AI quoting us quotes the caveat too.
+
+| Surface | Path | Content |
+|---|---|---|
+| llms.txt | `/llms.txt`, `/llms-full.txt` | Project summary, methodology in brief, tier definitions, links to every act and to the API. The full variant inlines all findings as Markdown |
+| Markdown twins | `/akt/zzd.md`, `/akt/zzd/chl-45/al-2.md`, `/nahodka/{id}.md` | Every HTML page has a plain-Markdown twin, advertised with `<link rel="alternate" type="text/markdown">` |
+| JSON API | `/api/v1/index.json`, `/api/v1/acts/{slug}.json`, `/api/v1/findings/{id}.json`, `/api/v1/graph.json`, `/api/openapi.json` | Static, CDN-cached, the same schema as `packages/schema` |
+| **MCP server** | `/mcp` (Streamable HTTP) | Tools: `search`, `get_act`, `get_provision(act, path, date?)`, `resolve_citation("чл. 45, ал. 2 от ЗЗД", date?)`, `list_findings(filters)`, `get_finding(id)` (with proof, anchors and trust boundary). Read-only, no auth |
+| Structured data | JSON-LD on every page | schema.org `Legislation` (`legislationIdentifier`, `legislationDate`, `legislationChanges`, `legislationJurisdiction: BG`) and `Dataset` for downloads |
+| Crawling | `/robots.txt`, `/sitemap.xml` | All crawlers allowed, AI crawlers included. The data is public domain or CC0 |
+| "Копирай за AI" | Button on every finding | Copies a self-contained Markdown block: claim, tier, trust boundary, sources and permalink |
 
 **Accessibility.** Status is never conveyed by color alone (the brand already enforces this). Keyboard scrubbing: `←/→` moves one issue, `Shift` moves a year. `prefers-reduced-motion` is honored. The graph has a parallel accessible table view.
 

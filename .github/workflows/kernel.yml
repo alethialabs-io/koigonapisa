@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+name: kernel
+on:
+  push:
+    branches: [main]
+    paths: ["kernel/**", ".github/workflows/kernel.yml"]
+  pull_request:
+    paths: ["kernel/**", ".github/workflows/kernel.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: kernel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: kernel/.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('kernel/lean-toolchain', 'kernel/lakefile.toml', 'kernel/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ hashFiles('kernel/lean-toolchain', 'kernel/lakefile.toml', 'kernel/lake-manifest.json') }}-
+      - name: lake build (every proof is checked by the Lean kernel)
+        run: lake build
+      - name: Proof guards (no sorry/admit/native_decide; standard axioms only)
+        run: ./scripts/guards.sh

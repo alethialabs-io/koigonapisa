@@ -1,0 +1,68 @@
+/-
+SPDX-FileCopyrightText: 2026 Alethia Labs
+SPDX-License-Identifier: Apache-2.0
+
+Declarative specification: when is a reference defective on a given day?
+
+This file is meant to be read by lawyers (with the glossary in docs/METHODOLOGY.md).
+It says nothing about *how* defects are found; `Murtvi.Defects.Check` does that, and
+`Murtvi.Defects.Soundness` proves the two agree for every corpus, reference and day.
+-/
+import Murtvi.Core.Corpus
+
+namespace Murtvi
+
+inductive DefectKind where
+  | actRepealed  -- the cited act as a whole is repealed
+  | dangling     -- the cited unit never existed in the cited act
+  | repealed     -- the cited unit is repealed
+  | voided       -- the cited unit was declared unconstitutional
+  | pending      -- the cited unit is promulgated but not yet in force
+  | absent       -- the cited unit exists at other times, but not on this day
+  deriving DecidableEq, Repr
+
+/-- The cited act is covered by the corpus (we never call a unit of an unknown act
+"non-existent"). -/
+def Corpus.Covers (c : Corpus) (a : ActId) : Prop :=
+  ∃ ar ∈ c.acts, ar.act = a
+
+/-- `Defect c r d k`: on day `d`, reference `r` is defective in way `k`.
+Every constructor requires that the citing text is in force on `d`. -/
+inductive Defect (c : Corpus) (r : Reference) (d : Nat) : DefectKind → Prop where
+  | actRepealed (a : ActRecord) :
+      r.live.contains d = true → a ∈ c.acts → a.act = r.tgt.act →
+      a.span.contains d = true → a.status = .repealed →
+      Defect c r d .actRepealed
+  | dangling :
+      r.live.contains d = true → c.Covers r.tgt.act →
+      (∀ v ∈ c.records, v.unit ≠ r.tgt) →
+      Defect c r d .dangling
+  | repealed (v : Record) :
+      r.live.contains d = true → v ∈ c.records → v.unit = r.tgt →
+      v.span.contains d = true → v.status = .repealed →
+      Defect c r d .repealed
+  | voided (v : Record) :
+      r.live.contains d = true → v ∈ c.records → v.unit = r.tgt →
+      v.span.contains d = true → v.status = .voided →
+      Defect c r d .voided
+  | pending (v : Record) :
+      r.live.contains d = true → v ∈ c.records → v.unit = r.tgt →
+      v.span.contains d = true → v.status = .pending →
+      Defect c r d .pending
+  | absent :
+      r.live.contains d = true →
+      (∃ v ∈ c.records, v.unit = r.tgt) →
+      (∀ v ∈ c.records, v.unit = r.tgt → v.span.contains d = false) →
+      Defect c r d .absent
+
+/-- Finding kinds shown to readers. A defective *delegation* reference means the secondary
+act has lost its statutory basis: an orphaned regulation. -/
+inductive FindingKind where
+  | defect (k : DefectKind)
+  | orphanDelegation (k : DefectKind)
+  deriving DecidableEq, Repr
+
+def classify (r : Reference) (k : DefectKind) : FindingKind :=
+  if r.kind = .delegation then .orphanDelegation k else .defect k
+
+end Murtvi

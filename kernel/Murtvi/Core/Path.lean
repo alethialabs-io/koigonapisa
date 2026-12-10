@@ -1,0 +1,48 @@
+/-
+SPDX-FileCopyrightText: 2026 Alethia Labs
+SPDX-License-Identifier: Apache-2.0
+
+Structural addresses of Bulgarian normative units.
+
+Unlike a `num*100 + suffix` encoding, a `Path` cannot collide: чл. 12а and чл. 1201 are
+different values, and arbitrarily many letter suffixes and § zones are representable.
+-/
+namespace Murtvi
+
+/-- Zone of a §-numbered supplementary provision. -/
+inductive Zone where
+  | dr   -- Допълнителни разпоредби
+  | pr   -- Преходни разпоредби
+  | zr   -- Заключителни разпоредби
+  | pzr  -- Преходни и заключителни разпоредби
+  | pdr  -- Преходни и допълнителни разпоредби
+  deriving DecidableEq, Repr
+
+/-- One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the
+Bulgarian alphabet (а = 1, б = 2, …), `0` for none: чл. 12а = `.art 12 1`.
+For `.letter c` (буква), `c` is the letter's index: б. „в“ = `.letter 3`. -/
+inductive Seg where
+  | part     (n : Nat)        -- Част
+  | division (n : Nat)        -- Дял
+  | chapter  (n s : Nat)      -- Глава
+  | section  (n s : Nat)      -- Раздел
+  | art      (n s : Nat)      -- Член
+  | para     (n s : Nat)      -- Алинея
+  | item     (n s : Nat)      -- Точка
+  | letter   (c : Nat)        -- Буква
+  | sec      (z : Zone) (n s : Nat)  -- § in a supplementary zone
+  deriving DecidableEq, Repr
+
+abbrev Path := List Seg
+
+/-- Acts are numbered by the pipeline; the mapping to slugs (`zzd`, `dopk`, …) is emitted
+next to every generated module. -/
+abbrev ActId := Nat
+
+/-- A unit of law: an act plus a path inside it. The empty path is the whole act. -/
+structure UnitId where
+  act  : ActId
+  path : Path
+  deriving DecidableEq, Repr
+
+end Murtvi

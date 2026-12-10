@@ -1,0 +1,193 @@
+/-
+SPDX-FileCopyrightText: 2026 Alethia Labs
+SPDX-License-Identifier: Apache-2.0
+
+`check` agrees with the declarative specification `Defect`, for every corpus, every
+reference and every day. This is what dvns-law does not have: there, each finding is a
+ground evaluation of an unspecified function; here, the function is proved to mean
+exactly what the specification says, once, and each finding inherits that meaning.
+-/
+import Murtvi.Defects.Check
+
+namespace Murtvi
+
+/-- Well-formed corpus: every unit record belongs to an act the corpus covers.
+Generated corpora prove this by `decide`. -/
+def Corpus.WF (c : Corpus) : Prop := ∀ v ∈ c.records, c.Covers v.unit.act
+
+instance (c : Corpus) : Decidable c.WF := by
+  unfold Corpus.WF Corpus.Covers; infer_instance
+
+open Check
+
+/-- **Soundness.** Every defect `check` reports satisfies the specification. -/
+theorem check_sound {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
+    (h : check c r d = .defect k) : Defect c r d k := by
+  unfold check at h
+  split at h
+  · cases h
+  next hlive =>
+  have hl : r.live.contains d = true := by simpa using hlive
+  split at h
+  next hA =>
+    injection h with h; subst h
+    simp only [actHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hA
+    obtain ⟨a, ha, ⟨h1, h2⟩, h3⟩ := hA
+    exact .actRepealed a hl ha h1 h2 h3
+  split at h
+  · cases h
+  next hcov =>
+  split at h
+  next hk =>
+    injection h with h; subst h
+    refine .dangling hl ?_ ?_
+    · simp only [covers, List.any_eq_true, decide_eq_true_eq, Bool.not_eq_false] at hcov
+      exact hcov
+    · intro v hv heq
+      simp only [known, List.any_eq_false, decide_eq_true_eq] at hk
+      exact hk v hv heq
+  split at h
+  next hR =>
+    injection h with h; subst h
+    simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hR
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hR
+    exact .repealed v hl hv h1 h2 h3
+  split at h
+  next hV =>
+    injection h with h; subst h
+    simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hV
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hV
+    exact .voided v hl hv h1 h2 h3
+  split at h
+  next hP =>
+    injection h with h; subst h
+    simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hP
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hP
+    exact .pending v hl hv h1 h2 h3
+  split at h
+  next hE =>
+    injection h with h; subst h
+    refine .absent hl ?_ ?_
+    · rename_i hk _ _ _
+      simp only [known, Bool.not_eq_false, List.any_eq_true, decide_eq_true_eq] at hk
+      exact hk
+    · intro v hv heq
+      simp only [exists_, List.any_eq_false, Bool.and_eq_true, decide_eq_true_eq,
+        not_and] at hE
+      simpa using hE v hv heq
+  · cases h
+
+/-- What an `ok` verdict means, positively: the citing text is in force, and on that day
+the cited unit has a record that is in force. -/
+theorem check_ok {c : Corpus} {r : Reference} {d : Nat} (h : check c r d = .ok) :
+    r.live.contains d = true ∧
+    ∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true ∧ v.status = .live := by
+  unfold check at h
+  split at h; · cases h
+  next hlive =>
+  refine ⟨by simpa using hlive, ?_⟩
+  split at h; · cases h
+  split at h; · cases h
+  split at h; · cases h
+  split at h; · cases h
+  next hR =>
+  split at h; · cases h
+  next hV =>
+  split at h; · cases h
+  next hP =>
+  split at h; · cases h
+  next hE =>
+  simp only [exists_, Bool.not_eq_false, List.any_eq_true, Bool.and_eq_true,
+    decide_eq_true_eq] at hE
+  obtain ⟨v, hv, h1, h2⟩ := hE
+  refine ⟨v, hv, h1, h2, ?_⟩
+  simp only [unitHas, Bool.not_eq_true, List.any_eq_false, Bool.and_eq_true,
+    decide_eq_true_eq, not_and] at hR hV hP
+  cases hs : v.status
+  · rfl
+  · exact absurd hs (hR v hv ⟨h1, h2⟩)
+  · exact absurd hs (hV v hv ⟨h1, h2⟩)
+  · exact absurd hs (hP v hv ⟨h1, h2⟩)
+
+/-- **Completeness.** On a well-formed corpus, whenever the specification says a reference
+is defective, `check` reports a defect (possibly a more fundamental one). -/
+theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
+    (hwf : c.WF) (hD : Defect c r d k) : ∃ k', check c r d = .defect k' := by
+  -- The three non-defect verdicts each contradict `hD`.
+  have hlive : r.live.contains d = true := by cases hD <;> assumption
+  have hcov : covers c r = true := by
+    simp only [covers, List.any_eq_true, decide_eq_true_eq]
+    cases hD with
+    | actRepealed a _ ha h1 => exact ⟨a, ha, h1⟩
+    | dangling _ hc => exact hc
+    | repealed v _ hv h1 => exact h1 ▸ hwf v hv
+    | voided v _ hv h1 => exact h1 ▸ hwf v hv
+    | pending v _ hv h1 => exact h1 ▸ hwf v hv
+    | absent _ hex =>
+      obtain ⟨v, hv, h1⟩ := hex
+      exact h1 ▸ hwf v hv
+  cases hc : check c r d with
+  | defect k' => exact ⟨k', rfl⟩
+  | inactive =>
+    exfalso; unfold check at hc; simp [hlive] at hc
+    repeat (first | split at hc | skip) <;> simp_all
+  | outOfScope =>
+    exfalso; unfold check at hc; simp [hlive, hcov] at hc
+    repeat (first | split at hc | skip) <;> simp_all
+  | ok =>
+    exfalso
+    obtain ⟨_, v, hv, h1, h2, h3⟩ := check_ok hc
+    cases hD with
+    | actRepealed a _ ha ha1 ha2 ha3 =>
+      unfold check at hc
+      have : actHas c r d .repealed = true := by
+        simp only [actHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨a, ha, ⟨ha1, ha2⟩, ha3⟩
+      simp [hlive, this] at hc
+    | dangling _ _ hnone => exact hnone v hv h1
+    | repealed w _ hw hw1 hw2 hw3 =>
+      unfold check at hc
+      have : unitHas c r d .repealed = true := by
+        simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3⟩
+      simp [hlive, this] at hc
+      repeat (first | split at hc | skip) <;> simp_all
+    | voided w _ hw hw1 hw2 hw3 =>
+      unfold check at hc
+      have : unitHas c r d .voided = true := by
+        simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3⟩
+      simp [hlive, this] at hc
+      repeat (first | split at hc | skip) <;> simp_all
+    | pending w _ hw hw1 hw2 hw3 =>
+      unfold check at hc
+      have : unitHas c r d .pending = true := by
+        simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3⟩
+      simp [hlive, this] at hc
+      repeat (first | split at hc | skip) <;> simp_all
+    | absent _ _ hall => simp [hall v hv h1] at h2
+
+/-- No reference is both `ok` and defective (on a well-formed corpus). -/
+theorem ok_iff_no_defect {c : Corpus} {r : Reference} {d : Nat} (hwf : c.WF)
+    (hl : r.live.contains d = true) (hcov : c.Covers r.tgt.act) :
+    check c r d = .ok ↔ ∀ k, ¬ Defect c r d k := by
+  constructor
+  · intro hok k hD
+    obtain ⟨k', hk'⟩ := check_complete hwf hD
+    rw [hok] at hk'; cases hk'
+  · intro hno
+    cases hc : check c r d with
+    | ok => rfl
+    | defect k => exact absurd (check_sound hc) (hno k)
+    | inactive =>
+      exfalso; unfold check at hc; simp [hl] at hc
+      repeat (first | split at hc | skip) <;> simp_all
+    | outOfScope =>
+      exfalso
+      have : covers c r = true := by
+        simp only [covers, List.any_eq_true, decide_eq_true_eq]; exact hcov
+      unfold check at hc; simp [hl, this] at hc
+      repeat (first | split at hc | skip) <;> simp_all
+
+end Murtvi

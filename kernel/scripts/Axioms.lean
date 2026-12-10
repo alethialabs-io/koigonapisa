@@ -1,0 +1,8 @@
+import Murtvi
+#print axioms Murtvi.check_sound
+#print axioms Murtvi.check_complete
+#print axioms Murtvi.check_ok
+#print axioms Murtvi.ok_iff_no_defect
+#print axioms Murtvi.check_stable
+#print axioms Murtvi.firstBreak_spec
+#print axioms Murtvi.firstBreak_none

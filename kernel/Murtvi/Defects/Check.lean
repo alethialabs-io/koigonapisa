@@ -1,0 +1,53 @@
+/-
+SPDX-FileCopyrightText: 2026 Alethia Labs
+SPDX-License-Identifier: Apache-2.0
+
+The decision procedure. Computable, kernel-reducible, and proved equivalent to
+`Murtvi.Defects.Spec` in `Murtvi.Defects.Soundness`.
+-/
+import Murtvi.Defects.Spec
+
+namespace Murtvi
+
+inductive Verdict where
+  | inactive    -- the citing text is not in force on this day; nothing to judge
+  | outOfScope  -- the cited act is not covered by the corpus
+  | ok
+  | defect (k : DefectKind)
+  deriving DecidableEq, Repr
+
+namespace Check
+
+def actHas (c : Corpus) (r : Reference) (d : Nat) (s : AStatus) : Bool :=
+  c.acts.any fun a => decide (a.act = r.tgt.act) && a.span.contains d && decide (a.status = s)
+
+def covers (c : Corpus) (r : Reference) : Bool :=
+  c.acts.any fun a => decide (a.act = r.tgt.act)
+
+def known (c : Corpus) (r : Reference) : Bool :=
+  c.records.any fun v => decide (v.unit = r.tgt)
+
+def unitHas (c : Corpus) (r : Reference) (d : Nat) (s : UStatus) : Bool :=
+  c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d && decide (v.status = s)
+
+def exists_ (c : Corpus) (r : Reference) (d : Nat) : Bool :=
+  c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d
+
+end Check
+
+open Check in
+/-- Judge reference `r` on day `d`. When several defects hold at once, the most
+fundamental is reported: act repealed › never existed › repealed › voided › pending ›
+absent. Completeness (`check_complete`) guarantees no defect is ever reported as `ok`. -/
+def check (c : Corpus) (r : Reference) (d : Nat) : Verdict :=
+  if r.live.contains d = false then .inactive
+  else if actHas c r d .repealed then .defect .actRepealed
+  else if covers c r = false then .outOfScope
+  else if known c r = false then .defect .dangling
+  else if unitHas c r d .repealed then .defect .repealed
+  else if unitHas c r d .voided then .defect .voided
+  else if unitHas c r d .pending then .defect .pending
+  else if exists_ c r d = false then .defect .absent
+  else .ok
+
+end Murtvi

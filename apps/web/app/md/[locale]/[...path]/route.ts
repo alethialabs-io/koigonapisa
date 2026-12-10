@@ -9,14 +9,14 @@ import type { Lang } from "@/lib/trust";
  * Markdown twins. Public URLs (`/akt/zpp.md`, `/en/nahodka/{id}.md`) are rewritten here by
  * proxy.ts; see lib/md-route.ts.
  */
-export const dynamicParams = false;
+// Acts and findings are prerendered; unit twins render on first request (see the unit page).
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   const out: { locale: string; path: string[] }[] = [];
   for (const locale of ["bg", "en"]) {
     for (const a of getActs()) {
       out.push({ locale, path: ["akt", a.summary.slug] });
-      for (const u of a.units) out.push({ locale, path: ["akt", a.summary.slug, ...u.slug.split("/")] });
     }
     for (const f of getAllFindings()) out.push({ locale, path: ["nahodka", f.id] });
   }

@@ -9,17 +9,22 @@ import { Inspector } from "@/components/inspector";
 import { Container, JsonLd } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
-import { getAct, getActs, getIndex } from "@/lib/data";
+import { getAct, getIndex } from "@/lib/data";
 import { SITE_URL, localePath } from "@/lib/format";
 import { versionAt } from "@/lib/legal/timeline";
 import type { Lang } from "@/lib/trust";
 import { actTitle, findingsUnder, refsUnder, relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
 
+/**
+ * Unit pages are rendered on first request and then cached, not prerendered: a corpus of
+ * 20+ codes has tens of thousands of units, and prerendering them all costs gigabytes of
+ * build output. Unknown paths still 404 (the page calls notFound()).
+ */
 export function generateStaticParams() {
-  return getActs().flatMap((a) => a.units.map((u) => ({ slug: a.summary.slug, path: u.slug.split("/") })));
+  return [];
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 type Params = Promise<{ locale: string; slug: string; path: string[] }>;
 

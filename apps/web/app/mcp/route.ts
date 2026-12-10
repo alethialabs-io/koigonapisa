@@ -5,13 +5,14 @@ import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import { getActs, getIndex, getTimelines } from "@/lib/data";
 import { todayInSofia } from "@/lib/legal/check";
-import { checkDecree } from "@/lib/legal/decree";
 import {
   toolGetAct,
   toolGetFinding,
   toolGetProvision,
   toolListFindings,
   toolResolveCitation,
+  toolCheckDecree,
+  toolValidateCitations,
   toolSearch,
   type Dataset,
 } from "@/lib/mcp-tools";
@@ -85,11 +86,18 @@ const handler = createMcpHandler(
         }),
         annotations: readOnly,
       },
-      async ({ text, date: d }) => {
-        const ds = dataset();
-        const r = checkDecree({ ...ds, timelines: getTimelines }, text, d, todayInSofia());
-        return result(ds.index.demo ? { notice: "DEMO DATA: every act in this dataset is fictional.", demo: true, result: r } : { demo: false, result: r });
+      async ({ text, date: d }) => result(toolCheckDecree({ ...dataset(), timelines: getTimelines }, text, d, todayInSofia())),
+    );
+    server.registerTool(
+      "validate_citations",
+      {
+        title: "Validate citations in a text",
+        description:
+          "Check every Bulgarian legal citation in a text (for example your own draft answer) on one day: flags 'invented' (no version of the act ever had it), 'repealed', 'act-repealed', 'ks-voided' (declared unconstitutional), 'pending' (not yet in force), 'absent'; 'uncovered' means the act is outside the corpus and nothing is claimed. Run it before quoting Bulgarian law. Checks existence and force only, not content.",
+        inputSchema: z.object({ text: z.string().min(1).max(20000), date }),
+        annotations: readOnly,
       },
+      async ({ text, date: d }) => result(toolValidateCitations({ ...dataset(), timelines: getTimelines }, text, d)),
     );
     server.registerTool(
       "list_findings",

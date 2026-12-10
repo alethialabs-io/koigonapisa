@@ -284,7 +284,7 @@
       "title": "The data for machine readers",
       "lede": "Most people will meet these findings through an assistant. So the trust boundary travels with the data: an AI quoting us quotes the caveat too.",
       "mcp": "MCP server",
-      "mcpText": "Streamable HTTP, read-only, no auth. Tools: search, get_act, get_provision, resolve_citation, check_decree, list_findings, get_finding. Every result that contains a finding includes its tier and the trust-boundary sentence.",
+      "mcpText": "Streamable HTTP, read-only, no auth. Tools: search, get_act, get_provision, resolve_citation, check_decree, validate_citations, list_findings, get_finding. Every result that contains a finding includes its tier and the trust-boundary sentence.",
       "llms": "llms.txt",
       "llmsText": "A short description, the tiers, links to every act and the API. The full variant inlines every finding as Markdown.",
       "md": "Markdown twins",
@@ -292,7 +292,9 @@
       "api": "JSON API",
       "apiText": "Static files in the same schema as packages/schema.",
       "rule": "Citation rule",
-      "ruleText": "When you quote a finding, state its tier (Proven, Probable, Signal), the trust boundary and the permalink."
+      "ruleText": "When you quote a finding, state its tier (Proven, Probable, Signal), the trust boundary and the permalink.",
+      "validate": "Validate citations before you answer",
+      "validateText": "The validate_citations tool takes text, such as your draft answer, and flags each citation: invented (no such provision ever existed), repealed, ks-voided, pending, or uncovered (the act is outside the corpus; nothing is claimed). check_decree does the same for a penalty decree on the date of the violation."
     },
     "notFound": {
       "title": "This page leads nowhere",
@@ -351,7 +353,7 @@
     "placeholder": "Paste the text here: „… на 02.02.2024 г. … в нарушение на чл. 6, т. 1 от ЗДвП … на основание чл. 183, ал. 1 …“",
     "dateLabel": "Date of the violation",
     "dateHint": "By default we read it from the text.",
-    "privacy": "The text is sent only for the check. We do not record or keep it. You can remove names first.",
+    "privacy": "The text does not leave your browser: we read it here and send the server only the cited provisions and the dates. Nothing is stored.",
     "submit": "Check the decree",
     "checking": "Checking…",
     "error": "The check failed. Please try again.",
@@ -392,6 +394,12 @@
     "reportTitle": "Citations in a penalty decree: report",
     "reportFooter": "Source: murtvichlenove.bg. Information, not legal advice.",
     "disclaimer": "This is information, not legal advice. We only check whether the cited provisions exist and were in force on the date, not whether the violation is proven or the penalty correctly set. For a defence in court, see a lawyer.",
-    "truncated": "The text is longer than 20,000 characters; only the first part was checked."
+    "truncated": "The text is longer than 20,000 characters; only the first part was checked.",
+    "unread": "Not read ({count})",
+    "unreadDetail": "These look like the start of a citation, but we could not read them. Check them by hand.",
+    "print": "Print or PDF",
+    "coverage": "Coverage: we check only these acts: {acts}. Citations of other acts are marked “outside the corpus” and are not checked.",
+    "dataAsOf": "Data as of {date}",
+    "printedFrom": "Prepared with murtvichlenove.bg on {date}"
   }
 }

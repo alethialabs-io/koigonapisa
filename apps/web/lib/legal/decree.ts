@@ -69,12 +69,14 @@ export interface DecreeCheck {
   decreeDate?: string;
   dates: FoundDate[];
   links: DecreeLink[];
+  /** „чл.“ / „§“ we could not read as a provision. */
+  unread: Unread[];
   counts: { links: number; ok: number; defects: number; uncovered: number; unresolved: number };
   asOf: string;
   truncated: boolean;
 }
 
-export type DecreeResult = { type: "empty" } | { type: "bad-date"; date: string } | { type: "no-citations"; dates: FoundDate[] } | DecreeCheck;
+export type DecreeResult = { type: "empty" } | { type: "bad-date"; date: string } | { type: "no-citations"; dates: FoundDate[]; unread: Unread[] } | DecreeCheck;
 
 // ── Text ──────────────────────────────────────────────────────────────────────
 
@@ -216,8 +218,17 @@ function roleBefore(t: string, start: number): CitationRole | undefined {
   return basis > violation ? "basis" : "violation";
 }
 
-/** Every provision cited in `text` (already normalised), with the act each chain names. */
-export function extractCitations(t: string, acts: ActName[]): DecreeCitation[] {
+/** A „чл.“ or „§“ we could not read as a provision: listed for the reader, never dropped. */
+export interface Unread {
+  at: number;
+  raw: string;
+}
+
+/**
+ * Every provision cited in `text` (already normalised), with the act each chain names. Starts
+ * that do not read as a provision go to `unread` when given.
+ */
+export function extractCitations(t: string, acts: ActName[], unread?: Unread[]): DecreeCitation[] {
   const matchers = actMatchers(acts);
   const out: DecreeCitation[] = [];
   let consumed = 0;
@@ -226,7 +237,12 @@ export function extractCitations(t: string, acts: ActName[]): DecreeCitation[] {
     const start = m.index!;
     if (start < consumed) continue;
     const chain = readChain(t, start);
-    if (!chain) continue;
+    if (!chain) {
+      const cut = t.length > start + 40;
+      const raw = t.slice(start, start + 40);
+      unread?.push({ at: start, raw: cut ? raw.replace(/\s+\S*$/u, "") : raw });
+      continue;
+    }
     let end = chain.end;
     let rest = t.slice(end);
     const zone = parseZone(rest);
@@ -302,24 +318,98 @@ export function violationDate(dates: FoundDate[]): string | undefined {
 
 const key = (c: DecreeCitation) => `${c.act ?? c.actText ?? ""}|${JSON.stringify(c.path)}`;
 
+/** What the extractor read from a decree. Built in the browser, so the text itself never leaves it. */
+export interface DecreeReading {
+  citations: DecreeCitation[];
+  unread: Unread[];
+  dates: FoundDate[];
+  truncated: boolean;
+}
+
+/** Read a decree's citations and dates; null for empty text. Pure and cheap: runs client-side. */
+export function readDecree(input: string, acts: ActName[]): DecreeReading | null {
+  const truncated = input.length > MAX_DECREE_CHARS;
+  const t = normaliseDecree(input.slice(0, MAX_DECREE_CHARS));
+  if (!t) return null;
+  const unread: Unread[] = [];
+  const citations = extractCitations(t, acts, unread);
+  return { citations, unread, dates: findDates(t), truncated };
+}
+
+/** A reading without the text around the dates: what the browser sends to the server. */
+export function strippedReading(r: DecreeReading): DecreeReading {
+  return { ...r, dates: r.dates.map(({ iso, kind }) => ({ iso, kind, context: "" })) };
+}
+
+const SEG_TYPES = new Set(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec"]);
+const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr"]);
+const str = (v: unknown, max: number) => typeof v === "string" && v.length <= max;
+const int = (v: unknown, max: number) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max;
+
+function validSeg(v: unknown): v is Seg {
+  if (!v || typeof v !== "object") return false;
+  const g = v as Record<string, unknown>;
+  return (
+    SEG_TYPES.has(g.t as string) &&
+    int(g.n, 100_000) &&
+    (g.s === undefined || int(g.s, 64)) &&
+    (g.sup === undefined || int(g.sup, 1000)) &&
+    (g.zone === undefined || ZONES.has(g.zone as string))
+  );
+}
+
+/** Validate a reading posted by a client; an error message when it is malformed. */
+export function parseReading(v: unknown): DecreeReading | string {
+  if (!v || typeof v !== "object") return "`reading` must be an object.";
+  const r = v as Record<string, unknown>;
+  if (!Array.isArray(r.citations) || r.citations.length > 1000) return "`reading.citations` must be an array of at most 1000.";
+  if (!Array.isArray(r.dates) || r.dates.length > 200) return "`reading.dates` must be an array of at most 200.";
+  const citations: DecreeCitation[] = [];
+  for (const c of r.citations as Record<string, unknown>[]) {
+    if (!c || !Array.isArray(c.path) || c.path.length === 0 || c.path.length > 8 || !c.path.every(validSeg)) return "Malformed citation path.";
+    if (!str(c.raw, 400) || (c.act !== undefined && !str(c.act, 80)) || (c.actText !== undefined && !str(c.actText, 200))) return "Malformed citation.";
+    if (c.role !== undefined && c.role !== "violation" && c.role !== "basis") return "Malformed citation role.";
+    citations.push({
+      start: int(c.start, 1e6) ? (c.start as number) : 0,
+      end: int(c.end, 1e6) ? (c.end as number) : 0,
+      raw: c.raw as string,
+      path: (c.path as Seg[]).map(({ t, n, s, sup, zone }) => ({ t, n, ...(s ? { s } : {}), ...(sup ? { sup } : {}), ...(zone ? { zone } : {}) })),
+      ...(c.act ? { act: c.act as string } : {}),
+      ...(c.actText ? { actText: c.actText as string } : {}),
+      ...(c.role ? { role: c.role as CitationRole } : {}),
+    });
+  }
+  const dates: FoundDate[] = [];
+  for (const d of r.dates as Record<string, unknown>[]) {
+    if (!d || !isIsoDate(d.iso as string) || !["violation", "decree", "other"].includes(d.kind as string)) return "Malformed date.";
+    dates.push({ iso: d.iso as string, kind: d.kind as DateKind, context: "" });
+  }
+  const unread = Array.isArray(r.unread)
+    ? (r.unread as Record<string, unknown>[]).filter((u) => u && str(u.raw, 80)).slice(0, 200).map((u) => ({ at: int(u.at, 1e6) ? (u.at as number) : 0, raw: u.raw as string }))
+    : [];
+  return { citations, unread, dates, truncated: r.truncated === true };
+}
+
 /**
  * Check a pasted decree. `date` (YYYY-MM-DD) overrides the violation date found in the text;
  * with neither, today is used and said so.
  */
 export function checkDecree(ds: CheckDataset, input: string, date: string | undefined, today: string): DecreeResult {
-  const truncated = input.length > MAX_DECREE_CHARS;
-  const t = normaliseDecree(input.slice(0, MAX_DECREE_CHARS));
-  if (!t) return { type: "empty" };
+  const reading = readDecree(input, actNames(ds));
+  return reading ? checkReading(ds, reading, date, today) : { type: "empty" };
+}
+
+/** Check what `readDecree` read, on the violation date (or `date`, or today). */
+export function checkReading(ds: CheckDataset, reading: DecreeReading, date: string | undefined, today: string): DecreeResult {
+  const { dates, citations, unread, truncated } = reading;
   const given = date?.trim();
   if (given && !isIsoDate(given)) return { type: "bad-date", date: given };
-  const dates = findDates(t);
   const found = violationDate(dates);
   const d = given || found || today;
   const dateSource = given ? "given" : found ? "found" : "today";
   const decreeDate = dates.find((x) => x.kind === "decree")?.iso;
 
-  const citations = extractCitations(t, actNames(ds));
-  if (citations.length === 0) return { type: "no-citations", dates };
+  if (citations.length === 0) return { type: "no-citations", dates, unread };
 
   const byKey = new Map<string, DecreeLink>();
   for (const c of citations) {
@@ -330,14 +420,17 @@ export function checkDecree(ds: CheckDataset, input: string, date: string | unde
       if (!seen.citation.role && c.role) seen.citation.role = c.role;
       continue;
     }
-    const parsed = { path: c.path, ...(c.act ? { act: c.act } : {}), ...(c.actText ? { actText: c.actText } : {}) };
+    // A client-sent act slug must name an act of this dataset; otherwise it is only words.
+    const act = c.act && ds.acts.some((a) => a.summary.slug === c.act) ? c.act : undefined;
+    const actText = c.actText ?? (act ? undefined : c.act);
+    const parsed = { path: c.path, ...(act ? { act } : {}), ...(actText ? { actText } : {}) };
     const result = checkParsed(ds, c.raw, parsed, d);
     const later: LaterVerdict[] = [];
     if (result.type === "verdict") {
-      const act = ds.acts.find((a) => a.summary.slug === result.act.slug)!;
+      const covered = ds.acts.find((a) => a.summary.slug === result.act.slug)!;
       for (const [when, day] of [["decree", decreeDate], ["today", today]] as const) {
         if (!day || day <= d || later.some((l) => l.date === day)) continue;
-        const v = checkUnit(act, result.path, day).verdict;
+        const v = checkUnit(covered, result.path, day).verdict;
         if (v !== (later[later.length - 1]?.verdict ?? result.verdict)) later.push({ when, date: day, verdict: v });
       }
     }
@@ -353,5 +446,5 @@ export function checkDecree(ds: CheckDataset, input: string, date: string | unde
     else if (l.result.type === "uncovered") counts.uncovered++;
     else counts.unresolved++;
   }
-  return { type: "decree", date: d, dateSource, ...(decreeDate ? { decreeDate } : {}), dates, links, counts, asOf: ds.index.asOf, truncated };
+  return { type: "decree", date: d, dateSource, ...(decreeDate ? { decreeDate } : {}), dates, links, unread, counts, asOf: ds.index.asOf, truncated };
 }

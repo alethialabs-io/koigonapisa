@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { pathLabel } from "@/lib/legal/path";
-import { checkDecree, extractCitations, findDates, normaliseDecree, violationDate, type DecreeCheck } from "@/lib/legal/decree";
+import { checkDecree, checkReading, extractCitations, findDates, normaliseDecree, parseReading, readDecree, strippedReading, violationDate, type DecreeCheck, type DecreeReading } from "@/lib/legal/decree";
 import { demoDataset } from "./helpers";
 
 const ds = demoDataset();
@@ -115,5 +115,35 @@ describe("checkDecree on the demo dataset", () => {
     expect(checkDecree(ds, "  ", undefined, asOf).type).toBe("empty");
     expect(checkDecree(ds, "чл. 7 от ЗПП", "2024-13-01", asOf).type).toBe("bad-date");
     expect(checkDecree(ds, "Няма препратки тук, 01.01.2020.", undefined, asOf).type).toBe("no-citations");
+  });
+});
+
+describe("reading in the browser, checking on the server", () => {
+  const asOf = ds.index.asOf;
+  const text = "Постановление № 1 от 01.02.2023. На 10.01.2021 г., около 10:00 ч., Иван Петров нарушил чл. 7 от ЗПП и чл. 6 от ЗДвП; по чл. от същия.";
+
+  it("the stripped reading carries no text around the dates, and checks the same", () => {
+    const reading = readDecree(text, names)!;
+    const sent = JSON.parse(JSON.stringify(strippedReading(reading))) as unknown;
+    expect(JSON.stringify(sent)).not.toContain("Петров");
+    const parsed = parseReading(sent) as DecreeReading;
+    expect(typeof parsed).toBe("object");
+    const viaServer = checkReading(ds, parsed, undefined, asOf) as DecreeCheck;
+    const direct = checkDecree(ds, text, undefined, asOf) as DecreeCheck;
+    expect(viaServer.links.map((l) => l.result)).toEqual(direct.links.map((l) => l.result));
+    expect(viaServer.date).toBe("2021-01-10");
+  });
+
+  it("lists a citation it cannot read instead of dropping it", () => {
+    const r = checkDecree(ds, text, undefined, asOf) as DecreeCheck;
+    expect(r.unread.map((u) => u.raw)).toEqual(["чл. от същия."]);
+  });
+
+  it("rejects malformed readings and never trusts an unknown act slug", () => {
+    expect(typeof parseReading({ citations: [{ raw: "x", path: [{ t: "art", n: -1 }] }], dates: [] })).toBe("string");
+    expect(typeof parseReading({ citations: "x", dates: [] })).toBe("string");
+    const forged = parseReading({ citations: [{ raw: "чл. 7", path: [{ t: "art", n: 7 }], act: "no-such-act" }], dates: [] }) as DecreeReading;
+    const r = checkReading(ds, forged, "2021-01-01", asOf) as DecreeCheck;
+    expect(r.links[0]?.result.type).toBe("uncovered");
   });
 });

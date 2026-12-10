@@ -5,7 +5,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DecreeBox } from "@/components/decree-box";
 import { Container } from "@/components/marks";
-import { getIndex } from "@/lib/data";
+import { getActs, getIndex } from "@/lib/data";
+import { actNames } from "@/lib/legal/check";
 import { localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 
@@ -23,11 +24,11 @@ export default async function DecreePage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const t = await getTranslations("decree");
   return (
-    <Container className="py-14">
-      <h1 id="decree-h" className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
+    <Container className="py-14 print:py-0">
+      <h1 id="decree-h" className="text-[length:var(--text-display-sm)] print:hidden">{t("title")}</h1>
+      <p className="mt-3 max-w-2xl text-text-secondary print:hidden">{t("lede")}</p>
       <div className="mt-8 max-w-3xl">
-        <DecreeBox lang={locale as Lang} demo={getIndex().demo} />
+        <DecreeBox lang={locale as Lang} demo={getIndex().demo} acts={actNames({ index: getIndex(), acts: getActs() })} />
       </div>
     </Container>
   );

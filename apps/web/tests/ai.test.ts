@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { findingMarkdown, llmsTxt } from "@/lib/markdown";
 import { markdownRewrite } from "@/lib/md-route";
-import { toolGetFinding, toolGetProvision, toolListFindings, toolResolveCitation, toolSearch } from "@/lib/mcp-tools";
+import { toolCheckDecree, toolGetFinding, toolGetProvision, toolListFindings, toolResolveCitation, toolSearch, toolValidateCitations } from "@/lib/mcp-tools";
 import { splitRuns } from "@/lib/legal/highlight";
 import { demoDataset } from "./helpers";
 
@@ -89,5 +89,34 @@ describe("reference highlighting", () => {
   it("splits text into runs around located quotes", () => {
     const runs = splitRuns("Срокът по чл. 7 се удължава", [{ quote: "чл. 7", mark: "x" }]);
     expect(runs).toEqual([{ text: "Срокът по " }, { text: "чл. 7", mark: "x" }, { text: " се удължава" }]);
+  });
+});
+
+describe("validate_citations and check_decree", () => {
+  it("flags invented, repealed and uncovered citations in model output", () => {
+    const r = toolValidateCitations(ds, "Според чл. 7 от ЗПП и чл. 40 от ЗПП, а също чл. 45 от ЗЗД, договорът е нищожен.") as {
+      citations: { citation: string; flag: string }[];
+      problems: number;
+      demo: boolean;
+    };
+    expect(r.demo).toBe(true);
+    expect(r.citations.map((c) => [c.citation, c.flag])).toEqual([
+      ["чл. 7 от ЗПП", "repealed"],
+      ["чл. 40 от ЗПП", "invented"],
+      ["чл. 45 от ЗЗД", "uncovered"],
+    ]);
+    expect(r.problems).toBe(2);
+  });
+
+  it("is point-in-time and ignores dates in the text", () => {
+    const r = toolValidateCitations(ds, "На 01.01.2021 г. чл. 7 от ЗПП беше в сила.", "2021-01-01") as { citations: { flag: string }[] };
+    expect(r.citations[0]?.flag).toBe("ok");
+    const now = toolValidateCitations(ds, "На 01.01.2021 г. чл. 7 от ЗПП беше в сила.") as { citations: { flag: string }[] };
+    expect(now.citations[0]?.flag).toBe("repealed");
+  });
+
+  it("check_decree reads the violation date from the text", () => {
+    const r = toolCheckDecree(ds, "На 10.01.2021 г. е нарушил чл. 7 от ЗПП.", undefined, ds.index.asOf) as { result: { type: string; date: string } };
+    expect(r.result).toMatchObject({ type: "decree", date: "2021-01-10" });
   });
 });

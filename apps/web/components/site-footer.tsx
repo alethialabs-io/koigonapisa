@@ -11,7 +11,7 @@ export async function SiteFooter() {
   const nav = await getTranslations("nav");
   const m = await getTranslations("meta");
   return (
-    <footer className="mt-24 border-t border-border">
+    <footer className="mt-24 border-t border-border print:hidden">
       <div className="vx-wrap grid gap-8 py-10 md:grid-cols-[1fr_auto]">
         <div>
           <p className="text-[15px] font-semibold tracking-[-0.02em]">{m("title")}</p>

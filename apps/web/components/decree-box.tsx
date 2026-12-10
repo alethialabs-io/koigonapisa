@@ -3,22 +3,26 @@
 
 "use client";
 
+import { Printer } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatDv, SITE_URL } from "@/lib/format";
 import type { CheckResult, CheckVerdict } from "@/lib/legal/check";
-import type { DecreeCheck, DecreeLink, DecreeResult } from "@/lib/legal/decree";
+import { readDecree, strippedReading, type DecreeCheck, type DecreeLink, type DecreeResult } from "@/lib/legal/decree";
+import type { ActName } from "@/lib/legal/citation";
 import { pathLabel } from "@/lib/legal/path";
 import { checkTrustBoundary, type Lang } from "@/lib/trust";
+import type { Unread } from "@/lib/legal/decree";
 import { CopyButton } from "./copy-button";
 import { StateMark, TierMark } from "./marks";
 
 /**
- * „Провери наказателно постановление“. The text goes to /api/v1/check-decree in a POST body,
- * never in a URL: a decree carries names and addresses. Nothing is kept in the browser either.
+ * „Провери наказателно постановление“. The decree is read here, in the browser: only the cited
+ * provisions and the dates go to /api/v1/check-decree, never the text (it carries names and
+ * addresses). Nothing is stored, on either side.
  */
-export function DecreeBox({ lang, demo }: { lang: Lang; demo: boolean }) {
+export function DecreeBox({ lang, demo, acts }: { lang: Lang; demo: boolean; acts: ActName[] }) {
   const t = useTranslations("decree");
   const [text, setText] = useState("");
   const [date, setDate] = useState("");
@@ -29,6 +33,11 @@ export function DecreeBox({ lang, demo }: { lang: Lang; demo: boolean }) {
 
   async function run(d: string) {
     abort.current?.abort();
+    const reading = readDecree(text, acts);
+    if (!reading) {
+      setResult({ type: "empty" });
+      return;
+    }
     const ctrl = new AbortController();
     abort.current = ctrl;
     setPending(true);
@@ -36,11 +45,13 @@ export function DecreeBox({ lang, demo }: { lang: Lang; demo: boolean }) {
       const res = await fetch("/api/v1/check-decree", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, ...(d ? { date: d } : {}) }),
+        body: JSON.stringify({ reading: strippedReading(reading), ...(d ? { date: d } : {}) }),
         signal: ctrl.signal,
       });
       if (!res.ok) throw new Error(String(res.status));
-      setResult(((await res.json()) as { result: DecreeResult }).result);
+      const r = ((await res.json()) as { result: DecreeResult }).result;
+      // The server never saw the text around the dates; show the local reading's.
+      setResult(r.type === "decree" || r.type === "no-citations" ? { ...r, dates: reading.dates } : r);
       setFailed(false);
     } catch (e) {
       if ((e as Error).name !== "AbortError") setFailed(true);
@@ -61,7 +72,7 @@ export function DecreeBox({ lang, demo }: { lang: Lang; demo: boolean }) {
 
   return (
     <div>
-      <form onSubmit={onSubmit} aria-labelledby="decree-h">
+      <form onSubmit={onSubmit} aria-labelledby="decree-h" className="print:hidden">
         <label className="block">
           <span className="vx-eyebrow">{t("label")}</span>
           <textarea
@@ -103,10 +114,26 @@ export function DecreeBox({ lang, demo }: { lang: Lang; demo: boolean }) {
         {failed ? <p className="text-[13px] text-text-secondary" role="alert">{t("error")}</p> : null}
         {result ? (
           <div className={pending ? "opacity-60 transition-opacity" : undefined}>
-            <DecreeResultView result={result} lang={lang} demo={demo} onDate={pickDate} />
+            <DecreeResultView result={result} lang={lang} demo={demo} onDate={pickDate} acts={acts} />
           </div>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+function UnreadList({ unread }: { unread: Unread[] }) {
+  const t = useTranslations("decree");
+  if (unread.length === 0) return null;
+  return (
+    <div className="mt-4 text-[13px]">
+      <p className="vx-eyebrow">{t("unread", { count: unread.length })}</p>
+      <p className="mt-1 text-text-secondary">{t("unreadDetail")}</p>
+      <ul className="mt-1.5 space-y-0.5 font-mono text-[12px] text-text-secondary">
+        {unread.map((u) => (
+          <li key={u.at}>{u.raw}…</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -123,7 +150,7 @@ function linkLabel(l: DecreeLink): string {
 }
 
 /** The plain-text report, for pasting into an objection or a letter to a lawyer. */
-function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang): string {
+function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang, acts: ActName[]): string {
   const lines = [t("reportTitle"), t("checkedOn", { date: formatDate(r.date, lang) }), ""];
   for (const l of r.links) {
     const res = l.result;
@@ -139,6 +166,8 @@ function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: R
     else if (res.type === "ambiguous") line += t("ambiguous");
     lines.push(line);
   }
+  if (r.unread.length) lines.push("", `${t("unread", { count: r.unread.length })}: ${r.unread.map((u) => `${u.raw}…`).join("; ")}`);
+  if (acts.length) lines.push("", t("coverage", { acts: acts.map((a) => a.short).join(", ") }), t("dataAsOf", { date: formatDate(r.asOf, lang) }));
   lines.push("", t("disclaimer"), t("reportFooter"));
   return lines.join("\n");
 }
@@ -220,7 +249,7 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
   );
 }
 
-export function DecreeResultView({ result, lang, demo, onDate }: { result: DecreeResult; lang: Lang; demo?: boolean; onDate?: (d: string) => void }) {
+export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { result: DecreeResult; lang: Lang; demo?: boolean; onDate?: (d: string) => void; acts?: ActName[] }) {
   const t = useTranslations("decree");
   const tc = useTranslations("check");
   if (result.type === "empty") return <p className="text-[13px] text-text-secondary">{t("empty")}</p>;
@@ -230,13 +259,22 @@ export function DecreeResultView({ result, lang, demo, onDate }: { result: Decre
       <div className="mc-panel p-5" role="status">
         <p className="text-[16px] font-medium tracking-tight">{t("noCitations")}</p>
         <p className="mt-2 text-[14px] text-text-secondary">{t("noCitationsDetail")}</p>
+        <UnreadList unread={result.unread} />
       </div>
     );
   }
   const r = result;
   const source = r.dateSource === "given" ? t("dateGiven") : r.dateSource === "found" ? t("dateFound") : t("dateToday");
+  const lean = r.links.map((l) => (l.result.type === "verdict" ? l.result.kernel?.lean : undefined)).find(Boolean);
   return (
-    <article className="mc-panel p-5" aria-labelledby="decree-result-h">
+    <article className="mc-panel p-5 print:border-0 print:p-0" aria-labelledby="decree-result-h">
+      <header className="mb-4 hidden border-b border-border pb-3 print:block">
+        <p className="text-[18px] font-medium">{t("reportTitle")}</p>
+        <p className="mt-1 font-mono text-[11px] text-text-secondary">
+          {t("printedFrom", { date: formatDate(new Date().toISOString().slice(0, 10), lang) })} · {t("dataAsOf", { date: formatDate(r.asOf, lang) })}
+          {lean ? ` · Lean ${lean}` : ""} · {SITE_URL}/proveri/np
+        </p>
+      </header>
       <h2 id="decree-result-h" className="text-[17px] font-medium tracking-tight">
         {t("checkedOn", { date: formatDate(r.date, lang) })}
       </h2>
@@ -246,7 +284,7 @@ export function DecreeResultView({ result, lang, demo, onDate }: { result: Decre
       </p>
       <p className="mt-3 font-mono text-[12px] tabular text-text-secondary">{t("summary", r.counts)}</p>
       {r.dates.length > 1 && onDate ? (
-        <details className="mt-3 text-[13px]">
+        <details className="mt-3 text-[13px] print:hidden">
           <summary className="cursor-pointer text-text-secondary">{t("datesFound")}</summary>
           <ul className="mt-2 space-y-1.5">
             {r.dates.map((d, i) => (
@@ -267,11 +305,21 @@ export function DecreeResultView({ result, lang, demo, onDate }: { result: Decre
           <LinkRow key={`${l.citation.act ?? l.citation.actText ?? ""}-${JSON.stringify(l.citation.path)}`} link={l} lang={lang} />
         ))}
       </ul>
+      <UnreadList unread={r.unread} />
       {r.truncated ? <p className="mt-3 text-[12.5px] text-text-tertiary">{t("truncated")}</p> : null}
       {r.date > r.asOf ? <p className="mt-3 text-[12.5px] text-text-tertiary">{tc("afterAsOf", { date: formatDate(r.asOf, lang) })}</p> : null}
       <p className="mt-4 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-3 text-[13px]">{t("disclaimer")}</p>
-      <div className="mt-4">
-        <CopyButton text={reportText(r, t, tc, lang)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
+      {acts.length ? <p className="mt-3 text-[12.5px] text-text-tertiary">{t("coverage", { acts: acts.map((a) => a.short).join(", ") })}</p> : null}
+      <div className="mt-4 flex flex-wrap gap-3 print:hidden">
+        <CopyButton text={reportText(r, t, tc, lang, acts)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="vx-clamp inline-flex h-9 items-center gap-2 border border-input px-3.5 text-[13px] font-medium hover:bg-surface-muted"
+        >
+          <Printer className="size-4" aria-hidden="true" />
+          {t("print")}
+        </button>
       </div>
       {demo ? <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{tc("demo")}</p> : null}
     </article>

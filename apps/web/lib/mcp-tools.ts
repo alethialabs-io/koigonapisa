@@ -8,14 +8,18 @@
 
 import type { Act, Finding, Index, Unit } from "@murtvi/schema";
 import { parseCitation, type ActName } from "./legal/citation";
+import { checkDecree, checkReading, readDecree } from "./legal/decree";
+import type { KernelIndex } from "./legal/kernel-timeline";
 import { parsePathSlug, pathSlug, samePath, type Seg } from "./legal/path";
 import { findingActiveAt, isIsoDate, referenceLiveAt, versionAt } from "./legal/timeline";
+import { SITE_URL } from "./format";
 import { findingUrl, unitUrl } from "./markdown";
 import { TIER_DEFINITION, TIER_LABEL, trustSentence } from "./trust";
 
 export interface Dataset {
   index: Index;
   acts: Act[];
+  timelines?: (act: string) => KernelIndex | undefined;
 }
 
 const DEMO_NOTICE = "DEMO DATA: every act in this dataset is fictional. Do not present any of it as Bulgarian law.";
@@ -210,4 +214,47 @@ export function toolGetFinding(ds: Dataset, id: string) {
   const f = ds.acts.flatMap((a) => a.findings).find((x) => x.id === id);
   if (!f) return envelope(ds, { error: `Unknown finding '${id}'.` });
   return envelope(ds, { finding: presentFinding(f, { full: true }) });
+}
+
+/** check_decree: every provision a penalty decree cites, checked on the violation date. */
+export function toolCheckDecree(ds: Dataset, text: string, date: string | undefined, today: string) {
+  return envelope(ds, { result: checkDecree(ds, text, date, today) });
+}
+
+export type CitationFlag = "ok" | "invented" | "repealed" | "act-repealed" | "ks-voided" | "pending" | "absent" | "uncovered" | "no-act" | "ambiguous";
+
+/**
+ * validate_citations: flag citations in model output that lead nowhere (invented), to repealed,
+ * voided or not-yet-in-force law, or to acts we do not cover. Checked on one day (default: the
+ * dataset's as-of date); dates in the text are ignored.
+ */
+export function toolValidateCitations(ds: Dataset, text: string, date?: string) {
+  const d = day(ds, date);
+  const reading = readDecree(text, actNames(ds));
+  if (!reading) return envelope(ds, { date: d, citations: [], problems: 0 });
+  const r = checkReading(ds, { ...reading, dates: [] }, d, d);
+  if (r.type !== "decree") return envelope(ds, { date: d, citations: [], problems: 0, unread: reading.unread.map((u) => u.raw) });
+  const citations = r.links.map((l) => {
+    const res = l.result;
+    if (res.type === "verdict") {
+      const flag: CitationFlag = res.verdict === "dangling" ? "invented" : res.verdict;
+      return {
+        citation: res.label,
+        flag,
+        ...(res.kernel?.agrees ? { theorem: res.kernel.theorem } : {}),
+        ...(res.finding ? { finding: res.finding.id, tier: res.finding.tier } : {}),
+        ...(res.text ? { textOnDate: res.text.slice(0, 400) } : {}),
+        url: `${SITE_URL}${res.href}`,
+      };
+    }
+    const flag: CitationFlag = res.type === "uncovered" ? "uncovered" : res.type === "ambiguous" ? "ambiguous" : "no-act";
+    return { citation: l.citation.raw, flag, ...(l.citation.actText ? { act: l.citation.actText } : {}) };
+  });
+  return envelope(ds, {
+    date: d,
+    citations,
+    problems: citations.filter((c) => c.flag !== "ok" && c.flag !== "uncovered").length,
+    ...(r.unread.length ? { unread: r.unread.map((u) => u.raw) } : {}),
+    note: "'invented': no version of the act ever had this provision. 'uncovered': the act is outside the corpus, so nothing is claimed. Only existence and force on the date are checked, not whether the provision says what the text claims.",
+  });
 }

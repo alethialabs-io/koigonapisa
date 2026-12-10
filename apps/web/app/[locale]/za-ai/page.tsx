@@ -20,6 +20,11 @@ export default async function ForAI({ params }: { params: Promise<{ locale: stri
   const t = await getTranslations("pages.ai");
   const blocks = [
     { title: t("mcp"), text: t("mcpText"), code: MCP_CONFIG(SITE_URL) },
+    {
+      title: t("validate"),
+      text: t("validateText"),
+      code: JSON.stringify({ method: "tools/call", params: { name: "validate_citations", arguments: { text: "… съгласно чл. 78а от ГПК …", date: "2025-01-15" } } }, null, 2),
+    },
     { title: t("llms"), text: t("llmsText"), code: `${SITE_URL}/llms.txt\n${SITE_URL}/llms-full.txt` },
     { title: t("md"), text: t("mdText"), code: `${SITE_URL}/akt/zpp.md\n${SITE_URL}/akt/zpp/chl-9.md\n${SITE_URL}/nahodka/kdp-chl-14--r1.md` },
     { title: t("api"), text: t("apiText"), code: `${SITE_URL}/api/v1/index.json\n${SITE_URL}/api/v1/acts/{slug}.json\n${SITE_URL}/api/v1/findings/{id}.json\n${SITE_URL}/api/v1/graph.json\n${SITE_URL}/api/openapi.json` },

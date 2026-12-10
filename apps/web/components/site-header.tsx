@@ -19,7 +19,7 @@ export async function SiteHeader() {
   const t = await getTranslations("nav");
   const m = await getTranslations("meta");
   return (
-    <header className="sticky top-0 z-[var(--z-header)] border-b border-border bg-[color-mix(in_oklch,var(--background)_88%,transparent)] backdrop-blur-[8px]">
+    <header className="sticky top-0 print:hidden z-[var(--z-header)] border-b border-border bg-[color-mix(in_oklch,var(--background)_88%,transparent)] backdrop-blur-[8px]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:bg-background focus:px-3 focus:py-1">
         {t("skip")}
       </a>

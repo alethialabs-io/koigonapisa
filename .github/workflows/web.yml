@@ -4,9 +4,9 @@ name: web
 on:
   push:
     branches: [main]
-    paths: ["apps/**", "packages/**", "data/demo/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
+    paths: ["apps/**", "packages/**", "data/demo/**", "data/export/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
   pull_request:
-    paths: ["apps/**", "packages/**", "data/demo/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
+    paths: ["apps/**", "packages/**", "data/demo/**", "data/export/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
 permissions:
   contents: read
 jobs:

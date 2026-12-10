@@ -18,6 +18,12 @@ SPDX-FileCopyrightText = "2026 Alethia Labs"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
+path = ["apps/web/tests/fixtures/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Excerpts of anonymised court decisions of the Republic of Bulgaria (ЗАПСП чл. 4, т. 1); compilation 2026 Alethia Labs"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
 path = ["pipeline/tests/fixtures/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "Official texts of the Republic of Bulgaria (ЗАПСП чл. 4, т. 1); compilation 2026 Alethia Labs"

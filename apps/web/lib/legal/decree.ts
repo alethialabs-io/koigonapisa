@@ -44,6 +44,8 @@ export interface FoundDate {
   kind: DateKind;
   /** The text around it, for the reader to confirm. */
   context: string;
+  /** Named as the violation's own date („в нарушение от …“), not only near the facts. */
+  strong?: boolean;
 }
 
 export interface LaterVerdict {
@@ -82,11 +84,22 @@ export type DecreeResult = { type: "empty" } | { type: "bad-date"; date: string 
 
 /** Collapse whitespace and unify the dashes and quotes decrees are typed with. */
 export function normaliseDecree(text: string): string {
-  return text
-    .replace(/ /g, " ")
-    .replace(/[‐‑‒–—]/g, "-")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    text
+      .replace(/ /g, " ")
+      .replace(/[‐‑‒–—]/g, "-")
+      .replace(/\s+/g, " ")
+      // Glued keywords: „чл. 100ал.1“, „ал.1т.1“ → „чл. 100 ал.1“, „ал.1 т.1“.
+      .replace(/(\d)(?=(?:ал|т|чл|б|пр|изр|предл)\.)/gu, "$1 ")
+      // A letter suffix typed after a space: „чл. 209 а ал.1“, „чл. 68 Г от“, „чл. 210 в ЗЗП“ → „чл. 209а“ …
+      // Lower-case „и“, „с“, „о“ are words, and „в“ is one unless an acronym follows.
+      .replace(/((?:чл\.|член)\s*\d+)\s([а-яА-Я])(?=\s*(?:,|ал(?:\.|\s)|т\.|от\s|във?\s|вр\.|[А-Я][А-Яа-я]*[А-Я]|$))/gu, (m, head: string, letter: string, at: number, all: string) => {
+        if (/^[исо]$/u.test(letter)) return m;
+        if (letter === "в" && !/^\s*[А-Я][А-Яа-я]*[А-Я]/u.test(all.slice(at + m.length))) return m;
+        return `${head}${letter.toLowerCase()}`;
+      })
+      .trim()
+  );
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -110,9 +123,41 @@ function actMatchers(acts: ActName[]): { slug: string; re: RegExp }[] {
 
 // An unknown act: an acronym with at least two capitals (ЗДвП, ЗАНН, НК), or a title phrase.
 const UNKNOWN_ACRONYM = /^([А-ЯЁ](?:[А-ЯЁа-яё]{0,5})?[А-ЯЁ][А-ЯЁа-яё]{0,3})(?![\p{L}\d])/u;
-const UNKNOWN_TITLE = /^[„"“]?((?:Закона?|Кодекса?|Наредба(?:та)?|Правилника?|Конституцията|Указа?|Решение(?:то)?)\s[^,.;:()"“”„]{1,160})/u;
-const SAME_ACT = /^(?:същия(?:т)?\s+(?:закон|кодекс|правилник)|същата\s+наредба)(?![\p{L}])/iu;
-const ACT_LEAD = /^\s*(?:от|на|по)\s+/iu;
+const TITLE_START = /^[„"“]?(?=(?:Закона?|Кодекса?|Наредба(?:та)?|Правилника?|Конституцията|Указа?|Решение(?:то)?|Тарифа(?:та)?)\s)/u;
+// One word of a title: dots only inside numbers and dates („Н-18/13.12.2006“), or „г.“ after a year.
+const TITLE_WORD = /\s*((?:[^\s,;:()"“”„.]|\.(?=\d))+)(\.?)/uy;
+// Words that end a title: the next clause has begun.
+const TITLE_STOP = /^(?:вр|във|като|когато|който|която|които|с|със|е|са|не|му|ѝ|им|се|бил|била|\[…\]|…|\/.*)$|^(?:извършен|глоба|санкци|налож|издаде|състав)/u;
+const TITLE_TAIL = /^(?:на|за|от|и|в|по|с|към)$/u;
+const SAME_ACT =
+  /^(?:(?:същия(?:т)?|посочения|цитирания|горепосочения)\s+(?:закон|кодекс|правилник)|(?:същата|посочената(?:\s+по[\s-]горе)?|цитираната|горепосочената)\s+наредба)(?![\p{L}])/iu;
+const ACT_LEAD = /^\s*,?\s*(?:от|на|по)\s+/iu;
+
+/** An act title not in the corpus, as written: up to the end of its noun phrase. */
+function readTitle(s: string): { text: string; len: number } | null {
+  const start = TITLE_START.exec(s);
+  if (!start) return null;
+  const words: { w: string; end: number }[] = [];
+  TITLE_WORD.lastIndex = start[0].length;
+  for (let m = TITLE_WORD.exec(s); m && words.length < 32; m = TITLE_WORD.exec(s)) {
+    const w = m[1]!;
+    if (words.length > 1 && TITLE_STOP.test(w)) break;
+    // „… и глоба“, „… и Заповед №“: a conjunction that starts something else.
+    if (words.length > 1 && w === "и") {
+      const next = /^\s*(\S+)/u.exec(s.slice(m.index + m[0].length))?.[1] ?? "";
+      // …or a verb („и наложил“).
+      if (/^[А-ЯA-Z]/u.test(next) || /^(?:глоба|наказание|санкция|имуществена|чл\.)/u.test(next) || /[иа]л[аои]?$/u.test(next)) break;
+    }
+    // A dot ends the title, except „г.“ after a year or a date („2006 г.“, „13.12.06г.“).
+    const keepsDot = m[2] === "." && (/\dг$/u.test(w) || (w === "г" && /\d$/u.test(words[words.length - 1]?.w ?? "")));
+    words.push({ w: keepsDot ? `${w}.` : w, end: m.index + m[0].length - (m[2] && !keepsDot ? 1 : 0) });
+    if (m[2] === "." && !keepsDot) break;
+  }
+  while (words.length > 1 && TITLE_TAIL.test(words[words.length - 1]!.w)) words.pop();
+  if (words.length < 2) return null;
+  const end = words[words.length - 1]!.end;
+  return { text: s.slice(start[0].length, end).trim(), len: end };
+}
 
 interface ActRef {
   act?: string;
@@ -133,21 +178,15 @@ function parseActRef(rest: string, matchers: { slug: string; re: RegExp }[]): Ac
   if (same && lead) return { same: true, actText: same[0], len: offset + same[0].length };
   const ac = UNKNOWN_ACRONYM.exec(s);
   if (ac) return { actText: ac[1], len: offset + ac[0].length };
-  if (lead) {
-    const t = UNKNOWN_TITLE.exec(s);
-    if (t) {
-      // Stop before a conjunction that starts the next clause, and keep at most 14 words.
-      const words = t[1]!.split(" ");
-      const stop = words.findIndex((w, i) => i > 1 && /^(?:вр\.|във|като|когато|който|която|с|със)$/u.test(w));
-      const kept = words.slice(0, Math.min(stop > 0 ? stop : words.length, 14)).join(" ").trim();
-      return { actText: kept, len: offset + (t[0].length - t[1]!.length) + kept.length };
-    }
-  }
+  const title = readTitle(s);
+  if (title) return { actText: title.text, len: offset + title.len };
   return null;
 }
 
 // Between two provisions of one chain: „и“, „или“, a comma, or „във връзка с“ / „вр.“.
-const LINK = /^(?:\s*,\s*|\s+(?:и|или)\s+|\s*,?\s*(?:във\s+връзка\s+с|във\s+вр\.?\s*(?:с\s+)?|вр\.?\s*(?:с\s+)?)\s*|\s+)/iu;
+const LINK = /^(?:\s*,?\s*(?:във\s+връзка\s+с|във\s+вр\.?\s*(?:с\s+)?|вр\.?\s*(?:с\s+)?)\s*|\s*,\s*|\s+(?:и|или)\s+|\s+)/iu;
+// Sentence and proposition qualifiers that refine a provision without naming a unit: skipped.
+const QUALIFIER = /^\s*,?\s*(?:изр\.?|изречение|пр\.?|предл\.?|предложение|пар\.?)\s*(?:\d+|първо|второ|трето|последно)(?![\p{L}\d])/iu;
 const RANGE = /^\s*(?:-|до)\s*/u;
 const ROOTS: SegmentType[] = ["art", "sec"];
 const MAX_RANGE = 30;
@@ -161,6 +200,11 @@ function readChain(t: string, pos: number): { paths: Seg[][]; end: number } | nu
   let end = pos + first.len;
   const emit = () => paths.push(cur.map((s) => ({ ...s })));
   for (;;) {
+    const qual = QUALIFIER.exec(t.slice(end));
+    if (qual) {
+      end += qual[0].length;
+      continue;
+    }
     const rest = t.slice(end);
     // A range: „т. 1 - 3“, „чл. 5 до 7“.
     const range = RANGE.exec(rest);
@@ -275,8 +319,14 @@ const NUM_DATE = /(?<!\d)(\d{1,2})\s?[./]\s?(\d{1,2})\s?[./]\s?(\d{4})(?!\d)/gu;
 const WORD_DATE = new RegExp(`(?<!\\d)(\\d{1,2})\\s+(${MONTHS.join("|")})\\s+(\\d{4})(?!\\d)`, "giu");
 const VIOLATION_CTX = /(?:извърш|наруш|на\s+дата|управлява|констатира|установ|около|час)/iu;
 const DECREE_CTX = /(?:постановление|\bнп\b)[^.]{0,40}$/iu;
-const RECORD_CTX = /(?:АУАН|акт\s+(?:за|№)|съставен|връчен|получен)[^.]{0,30}$/iu;
-const TIME_AFTER = /^\s*(?:г\.?)?\s*,?\s*(?:в|около|от)\s*\d{1,2}\s*[:.]\s*\d{2}/u;
+const RECORD_CTX = /(?:АУАН|акт\s+(?:за|№)|съставен|връчен|получен)[^.]{0,60}$/iu;
+const TIME_AFTER = /^\s*(?:г\.?)?\s*,?\s*(?:в|около|от)\s*\d{1,2}\s*[:.,]\s*\d{2}/u;
+// The date of an act (an ordinance, an order) rather than of an event: „Наредба № Н-18/13.12.2006“.
+const ACT_DATE_CTX = /(?:наредба|заповед|решение|закон|регламент|тарифа)[^.,;]{0,30}(?:\/|от)\s*$/iu;
+// „в нарушение от 24.07.2018“, „нарушението, извършено на …“: the violation itself.
+const STRONG_CTX = /(?:нарушение(?:то)?|извършено|извършил[аио]?|нарушил[аио]?)\s*,?\s*(?:извършено\s+)?(?:от|на)?\s*$/iu;
+// A record drawn up on that date: „На 18.10.2019 г. … съставил акт“.
+const RECORD_AFTER = /^[^.]{0,80}?(?:състав(?:ил|ила|ен|и)|АУАН|акт\s+за\s+установяване)/iu;
 
 function iso(d: number, m: number, y: number): string | undefined {
   const s = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -299,16 +349,29 @@ export function findDates(t: string): FoundDate[] {
   return hits.map((h) => {
     const before = t.slice(Math.max(0, h.at - 70), h.at);
     const after = t.slice(h.at + h.len, h.at + h.len + 30);
-    const kind: DateKind = DECREE_CTX.test(before) ? "decree" : RECORD_CTX.test(before) ? "other" : TIME_AFTER.test(after) || VIOLATION_CTX.test(before) ? "violation" : "other";
+    const longAfter = t.slice(h.at + h.len, h.at + h.len + 90);
+    const strong = STRONG_CTX.test(before);
+    const kind: DateKind = DECREE_CTX.test(before)
+      ? "decree"
+      : ACT_DATE_CTX.test(before) || RECORD_CTX.test(before)
+        ? "other"
+        : strong
+          ? "violation"
+          : RECORD_AFTER.test(longAfter)
+            ? "other"
+            : TIME_AFTER.test(after) || VIOLATION_CTX.test(before)
+              ? "violation"
+              : "other";
     const context = t.slice(Math.max(0, h.at - 50), Math.min(t.length, h.at + h.len + 25)).trim();
-    return { iso: h.iso, kind, context };
+    return { iso: h.iso, kind, context, ...(strong && kind === "violation" ? { strong: true } : {}) };
   });
 }
 
 /** The violation date: the first one so marked, else the earliest date before the decree date. */
 export function violationDate(dates: FoundDate[]): string | undefined {
   const decree = dates.find((d) => d.kind === "decree")?.iso;
-  const marked = dates.find((d) => d.kind === "violation" && (!decree || d.iso <= decree));
+  const ok = (d: FoundDate) => d.kind === "violation" && (!decree || d.iso <= decree);
+  const marked = dates.find((d) => ok(d) && d.strong) ?? dates.find(ok);
   if (marked) return marked.iso;
   const earlier = dates.filter((d) => d.kind !== "decree" && (!decree || d.iso <= decree)).map((d) => d.iso).sort();
   return earlier[0];

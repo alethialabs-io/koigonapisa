@@ -1,0 +1,336 @@
+{
+  "nodes": [
+    {
+      "id": "zpp/chl-2",
+      "act": "zpp",
+      "label": "чл. 2 от ЗПП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "zpp/par-1-dr",
+      "act": "zpp",
+      "label": "§ 1 от ДР на ЗПП",
+      "inDegree": 2,
+      "depth": 0
+    },
+    {
+      "id": "zpp/chl-3",
+      "act": "zpp",
+      "label": "чл. 3 от ЗПП",
+      "inDegree": 1,
+      "depth": 1
+    },
+    {
+      "id": "zpp/chl-5/al-1",
+      "act": "zpp",
+      "label": "чл. 5, ал. 1 от ЗПП",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "zpp/chl-9",
+      "act": "zpp",
+      "label": "чл. 9 от ЗПП",
+      "inDegree": 1,
+      "depth": 1
+    },
+    {
+      "id": "zpp/chl-7",
+      "act": "zpp",
+      "label": "чл. 7 от ЗПП",
+      "inDegree": 2,
+      "depth": 0
+    },
+    {
+      "id": "zpp/chl-15a",
+      "act": "zpp",
+      "label": "чл. 15а от ЗПП",
+      "inDegree": 1,
+      "depth": 1
+    },
+    {
+      "id": "zpp/chl-5",
+      "act": "zpp",
+      "label": "чл. 5 от ЗПП",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "kdp/chl-10",
+      "act": "kdp",
+      "label": "чл. 10 от КДП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "kdp/chl-14",
+      "act": "kdp",
+      "label": "чл. 14 от КДП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "zpp/chl-40",
+      "act": "zpp",
+      "label": "чл. 40 от ЗПП",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "kdp/chl-25",
+      "act": "kdp",
+      "label": "чл. 25 от КДП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "kdp/chl-21",
+      "act": "kdp",
+      "label": "чл. 21 от КДП",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "kdp/chl-27",
+      "act": "kdp",
+      "label": "чл. 27 от КДП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "kdp/chl-26/al-3",
+      "act": "kdp",
+      "label": "чл. 26, ал. 3 от КДП",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "kdp/chl-30",
+      "act": "kdp",
+      "label": "чл. 30 от КДП",
+      "inDegree": 0,
+      "depth": 2
+    },
+    {
+      "id": "kdp/chl-33",
+      "act": "kdp",
+      "label": "чл. 33 от КДП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "zvo/chl-2",
+      "act": "zvo",
+      "label": "чл. 2 от ЗВО",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "kdp/chl-40",
+      "act": "kdp",
+      "label": "чл. 40 от КДП",
+      "inDegree": 1,
+      "depth": 1
+    },
+    {
+      "id": "kdp/chl-41",
+      "act": "kdp",
+      "label": "чл. 41 от КДП",
+      "inDegree": 1,
+      "depth": 1
+    },
+    {
+      "id": "ppzpp/chl-1",
+      "act": "ppzpp",
+      "label": "чл. 1 от ППЗПП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "zpp/chl-12",
+      "act": "zpp",
+      "label": "чл. 12 от ЗПП",
+      "inDegree": 1,
+      "depth": 0
+    },
+    {
+      "id": "ppzpp/chl-2",
+      "act": "ppzpp",
+      "label": "чл. 2 от ППЗПП",
+      "inDegree": 0,
+      "depth": 2
+    },
+    {
+      "id": "ppzpp/chl-3",
+      "act": "ppzpp",
+      "label": "чл. 3 от ППЗПП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "ppzpp/chl-4",
+      "act": "ppzpp",
+      "label": "чл. 4 от ППЗПП",
+      "inDegree": 0,
+      "depth": 1
+    },
+    {
+      "id": "kdp/chl-22",
+      "act": "kdp",
+      "label": "чл. 22 от КДП",
+      "inDegree": 1,
+      "depth": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "zpp/chl-2",
+      "target": "zpp/par-1-dr",
+      "status": "ok",
+      "live": {
+        "from": "2019-02-11"
+      }
+    },
+    {
+      "source": "zpp/chl-3",
+      "target": "zpp/chl-5/al-1",
+      "status": "defect",
+      "finding": "zpp-chl-3--r1",
+      "live": {
+        "from": "2019-02-11"
+      }
+    },
+    {
+      "source": "zpp/chl-9",
+      "target": "zpp/chl-7",
+      "status": "defect",
+      "finding": "zpp-chl-9--r1",
+      "live": {
+        "from": "2019-02-11"
+      }
+    },
+    {
+      "source": "zpp/chl-15a",
+      "target": "zpp/chl-5",
+      "status": "ok",
+      "live": {
+        "from": "2027-01-01"
+      }
+    },
+    {
+      "source": "kdp/chl-10",
+      "target": "zpp/chl-7",
+      "status": "defect",
+      "finding": "kdp-chl-10--r1",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "kdp/chl-14",
+      "target": "zpp/chl-40",
+      "status": "defect",
+      "finding": "kdp-chl-14--r1",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "kdp/chl-25",
+      "target": "kdp/chl-21",
+      "status": "defect",
+      "finding": "kdp-chl-25--r1",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "kdp/chl-27",
+      "target": "kdp/chl-26/al-3",
+      "status": "defect",
+      "finding": "kdp-chl-27--r1",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "kdp/chl-30",
+      "target": "zpp/chl-3",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-06",
+        "to": "2026-03-16"
+      }
+    },
+    {
+      "source": "kdp/chl-30",
+      "target": "zpp/chl-15a",
+      "status": "defect",
+      "finding": "kdp-chl-30--r2",
+      "live": {
+        "from": "2026-03-16"
+      }
+    },
+    {
+      "source": "kdp/chl-33",
+      "target": "zvo/chl-2",
+      "status": "defect",
+      "finding": "kdp-chl-33--r1",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "kdp/chl-40",
+      "target": "kdp/chl-41",
+      "status": "signal",
+      "finding": "kdp-chl-40--r1",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "kdp/chl-41",
+      "target": "kdp/chl-40",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "source": "ppzpp/chl-1",
+      "target": "zpp/chl-12",
+      "status": "defect",
+      "finding": "ppzpp-chl-1--r1",
+      "live": {
+        "from": "2020-09-14"
+      }
+    },
+    {
+      "source": "ppzpp/chl-2",
+      "target": "zpp/chl-9",
+      "status": "ok",
+      "live": {
+        "from": "2020-09-14"
+      }
+    },
+    {
+      "source": "ppzpp/chl-3",
+      "target": "zpp/par-1-dr",
+      "status": "ok",
+      "live": {
+        "from": "2020-09-14"
+      }
+    },
+    {
+      "source": "ppzpp/chl-4",
+      "target": "kdp/chl-22",
+      "status": "signal",
+      "finding": "ppzpp-chl-4--r1",
+      "live": {
+        "from": "2020-09-14"
+      }
+    }
+  ]
+}

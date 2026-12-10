@@ -1,0 +1,122 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DayScope } from "@/components/day";
+import { Inspector } from "@/components/inspector";
+import { Container, JsonLd } from "@/components/marks";
+import { Scrubber } from "@/components/scrubber";
+import { Link } from "@/i18n/navigation";
+import { getAct, getActs, getIndex } from "@/lib/data";
+import { SITE_URL, localePath } from "@/lib/format";
+import { versionAt } from "@/lib/legal/timeline";
+import type { Lang } from "@/lib/trust";
+import { actTitle, findingsUnder, refsUnder, relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
+
+export function generateStaticParams() {
+  return getActs().flatMap((a) => a.units.map((u) => ({ slug: a.summary.slug, path: u.slug.split("/") })));
+}
+
+export const dynamicParams = false;
+
+type Params = Promise<{ locale: string; slug: string; path: string[] }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale, slug, path } = await params;
+  const act = getAct(slug);
+  const unitSlug = path.join("/");
+  const unit = act?.units.find((u) => u.slug === unitSlug);
+  if (!act || !unit) return {};
+  const lang = locale as Lang;
+  return {
+    title: `${unit.label} ${lang === "bg" ? "от" : "of"} ${act.summary.short}`,
+    description: versionAt(unit, getIndex().asOf)?.text?.slice(0, 180),
+    alternates: {
+      canonical: localePath(lang, `/akt/${slug}/${unitSlug}`),
+      types: { "text/markdown": localePath(lang, `/akt/${slug}/${unitSlug}.md`) },
+    },
+  };
+}
+
+export default async function ProvisionPage({ params }: { params: Params }) {
+  const { locale, slug, path } = await params;
+  setRequestLocale(locale);
+  const act = getAct(slug);
+  const unitSlug = path.join("/");
+  const units = act ? unitsUnder(act, unitSlug) : [];
+  const unit = units[0];
+  if (!act || !unit) notFound();
+  const lang = locale as Lang;
+  const index = getIndex();
+  const t = await getTranslations("inspector");
+  const ts = await getTranslations("scrubber");
+  const tr = await getTranslations("review");
+  const references = refsUnder(act, units);
+  const findings = findingsUnder(act, units);
+  const cited = [...references, ...findings];
+  const current = versionAt(unit, index.asOf);
+  const parent = unit.parent ? act.units.find((u) => u.slug === unit.parent) : undefined;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Legislation",
+    name: `${unit.label} ${act.summary.short}`,
+    legislationIdentifier: `${act.summary.short} ${unit.label}`,
+    legislationJurisdiction: { "@type": "AdministrativeArea", name: "BG" },
+    legislationDate: unit.versions[0]?.span.from,
+    legislationLegalForce: current?.status === "live" ? "https://schema.org/InForce" : current?.status === "pending" ? "https://schema.org/PartiallyInForce" : "https://schema.org/NotInForce",
+    legislationChanges: unit.versions.slice(1).map((v) => ({ "@type": "Legislation", legislationDate: v.span.from, name: v.cause.type })),
+    isPartOf: { "@type": "Legislation", name: act.summary.title, legislationIdentifier: act.summary.short, url: `${SITE_URL}${localePath(lang, `/akt/${slug}`)}` },
+    text: current?.text,
+    inLanguage: "bg",
+    url: `${SITE_URL}${localePath(lang, `/akt/${slug}/${unitSlug}`)}`,
+    ...(index.demo ? { description: "DEMO: fictional provision. Not Bulgarian law." } : {}),
+  };
+
+  return (
+    <DayScope asOf={index.asOf}>
+      <JsonLd data={jsonLd} />
+      <Container className="py-12">
+        <nav aria-label="breadcrumb" className="font-mono text-[11.5px] text-text-tertiary">
+          <Link href={`/akt/${slug}`} className="hover:text-text-primary">
+            {act.summary.short}
+          </Link>
+          {parent ? (
+            <>
+              {" / "}
+              <Link href={`/akt/${slug}/${parent.slug}`} className="hover:text-text-primary">
+                {parent.label}
+              </Link>
+            </>
+          ) : null}
+          {" / "}
+          <span aria-current="page">{unit.label}</span>
+        </nav>
+        <p className="vx-eyebrow mt-6">{t("eyebrow")}</p>
+        <h1 className="mt-2 text-[length:var(--text-display-sm)] leading-tight">
+          {unit.label} {lang === "bg" ? "от" : "of"} {act.summary.short}
+          {unit.heading ? <span className="text-text-tertiary"> · {unit.heading}</span> : null}
+        </h1>
+        <p className="mt-1 text-text-secondary">{actTitle(act, lang)}</p>
+        <p className="mt-4 flex flex-wrap gap-4 text-[13px] text-text-secondary">
+          <a className="mc-link" href={localePath(lang, `/akt/${slug}/${unitSlug}.md`)}>Markdown</a>
+          <Link className="mc-link" href={`/pregled?target=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{tr("action")}</Link>
+        </p>
+        <div className="mt-10">
+          <Inspector
+            lang={lang}
+            actSlug={slug}
+            units={units}
+            references={references}
+            findings={findings}
+            targets={targetsFor(cited)}
+            targetHref={targetHrefs(cited)}
+          />
+        </div>
+      </Container>
+      <Scrubber stops={stopsForActs(relatedActs(act))} lang={lang} labels={scrubberLabels(ts)} />
+    </DayScope>
+  );
+}

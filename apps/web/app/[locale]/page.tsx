@@ -1,0 +1,111 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Container, TierMark } from "@/components/marks";
+import { Link } from "@/i18n/navigation";
+import { getIndex, latestBreaks } from "@/lib/data";
+import { formatDate, formatDv } from "@/lib/format";
+import type { Lang } from "@/lib/trust";
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const lang = locale as Lang;
+  const t = await getTranslations("home");
+  const ta = await getTranslations("acts");
+  const tt = await getTranslations("tier");
+  const tk = await getTranslations("kind");
+  const index = getIndex();
+  const top = [...index.acts].sort((a, b) => a.health.score - b.health.score).slice(0, 5);
+  const breaks = latestBreaks(5);
+
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="ah-grid-bg" aria-hidden="true" />
+        <Container className="relative py-20 md:py-28">
+          <p className="vx-eyebrow">{t("eyebrow")}</p>
+          <h1 className="mt-5 max-w-4xl text-[length:var(--text-display-md)] leading-[1.05] md:text-[length:var(--text-display-lg)]">
+            <span className="tabular">{t("figure", { count: index.totals.proven })}</span>{" "}
+            <span className="text-text-tertiary">{t("figureActs", { count: index.totals.acts })}</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
+          <p className="mt-4 font-mono text-[12px] tabular text-text-tertiary">
+            {t("secondary", {
+              probable: index.totals.probable,
+              signal: index.totals.signal,
+              references: index.totals.references,
+              date: formatDate(index.asOf, lang),
+            })}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/aktove" className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+              {t("ctaActs")}
+            </Link>
+            <Link href="/metodologia" className="vx-clamp inline-flex h-10 items-center border border-input px-5 text-[14px] font-medium hover:bg-surface-muted">
+              {t("ctaMethod")}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <Container className="grid gap-14 py-16 lg:grid-cols-[3fr_2fr]">
+        <section aria-labelledby="lb-h">
+          <div className="flex items-baseline justify-between">
+            <h2 id="lb-h" className="text-xl tracking-tight">{t("leaderboard")}</h2>
+            <Link href="/aktove" className="mc-link text-[13px] text-text-secondary">{t("leaderboardAll")}</Link>
+          </div>
+          <table className="mt-4 w-full text-[14px]">
+            <thead>
+              <tr className="border-b border-border text-left">
+                <th scope="col" className="vx-eyebrow py-2 font-medium">{ta("act")}</th>
+                <th scope="col" className="vx-eyebrow py-2 text-right font-medium" title={ta("healthLabel")}>{ta("health")}</th>
+                <th scope="col" className="vx-eyebrow py-2 text-right font-medium">{tt("proven")}</th>
+                <th scope="col" className="vx-eyebrow py-2 text-right font-medium">{tt("probable")}</th>
+                <th scope="col" className="vx-eyebrow py-2 text-right font-medium">{tt("signal")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {top.map((a) => (
+                <tr key={a.slug} className="border-b border-border-faint">
+                  <td className="py-2.5">
+                    <Link href={`/akt/${a.slug}`} className="hover:underline">
+                      <span className="font-medium">{a.short}</span>{" "}
+                      <span className="text-text-secondary">{lang === "en" ? (a.titleEn ?? a.title) : a.title}</span>
+                    </Link>
+                  </td>
+                  <td className="py-2.5 text-right font-mono tabular">{a.health.score}</td>
+                  <td className="py-2.5 text-right font-mono tabular">{a.health.findings.proven}</td>
+                  <td className="py-2.5 text-right font-mono tabular">{a.health.findings.probable}</td>
+                  <td className="py-2.5 text-right font-mono tabular">{a.health.findings.signal}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section aria-labelledby="lt-h">
+          <h2 id="lt-h" className="text-xl tracking-tight">{t("latest")}</h2>
+          <p className="vx-eyebrow mt-1">{t("latestBy")}</p>
+          <ol className="mt-4 space-y-4">
+            {breaks.map((f) => (
+              <li key={f.id} className="border-l border-border pl-4">
+                <p className="font-mono text-[11.5px] tabular text-text-tertiary">
+                  {f.brokenSince?.cause?.dv ? formatDv(f.brokenSince.cause.dv, lang) : ""} · {formatDate(f.brokenSince!.date, lang)}
+                </p>
+                <Link href={`/nahodka/${f.id}`} className="mt-1 block text-[14px] hover:underline">
+                  {f.src.label} → {f.tgt.label}
+                </Link>
+                <div className="mt-1 flex flex-wrap items-center gap-3">
+                  <TierMark tier={f.tier} label={tt(f.tier)} />
+                  <span className="text-[12.5px] text-text-secondary">{tk(f.kind)}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </Container>
+    </>
+  );
+}

@@ -1,0 +1,152 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ActFindings, ActTree, TimelineStrip } from "@/components/act-client";
+import { DayScope } from "@/components/day";
+import { Container, JsonLd, TierMark } from "@/components/marks";
+import { Scrubber } from "@/components/scrubber";
+import { Link } from "@/i18n/navigation";
+import { getAct, getActs, getIndex } from "@/lib/data";
+import { SITE_URL, formatDv, localePath } from "@/lib/format";
+import type { Lang } from "@/lib/trust";
+import { actTitle, relatedActs, scrubberLabels, stopsForActs, targetsFor } from "@/lib/view";
+
+export function generateStaticParams() {
+  return getActs().map((a) => ({ slug: a.summary.slug }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const act = getAct(slug);
+  if (!act) return {};
+  const lang = locale as Lang;
+  return {
+    title: `${actTitle(act, lang)} (${act.summary.short})`,
+    alternates: {
+      canonical: localePath(lang, `/akt/${slug}`),
+      types: { "text/markdown": localePath(lang, `/akt/${slug}.md`), "application/json": `/api/v1/acts/${slug}.json` },
+    },
+  };
+}
+
+export default async function ActPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const act = getAct(slug);
+  if (!act) notFound();
+  const lang = locale as Lang;
+  const t = await getTranslations("act");
+  const tt = await getTranslations("tier");
+  const tkind = await getTranslations("actKind");
+  const ts = await getTranslations("scrubber");
+  const tr = await getTranslations("review");
+  const index = getIndex();
+  const s = act.summary;
+  const h = s.health;
+  const targets = targetsFor([...act.references, ...act.findings]);
+  const stops = stopsForActs(relatedActs(act));
+  const statusLabel = s.status === "repealed" ? t("repealed") : s.status === "pending" ? t("pendingAct") : t("inForce");
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Legislation",
+    name: s.title,
+    alternateName: [s.short, s.titleEn].filter(Boolean),
+    legislationIdentifier: s.short,
+    legislationType: tkind(s.kind),
+    legislationJurisdiction: { "@type": "AdministrativeArea", name: "BG" },
+    legislationDate: s.promulgated?.date,
+    dateModified: s.lastAmended.date,
+    legislationLegalForce: s.status === "repealed" ? "https://schema.org/NotInForce" : "https://schema.org/InForce",
+    legislationChanges: act.timeline.slice(1).map((e) => ({
+      "@type": "Legislation",
+      name: `${formatDv(e.dv, "bg")}: ${e.change}`,
+      legislationDate: e.dv.date,
+    })),
+    inLanguage: "bg",
+    url: `${SITE_URL}${localePath(lang, `/akt/${slug}`)}`,
+    isAccessibleForFree: true,
+    ...(index.demo ? { description: "DEMO: fictional act. Not Bulgarian law." } : {}),
+  };
+
+  return (
+    <DayScope asOf={index.asOf}>
+      <JsonLd data={jsonLd} />
+      <Container className="py-12">
+        <p className="vx-eyebrow">
+          {tkind(s.kind)} · {s.short}
+        </p>
+        <h1 className="mt-2 max-w-4xl text-[length:var(--text-display-sm)] leading-tight">{actTitle(act, lang)}</h1>
+        {lang === "en" ? <p className="mt-1 text-text-secondary">{s.title}</p> : null}
+        <dl className="mt-6 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-3 text-[13px] sm:grid-cols-4">
+          <div>
+            <dt className="vx-eyebrow">{t("status")}</dt>
+            <dd className="mt-1">{statusLabel}</dd>
+          </div>
+          {s.promulgated ? (
+            <div>
+              <dt className="vx-eyebrow">{t("promulgated")}</dt>
+              <dd className="mt-1 font-mono tabular">{formatDv(s.promulgated, lang)}</dd>
+            </div>
+          ) : null}
+          <div>
+            <dt className="vx-eyebrow">{t("lastAmended")}</dt>
+            <dd className="mt-1 font-mono tabular">{formatDv(s.lastAmended, lang)}</dd>
+          </div>
+          <div>
+            <dt className="vx-eyebrow">{t("consolidation")}</dt>
+            <dd className="mt-1">{s.consolidation}</dd>
+          </div>
+        </dl>
+        <p className="mt-5 flex flex-wrap gap-4 text-[13px] text-text-secondary">
+          <a className="mc-link" href={`/api/v1/acts/${slug}.json`}>{t("json")}</a>
+          <a className="mc-link" href={localePath(lang, `/akt/${slug}.md`)}>Markdown</a>
+          <Link className="mc-link" href={`/pregled?target=${slug}`}>{tr("action")}</Link>
+        </p>
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <section aria-labelledby="structure-h">
+            <h2 id="structure-h" className="text-xl tracking-tight">{t("structure")}</h2>
+            <div className="mt-3">
+              <ActTree act={act} targets={targets} />
+            </div>
+          </section>
+          <div className="space-y-12">
+            <section aria-labelledby="health-h" className="mc-panel p-6">
+              <h2 id="health-h" className="vx-eyebrow">{t("health")}</h2>
+              <p className="mt-3 flex items-baseline gap-2">
+                <span className="font-mono text-[44px] font-medium leading-none tabular">{h.score}</span>
+                <span className="text-text-tertiary">{t("score")}</span>
+              </p>
+              <p className="mt-2 text-[13px] text-text-secondary">{t("references", { count: h.references })}</p>
+              <ul className="mt-4 space-y-2">
+                {(["proven", "probable", "signal"] as const).map((tier) => (
+                  <li key={tier} className="flex items-center justify-between">
+                    <TierMark tier={tier} label={tt(tier)} />
+                    <span className="font-mono tabular">{h.findings[tier]}</span>
+                  </li>
+                ))}
+              </ul>
+              {h.labyrinth ? (
+                <p className="mt-4 font-mono text-[11.5px] text-text-tertiary">
+                  {t("labyrinth", { median: h.labyrinth.median ?? 0, p90: h.labyrinth.p90 ?? 0, max: h.labyrinth.maxDepth ?? 0 })}
+                </p>
+              ) : null}
+            </section>
+            <ActFindings act={act} targets={targets} lang={lang} />
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <TimelineStrip act={act} lang={lang} />
+        </div>
+      </Container>
+      <Scrubber stops={stops} lang={lang} labels={scrubberLabels(ts)} />
+    </DayScope>
+  );
+}

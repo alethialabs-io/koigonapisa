@@ -1,0 +1,86 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/**
+ * The trust boundary (BLUEPRINT §2.6), in both languages, carried with every finding: on the
+ * page, in Markdown twins, in the JSON API notes and in every MCP tool result.
+ */
+
+import type { DefectKind, Finding, Tier } from "@murtvi/schema";
+
+export type Lang = "bg" | "en";
+
+/** The verdict word the rule returns for each defect kind, as quoted in the trust boundary. */
+export const VERDICT: Record<DefectKind, Record<Lang, string>> = {
+  dangling: { bg: "несъществуваща цел", en: "nonexistent target" },
+  absent: { bg: "липсваща цел", en: "absent target" },
+  repealed: { bg: "отменен", en: "repealed" },
+  "act-repealed": { bg: "отменен акт", en: "act repealed" },
+  pending: { bg: "още не е в сила", en: "not yet in force" },
+  "ks-voided": { bg: "обявен за противоконституционен", en: "declared unconstitutional" },
+  "ks-partial": { bg: "частично обявен за противоконституционен", en: "partly declared unconstitutional" },
+  misdirected: { bg: "пренасочен", en: "misdirected" },
+  "orphan-delegation": { bg: "делегация без основание", en: "orphaned delegation" },
+  "expired-deadline": { bg: "изтекъл срок", en: "expired deadline" },
+  cycle: { bg: "цикъл", en: "cycle" },
+};
+
+export const TIER_LABEL: Record<Tier, Record<Lang, string>> = {
+  proven: { bg: "Доказано", en: "Proven" },
+  probable: { bg: "Вероятно", en: "Probable" },
+  signal: { bg: "Сигнал", en: "Signal" },
+};
+
+export const TIER_DEFINITION: Record<Tier, Record<Lang, string>> = {
+  proven: {
+    bg: "Проверено от ядрото на Lean; всеки входен факт е закотвен в официален текст от ДВ или КС; класът находки има измерена точност ≥ 98% при независим човешки преглед.",
+    en: "Kernel-checked in Lean; every input fact is anchored to an official ДВ or Constitutional Court text; the finding's class has measured precision ≥ 98% in independent human review.",
+  },
+  probable: {
+    bg: "Проверено от ядрото на Lean, но поне един факт е изведен от нашата консолидация, а не прочетен дословно, или точността на класа е под прага.",
+    en: "Kernel-checked in Lean, but at least one fact is derived from our consolidation rather than read verbatim, or the class precision is below the threshold.",
+  },
+  signal: {
+    bg: "Само евристика, не е проверено в Lean: неявни препратки, вероятно пренасочен текст, предполагаеми цикли без сертификат.",
+    en: "Heuristic only, not checked in Lean: implicit references, likely misdirected text, suspected cycles awaiting a certificate.",
+  },
+};
+
+export interface TrustBoundary {
+  proves: string;
+  doesNotProve: string;
+}
+
+/**
+ * The exact §2.6 wording with the finding's verdict filled in. Signal-tier findings have no
+ * Lean proof, and say so instead.
+ */
+export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang): TrustBoundary {
+  const v = VERDICT[kind][lang];
+  if (tier === "signal") {
+    return lang === "bg"
+      ? {
+          proves: "Lean доказва: нищо. Това е сигнал от евристика, без доказателство.",
+          doesNotProve: "Lean не доказва: че препратката е дефектна. Проверете източниците (линк към ДВ) преди да разчитате на този сигнал.",
+        }
+      : {
+          proves: "Lean proves: nothing. This is a heuristic signal with no proof.",
+          doesNotProve: "Lean does not prove: that the reference is defective. Check the sources (link to ДВ) before relying on this signal.",
+        };
+  }
+  return lang === "bg"
+    ? {
+        proves: `Lean доказва: при тези факти правилото дава „${v}“.`,
+        doesNotProve: "Lean не доказва: че фактите са прочетени вярно. Тях проверяват източниците (линк към ДВ) и човешкият преглед (κ = …).",
+      }
+    : {
+        proves: `Lean proves: given these facts, the rule returns "${v}".`,
+        doesNotProve: "Lean does not prove: that the facts were read correctly. That is checked against the sources (link to ДВ) and by human review (κ = …).",
+      };
+}
+
+/** The boundary as one sentence pair, for plain-text and tool outputs. */
+export function trustSentence(f: Pick<Finding, "kind" | "tier">, lang: Lang): string {
+  const t = trustBoundary(f.kind, f.tier, lang);
+  return `${t.proves} ${t.doesNotProve}`;
+}

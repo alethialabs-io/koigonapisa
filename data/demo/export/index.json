@@ -1,0 +1,146 @@
+{
+  "generatedAt": "2026-12-01T06:00:00Z",
+  "asOf": "2026-12-01",
+  "demo": true,
+  "acts": [
+    {
+      "slug": "zpp",
+      "kind": "zakon",
+      "title": "Закон за примерните препратки",
+      "titleEn": "Sample References Act",
+      "short": "ЗПП",
+      "promulgated": {
+        "year": 2019,
+        "number": 12,
+        "date": "2019-02-08"
+      },
+      "lastAmended": {
+        "year": 2025,
+        "number": 101,
+        "date": "2025-12-02"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 60,
+        "references": 4,
+        "findings": {
+          "proven": 1,
+          "probable": 1,
+          "signal": 0
+        },
+        "labyrinth": {
+          "median": 0,
+          "p90": 1,
+          "maxDepth": 1
+        }
+      }
+    },
+    {
+      "slug": "kdp",
+      "kind": "kodeks",
+      "title": "Кодекс за демонстрационните процедури",
+      "titleEn": "Demonstration Procedures Code",
+      "short": "КДП",
+      "promulgated": {
+        "year": 2020,
+        "number": 55,
+        "date": "2020-07-03"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 22,
+        "date": "2026-03-13"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 40,
+        "references": 9,
+        "findings": {
+          "proven": 4,
+          "probable": 2,
+          "signal": 1
+        },
+        "labyrinth": {
+          "median": 1,
+          "p90": 1,
+          "maxDepth": 2
+        }
+      }
+    },
+    {
+      "slug": "ppzpp",
+      "kind": "pravilnik",
+      "title": "Правилник за прилагане на Закона за примерните препратки",
+      "titleEn": "Regulation implementing the Sample References Act",
+      "short": "ППЗПП",
+      "promulgated": {
+        "year": 2020,
+        "number": 71,
+        "date": "2020-09-11"
+      },
+      "lastAmended": {
+        "year": 2020,
+        "number": 71,
+        "date": "2020-09-11"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 80,
+        "references": 4,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
+          "signal": 1
+        },
+        "labyrinth": {
+          "median": 1,
+          "p90": 2,
+          "maxDepth": 2
+        }
+      }
+    },
+    {
+      "slug": "zvo",
+      "kind": "zakon",
+      "title": "Закон за временните образци",
+      "titleEn": "Temporary Templates Act",
+      "short": "ЗВО",
+      "promulgated": {
+        "year": 2015,
+        "number": 5,
+        "date": "2015-01-16"
+      },
+      "lastAmended": {
+        "year": 2024,
+        "number": 40,
+        "date": "2024-05-10"
+      },
+      "status": "repealed",
+      "consolidation": "complete",
+      "health": {
+        "score": 100,
+        "references": 0,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
+          "signal": 0
+        },
+        "labyrinth": {
+          "median": 0,
+          "p90": 0,
+          "maxDepth": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "acts": 4,
+    "references": 17,
+    "proven": 5,
+    "probable": 4,
+    "signal": 2
+  }
+}

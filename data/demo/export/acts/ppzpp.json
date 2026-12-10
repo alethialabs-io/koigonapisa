@@ -1,0 +1,478 @@
+{
+  "summary": {
+    "slug": "ppzpp",
+    "kind": "pravilnik",
+    "title": "Правилник за прилагане на Закона за примерните препратки",
+    "titleEn": "Regulation implementing the Sample References Act",
+    "short": "ППЗПП",
+    "promulgated": {
+      "year": 2020,
+      "number": 71,
+      "date": "2020-09-11"
+    },
+    "lastAmended": {
+      "year": 2020,
+      "number": 71,
+      "date": "2020-09-11"
+    },
+    "status": "in-force",
+    "consolidation": "complete",
+    "health": {
+      "score": 80.0,
+      "references": 4,
+      "findings": {
+        "proven": 0,
+        "probable": 1,
+        "signal": 1
+      },
+      "labyrinth": {
+        "median": 1.0,
+        "p90": 2.0,
+        "maxDepth": 2
+      }
+    }
+  },
+  "timeline": [
+    {
+      "dv": {
+        "year": 2020,
+        "number": 71,
+        "date": "2020-09-11"
+      },
+      "change": "Обнародван",
+      "units": [
+        "chl-1",
+        "chl-2",
+        "chl-3",
+        "chl-4"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "slug": "chl-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 1",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-09-14"
+          },
+          "published": "2020-09-11",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 71,
+              "date": "2020-09-11"
+            }
+          },
+          "text": "С този правилник се уреждат условията по чл. 12 от Закона за примерните препратки.",
+          "textSha256": "1c3ae445224f17f7ddf55ebb1dceec747e3aad8f55d1446069192495b7477035",
+          "consolidation": "derived",
+          "lineage": 33
+        }
+      ]
+    },
+    {
+      "slug": "chl-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-09-14"
+          },
+          "published": "2020-09-11",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 71,
+              "date": "2020-09-11"
+            }
+          },
+          "text": "Удълженият срок по чл. 9 от закона се отбелязва в регистъра.",
+          "textSha256": "92a5b49af1b15f3036874df58d4286bf1fcb0759956f1a01976ffd5e34639333",
+          "consolidation": "derived",
+          "lineage": 34
+        }
+      ]
+    },
+    {
+      "slug": "chl-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 3",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-09-14"
+          },
+          "published": "2020-09-11",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 71,
+              "date": "2020-09-11"
+            }
+          },
+          "text": "Препратките се описват по смисъла на § 1 от допълнителната разпоредба на закона.",
+          "textSha256": "2b4d47ce3d91fc0d78b8f5e59f9d3773efa063a8a8f4d746a73ce735dd32b6ec",
+          "consolidation": "derived",
+          "lineage": 35
+        }
+      ]
+    },
+    {
+      "slug": "chl-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 4",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-09-14"
+          },
+          "published": "2020-09-11",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 71,
+              "date": "2020-09-11"
+            }
+          },
+          "text": "Документите по чл. 22 от Кодекса за демонстрационните процедури се подават и в електронна форма чрез регистъра.",
+          "textSha256": "4e945206dc9e69532afd9f0d99d94d5f774910d09b978c5a1daae48f4177bd99",
+          "consolidation": "derived",
+          "lineage": 36
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-ppzpp-1",
+      "src": {
+        "act": "ppzpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 1 от ППЗПП",
+        "slug": "chl-1"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 12 от ЗПП",
+        "slug": "chl-12"
+      },
+      "kind": "delegation",
+      "quote": "чл. 12 от Закона за примерните препратки",
+      "start": 41,
+      "end": 81,
+      "live": {
+        "from": "2020-09-14"
+      },
+      "intended": 11
+    },
+    {
+      "id": "r-ppzpp-2",
+      "src": {
+        "act": "ppzpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 2 от ППЗПП",
+        "slug": "chl-2"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 9 от ЗПП",
+        "slug": "chl-9"
+      },
+      "kind": "explicit",
+      "quote": "чл. 9 от закона",
+      "start": 19,
+      "end": 34,
+      "live": {
+        "from": "2020-09-14"
+      },
+      "intended": 10
+    },
+    {
+      "id": "r-ppzpp-3",
+      "src": {
+        "act": "ppzpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 3 от ППЗПП",
+        "slug": "chl-3"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          }
+        ],
+        "label": "§ 1 от ДР на ЗПП",
+        "slug": "par-1-dr"
+      },
+      "kind": "definition",
+      "quote": "§ 1 от допълнителната разпоредба на закона",
+      "start": 37,
+      "end": 79,
+      "live": {
+        "from": "2020-09-14"
+      },
+      "intended": 13
+    },
+    {
+      "id": "r-ppzpp-4",
+      "src": {
+        "act": "ppzpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 4 от ППЗПП",
+        "slug": "chl-4"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22 от КДП",
+        "slug": "chl-22"
+      },
+      "kind": "explicit",
+      "quote": "чл. 22 от Кодекса за демонстрационните процедури",
+      "start": 15,
+      "end": 63,
+      "live": {
+        "from": "2020-09-14"
+      },
+      "intended": 20
+    }
+  ],
+  "findings": [
+    {
+      "id": "ppzpp-chl-1--r1",
+      "act": "ppzpp",
+      "reference": "r-ppzpp-1",
+      "src": {
+        "act": "ppzpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 1 от ППЗПП",
+        "slug": "chl-1"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 12 от ЗПП",
+        "slug": "chl-12"
+      },
+      "kind": "repealed",
+      "tier": "probable",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2023-08-07",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2023,
+            "number": 64,
+            "date": "2023-08-04"
+          },
+          "by": {
+            "act": "zid-zpp-2023-64",
+            "path": [
+              {
+                "t": "sec",
+                "n": 5,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 5 от ЗИД на ЗПП (ДВ, бр. 64 от 2023 г.)",
+            "slug": "par-5-pzr"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-64-2023",
+          "quote": "§ 5. Член 12 се отменя.",
+          "fact": "чл. 12 ЗПП (основание за правилника) отменен, ДВ бр. 64/2023"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Ppzpp",
+        "theorem": "Corpus.Ppzpp.f_ppzpp_chl_1__r1",
+        "statement": "check corpus r_ppzpp_chl_1__r1 (ymd 2026 12 1) = .defect .repealed\nfirstBreak corpus r_ppzpp_chl_1__r1 = some (ymd 2023 8 7)",
+        "source": "/-- чл. 1 от ППЗПП → чл. 12 от ЗПП -/\ndef r_ppzpp_chl_1__r1 : Reference :=\n  ⟨⟨2, [.art 1 0 0]⟩, ⟨3, [.art 12 0 0]⟩, .delegation, ⟨(ymd 2020 9 14), none⟩, some 11⟩\ntheorem f_ppzpp_chl_1__r1 : check corpus r_ppzpp_chl_1__r1 (ymd 2026 12 1) = .defect .repealed := by decide\ntheorem f_ppzpp_chl_1__r1_orphan : classify r_ppzpp_chl_1__r1 .repealed = .orphanDelegation .repealed := by decide\ntheorem f_ppzpp_chl_1__r1_blame : firstBreak corpus r_ppzpp_chl_1__r1 = some (ymd 2023 8 7) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 1 ППЗПП препраща към чл. 12 ЗПП, основанието за издаване на правилника. Тази разпоредба е отменена от ДВ, бр. 64 от 2023 г. Препратката не води до действаща разпоредба, а правилникът остава без изрично законово основание. Вероятно: редакцията е изведена от нашата консолидация.",
+        "en": "Art. 1 PPZPP refers to Art. 12 ZPP, the statutory basis for the regulation. That provision was repealed by State Gazette No. 64/2023. The reference leads to no provision in force and the regulation is left without an explicit statutory basis. Probable: the text comes from our own consolidation."
+      }
+    },
+    {
+      "id": "ppzpp-chl-4--r1",
+      "act": "ppzpp",
+      "reference": "r-ppzpp-4",
+      "src": {
+        "act": "ppzpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 4 от ППЗПП",
+        "slug": "chl-4"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22 от КДП",
+        "slug": "chl-22"
+      },
+      "kind": "ks-partial",
+      "tier": "signal",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2024-02-02",
+        "cause": {
+          "type": "ks-voided",
+          "dv": {
+            "year": 2024,
+            "number": 9,
+            "date": "2024-01-30"
+          },
+          "ruling": "Решение № 3 от 18.01.2024 г. по к.д. № 7/2023 г. (измислено) — думите „и в електронна форма“"
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-9-2024",
+          "quote": "думите „и в електронна форма“",
+          "fact": "думите „и в електронна форма“ в чл. 22 КДП обявени за противоконституционни"
+        }
+      ],
+      "explanation": {
+        "bg": "Чл. 4 ППЗПП урежда подаване „в електронна форма“ на документите по чл. 22 КДП. Точно тези думи от чл. 22 са обявени за противоконституционни. Чл. 22 действа, затова това е сигнал: съвпадението на думите е открито евристично.",
+        "en": "Art. 4 PPZPP governs filing “in electronic form” of the documents under Art. 22 KDP. Exactly those words of Art. 22 were declared unconstitutional. Art. 22 itself is in force, so this is a signal: the overlap of wording was found heuristically."
+      }
+    }
+  ]
+}

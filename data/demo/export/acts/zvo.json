@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "slug": "zvo",
+    "kind": "zakon",
+    "title": "Закон за временните образци",
+    "titleEn": "Temporary Templates Act",
+    "short": "ЗВО",
+    "promulgated": {
+      "year": 2015,
+      "number": 5,
+      "date": "2015-01-16"
+    },
+    "lastAmended": {
+      "year": 2024,
+      "number": 40,
+      "date": "2024-05-10"
+    },
+    "status": "repealed",
+    "consolidation": "complete",
+    "health": {
+      "score": 100.0,
+      "references": 0,
+      "findings": {
+        "proven": 0,
+        "probable": 0,
+        "signal": 0
+      },
+      "labyrinth": {
+        "median": 0.0,
+        "p90": 0.0,
+        "maxDepth": 0
+      }
+    }
+  },
+  "timeline": [
+    {
+      "dv": {
+        "year": 2015,
+        "number": 5,
+        "date": "2015-01-16"
+      },
+      "change": "Обнародван",
+      "units": [
+        "chl-1",
+        "chl-2"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2024,
+        "number": 40,
+        "date": "2024-05-10"
+      },
+      "change": "Отменен изцяло с § 3 ПЗР на КДП",
+      "units": [
+        "chl-1",
+        "chl-2"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "slug": "chl-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 1",
+      "versions": [
+        {
+          "span": {
+            "from": "2015-01-19",
+            "to": "2024-05-13"
+          },
+          "published": "2015-01-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2015,
+              "number": 5,
+              "date": "2015-01-16"
+            }
+          },
+          "text": "Този закон въвежда временни образци за демонстрационни документи.",
+          "textSha256": "4d4d7a7f4f73949a260e855ca84e774d275d80df512a9fc75e2c4a781da95754",
+          "consolidation": "derived",
+          "lineage": 37
+        },
+        {
+          "span": {
+            "from": "2024-05-13"
+          },
+          "published": "2024-05-10",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2024,
+              "number": 40,
+              "date": "2024-05-10"
+            },
+            "by": {
+              "act": "kdp",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 3,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 3 от ПЗР на КДП",
+              "slug": "par-3-pzr"
+            }
+          },
+          "text": "(Отм. – ДВ, бр. 40 от 2024 г.)",
+          "textSha256": "8dbc369645548650a60e0e31cc7c3aa32fa0fa4b342e1364b13b3ea31d36c898",
+          "consolidation": "derived",
+          "lineage": 37
+        }
+      ]
+    },
+    {
+      "slug": "chl-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 2",
+      "versions": [
+        {
+          "span": {
+            "from": "2015-01-19",
+            "to": "2024-05-13"
+          },
+          "published": "2015-01-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2015,
+              "number": 5,
+              "date": "2015-01-16"
+            }
+          },
+          "text": "Образците се утвърждават със заповед и се публикуват в регистъра.",
+          "textSha256": "68b75d66466870f29fed511a885356513f355af8da291cfd30b7a63d835ceacb",
+          "consolidation": "derived",
+          "lineage": 38
+        },
+        {
+          "span": {
+            "from": "2024-05-13"
+          },
+          "published": "2024-05-10",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2024,
+              "number": 40,
+              "date": "2024-05-10"
+            },
+            "by": {
+              "act": "kdp",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 3,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 3 от ПЗР на КДП",
+              "slug": "par-3-pzr"
+            }
+          },
+          "text": "(Отм. – ДВ, бр. 40 от 2024 г.)",
+          "textSha256": "8dbc369645548650a60e0e31cc7c3aa32fa0fa4b342e1364b13b3ea31d36c898",
+          "consolidation": "derived",
+          "lineage": 38
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "findings": []
+}

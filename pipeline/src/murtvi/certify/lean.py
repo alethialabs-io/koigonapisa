@@ -191,6 +191,12 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             "",
         ]
         for f in a.findings:
+            if f.tier == "signal" or f.kind not in KIND_TO_LEAN:
+                # Signals are heuristics by definition (METHODOLOGY §4); kinds the kernel
+                # does not model yet (cycle, ks-partial, expired-deadline) stay signals.
+                if f.tier != "signal":
+                    em.mismatches.append(f"{f.id}: kind {f.kind} is not kernel-modelled")
+                continue
             r = refs.get(f.reference)
             if r is None:
                 em.mismatches.append(f"{f.id}: reference {f.reference} not found")

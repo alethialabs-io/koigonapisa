@@ -1,0 +1,175 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/**
+ * Structural paths of Bulgarian legal provisions: the segment model from the schema,
+ * the URL slug grammar (`chl-12a/al-3/t-2/b-v`) and the Bulgarian citation form
+ * (`чл. 12а, ал. 3, т. 2, б. „в“`). Pure and dependency-free so the demo-data
+ * generator can run it under plain Node type stripping.
+ */
+
+export type SegmentType = "part" | "division" | "chapter" | "section" | "art" | "para" | "item" | "letter" | "sec";
+export type Zone = "dr" | "pr" | "zr" | "pzr" | "pdr";
+
+export interface Seg {
+  t: SegmentType;
+  n: number;
+  s?: number;
+  zone?: Zone;
+  /** Superscript on a stacked suffix (чл. 143я¹ → s: 30, sup: 1). */
+  sup?: number;
+}
+
+/** The Bulgarian alphabet in order; index + 1 is the schema's suffix number (а = 1). */
+export const BG_ALPHABET = [
+  "а", "б", "в", "г", "д", "е", "ж", "з", "и", "й", "к", "л", "м", "н", "о", "п",
+  "р", "с", "т", "у", "ф", "х", "ц", "ч", "ш", "щ", "ъ", "ь", "ю", "я",
+] as const;
+
+/** Slug transliteration, one distinct Latin token per letter so slugs stay reversible. */
+const LATIN = [
+  "a", "b", "v", "g", "d", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p",
+  "r", "s", "t", "u", "f", "h", "ts", "ch", "sh", "sht", "aa", "yy", "yu", "ya",
+] as const;
+
+const SLUG_PREFIX: Record<SegmentType, string> = {
+  part: "chast",
+  division: "dyal",
+  chapter: "glava",
+  section: "razdel",
+  art: "chl",
+  para: "al",
+  item: "t",
+  letter: "b",
+  sec: "par",
+};
+
+const LABEL_PREFIX: Record<SegmentType, string> = {
+  part: "част",
+  division: "дял",
+  chapter: "глава",
+  section: "раздел",
+  art: "чл.",
+  para: "ал.",
+  item: "т.",
+  letter: "б.",
+  sec: "§",
+};
+
+export const ZONE_LABEL: Record<Zone, string> = {
+  dr: "ДР",
+  pr: "ПР",
+  zr: "ЗР",
+  pzr: "ПЗР",
+  pdr: "ПДР",
+};
+
+const ZONES: Zone[] = ["dr", "pr", "zr", "pzr", "pdr"];
+
+export function letterOf(index: number): string {
+  return BG_ALPHABET[index - 1] ?? "";
+}
+
+export function latinOf(index: number): string {
+  return LATIN[index - 1] ?? "";
+}
+
+/** Index (1-based) of a Bulgarian letter, 0 when it is not one. */
+export function indexOfLetter(letter: string): number {
+  return BG_ALPHABET.indexOf(letter.toLowerCase() as (typeof BG_ALPHABET)[number]) + 1;
+}
+
+function indexOfLatin(token: string): number {
+  return LATIN.indexOf(token as (typeof LATIN)[number]) + 1;
+}
+
+/** One segment as a slug step, e.g. `chl-12a`, `b-v`, `par-1-dr`. */
+export function segmentSlug(seg: Seg): string {
+  const prefix = SLUG_PREFIX[seg.t];
+  if (seg.t === "letter") return `${prefix}-${latinOf(seg.n)}`;
+  const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? `-${seg.sup}` : "") : "";
+  const base = `${prefix}-${seg.n}${suffix}`;
+  return seg.t === "sec" && seg.zone ? `${base}-${seg.zone}` : base;
+}
+
+export function pathSlug(path: Seg[]): string {
+  return path.map(segmentSlug).join("/");
+}
+
+const STEP_RE = /^([a-z]+)-(\d+)([a-z]*)(?:-(\d+))?(?:-([a-z]+))?$/;
+const LETTER_STEP_RE = /^b-([a-z]+)$/;
+
+/** Parse a slug back into segments. Returns null for anything that is not a valid path slug. */
+export function parsePathSlug(slug: string): Seg[] | null {
+  if (slug === "") return [];
+  const out: Seg[] = [];
+  for (const step of slug.split("/")) {
+    const letter = LETTER_STEP_RE.exec(step);
+    if (letter) {
+      const n = indexOfLatin(letter[1]!);
+      if (!n) return null;
+      out.push({ t: "letter", n });
+      continue;
+    }
+    const m = STEP_RE.exec(step);
+    if (!m) return null;
+    const type = (Object.keys(SLUG_PREFIX) as SegmentType[]).find((k) => SLUG_PREFIX[k] === m[1]);
+    if (!type || type === "letter") return null;
+    const seg: Seg = { t: type, n: Number(m[2]) };
+    if (m[3]) {
+      const s = indexOfLatin(m[3]);
+      if (!s) return null;
+      seg.s = s;
+    }
+    if (m[4]) {
+      // A superscript only ever sits on a letter suffix (чл. 143я¹); `-0` is not canonical.
+      if (!seg.s || Number(m[4]) === 0) return null;
+      seg.sup = Number(m[4]);
+    }
+    if (m[5]) {
+      if (type !== "sec" || !ZONES.includes(m[5] as Zone)) return null;
+      seg.zone = m[5] as Zone;
+    }
+    out.push(seg);
+  }
+  return out;
+}
+
+const SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+
+/** 12 → "¹²" */
+export function superscript(n: number): string {
+  return String(n).replace(/\d/g, (d) => SUPERSCRIPT_DIGITS[Number(d)]!);
+}
+
+/** One segment in Bulgarian citation form: `чл. 12а`, `б. „в“`, `§ 1`. */
+export function segmentLabel(seg: Seg): string {
+  if (seg.t === "letter") return `б. „${letterOf(seg.n)}“`;
+  const suffix = seg.s ? letterOf(seg.s) + (seg.sup ? superscript(seg.sup) : "") : "";
+  return `${LABEL_PREFIX[seg.t]} ${seg.n}${suffix}`;
+}
+
+/**
+ * The citation form of a path, optionally followed by the act's short name:
+ * `чл. 12а, ал. 3, т. 2, б. „в“ от ЗЗД`, `§ 1 от ДР на ЗПП`.
+ */
+export function pathLabel(path: Seg[], actShort?: string): string {
+  const parts = path.map(segmentLabel).join(", ");
+  const zone = path.find((s) => s.t === "sec")?.zone;
+  if (!actShort) return zone ? `${parts} от ${ZONE_LABEL[zone]}` : parts;
+  if (path.length === 0) return actShort;
+  return zone ? `${parts} от ${ZONE_LABEL[zone]} на ${actShort}` : `${parts} от ${actShort}`;
+}
+
+export function sameSegment(a: Seg, b: Seg): boolean {
+  return a.t === b.t && a.n === b.n && (a.s ?? 0) === (b.s ?? 0) && (a.sup ?? 0) === (b.sup ?? 0) && (a.zone ?? null) === (b.zone ?? null);
+}
+
+export function samePath(a: Seg[], b: Seg[]): boolean {
+  return a.length === b.length && a.every((s, i) => sameSegment(s, b[i]!));
+}
+
+/** True when `prefix` is an ancestor-or-self of `path`. */
+export function isPrefix(prefix: Seg[], path: Seg[]): boolean {
+  return prefix.length <= path.length && prefix.every((s, i) => sameSegment(s, path[i]!));
+}

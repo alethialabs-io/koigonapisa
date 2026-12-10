@@ -1,0 +1,36 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import createMiddleware from "next-intl/middleware";
+import { NextResponse, type NextRequest } from "next/server";
+import { markdownRewrite } from "./lib/md-route";
+import { routing } from "./i18n/routing";
+
+const intl = createMiddleware(routing);
+
+/**
+ * 1. Markdown twins: `/akt/zpp.md`, `/en/nahodka/{id}.md` … are rewritten to the `/md/{locale}/…`
+ *    route handler (a `.md` suffix would otherwise be swallowed by the `[slug]` page segment).
+ * 2. Everything else that is a page goes through next-intl (bg unprefixed, en under /en).
+ */
+export default function proxy(request: NextRequest) {
+  const target = markdownRewrite(request.nextUrl.pathname);
+  if (target) {
+    const url = request.nextUrl.clone();
+    url.pathname = target;
+    return NextResponse.rewrite(url);
+  }
+  if (isPassThrough(request.nextUrl.pathname)) return NextResponse.next();
+  return intl(request);
+}
+
+/** Non-page paths that reach the proxy: internal handlers, metadata files, any file with an extension. */
+function isPassThrough(pathname: string): boolean {
+  if (/^\/(md|llms)(\/|\.|-|$)/.test(pathname)) return true;
+  return /\.[a-z0-9]+$/i.test(pathname.split("/").pop() ?? "");
+}
+
+export const config = {
+  // Everything but API/MCP handlers and Next internals; the function sorts out the rest.
+  matcher: ["/((?!api|mcp|_next|_vercel).*)"],
+};

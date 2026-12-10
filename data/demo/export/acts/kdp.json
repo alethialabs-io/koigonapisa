@@ -1,0 +1,1821 @@
+{
+  "summary": {
+    "slug": "kdp",
+    "kind": "kodeks",
+    "title": "Кодекс за демонстрационните процедури",
+    "titleEn": "Demonstration Procedures Code",
+    "short": "КДП",
+    "promulgated": {
+      "year": 2020,
+      "number": 55,
+      "date": "2020-07-03"
+    },
+    "lastAmended": {
+      "year": 2026,
+      "number": 22,
+      "date": "2026-03-13"
+    },
+    "status": "in-force",
+    "consolidation": "complete",
+    "health": {
+      "score": 40.0,
+      "references": 9,
+      "findings": {
+        "proven": 4,
+        "probable": 2,
+        "signal": 1
+      },
+      "labyrinth": {
+        "median": 1.0,
+        "p90": 1.0,
+        "maxDepth": 2
+      }
+    }
+  },
+  "timeline": [
+    {
+      "dv": {
+        "year": 2020,
+        "number": 55,
+        "date": "2020-07-03"
+      },
+      "change": "Обнародван",
+      "units": [
+        "chl-1",
+        "chl-10",
+        "chl-14",
+        "chl-21",
+        "chl-22",
+        "chl-25",
+        "chl-30",
+        "chl-33",
+        "chl-40",
+        "chl-41"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2024,
+        "number": 9,
+        "date": "2024-01-30"
+      },
+      "change": "Решение на КС: чл. 21 и думи от чл. 22",
+      "units": [
+        "chl-21",
+        "chl-22"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2024,
+        "number": 40,
+        "date": "2024-05-10"
+      },
+      "change": "Нов § 3 ПЗР: отменя ЗВО",
+      "units": [
+        "par-3-pzr"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2026,
+        "number": 22,
+        "date": "2026-03-13"
+      },
+      "change": "Изменен чл. 30",
+      "by": {
+        "act": "zid-kdp-2026-22",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 1 от ЗИД на КДП (ДВ, бр. 22 от 2026 г.)",
+        "slug": "par-1-pzr"
+      },
+      "units": [
+        "chl-30"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "slug": "glava-1",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава 1",
+      "heading": "Общи правила",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 14
+        }
+      ]
+    },
+    {
+      "slug": "chl-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 1",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Този кодекс урежда демонстрационните процедури. Всички негови разпоредби са измислени.",
+          "textSha256": "be8240711ec2077aa58dac36eb11e212ddfd68e6be77d3ef91afa4412e9960a2",
+          "consolidation": "derived",
+          "lineage": 15
+        }
+      ]
+    },
+    {
+      "slug": "chl-10",
+      "path": [
+        {
+          "t": "art",
+          "n": 10,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 10",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "(1) Процедурата започва по искане на заинтересованото лице. (2) Когато се прилага чл. 7 от Закона за примерните препратки, процедурата се спира.",
+          "textSha256": "3dbfefb2b439f57e2ec75ab7f9d6a24e919203015f21d2b8a9c19a61612c1697",
+          "consolidation": "derived",
+          "lineage": 16
+        }
+      ]
+    },
+    {
+      "slug": "chl-14",
+      "path": [
+        {
+          "t": "art",
+          "n": 14,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 14",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Жалбата се подава в срока по чл. 40 от ЗПП.",
+          "textSha256": "a034b945adbde61410a6ed7b60b5b2609fd636f0b08e78422c9e606ee2b03455",
+          "consolidation": "derived",
+          "lineage": 17
+        }
+      ]
+    },
+    {
+      "slug": "glava-2",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава 2",
+      "heading": "Производство",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 18
+        }
+      ]
+    },
+    {
+      "slug": "chl-21",
+      "path": [
+        {
+          "t": "art",
+          "n": 21,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 21",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06",
+            "to": "2024-02-02"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Решението по процедурата не подлежи на обжалване.",
+          "textSha256": "18e11eabe5ee254e02c668f220ba29db4cc33ebe00edce7b8451b5240dae46ca",
+          "consolidation": "derived",
+          "lineage": 19
+        },
+        {
+          "span": {
+            "from": "2024-02-02"
+          },
+          "published": "2024-01-30",
+          "status": "voided",
+          "cause": {
+            "type": "ks-voided",
+            "dv": {
+              "year": 2024,
+              "number": 9,
+              "date": "2024-01-30"
+            },
+            "ruling": "Решение № 3 от 18.01.2024 г. по к.д. № 7/2023 г. (измислено)"
+          },
+          "text": "(Обявен за противоконституционен – ДВ, бр. 9 от 2024 г.)",
+          "textSha256": "9720e5c0c26f0e94914590f845cd9693146c962e87d4e3eb661fcaee46282e38",
+          "consolidation": "derived",
+          "lineage": 19
+        }
+      ]
+    },
+    {
+      "slug": "chl-22",
+      "path": [
+        {
+          "t": "art",
+          "n": 22,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 22",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06",
+            "to": "2024-02-02"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Документите се подават лично и в електронна форма в 7-дневен срок.",
+          "textSha256": "e418c50d63ea9bb743e72d7bfb66de612f8badb5b6f4e86e83751325582fa5bb",
+          "consolidation": "derived",
+          "lineage": 20
+        },
+        {
+          "span": {
+            "from": "2024-02-02"
+          },
+          "published": "2024-01-30",
+          "status": "live",
+          "cause": {
+            "type": "ks-voided",
+            "dv": {
+              "year": 2024,
+              "number": 9,
+              "date": "2024-01-30"
+            },
+            "ruling": "Решение № 3 от 18.01.2024 г. по к.д. № 7/2023 г. (измислено) — думите „и в електронна форма“"
+          },
+          "text": "Документите се подават лично в 7-дневен срок.",
+          "textSha256": "c91ec34366bd19dd62f493ae6259acdcb06e2da082a2e875e3dbd24b4eb6b093",
+          "consolidation": "derived",
+          "lineage": 20
+        }
+      ]
+    },
+    {
+      "slug": "chl-25",
+      "path": [
+        {
+          "t": "art",
+          "n": 25,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 25",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Разпоредбата на чл. 21 се прилага съответно и за определенията.",
+          "textSha256": "fd0cb53cf0b2687447e7ea90c1e90c3df189f2c148c60c9e3d58433c2df3c97a",
+          "consolidation": "derived",
+          "lineage": 21
+        }
+      ]
+    },
+    {
+      "slug": "chl-26",
+      "path": [
+        {
+          "t": "art",
+          "n": 26,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 26",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "",
+          "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "consolidation": "derived",
+          "lineage": 22
+        }
+      ]
+    },
+    {
+      "slug": "chl-26/al-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 26,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 26, ал. 1",
+      "parent": "chl-26",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "(1) Заявлението се подава до администратора на регистъра.",
+          "textSha256": "17833c1ea8cae8fd167668d83718b25a024c3fcbcfe2982eef099f9fa0019cb3",
+          "consolidation": "derived",
+          "lineage": 23
+        }
+      ]
+    },
+    {
+      "slug": "chl-26/al-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 26,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 26, ал. 2",
+      "parent": "chl-26",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "(2) Администраторът проверява заявлението в 3-дневен срок.",
+          "textSha256": "f672dbee0afe52688743c104ee2f8546e7a15018b32438e3a62e3d2047e09489",
+          "consolidation": "derived",
+          "lineage": 24
+        }
+      ]
+    },
+    {
+      "slug": "chl-26/al-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 26,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 26, ал. 3",
+      "parent": "chl-26",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06",
+            "to": "2024-05-13"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "(3) При непълноти заявителят се уведомява и му се дава срок за отстраняването им.",
+          "textSha256": "0e76a842a15091afd1087615187c5f08ba385766848c9182b5faac8393f05c20",
+          "consolidation": "derived",
+          "lineage": 25
+        },
+        {
+          "span": {
+            "from": "2024-05-13"
+          },
+          "published": "2024-05-10",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2024,
+              "number": 40,
+              "date": "2024-05-10"
+            },
+            "by": {
+              "act": "zid-kdp-2024-40",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ЗИД на КДП (ДВ, бр. 40 от 2024 г.)",
+              "slug": "par-2-pzr"
+            }
+          },
+          "text": "(3) (Нова – ДВ, бр. 40 от 2024 г.) Заявлението може да се подаде и чрез портала за електронни услуги.",
+          "textSha256": "670129fd1a806482727dc375c60f8112d24aae38497860a71229bc9343d0d51e",
+          "consolidation": "derived",
+          "lineage": 26
+        }
+      ]
+    },
+    {
+      "slug": "chl-26/al-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 26,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 26, ал. 4",
+      "parent": "chl-26",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-05-13"
+          },
+          "published": "2024-05-10",
+          "status": "live",
+          "cause": {
+            "type": "renumbered",
+            "dv": {
+              "year": 2024,
+              "number": 40,
+              "date": "2024-05-10"
+            },
+            "by": {
+              "act": "zid-kdp-2024-40",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ЗИД на КДП (ДВ, бр. 40 от 2024 г.)",
+              "slug": "par-2-pzr"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 26,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "para",
+                "n": 3,
+                "s": 0,
+                "sup": 0
+              }
+            ]
+          },
+          "text": "(4) (Предишна ал. 3 – ДВ, бр. 40 от 2024 г.) При непълноти заявителят се уведомява и му се дава срок за отстраняването им.",
+          "textSha256": "cbc6d1acc42c058440f84044ffbd1f2e64ee2a7a3233951c1b2d60c2cee2c5a9",
+          "consolidation": "derived",
+          "lineage": 25
+        }
+      ]
+    },
+    {
+      "slug": "chl-27",
+      "path": [
+        {
+          "t": "art",
+          "n": 27,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 27",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Срокът за отстраняване на непълнотите по чл. 26, ал. 3 е 7 дни.",
+          "textSha256": "2fd374765f6888a0b6017866db6220c1054290222c3e4023c31bef3ddbf46813",
+          "consolidation": "derived",
+          "lineage": 27
+        }
+      ]
+    },
+    {
+      "slug": "chl-30",
+      "path": [
+        {
+          "t": "art",
+          "n": 30,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 30",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06",
+            "to": "2026-03-16"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Регистърът се води по реда на чл. 3 от ЗПП.",
+          "textSha256": "9016872e4c953c99362f2d811b6d94e053760029e30d673244a8499ae0a967a2",
+          "consolidation": "derived",
+          "lineage": 28
+        },
+        {
+          "span": {
+            "from": "2026-03-16"
+          },
+          "published": "2026-03-13",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2026,
+              "number": 22,
+              "date": "2026-03-13"
+            },
+            "by": {
+              "act": "zid-kdp-2026-22",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 1,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 1 от ЗИД на КДП (ДВ, бр. 22 от 2026 г.)",
+              "slug": "par-1-pzr"
+            }
+          },
+          "text": "Регистърът се води по реда на чл. 15а от ЗПП.",
+          "textSha256": "7686c486982b3ec3678f36f48f57ded024bd50963fa1bbb5ab54393b30898212",
+          "consolidation": "derived",
+          "lineage": 28
+        }
+      ]
+    },
+    {
+      "slug": "chl-33",
+      "path": [
+        {
+          "t": "art",
+          "n": 33,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 33",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "До приемането на нови образци се прилагат образците по чл. 2 от Закона за временните образци.",
+          "textSha256": "435b6bcae1b68a5a11ea94fa01ab7093ff16ac57c15ef0a404bcb89383401531",
+          "consolidation": "derived",
+          "lineage": 29
+        }
+      ]
+    },
+    {
+      "slug": "chl-40",
+      "path": [
+        {
+          "t": "art",
+          "n": 40,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 40",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Възраженията се разглеждат по реда на чл. 41.",
+          "textSha256": "96eeede59e0858c92f3b44588f41b3a5d3bd60960733638abe5fa8f37fa5093c",
+          "consolidation": "derived",
+          "lineage": 30
+        }
+      ]
+    },
+    {
+      "slug": "chl-41",
+      "path": [
+        {
+          "t": "art",
+          "n": 41,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 41",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2020-07-06"
+          },
+          "published": "2020-07-03",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2020,
+              "number": 55,
+              "date": "2020-07-03"
+            }
+          },
+          "text": "Производството по възраженията протича по реда на чл. 40.",
+          "textSha256": "cb54c7cd366a7ed66f4d5923ee108df0b27da98ac9def1db78a3c46b74614395",
+          "consolidation": "derived",
+          "lineage": 31
+        }
+      ]
+    },
+    {
+      "slug": "par-3-pzr",
+      "path": [
+        {
+          "t": "sec",
+          "n": 3,
+          "s": 0,
+          "sup": 0,
+          "zone": "pzr"
+        }
+      ],
+      "label": "§ 3 от ПЗР",
+      "heading": "Преходни и заключителни разпоредби",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-05-13"
+          },
+          "published": "2024-05-10",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2024,
+              "number": 40,
+              "date": "2024-05-10"
+            }
+          },
+          "text": "§ 3. Законът за временните образци (ДВ, бр. 5 от 2015 г.) се отменя.",
+          "textSha256": "8fd4dfef639254d1e4c925b2b059791aecd2bf4f131e21902641e7748f4b3225",
+          "consolidation": "derived",
+          "lineage": 32
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-kdp-1",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 10,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 10 от КДП",
+        "slug": "chl-10"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 7 от ЗПП",
+        "slug": "chl-7"
+      },
+      "kind": "explicit",
+      "quote": "чл. 7 от Закона за примерните препратки",
+      "start": 82,
+      "end": 121,
+      "live": {
+        "from": "2020-07-06"
+      },
+      "intended": 9
+    },
+    {
+      "id": "r-kdp-2",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 14 от КДП",
+        "slug": "chl-14"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 40,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 40 от ЗПП",
+        "slug": "chl-40"
+      },
+      "kind": "explicit",
+      "quote": "чл. 40 от ЗПП",
+      "start": 29,
+      "end": 42,
+      "live": {
+        "from": "2020-07-06"
+      }
+    },
+    {
+      "id": "r-kdp-3",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 25,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 25 от КДП",
+        "slug": "chl-25"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 21 от КДП",
+        "slug": "chl-21"
+      },
+      "kind": "self",
+      "quote": "чл. 21",
+      "start": 16,
+      "end": 22,
+      "live": {
+        "from": "2020-07-06"
+      },
+      "intended": 19
+    },
+    {
+      "id": "r-kdp-9",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 27,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 27 от КДП",
+        "slug": "chl-27"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 26,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 26, ал. 3 от КДП",
+        "slug": "chl-26/al-3"
+      },
+      "kind": "self",
+      "quote": "чл. 26, ал. 3",
+      "start": 41,
+      "end": 54,
+      "live": {
+        "from": "2020-07-06"
+      },
+      "intended": 25
+    },
+    {
+      "id": "r-kdp-4",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 30,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 30 от КДП",
+        "slug": "chl-30"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 3 от ЗПП",
+        "slug": "chl-3"
+      },
+      "kind": "explicit",
+      "quote": "чл. 3 от ЗПП",
+      "start": 30,
+      "end": 42,
+      "live": {
+        "from": "2020-07-06",
+        "to": "2026-03-16"
+      },
+      "intended": 4
+    },
+    {
+      "id": "r-kdp-5",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 30,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 30 от КДП",
+        "slug": "chl-30"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 15,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 15а от ЗПП",
+        "slug": "chl-15a"
+      },
+      "kind": "explicit",
+      "quote": "чл. 15а от ЗПП",
+      "start": 30,
+      "end": 44,
+      "live": {
+        "from": "2026-03-16"
+      },
+      "intended": 12
+    },
+    {
+      "id": "r-kdp-6",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 33,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 33 от КДП",
+        "slug": "chl-33"
+      },
+      "tgt": {
+        "act": "zvo",
+        "path": [
+          {
+            "t": "art",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 2 от ЗВО",
+        "slug": "chl-2"
+      },
+      "kind": "explicit",
+      "quote": "чл. 2 от Закона за временните образци",
+      "start": 55,
+      "end": 92,
+      "live": {
+        "from": "2020-07-06"
+      },
+      "intended": 38
+    },
+    {
+      "id": "r-kdp-7",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 40,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 40 от КДП",
+        "slug": "chl-40"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 41,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 41 от КДП",
+        "slug": "chl-41"
+      },
+      "kind": "self",
+      "quote": "чл. 41",
+      "start": 38,
+      "end": 44,
+      "live": {
+        "from": "2020-07-06"
+      },
+      "intended": 31
+    },
+    {
+      "id": "r-kdp-8",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 41,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 41 от КДП",
+        "slug": "chl-41"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 40,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 40 от КДП",
+        "slug": "chl-40"
+      },
+      "kind": "self",
+      "quote": "чл. 40",
+      "start": 50,
+      "end": 56,
+      "live": {
+        "from": "2020-07-06"
+      },
+      "intended": 30
+    }
+  ],
+  "findings": [
+    {
+      "id": "kdp-chl-10--r1",
+      "act": "kdp",
+      "reference": "r-kdp-1",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 10,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 10 от КДП",
+        "slug": "chl-10"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 7 от ЗПП",
+        "slug": "chl-7"
+      },
+      "kind": "repealed",
+      "tier": "proven",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2022-03-07",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2022,
+            "number": 18,
+            "date": "2022-03-04"
+          },
+          "by": {
+            "act": "zid-zpp-2022-18",
+            "path": [
+              {
+                "t": "sec",
+                "n": 2,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 2 от ЗИД на ЗПП (ДВ, бр. 18 от 2022 г.)",
+            "slug": "par-2-pzr"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-18-2022",
+          "quote": "§ 2. Член 7 се отменя.",
+          "fact": "чл. 7 ЗПП отменен, ДВ бр. 18/2022"
+        },
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-55-2020",
+          "quote": "Когато се прилага чл. 7 от Закона за примерните препратки",
+          "fact": "чл. 10, ал. 2 КДП препраща към чл. 7 ЗПП"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kdp",
+        "theorem": "Corpus.Kdp.f_kdp_chl_10__r1",
+        "statement": "check corpus r_kdp_chl_10__r1 (ymd 2026 12 1) = .defect .repealed\nfirstBreak corpus r_kdp_chl_10__r1 = some (ymd 2022 3 7)",
+        "source": "/-- чл. 10 от КДП → чл. 7 от ЗПП -/\ndef r_kdp_chl_10__r1 : Reference :=\n  ⟨⟨1, [.art 10 0 0]⟩, ⟨3, [.art 7 0 0]⟩, .explicit, ⟨(ymd 2020 7 6), none⟩, some 9⟩\ntheorem f_kdp_chl_10__r1 : check corpus r_kdp_chl_10__r1 (ymd 2026 12 1) = .defect .repealed := by decide\ntheorem f_kdp_chl_10__r1_blame : firstBreak corpus r_kdp_chl_10__r1 = some (ymd 2022 3 7) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 10, ал. 2 КДП препраща към чл. 7 ЗПП, отменен от ДВ, бр. 18 от 2022 г.",
+        "en": "Art. 10(2) KDP refers to Art. 7 ZPP, repealed by State Gazette No. 18/2022."
+      }
+    },
+    {
+      "id": "kdp-chl-14--r1",
+      "act": "kdp",
+      "reference": "r-kdp-2",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 14 от КДП",
+        "slug": "chl-14"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 40,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 40 от ЗПП",
+        "slug": "chl-40"
+      },
+      "kind": "dangling",
+      "tier": "proven",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2020-07-06",
+        "cause": {
+          "type": "enacted",
+          "dv": {
+            "year": 2020,
+            "number": 55,
+            "date": "2020-07-03"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-55-2020",
+          "quote": "в срока по чл. 40 от ЗПП",
+          "fact": "чл. 14 КДП препраща към чл. 40 ЗПП"
+        },
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-12-2019",
+          "quote": "ЗПП, обн. ДВ бр. 12/2019, последен член: чл. 15а",
+          "fact": "ЗПП никога не е съдържал чл. 40"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kdp",
+        "theorem": "Corpus.Kdp.f_kdp_chl_14__r1",
+        "statement": "check corpus r_kdp_chl_14__r1 (ymd 2026 12 1) = .defect .dangling\nfirstBreak corpus r_kdp_chl_14__r1 = some (ymd 2020 7 6)",
+        "source": "/-- чл. 14 от КДП → чл. 40 от ЗПП -/\ndef r_kdp_chl_14__r1 : Reference :=\n  ⟨⟨1, [.art 14 0 0]⟩, ⟨3, [.art 40 0 0]⟩, .explicit, ⟨(ymd 2020 7 6), none⟩, none⟩\ntheorem f_kdp_chl_14__r1 : check corpus r_kdp_chl_14__r1 (ymd 2026 12 1) = .defect .dangling := by decide\ntheorem f_kdp_chl_14__r1_blame : firstBreak corpus r_kdp_chl_14__r1 = some (ymd 2020 7 6) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 14 КДП препраща към чл. 40 ЗПП. Такъв член не е съществувал в нито една редакция на закона. Препратката е мъртва от обнародването.",
+        "en": "Art. 14 KDP refers to Art. 40 ZPP. No version of the act ever contained that article. The reference has been dead since promulgation."
+      }
+    },
+    {
+      "id": "kdp-chl-25--r1",
+      "act": "kdp",
+      "reference": "r-kdp-3",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 25,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 25 от КДП",
+        "slug": "chl-25"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 21 от КДП",
+        "slug": "chl-21"
+      },
+      "kind": "ks-voided",
+      "tier": "proven",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2024-02-02",
+        "cause": {
+          "type": "ks-voided",
+          "dv": {
+            "year": 2024,
+            "number": 9,
+            "date": "2024-01-30"
+          },
+          "ruling": "Решение № 3 от 18.01.2024 г. по к.д. № 7/2023 г. (измислено)"
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-9-2024",
+          "quote": "Обявява за противоконституционен чл. 21 от Кодекса за демонстрационните процедури.",
+          "fact": "чл. 21 КДП обявен за противоконституционен, ДВ бр. 9/2024"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kdp",
+        "theorem": "Corpus.Kdp.f_kdp_chl_25__r1",
+        "statement": "check corpus r_kdp_chl_25__r1 (ymd 2026 12 1) = .defect .voided\nfirstBreak corpus r_kdp_chl_25__r1 = some (ymd 2024 2 2)",
+        "source": "/-- чл. 25 от КДП → чл. 21 от КДП -/\ndef r_kdp_chl_25__r1 : Reference :=\n  ⟨⟨1, [.art 25 0 0]⟩, ⟨1, [.art 21 0 0]⟩, .self, ⟨(ymd 2020 7 6), none⟩, some 19⟩\ntheorem f_kdp_chl_25__r1 : check corpus r_kdp_chl_25__r1 (ymd 2026 12 1) = .defect .voided := by decide\ntheorem f_kdp_chl_25__r1_blame : firstBreak corpus r_kdp_chl_25__r1 = some (ymd 2024 2 2) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 25 КДП препраща към чл. 21 КДП, обявен за противоконституционен с решение, обнародвано в ДВ, бр. 9 от 2024 г.",
+        "en": "Art. 25 KDP refers to Art. 21 KDP, declared unconstitutional by a ruling promulgated in State Gazette No. 9/2024."
+      }
+    },
+    {
+      "id": "kdp-chl-33--r1",
+      "act": "kdp",
+      "reference": "r-kdp-6",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 33,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 33 от КДП",
+        "slug": "chl-33"
+      },
+      "tgt": {
+        "act": "zvo",
+        "path": [
+          {
+            "t": "art",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 2 от ЗВО",
+        "slug": "chl-2"
+      },
+      "kind": "act-repealed",
+      "tier": "proven",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2020-07-06",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2024,
+            "number": 40,
+            "date": "2024-05-10"
+          },
+          "by": {
+            "act": "kdp",
+            "path": [
+              {
+                "t": "sec",
+                "n": 3,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 3 от ПЗР на КДП",
+            "slug": "par-3-pzr"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-40-2024",
+          "quote": "§ 3. Законът за временните образци (ДВ, бр. 5 от 2015 г.) се отменя.",
+          "fact": "ЗВО отменен с § 3 ПЗР КДП, ДВ бр. 40/2024"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kdp",
+        "theorem": "Corpus.Kdp.f_kdp_chl_33__r1",
+        "statement": "check corpus r_kdp_chl_33__r1 (ymd 2026 12 1) = .defect .actRepealed\nfirstBreak corpus r_kdp_chl_33__r1 = some (ymd 2020 7 6)",
+        "source": "/-- чл. 33 от КДП → чл. 2 от ЗВО -/\ndef r_kdp_chl_33__r1 : Reference :=\n  ⟨⟨1, [.art 33 0 0]⟩, ⟨4, [.art 2 0 0]⟩, .explicit, ⟨(ymd 2020 7 6), none⟩, some 38⟩\ntheorem f_kdp_chl_33__r1 : check corpus r_kdp_chl_33__r1 (ymd 2026 12 1) = .defect .actRepealed := by decide\ntheorem f_kdp_chl_33__r1_blame : firstBreak corpus r_kdp_chl_33__r1 = some (ymd 2020 7 6) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 33 КДП препраща към чл. 2 от Закона за временните образци, който е отменен изцяло от ДВ, бр. 40 от 2024 г.",
+        "en": "Art. 33 KDP refers to Art. 2 of the Temporary Templates Act, which was repealed in full by State Gazette No. 40/2024."
+      }
+    },
+    {
+      "id": "kdp-chl-30--r2",
+      "act": "kdp",
+      "reference": "r-kdp-5",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 30,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 30 от КДП",
+        "slug": "chl-30"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 15,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 15а от ЗПП",
+        "slug": "chl-15a"
+      },
+      "kind": "pending",
+      "tier": "probable",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2026-03-16",
+        "cause": {
+          "type": "amended",
+          "dv": {
+            "year": 2026,
+            "number": 22,
+            "date": "2026-03-13"
+          },
+          "by": {
+            "act": "zid-kdp-2026-22",
+            "path": [
+              {
+                "t": "sec",
+                "n": 1,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 1 от ЗИД на КДП (ДВ, бр. 22 от 2026 г.)",
+            "slug": "par-1-pzr"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-22-2026",
+          "quote": "думите „чл. 3“ се заменят с „чл. 15а“",
+          "fact": "чл. 30 КДП изменен да препраща към чл. 15а ЗПП"
+        },
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-101-2025",
+          "quote": "в сила от 01.01.2027 г.",
+          "fact": "чл. 15а ЗПП влиза в сила на 01.01.2027"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kdp",
+        "theorem": "Corpus.Kdp.f_kdp_chl_30__r2",
+        "statement": "check corpus r_kdp_chl_30__r2 (ymd 2026 12 1) = .defect .pending\nfirstBreak corpus r_kdp_chl_30__r2 = some (ymd 2026 3 16)",
+        "source": "/-- чл. 30 от КДП → чл. 15а от ЗПП -/\ndef r_kdp_chl_30__r2 : Reference :=\n  ⟨⟨1, [.art 30 0 0]⟩, ⟨3, [.art 15 1 0]⟩, .explicit, ⟨(ymd 2026 3 16), none⟩, some 12⟩\ntheorem f_kdp_chl_30__r2 : check corpus r_kdp_chl_30__r2 (ymd 2026 12 1) = .defect .pending := by decide\ntheorem f_kdp_chl_30__r2_blame : firstBreak corpus r_kdp_chl_30__r2 = some (ymd 2026 3 16) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 30 КДП препраща към чл. 15а ЗПП, който е обнародван, но влиза в сила едва на 1 януари 2027 г. До тогава препратката води към разпоредба, която още не действа. Вероятно: редакцията на чл. 30 е изведена от нашата консолидация.",
+        "en": "Art. 30 KDP refers to Art. 15a ZPP, which is promulgated but enters into force only on 1 January 2027. Until then the reference points to a provision not yet in force. Probable: the text of Art. 30 comes from our own consolidation."
+      }
+    },
+    {
+      "id": "kdp-chl-27--r1",
+      "act": "kdp",
+      "reference": "r-kdp-9",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 27,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 27 от КДП",
+        "slug": "chl-27"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 26,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 26, ал. 3 от КДП",
+        "slug": "chl-26/al-3"
+      },
+      "kind": "misdirected",
+      "tier": "probable",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2024-05-13",
+        "cause": {
+          "type": "renumbered",
+          "dv": {
+            "year": 2024,
+            "number": 40,
+            "date": "2024-05-10"
+          },
+          "by": {
+            "act": "zid-kdp-2024-40",
+            "path": [
+              {
+                "t": "sec",
+                "n": 2,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 2 от ЗИД на КДП (ДВ, бр. 40 от 2024 г.)",
+            "slug": "par-2-pzr"
+          },
+          "from": [
+            {
+              "t": "art",
+              "n": 26,
+              "s": 0,
+              "sup": 0
+            },
+            {
+              "t": "para",
+              "n": 3,
+              "s": 0,
+              "sup": 0
+            }
+          ]
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-40-2024",
+          "quote": "Досегашната ал. 3 става ал. 4.",
+          "fact": "досегашната ал. 3 на чл. 26 КДП става ал. 4; създава се нова ал. 3"
+        },
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-55-2020",
+          "quote": "непълнотите по чл. 26, ал. 3",
+          "fact": "чл. 27 КДП препраща към чл. 26, ал. 3 (непълнотите)"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kdp",
+        "theorem": "Corpus.Kdp.f_kdp_chl_27__r1",
+        "statement": "check corpus r_kdp_chl_27__r1 (ymd 2026 12 1) = .defect .misdirected\nfirstBreak corpus r_kdp_chl_27__r1 = some (ymd 2024 5 13)",
+        "source": "/-- чл. 27 от КДП → чл. 26, ал. 3 от КДП -/\ndef r_kdp_chl_27__r1 : Reference :=\n  ⟨⟨1, [.art 27 0 0]⟩, ⟨1, [.art 26 0 0, .para 3 0 0]⟩, .self, ⟨(ymd 2020 7 6), none⟩, some 25⟩\ntheorem f_kdp_chl_27__r1 : check corpus r_kdp_chl_27__r1 (ymd 2026 12 1) = .defect .misdirected := by decide\ntheorem f_kdp_chl_27__r1_blame : firstBreak corpus r_kdp_chl_27__r1 = some (ymd 2024 5 13) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 27 КДП определя срок за отстраняване на непълнотите „по чл. 26, ал. 3“. С ДВ, бр. 40 от 2024 г. тази алинея става ал. 4, а новата ал. 3 урежда електронното подаване. Препратката вече сочи към разпоредба без непълноти. Вероятно: преномерирането е изведено от нашата консолидация.",
+        "en": "Art. 27 KDP sets a deadline for curing the deficiencies “under Art. 26(3)”. State Gazette No. 40/2024 renumbered that paragraph to (4) and inserted a new (3) on electronic filing. The reference now points at a provision that says nothing about deficiencies. Probable: the renumbering comes from our own consolidation."
+      }
+    },
+    {
+      "id": "kdp-chl-40--r1",
+      "act": "kdp",
+      "reference": "r-kdp-7",
+      "src": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 40,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 40 от КДП",
+        "slug": "chl-40"
+      },
+      "tgt": {
+        "act": "kdp",
+        "path": [
+          {
+            "t": "art",
+            "n": 41,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 41 от КДП",
+        "slug": "chl-41"
+      },
+      "kind": "cycle",
+      "tier": "signal",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2020-07-06",
+        "cause": {
+          "type": "enacted",
+          "dv": {
+            "year": 2020,
+            "number": 55,
+            "date": "2020-07-03"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-55-2020",
+          "quote": "по реда на чл. 41",
+          "fact": "чл. 40 → чл. 41 → чл. 40 КДП"
+        }
+      ],
+      "explanation": {
+        "bg": "Чл. 40 КДП препраща „по реда на чл. 41“, а чл. 41 препраща обратно „по реда на чл. 40“. Никоя от двете разпоредби не съдържа самото правило.",
+        "en": "Art. 40 KDP refers “under the procedure of Art. 41”, and Art. 41 refers back “under the procedure of Art. 40”. Neither provision contains the rule itself."
+      }
+    }
+  ]
+}

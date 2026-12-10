@@ -1,0 +1,265 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: Apache-2.0
+
+/**
+ * Zod mirror of `murtvi.schema.json`, the export contract between pipeline, kernel and web.
+ * The JSON Schema is the source of truth; this file must stay structurally identical to it
+ * (every object is `.strict()` because every JSON Schema object sets
+ * `additionalProperties: false`). `apps/web/tests/schema.test.ts` validates the demo data
+ * against both, so a drift between the two surfaces as a test failure.
+ */
+
+import { z } from "zod";
+
+/**
+ * Module specifier of the JSON Schema file (exported by this package's `exports` map), e.g.
+ * `createRequire(import.meta.url).resolve(JSON_SCHEMA_PATH)` or a JSON import. A specifier rather
+ * than a `new URL(…, import.meta.url)` so bundlers never try to emit the file as an asset.
+ */
+export const JSON_SCHEMA_PATH = "@murtvi/schema/murtvi.schema.json";
+export const JSON_SCHEMA_ID =
+  "https://github.com/alethialabs-io/murtvichlenove/packages/schema/murtvi.schema.json";
+
+export const DateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/);
+export const ActSlug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+
+export const ActKind = z.enum([
+  "konstitutsiya", "kodeks", "zakon", "zid", "pravilnik", "naredba", "postanovlenie", "reshenie-ks", "other",
+]);
+export const Zone = z.enum(["dr", "pr", "zr", "pzr", "pdr"]);
+
+export const Segment = z
+  .object({
+    t: z.enum(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec"]),
+    n: z.number().int().min(0),
+    s: z.number().int().min(0).optional(),
+    zone: Zone.optional(),
+    /** Superscript on a stacked suffix: чл. 143я¹ = {t:"art", n:143, s:30, sup:1}. */
+    sup: z.number().int().min(0).optional(),
+  })
+  .strict();
+
+export const UnitRef = z
+  .object({ act: ActSlug, path: z.array(Segment), label: z.string(), slug: z.string() })
+  .strict();
+
+export const DvIssue = z
+  .object({ year: z.number().int(), number: z.number().int(), date: DateStr, idObj: z.number().int().optional() })
+  .strict();
+
+export const Interval = z.object({ from: DateStr, to: DateStr.optional() }).strict();
+
+export const Cause = z
+  .object({
+    type: z.enum(["enacted", "amended", "inserted", "renumbered", "repealed", "ks-voided", "lapsed", "seed"]),
+    dv: DvIssue.optional(),
+    by: UnitRef.optional(),
+    ruling: z.string().optional(),
+    from: z.array(Segment).optional(),
+  })
+  .strict();
+
+export const VersionStatus = z.enum(["live", "repealed", "voided", "pending"]);
+
+export const Version = z
+  .object({
+    span: Interval,
+    published: DateStr.optional(),
+    status: VersionStatus,
+    cause: Cause,
+    text: z.string().optional(),
+    textSha256: Sha256.optional(),
+    consolidation: z.enum(["verbatim", "derived", "partial"]).optional(),
+    /** Content identity across renumbering; renumbering moves the lineage to the new path. */
+    lineage: z.number().int().min(0).optional(),
+  })
+  .strict();
+
+export const Unit = z
+  .object({
+    slug: z.string(),
+    path: z.array(Segment),
+    label: z.string(),
+    heading: z.string().optional(),
+    parent: z.string().optional(),
+    versions: z.array(Version),
+  })
+  .strict();
+
+export const Anchor = z
+  .object({
+    source: z.enum(["dv", "parliament", "constcourt", "derived"]),
+    url: z.string(),
+    sha256: Sha256.optional(),
+    start: z.number().int().optional(),
+    end: z.number().int().optional(),
+    quote: z.string().optional(),
+    fact: z.string().optional(),
+  })
+  .strict();
+
+export const ReferenceKind = z.enum(["explicit", "self", "definition", "delegation", "deadline"]);
+
+export const Reference = z
+  .object({
+    id: z.string(),
+    src: UnitRef,
+    tgt: UnitRef,
+    kind: ReferenceKind,
+    quote: z.string(),
+    start: z.number().int().optional(),
+    end: z.number().int().optional(),
+    live: Interval,
+    /** Lineage of the target when the citing words were enacted: what the legislator meant. */
+    intended: z.number().int().min(0).optional(),
+  })
+  .strict();
+
+export const DefectKind = z.enum([
+  "dangling", "absent", "repealed", "act-repealed", "pending", "ks-voided", "ks-partial",
+  "misdirected", "orphan-delegation", "expired-deadline", "cycle",
+]);
+export const Tier = z.enum(["proven", "probable", "signal"]);
+
+export const Proof = z
+  .object({
+    module: z.string(),
+    theorem: z.string(),
+    statement: z.string(),
+    source: z.string().optional(),
+    axioms: z.array(z.string()).optional(),
+    checked: z.string().optional(),
+    leanVersion: z.string().optional(),
+  })
+  .strict();
+
+export const Finding = z
+  .object({
+    id: z.string(),
+    act: ActSlug,
+    reference: z.string(),
+    src: UnitRef,
+    tgt: UnitRef,
+    kind: DefectKind,
+    tier: Tier,
+    asOf: DateStr,
+    brokenSince: z.object({ date: DateStr, cause: Cause.optional() }).strict().optional(),
+    anchors: z.array(Anchor),
+    proof: Proof.optional(),
+    explanation: z.object({ bg: z.string(), en: z.string() }).strict(),
+  })
+  .strict();
+
+export const Health = z
+  .object({
+    score: z.number().min(0).max(100),
+    references: z.number().int(),
+    findings: z
+      .object({ proven: z.number().int(), probable: z.number().int(), signal: z.number().int() })
+      .strict(),
+    labyrinth: z
+      .object({ median: z.number().optional(), p90: z.number().optional(), maxDepth: z.number().int().optional() })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
+export const ActSummary = z
+  .object({
+    slug: ActSlug,
+    kind: ActKind,
+    title: z.string(),
+    titleEn: z.string().optional(),
+    short: z.string(),
+    promulgated: DvIssue.optional(),
+    lastAmended: DvIssue,
+    status: z.enum(["in-force", "repealed", "pending"]).optional(),
+    consolidation: z.enum(["complete", "partial"]),
+    health: Health,
+  })
+  .strict();
+
+export const TimelineEntry = z
+  .object({ dv: DvIssue, change: z.string(), by: UnitRef.optional(), units: z.array(z.string()).optional() })
+  .strict();
+
+export const Act = z
+  .object({
+    summary: ActSummary,
+    timeline: z.array(TimelineEntry),
+    units: z.array(Unit),
+    references: z.array(Reference),
+    findings: z.array(Finding),
+  })
+  .strict();
+
+export const EdgeStatus = z.enum(["ok", "defect", "signal"]);
+
+export const Graph = z
+  .object({
+    nodes: z.array(
+      z
+        .object({
+          id: z.string(),
+          act: z.string(),
+          label: z.string(),
+          inDegree: z.number().int().optional(),
+          depth: z.number().int().optional(),
+        })
+        .strict(),
+    ),
+    edges: z.array(
+      z
+        .object({
+          source: z.string(),
+          target: z.string(),
+          status: EdgeStatus,
+          finding: z.string().optional(),
+          live: Interval.optional(),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+export const Index = z
+  .object({
+    generatedAt: z.string(),
+    asOf: DateStr,
+    demo: z.boolean(),
+    acts: z.array(ActSummary),
+    totals: z
+      .object({
+        acts: z.number().int(),
+        references: z.number().int(),
+        proven: z.number().int(),
+        probable: z.number().int(),
+        signal: z.number().int(),
+      })
+      .strict(),
+  })
+  .strict();
+
+export type Segment = z.infer<typeof Segment>;
+export type UnitRef = z.infer<typeof UnitRef>;
+export type DvIssue = z.infer<typeof DvIssue>;
+export type Interval = z.infer<typeof Interval>;
+export type Cause = z.infer<typeof Cause>;
+export type Version = z.infer<typeof Version>;
+export type VersionStatus = z.infer<typeof VersionStatus>;
+export type Unit = z.infer<typeof Unit>;
+export type Anchor = z.infer<typeof Anchor>;
+export type ReferenceKind = z.infer<typeof ReferenceKind>;
+export type Reference = z.infer<typeof Reference>;
+export type DefectKind = z.infer<typeof DefectKind>;
+export type Tier = z.infer<typeof Tier>;
+export type Proof = z.infer<typeof Proof>;
+export type Finding = z.infer<typeof Finding>;
+export type Health = z.infer<typeof Health>;
+export type ActSummary = z.infer<typeof ActSummary>;
+export type TimelineEntry = z.infer<typeof TimelineEntry>;
+export type Act = z.infer<typeof Act>;
+export type EdgeStatus = z.infer<typeof EdgeStatus>;
+export type Graph = z.infer<typeof Graph>;
+export type Index = z.infer<typeof Index>;

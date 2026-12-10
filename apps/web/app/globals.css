@@ -1,0 +1,150 @@
+/* SPDX-FileCopyrightText: 2026 Alethia Labs
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Alethia design foundation: grayscale OKLCH tokens, base layer, .vx-* brand devices. */
+@import "@alethialabs/brand/tokens.css";
+
+@source "../node_modules/@alethialabs/ui/src";
+@source "../node_modules/@alethialabs/brand/src";
+
+:root {
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-md: 0 4px 14px oklch(0 0 0 / 0.06);
+  --dock-h: 0px;
+}
+.dark {
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-md: 0 4px 14px oklch(0 0 0 / 0.45);
+}
+
+/* Bulgarian set in Geist: headings default to the Cyrillic-capable sans, never Space Grotesk. */
+html {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+body {
+  font-size: 15px;
+  line-height: 1.55;
+  padding-bottom: var(--dock-h);
+}
+.font-mono,
+code,
+kbd,
+pre {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Status by shape, never by hue ───────────────────────────────────────────
+   Доказано = solid dot · Вероятно = haloed dot · Сигнал = ring · defect = hollow centre. */
+.mc-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex: none;
+}
+.mc-dot--proven {
+  background: var(--text-primary);
+}
+.mc-dot--probable {
+  background: var(--text-secondary);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--text-secondary) 22%, transparent);
+}
+.mc-dot--signal {
+  border: 1.5px solid var(--text-tertiary);
+}
+.mc-dot--defect {
+  border: 2.5px solid var(--text-primary);
+  background: transparent;
+}
+.mc-dot--ok {
+  background: var(--text-tertiary);
+  width: 6px;
+  height: 6px;
+}
+
+/* ── References in running text ──────────────────────────────────────────────
+   solid = ok, dashed = defective, dotted = signal. */
+.mc-ref {
+  text-decoration-line: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--text-primary);
+  color: inherit;
+}
+.mc-ref--ok {
+  text-decoration-style: solid;
+  text-decoration-color: var(--text-tertiary);
+}
+.mc-ref--defect {
+  text-decoration-style: dashed;
+  text-decoration-thickness: 2px;
+}
+.mc-ref--signal {
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+.mc-ref:hover,
+.mc-ref:focus-visible {
+  background: var(--surface-muted);
+}
+
+/* Hairline panel. */
+.mc-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The provision text block. */
+.mc-text {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+/* Timeline strip ticks. */
+.mc-tick {
+  width: 1px;
+  background: var(--border-strong);
+}
+
+/* Link style for running prose. */
+.mc-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--border-strong);
+}
+.mc-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Lean source. */
+.mc-code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

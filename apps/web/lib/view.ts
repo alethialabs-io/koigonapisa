@@ -1,0 +1,82 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import type { Act, Finding, Reference, Unit, UnitRef } from "@murtvi/schema";
+import { getAct, getActs, getIndex, hasAct } from "./data";
+import { scrubberStops, type Stop } from "./legal/timeline";
+import type { Lang } from "./trust";
+
+const key = (r: { act: string; slug: string }) => `${r.act}/${r.slug}`;
+
+/** Versions of every cited unit in the dataset, keyed `act/slug`, for client-side day logic. */
+export function targetsFor(items: { tgt: UnitRef }[]): Record<string, Pick<Unit, "versions">> {
+  const out: Record<string, Pick<Unit, "versions">> = {};
+  for (const { tgt } of items) {
+    const act = getAct(tgt.act);
+    if (!act) continue;
+    // A whole-act reference (slug "") follows the act's first provision; act-level repeal repeals all.
+    const u = tgt.slug ? act.units.find((x) => x.slug === tgt.slug) : act.units.find((x) => x.path.at(-1)?.t === "art");
+    if (u) out[key(tgt)] = { versions: u.versions };
+  }
+  return out;
+}
+
+/** Page paths of cited units we publish, keyed `act/slug`. */
+export function targetHrefs(items: { tgt: UnitRef }[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const { tgt } of items) {
+    if (!hasAct(tgt.act)) continue;
+    const exists = !tgt.slug || getAct(tgt.act)!.units.some((u) => u.slug === tgt.slug);
+    if (exists) out[key(tgt)] = tgt.slug ? `/akt/${tgt.act}/${tgt.slug}` : `/akt/${tgt.act}`;
+  }
+  return out;
+}
+
+/** Stops for an act page: its own timeline plus the issues that broke its references. */
+export function stopsForActs(acts: Act[]): Stop[] {
+  return scrubberStops(acts, getIndex().asOf);
+}
+
+export function allStops(): Stop[] {
+  return scrubberStops(getActs(), getIndex().asOf);
+}
+
+/** Acts whose units a set of references and findings cite, so their changes become stops too. */
+export function relatedActs(act: Act): Act[] {
+  const slugs = new Set([act.summary.slug, ...act.references.map((r) => r.tgt.act)]);
+  return [...slugs].map((s) => getAct(s)).filter((a): a is Act => Boolean(a));
+}
+
+export function unitsUnder(act: Act, slug: string): Unit[] {
+  const self = act.units.find((u) => u.slug === slug);
+  if (!self) return [];
+  const desc = act.units.filter((u) => u.slug.startsWith(`${slug}/`) || u.parent === slug);
+  return [self, ...desc.filter((u, i, a) => a.indexOf(u) === i)];
+}
+
+export function refsUnder(act: Act, units: Unit[]): Reference[] {
+  const slugs = new Set(units.map((u) => u.slug));
+  return act.references.filter((r) => slugs.has(r.src.slug));
+}
+
+export function findingsUnder(act: Act, units: Unit[]): Finding[] {
+  const slugs = new Set(units.map((u) => u.slug));
+  return act.findings.filter((f) => slugs.has(f.src.slug));
+}
+
+export function actTitle(act: Pick<Act, "summary">, lang: Lang): string {
+  return lang === "en" ? (act.summary.titleEn ?? act.summary.title) : act.summary.title;
+}
+
+export function scrubberLabels(t: ((k: string) => string) & { raw: (k: string) => unknown }) {
+  return {
+    label: t("label"),
+    prev: t("prev"),
+    next: t("next"),
+    today: t("today"),
+    hint: t("hint"),
+    asOf: t("asOf"),
+    noIssue: t("noIssue"),
+    inForce: String(t.raw("inForce")),
+  };
+}

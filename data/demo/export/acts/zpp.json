@@ -1,0 +1,1113 @@
+{
+  "summary": {
+    "slug": "zpp",
+    "kind": "zakon",
+    "title": "Закон за примерните препратки",
+    "titleEn": "Sample References Act",
+    "short": "ЗПП",
+    "promulgated": {
+      "year": 2019,
+      "number": 12,
+      "date": "2019-02-08"
+    },
+    "lastAmended": {
+      "year": 2025,
+      "number": 101,
+      "date": "2025-12-02"
+    },
+    "status": "in-force",
+    "consolidation": "complete",
+    "health": {
+      "score": 60.0,
+      "references": 4,
+      "findings": {
+        "proven": 1,
+        "probable": 1,
+        "signal": 0
+      },
+      "labyrinth": {
+        "median": 0.0,
+        "p90": 1.0,
+        "maxDepth": 1
+      }
+    }
+  },
+  "timeline": [
+    {
+      "dv": {
+        "year": 2019,
+        "number": 12,
+        "date": "2019-02-08"
+      },
+      "change": "Обнародван",
+      "units": [
+        "chl-1",
+        "chl-2",
+        "chl-3",
+        "chl-5",
+        "chl-5/al-1",
+        "chl-7",
+        "chl-9",
+        "chl-12",
+        "par-1-dr"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2022,
+        "number": 18,
+        "date": "2022-03-04"
+      },
+      "change": "Отменен чл. 7",
+      "by": {
+        "act": "zid-zpp-2022-18",
+        "path": [
+          {
+            "t": "sec",
+            "n": 2,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 2 от ЗИД на ЗПП (ДВ, бр. 18 от 2022 г.)",
+        "slug": "par-2-pzr"
+      },
+      "units": [
+        "chl-7"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2023,
+        "number": 64,
+        "date": "2023-08-04"
+      },
+      "change": "Нова ал. 1 на чл. 5, преномериране; отменен чл. 12",
+      "by": {
+        "act": "zid-zpp-2023-64",
+        "path": [
+          {
+            "t": "sec",
+            "n": 3,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 3 от ЗИД на ЗПП (ДВ, бр. 64 от 2023 г.)",
+        "slug": "par-3-pzr"
+      },
+      "units": [
+        "chl-5/al-1",
+        "chl-5/al-2",
+        "chl-12"
+      ]
+    },
+    {
+      "dv": {
+        "year": 2025,
+        "number": 101,
+        "date": "2025-12-02"
+      },
+      "change": "Нов чл. 15а, в сила от 01.01.2027 г.",
+      "by": {
+        "act": "zid-zpp-2025-101",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 4 от ЗИД на ЗПП (ДВ, бр. 101 от 2025 г.)",
+        "slug": "par-4-pzr"
+      },
+      "units": [
+        "chl-15a"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "slug": "glava-1",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава 1",
+      "heading": "Общи положения",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1
+        }
+      ]
+    },
+    {
+      "slug": "chl-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 1",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "(1) Този закон урежда реда за създаване на примерни препратки между нормативни актове. (2) Законът е измислен и служи единствено за демонстрация.",
+          "textSha256": "3c50a27934802f59f4ad1fcf4250352499e13af101673d9c4e4d3058fd27952b",
+          "consolidation": "derived",
+          "lineage": 2
+        }
+      ]
+    },
+    {
+      "slug": "chl-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 2",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "Понятието „примерна препратка“ се тълкува по смисъла на § 1 от допълнителната разпоредба.",
+          "textSha256": "4c6f971c895235387eb0b89e7e2fbed2673fd88eaf66983f8e83e8d09eac8bb7",
+          "consolidation": "derived",
+          "lineage": 3
+        }
+      ]
+    },
+    {
+      "slug": "chl-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 3",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "Лицата по чл. 5, ал. 1 водят регистър на създадените от тях препратки.",
+          "textSha256": "32b3c02df4ae93aa6deae61ec7536656b637b35395f562196a216e0d36f2727c",
+          "consolidation": "derived",
+          "lineage": 4
+        }
+      ]
+    },
+    {
+      "slug": "chl-5",
+      "path": [
+        {
+          "t": "art",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 5",
+      "parent": "glava-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "",
+          "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "consolidation": "derived",
+          "lineage": 5
+        }
+      ]
+    },
+    {
+      "slug": "chl-5/al-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 5, ал. 1",
+      "parent": "chl-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11",
+            "to": "2023-08-07"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "(1) Препратки създават органите, които издават нормативни актове.",
+          "textSha256": "8ce1d82f1712fe52351552d58a2193f4018922cdc80abce31d8638e3d93bd0e8",
+          "consolidation": "derived",
+          "lineage": 6
+        },
+        {
+          "span": {
+            "from": "2023-08-07"
+          },
+          "published": "2023-08-04",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2023,
+              "number": 64,
+              "date": "2023-08-04"
+            },
+            "by": {
+              "act": "zid-zpp-2023-64",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 3,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 3 от ЗИД на ЗПП (ДВ, бр. 64 от 2023 г.)",
+              "slug": "par-3-pzr"
+            }
+          },
+          "text": "(1) Препратките се публикуват в единен електронен регистър.",
+          "textSha256": "77cf333ccec28d05923db103147645d9a170f958d920ba9e3203bbd619dfbd33",
+          "consolidation": "derived",
+          "lineage": 7
+        }
+      ]
+    },
+    {
+      "slug": "chl-5/al-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 5, ал. 2",
+      "parent": "chl-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2023-08-07"
+          },
+          "published": "2023-08-04",
+          "status": "live",
+          "cause": {
+            "type": "renumbered",
+            "dv": {
+              "year": 2023,
+              "number": 64,
+              "date": "2023-08-04"
+            },
+            "by": {
+              "act": "zid-zpp-2023-64",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 3,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 3 от ЗИД на ЗПП (ДВ, бр. 64 от 2023 г.)",
+              "slug": "par-3-pzr"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 5,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "para",
+                "n": 1,
+                "s": 0,
+                "sup": 0
+              }
+            ]
+          },
+          "text": "(2) Препратки създават органите, които издават нормативни актове.",
+          "textSha256": "9d8b6c9bc66ca02d4caa472eaa14a51f33e22c0fa0a0c9659609ab59e27f788d",
+          "consolidation": "derived",
+          "lineage": 6
+        }
+      ]
+    },
+    {
+      "slug": "glava-2",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава 2",
+      "heading": "Срокове и правилници",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 8
+        }
+      ]
+    },
+    {
+      "slug": "chl-7",
+      "path": [
+        {
+          "t": "art",
+          "n": 7,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 7",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11",
+            "to": "2022-03-07"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "Препратка, която не води до действаща разпоредба, се отстранява в 30-дневен срок.",
+          "textSha256": "a3126d994b2357be51ec942f1451120ddaa002e18713e56842b18d8dcb8c542e",
+          "consolidation": "derived",
+          "lineage": 9
+        },
+        {
+          "span": {
+            "from": "2022-03-07"
+          },
+          "published": "2022-03-04",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 18,
+              "date": "2022-03-04"
+            },
+            "by": {
+              "act": "zid-zpp-2022-18",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ЗИД на ЗПП (ДВ, бр. 18 от 2022 г.)",
+              "slug": "par-2-pzr"
+            }
+          },
+          "text": "(Отм. – ДВ, бр. 18 от 2022 г.)",
+          "textSha256": "0611cdc0c053c2feee481f900f72a71e9f92b670000369ae244b7ea8c034bf5c",
+          "consolidation": "derived",
+          "lineage": 9
+        }
+      ]
+    },
+    {
+      "slug": "chl-9",
+      "path": [
+        {
+          "t": "art",
+          "n": 9,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 9",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "Срокът по чл. 7 се удължава с 14 дни, когато препратката води към друг акт.",
+          "textSha256": "21575f2c03de683efd75d2432ebcfbba5462f934ec28344bb2f839ca5e7a787b",
+          "consolidation": "derived",
+          "lineage": 10
+        }
+      ]
+    },
+    {
+      "slug": "chl-12",
+      "path": [
+        {
+          "t": "art",
+          "n": 12,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 12",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11",
+            "to": "2023-08-07"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "Министърът на примерите издава правилник за прилагане на закона.",
+          "textSha256": "7e6384f82c9022dfc6314b7bb93d594b2ec92efbcae41078d89caa80cbbd4537",
+          "consolidation": "derived",
+          "lineage": 11
+        },
+        {
+          "span": {
+            "from": "2023-08-07"
+          },
+          "published": "2023-08-04",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2023,
+              "number": 64,
+              "date": "2023-08-04"
+            },
+            "by": {
+              "act": "zid-zpp-2023-64",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 5,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 5 от ЗИД на ЗПП (ДВ, бр. 64 от 2023 г.)",
+              "slug": "par-5-pzr"
+            }
+          },
+          "text": "(Отм. – ДВ, бр. 64 от 2023 г.)",
+          "textSha256": "2cebe779c8c390d0b42ea84137ac4ef576a7148e2e9b5edffc53d5ee78720449",
+          "consolidation": "derived",
+          "lineage": 11
+        }
+      ]
+    },
+    {
+      "slug": "chl-15a",
+      "path": [
+        {
+          "t": "art",
+          "n": 15,
+          "s": 1,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 15а",
+      "parent": "glava-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2025-12-05",
+            "to": "2027-01-01"
+          },
+          "published": "2025-12-02",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2025,
+              "number": 101,
+              "date": "2025-12-02"
+            },
+            "by": {
+              "act": "zid-zpp-2025-101",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 4,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 4 от ЗИД на ЗПП (ДВ, бр. 101 от 2025 г.)",
+              "slug": "par-4-pzr"
+            }
+          },
+          "text": "(Нов – ДВ, бр. 101 от 2025 г., в сила от 01.01.2027 г.) Регистърът по чл. 5 се води и на хартиен носител, освен ако в Кодекса за демонстрационните процедури е предвидено друго.",
+          "textSha256": "e6a497951d046a797cd620f2b9eaef17792bb5488c6d8079800d40c36c79fe6b",
+          "consolidation": "derived",
+          "lineage": 12
+        },
+        {
+          "span": {
+            "from": "2027-01-01"
+          },
+          "published": "2025-12-02",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2025,
+              "number": 101,
+              "date": "2025-12-02"
+            },
+            "by": {
+              "act": "zid-zpp-2025-101",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 4,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 4 от ЗИД на ЗПП (ДВ, бр. 101 от 2025 г.)",
+              "slug": "par-4-pzr"
+            }
+          },
+          "text": "(Нов – ДВ, бр. 101 от 2025 г., в сила от 01.01.2027 г.) Регистърът по чл. 5 се води и на хартиен носител, освен ако в Кодекса за демонстрационните процедури е предвидено друго.",
+          "textSha256": "e6a497951d046a797cd620f2b9eaef17792bb5488c6d8079800d40c36c79fe6b",
+          "consolidation": "derived",
+          "lineage": 12
+        }
+      ]
+    },
+    {
+      "slug": "par-1-dr",
+      "path": [
+        {
+          "t": "sec",
+          "n": 1,
+          "s": 0,
+          "sup": 0,
+          "zone": "dr"
+        }
+      ],
+      "label": "§ 1 от ДР",
+      "heading": "Допълнителна разпоредба",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-11"
+          },
+          "published": "2019-02-08",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2019,
+              "number": 12,
+              "date": "2019-02-08"
+            }
+          },
+          "text": "§ 1. По смисъла на този закон „примерна препратка“ е изричното посочване на разпоредба от измислен нормативен акт.",
+          "textSha256": "acf74aefb2d4850bc2e39fd437371c59f6be414adfe42961cd068734bfff4f7a",
+          "consolidation": "derived",
+          "lineage": 13
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-zpp-1",
+      "src": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 2 от ЗПП",
+        "slug": "chl-2"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          }
+        ],
+        "label": "§ 1 от ДР на ЗПП",
+        "slug": "par-1-dr"
+      },
+      "kind": "definition",
+      "quote": "§ 1 от допълнителната разпоредба",
+      "start": 56,
+      "end": 88,
+      "live": {
+        "from": "2019-02-11"
+      },
+      "intended": 13
+    },
+    {
+      "id": "r-zpp-2",
+      "src": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 3 от ЗПП",
+        "slug": "chl-3"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 5, ал. 1 от ЗПП",
+        "slug": "chl-5/al-1"
+      },
+      "kind": "self",
+      "quote": "чл. 5, ал. 1",
+      "start": 10,
+      "end": 22,
+      "live": {
+        "from": "2019-02-11"
+      },
+      "intended": 6
+    },
+    {
+      "id": "r-zpp-3",
+      "src": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 9 от ЗПП",
+        "slug": "chl-9"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 7 от ЗПП",
+        "slug": "chl-7"
+      },
+      "kind": "self",
+      "quote": "чл. 7",
+      "start": 10,
+      "end": 15,
+      "live": {
+        "from": "2019-02-11"
+      },
+      "intended": 9
+    },
+    {
+      "id": "r-zpp-4",
+      "src": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 15,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 15а от ЗПП",
+        "slug": "chl-15a"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 5 от ЗПП",
+        "slug": "chl-5"
+      },
+      "kind": "self",
+      "quote": "чл. 5",
+      "start": 70,
+      "end": 75,
+      "live": {
+        "from": "2027-01-01"
+      },
+      "intended": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "zpp-chl-9--r1",
+      "act": "zpp",
+      "reference": "r-zpp-3",
+      "src": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 9 от ЗПП",
+        "slug": "chl-9"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 7 от ЗПП",
+        "slug": "chl-7"
+      },
+      "kind": "repealed",
+      "tier": "proven",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2022-03-07",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2022,
+            "number": 18,
+            "date": "2022-03-04"
+          },
+          "by": {
+            "act": "zid-zpp-2022-18",
+            "path": [
+              {
+                "t": "sec",
+                "n": 2,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 2 от ЗИД на ЗПП (ДВ, бр. 18 от 2022 г.)",
+            "slug": "par-2-pzr"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-18-2022",
+          "quote": "§ 2. Член 7 се отменя.",
+          "fact": "чл. 7 ЗПП отменен, ДВ бр. 18/2022"
+        },
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-12-2019",
+          "quote": "Срокът по чл. 7 се удължава",
+          "fact": "чл. 9 ЗПП препраща към чл. 7"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Zpp",
+        "theorem": "Corpus.Zpp.f_zpp_chl_9__r1",
+        "statement": "check corpus r_zpp_chl_9__r1 (ymd 2026 12 1) = .defect .repealed\nfirstBreak corpus r_zpp_chl_9__r1 = some (ymd 2022 3 7)",
+        "source": "/-- чл. 9 от ЗПП → чл. 7 от ЗПП -/\ndef r_zpp_chl_9__r1 : Reference :=\n  ⟨⟨3, [.art 9 0 0]⟩, ⟨3, [.art 7 0 0]⟩, .self, ⟨(ymd 2019 2 11), none⟩, some 9⟩\ntheorem f_zpp_chl_9__r1 : check corpus r_zpp_chl_9__r1 (ymd 2026 12 1) = .defect .repealed := by decide\ntheorem f_zpp_chl_9__r1_blame : firstBreak corpus r_zpp_chl_9__r1 = some (ymd 2022 3 7) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 9 ЗПП препраща към чл. 7 ЗПП, който е отменен от ДВ, бр. 18 от 2022 г. Препратката не води до действаща разпоредба.",
+        "en": "Art. 9 ZPP refers to Art. 7 ZPP, which was repealed by State Gazette No. 18/2022. The reference leads to no provision in force."
+      }
+    },
+    {
+      "id": "zpp-chl-3--r1",
+      "act": "zpp",
+      "reference": "r-zpp-2",
+      "src": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 3 от ЗПП",
+        "slug": "chl-3"
+      },
+      "tgt": {
+        "act": "zpp",
+        "path": [
+          {
+            "t": "art",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 5, ал. 1 от ЗПП",
+        "slug": "chl-5/al-1"
+      },
+      "kind": "misdirected",
+      "tier": "probable",
+      "asOf": "2026-12-01",
+      "brokenSince": {
+        "date": "2023-08-07",
+        "cause": {
+          "type": "renumbered",
+          "dv": {
+            "year": 2023,
+            "number": 64,
+            "date": "2023-08-04"
+          },
+          "by": {
+            "act": "zid-zpp-2023-64",
+            "path": [
+              {
+                "t": "sec",
+                "n": 3,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 3 от ЗИД на ЗПП (ДВ, бр. 64 от 2023 г.)",
+            "slug": "par-3-pzr"
+          },
+          "from": [
+            {
+              "t": "art",
+              "n": 5,
+              "s": 0,
+              "sup": 0
+            },
+            {
+              "t": "para",
+              "n": 1,
+              "s": 0,
+              "sup": 0
+            }
+          ]
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=DEMO-64-2023",
+          "quote": "Досегашната ал. 1 става ал. 2.",
+          "fact": "досегашната ал. 1 на чл. 5 ЗПП става ал. 2"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Zpp",
+        "theorem": "Corpus.Zpp.f_zpp_chl_3__r1",
+        "statement": "check corpus r_zpp_chl_3__r1 (ymd 2026 12 1) = .defect .misdirected\nfirstBreak corpus r_zpp_chl_3__r1 = some (ymd 2023 8 7)",
+        "source": "/-- чл. 3 от ЗПП → чл. 5, ал. 1 от ЗПП -/\ndef r_zpp_chl_3__r1 : Reference :=\n  ⟨⟨3, [.art 3 0 0]⟩, ⟨3, [.art 5 0 0, .para 1 0 0]⟩, .self, ⟨(ymd 2019 2 11), none⟩, some 6⟩\ntheorem f_zpp_chl_3__r1 : check corpus r_zpp_chl_3__r1 (ymd 2026 12 1) = .defect .misdirected := by decide\ntheorem f_zpp_chl_3__r1_blame : firstBreak corpus r_zpp_chl_3__r1 = some (ymd 2023 8 7) := by decide",
+        "axioms": [
+          "propext"
+        ],
+        "checked": "2026-12-10T12:13:49+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "Чл. 3 ЗПП препраща към чл. 5, ал. 1. След ДВ, бр. 64 от 2023 г. старата ал. 1 е преномерирана в ал. 2, а на нейно място стои нов текст. Препратката сочи към друго съдържание. Вероятно: преномерирането е изведено от нашата консолидация.",
+        "en": "Art. 3 ZPP refers to Art. 5(1). After State Gazette No. 64/2023 the old paragraph 1 was renumbered to paragraph 2 and new text took its place. The reference now points at different content. Probable: the renumbering comes from our own consolidation."
+      }
+    }
+  ]
+}

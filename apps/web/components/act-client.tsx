@@ -1,0 +1,160 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+"use client";
+
+import type { Act, Finding, Reference, Unit } from "@murtvi/schema";
+import { useTranslations } from "next-intl";
+import { formatDate, formatDv } from "@/lib/format";
+import { findingActiveAt, versionAt, type RefState } from "@/lib/legal/timeline";
+import type { Lang } from "@/lib/trust";
+import { DayLink, useDay } from "./day";
+import { StateMark, TierMark } from "./marks";
+
+type Targets = Record<string, Pick<Unit, "versions">>;
+const key = (r: { act: string; slug: string }) => `${r.act}/${r.slug}`;
+
+function activeFindings(findings: Finding[], refs: Reference[], targets: Targets, day: string) {
+  const byId = new Map(refs.map((r) => [r.id, r]));
+  return findings.filter((f) => findingActiveAt(f, byId.get(f.reference), targets[key(f.tgt)], day));
+}
+
+/** Structure tree: chapters → provisions, each with its status and open defects on the day. */
+export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" | "references" | "summary">; targets: Targets }) {
+  const { day } = useDay();
+  const t = useTranslations("status");
+  const tk = useTranslations("kind");
+  const active = activeFindings(act.findings, act.references, targets, day);
+  const roots = act.units.filter((u) => !u.parent);
+  const kids = (slug: string) => act.units.filter((u) => u.parent === slug);
+
+  const Item = ({ u, depth }: { u: Unit; depth: number }) => {
+    const v = versionAt(u, day);
+    const isContainer = u.path.at(-1)?.t === "chapter" || (u.heading && !v?.text && kids(u.slug).length > 0);
+    const defects = active.filter((f) => f.src.slug === u.slug || f.src.slug.startsWith(`${u.slug}/`));
+    const status = v?.status ?? "absent";
+    const state: RefState = status === "live" ? "ok" : status === "pending" ? "signal" : "defect";
+    const children = kids(u.slug);
+    return (
+      <li>
+        {isContainer ? (
+          <p className="mt-4 text-[13px] font-medium text-text-primary">
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-tertiary">{u.label}</span> {u.heading}
+          </p>
+        ) : (
+          <div className="flex items-center justify-between gap-3 border-b border-border-faint py-1.5" style={{ paddingLeft: depth * 16 }}>
+            <DayLink href={`/akt/${act.summary.slug}/${u.slug}`} className="text-[14px] hover:underline">
+              {u.label}
+              {u.heading ? <span className="ml-2 text-text-tertiary">{u.heading}</span> : null}
+            </DayLink>
+            <span className="flex items-center gap-3">
+              {defects.map((f) => (
+                <TierMark key={f.id} tier={f.tier} label={tk(f.kind)} className="!normal-case" />
+              ))}
+              {status !== "live" ? <StateMark state={state} label={t(status)} /> : null}
+            </span>
+          </div>
+        )}
+        {children.length ? (
+          <ul>
+            {children.map((c) => (
+              <Item key={c.slug} u={c} depth={isContainer ? depth : depth + 1} />
+            ))}
+          </ul>
+        ) : null}
+      </li>
+    );
+  };
+
+  return (
+    <ul aria-label={act.summary.short}>
+      {roots.map((u) => (
+        <Item key={u.slug} u={u} depth={0} />
+      ))}
+    </ul>
+  );
+}
+
+/** The act's findings that apply on the selected day. */
+export function ActFindings({ act, targets, lang }: { act: Pick<Act, "findings" | "references">; targets: Targets; lang: Lang }) {
+  const { day } = useDay();
+  const t = useTranslations("act");
+  const tt = useTranslations("tier");
+  const tk = useTranslations("kind");
+  const active = activeFindings(act.findings, act.references, targets, day);
+  return (
+    <section aria-labelledby="findings-h">
+      <h2 id="findings-h" className="text-xl tracking-tight">
+        {t("findingsOnDay", { date: formatDate(day, lang) })}
+      </h2>
+      {active.length === 0 ? (
+        <p className="mt-3 text-[14px] text-text-secondary">{t("noFindings")}</p>
+      ) : (
+        <ul className="mt-4 divide-y divide-border border-y border-border">
+          {active.map((f) => (
+            <li key={f.id} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:gap-4">
+              <TierMark tier={f.tier} label={tt(f.tier)} />
+              <DayLink href={`/nahodka/${f.id}`} className="text-[14px] hover:underline">
+                <span className="text-text-primary">{f.src.label}</span>
+                <span className="text-text-tertiary"> → </span>
+                <span>{f.tgt.label}</span>
+                <span className="ml-2 text-text-secondary">· {tk(f.kind)}</span>
+              </DayLink>
+              <span className="font-mono text-[11px] tabular text-text-tertiary">{f.brokenSince ? formatDate(f.brokenSince.date, lang) : ""}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/** Amendment timeline strip: every ДВ issue that touched the act, positioned in time. */
+export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "units">; lang: Lang }) {
+  const { day, setDay } = useDay();
+  const t = useTranslations("act");
+  const tl = act.timeline;
+  if (!tl.length) return null;
+  const t0 = Date.parse(tl[0]!.dv.date);
+  const t1 = Math.max(Date.parse(tl.at(-1)!.dv.date), Date.parse(day));
+  const pos = (d: string) => (t1 === t0 ? 0 : ((Date.parse(d) - t0) / (t1 - t0)) * 100);
+  const effective = (dv: { year: number; number: number; date: string }) =>
+    act.units
+      .flatMap((u) => u.versions)
+      .filter((v) => v.cause.dv?.year === dv.year && v.cause.dv.number === dv.number && v.span.from >= dv.date)
+      .map((v) => v.span.from)
+      .sort()[0] ?? dv.date;
+  return (
+    <section aria-labelledby="timeline-h">
+      <h2 id="timeline-h" className="text-xl tracking-tight">
+        {t("timeline")}
+      </h2>
+      <div className="relative mt-6 h-10" aria-hidden="true">
+        <div className="absolute inset-x-0 top-4 h-px bg-border-strong" />
+        {tl.map((e) => (
+          <span key={`${e.dv.year}-${e.dv.number}`} className="absolute top-2 h-5 w-px bg-text-secondary" style={{ left: `${pos(e.dv.date)}%` }} />
+        ))}
+        <span className="absolute top-1 size-[9px] -translate-x-1/2 rotate-45 border border-text-primary bg-background" style={{ left: `${Math.min(100, pos(day))}%` }} />
+      </div>
+      <ol className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4" aria-label={t("timelineLabel")}>
+        {tl.map((e) => {
+          const eff = effective(e.dv);
+          const isCurrent = eff <= day;
+          return (
+            <li key={`${e.dv.year}-${e.dv.number}`}>
+              <button
+                type="button"
+                onClick={() => setDay(eff)}
+                className={`w-full rounded-[var(--radius-md)] border p-3 text-left text-[13px] transition-colors hover:bg-surface-muted ${isCurrent ? "border-border-strong" : "border-border opacity-70"}`}
+              >
+                <span className="block font-mono text-[11.5px] tabular text-text-primary">{formatDv(e.dv, lang)}</span>
+                <span className="block font-mono text-[10.5px] text-text-tertiary">{formatDate(e.dv.date, lang)}</span>
+                <span className="mt-1 block text-text-secondary">{e.change}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

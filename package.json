@@ -2,13 +2,16 @@
   "name": "murtvichlenove",
   "private": true,
   "packageManager": "pnpm@10.21.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "check-types": "turbo run check-types",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "demo:data": "node apps/web/scripts/generate-demo-data.ts && cd pipeline && uv run murtvi certify ../data/demo/export --write"
   },
   "devDependencies": {
     "turbo": "^2.6.0"

@@ -1,0 +1,58 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Container, TierMark } from "@/components/marks";
+import { TIER_DEFINITION, trustBoundary, type Lang } from "@/lib/trust";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "pages.method" });
+  return { title: t("title"), description: t("lede") };
+}
+
+export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const lang = locale as Lang;
+  const t = await getTranslations("pages.method");
+  const tt = await getTranslations("tier");
+  const tb = trustBoundary("repealed", "proven", lang);
+  return (
+    <Container className="py-14">
+      <p className="vx-eyebrow">{t("eyebrow")}</p>
+      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
+      <div className="vx-prose mt-12 max-w-3xl">
+        <h2>{t("s1")}</h2>
+        <p>{t("p1")}</p>
+        <h2>{t("s2")}</h2>
+        <p>{t("p2")}</p>
+        <h2>{t("s3")}</h2>
+      </div>
+      <ul className="mt-4 grid max-w-4xl gap-4 md:grid-cols-3">
+        {(["proven", "probable", "signal"] as const).map((tier) => (
+          <li key={tier} className="mc-panel p-5">
+            <TierMark tier={tier} label={tt(tier)} />
+            <p className="mt-3 text-[14px] text-text-secondary">{TIER_DEFINITION[tier][lang]}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="vx-prose mt-12 max-w-3xl">
+        <h2>{t("s4")}</h2>
+        <p>{t("p4")}</p>
+      </div>
+      <blockquote className="mt-4 max-w-3xl rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-5 text-[14.5px]">
+        <p>{tb.proves}</p>
+        <p className="mt-1">{tb.doesNotProve}</p>
+      </blockquote>
+      <div className="vx-prose mt-12 max-w-3xl">
+        <h2>{t("s5")}</h2>
+        <p>{t("p5")}</p>
+        <h2>{t("s6")}</h2>
+        <p>{t("p6")}</p>
+      </div>
+    </Container>
+  );
+}

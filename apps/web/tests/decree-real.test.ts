@@ -52,12 +52,9 @@ const want = (id: string) => ({
 
 /** Cases the reader gets wrong today, with why. Keys: `<nn>/citations` or `<nn>/date`. */
 const KNOWN: Record<string, string> = {
-  "02/citations": "act before the article: „нарушение на КЗ чл.483, ал.1, т.1“",
   "03/date": "no single violation date (unregistered for a period); reads the registration deadline",
   "05/citations": "act title cut at the anonymised „О. С.“ (a dot inside the title)",
   "06/citations": "„т.2 от Заповед …“ cites a point of an order without „чл.“; not read",
-  "08/citations": "„РЕГЛАМЕНТ (ЕС) № 165/2014“: the title is cut at the parenthesis",
-  "16/citations": "Roman „ал. II“ ends the chain, so „чл. 68в във вр. с чл. 68г ал. II от ЗЗП“ loses the act",
 };
 
 const ids = readdirSync(DIR)

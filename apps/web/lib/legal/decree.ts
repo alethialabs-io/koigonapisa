@@ -82,6 +82,17 @@ export type DecreeResult = { type: "empty" } | { type: "bad-date"; date: string 
 
 // ── Text ──────────────────────────────────────────────────────────────────────
 
+function fromRoman(r: string): number {
+  const v: Record<string, number> = { I: 1, V: 5, X: 10 };
+  let n = 0;
+  for (let i = 0; i < r.length; i++) {
+    const a = v[r[i]!]!;
+    const b = v[r[i + 1] ?? ""] ?? 0;
+    n += a < b ? -a : a;
+  }
+  return n;
+}
+
 /** Collapse whitespace and unify the dashes and quotes decrees are typed with. */
 export function normaliseDecree(text: string): string {
   return (
@@ -89,6 +100,8 @@ export function normaliseDecree(text: string): string {
       .replace(/ /g, " ")
       .replace(/[‐‑‒–—]/g, "-")
       .replace(/\s+/g, " ")
+      // Roman paragraph numbers: „ал. II“ → „ал. 2“.
+      .replace(/(ал\.?\s*)([IVX]{1,5})(?![\p{L}\d])/gu, (_m, head: string, roman: string) => `${head}${fromRoman(roman)}`)
       // Glued keywords: „чл. 100ал.1“, „ал.1т.1“ → „чл. 100 ал.1“, „ал.1 т.1“.
       .replace(/(\d)(?=(?:ал|т|чл|б|пр|изр|предл)\.)/gu, "$1 ")
       // A letter suffix typed after a space: „чл. 209 а ал.1“, „чл. 68 Г от“, „чл. 210 в ЗЗП“ → „чл. 209а“ …
@@ -123,9 +136,9 @@ function actMatchers(acts: ActName[]): { slug: string; re: RegExp }[] {
 
 // An unknown act: an acronym with at least two capitals (ЗДвП, ЗАНН, НК), or a title phrase.
 const UNKNOWN_ACRONYM = /^([А-ЯЁ](?:[А-ЯЁа-яё]{0,5})?[А-ЯЁ][А-ЯЁа-яё]{0,3})(?![\p{L}\d])/u;
-const TITLE_START = /^[„"“]?(?=(?:Закона?|Кодекса?|Наредба(?:та)?|Правилника?|Конституцията|Указа?|Решение(?:то)?|Тарифа(?:та)?)\s)/u;
+const TITLE_START = /^[„"“]?(?=(?:Закона?|Кодекса?|Наредба(?:та)?|Правилника?|Конституцията|Указа?|Решение(?:то)?|Тарифа(?:та)?|Регламента?|РЕГЛАМЕНТ)\s)/u;
 // One word of a title: dots only inside numbers and dates („Н-18/13.12.2006“), or „г.“ after a year.
-const TITLE_WORD = /\s*((?:[^\s,;:()"“”„.]|\.(?=\d))+)(\.?)/uy;
+const TITLE_WORD = /\s*(\((?:ЕС|ЕО|ЕИО|Евратом)\)|(?:[^\s,;:()"“”„.]|\.(?=\d))+)(\.?)/uy;
 // Words that end a title: the next clause has begun.
 const TITLE_STOP = /^(?:вр|във|като|когато|който|която|които|с|със|е|са|не|му|ѝ|им|се|бил|била|\[…\]|…|\/.*)$|^(?:извършен|глоба|санкци|налож|издаде|състав)/u;
 const TITLE_TAIL = /^(?:на|за|от|и|в|по|с|към)$/u;
@@ -176,10 +189,11 @@ function parseActRef(rest: string, matchers: { slug: string; re: RegExp }[]): Ac
   }
   const same = SAME_ACT.exec(s);
   if (same && lead) return { same: true, actText: same[0], len: offset + same[0].length };
-  const ac = UNKNOWN_ACRONYM.exec(s);
-  if (ac) return { actText: ac[1], len: offset + ac[0].length };
+  // A title before an acronym: „РЕГЛАМЕНТ (ЕС) № …“ is all capitals but not an acronym.
   const title = readTitle(s);
   if (title) return { actText: title.text, len: offset + title.len };
+  const ac = UNKNOWN_ACRONYM.exec(s);
+  if (ac) return { actText: ac[1], len: offset + ac[0].length };
   return null;
 }
 
@@ -300,6 +314,13 @@ export function extractCitations(t: string, acts: ActName[], unread?: Unread[]):
       end += ref.len;
       act = ref.same ? lastAct : { ...(ref.act ? { act: ref.act } : {}), ...(ref.actText ? { actText: ref.actText } : {}) };
       if (!ref.same) lastAct = act;
+    } else {
+      // The act named before the article: „нарушение на КЗ чл. 483, ал. 1“.
+      const before = /(?:^|[\s,(])([А-ЯЁ](?:[А-ЯЁа-яё]{0,5})?[А-ЯЁ][А-ЯЁа-яё]{0,3})\s*$/u.exec(t.slice(Math.max(0, start - 16), start));
+      if (before && before[1] !== "НП" && before[1] !== "АУАН") {
+        const known = matchers.find(({ re }) => re.test(before[1]!));
+        act = known ? { act: known.slug, actText: before[1]! } : { actText: before[1]! };
+      }
     }
     consumed = end;
     const role = roleBefore(t, start);

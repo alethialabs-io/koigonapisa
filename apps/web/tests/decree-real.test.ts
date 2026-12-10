@@ -16,7 +16,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { pathLabel } from "@/lib/legal/path";
-import { extractCitations, findDates, normaliseDecree, violationDate } from "@/lib/legal/decree";
+import type { Act, Index } from "@murtvi/schema";
+import { checkDecree, checkReading, extractCitations, findDates, normaliseDecree, parseReading, readDecree, strippedReading, violationDate, type DecreeCheck } from "@/lib/legal/decree";
 import { REPO, readJson } from "./helpers";
 
 const DIR = path.join(REPO, "apps/web/tests/fixtures/np");
@@ -75,6 +76,25 @@ describe("real penalty decrees", () => {
     });
     run("date")(`${id}: violation date${KNOWN[`${id}/date`] ? ` (known: ${KNOWN[`${id}/date`]})` : ""}`, () => {
       expect(read(id).date).toBe(want(id).date);
+    });
+  }
+});
+
+describe("real penalty decrees, checked end to end", () => {
+  const acts = index.acts.map((a) => readJson(path.join(REPO, "data/export/acts", `${a.slug}.json`)) as Act);
+  const ds = { index: index as unknown as Index, acts };
+  const today = (index as unknown as Index).asOf;
+
+  for (const id of ids) {
+    it(`${id}: the browser's stripped reading gives the server's result`, () => {
+      const text = readFileSync(path.join(DIR, `${id}.txt`), "utf8");
+      const whole = checkDecree(ds, text, undefined, today) as DecreeCheck;
+      expect(whole.type).toBe("decree");
+      const reading = parseReading(JSON.parse(JSON.stringify(strippedReading(readDecree(text, names)!))));
+      expect(typeof reading).not.toBe("string");
+      const split = checkReading(ds, reading as Exclude<typeof reading, string>, undefined, today) as DecreeCheck;
+      expect(split.date).toBe(whole.date);
+      expect(split.links.map((l) => [l.citation.raw, l.result.type])).toEqual(whole.links.map((l) => [l.citation.raw, l.result.type]));
     });
   }
 });

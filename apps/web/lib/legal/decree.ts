@@ -422,7 +422,7 @@ export function readDecree(input: string, acts: ActName[]): DecreeReading | null
 
 /** A reading without the text around the dates: what the browser sends to the server. */
 export function strippedReading(r: DecreeReading): DecreeReading {
-  return { ...r, dates: r.dates.map(({ iso, kind }) => ({ iso, kind, context: "" })) };
+  return { ...r, dates: r.dates.map(({ iso, kind, strong }) => ({ iso, kind, context: "", ...(strong ? { strong } : {}) })) };
 }
 
 const SEG_TYPES = new Set(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec"]);
@@ -466,7 +466,7 @@ export function parseReading(v: unknown): DecreeReading | string {
   const dates: FoundDate[] = [];
   for (const d of r.dates as Record<string, unknown>[]) {
     if (!d || !isIsoDate(d.iso as string) || !["violation", "decree", "other"].includes(d.kind as string)) return "Malformed date.";
-    dates.push({ iso: d.iso as string, kind: d.kind as DateKind, context: "" });
+    dates.push({ iso: d.iso as string, kind: d.kind as DateKind, context: "", ...(d.strong === true ? { strong: true } : {}) });
   }
   const unread = Array.isArray(r.unread)
     ? (r.unread as Record<string, unknown>[]).filter((u) => u && str(u.raw, 80)).slice(0, 200).map((u) => ({ at: int(u.at, 1e6) ? (u.at as number) : 0, raw: u.raw as string }))

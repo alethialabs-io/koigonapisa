@@ -1,0 +1,16 @@
+version = 1
+
+[[annotations]]
+path = ["apps/**"]
+SPDX-FileCopyrightText = "2026 Alethia Labs"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["kernel/**", "pipeline/**", "packages/**"]
+SPDX-FileCopyrightText = "2026 Alethia Labs"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["data/**", "docs/**", "review/**", "README.md", "REUSE.toml", ".gitignore"]
+SPDX-FileCopyrightText = "2026 Alethia Labs"
+SPDX-License-Identifier = "CC0-1.0"

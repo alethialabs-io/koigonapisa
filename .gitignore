@@ -1,0 +1,19 @@
+# Node
+node_modules/
+.next/
+.turbo/
+.velite/
+*.tsbuildinfo
+# Lean
+kernel/.lake/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw source bytes live in release assets / object store, not git
+data/raw/
+# OS / env
+.DS_Store
+.env*
+!.env.example

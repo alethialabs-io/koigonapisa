@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: 2026 Alethia Labs
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { describe, expect, it } from "vitest";
+import { isLocaleImage } from "@/lib/locale-image";
+
+describe("share-image paths pass the locale proxy as they are", () => {
+  it("serves the image URLs Next emits, home included", () => {
+    for (const p of ["/bg/opengraph-image", "/en/twitter-image", "/bg/akt/gpk/opengraph-image", "/en/nahodka/x--r1/twitter-image"]) {
+      expect(isLocaleImage(p), p).toBe(true);
+    }
+  });
+  it("leaves pages to next-intl", () => {
+    for (const p of ["/bg", "/bg/akt/gpk", "/opengraph-image", "/akt/opengraph-image-x", "/de/opengraph-image"]) {
+      expect(isLocaleImage(p), p).toBe(false);
+    }
+  });
+});

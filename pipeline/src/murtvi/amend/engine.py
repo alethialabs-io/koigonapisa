@@ -26,7 +26,7 @@ from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import RANK, ZONES, parse_heading, parse_slug, parse_zone, path_slug
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
-from murtvi.parse.structure import ParsedAct
+from murtvi.parse.structure import ParsedAct, bare_title
 
 Status = Literal["live", "repealed", "voided"]
 Consolidation = Literal["verbatim", "derived", "partial"]
@@ -204,7 +204,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
                 chap = (h[0],)
             else:
                 chap = ()
-            nodes.append(PNode(hp, "", h[1] or None))
+            nodes.append(PNode(hp, "", bare_title(h[1]) or None))
         elif (
             nodes
             and nodes[-1].heading is None
@@ -552,11 +552,28 @@ class ActState:
         self._words_once(op, change, step)
 
     def _words_once(self, op: AmendOp, change: Change, step: Step) -> None:
+        if any(x and re.search(r"\s,", x) for x in (op.old, op.new, op.anchor)):
+            # "букви „в“, „к“, „л“ , „м“ и „н“" (ДВ бр. 9/2017, § 17; бр. 60/2020, § 58): the
+            # text never keeps a space before a comma (_tidy)
+            def unspace(x: str | None) -> str | None:
+                return re.sub(r"\s+,", ",", x) if x else x
+
+            op = replace(op, old=unspace(op.old), new=unspace(op.new), anchor=unspace(op.anchor))
         scope = self._scope(op)
         to_end = op.kind == "delete-words" and op.note == "to end"
         needle = op.anchor if op.kind == "insert-words" or to_end else op.old
         if op.kind in ("append-words", "prepend-words"):
             self._edge_words(op, change, step, scope)
+            return
+        if op.note == "final mark":
+            # "В т. 4 накрая точката и запетаята се заменя с точка" (ДВ бр. 106/2023, § 14)
+            targets = [n for n in scope if any(n.path == t for t in op.targets)] or scope[:1]
+            for n in targets:
+                body = n.text.rstrip()
+                if not body.endswith(op.old or "\0"):
+                    raise StepError(f"{n.slug} does not end with „{op.old}“")
+                n.text = body[: len(body) - len(op.old or "")] + (op.new or "")
+                self._touch(n, change, step)
             return
         if op.kind == "delete-words" and needle is None and op.sentence:
             self._delete_sentence(op, change, step)
@@ -618,7 +635,14 @@ class ActState:
                     op = replace(op, old=quoted, new=op.new[:k] + "“" + op.new[k:])
                     needle = quoted
                     break
-        if not hits and op.kind in ("replace-words", "delete-words") and op.old:
+        # not for "навсякъде": "министъра на икономиката" there is a form of its own, which
+        # the same act changes in another op ("министърът на …", ДВ бр. 41/2024, § 58)
+        if (
+            not hits
+            and op.kind in ("replace-words", "delete-words")
+            and op.old
+            and not op.everywhere
+        ):
             # "правомощията си по чл. 369, ал. 4" in "правомощието си по чл. 369, ал. 4" (ДВ
             # бр. 32/2010, § 51), "затворническо заведение" in "затворническото заведение"
             # (бр. 63/2017, § 4): one word of the quote with another ending, once in the unit
@@ -700,6 +724,12 @@ class ActState:
             new = _balance_quotes(op.new or "")
             if _comma_to_conj(text, i, needle, op):
                 return text[: i - 2] + " " + new + text[j:]
+            if re.search(r"и\s+запетаята\s+пред\s+(?:тях|нея|него)\s+се\s+заменя", op.raw) and (
+                mc := re.search(r",\s*$", text[:i])
+            ):
+                # "думите „когато …“ и запетаята пред тях се заменят със „само когато …“"
+                # (ДВ бр. 96/2019, § 30): the comma goes with the words
+                return text[: mc.start()] + " " + new + text[j:]
             return text[:i] + new + text[j:]
         if op.kind == "delete-words" and op.note == "to end":
             # "след думите „X“ се поставя точка и текстът докрая се заличава": the text ends

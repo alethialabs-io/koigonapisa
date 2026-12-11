@@ -150,7 +150,8 @@ RE_REPLACE_WORDS = _rx(
     + r"\s+(?P<old>"
     + _Q
     + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:с|със)\s*"
-    + r"(?:числото\s+|думите\s+)?(?P<new>"
+    # "се заменят със съюза „или“" (ДВ бр. 17/2021, § 79)
+    + r"(?:числото\s+|думите\s+|думата\s+|съюза\s+)?(?P<new>"
     + _Q
     + ")"
 )
@@ -228,6 +229,13 @@ RE_TRUNCATE = _rx(
     r"(?:докрая|до\s+края)\s+се\s+заличава"
 )
 _TRUNCATE_MARK = {"точка": ".", "точка и запетая": ";", "запетая": ",", "двоеточие": ":"}
+_MARK_OF = {"точката": ".", "точката и запетаята": ";", "запетаята": ",", "двоеточието": ":"}
+#: "В т. 4 накрая точката и запетаята се заменя с точка" (ДВ бр. 106/2023, § 14): the
+#: unit's final mark
+RE_FINAL_MARK = _rx(
+    r"накрая\s+(?P<old>точката\s+и\s+запетаята|точката|запетаята|двоеточието)\s+се\s+"
+    r"заменя(?:т)?\s+(?:с|със)\s+(?P<new>точка\s+и\s+запетая|точка|запетая|двоеточие)\b"
+)
 #: "В ал. 1 изречение второ се заличава" (a whole sentence, no quoted words).
 RE_DELETE_SENTENCE = _rx(
     r"изречение\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличава\b"
@@ -246,7 +254,8 @@ RE_INSERT = _rx(
     r"(?:се\s+)?създава(?:т)?(?:\s+се)?\s+(?:(?:нов|нова|ново|нови)\s+)?(?P<what>.*?)(?::|$|\.\s*$)"
 )
 RE_RENUMBER = _rx(
-    r"досегашн(?:ата|ият|ото|ите|ия)\s+(?P<from>.+?)\s+(?:става|стават)\s+(?:съответно\s+)?"
+    # "Досегашна ал. 3а става ал. 3б." (ДВ бр. 115/2025, § 34)
+    r"досегашн(?:ата|ият|ото|ите|ия|а)\s+(?P<from>.+?)\s+(?:става|стават)\s+(?:съответно\s+)?"
     r"(?:нова\s+|нов\s+|нови\s+)?"  # "Досегашната ал. 2 става нова ал. 3." (бр. 107/2020)
 )
 RE_REPEAL = _rx(r"(?P<subject>.*?)\s*се\s+отменя(?:т)?\b")
@@ -615,6 +624,14 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], str]] = [
         ),
         r"\g<w> „\g<x>,“ се заменят с ",
     ),
+    # "думите „когато …“ и запетаята пред тях се заменят със „…“" (ДВ бр. 96/2019, § 30)
+    (
+        regex.compile(
+            r"(?P<w>думите|думата)\s+„(?P<x>[^„“]+)“\s+и\s+запетаята\s+пред\s+(?:тях|нея|него)"
+            r"\s+(?=се\s+заменя)"
+        ),
+        r"\g<w> „\g<x>“ ",
+    ),
     # "след думите „процедурата“ съюзът „и“ се заменя със запетая и се добавя „…“"
     (
         regex.compile(
@@ -732,6 +749,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             "note": "to end",
         }
         found.append((m.start(), m.end(), "delete-words", kw_end))
+    for m in RE_FINAL_MARK.finditer(rest):
+        consumed.append(m.span())
+        marks = {"old": _MARK_OF[" ".join(m.group("old").split())],
+                 "new": _TRUNCATE_MARK[" ".join(m.group("new").split())]}  # fmt: skip
+        found.append((m.start(), m.end(), "replace-words", {**marks, "note": "final mark"}))
     for m in RE_CONJ_COMMA.finditer(rest):
         if not free(m):
             continue
@@ -1025,6 +1047,19 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         cut = max(stops[-1] if stops else -1, subject.rfind("с изключение на"),
                   subject.rfind(", а "))  # fmt: skip
         clause = subject[cut + 1 :] if cut >= 0 else subject
+        # "т. 6 – относно част втора на приложение № 2 към глава деветнадесета „а“, и т. 7"
+        # (ДВ бр. 104/2013, § 5), "§ 18, т. 2 в частта относно „…“" (бр. 24/2019, § 45): the
+        # words narrow the unit before them and name no unit of their own
+        clause = regex.sub(
+            r"\s*(?:[–-]\s*|\bв\s+частта\s+)относно\s.*?"
+            r"(?=,\s*(?:и\s+)?(?:т\.|§|чл\.|ал\.|параграф|буква)|\s+и\s+(?:т\.|§|чл\.)|$)",
+            "",
+            clause,
+        )
+        # "т. 6, и т. 7": a serial comma, the list goes on
+        clause = regex.sub(
+            r",\s+и\s+(?=(?:т\.|ал\.|буква|б\.)\s*\d|(?:буква|б\.)\s*„)", " и ", clause
+        )
         tg = _citations(clause)
         iso = rule = None
         if m.group("mon"):

@@ -180,6 +180,14 @@ _INSTRUCTION_RE = re.compile(
 # --------------------------------------------------------------------------- parser
 
 
+def bare_title(title: str) -> str:
+    """ "Раздел ІІа „Конкурс за повишаване …“" (ДВ бр. 1/2011, § 59): a heading's title set
+    in quotes of its own is not quoted."""
+    if title.startswith("„") and title.count("„") == 1:
+        return title[1:].removesuffix("“").strip()
+    return title
+
+
 class _ActBuilder:
     def __init__(self, act: ParsedAct) -> None:
         self.act = act
@@ -230,7 +238,7 @@ class _ActBuilder:
             path = (*(self.heads["chapter"].path if "chapter" in self.heads else ()), seg)
         parent = self.heading_parent()
         u = self.add(path, "", parent, line)
-        u.heading = title or None
+        u.heading = bare_title(title) or None
         self.heads[t] = u
         self.zone = None
         self.top = self.para = self.item = self.letter = None

@@ -379,7 +379,9 @@ _POSTPONE_RE = re.compile(
 _POSTPONE_HEAD2_RE = re.compile(
     r"\bВ\s+Закона\s+за\s+(?:изменение|допълнение)[^()]*?\s+на\s+(?P<act>[^()]+?)\s*"
     r"\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)\s+в\s+"
-    r"(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
+    r"(?:(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
+    # "(ДВ, бр. 98 от 2013 г.) в § 10 накрая се добавя …" (ДВ бр. 104/2013, § 5)
+    r"|§\s*(?P<sec2>\d+)\s+накрая)"
 )
 #: "1. Създава се нова т. 2: „2. параграфи 156, 158 и 195, които влизат в сила от 1 януари
 #: 2018 г.;“." (ДВ бр. 76/2016, § 11): a new in-force clause of that §; "В § 68 … накрая се
@@ -387,7 +389,9 @@ _POSTPONE_HEAD2_RE = re.compile(
 #: 32/2009 on the ЗИД на ДОПК of бр. 12/2009)
 _POSTPONE_ADD_RE = re.compile(
     r"(?:Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:?\s*„(?=\d+\.\s*параграф)|"
-    r"накрая\s+се\s+добавя\s+„и\s+(?=§|параграф))"
+    # "в § 10 накрая се добавя „с изключение на § 7, т. 1, …, които влизат в сила от 1
+    # януари 2014 г.“" (ДВ бр. 104/2013, § 5, on the ЗИД на ДОПК of бр. 98/2013)
+    r"накрая\s+се\s+добавя\s+„(?:и|с\s+изключение\s+на)\s+(?=§|параграф))"
     r"(?P<clause>.+?влиза(?:т)?\s+в\s+сила.+?);?“"
 )
 _PERIOD_UNIT = {"год": "y", "мес": "m", "дн": "d", "ден": "d"}
@@ -502,6 +506,12 @@ def defer_to_pending(groups: list[Group]) -> list[Group]:
         for loc in h.ops
         if loc.op.kind in ("replace-words", "insert-words", "append-words")
     ]
+
+    def before(h: Group, g: Group) -> bool:
+        # published earlier: a recipe may list the КС rulings last (ГПК), and бр. 55/2025
+        # re-enacting чл. 78а after КС Решение № 11/2024 voided it is no earlier act
+        return (h.source.dv.date or "", h.order) < (g.source.dv.date or "", g.order)
+
     out: list[Group] = []
     for g in groups:
         keep: list[Located] = []
@@ -510,7 +520,7 @@ def defer_to_pending(groups: list[Group]) -> list[Group]:
             dates = [
                 h.in_force
                 for h, paths in made
-                if h.order < g.order
+                if before(h, g)
                 and h.source.id != g.source.id
                 and h.in_force > g.in_force
                 and any(is_prefix(p, t) for p in paths for t in loc.op.targets)
@@ -521,7 +531,7 @@ def defer_to_pending(groups: list[Group]) -> list[Group]:
                 dates += [
                     h.in_force
                     for h, x in put
-                    if h.order < g.order
+                    if before(h, g)
                     and h.source.id != g.source.id
                     and h.in_force > g.in_force
                     and loc.op.old in (x.op.new or "")
@@ -633,7 +643,7 @@ def postponements(
             foreign = h is not None and any(t.endswith(" на " + act) for t in titles.get(key, []))
             if h is not None and (any(act.startswith(n) for n in names) or foreign):
                 ms = re.match(r"(?:(?:§\s*\d+|Параграф\s+единствен)\.\s*)?В\s+§\s*(\d+)", line)
-                hsec = h.groupdict().get("sec")
+                hsec = h.groupdict().get("sec") or h.groupdict().get("sec2")
                 cur = (*key, int(ms.group(1)) if ms else int(hsec) if hsec else None)
                 of = "" if any(act.startswith(n) for n in names) else act
             elif own is not None and mo is not None:

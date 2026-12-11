@@ -5,11 +5,12 @@
 
 import { Printer } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
-import { formatDate, formatDv, SITE_URL } from "@/lib/format";
+import { formatDate, formatDv, localePath, SITE_URL } from "@/lib/format";
 import type { CheckResult, CheckVerdict } from "@/lib/legal/check";
-import { readDecree, strippedReading, type DecreeCheck, type DecreeLink, type DecreeResult } from "@/lib/legal/decree";
+import { readDecree, strippedReading, type DecreeCheck, type DecreeLink, type DecreeReading, type DecreeResult } from "@/lib/legal/decree";
+import { decreeFragment, readDecreeFragment } from "@/lib/legal/permalink";
 import type { ActName } from "@/lib/legal/citation";
 import { pathLabel } from "@/lib/legal/path";
 import { checkTrustBoundary, type Lang } from "@/lib/trust";
@@ -29,15 +30,26 @@ export function DecreeBox({ lang, demo, acts }: { lang: Lang; demo: boolean; act
   const [result, setResult] = useState<DecreeResult | undefined>();
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [fromLink, setFromLink] = useState(false);
   const abort = useRef<AbortController | null>(null);
 
-  async function run(d: string) {
+  // A link to a check (#np=…) holds the citations and dates, never the decree: re-run it.
+  useEffect(() => {
+    const link = readDecreeFragment(window.location.hash);
+    if (!link) return;
+    void run(link.date ?? "", link.reading);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, []);
+
+  async function run(d: string, linked?: DecreeReading) {
     abort.current?.abort();
-    const reading = readDecree(text, acts);
+    const reading = linked ?? readDecree(text, acts);
     if (!reading) {
       setResult({ type: "empty" });
       return;
     }
+    setFromLink(Boolean(linked));
+    if (linked && d) setDate(d);
     const ctrl = new AbortController();
     abort.current = ctrl;
     setPending(true);
@@ -52,6 +64,7 @@ export function DecreeBox({ lang, demo, acts }: { lang: Lang; demo: boolean; act
       const r = ((await res.json()) as { result: DecreeResult }).result;
       // The server never saw the text around the dates; show the local reading's.
       setResult(r.type === "decree" || r.type === "no-citations" ? { ...r, dates: reading.dates } : r);
+      if (r.type === "decree") window.history.replaceState(null, "", `#${decreeFragment({ ...r, dates: reading.dates })}`);
       setFailed(false);
     } catch (e) {
       if ((e as Error).name !== "AbortError") setFailed(true);
@@ -114,7 +127,8 @@ export function DecreeBox({ lang, demo, acts }: { lang: Lang; demo: boolean; act
         {failed ? <p className="text-[13px] text-text-secondary" role="alert">{t("error")}</p> : null}
         {result ? (
           <div className={pending ? "opacity-60 transition-opacity" : undefined}>
-            <DecreeResultView result={result} lang={lang} demo={demo} onDate={pickDate} acts={acts} />
+            {fromLink ? <p className="mb-3 text-[13px] text-text-secondary print:hidden">{t("fromLink")}</p> : null}
+            <DecreeResultView result={result} lang={lang} demo={demo} onDate={fromLink ? undefined : pickDate} acts={acts} />
           </div>
         ) : null}
       </div>
@@ -272,7 +286,10 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { re
         <p className="text-[18px] font-medium">{t("reportTitle")}</p>
         <p className="mt-1 font-mono text-[11px] text-text-secondary">
           {t("printedFrom", { date: formatDate(new Date().toISOString().slice(0, 10), lang) })} · {t("dataAsOf", { date: formatDate(r.asOf, lang) })}
-          {lean ? ` · Lean ${lean}` : ""} · {SITE_URL}/proveri/np
+          {lean ? ` · Lean ${lean}` : ""}
+        </p>
+        <p className="mt-1 break-all font-mono text-[10px] text-text-tertiary">
+          {t("permalink")}: {SITE_URL}{localePath(lang, "/proveri/np")}#{decreeFragment(r)}
         </p>
       </header>
       <h2 id="decree-result-h" className="text-[17px] font-medium tracking-tight">
@@ -317,6 +334,7 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { re
       ) : null}
       <div className="mt-4 flex flex-wrap gap-3 print:hidden">
         <CopyButton text={reportText(r, t, tc, lang, acts)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
+        <CopyButton text={`${SITE_URL}${localePath(lang, "/proveri/np")}#${decreeFragment(r)}`} label={t("copyLink")} done={t("copied")} failed={t("copyFailed")} />
         <button
           type="button"
           onClick={() => window.print()}

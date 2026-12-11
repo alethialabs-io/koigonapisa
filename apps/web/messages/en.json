@@ -409,7 +409,10 @@
     "coverageLink": "What we check",
     "homeTitle": "Got a penalty decree?",
     "homeText": "Paste its text. We check every provision it relies on, on the date of the violation: does it exist, was it in force, was it repealed or declared unconstitutional. The text never leaves your browser.",
-    "homeCta": "Check a decree"
+    "homeCta": "Check a decree",
+    "copyLink": "Copy a link to this check",
+    "permalink": "Link to this check",
+    "fromLink": "This check was opened from a link. The link holds only the cited provisions and the dates, not the decree's text."
   },
   "coverage": {
     "eyebrow": "Coverage",

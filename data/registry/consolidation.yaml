@@ -438,38 +438,42 @@ acts:
         and amendments to the annexes (приложения) are logged, not applied.
 
   ppzop:
-    # Seed (issue #29): the АОП's consolidated text "PPZOP_23-07-2024.pdf" (Агенция по
-    # обществени поръчки, the body the ЗОП charges with the act's methodology), current
-    # through ДВ бр. 62/2024. No ДВ rebuild: the Правилник was adopted by ПМС № 73/2016
-    # and amended only by Council of Ministers decrees, which have no parliament.bg
-    # entries to discover them. The PDF is converted once to plain text (committed as
-    # data/seeds/ppzop.txt); both are pinned by sha256. Its notes have the same "Обн. ДВ.
-    # бр.28 от 8 Април 2016г." form as the НАП seed of ДОПК.
-    seed:
-      url: "https://www2.aop.bg/wp-content/uploads/2024/08/PPZOP_23-07-2024.pdf"
-      original: "https://www2.aop.bg/wp-content/uploads/2024/08/PPZOP_23-07-2024.pdf"
-      publisher: АОП
-      captured: "2024-08-16"
-      fetched: "2026-12-10"
-      sha256: 6d17429e6600056df9057e34d7004601091583b37c7a047f5c5aad3ce3138e5a
-      format: "application/pdf"
-      converter: "pdftotext 26.09.0 (no -layout), then murtvi.parse.seed.unwrap_pdf_text"
-      text: seeds/ppzop.txt
-      textSha256: 9adee5e83ec7cdff888f2147482f934ce5fc48ecf9b0ddc341486c6bd2cd09ac
-      through: {year: 2024, number: 62}
-      # latest "в сила от" in the seed's own notes (ДВ бр. 62/2024 → 23.07.2024)
-      inForce: "2024-07-23"
-    base: {}
-    amendments: []
+    # Rebuilt from ДВ alone (issue #6). The Правилник was adopted by ПМС № 73/2016 (the
+    # material holds the decree, the Правилник and a Тарифа; the base is taken by its
+    # title, its in-force date from the decree's § 2) and amended only by Council of
+    # Ministers decrees, which have no parliament.bg entries. Issues: the history note
+    # below; each issue's material from the ДВ issue list (broeveList.faces, by date) and
+    # its table of contents, all pages, the material page's issue number checked.
+    base: {idMat: 102518, idObj: 5716, parliament: null}
+    amendments:
+      # бр. 91/2017: ПМС № 251 adopts a Наредба; its ЗР § 1 amends the Правилник
+      - {idMat: 119716, idObj: 7481, parliament: null, short: ПМС 251/2017,
+         act: "Постановление № 251 от 8 ноември 2017 г. за приемане на Наредба за условията и реда за определяне на външни експерти за проверка на технически спецификации при възлагане на обществени поръчки"}
+      # бр. 17/2019: ПМС № 30 adopts a Наредба; its ПЗР § 2 amends the Правилник
+      - {idMat: 135053, idObj: 9000, parliament: null, short: ПМС 30/2019,
+         act: "Постановление № 30 от 20 февруари 2019 г. за приемане на Наредба за външните експерти при предварителен контрол на обществени поръчки"}
+      # бр. 20/2019: correction of ПМС № 30 (§ 4 of its ПЗР: "т. 27, буква „г“", not „в“)
+      - {idMat: 135392, idObj: 9020, parliament: null, short: Поправка ПМС 30/2019,
+         act: "Поправка в Постановление № 30 на Министерския съвет от 2019 г. за приемане на Наредба за външните експерти при предварителен контрол на обществени поръчки (ДВ, бр. 17 от 2019 г.)"}
+      - {idMat: 147144, idObj: 10058, parliament: null, short: ПМС 49/2020,
+         act: "Постановление № 49 от 23 март 2020 г. за изменение и допълнение на Правилника за прилагане на Закона за обществените поръчки, приет с Постановление № 73 на Министерския съвет от 2016 г."}
+      - {idMat: 157782, idObj: 10386, parliament: null, short: ПМС 167/2021,
+         act: "Постановление № 167 от 22 април 2021 г. за изменение и допълнение на Правилника за прилагане на Закона за обществените поръчки, приет с Постановление № 73 на Министерския съвет от 2016 г."}
+      - {idMat: 222562, idObj: 11724, parliament: null, short: ПМС 257/2024,
+         act: "Постановление № 257 от 22 юли 2024 г. за изменение и допълнение на Правилника за прилагане на Закона за обществените поръчки, приет с Постановление № 73 на Министерския съвет от 2016 г."}
     complete:
-      through: "2025-09-30"
+      through: "2024-07-23"
       evidence: >-
-        The seed's history ends with ДВ бр. 62/2024 (ПМС № 257 от 22.07.2024). The АОП's
-        national-legislation page (www2.aop.bg, read 2026-12-10, last updated September
-        2025: it lists ЗОП through бр. 61/2025) names бр. 62/2024 as the latest amendment
-        of the Правилник. No later decree amending the Правилник was found; ДВ issues after
-        September 2025 were not scanned, so a decree published after that date would be
-        missed.
+        History note of ДВ бр. 62/2024 (idMat=222562), the latest amendment: "обн., ДВ, бр.
+        28 от 2016 г.; изм. и доп., бр. 91 от 2017 г., бр. 17 от 2019 г.; попр., бр. 20 от
+        2019 г.; изм. и доп., бр. 29 от 2020 г., бр. 35 от 2021 г. и бр. 25 от 2023 г.".
+        Every issue is in the recipe except бр. 25/2023 (ПМС № 39/2023, idMat=188721): its
+        § 2 only creates § 47а in the ПЗР of ПМС № 167/2021, so no unit of the Правилник
+        changes. No later amendment: every ДВ issue from 2024-07-24 to 2026-12-11 was read
+        through its full table of contents; no title names the Правилник, and none of the
+        Council of Ministers decrees "за изменение … на нормативни актове" in that period
+        mentions it in its text. A decree with another title that amends the Правилник in
+        its closing provisions (as бр. 91/2017 and 17/2019 do) would be missed.
 
   zdvp:
     # Rebuilt from ДВ alone (issue #6). ДВ issues before 2003 exist only as the PDF of the

@@ -29,6 +29,7 @@ _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
 _ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*)?\.")
+_PARA_START_RE = re.compile(r"^\(\d+[а-я]?\)\s")
 
 
 def _suffix(ch: str | None) -> int:
@@ -67,6 +68,18 @@ class Instruction:
             yield from c.walk()
 
 
+def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int) -> int:
+    """ "Алинеи 3 – 6 се изменят така: „(3) … (4) … класирани.“ (5) … (6) … 6. мотивите за
+    предложенията по т. 4 и 5.“" (ДВ бр. 29/2020, § 46): a stray closing quote. An алинея
+    is never an instruction, so the new text goes on."""
+    line = lines[i]
+    nxt = lines[i + 1] if i + 1 < len(lines) else ""
+    if depth <= 0 and stack and line.endswith("“") and _PARA_START_RE.match(nxt):
+        stack[-1].payload[-1] = line[:-1].rstrip()
+        return 1
+    return depth
+
+
 def split_instructions(lines: list[str]) -> list[Instruction]:
     """Top-level § instructions of every act in a material, in document order.
 
@@ -101,6 +114,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
                 if stack:
                     stack[-1].payload.append(line)
                 depth += _quote_balance(line)
+                depth = _stray_close(lines, i, stack, depth)
                 continue
         if _CLOSING_RE.match(line):
             stack = []
@@ -108,7 +122,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             continue
         if line.startswith("„") and stack:
             stack[-1].payload.append(line)
-            depth = _quote_balance(line)
+            depth = _stray_close(lines, i, stack, _quote_balance(line))
             continue
         z = parse_zone(line)
         if z is not None:
@@ -175,7 +189,17 @@ class Located:
     top: Instruction
 
 
+#: "Правилника за прилагане на Закона за обществените поръчки, приет с Постановление № 73
+#: на Министерския съвет от 2016 г." (ДВ бр. 91/2017): a secondary act named with the
+#: decree that adopted it.
+_ADOPTED_BY_RE = re.compile(
+    r",\s*(?:приет|приета|прието|приети|издаден|издадена|утвърден|утвърдена|одобрен|одобрена)"
+    r"\s+с\s+(?:Постановление|ПМС)\b.*$"
+)
+
+
 def _norm_name(s: str) -> str:
+    s = _ADOPTED_BY_RE.sub("", " ".join(s.split()))
     return " ".join(s.replace("„", "").replace("“", "").split()).rstrip(" ,").lower()
 
 

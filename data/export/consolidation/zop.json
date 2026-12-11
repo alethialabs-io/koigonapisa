@@ -1,6 +1,6 @@
 {
   "act": "zop",
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "complete": {
     "through": "2026-06-05",
     "evidence": "History note of ЗОП in ДВ бр. 51/2026 (idMat=243769, ЗПКСЛЗПД, § 68): \"(обн., ДВ, бр. 13 от 2016 г.; изм., бр. 34 от 2016 г., бр. 63, 85, 96 и 102 от 2017 г., бр. 7, 15, 17, 24, 30, 49, 77, 80, 86, 102 и 105 от 2018 г., бр. 17, 83 и 102 от 2019 г., бр. 23 и 107 от 2020 г., бр. 62 от 2022 г., бр. 84, 86, 88, 105 и 108 от 2023 г., бр. 11 и 67 от 2024 г., бр. 61 от 2025 г. и бр. 16 от 2026 г.)\" plus бр. 51/2026 itself. Each issue's material was found with `murtvi discover`; бр. 67/2024 (§ 3 of the ЗИД на ЗДБРБ за 2024 г.) from the issue's TOC. One material per issue. No law of the 52nd National Assembly (parliament.bg, through ДВ бр. 107/2026) amends ЗОП by its title; amendments made through the ПЗР of other laws after бр. 51/2026 are not detected. Known limits: ДВ бр. 83/2019 (ЗИД на ЗПФИ, § 77) rewrites § 131 and § 137 of the ЗИД на ЗОП (бр. 86/2018) so that some of its provisions enter into force by a Council of Ministers schedule instead of on 1.11.2019; the engine keeps 1.11.2019. Amendments to units promulgated but not yet in force (ЗИД на ЗЗЛД, бр. 17/2019, § 49 on чл. 36а and чл. 42; ЗИД на ЗОП, бр. 102/2019, § 13 on чл. 36а) and amendments to the annexes (приложения) are logged, not applied."
@@ -2436,6 +2436,34 @@
       "reason": null,
       "touched": [
         "chl-16"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2018-86",
+      "dv": "бр. 86/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
+      "instruction": "§ 7",
+      "inForce": "2019-03-01",
+      "inForceRule": "от 2019-03-01",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 7",
+        "targets": [
+          {
+            "slug": "chl-18/al-8",
+            "label": "чл. 18, ал. 8"
+          }
+        ],
+        "new": ",",
+        "anchor": "данни",
+        "note": "след",
+        "raw": "В чл. 18, ал. 8 след думата „данни“ се поставя запетая, а думата „проект“ се заменя с „идеен проект“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-18/al-8"
       ],
       "warnings": []
     },
@@ -5183,6 +5211,36 @@
       "inForce": "2019-03-01",
       "inForceRule": "от 2019-03-01",
       "op": {
+        "kind": "insert-words",
+        "unit": "§ 48",
+        "targets": [
+          {
+            "slug": "chl-89/al-4",
+            "label": "чл. 89, ал. 4"
+          }
+        ],
+        "new": ",",
+        "anchor": "договаряне",
+        "note": "след",
+        "raw": "В чл. 89, ал. 4 след думата „договаряне“ се поставя запетая, а думите „или процедура на договаряне с предварителна покана за участие“ се заменят с „процедура на договаряне с предварителна покана за участие, публично състезание или събиране на оферти с обява“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-89/al-4"
+      ],
+      "warnings": [
+        "2 occurrences of „договаряне“; comma after the first"
+      ]
+    },
+    {
+      "source": "zid-zop-2018-86",
+      "dv": "бр. 86/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
+      "instruction": "§ 48",
+      "inForce": "2019-03-01",
+      "inForceRule": "от 2019-03-01",
+      "op": {
         "kind": "replace-words",
         "unit": "§ 48",
         "targets": [
@@ -5944,6 +6002,34 @@
       "reason": null,
       "touched": [
         "chl-111/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2018-86",
+      "dv": "бр. 86/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
+      "instruction": "§ 61",
+      "inForce": "2019-03-01",
+      "inForceRule": "от 2019-03-01",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 61, т. 3",
+        "targets": [
+          {
+            "slug": "chl-111/al-4",
+            "label": "чл. 111, ал. 4"
+          }
+        ],
+        "new": ",",
+        "anchor": "интерес",
+        "note": "след",
+        "raw": "В ал. 4 след думата „интерес“ се поставя запетая, съюзът „или“ се заличава, а накрая се добавя „или в обявата“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-111/al-4"
       ],
       "warnings": []
     },
@@ -12896,6 +12982,34 @@
       "inForce": "2020-01-01",
       "inForceRule": "от 2020-01-01",
       "op": {
+        "kind": "insert-words",
+        "unit": "§ 24, т. 1",
+        "targets": [
+          {
+            "slug": "chl-107/t-5",
+            "label": "чл. 107, т. 5"
+          }
+        ],
+        "new": ",",
+        "anchor": "начин",
+        "note": "след",
+        "raw": "В т. 5 след думата „начин“ се поставя запетая и думите „и срок“ се заменят със „срок и валидност“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-107/t-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2019-102",
+      "dv": "бр. 102/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
+      "instruction": "§ 24",
+      "inForce": "2020-01-01",
+      "inForceRule": "от 2020-01-01",
+      "op": {
         "kind": "replace-words",
         "unit": "§ 24, т. 1",
         "targets": [
@@ -14490,7 +14604,7 @@
       "inForce": "2020-01-01",
       "inForceRule": "от 2020-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert-words",
         "unit": "§ 52, т. 2",
         "targets": [
           {
@@ -14498,10 +14612,13 @@
             "label": "чл. 230, ал. 3"
           }
         ],
+        "new": "утвърден от изпълнителния директор на Агенцията по обществени поръчки,",
+        "anchor": "образец",
+        "note": "след",
         "raw": "В ал. 3 след думата „образец“ се поставя запетая, добавя се „утвърден от изпълнителния директор на Агенцията по обществени поръчки“ и се поставя запетая."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-230/al-3"
       ],
@@ -19835,6 +19952,35 @@
       "inForce": "2023-12-22",
       "inForceRule": "2 месеца след обнародването",
       "op": {
+        "kind": "insert-words",
+        "unit": "§ 57, т. 2, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-210/al-2",
+            "label": "чл. 210, ал. 2"
+          }
+        ],
+        "new": ",",
+        "anchor": "адрес",
+        "note": "след",
+        "sentence": "първо",
+        "raw": "В изречение първо думата „посочените“ се заменя с „посочения“, след думата „адрес“ се поставя запетая, а думата „факс“ се заменя с „по факс“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-210/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2023-88",
+      "dv": "бр. 88/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
+      "instruction": "§ 57",
+      "inForce": "2023-12-22",
+      "inForceRule": "2 месеца след обнародването",
+      "op": {
         "kind": "replace-words",
         "unit": "§ 57, т. 2, б. „а“",
         "targets": [
@@ -21162,8 +21308,8 @@
         "new": "от 4000 до 20 000 лв.",
         "raw": "В чл. 258, ал. 1 думите „от 1000 до 5000 лв.“ се заменят с „от 2000 до 10 000 лв.“ и думите „от 2000 до 10 000 лв.“ се заменят с „от 4000 до 20 000 лв.“."
       },
-      "ok": true,
-      "reason": null,
+      "ok": false,
+      "reason": "text not found: „от 2000 до 10 000 лв.“",
       "touched": [
         "chl-258/al-1"
       ],
@@ -22180,6 +22326,35 @@
       "inForce": "2024-01-01",
       "inForceRule": "от 2024-01-01",
       "op": {
+        "kind": "insert-words",
+        "unit": "§ 32, т. 1",
+        "targets": [
+          {
+            "slug": "chl-106/al-1",
+            "label": "чл. 106, ал. 1"
+          }
+        ],
+        "new": ",",
+        "anchor": "възложителя",
+        "note": "след",
+        "sentence": "първо",
+        "raw": "В ал. 1, в изречение първо след думата „възложителя“ се поставя запетая, а думите „за утвърждаване“ се заменят с „а в случаите по чл. 237б – и на лицето, осъществяващо предварителен контрол за законосъобразност“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-106/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2023-88",
+      "dv": "бр. 88/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
+      "instruction": "§ 32",
+      "inForce": "2024-01-01",
+      "inForceRule": "от 2024-01-01",
+      "op": {
         "kind": "replace-words",
         "unit": "§ 32, т. 1",
         "targets": [
@@ -22546,8 +22721,8 @@
         "unit": "§ 65",
         "targets": [
           {
-            "slug": "razdel-1a",
-            "label": "раздел Iа"
+            "slug": "glava-31/razdel-1a",
+            "label": "глава тридесет и първа, раздел Iа"
           },
           {
             "slug": "chl-237a",
@@ -22580,7 +22755,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "razdel-1a",
+        "glava-31/razdel-1a",
         "chl-237a",
         "chl-237a/al-1",
         "chl-237a/al-2",

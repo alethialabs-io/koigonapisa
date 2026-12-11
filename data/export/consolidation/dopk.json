@@ -1,6 +1,6 @@
 {
   "act": "dopk",
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "complete": {
     "through": "2026-09-15",
     "evidence": "History note of ДВ бр. 85/2026 (idMat=245886), the issues after the seed's бр. 105/2020: бр. 25, 56, 100, 102/2022; 8, 66, 80, 84, 102, 106/2023; 36, 70, 82/2024; 26, 49, 54, 63, 65/2025; 16, 17, 30, 51, 67, 69/2026; and бр. 85/2026 itself. Each issue's material was found with `murtvi discover` (parliament.bg → ДВ TOC → material, issue number checked on the material page). One material per issue: a second law in the same issue that also amends ДОПК would be missed. Not applied: бр. 28/2020 (ЗМДВИП, § 29 suspends ДОПК deadlines during the emergency; no textual amendment, and the seed does not list it). Later amendments made through the ПЗР of other acts after бр. 85/2026 are not detected."
@@ -1168,8 +1168,8 @@
         "unit": "§ 19",
         "targets": [
           {
-            "slug": "razdel-8",
-            "label": "раздел VIII"
+            "slug": "glava-16/razdel-8",
+            "label": "глава шестнадесета, раздел VIII"
           },
           {
             "slug": "chl-143ya5",
@@ -1330,7 +1330,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "razdel-8",
+        "glava-16/razdel-8",
         "chl-143ya5",
         "chl-143ya5/al-1",
         "chl-143ya5/al-2",
@@ -6378,8 +6378,8 @@
         "unit": "§ 11",
         "targets": [
           {
-            "slug": "razdel-3b",
-            "label": "раздел IIIб"
+            "slug": "glava-16/razdel-3b",
+            "label": "глава шестнадесета, раздел IIIб"
           },
           {
             "slug": "chl-142yu",
@@ -6537,7 +6537,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "razdel-3b",
+        "glava-16/razdel-3b",
         "chl-142yu",
         "chl-142yu/al-1",
         "chl-142yu/al-2",

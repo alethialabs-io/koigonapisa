@@ -1,6 +1,6 @@
 {
   "act": "gpk",
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "complete": {
     "through": "2026-10-06",
     "evidence": "History note of ГПК in ДВ бр. 92/2026 (idMat=246208, ЗИД на ГПК), 62 amending issues from бр. 50/2008 to бр. 55/2026, plus бр. 92/2026 itself; every issue resolved to one material, the material page's issue number checked; бр. 11/2023 carries a second law that amends ГПК (ЗИД на Закона за медиацията, § 6), found from the issue's TOC. Constitutional Court rulings: Решение № 11/2024 (бр. 57/2024) voids чл. 78а, 140а, 140б, 267, ал. 3, 314а, 341а и 374а (applied); Решение № 4/2009 voids чл. 280, ал. 1 only in part (logged); Решение № 3/2008 voids § 1 of the ЗИД (бр. 50/2008), which had struck words from чл. 84, т. 1 — the revived words are not restored (logged, not applied); Решение № 15/2010 only \"establishes\" the unconstitutionality of §§ 1–2 of the ЗИД (бр. 13/2010), already replaced, and changes nothing. ДВ бр. 67/2024, § 2 moves the entry into force of the ЗИД of бр. 11/2023 (its § 25) from 1.07.2024 to 1.07.2025, itself in force retroactively from 1.07.2024: applied (export.build postponements). Not applied: бр. 32/2009 (Закон за допълнение на ДОПК, idMat=19420), which only postpones to 1.01.2010 the entry into force of § 37 of ДВ бр. 12/2009 (the ГПК amendment in чл. 431, ал. 3 and чл. 458): the engine dates that change 1.05.2009. Amendments made through the ПЗР of other laws after бр. 92/2026 are not detected."
@@ -3216,7 +3216,7 @@
       "inForce": "2009-06-27",
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "delete-words",
         "unit": "т. 1",
         "targets": [
           {
@@ -3224,11 +3224,12 @@
             "label": "чл. 280, ал. 1"
           }
         ],
-        "note": "partial unconstitutionality",
+        "old": "съществен",
+        "note": "ks-voided-words",
         "raw": "Обявява за противоконституционни чл. 280, ал. 1 в частта относно думата „съществен“ от Гражданския процесуален кодекс"
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-280/al-1"
       ],
@@ -3449,6 +3450,34 @@
       "reason": null,
       "touched": [
         "chl-48/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-gpk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41671",
+      "instruction": "§ 1",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 1, т. 2",
+        "targets": [
+          {
+            "slug": "chl-48/al-2",
+            "label": "чл. 48, ал. 2"
+          }
+        ],
+        "new": ",",
+        "anchor": "съда",
+        "note": "след",
+        "raw": "В ал. 2 след думата „съда“ се поставя запетая и думите „при разглеждане на делото“ се заменят със „за да получи преписи от исковата молба и приложенията“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-48/al-2"
       ],
       "warnings": []
     },
@@ -8993,8 +9022,8 @@
         "unit": "§ 62",
         "targets": [
           {
-            "slug": "razdel-2",
-            "label": "раздел II"
+            "slug": "glava-43/razdel-2",
+            "label": "глава четиридесет и трета, раздел II"
           },
           {
             "slug": "chl-501a",
@@ -9049,7 +9078,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "razdel-2",
+        "glava-43/razdel-2",
         "chl-501a",
         "chl-501a/al-1",
         "chl-501a/al-2",
@@ -10468,7 +10497,7 @@
           }
         ],
         "old": "Централният депозитар",
-        "new": "Централният регистър на ценни книжа и когато е приложимо – съответният централен депозитар на ценни книжа, при който са регистрирани ценните книжа",
+        "new": "Централният регистър на ценни книжа и когато е приложимо – съответният централен депозитар на ценни книжа, при който са регистрирани ценните книжа,",
         "raw": "В ал. 4 думите „Централният депозитар“ се заменят с „Централният регистър на ценни книжа и когато е приложимо – съответният централен депозитар на ценни книжа, при който са регистрирани ценните книжа“ и след тях се поставя запетая."
       },
       "ok": true,

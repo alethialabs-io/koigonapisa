@@ -404,6 +404,60 @@ def postponements(
     return out
 
 
+#: "Поправка. Министерският съвет прави следната поправка на техническа грешка в
+#: Постановление № 30 … (ДВ, бр. 17 от 2019 г.): В § 4 от преходните и заключителните
+#: разпоредби думите „т. 27, буква „в“ да се четат „т. 27, буква „г“." (ДВ бр. 20/2019)
+_CORRECTION_RE = re.compile(
+    r"\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)\s*:\s*"
+    r"В\s+§\s*(?P<sec>\d+[а-я]?)\b[^„]*?думите\s+„(?P<old>.+?)\s+да\s+се\s+четат\s+„(?P<new>.+?)\.?\s*$"
+)
+
+
+def _close_quote(s: str) -> str:
+    """ "т. 27, буква „в“" stays; "т. 27, буква „в" gains its collapsed closing quote."""
+    s = s.strip()
+    while s.count("„") > s.count("“"):
+        s += "“"
+    while s.endswith("“") and s.count("“") > s.count("„"):
+        s = s[:-1]
+    return s
+
+
+def apply_corrections(
+    amendments: list[tuple[Source, list[str]]],
+) -> list[tuple[Source, list[str]]]:
+    """A "Поправка" material corrects a technical error in an earlier material of the
+    recipe: its words are read as corrected (the correction does not amend our act
+    itself, so it yields no ops). A correction whose words are not found raises."""
+    out: list[tuple[Source, list[str]]] = []
+    fixes: list[tuple[Source, re.Match[str]]] = []
+    for src, lines in amendments:
+        hits = [m for x in lines if (m := _CORRECTION_RE.search(x))]
+        if lines and lines[0].startswith("Поправка") and hits:
+            fixes.extend((src, m) for m in hits)
+        else:
+            out.append((src, lines))
+    for fsrc, m in fixes:
+        n, y, sec = int(m.group("n")), int(m.group("y")), m.group("sec")
+        old, new = _close_quote(m.group("old")), _close_quote(m.group("new"))
+        for k, (src, lines) in enumerate(out):
+            if (src.dv.number, src.dv.year) != (n, y):
+                continue
+            hit = next(
+                (i for i, x in enumerate(lines) if re.match(rf"§\s*{sec}\.\s", x) and old in x),
+                None,
+            )
+            if hit is None:
+                raise ValueError(f"{fsrc.url}: „{old}“ not found in § {sec} of {src.url}")
+            fixed = list(lines)
+            fixed[hit] = lines[hit].replace(old, new, 1)
+            out[k] = (src, fixed)
+            break
+        else:
+            raise ValueError(f"{fsrc.url}: corrects ДВ бр. {n}/{y}, not in the recipe")
+    return out
+
+
 def consolidate_sources(
     *,
     slug: str,
@@ -419,7 +473,14 @@ def consolidate_sources(
 ) -> Consolidated:
     """Pure core of :func:`consolidate`: material lines in, history out."""
     base_src, lines = base
-    base_act = next((a for a in parse_structure(lines) if not a.amending), None)
+    acts = [a for a in parse_structure(lines) if not a.amending]
+    # A decree of the Council of Ministers that adopts the act prints its own text first
+    # ("ПОСТАНОВЛЕНИЕ № 73 … за приемане на нормативни актове": Чл. 1. Приема Правилник …),
+    # then the act, then possibly others (a Тарифа): take the act by its title.
+    want = " ".join(title.lower().split())
+    base_act = next((a for a in acts if " ".join(a.title.lower().split()) == want), None)
+    base_act = base_act or next(iter(acts), None)
+    decree = next((a for a in acts if a.kind == "postanovlenie" and a is not base_act), None)
     if base_act is None:
         raise ValueError(f"{slug}: no base act in {base_src.url}")
     promulgated = base_src.dv
@@ -431,7 +492,13 @@ def consolidate_sources(
         promulgated = seed.history[0]
     else:
         state = ActState.from_parsed(base_act, base_src.id)
-        base_in_force, _ = resolve_in_force(base_src.promulgated, extract_in_force(base_act), ())
+        base_clauses = extract_in_force(base_act)
+        if not base_clauses and decree is not None:
+            # "§ 2. Постановлението влиза в сила от 15 април 2016 г." (ДВ бр. 28/2016): the
+            # adopting decree's clause dates the act it adopts
+            base_clauses = extract_in_force(decree)
+        base_in_force, _ = resolve_in_force(base_src.promulgated, base_clauses, ())
+    amendments = apply_corrections(amendments)
     groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
     names = sorted({target_gen, *(ks_names or [])}, key=len, reverse=True)

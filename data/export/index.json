@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T22:43:06Z",
-  "asOf": "2026-12-10",
+  "generatedAt": "2026-12-11T09:32:46Z",
+  "asOf": "2026-12-11",
   "demo": false,
   "acts": [
     {
@@ -20,10 +20,10 @@
         "idObj": 12382
       },
       "status": "in-force",
-      "consolidation": "partial",
+      "consolidation": "complete",
       "health": {
         "score": 99.7,
-        "references": 454,
+        "references": 453,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -95,18 +95,20 @@
       "promulgated": {
         "year": 2016,
         "number": 28,
-        "date": "2016-04-08"
+        "date": "2016-04-08",
+        "idObj": 5716
       },
       "lastAmended": {
         "year": 2024,
         "number": 62,
-        "date": "2024-07-23"
+        "date": "2024-07-23",
+        "idObj": 11724
       },
       "status": "in-force",
-      "consolidation": "complete",
+      "consolidation": "partial",
       "health": {
         "score": 99.6,
-        "references": 626,
+        "references": 630,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -135,7 +137,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1169,
+        "references": 1171,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -204,7 +206,7 @@
   ],
   "totals": {
     "acts": 7,
-    "references": 7595,
+    "references": 7600,
     "proven": 0,
     "probable": 22,
     "signal": 0

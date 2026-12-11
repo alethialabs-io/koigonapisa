@@ -430,7 +430,8 @@ def format_targets(targets: Iterable[Target]) -> str:
 _HEADING_RE = re.compile(r"^(част|дял|глава|раздел)\s+(.*)$", re.IGNORECASE | re.DOTALL)
 _QUOTED_SUFFIX_RE = re.compile(r"^[„\"“]([а-я])[“\"”](?![а-яА-Я])\s*", re.IGNORECASE)
 _DIGITS_RE = re.compile(r"^(\d+)([а-я])?(?![а-яА-Я\d])\s*", re.IGNORECASE)
-_ROMAN_RE = re.compile(r"^([IVXLCDMІХ]+)([а-я])?(?![a-zA-Zа-яА-Я\d])\s*")
+#: "раздел Xa" (ДВ бр. 62/2024, § 25): a Latin "a" after a Latin numeral is the letter а
+_ROMAN_RE = re.compile(r"^([IVXLCDMІХ]+)([а-яa])?(?![a-zA-Zа-яА-Я\d])\s*")
 
 
 def parse_heading(text: str) -> tuple[Segment, str] | None:
@@ -450,7 +451,7 @@ def parse_heading(text: str) -> tuple[Segment, str] | None:
     if mr := _ROMAN_RE.match(rest):
         try:
             n = from_roman(mr.group(1))
-            s = letter_index(mr.group(2).lower()) if mr.group(2) else 0
+            s = letter_index(mr.group(2).lower().replace("a", "а")) if mr.group(2) else 0
             rest = rest[mr.end() :]
         except ValueError:
             n = None

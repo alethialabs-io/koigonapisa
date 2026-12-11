@@ -140,7 +140,7 @@
         "chl-143sht/al-3",
         "chl-143sht/al-4",
         "chl-143ya4/al-4",
-        "razdel-8",
+        "glava-16/razdel-8",
         "chl-143ya5",
         "chl-143ya5/al-1",
         "chl-143ya5/al-2",
@@ -831,7 +831,7 @@
         "chl-142ts/al-2",
         "chl-142ch",
         "chl-142sht",
-        "razdel-3b",
+        "glava-16/razdel-3b",
         "chl-142yu",
         "chl-142yu/al-1",
         "chl-142yu/al-2",
@@ -70629,6 +70629,7 @@
       ],
       "label": "чл. 142ю",
       "heading": "Предмет, обхват и компетентен орган",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -70999,6 +71000,7 @@
       ],
       "label": "чл. 142я",
       "heading": "Предоставящ информация доставчик на услуги за криптоактиви",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -72317,6 +72319,7 @@
       ],
       "label": "чл. 142я1",
       "heading": "Регистрация на оператор на криптоактиви",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -73047,6 +73050,7 @@
       ],
       "label": "чл. 142я2",
       "heading": "Информация, предоставяна от предоставящите информация доставчици на услуги за криптоактиви",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -74485,6 +74489,7 @@
       ],
       "label": "чл. 142я3",
       "heading": "Ползвател на криптоактиви, за когото се предоставя информация",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -75155,6 +75160,7 @@
       ],
       "label": "чл. 142я4",
       "heading": "Процедури за комплексна проверка за ползватели на криптоактиви, които са физически лица",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -75309,6 +75315,7 @@
       ],
       "label": "чл. 142я5",
       "heading": "Процедури за комплексна проверка за ползватели на криптоактиви, които са образувания",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -75907,6 +75914,7 @@
       ],
       "label": "чл. 142я6",
       "heading": "Изисквания за валидност на декларациите",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -77003,6 +77011,7 @@
       ],
       "label": "чл. 142я7",
       "heading": "Правила за ефективно прилагане и контрол",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -78021,6 +78030,7 @@
       ],
       "label": "чл. 142я8",
       "heading": "Правила за ефективно прилагане за предоставящите информация доставчици на услуги за криптоактиви",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -78175,6 +78185,7 @@
       ],
       "label": "чл. 142я9",
       "heading": "Списък на лицензираните доставчици на услуги за криптоактиви",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -78223,6 +78234,7 @@
       ],
       "label": "чл. 142я10",
       "heading": "Поверителност, разкриване и използване на информацията",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -100393,6 +100405,7 @@
       ],
       "label": "чл. 143я5",
       "heading": "Предмет, обхват и компетентен орган",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -101034,6 +101047,7 @@
       ],
       "label": "чл. 143я6",
       "heading": "Предоставящ информация оператор на платформа",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -102386,6 +102400,7 @@
       ],
       "label": "чл. 143я7",
       "heading": "Регистрация на оператор на платформа от юрисдикция извън Европейския съюз",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -103468,6 +103483,7 @@
       ],
       "label": "чл. 143я8",
       "heading": "Информация, предоставяна от операторите на платформи",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -105812,6 +105828,7 @@
       ],
       "label": "чл. 143я9",
       "heading": "Продавачи, за които се предоставя информация, и относими дейности",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -107205,6 +107222,7 @@
       ],
       "label": "чл. 143я10",
       "heading": "Процедури за комплексна проверка",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -110603,6 +110621,7 @@
       ],
       "label": "чл. 143я11",
       "heading": "Срок и начин на предоставяне на информация от оператори на платформи",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -111508,6 +111527,7 @@
       ],
       "label": "чл. 143я12",
       "heading": "Правила за ефективно прилагане и контрол",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -113258,6 +113278,7 @@
       ],
       "label": "чл. 143я13",
       "heading": "Правила за ефективно прилагане за операторите на платформи",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -209218,8 +209239,14 @@
       ]
     },
     {
-      "slug": "razdel-8",
+      "slug": "glava-16/razdel-8",
       "path": [
+        {
+          "t": "chapter",
+          "n": 16,
+          "s": 0,
+          "sup": 0
+        },
         {
           "t": "section",
           "n": 8,
@@ -209227,7 +209254,9 @@
           "sup": 0
         }
       ],
-      "label": "раздел VIII",
+      "label": "глава шестнадесета, раздел VIII",
+      "heading": "Особени правила за автоматичния обмен на информация, предоставяна от оператори на платформи",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -209258,8 +209287,6 @@
               "slug": "par-19"
             }
           },
-          "text": "Особени правила за автоматичния обмен на информация, предоставяна от оператори на платформи",
-          "textSha256": "0ea5bbddce302717725ad84d762df9689e3aabc460a5d0dc29d10ab3ff98c60f",
           "consolidation": "derived",
           "lineage": 3870
         },
@@ -209291,8 +209318,6 @@
               "slug": "par-19"
             }
           },
-          "text": "Особени правила за автоматичния обмен на информация, предоставяна от оператори на платформи",
-          "textSha256": "0ea5bbddce302717725ad84d762df9689e3aabc460a5d0dc29d10ab3ff98c60f",
           "consolidation": "derived",
           "lineage": 3870
         }
@@ -209309,6 +209334,7 @@
         }
       ],
       "label": "глава двадесет и първа „а“",
+      "heading": "УСЛОВИЯ И РЕД ЗА РАЗПЛАЩАНИЯ С ПУБЛИЧНИ СРЕДСТВА",
       "versions": [
         {
           "span": {
@@ -209340,8 +209366,6 @@
               "slug": "pzr/par-14"
             }
           },
-          "text": "УСЛОВИЯ И РЕД ЗА РАЗПЛАЩАНИЯ С ПУБЛИЧНИ СРЕДСТВА",
-          "textSha256": "e8108e5f885c8cd6fa7fc2f78fe6414e8999a9527afda0cbd3f852d3d6f3fcc3",
           "consolidation": "derived",
           "lineage": 4050
         },
@@ -209374,8 +209398,6 @@
               "slug": "pzr/par-14"
             }
           },
-          "text": "УСЛОВИЯ И РЕД ЗА РАЗПЛАЩАНИЯ С ПУБЛИЧНИ СРЕДСТВА",
-          "textSha256": "e8108e5f885c8cd6fa7fc2f78fe6414e8999a9527afda0cbd3f852d3d6f3fcc3",
           "consolidation": "derived",
           "lineage": 4050
         }
@@ -209392,6 +209414,7 @@
         }
       ],
       "label": "глава осма „б“",
+      "heading": "СТАНДАРТЕН ОДИТЕН ФАЙЛ ЗА ДАНЪЧНИ ЦЕЛИ",
       "versions": [
         {
           "span": {
@@ -209423,8 +209446,6 @@
               "slug": "pzr/par-16"
             }
           },
-          "text": "СТАНДАРТЕН ОДИТЕН ФАЙЛ ЗА ДАНЪЧНИ ЦЕЛИ",
-          "textSha256": "8ad20f99c51651c03618952913e5c2bafa75db886cbe2e8cc5f5a69a76fa71c6",
           "consolidation": "derived",
           "lineage": 4129
         },
@@ -209457,16 +209478,20 @@
               "slug": "pzr/par-16"
             }
           },
-          "text": "СТАНДАРТЕН ОДИТЕН ФАЙЛ ЗА ДАНЪЧНИ ЦЕЛИ",
-          "textSha256": "8ad20f99c51651c03618952913e5c2bafa75db886cbe2e8cc5f5a69a76fa71c6",
           "consolidation": "derived",
           "lineage": 4129
         }
       ]
     },
     {
-      "slug": "razdel-3b",
+      "slug": "glava-16/razdel-3b",
       "path": [
+        {
+          "t": "chapter",
+          "n": 16,
+          "s": 0,
+          "sup": 0
+        },
         {
           "t": "section",
           "n": 3,
@@ -209474,7 +209499,9 @@
           "sup": 0
         }
       ],
-      "label": "раздел IIIб",
+      "label": "глава шестнадесета, раздел IIIб",
+      "heading": "Автоматичен обмен на информация за криптоактиви",
+      "parent": "glava-16",
       "versions": [
         {
           "span": {
@@ -209504,8 +209531,6 @@
               "slug": "par-11"
             }
           },
-          "text": "Автоматичен обмен на информация за криптоактиви",
-          "textSha256": "e08cd7859f298ab8d79dd6bc42c0d4783be3e86d849790ed555873cdaeee2ce3",
           "consolidation": "derived",
           "lineage": 4169
         }
@@ -323557,7 +323582,7 @@
       },
       "kind": "misdirected",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2026-01-01",
         "cause": {
@@ -323599,19 +323624,6 @@
           "fact": "§ 1а, т. 39, б. „ж“ от ДР на ДОПК: inserted, ДВ, бр. 85 от 2026 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Dopk",
-        "theorem": "Corpus.Dopk.f_dopk_chl_142g_al_1__r2",
-        "statement": "check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 10) = .defect .misdirected\nfirstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 142г, ал. 1 от ДОПК → § 1а, т. 39, б. „ж“ от ДР на ДОПК -/\ndef r_dopk_chl_142g_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 142 4 0, .para 1 0 0]⟩, ⟨2, [.sec .dr 1 1 0, .item 39 0 0, .letter 7]⟩, .explicit, ⟨(ymd 2021 5 1), none⟩, some 3207⟩\ntheorem f_dopk_chl_142g_al_1__r2 : check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 10) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (2050000520, g2050000520)) (List.mem_flatten.mpr ⟨p_9, List.mem_of_getElem? (i := 9) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_dopk_chl_142g_al_1__r2_blame : firstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2050000520, g2050000520)) (List.mem_flatten.mpr ⟨p_9, List.mem_of_getElem? (i := 9) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 142г, ал. 1 от ДОПК препраща към § 1а, т. 39, б. „ж“ от ДР на ДОПК. Когато препратката е приета, там е стоял друг текст; след преномериране той е § 1а, т. 39, б. „з“ от ДР (от 01.01.2026, ДВ, бр. 85 от 2026 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 142г(1) of ДОПК cites § 1а, item 39, letter „ж“ of the Additional Provisions of ДОПК. When the reference was enacted, a different text stood there; after renumbering it is now § 1а, item 39, letter „з“ of the Additional Provisions of ДОПК (since 2026-01-01, State Gazette No. 85/2026). The reference probably needs updating. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -323661,7 +323673,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2026-01-01",
         "cause": {
@@ -323703,19 +323715,6 @@
           "fact": "чл. 143я10, ал. 5 от ДОПК: repealed, ДВ, бр. 85 от 2026 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Dopk",
-        "theorem": "Corpus.Dopk.f_dopk_chl_143ya10_al_11__r5",
-        "statement": "check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 10) = .defect .repealed\nfirstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 143я10, ал. 11 от ДОПК → чл. 143я10, ал. 5 от ДОПК -/\ndef r_dopk_chl_143ya10_al_11__r5 : Reference :=\n  ⟨⟨2, [.art 143 30 10, .para 11 0 0]⟩, ⟨2, [.art 143 30 10, .para 5 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, some 3966⟩\ntheorem f_dopk_chl_143ya10_al_11__r5 : check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (2000073466, g2000073466)) (List.mem_flatten.mpr ⟨p_7, List.mem_of_getElem? (i := 7) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_dopk_chl_143ya10_al_11__r5_blame : firstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000073466, g2000073466)) (List.mem_flatten.mpr ⟨p_7, List.mem_of_getElem? (i := 7) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 143я10, ал. 11 от ДОПК препраща към чл. 143я10, ал. 5 от ДОПК, която е отменена с ДВ, бр. 85 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 143я10(11) of ДОПК cites Art. 143я10(5) of ДОПК, which has been repealed by State Gazette No. 85/2026. The reference leads to no provision in force. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -323765,7 +323764,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2023-01-01"
       },
@@ -323784,19 +323783,6 @@
           "fact": "чл. 14311, ал. 1 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Dopk",
-        "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r2",
-        "statement": "check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 10) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 14311, ал. 1 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 14311 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r2 : check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 10) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r2_blame : firstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 1 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(1) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -323846,7 +323832,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2023-01-01"
       },
@@ -323865,19 +323851,6 @@
           "fact": "чл. 14311, ал. 4 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Dopk",
-        "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r3",
-        "statement": "check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 10) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 14311, ал. 4 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r3 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 14311 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r3 : check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 10) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r3_blame : firstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 4 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(4) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -323933,7 +323906,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2026-01-01"
       },
@@ -323952,19 +323925,6 @@
           "fact": "чл. 142, ал. 2, т. 2 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Dopk",
-        "theorem": "Corpus.Dopk.f_dopk_chl_142ya7_al_6__r1",
-        "statement": "check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 10) = .defect .dangling\nfirstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 142я7, ал. 6 от ДОПК → чл. 142, ал. 2, т. 2 от ДОПК -/\ndef r_dopk_chl_142ya7_al_6__r1 : Reference :=\n  ⟨⟨2, [.art 142 30 7, .para 6 0 0]⟩, ⟨2, [.art 142 0 0, .para 2 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_dopk_chl_142ya7_al_6__r1 : check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 10) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (2000072704, g2000072704)) (List.mem_flatten.mpr ⟨p_6, List.mem_of_getElem? (i := 6) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_dopk_chl_142ya7_al_6__r1_blame : firstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000072704, g2000072704)) (List.mem_flatten.mpr ⟨p_6, List.mem_of_getElem? (i := 6) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 142я7, ал. 6 от ДОПК препраща към чл. 142, ал. 2, т. 2 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 142я7(6) of ДОПК cites Art. 142(2), item 2 of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

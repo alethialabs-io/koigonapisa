@@ -16,10 +16,10 @@
       "idObj": 12382
     },
     "status": "in-force",
-    "consolidation": "partial",
+    "consolidation": "complete",
     "health": {
       "score": 99.7,
-      "references": 454,
+      "references": 453,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -554,7 +554,7 @@
         "date": "2019-05-03",
         "idObj": 9258
       },
-      "change": "Изменен с Решение № 5 на КС: 1 приложени промени, 1 неприложени (частична консолидация)",
+      "change": "Изменен с Решение № 5 на КС: 2 приложени промени",
       "units": [
         "chl-217/al-2",
         "chl-217/al-4",
@@ -76528,9 +76528,9 @@
               "idObj": 9258
             }
           },
-          "text": "Когато в този кодекс или в специален закон е предвидено делото да се разглежда в открито заседание или когато съдът реши то да се разглежда по този ред, първото заседание се насрочва в срок не по-дълъг от 4 месеца от образуването му. В случай на нередовности на касационната жалба срокът тече от отстраняването им. При открито заседание делото се разглежда с участието на прокурор. Върховният административен съд се произнася с решение в едномесечен срок от заседанието, в което е приключило разглеждането на делото.",
-          "textSha256": "927ceb5f4d7238741fbee1b076df2995bfe9e663dad6f76eab6baab16f145212",
-          "consolidation": "partial",
+          "text": ", първото заседание се насрочва в срок не по-дълъг от 4 месеца от образуването му. В случай на нередовности на касационната жалба срокът тече от отстраняването им. При открито заседание делото се разглежда с участието на прокурор. Върховният административен съд се произнася с решение в едномесечен срок от заседанието, в което е приключило разглеждането на делото.",
+          "textSha256": "798209f0f625f9b0befa2255e60eb89711f520ff90f8c66fa18cf5568809daad",
+          "consolidation": "derived",
           "lineage": 1639
         },
         {
@@ -76561,9 +76561,9 @@
               "slug": "par-32"
             }
           },
-          "text": "Когато в този кодекс или в специален закон е предвидено делото да се разглежда в открито заседание или когато съдът реши то да се разглежда по този ред, първото заседание се насрочва в срок не по-дълъг от 4 месеца от образуването му. В случай на нередовности на касационната жалба срокът тече от отстраняването им. При открито заседание участва прокурор в предвидените със закон случаи, в защита на значим обществен интерес или в интерес на лица, които се нуждаят от специална закрила, както и по негова преценка при условията на чл. 16. Върховният административен съд се произнася с решение в едномесечен срок от заседанието, в което е приключило разглеждането на делото.",
-          "textSha256": "4e2cf02eebd6a63e955ac9d30ab6ef9d085772bc27e85695e5c3d22663900673",
-          "consolidation": "partial",
+          "text": ", първото заседание се насрочва в срок не по-дълъг от 4 месеца от образуването му. В случай на нередовности на касационната жалба срокът тече от отстраняването им. При открито заседание участва прокурор в предвидените със закон случаи, в защита на значим обществен интерес или в интерес на лица, които се нуждаят от специална закрила, както и по негова преценка при условията на чл. 16. Върховният административен съд се произнася с решение в едномесечен срок от заседанието, в което е приключило разглеждането на делото.",
+          "textSha256": "9a11c5c34fbfb8f84fb7f40dc0dc37a0709dc63a751e08a307b9daf7a42baab1",
+          "consolidation": "derived",
           "lineage": 1639
         }
       ]
@@ -145876,7 +145876,8 @@
       "start": 9,
       "end": 20,
       "live": {
-        "from": "2019-01-01"
+        "from": "2019-01-01",
+        "to": "2019-05-07"
       }
     },
     {
@@ -145915,8 +145916,8 @@
       },
       "kind": "explicit",
       "quote": "при условията на чл. 16",
-      "start": 513,
-      "end": 536,
+      "start": 362,
+      "end": 385,
       "live": {
         "from": "2025-08-05"
       },
@@ -151131,7 +151132,7 @@
       },
       "kind": "misdirected",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2021-02-23",
         "cause": {
@@ -151173,19 +151174,6 @@
           "fact": "чл. 137, ал. 3 от АПК: inserted, ДВ, бр. 15 от 2021 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Apk",
-        "theorem": "Corpus.Apk.f_apk_chl_137_al_5__r5",
-        "statement": "check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 10) = .defect .misdirected\nfirstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23)",
-        "source": "/-- чл. 137, ал. 5 от АПК → чл. 137, ал. 3 от АПК -/\ndef r_apk_chl_137_al_5__r5 : Reference :=\n  ⟨⟨1, [.art 137 0 0, .para 5 0 0]⟩, ⟨1, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2021 2 23), none⟩, some 575⟩\ntheorem f_apk_chl_137_al_5__r5 : check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 10) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_apk_chl_137_al_5__r5_blame : firstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 137, ал. 5 от АПК препраща към чл. 137, ал. 3 от АПК. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 137, ал. 4 (от 23.02.2021, ДВ, бр. 15 от 2021 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 137(5) of АПК cites Art. 137(3) of АПК. When the reference was enacted, a different text stood there; after renumbering it is now Art. 137(4) of АПК (since 2021-02-23, State Gazette No. 15/2021). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -151230,7 +151218,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2007-08-11",
         "cause": {
@@ -151272,19 +151260,6 @@
           "fact": "чл. 260, ал. 1 от АПК: repealed, ДВ, бр. 64 от 2007 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Apk",
-        "theorem": "Corpus.Apk.f_apk_pzr_par_5__r1",
-        "statement": "check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 10) = .defect .repealed\nfirstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11)",
-        "source": "/-- § 5 от ПЗР на АПК → чл. 260, ал. 1 от АПК -/\ndef r_apk_pzr_par_5__r1 : Reference :=\n  ⟨⟨1, [.sec .pzr 5 0 0]⟩, ⟨1, [.art 260 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2006 7 13), none⟩, some 989⟩\ntheorem f_apk_pzr_par_5__r1 : check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 10) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl (ymd 2026 12 10)).trans (by decide +kernel)\ntheorem f_apk_pzr_par_5__r1_blame : firstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-10T22:45:48+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "§ 5 от ПЗР на АПК препраща към чл. 260, ал. 1 от АПК, която е отменена с ДВ, бр. 64 от 2007 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 5 of the Transitional and Final Provisions of АПК cites Art. 260(1) of АПК, which has been repealed by State Gazette No. 64/2007. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

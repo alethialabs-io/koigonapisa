@@ -205,6 +205,16 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
             else:
                 chap = ()
             nodes.append(PNode(hp, "", h[1] or None))
+        elif (
+            nodes
+            and nodes[-1].heading is None
+            and nodes[-1].path
+            and RANK[nodes[-1].path[-1].t] < 0
+            and not nodes[-1].text
+        ):
+            # "„Раздел Xa / Определяне и участие на наблюдатели … / Чл. 67а. …" (ДВ бр.
+            # 62/2024, § 25): the line after a bare heading designator is its title
+            nodes[-1].heading = line
         elif _ART_RE.match(nxt) and not line.endswith((".", ";", ":", ",")):
             pending = line  # article heading ("Временни мерки")
         elif nodes:
@@ -279,6 +289,9 @@ class ActState:
     nodes: dict[str, Node] = field(default_factory=dict)
     next_lineage: int = 1
     enactments: int = 0
+    #: Words just put in by an instruction (its raw text → (unit, new words)): a later
+    #: edit in the same instruction reads the text as it stood before it.
+    _put: dict[str, list[tuple[str, int, str]]] = field(default_factory=dict)
 
     # -- construction ---------------------------------------------------------------
 
@@ -493,8 +506,29 @@ class ActState:
             # in the same act ("В останалите текстове на закона …", ДВ бр. 93/2009)
             new = _fold(op.new)
             hits = [(n, i) for n, i in hits if not _fold(n.text).startswith(new, i)]
+        # "думите „възложителите …“ се заменят с „органите по приложение № 3“ и думите
+        # „приложение № 3“ се заменят с „приложението“" (ДВ бр. 35/2021, § 33): the second
+        # edit does not touch the words the first one put in
+        key = f"{change.source}|{change.by_label}|{op.raw}"
+        put = self._put.setdefault(key, [])
+        if put:
+            hits = [(n, i) for n, i in hits if not _inside_put(n, i, needle, put)]
         if not hits:
             raise StepError(f"text not found: „{needle}“")
+        if op.kind == "insert-words" and op.new == "," and len(hits) > 1:
+            # "след думата „договаряне“ се поставя запетая, а думите „или процедура на
+            # договаряне …“ се заменят с …" (ДВ бр. 86/2018, § 48): one comma, after the
+            # first occurrence
+            step.warnings.append(f"{len(hits)} occurrences of „{needle}“; comma after the first")
+            hits = hits[:1]
+        if _BARE_DESIGNATOR_RE.match(needle):
+            # "в нея думите „ал. 2“ се заменят с „ал. 3“" in "документите по чл. 39, ал. 2 и
+            # 3, като в случаите по ал. 2 …" (ДВ бр. 35/2021, § 12): the words name an алинея
+            # of this article, not the "ал. 2" of a citation of another article
+            bare = [(n, i) for n, i in hits if not _QUALIFIED_RE.search(n.text[max(0, i - 24) : i])]
+            if bare and len(bare) < len(hits):
+                step.warnings.append(f"„{needle}“ inside a citation of another unit left unchanged")
+                hits = bare
         if not op.everywhere:
             for t in op.targets:
                 k = sum(1 for n, _ in hits if is_prefix(t, n.path))
@@ -509,7 +543,13 @@ class ActState:
             n = self.nodes[slug]
             text = (n.heading or "") if op.heading else n.text
             for i in sorted(idxs, reverse=True):
+                before = len(text)
                 text = self._edit(text, i, needle, op)
+                # words put in earlier by this instruction move with the edit
+                d = len(text) - before
+                put[:] = [(sl, st + d if sl == slug and st > i else st, w) for sl, st, w in put]
+                if op.kind == "replace-words" and op.new and not op.heading:
+                    put.append((slug, i, op.new))
             after = _tidy(text)
             if op.kind == "replace-words" and op.new and op.new not in after:
                 raise StepError("after-check failed: new words absent")
@@ -527,9 +567,14 @@ class ActState:
             return text[:i] + (op.new or "") + text[j:]
         if op.kind == "delete-words":
             start = i
-            if re.search(r"запетаята\s+пред", op.raw):
+            if re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата))", op.raw):
+                # "след думата „мостри“ запетаята и думата „снимки“ се заличават" (ДВ бр.
+                # 29/2020, § 34): the comma before the words goes with them
                 start = text.rfind(",", 0, i)
                 start = i if start == -1 else start
+            elif re.search(r"запетаята\s+след", op.raw) and (mc := re.match(r"\s*,", text[j:])):
+                # "думите „по образци“ и запетаята след тях се заличават" (ДВ бр. 29/2020)
+                j += mc.end()
             return text[:start] + " " + text[j:]
         # insert-words
         new = op.new or ""
@@ -542,6 +587,10 @@ class ActState:
         if op.note and op.note.startswith("пред"):
             return text[:i] + new + " " + text[i:]
         sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "
+        if sep == ", " and text[i - 1 : i] == "„" and text[j : j + 1] == "“":
+            # "след думите „Електронен подател“ се поставя запетая" in "услугата „Електронен
+            # подател“ при …" (ДВ бр. 29/2020, § 16): the comma follows the quoted name
+            j += 1
         return text[:j] + sep + new + text[j:]
 
     def _edge_words(self, op: AmendOp, change: Change, step: Step, scope: list[Node]) -> None:
@@ -552,7 +601,12 @@ class ActState:
                 if not n.heading:
                     raise StepError(f"{n.slug} has no heading")
                 h = n.heading.rstrip()
-                n.heading = _tidy(new + " " + h if op.kind == "prepend-words" else h + " " + new)
+                # "В наименованието на раздел I … накрая се поставя точка и се добавя
+                # „Профил на купувача“" (ДВ бр. 29/2020, § 10)
+                sep = (". " if re.search(r"поставя\s+точка\s+и\s+се", op.raw)
+                       else ", " if re.search(r"поставя\s+запетая", op.raw) else " ")  # fmt: skip
+                h = h.rstrip(".") if sep == ". " else h
+                n.heading = _tidy(new + " " + h if op.kind == "prepend-words" else h + sep + new)
                 self._touch(n, change, step)
                 continue
             text = n.text
@@ -622,6 +676,12 @@ class ActState:
             raise StepError("lead text: no enclosing unit")
         line = " ".join(strip_outer_quotes([" ".join(payload)]))
         pn = parse_payload([line], n.path[:-1], n.path[0].zone if n.path else None)
+        if pn and n.path and n.path[-1].t == "art" and [s.t for s in pn[0].path] == ["para"]:
+            # "§ 12. В чл. 14 … основният текст се изменя така: „(1) Всяка обществена
+            # поръчка …:“" (ДВ бр. 29/2020): the lead-in of an article with paragraphs is
+            # that of the алинея the new text names
+            n = self.live((*n.path, *pn[0].path)) or n
+            pn = [PNode(n.path, pn[0].text, pn[0].heading), *pn[1:]]
         if pn and pn[0].path and pn[0].path != n.path:
             raise StepError(f"new text is for {path_slug(pn[0].path)}, not {n.slug}")
         n.text = _tidy(pn[0].text if pn else line)
@@ -643,7 +703,7 @@ class ActState:
         if op.sentence:
             self._replace_sentence(op, change, step, payload)
             return
-        if op.note and "lead text" in op.note:
+        if op.note and ("lead text" in op.note or "main text" in op.note):
             self._replace_lead(op, change, step, payload)
             return
         anchor = op.targets[0][:-1]
@@ -937,6 +997,28 @@ class ActState:
                 if n.status == "live":
                     n.status = "voided" if voided else "repealed"
                     self._touch(n, change, step, "ks-voided" if voided else "repealed")
+
+
+#: A quoted needle that is one designator ("ал. 2", "т. 3") …
+_BARE_DESIGNATOR_RE = re.compile(r"^(?:ал|т)\.\s*\d+[а-я]?$")
+#: … and the citation it can sit in ("чл. 39, ал. 2", "ал. 1, т. 3").
+_QUALIFIED_RE = re.compile(r"(?:чл|§|ал)\.\s*\d+[а-я]?\d*,\s*$")
+
+
+def _inside_put(n: Node, i: int, needle: str, put: list[tuple[str, int, str]]) -> bool:
+    """Is the occurrence of ``needle`` at ``i`` part of words put in earlier (``put``:
+    unit, position, words)? Positions are kept within 2 characters (tidying)."""
+    nd = _fold(needle)
+    for slug, start, words in put:
+        if slug != n.slug:
+            continue
+        w = _fold(words)
+        k = w.find(nd)
+        while k != -1:
+            if abs(i - (start + k)) <= 2:
+                return True
+            k = w.find(nd, k + 1)
+    return False
 
 
 def _is_heading(n: Node) -> bool:

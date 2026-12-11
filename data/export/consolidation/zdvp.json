@@ -1,6 +1,6 @@
 {
   "act": "zdvp",
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "complete": {
     "through": "2026-06-16",
     "evidence": "History note of ЗДвП in ДВ бр. 55/2026 (idMat=243857, ЗИД на ЗНИ, § 38): 113 amending issues and the Constitutional Court rulings, from бр. 1/2000 to бр. 16/2026, plus бр. 55/2026 itself. Issues before 2003 (бр. 1/2000, 43/2002, 76/2002) are read from the issue PDFs; 2003–2008 issues were found with the ДВ issue search and the issue TOC, later ones with `murtvi discover`; the material page's issue number was checked. бр. 69/2008 carries two laws that amend ЗДвП (ЗИД на ЗП, ЗИД на ЗМВР); бр. 80/2006 and 53/2007 move the dates in § 56 of the ЗТР (applied as postponements). Not found: бр. 98/2016 is in the note of бр. 9/2017 but not in that of бр. 101/2016, and none of the twelve materials of the issue mentions ЗДвП. Not applied: бр. 45/2002 (§ 93 of a transitional provision on fines under чл. 186; no textual amendment; later notes omit it). КС Решение № 3/2026 (бр. 23/2026) voids § 45, т. 3 of the ЗИД (бр. 64/2025), which created чл. 147, ал. 9а: voided from the day it would have entered into force. Later amendments made through the ПЗР of other acts after бр. 55/2026 are not detected."
@@ -594,13 +594,25 @@
       "inForce": "2002-04-26",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert-words",
         "unit": "§ 14",
+        "targets": [
+          {
+            "slug": "glava-2/razdel-19",
+            "label": "глава втора, раздел XIX"
+          }
+        ],
+        "new": "Пътно превозно средство, спряно поради повреда",
+        "anchor": "Паркиране",
+        "note": "след",
+        "heading": true,
         "raw": "В заглавието на раздел XIX на глава втора след думата „Паркиране“ се поставя точка и се добавя „Пътно превозно средство, спряно поради повреда“."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "glava-2/razdel-19"
+      ],
       "warnings": []
     },
     {
@@ -4655,6 +4667,33 @@
         "dr/par-1/al-2/t-5",
         "dr/par-1/al-2/t-6",
         "dr/par-1/al-2/t-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zdvp-2002-43",
+      "dv": "бр. 43/2002",
+      "url": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=131184&allowCache=true&openDirectly=false",
+      "instruction": "§ 76",
+      "inForce": "2002-04-26",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 76, т. 1, б. „а“",
+        "targets": [
+          {
+            "slug": "pzr/par-11/al-1",
+            "label": "§ 11, ал. 1 от ПЗР"
+          }
+        ],
+        "old": "науката и",
+        "new": "науката,",
+        "raw": "В ал. 1 след думата „науката“ съюзът „и“ се заменя със запетая и накрая се добавя „министъра на земеделието и горите и министъра на икономиката“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pzr/par-11/al-1"
       ],
       "warnings": []
     },
@@ -8888,7 +8927,7 @@
             "label": "чл. 112, ал. 1"
           }
         ],
-        "new": ",",
+        "new": "като първото и последното дете носят светлоотразителна жилетка,",
         "anchor": "по тротоара или банкета",
         "note": "след",
         "raw": "В чл. 112, ал. 1 след думите „по тротоара или банкета“ се поставя запетая, добавя се „като първото и последното дете носят светлоотразителна жилетка“ и се поставя запетая."
@@ -9140,8 +9179,8 @@
         "unit": "§ 28",
         "targets": [
           {
-            "slug": "razdel-25",
-            "label": "раздел XXV"
+            "slug": "glava-2/razdel-25",
+            "label": "глава втора, раздел XXV"
           },
           {
             "slug": "chl-137a",
@@ -9189,7 +9228,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "razdel-25",
+        "glava-2/razdel-25",
         "chl-137a",
         "chl-137a/al-1",
         "chl-137a/al-2",
@@ -22233,6 +22272,34 @@
       "inForce": "2017-01-01",
       "inForceRule": "от 2017-01-01",
       "op": {
+        "kind": "replace-words",
+        "unit": "§ 89, т. 1",
+        "act": "Закона за движението по пътищата",
+        "targets": [
+          {
+            "slug": "chl-91/al-3",
+            "label": "чл. 91, ал. 3"
+          }
+        ],
+        "old": "отбраната и",
+        "new": "отбраната,",
+        "raw": "В чл. 91, ал. 3 след думата „отбраната“ съюзът „и“ се заменя със запетая и накрая се добавя „и структури на Държавната комисия по сигурността на информацията, определени от председателя на комисията“."
+      },
+      "ok": false,
+      "reason": "text not found: „отбраната и“",
+      "touched": [
+        "chl-91/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zmvr-2016-81",
+      "dv": "бр. 81/2016",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=108165",
+      "instruction": "§ 89",
+      "inForce": "2017-01-01",
+      "inForceRule": "от 2017-01-01",
+      "op": {
         "kind": "append-words",
         "unit": "§ 89, т. 1",
         "act": "Закона за движението по пътищата",
@@ -22672,6 +22739,34 @@
         "chl-104b",
         "chl-104b/t-1",
         "chl-104b/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zdvp-2016-101",
+      "dv": "бр. 101/2016",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=110202",
+      "instruction": "§ 9",
+      "inForce": "2017-01-22",
+      "inForceRule": "1 месеца след обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 9, т. 1",
+        "targets": [
+          {
+            "slug": "chl-105/al-1",
+            "label": "чл. 105, ал. 1"
+          }
+        ],
+        "new": ",",
+        "anchor": "челното",
+        "note": "след",
+        "raw": "В ал. 1 след думата „челното“ се поставя запетая и думата „стъкло“ се заменя със „задното“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-105/al-1"
       ],
       "warnings": []
     },
@@ -35987,33 +36082,6 @@
       "warnings": []
     },
     {
-      "source": "zid-nk-2023-67",
-      "dv": "бр. 67/2023",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=198063",
-      "instruction": "§ 43",
-      "inForce": "2023-08-08",
-      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
-      "op": {
-        "kind": "unparsed",
-        "unit": "§ 43, т. 5",
-        "act": "Закона за движението по пътищата",
-        "targets": [
-          {
-            "slug": "chl-183/al-1/t-1",
-            "label": "чл. 183, ал. 1, т. 1"
-          }
-        ],
-        "note": "words instruction not understood",
-        "raw": "В чл. 183, ал. 1, т. 1 след думите „за управление“ запетаята и думите „контролен талон“ се заличават."
-      },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [
-        "chl-183/al-1/t-1"
-      ],
-      "warnings": []
-    },
-    {
       "source": "zpk-2023-84",
       "dv": "бр. 84/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199935",
@@ -36342,7 +36410,7 @@
       "inForce": "2025-05-13",
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
-        "kind": "repeal",
+        "kind": "delete-words",
         "unit": "т. 1",
         "targets": [
           {
@@ -36350,8 +36418,9 @@
             "label": "чл. 189з"
           }
         ],
-        "note": "ks-voided",
-        "raw": "Обявява за противоконституционни разпоредбата на чл. 189з от Закона за движението по пътищата"
+        "old": "28 и",
+        "note": "ks-voided-words",
+        "raw": "Обявява за противоконституционни разпоредбата на чл. 189з от Закона за движението по пътищата  в частта „28 и“"
       },
       "ok": true,
       "reason": null,
@@ -36939,6 +37008,10 @@
         "unit": "§ 9",
         "targets": [
           {
+            "slug": "glava-2/razdel-9a",
+            "label": "глава втора, раздел IXа"
+          },
+          {
             "slug": "chl-43b",
             "label": "чл. 43б"
           }
@@ -36951,9 +37024,14 @@
         ],
         "raw": "В глава втора се създава раздел IXa „Заобикаляне“ с чл. 43б:"
       },
-      "ok": false,
-      "reason": "new text has no designator",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "glava-2/razdel-9a",
+        "chl-43b",
+        "chl-43b/al-1",
+        "chl-43b/al-2"
+      ],
       "warnings": []
     },
     {
@@ -39534,32 +39612,6 @@
       },
       "ok": true,
       "reason": null,
-      "touched": [
-        "chl-155/al-2"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zdvp-2025-64",
-      "dv": "бр. 64/2025",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236331",
-      "instruction": "§ 52",
-      "inForce": "2025-09-07",
-      "inForceRule": "1 месеца след обнародването",
-      "op": {
-        "kind": "unparsed",
-        "unit": "§ 52, т. 1",
-        "targets": [
-          {
-            "slug": "chl-155/al-2",
-            "label": "чл. 155, ал. 2"
-          }
-        ],
-        "note": "words instruction not understood",
-        "raw": "В ал. 2 след думите „категория АМ“ запетаята и думите „а водач с право за управление на моторни превозни средства от категория С1 или С – и моторни превозни средства от категория Т – колесен трактор“ се заличават."
-      },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
       "touched": [
         "chl-155/al-2"
       ],
@@ -42727,6 +42779,34 @@
       "reason": null,
       "touched": [
         "chl-180/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zdvp-2025-64",
+      "dv": "бр. 64/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236331",
+      "instruction": "§ 85",
+      "inForce": "2025-09-07",
+      "inForceRule": "1 месеца след обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 85, т. 1",
+        "targets": [
+          {
+            "slug": "chl-181/t-1",
+            "label": "чл. 181, т. 1"
+          }
+        ],
+        "new": "или имуществена санкция",
+        "anchor": "глоба",
+        "note": "след; lead text",
+        "raw": "В текста преди т. 1 след думата „глоба“ се поставя запетая, добавя се „или имуществена санкция“, а числото „50“ се заменя със „100“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-181"
       ],
       "warnings": []
     },
@@ -46160,6 +46240,33 @@
         ],
         "old": "автоматизираната информационна система",
         "new": "Националния регистър на пътните превозни средства",
+        "raw": "В ал. 9 думите „автоматизираната информационна система“ се заменят с „Националния регистър на пътните превозни средства“, след думата „унищожаване“ съюзът „или“ се заменя със запетая, а думите „отнемане в полза на държавата“ се заменят с „конфискуване или отнемане в полза на държавата на превозно средство, или изоставено в полза на държавата превозно средство, в предвидените в закон случаи“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-143/al-9"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zdvp-2025-64",
+      "dv": "бр. 64/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236331",
+      "instruction": "§ 43",
+      "inForce": "2026-05-07",
+      "inForceRule": "9 месеца след обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 43, т. 5",
+        "targets": [
+          {
+            "slug": "chl-143/al-9",
+            "label": "чл. 143, ал. 9"
+          }
+        ],
+        "old": "унищожаване или",
+        "new": "унищожаване,",
         "raw": "В ал. 9 думите „автоматизираната информационна система“ се заменят с „Националния регистър на пътните превозни средства“, след думата „унищожаване“ съюзът „или“ се заменя със запетая, а думите „отнемане в полза на държавата“ се заменят с „конфискуване или отнемане в полза на държавата на превозно средство, или изоставено в полза на държавата превозно средство, в предвидените в закон случаи“."
       },
       "ok": true,

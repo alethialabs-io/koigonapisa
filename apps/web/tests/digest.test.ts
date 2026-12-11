@@ -44,3 +44,28 @@ describe("digest", () => {
     expect(md).toContain("Lean");
   });
 });
+
+describe("committee kits", () => {
+  it("maps every act in the corpus to a known committee", async () => {
+    const { COMMITTEES } = await import("@/lib/committees");
+    const { readFileSync } = await import("node:fs");
+    const path = await import("node:path");
+    const { REPO } = await import("./helpers");
+    const index = JSON.parse(readFileSync(path.join(REPO, "data/export/index.json"), "utf8")) as { acts: { slug: string }[] };
+    for (const a of index.acts) {
+      const c = COMMITTEES.acts[a.slug];
+      expect(c, a.slug).toBeDefined();
+      expect(COMMITTEES.committees[c!.committee], a.slug).toBeDefined();
+      expect(c!.evidence.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("filters the digest to a committee's acts and heads it with the committee", () => {
+    const only = new Set([ds.acts[0]!.summary.slug]);
+    const e = digestEntries(ds.acts, "bg", { only, limit: 1000 });
+    expect(e.length).toBeGreaterThan(0);
+    expect(e.every((x) => x.url.includes(`/akt/${ds.acts[0]!.summary.slug}/`) || x.kind === "finding")).toBe(true);
+    const md = digestMarkdown(e, "bg", undefined, { name: "Комисия по правни въпроси", url: "https://www.parliament.bg/bg/parliamentarycommittees/3816" });
+    expect(md).toContain("За: Комисия по правни въпроси");
+  });
+});

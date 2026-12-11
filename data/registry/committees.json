@@ -1,0 +1,18 @@
+{
+  "$comment": "Which standing committee of the National Assembly leads the bills that amend each act (#70). Evidence: the lead committee („водеща“) in the bill records of parliament.bg (GET /api/v1/bill/{id}, dist_list), for the latest amending laws. Committee ids and names are those of the 52nd National Assembly; earlier names are noted. ППЗОП is a Council of Ministers regulation: it follows its parent law, ЗОП.",
+  "assembly": "52-ро Народно събрание",
+  "committees": {
+    "3816": { "name": "Комисия по правни въпроси", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3816" },
+    "3793": { "name": "Комисия по бюджет и финанси", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3793" },
+    "3808": { "name": "Комисия по транспорт и съобщения", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3808" }
+  },
+  "acts": {
+    "gpk": { "committee": "3816", "evidence": ["52-602-01-34 (ДВ бр. 92/2026): Комисия по правни въпроси", "51-553-37-30 (ДВ бр. 55/2025): Комисия по конституционни и правни въпроси", "50-454-01-38 (ДВ бр. 67/2024): Комисия по конституционни и правни въпроси"] },
+    "apk": { "committee": "3816", "evidence": ["51-553-37-40 (ДВ бр. 63/2025): Комисия по конституционни и правни въпроси"] },
+    "zzlpspoin": { "committee": "3816", "evidence": ["51-402-01-29 (ДВ бр. 38/2025): Комисия по конституционни и правни въпроси"] },
+    "zop": { "committee": "3816", "evidence": ["49-353-03-46 (ДВ бр. 88/2023): Комисия по правни въпроси", "47-254-01-104 (ДВ бр. 62/2022): Комисия по конституционни и правни въпроси"] },
+    "ppzop": { "committee": "3816", "evidence": ["Regulation of the Council of Ministers under ЗОП; follows ЗОП"] },
+    "dopk": { "committee": "3793", "evidence": ["52-602-01-10 (ДВ бр. 85/2026): Комисия по бюджет и финанси"] },
+    "zdvp": { "committee": "3808", "evidence": ["51-554-01-236 (ДВ бр. 16/2026): Комисия по транспорт и съобщения", "51-553-19-7 (ДВ бр. 64/2025): Комисия по транспорт и съобщения"] }
+  }
+}

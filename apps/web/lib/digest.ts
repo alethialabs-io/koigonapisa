@@ -26,10 +26,11 @@ export interface DigestEntry {
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Every entry dated on or after `since` (all when omitted), newest first, at most `limit`. */
-export function digestEntries(acts: Act[], lang: Lang, opts: { since?: string; limit?: number } = {}): DigestEntry[] {
+export function digestEntries(acts: Act[], lang: Lang, opts: { since?: string; limit?: number; only?: Set<string> } = {}): DigestEntry[] {
   const L = lang === "bg";
   const out: DigestEntry[] = [];
   for (const act of acts) {
+    if (opts.only && !opts.only.has(act.summary.slug)) continue;
     const short = act.summary.short;
     for (const e of act.timeline) {
       const n = e.units?.length ?? 0;
@@ -96,11 +97,20 @@ export function atomFeed(entries: DigestEntry[], lang: Lang, updated: string): s
 }
 
 /** The digest as Markdown: a newsletter body, with a one-line post per new break at the end. */
-export function digestMarkdown(entries: DigestEntry[], lang: Lang, since: string | undefined): string {
+/** The digest as Markdown; `audience` (e.g. a committee) heads it and its kit for journalists and MPs. */
+export function digestMarkdown(entries: DigestEntry[], lang: Lang, since: string | undefined, audience?: { name: string; url: string }): string {
   const L = lang === "bg";
   const issues = entries.filter((e) => e.kind === "issue");
   const findings = entries.filter((e) => e.kind === "finding");
   const out = [`# ${L ? "Какво счупи ДВ" : "What the ДВ broke"}${since ? (L ? ` от ${formatDate(since, lang)}` : ` since ${formatDate(since, lang)}`) : ""}`, ""];
+  if (audience) {
+    out.push(
+      L
+        ? `За: ${audience.name} (${audience.url}). Тук са актовете, чиито изменения минават през комисията: счупени препратки, които едно изменение може да поправи, и изменения, които са ги създали.`
+        : `For: ${audience.name} (${audience.url}). The acts whose amendments go through this committee: broken references an amendment could fix, and the amendments that broke them.`,
+      "",
+    );
+  }
   out.push(`## ${L ? "Счупени препратки" : "Broken references"} (${findings.length})`, "");
   if (findings.length === 0) out.push(L ? "Няма нови." : "None new.", "");
   for (const e of findings) out.push(`- **${e.title}** — ${e.summary} ${e.url}`);

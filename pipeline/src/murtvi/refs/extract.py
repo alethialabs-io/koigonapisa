@@ -69,6 +69,15 @@ _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|�
 _FORMER_ACT_RE = re.compile(
     r"(?:отменения|отменената|отмененото|отменените|досегашния|предишния)\s+[А-Я][^,;.()]*"
 )
+#: "от действуващия Наказателен кодекс" (ЗАНН, § 2 of 1969): the act in force, named
+#: after an adjective, as against "отменения" above.
+_CURRENT_ACT_RE = re.compile(r"(?:сега\s+)?(?:действуващия|действащия)\s+")
+#: An instruction that amends an act ("Член 271 от Наказателния кодекс се изменя …. В чл.
+#: 424, ал. 1, думите … се заличават"): its bare citations are of the act it amends.
+_AMEND_CTX_RE = re.compile(
+    r"\bсе\s+(?:изменя|изменят|заличава|заличават|заменя|заменят|отменя|отменят|"
+    r"създава|създават|добавя|добавят)\b"
+)
 _BEFORE_ACT_RE = re.compile(
     r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:,?\s*подбуква\s*„\w{1,4}“)?(?:\s*„[а-я]{1,2}“)*"
 )
@@ -130,6 +139,8 @@ def _act_tail(
         return self_slug, ms.group(0), ms.end(), True
     if mf := _FORMER_ACT_RE.match(text, at):
         return UNRESOLVED, mf.group(0).strip(), at + len(mf.group(0).rstrip()), False
+    if (mc := _CURRENT_ACT_RE.match(text, at)) and (nm := registry.match_at(text, mc.end())):
+        return nm.slug, nm.text, nm.end, False
     if nm := registry.match_at(text, at):
         return nm.slug, nm.text, nm.end, False
     if mu := _UNKNOWN_ACT_RE.match(text, at):
@@ -285,6 +296,19 @@ def extract_refs(
             # which this act does not have
             target_act, act_text = last_other_art[1], last_other_art[2]
             tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and last_other is not None
+            and last_other[0] != act
+            and _AMEND_CTX_RE.search(text)
+            and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+        ):
+            # "Член 271 от Наказателния кодекс се изменя …. В чл. 424, ал. 1, думите „и 271,
+            # ал. 1 и 3“ се заличават. Заличава се и буква „б“ на ал. 2." (ЗАНН, § 3): a unit
+            # that amends another act cites that act's units, which this act never had
+            target_act, act_text = last_other
+            tail = (target_act, act_text, end, False)
         if target_act != act:
             last_other = (target_act, act_text)
             if cm.targets[0].start and cm.targets[0].start[0].t == "art":
@@ -325,6 +349,26 @@ def extract_refs(
                     and not exists(path)
                 ):
                     alts = {c for b in bases if exists(c := _complete(b, p))}
+                    if len(alts) == 1:
+                        path = alts.pop()
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and path != p
+                    and not exists(path)
+                    and p[0].t in ("item", "letter")
+                    and src
+                    and src[-1].t == "para"
+                ):
+                    # "(2) Ръководителите по буква „а“ …" (ЗАНН, чл. 47): the letter of an
+                    # earlier алинея of the same article, when exactly one has it
+                    alts = {
+                        c
+                        for k in range(1, src[-1].n + 1)
+                        if (sib := (*src[:-1], Segment(t="para", n=k))) != src
+                        and exists(c := _complete(sib, p))
+                    }
                     if len(alts) == 1:
                         path = alts.pop()
                 out.append(RefMatch(start, end, text[start:end], kind, target_act, act_text, path))

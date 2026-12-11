@@ -865,3 +865,58 @@ acts:
         64/2025), which created чл. 147, ал. 9а: voided from the day it would have entered
         into force. Later amendments made through the ПЗР of other acts after бр. 55/2026
         are not detected.
+
+  zann:
+    # Seed (issue #6). The ДВ archive starts in 1989: neither the act (ДВ бр. 92/1969) nor
+    # its amendments of 1978–1987 are there, so ЗАНН starts from a consolidated text. No
+    # public authority publishes one of its own; the copies on ministry, agency and court
+    # sites are APIS or lex.bg exports. This one is hosted by ИА „Автомобилна
+    # администрация“ and is current through ДВ бр. 64/2025. Everything after it is rebuilt
+    # from ДВ. The PDF and the text are pinned by sha256.
+    seed:
+      url: "https://www.rta.government.bg/upload/15543/zann.pdf"
+      original: "https://www.rta.government.bg/upload/15543/zann.pdf"
+      publisher: "ИА „Автомобилна администрация“, копие от АПИС"
+      origin: >-
+        APIS-derived copy hosted by rta.government.bg, not a text of the authority's own.
+        The PDF is "Microsoft: Print To PDF" of a .docx (CreationDate 2025-11-18; its
+        Author field names a person, not APIS). Its history line and notes are in the
+        APIS layout ("Обн., ДВ, бр. 92 от 28.11.1969 г., изм., бр. 54 от 11.07.1978 г.,
+        доп., …"), identical to the court-hosted copies whose PDF Author is "Apis
+        Bulgaria LTD" / "Apis Europa JSC" (pernik-adms, kyustendil-adms, radnevo-rs,
+        dryanovo-rs .justice.bg). Chosen by the maintainer (#6) because no independent
+        public text exists.
+      captured: "2025-11-18"
+      fetched: "2026-12-11"
+      sha256: 67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0
+      format: "application/pdf"
+      converter: "pdftotext 26.09.0 (no -layout), then murtvi.parse.seed.unwrap_apis_pdf_text"
+      text: seeds/zann.txt
+      textSha256: 631adcf395142165b3e26d3b4d795a16cf32f96e5842a0e968ca9369bd1eb722
+      through: {year: 2025, number: 64}
+      # The seed prints every change promulgated up to бр. 64/2025, in force or not. Its
+      # notes give 31.10.2025 for most of бр. 61/2025, and 31.01.2026 for one phrase only:
+      # "по чл. 114а – 114с" in the text before т. 1 of чл. 83а, ал. 1. The seed is taken
+      # as in force from 31.10.2025, so that phrase shows three months early; бр. 115/2025
+      # (в сила от 3.01.2026) amends the same text and must apply after the seed.
+      inForce: "2025-10-31"
+    base: {}
+    amendments:
+      # бр. 115/2025
+      - {idMat: 240236, idObj: 12225, parliament: 166578, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 17/2026
+      - {idMat: 241067, idObj: 12382, parliament: 166682, short: ЗИД на ЗА,
+         act: "Закон за изменение и допълнение на Закона за адвокатурата"}
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): the issues up to бр.
+        64/2025 are exactly the seed's own history (which adds бр. 89/1998, a postponement),
+        then бр. 115/2025 (ЗИД на НК) and бр. 17/2026 itself; both found with `murtvi
+        discover`. After бр. 17/2026, every law of the 51st and 52nd Народно събрание
+        (parliament.bg, A_ns_id 61 and 62) published in ДВ up to бр. 109/2026, ratifications
+        excepted (52 laws), was read on parliament.bg: none amends ЗАНН (4 only refer to it).
+        Laws missing from parliament.bg's lists would be missed. КС: the only ruling on
+        ЗАНН in the court's index (fetched 2026-12-10) after the seed, Решение № 12/2025
+        on чл. 79б, ал. 2, rejects the request.

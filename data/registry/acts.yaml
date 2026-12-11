@@ -238,3 +238,14 @@ acts:
       number: 20
       verified: true
       evidence: "ДВ бр. 20/1999 (5.03.1999), idObj=4650 — the issue PDF; history note in ДВ бр. 55/2026, idMat=243857"
+
+  - slug: zann
+    kind: zakon
+    title: Закон за административните нарушения и наказания
+    short: ЗАНН
+    forms: [Закона за административните нарушения и наказания]
+    promulgated:
+      year: 1969
+      number: 92
+      verified: true
+      evidence: "ДВ бр. 92/1969 (28.11.1969) — not in the ДВ archive; history note of ЗАНН in ДВ бр. 17/2026, idMat=241067 (обн., ДВ, бр. 92 от 1969 г.)"

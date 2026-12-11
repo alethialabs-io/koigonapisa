@@ -43,7 +43,8 @@ describe("kernel timelines", () => {
     }
     expect(bad).toEqual([]);
     expect(n).toBeGreaterThan(0);
-  });
+    // every unit of every act, every breakpoint: ~4 s on a laptop, ~6 s on a 2-core CI runner
+  }, 60_000);
 });
 
 function prev(day: string): string {

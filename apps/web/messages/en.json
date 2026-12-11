@@ -193,7 +193,9 @@
     "capped": "(first {max} shown)",
     "back": "Back to the findings",
     "onlyFindings": "Defects and signals only",
-    "showAll": "Show all {n}"
+    "showAll": "Show all {n}",
+    "noFindingsInView": "No defective references in this view. Show all {n}",
+    "noEdges": "No references on the selected day."
   },
   "finding": {
     "eyebrow": "Finding",

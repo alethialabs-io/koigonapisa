@@ -18,12 +18,12 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.8,
+      "score": 99.9,
       "references": 2144,
       "findings": {
         "proven": 0,
-        "probable": 5,
-        "signal": 0
+        "probable": 4,
+        "signal": 1
       }
     }
   },
@@ -323856,7 +323856,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323907,7 +323907,7 @@
         "slug": "chl-143ya10/al-5"
       },
       "kind": "repealed",
-      "tier": "probable",
+      "tier": "signal",
       "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2026-01-01",
@@ -323950,22 +323950,9 @@
           "fact": "чл. 143я10, ал. 5 от ДОПК: repealed, ДВ, бр. 85 от 2026 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Dopk",
-        "theorem": "Corpus.Dopk.f_dopk_chl_143ya10_al_11__r5",
-        "statement": "check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 143я10, ал. 11 от ДОПК → чл. 143я10, ал. 5 от ДОПК -/\ndef r_dopk_chl_143ya10_al_11__r5 : Reference :=\n  ⟨⟨2, [.art 143 30 10, .para 11 0 0]⟩, ⟨2, [.art 143 30 10, .para 5 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, some 3966⟩\ntheorem f_dopk_chl_143ya10_al_11__r5 : check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (2000073466, g2000073466)) (List.mem_flatten.mpr ⟨p_7, List.mem_of_getElem? (i := 7) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_143ya10_al_11__r5_blame : firstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000073466, g2000073466)) (List.mem_flatten.mpr ⟨p_7, List.mem_of_getElem? (i := 7) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T14:16:20+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
-        "bg": "чл. 143я10, ал. 11 от ДОПК препраща към чл. 143я10, ал. 5 от ДОПК, която е отменена с ДВ, бр. 85 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 143я10(11) of ДОПК cites Art. 143я10(5) of ДОПК, which has been repealed by State Gazette No. 85/2026. The reference leads to no provision in force. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 143я10, ал. 11 от ДОПК препраща към чл. 143я10, ал. 5 от ДОПК, която е отменена с ДВ, бр. 85 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 143я10(11) of ДОПК cites Art. 143я10(5) of ДОПК, which has been repealed by State Gazette No. 85/2026. The reference leads to no provision in force. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
       }
     },
     {
@@ -324041,7 +324028,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -324122,7 +324109,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -324209,7 +324196,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

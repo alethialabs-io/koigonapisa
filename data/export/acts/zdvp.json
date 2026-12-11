@@ -23,8 +23,8 @@
       "references": 1171,
       "findings": {
         "proven": 0,
-        "probable": 3,
-        "signal": 0
+        "probable": 2,
+        "signal": 1
       }
     }
   },
@@ -323511,7 +323511,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323603,7 +323603,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323666,7 +323666,7 @@
         "slug": "chl-171/t-1/b-d"
       },
       "kind": "ks-voided",
-      "tier": "probable",
+      "tier": "signal",
       "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2025-09-07",
@@ -323697,22 +323697,9 @@
           "fact": "чл. 171, т. 1, б. „д“ от ЗДвП: ks-voided, ДВ, бр. 26 от 2021 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Zdvp",
-        "theorem": "Corpus.Zdvp.f_zdvp_chl_171_t_1_b_z__r5",
-        "statement": "check corpus r_zdvp_chl_171_t_1_b_z__r5 (ymd 2026 12 11) = .defect .voided\nfirstBreak corpus r_zdvp_chl_171_t_1_b_z__r5 = some (ymd 2025 9 7)",
-        "source": "/-- чл. 171, т. 1, б. „з“ от ЗДвП → чл. 171, т. 1, б. „д“ от ЗДвП -/\ndef r_zdvp_chl_171_t_1_b_z__r5 : Reference :=\n  ⟨⟨7, [.art 171 0 0, .item 1 0 0, .letter 8]⟩, ⟨7, [.art 171 0 0, .item 1 0 0, .letter 5]⟩, .explicit, ⟨(ymd 2025 9 7), none⟩, some 1257⟩\ntheorem f_zdvp_chl_171_t_1_b_z__r5 : check corpus r_zdvp_chl_171_t_1_b_z__r5 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (7000087552, g7000087552)) (List.mem_flatten.mpr ⟨p_25, List.mem_of_getElem? (i := 25) rfl, List.mem_of_getElem? (i := 63) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_171_t_1_b_z__r5_blame : firstBreak corpus r_zdvp_chl_171_t_1_b_z__r5 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000087552, g7000087552)) (List.mem_flatten.mpr ⟨p_25, List.mem_of_getElem? (i := 25) rfl, List.mem_of_getElem? (i := 63) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T14:16:20+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
-        "bg": "чл. 171, т. 1, б. „з“ от ЗДвП препраща към чл. 171, т. 1, б. „д“ от ЗДвП, която е обявена за противоконституционна (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., ДВ, бр. 26 от 2021 г.) и не се прилага. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 171, item 1, letter „з“ of ЗДвП cites Art. 171, item 1, letter „д“ of ЗДвП, which has been declared unconstitutional (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., State Gazette No. 26/2021) and does not apply. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 171, т. 1, б. „з“ от ЗДвП препраща към чл. 171, т. 1, б. „д“ от ЗДвП, която е обявена за противоконституционна (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., ДВ, бр. 26 от 2021 г.) и не се прилага. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „ж““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 171, item 1, letter „з“ of ЗДвП cites Art. 171, item 1, letter „д“ of ЗДвП, which has been declared unconstitutional (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., State Gazette No. 26/2021) and does not apply. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „ж““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
       }
     }
   ]

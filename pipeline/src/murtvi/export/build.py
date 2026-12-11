@@ -38,7 +38,7 @@ from murtvi.amend.instructions import (
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
-from murtvi.legal.paths import format_path, path_slug
+from murtvi.legal.paths import format_path, parse_citation, path_slug
 from murtvi.model import (
     Act,
     ActSummary,
@@ -1182,6 +1182,66 @@ def build_findings(
                 facts=facts,
             )
         )
+    return _range_members_as_signals(out, refs)
+
+
+#: METHODOLOGY §4: a defect in one member of a range whose other members still work.
+_RANGE_BG = (
+    " Препратката е част от диапазон („{quote}“), чиито други разпоредби действат: читателят"
+    " може да я следва, затова е сигнал, а не мъртва препратка."
+)
+_RANGE_EN = (
+    " The reference is one member of a range („{quote}“) whose other members still work: a"
+    " reader can follow it, so this is a signal, not a dead reference."
+)
+
+
+_SpanKey = tuple[str, int | None, int | None]
+_DESIGNATOR_RE = re.compile(r"(?i)(чл\.|член|ал\.|алине|т\.|точк|букв|б\.|§|параграф)")
+
+
+def _range_interior(quote: str) -> set[tuple[str, int, int, int]]:
+    """The units strictly inside the ranges of a citation, by their last segment."""
+    m = _DESIGNATOR_RE.search(quote)
+    cm = parse_citation(quote, m.start()) if m else None
+    out: set[tuple[str, int, int, int]] = set()
+    for t in cm.targets if cm else ():
+        if t.is_range:
+            for p in t.expand()[1:-1]:
+                out.add((p[-1].t, p[-1].n, p[-1].s, p[-1].sup))
+    return out
+
+
+def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) -> list[Finding]:
+    """A range („чл. 164, ал. 1 – 7“) expands to one reference per member, all with the same
+    span of the citing text. A defect in a member strictly inside the range (ал. 2–6 here)
+    whose range still has a working member is a signal: the text never names that unit, and
+    the range still leads somewhere. Endpoints and enumerated units („чл. 78 и 78а“) are named
+    explicitly and keep their tier."""
+    span: dict[str, _SpanKey] = {r.id: (r.src.slug, r.start, r.end) for r in refs}
+    members: dict[_SpanKey, list[str]] = {}
+    for r in refs:
+        members.setdefault(span[r.id], []).append(r.id)
+    bad = {f.reference for f in findings}
+    out: list[Finding] = []
+    for found in findings:
+        f = found
+        key = span.get(f.reference)
+        group = members.get(key, []) if key is not None and key[1] is not None else []
+        q = next(r.quote for r in refs if r.id == f.reference)
+        last = f.tgt.path[-1] if f.tgt.path else None
+        inside = last is not None and (last.t, last.n, last.s, last.sup) in _range_interior(q)
+        if inside and len(group) > 1 and any(m not in bad for m in group) and f.tier != "signal":
+            f = found.model_copy(
+                update={
+                    "tier": "signal",
+                    "explanation": Explanation(
+                        bg=f.explanation.bg + _RANGE_BG.format(quote=q),
+                        en=f.explanation.en + _RANGE_EN.format(quote=q),
+                    ),
+                }
+            )
+        out.append(f)
     return out
 
 

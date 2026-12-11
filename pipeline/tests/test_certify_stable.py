@@ -8,16 +8,25 @@ from pathlib import Path
 from murtvi.certify.lean import Emitted, annotate
 from murtvi.certify.run import _write_if_changed
 from murtvi.config import repo_root
-from murtvi.model import Act
+from murtvi.model import Act, Proof
 
 
 def _finding():
+    """A finding with a proof (made up here, so the test does not need a certified export)."""
     for p in sorted((repo_root() / "data" / "export" / "acts").glob("*.json")):
         act = Act.model_validate_json(p.read_text(encoding="utf-8"))
         for f in act.findings:
-            if f.proof is not None:
-                return f
-    raise AssertionError("no certified finding in the export")
+            f.proof = Proof(
+                module="Corpus.X",
+                theorem=f"Corpus.X.f_{f.id.replace('-', '_')}",
+                statement="statement",
+                source="source",
+                axioms=["propext"],
+                checked="2026-01-01T00:00:00+00:00",
+                leanVersion="4.36.0",
+            )
+            return f
+    raise AssertionError("no finding in the export")
 
 
 def _emitted(f, statement: str) -> Emitted:

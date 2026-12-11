@@ -18,12 +18,12 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.8,
+      "score": 99.9,
       "references": 1158,
       "findings": {
         "proven": 0,
-        "probable": 3,
-        "signal": 0
+        "probable": 2,
+        "signal": 1
       }
     }
   },
@@ -284879,7 +284879,7 @@
         "slug": "chl-47/al-4"
       },
       "kind": "repealed",
-      "tier": "probable",
+      "tier": "signal",
       "asOf": "2026-12-11",
       "brokenSince": {
         "date": "2017-10-31",
@@ -284922,22 +284922,9 @@
           "fact": "чл. 47, ал. 4 от ГПК: repealed, ДВ, бр. 86 от 2017 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Gpk",
-        "theorem": "Corpus.Gpk.f_gpk_chl_47_al_7__r4",
-        "statement": "check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31)",
-        "source": "/-- чл. 47, ал. 7 от ГПК → чл. 47, ал. 4 от ГПК -/\ndef r_gpk_chl_47_al_7__r4 : Reference :=\n  ⟨⟨3, [.art 47 0 0, .para 7 0 0]⟩, ⟨3, [.art 47 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, some 159⟩\ntheorem f_gpk_chl_47_al_7__r4 : check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (3000024064, g3000024064)) (List.mem_flatten.mpr ⟨p_10, List.mem_of_getElem? (i := 10) rfl, List.mem_of_getElem? (i := 85) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_gpk_chl_47_al_7__r4_blame : firstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000024064, g3000024064)) (List.mem_flatten.mpr ⟨p_10, List.mem_of_getElem? (i := 10) rfl, List.mem_of_getElem? (i := 85) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T14:16:20+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
-        "bg": "чл. 47, ал. 7 от ГПК препраща към чл. 47, ал. 4 от ГПК, която е отменена с ДВ, бр. 86 от 2017 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 47(7) of ГПК cites Art. 47(4) of ГПК, which has been repealed by State Gazette No. 86/2017. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 47, ал. 7 от ГПК препраща към чл. 47, ал. 4 от ГПК, която е отменена с ДВ, бр. 86 от 2017 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („ал. 1 - 5“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 47(7) of ГПК cites Art. 47(4) of ГПК, which has been repealed by State Gazette No. 86/2017. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („ал. 1 - 5“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
       }
     },
     {
@@ -285018,7 +285005,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -285106,7 +285093,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:16:20+00:00",
+        "checked": "2026-12-11T14:37:23+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

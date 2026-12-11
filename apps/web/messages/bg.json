@@ -280,7 +280,19 @@
       "builtBy": "Изградено от Alethia Labs",
       "builtByText": "Alethia Labs прави инструменти, които показват истината за сложни системи. koigonapisa.bg е отворен проект на компанията.",
       "license": "Уеб приложението е под AGPL-3.0-only, ядрото, конвейерът и схемата под Apache-2.0, данните и документацията под CC0-1.0.",
-      "source": "Изходен код в GitHub"
+      "source": "Изходен код в GitHub",
+      "press": "За медии",
+      "pressText": "Свободни за използване (CC0). Числата в картите се обновяват с всяко издание на данните.",
+      "pressLogos": "Лого",
+      "pressCards": "Карти за споделяне",
+      "pressCardHome": "Начална страница",
+      "pressCardAct": "Пример: ГПК",
+      "pressOneLiner": "В едно изречение",
+      "pressCopy": "Копирай",
+      "pressCopied": "Копирано",
+      "pressCopyFailed": "Неуспешно копиране",
+      "oneLinerBg": "koigonapisa.bg проверява всяка препратка в българските закони срещу Държавен вестник и доказва всяка мъртва препратка в Lean 4.",
+      "oneLinerEn": "koigonapisa.bg checks every cross-reference in Bulgarian law against the State Gazette and proves every dead one in Lean 4."
     },
     "ai": {
       "eyebrow": "За AI",

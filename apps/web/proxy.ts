@@ -5,6 +5,7 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { CDN_CACHE, cdnCacheable } from "./lib/cdn-cache";
 import { isLocaleImage } from "./lib/locale-image";
+import { englishRedirect } from "./lib/single-locale";
 import { markdownRewrite } from "./lib/md-route";
 import { routing } from "./i18n/routing";
 
@@ -23,6 +24,12 @@ export default function proxy(request: NextRequest) {
 }
 
 function route(request: NextRequest): NextResponse {
+  const bg = englishRedirect(request.nextUrl.pathname);
+  if (bg !== null) {
+    const url = request.nextUrl.clone();
+    url.pathname = bg;
+    return NextResponse.redirect(url, 308);
+  }
   const target = markdownRewrite(request.nextUrl.pathname);
   if (target) {
     const url = request.nextUrl.clone();

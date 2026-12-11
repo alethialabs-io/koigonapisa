@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { cdnCacheable } from "@/lib/cdn-cache";
 import { isLocaleImage } from "@/lib/locale-image";
+import { englishRedirect } from "@/lib/single-locale";
 
 describe("share-image paths pass the locale proxy as they are", () => {
   it("serves the image URLs Next emits, home included", () => {
@@ -27,5 +28,15 @@ describe("cdnCacheable", () => {
     expect(cdnCacheable("/akt/gpk/izmenenia/12225")).toBe(false);
     expect(cdnCacheable("/akt/gpk")).toBe(false);
     expect(cdnCacheable("/")).toBe(false);
+  });
+});
+
+describe("English URLs redirect to Bulgarian (#100)", () => {
+  it("strips the /en prefix and leaves other paths alone", () => {
+    expect(englishRedirect("/en")).toBe("/");
+    expect(englishRedirect("/en/akt/gpk/chl-47")).toBe("/akt/gpk/chl-47");
+    expect(englishRedirect("/en/akt/zpp.md")).toBe("/akt/zpp.md");
+    expect(englishRedirect("/akt/gpk")).toBeNull();
+    expect(englishRedirect("/enforcement")).toBeNull();
   });
 });

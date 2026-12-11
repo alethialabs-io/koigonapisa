@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from murtvi.legal.paths import format_path
+from murtvi.legal.paths import format_path, parse_slug, path_slug
 from murtvi.model import Interval, dump
 from murtvi.refs.extract import UNRESOLVED, extract_refs, to_references
 from murtvi.refs.registry import load_registry
@@ -145,3 +145,25 @@ def test_references_export_validates(naredba_iems, registry):
             assert u.text[r.start : r.end] == r.quote  # type: ignore[index]
             n += 1
     assert n >= 100
+
+
+def test_crimes_cited_without_an_act_are_crimes_of_the_criminal_code(registry):
+    # НПК чл. 35, ал. 3: crimes are defined only in НК
+    text = ("Окръжният съд разглежда делата за престъпления от общ характер по чл. 201 – 205, "
+            "чл. 212, ал. 1 – 4, чл. 212а, 226 и чл. 285 – 289.")  # fmt: skip
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-35/al-3"), registry=registry)
+    assert refs and {r.act for r in refs} == {"nk"}
+    assert "chl-212a" in {path_slug(r.path) for r in refs}
+
+
+def test_crime_by_an_article_of_this_act_stays_in_it(registry):
+    text = "за престъпление по чл. 5 от този закон, а за нарушение по ал. 1 – глоба"
+    refs = extract_refs(text, act="zsv", src=parse_slug("chl-35/al-3"), registry=registry)
+    assert [(r.act, path_slug(r.path)) for r in refs] == [("zsv", "chl-5"), ("zsv", "chl-35/al-1")]
+
+
+def test_crime_with_no_criminal_code_registered_is_out_of_scope(registry, monkeypatch):
+    monkeypatch.setattr(registry, "resolve", lambda name: None)
+    refs = extract_refs("за престъпление по чл. 5", act="zsv", src=parse_slug("chl-1"),
+                        registry=registry)  # fmt: skip
+    assert [r.act for r in refs] == [UNRESOLVED]

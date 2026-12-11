@@ -3,8 +3,6 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { LocaleSwitch } from "./locale-switch";
-import { ThemeSwitch } from "./theme-switch";
 
 const NAV = [
   ["/aktove", "acts"],
@@ -14,6 +12,7 @@ const NAV = [
   ["/danni", "data"],
   ["/za-ai", "ai"],
   ["/za-proekta", "about"],
+  ["/vklyuchete-se", "join"],
 ] as const;
 
 export async function SiteHeader() {
@@ -36,10 +35,6 @@ export async function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-3 md:ml-0">
-          <LocaleSwitch label={t("languageLabel")} text={t("language")} />
-          <ThemeSwitch labels={{ group: t("theme"), light: t("themeLight"), dark: t("themeDark"), system: t("themeSystem") }} />
-        </div>
       </div>
       <nav aria-label={t("label")} className="vx-wrap flex gap-4 overflow-x-auto pb-2 md:hidden">
         {NAV.map(([href, key]) => (

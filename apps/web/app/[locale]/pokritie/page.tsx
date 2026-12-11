@@ -38,10 +38,12 @@ export default async function CoveragePage({ params }: { params: Params }) {
 
       <div className="mt-10 overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
-          <thead>
+          <thead className="sticky top-0 bg-background">
             <tr className="border-b border-border-strong">
               {(["act", "source", "complete", "steps", "findings"] as const).map((h) => (
-                <th key={h} scope="col" className="vx-eyebrow py-2 pr-4 font-normal">{t(`col.${h}`)}</th>
+                <th key={h} scope="col" className={`vx-eyebrow py-2 pr-4 font-normal ${h === "steps" || h === "findings" ? "text-right" : ""}`}>
+                  {t(`col.${h}`)}
+                </th>
               ))}
             </tr>
           </thead>
@@ -63,11 +65,20 @@ export default async function CoveragePage({ params }: { params: Params }) {
                   )}
                 </td>
                 <td className="py-3 pr-4 font-mono text-[12.5px] tabular">{r.completeThrough ? formatDate(r.completeThrough, lang) : "—"}</td>
-                <td className="py-3 pr-4 font-mono text-[12.5px] tabular">{r.steps}</td>
-                <td className="py-3 pr-4 font-mono text-[12.5px] tabular">{r.findings}</td>
+                <td className="py-3 pr-4 text-right font-mono text-[12.5px] tabular">{r.steps.toLocaleString("bg-BG")}</td>
+                <td className="py-3 pr-4 text-right font-mono text-[12.5px] tabular">
+                  {r.findings > 0 ? <Link href={`/akt/${r.slug}#findings`} className="mc-link">{r.findings}</Link> : <span className="text-text-tertiary">0</span>}
+                </td>
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr className="border-t border-border-strong font-mono text-[12.5px] tabular">
+              <th scope="row" colSpan={3} className="py-3 pr-4 text-left font-sans text-[13px] font-medium">{t("total", { count: rows.length })}</th>
+              <td className="py-3 pr-4 text-right">{rows.reduce((n, r) => n + r.steps, 0).toLocaleString("bg-BG")}</td>
+              <td className="py-3 pr-4 text-right">{rows.reduce((n, r) => n + r.findings, 0)}</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
       <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("completeNote")}</p>

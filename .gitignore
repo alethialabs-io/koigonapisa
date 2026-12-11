@@ -19,3 +19,4 @@ data/raw/
 !.env.example
 # Generated Lean corpus (rebuilt by `murtvi certify`)
 kernel/Corpus/
+apps/web/node_modules

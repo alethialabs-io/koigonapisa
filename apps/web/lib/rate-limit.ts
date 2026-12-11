@@ -22,6 +22,7 @@ export const LIMITS = {
   checkDecree: { name: "check-decree", perMinute: 20 },
   search: { name: "search", perMinute: 120 },
   mcp: { name: "mcp", perMinute: 60 },
+  checkout: { name: "checkout", perMinute: 10 },
 } as const satisfies Record<string, Limit>;
 
 const WINDOW = 60_000;

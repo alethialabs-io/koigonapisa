@@ -154,6 +154,20 @@ def _act_tail(
 
 
 _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
+#: "делата за престъпления от общ характер по чл. 201 – 205, чл. 212, ал. 1 – 4, чл.
+#: 212а, 226, …" (НПК чл. 35, ал. 3): crimes are defined only in the Наказателния кодекс,
+#: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
+_CRIME_CTX_RE = re.compile(
+    r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+(?!по\b)[^\s.;:,]+){0,5}\s+по\s+"
+    r"(?:чл\.|ал\.|т\.|б\.|буква|букви|и|или|\d+[а-я]?|„[а-я]“|[–-]|,|\s)*$",
+    re.IGNORECASE,
+)
+_CRIMINAL_CODE = "Наказателния кодекс"
+
+
+def _clause_start(text: str, pos: int) -> int:
+    """Start of the clause holding ``pos``: after the last ";" or sentence end."""
+    return max(_sentence_start(text, pos), text.rfind(";", 0, pos) + 1)
 
 
 def _sentence_start(text: str, pos: int) -> int:
@@ -279,6 +293,16 @@ def extract_refs(
             ):
                 target_act, act_text = ahead
                 tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t == "art"
+            and _CRIME_CTX_RE.search(text[_clause_start(text, k.start()) : k.start()])
+        ):
+            # НК if registered, else an act out of scope; the citing act only if it is НК
+            nk = registry.resolve(_CRIMINAL_CODE)
+            target_act, act_text = (nk, None) if nk else (UNRESOLVED, _CRIMINAL_CODE)
+            tail = (target_act, act_text, end, False)
         if (
             tail is None
             and exists is not None

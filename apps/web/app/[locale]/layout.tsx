@@ -9,6 +9,7 @@ import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { DemoBanner } from "@/components/demo-banner";
 import { SiteFooter } from "@/components/site-footer";
+import { OfficialNotice } from "@/components/official-notice";
 import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
 import { getIndex } from "@/lib/data";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("description"),
     applicationName: t("title"),
     openGraph: { title: t("title"), description: t("description"), siteName: t("title"), type: "website", locale },
-    alternates: { types: { "text/plain": "/llms.txt", "application/atom+xml": locale === "en" ? "/feed-en.xml" : "/feed.xml" } },
+    alternates: { types: { "text/plain": "/llms.txt", "application/atom+xml": "/feed.xml" } },
   };
 }
 
@@ -45,9 +46,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>
       <body className="min-h-full antialiased">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <NextIntlClientProvider messages={messages}>
             {index.demo ? <DemoBanner /> : null}
+            <OfficialNotice />
             <SiteHeader />
             <main id="main">{children}</main>
             <SiteFooter />

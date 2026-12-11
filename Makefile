@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Cross-language entry points. Light targets run locally; heavy ones run on GitHub Actions
 # (see CONTRIBUTING.md#heavy-jobs).
-.PHONY: help test web export blast certify-remote web-remote
+.PHONY: help test web export blast certify-remote web-remote deploy
 
 help:              ## List the targets
 	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*## /\t/'
@@ -25,3 +25,6 @@ certify-remote:    ## Lean-certify data/export on Actions and push it back to th
 
 web-remote:        ## Production build and Lighthouse on Actions
 	gh workflow run heavy.yml -f ref=$$(git branch --show-current) -f job=web
+
+deploy:            ## Deploy committed HEAD to Vercel production (built on Vercel)
+	scripts/deploy.sh

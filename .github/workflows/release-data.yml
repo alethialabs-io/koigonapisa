@@ -35,17 +35,17 @@ jobs:
           (cd pipeline && uv run murtvi certify "$RUNNER_TEMP/export" --write)
           python3 scripts/same-certificate.py data/export "$RUNNER_TEMP/export"
       - name: Build SQLite
-        run: python3 scripts/build-sqlite.py data/export dist/murtvichlenove.sqlite
+        run: python3 scripts/build-sqlite.py data/export dist/koigonapisa.sqlite
       - name: Pack
         run: |
           TAG="${GITHUB_REF_NAME//\//-}"
           mkdir -p dist
           tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner \
-            -czf "dist/murtvichlenove-export-${TAG}.tar.gz" data/export
+            -czf "dist/koigonapisa-export-${TAG}.tar.gz" data/export
           tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner \
-            -czf "dist/murtvichlenove-sources-${TAG}.tar.gz" data/manifests data/registry data/seeds
-          gzip -9n dist/murtvichlenove.sqlite
-          mv dist/murtvichlenove.sqlite.gz "dist/murtvichlenove-${TAG}.sqlite.gz"
+            -czf "dist/koigonapisa-sources-${TAG}.tar.gz" data/manifests data/registry data/seeds
+          gzip -9n dist/koigonapisa.sqlite
+          mv dist/koigonapisa.sqlite.gz "dist/koigonapisa-${TAG}.sqlite.gz"
           cp docs/DATASET.md dist/DATASET.md
           (cd dist && sha256sum * > SHA256SUMS)
           cat dist/SHA256SUMS

@@ -15,7 +15,7 @@ text. Keep both when you show an answer to people.
 MCP client:
 
 ```json
-{ "mcpServers": { "murtvichlenove": { "url": "https://zakon.alethialabs.io/mcp" } } }
+{ "mcpServers": { "koigonapisa": { "url": "https://zakon.alethialabs.io/mcp" } } }
 ```
 
 | Tool | What it answers |

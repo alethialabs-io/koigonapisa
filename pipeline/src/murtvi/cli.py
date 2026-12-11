@@ -33,7 +33,7 @@ from murtvi.sources import constcourt, dv, parliament
 from murtvi.sources.fetcher import Fetched, Fetcher
 from murtvi.store import RawStore
 
-app = typer.Typer(no_args_is_help=True, help="Мъртви членове ingestion pipeline.")
+app = typer.Typer(no_args_is_help=True, help="koigonapisa.bg ingestion pipeline.")
 fetch_app = typer.Typer(no_args_is_help=True, help="Fetch official sources (cache-first).")
 parse_app = typer.Typer(no_args_is_help=True, help="Parse fetched material.")
 app.add_typer(fetch_app, name="fetch")

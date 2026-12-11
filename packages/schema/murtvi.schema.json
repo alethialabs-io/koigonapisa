@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/alethialabs-io/murtvichlenove/packages/schema/murtvi.schema.json",
-  "title": "Мъртви членове — export contract",
+  "title": "koigonapisa.bg — export contract",
   "description": "Single source of truth for data exchanged between pipeline (Python), kernel (Lean) and web (TypeScript). The pipeline's `export` stage writes files matching these definitions into data/export/. Dates are ISO-8601 calendar dates (Europe/Sofia).",
   "$defs": {
     "Date": {

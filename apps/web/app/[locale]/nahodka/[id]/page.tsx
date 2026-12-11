@@ -67,8 +67,8 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
   const plain = plainFinding(f, lang);
   const citation =
     lang === "bg"
-      ? `„${f.src.label} → ${f.tgt.label}“, ${TIER_LABEL[f.tier].bg}, Мъртви членове, ${f.asOf}, ${findingUrl(lang, f.id)}`
-      : `"${f.src.label} → ${f.tgt.label}", ${TIER_LABEL[f.tier].en}, Dead articles (Мъртви членове), ${f.asOf}, ${findingUrl(lang, f.id)}`;
+      ? `„${f.src.label} → ${f.tgt.label}“, ${TIER_LABEL[f.tier].bg}, koigonapisa.bg, ${f.asOf}, ${findingUrl(lang, f.id)}`
+      : `"${f.src.label} → ${f.tgt.label}", ${TIER_LABEL[f.tier].en}, koigonapisa.bg, ${f.asOf}, ${findingUrl(lang, f.id)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Claim",

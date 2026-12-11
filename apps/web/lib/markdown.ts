@@ -129,7 +129,7 @@ const TIERS = ["proven", "probable", "signal"] as const;
 /** /llms.txt — project summary, tiers, links to every act and the API. */
 export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}): string {
   const out: string[] = [];
-  out.push("# Мъртви членове (Dead articles)", "");
+  out.push("# koigonapisa.bg", "");
   out.push(
     "> Къде води законът? An open-source check of every cross-reference in Bulgarian legislation. A reference that leads to a repealed, voided, not-yet-in-force or nonexistent provision is a finding; each Proven or Probable finding carries a Lean 4 proof that the rule, applied to the recorded facts, returns that verdict. Built by Alethia Labs (https://alethialabs.io).",
     "",

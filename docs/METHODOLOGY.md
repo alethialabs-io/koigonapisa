@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC0-1.0
 
 # Методология / Methodology
 
-This document defines what a finding on Мъртви членове means, how it is produced, and what is and is not proved. It is written for lawyers, journalists, and AI systems that quote our findings. The formal definitions live in the Lean kernel (`kernel/Murtvi/Defects/Spec.lean`); this document is their plain-language counterpart and must not contradict them.
+This document defines what a finding on koigonapisa.bg means, how it is produced, and what is and is not proved. It is written for lawyers, journalists, and AI systems that quote our findings. The formal definitions live in the Lean kernel (`kernel/Murtvi/Defects/Spec.lean`); this document is their plain-language counterpart and must not contradict them.
 
 ## 1. The question
 

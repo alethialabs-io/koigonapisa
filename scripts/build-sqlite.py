@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Build a SQLite file of the export (#57): acts, units, versions, references, findings.
 
-Usage: python3 scripts/build-sqlite.py [data/export] [dist/murtvichlenove.sqlite]
+Usage: python3 scripts/build-sqlite.py [data/export] [dist/koigonapisa.sqlite]
 
 Standard library only. Every row keeps the export's own ids and JSON for nested fields, so the
 file answers SQL questions without losing anything the JSON export has. Deterministic: the same
@@ -105,4 +105,4 @@ def main(src: Path, out: Path) -> None:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    main(Path(args[0] if args else "data/export"), Path(args[1] if len(args) > 1 else "dist/murtvichlenove.sqlite"))
+    main(Path(args[0] if args else "data/export"), Path(args[1] if len(args) > 1 else "dist/koigonapisa.sqlite"))

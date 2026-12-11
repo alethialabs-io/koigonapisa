@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Alethia Labs
 SPDX-License-Identifier: CC0-1.0
 -->
 
-# Къде води законът? · Мъртви членове
+# koigonapisa.bg · Къде води законът?
 
 **Проверяваме всяка препратка в българското законодателство.** Кой член сочи към отменена,
 несъществуваща или обявена за противоконституционна разпоредба, от кога, и кой брой на
@@ -36,7 +36,7 @@ Method, eval set and raw answers: [`apps/web/bench/`](apps/web/bench/results.md)
 |---|---|
 | **Fined?** (наказателно постановление, фиш) | [`/proveri/np`](https://zakon.alethialabs.io/proveri/np): paste the decree, and we check every provision it cites on the day of the violation. The text stays in your browser. |
 | **A lawyer, journalist or MP** | Findings with ДВ evidence on [`/pregled`](https://zakon.alethialabs.io/pregled). A cleanup list per parliamentary committee: `GET /api/v1/digest?committee=<id>`. |
-| **Building legal AI** | An MCP server at `https://zakon.alethialabs.io/mcp` (no key). Add it to any MCP client: `{"mcpServers":{"murtvichlenove":{"url":"https://zakon.alethialabs.io/mcp"}}}`. REST and OpenAPI: [`docs/USING.md`](docs/USING.md). |
+| **Building legal AI** | An MCP server at `https://zakon.alethialabs.io/mcp` (no key). Add it to any MCP client: `{"mcpServers":{"koigonapisa":{"url":"https://zakon.alethialabs.io/mcp"}}}`. REST and OpenAPI: [`docs/USING.md`](docs/USING.md). |
 | **Working with data** | Versioned releases (JSON, SQLite, SHA256SUMS) under [Releases](../../releases), CC0. Dataset card: [`docs/DATASET.md`](docs/DATASET.md). |
 | **Tracking a bill** | `murtvi blast <bill id> --slug <act>`: which references a draft bill on parliament.bg would break. See [`docs/BLAST-RADIUS.md`](docs/BLAST-RADIUS.md). |
 | **Contributing** | [`CONTRIBUTING.md`](CONTRIBUTING.md). Found a wrong finding? [Report it](../../issues/new?template=wrong-finding.yml): every correction is logged publicly at [`/popravki`](https://zakon.alethialabs.io/popravki). |

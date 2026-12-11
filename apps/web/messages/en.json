@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Dead articles",
+    "title": "koigonapisa.bg",
     "tagline": "Where does the law lead?",
     "description": "Every cross-reference in Bulgarian legislation, checked with Lean 4 proofs. Open source by Alethia Labs."
   },
@@ -205,7 +205,7 @@
     "whatWrong": "What is wrong",
     "details": "Details",
     "downloadCard": "Download card",
-    "cardAlt": "Share card for finding {id} on Dead articles"
+    "cardAlt": "Share card for finding {id} on koigonapisa.bg"
   },
   "review": {
     "action": "Dispute / confirm",
@@ -273,12 +273,12 @@
     },
     "about": {
       "eyebrow": "About",
-      "title": "Dead articles",
+      "title": "koigonapisa.bg",
       "p1": "Bulgarian laws refer to one another thousands of times. When a provision is repealed, renumbered or declared unconstitutional, the references to it stay. The reader follows a path that leads nowhere.",
       "p2": "This project checks every reference automatically, from the official texts in the State Gazette, and proves every finding in Lean 4. The code, the data and the proofs are open.",
       "p3": "It is inspired by dvns-law for Italian law and extends its model with time intervals, Constitutional Court rulings and blame by State Gazette issue.",
       "builtBy": "Built by Alethia Labs",
-      "builtByText": "Alethia Labs builds tools that show the truth about complex systems. Dead articles is an open project of the company.",
+      "builtByText": "Alethia Labs builds tools that show the truth about complex systems. koigonapisa.bg is an open project of the company.",
       "license": "The web app is AGPL-3.0-only; the kernel, pipeline and schema are Apache-2.0; data and docs are CC0-1.0.",
       "source": "Source code on GitHub"
     },
@@ -397,7 +397,7 @@
     "copied": "Copied",
     "copyFailed": "Failed",
     "reportTitle": "Citations in a penalty decree: report",
-    "reportFooter": "Source: murtvichlenove.bg. Information, not legal advice.",
+    "reportFooter": "Source: koigonapisa.bg. Information, not legal advice.",
     "disclaimer": "This is information, not legal advice. We only check whether the cited provisions exist and were in force on the date, not whether the violation is proven or the penalty correctly set. For a defence in court, see a lawyer.",
     "truncated": "The text is longer than 20,000 characters; only the first part was checked.",
     "unread": "Not read ({count})",
@@ -405,7 +405,7 @@
     "print": "Print or PDF",
     "coverage": "Coverage: we check only these acts: {acts}. Citations of other acts are marked “outside the corpus” and are not checked.",
     "dataAsOf": "Data as of {date}",
-    "printedFrom": "Prepared with murtvichlenove.bg on {date}",
+    "printedFrom": "Prepared with koigonapisa.bg on {date}",
     "coverageLink": "What we check",
     "homeTitle": "Got a penalty decree?",
     "homeText": "Paste its text. We check every provision it relies on, on the date of the violation: does it exist, was it in force, was it repealed or declared unconstitutional. The text never leaves your browser.",

@@ -24,8 +24,8 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 
-USER_AGENT = "murtvichlenove/0.1 (+https://github.com/alethialabs-io/murtvichlenove)"
-ROBOTS_AGENT = "murtvichlenove"
+USER_AGENT = "koigonapisa/0.1 (+https://github.com/alethialabs-io/murtvichlenove)"
+ROBOTS_AGENT = "koigonapisa"
 
 #: Never contacted, under any flag. See docs/RESEARCH.md §4 (robots + database right).
 BLOCKED_HOSTS: tuple[str, ...] = ("lex.bg",)

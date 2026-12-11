@@ -57,7 +57,7 @@ describe("parseReview", () => {
 describe("buildIssue", () => {
   const r = parseReview(form(valid));
   if (!r.ok) throw new Error("fixture invalid");
-  const issue = buildIssue(r.data, { id: valid.target, kind: "dangling" }, "https://murtvichlenove.bg");
+  const issue = buildIssue(r.data, { id: valid.target, kind: "dangling" }, "https://koigonapisa.bg");
 
   it("never contains the reviewer's email", () => {
     expect(issue.body).not.toContain("reviewer@example.org");

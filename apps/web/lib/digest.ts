@@ -71,7 +71,7 @@ export function atomFeed(entries: DigestEntry[], lang: Lang, updated: string): s
   const lines = [
     `<?xml version="1.0" encoding="utf-8"?>`,
     `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">`,
-    `  <title>${xml(L ? "Мъртви членове: какво счупи ДВ" : "Мъртви членове: what the ДВ broke")}</title>`,
+    `  <title>${xml(L ? "koigonapisa.bg: какво счупи ДВ" : "koigonapisa.bg: what the ДВ broke")}</title>`,
     `  <subtitle>${xml(L ? "Изменения в ДВ и счупени препратки в българските закони, проверени с Lean." : "ДВ amendments and broken cross-references in Bulgarian law, checked with Lean.")}</subtitle>`,
     `  <id>${xml(self)}</id>`,
     `  <link rel="self" href="${xml(self)}"/>`,

@@ -15,7 +15,7 @@ export async function createGithubIssue(draft: IssueDraft, token: string): Promi
       Authorization: `Bearer ${token}`,
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json",
-      "User-Agent": "murtvichlenove-review",
+      "User-Agent": "koigonapisa-review",
     },
     body: JSON.stringify(draft),
     cache: "no-store",

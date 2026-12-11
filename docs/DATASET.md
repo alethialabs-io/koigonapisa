@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Alethia Labs
 SPDX-License-Identifier: CC0-1.0
 -->
 
-# Мъртви членове: dataset card
+# koigonapisa.bg: dataset card
 
 Bulgarian acts rebuilt point in time from the official Държавен вестник (ДВ), the
 cross-references between their provisions, and the references that lead nowhere, each checked
@@ -13,9 +13,9 @@ by the Lean 4 kernel.
 
 | File | What it is |
 | --- | --- |
-| `murtvichlenove-export-<tag>.tar.gz` | The JSON export (`data/export`): `index.json`, one file per act (units, every version with its ДВ cause, references, findings), `graph.json`, consolidation logs, kernel timelines. Schema: `packages/schema/murtvi.schema.json`. |
-| `murtvichlenove-<tag>.sqlite.gz` | The same data as SQLite: tables `acts`, `units`, `versions`, `refs`, `findings`, `meta`. Nested fields are kept as JSON columns. |
-| `murtvichlenove-sources-<tag>.tar.gz` | Where every fact came from: fetch manifests (URL, time, sha256 of the bytes), the act registry, consolidation recipes and pinned seeds. |
+| `koigonapisa-export-<tag>.tar.gz` | The JSON export (`data/export`): `index.json`, one file per act (units, every version with its ДВ cause, references, findings), `graph.json`, consolidation logs, kernel timelines. Schema: `packages/schema/murtvi.schema.json`. |
+| `koigonapisa-<tag>.sqlite.gz` | The same data as SQLite: tables `acts`, `units`, `versions`, `refs`, `findings`, `meta`. Nested fields are kept as JSON columns. |
+| `koigonapisa-sources-<tag>.tar.gz` | Where every fact came from: fetch manifests (URL, time, sha256 of the bytes), the act registry, consolidation recipes and pinned seeds. |
 | `SHA256SUMS` | Checksums of all of the above. |
 
 Example: the status of ГПК чл. 78а on 15 January 2025.

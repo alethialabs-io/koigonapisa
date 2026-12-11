@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title"), description: t("lede") };
 }
 
-const MCP_CONFIG = (url: string) => JSON.stringify({ mcpServers: { murtvichlenove: { url: `${url}/mcp` } } }, null, 2);
+const MCP_CONFIG = (url: string) => JSON.stringify({ mcpServers: { koigonapisa: { url: `${url}/mcp` } } }, null, 2);
 
 export default async function ForAI({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

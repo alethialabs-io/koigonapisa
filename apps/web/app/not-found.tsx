@@ -10,7 +10,7 @@ export default function GlobalNotFound() {
       <body style={{ fontFamily: "system-ui, sans-serif", padding: 48 }}>
         <h1>Тази страница не води никъде</h1>
         <p>
-          <Link href="/">Мъртви членове</Link>
+          <Link href="/">koigonapisa.bg</Link>
         </p>
       </body>
     </html>

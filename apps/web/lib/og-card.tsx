@@ -89,7 +89,7 @@ export async function findingCard(id: string): Promise<Response> {
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ ...mono, fontSize: 18, color: C.textTertiary }}>Къде води законът?</div>
-            <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em", marginTop: 6 }}>Мъртви членове</div>
+            <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em", marginTop: 6 }}>koigonapisa.bg</div>
           </div>
           {c.demo ? (
             <div style={{ ...mono, fontSize: 20, color: C.textPrimary, border: `2px solid ${C.textPrimary}`, padding: "10px 16px", display: "flex" }}>

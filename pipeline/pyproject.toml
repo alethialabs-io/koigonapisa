@@ -4,7 +4,7 @@
 [project]
 name = "murtvi"
 version = "0.1.0"
-description = "Data ingestion pipeline for Мъртви членове: official Bulgarian legislation sources, parsing and reference extraction."
+description = "Data ingestion pipeline for koigonapisa.bg: official Bulgarian legislation sources, parsing and reference extraction."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.13"

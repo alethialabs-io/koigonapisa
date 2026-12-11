@@ -99,7 +99,7 @@ def test_user_agent_and_robots_disallow():
     with pytest.raises(RobotsDisallowedError):
         c.request("GET", "https://www.constcourt.bg/control/panel")
     assert set(seen) == {USER_AGENT}
-    assert "murtvichlenove" in USER_AGENT and "github.com/alethialabs-io" in USER_AGENT
+    assert "koigonapisa" in USER_AGENT and "github.com/alethialabs-io" in USER_AGENT
 
 
 def test_robots_404_allows_and_5xx_disallows():

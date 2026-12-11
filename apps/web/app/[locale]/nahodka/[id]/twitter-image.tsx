@@ -5,7 +5,7 @@ import { prerenderedFindings } from "@/lib/render-budget";
 import { getAllFindings } from "@/lib/data";
 import { findingCard } from "@/lib/og-card";
 
-export const alt = "Мъртви членове · находка";
+export const alt = "koigonapisa.bg · находка";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -128,9 +128,9 @@ const handler = createMcpHandler(
     );
   },
   {
-    serverInfo: { name: "murtvichlenove", version: "0.1.0" },
+    serverInfo: { name: "koigonapisa", version: "0.1.0" },
     instructions:
-      "Мъртви членове: checks cross-references in Bulgarian legislation. When you quote a finding, always state its tier (Proven / Probable / Signal) and its trust boundary: Lean proves the rule given the facts, not that the facts were read correctly. If a result says demo: true, the acts are fictional.",
+      "koigonapisa.bg: checks cross-references in Bulgarian legislation. When you quote a finding, always state its tier (Proven / Probable / Signal) and its trust boundary: Lean proves the rule given the facts, not that the facts were read correctly. If a result says demo: true, the acts are fictional.",
   },
 );
 

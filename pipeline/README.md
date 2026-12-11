@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # murtvi: ingestion pipeline
 
-This is the Python side of **Мъртви членове**. It fetches official Bulgarian legal sources, stores every byte under its sha256, parses ДВ Word-HTML into structural units, classifies the operations in amending acts, and extracts cross-references. The export contract is `packages/schema/murtvi.schema.json`. For the architecture, see `docs/BLUEPRINT.md` §3.
+This is the Python side of **koigonapisa.bg**. It fetches official Bulgarian legal sources, stores every byte under its sha256, parses ДВ Word-HTML into structural units, classifies the operations in amending acts, and extracts cross-references. The export contract is `packages/schema/murtvi.schema.json`. For the architecture, see `docs/BLUEPRINT.md` §3.
 
 ## Run
 
@@ -46,7 +46,7 @@ Every fetch reads the manifest first. A URL that is already listed is served fro
 
 ## Source etiquette (enforced in `sources/http.py`)
 
-- The User-Agent is fixed: `murtvichlenove/0.1 (+https://github.com/alethialabs-io/murtvichlenove)`.
+- The User-Agent is fixed: `koigonapisa/0.1 (+https://github.com/alethialabs-io/murtvichlenove)`.
 - Requests are limited to one per host every 2 s (≤ 0.5 req/s). This includes robots.txt and retries.
 - robots.txt is honored. A 404 means no restrictions. A 5xx or an unreachable host means disallow all (RFC 9309).
 - Retries back off exponentially on connection errors, 429 and 5xx, and honor `Retry-After`.

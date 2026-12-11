@@ -67,7 +67,7 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
                         <th scope="col" className="vx-eyebrow w-16 py-2 pr-3 font-normal">#</th>
                         <th scope="col" className="vx-eyebrow py-2 pr-3 font-normal">{t("colWork")}</th>
                         <th scope="col" className="vx-eyebrow w-40 py-2 pr-3 font-normal">{t("colStatus")}</th>
-                        <th scope="col" className="vx-eyebrow w-36 py-2 font-normal">{t("colAgent")}</th>
+                        <th scope="col" className="vx-eyebrow w-32 whitespace-nowrap py-2 font-normal">{t("colAgent")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -78,7 +78,7 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
                             <a href={i.url} className="hover:underline" rel="noopener">{i.title}</a>
                           </td>
                           <td className="py-2.5 pr-3">{status(i)}</td>
-                          <td className="py-1.5">
+                          <td className="whitespace-nowrap py-1.5">
                             {i.status.kind === "free" ? (
                               <CopyButton
                                 text={`Прочети ${SITE_URL}/join.txt и вземи issue #${i.number} в ${REPO}.`}

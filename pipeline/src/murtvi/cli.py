@@ -18,9 +18,9 @@ from typing import Annotated, Any
 
 import typer
 
-from murtvi import config
+from murtvi import config, watch
 from murtvi.certify.run import CertifyError, certify
-from murtvi.export.build import export
+from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
 from murtvi.parse.amending import classify_act, extract_in_force
 from murtvi.parse.dvpdf import issue_text, pdf_material_lines
@@ -288,6 +288,35 @@ def export_cmd(
             f"health {a.summary.health.score}"
         )
     typer.echo(f"wrote {res.out}")
+
+
+@app.command("watch")
+def watch_cmd(
+    out: Annotated[Path | None, typer.Option(help="Write the report JSON here.")] = None,
+    md: Annotated[Path | None, typer.Option(help="Write the report Markdown here.")] = None,
+    max_materials: Annotated[int, typer.Option(help="Laws read per issue at most.")] = 8,
+) -> None:
+    """Read the ДВ RSS; report which materials of new issues amend an act of the corpus.
+
+    Exit status 3 when an amendment is missing from the recipes (for CI alerts)."""
+    reg = load_registry()
+    recipes = load_recipes()
+    acts = [watch.Tracked(a.slug, a.short, a.genitive) for a in reg.acts if a.slug in recipes]
+    raw = {slug: {"base": r.base, "amendments": r.amendments} for slug, r in recipes.items()}
+    fetcher = _fetcher()  # issues and materials do not change once published
+    _, items = dv.fetch_rss(_fetcher(refresh=True))
+    reports = [
+        watch.scan_issue(fetcher, id_obj, its[0].pub_date, acts, max_materials=max_materials)
+        for id_obj, its in watch.new_issues(items, watch.known_issues(raw)).items()
+    ]
+    if out:
+        out.write_text(json.dumps(watch.report_json(reports), ensure_ascii=False, indent=1) + "\n")
+    text = watch.report_markdown(reports)
+    if md:
+        md.write_text(text + "\n")
+    typer.echo(text)
+    if any(r.hits for r in reports):
+        raise typer.Exit(3)
 
 
 _ASSEMBLIES = "1,2,7,50,51,52,55,56,57,58,59,60,61,62"

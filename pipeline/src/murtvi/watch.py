@@ -1,0 +1,158 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: AGPL-3.0-only
+
+"""ДВ watcher (#35, #80): what did the latest issue of the Държавен вестник do to the corpus?
+
+Reads the ДВ RSS (the materials of the latest issue). For every material of the
+issue it asks: does its title name an act of the corpus (its own amending law), or,
+for a law of the Народно събрание, does its text amend one through its transitional
+provisions („В <Закона за …> (обн., ДВ …)“)? Each hit is an amendment the
+consolidation recipe does not have yet: the report lists them with idObj and idMat,
+so the recipe entry is one copy away. Polite: one RSS request, one table of contents
+per new issue, at most ``max_materials`` material pages per issue, all cached.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
+from murtvi.parse.normalize import normalize_inline
+from murtvi.sources import dv
+from murtvi.sources.discover import names_act
+from murtvi.sources.fetcher import Fetcher
+
+
+@dataclass(frozen=True)
+class Tracked:
+    slug: str
+    short: str
+    #: The act as amending acts name it („Закона за движението по пътищата“).
+    genitive: str
+
+
+@dataclass
+class Hit:
+    slug: str
+    id_obj: int
+    id_mat: int | None
+    issuer: str
+    title: str
+    #: "title": the material is the act's own amending law; "text": it amends the act
+    #: in its transitional provisions.
+    how: str
+
+
+@dataclass
+class IssueReport:
+    id_obj: int
+    pub_date: str | None
+    materials: int
+    hits: list[Hit] = field(default_factory=list)
+    #: Laws whose text was not read (over the per-issue budget): may still amend an act.
+    unread: list[str] = field(default_factory=list)
+
+
+def _norm(s: str) -> str:
+    return normalize_inline(s).lower()
+
+
+def title_hits(title: str, acts: list[Tracked]) -> list[Tracked]:
+    """Acts a material's title names: „Закон за изменение … на Закона за движението по пътищата“."""
+    t = _norm(title)
+    return [a for a in acts if _norm(a.genitive) in t]
+
+
+_LAW = re.compile(r"^(?:Закон|Кодекс)\b")
+_TREATY = re.compile(r"^Закон\s+за\s+(?:ратифициране|денонсиране)")
+
+
+def new_issues(items: list[dv.RssItem], known: set[int]) -> dict[int, list[dv.RssItem]]:
+    """The RSS items grouped by issue (idObj), issues already in the corpus left out."""
+    by: dict[int, list[dv.RssItem]] = {}
+    for it in items:
+        if it.id_obj is not None and it.id_obj not in known:
+            by.setdefault(it.id_obj, []).append(it)
+    return by
+
+
+def scan_issue(
+    fetcher: Fetcher,
+    id_obj: int,
+    pub_date: str | None,
+    acts: list[Tracked],
+    *,
+    max_materials: int = 8,
+) -> IssueReport:
+    _, toc = dv.fetch_issue(fetcher, id_obj)
+    rep = IssueReport(id_obj, pub_date, len(toc.materials))
+    read = 0
+    for m in toc.materials:
+        named = title_hits(m.title, acts)
+        for a in named:
+            rep.hits.append(Hit(a.slug, id_obj, m.id_mat, m.issuer, m.title, "title"))
+        is_law = (
+            m.issuer.startswith("Народно събрание")
+            and _LAW.match(m.title)
+            and not _TREATY.match(m.title)
+        )
+        if not is_law or len(named) == len(acts):
+            continue
+        if read >= max_materials:
+            rep.unread.append(m.title)
+            continue
+        read += 1
+        _, mat = dv.fetch_material(fetcher, m.id_mat)
+        body = "\n".join(mat.lines)
+        for a in acts:
+            if a not in named and names_act(body, a.genitive):
+                rep.hits.append(Hit(a.slug, id_obj, m.id_mat, m.issuer, m.title, "text"))
+    return rep
+
+
+def known_issues(recipes: dict[str, Any]) -> set[int]:
+    """Every idObj the consolidation recipes already use."""
+    out: set[int] = set()
+
+    def walk(x: Any) -> None:
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k == "idObj" and isinstance(v, int):
+                    out.add(v)
+                else:
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(recipes)
+    return out
+
+
+def report_json(reports: list[IssueReport]) -> list[dict[str, Any]]:
+    return [asdict(r) for r in reports]
+
+
+def report_markdown(reports: list[IssueReport]) -> str:
+    if not reports:
+        return "No new ДВ issue since the last run."
+    out: list[str] = []
+    for r in reports:
+        out.append(
+            f"## ДВ idObj={r.id_obj} ({r.pub_date or 'date unknown'}): {r.materials} materials"
+        )
+        out.append(f"https://dv.parliament.bg/DVWeb/materiali.faces?idObj={r.id_obj}")
+        if not r.hits:
+            out.append("No material amends an act of the corpus.")
+        for h in r.hits:
+            how = (
+                "its own amending law"
+                if h.how == "title"
+                else "amended in the transitional provisions"
+            )
+            out.append(f"- **{h.slug}**: {h.title} ({how}); idMat={h.id_mat}")
+        for t in r.unread:
+            out.append(f"- not read (over budget): {t}")
+        out.append("")
+    return "\n".join(out)

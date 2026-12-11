@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Nightly ДВ watcher (#35, #80): reads the ДВ RSS and reports which materials of new
+# issues amend an act of the corpus. A hit opens (or comments on) one issue labelled
+# "dv-watch", so a missing amendment is never silent. Polite: one RSS request, one
+# table of contents per new issue and at most 8 material pages, once a day.
+name: watch-dv
+on:
+  schedule:
+    - cron: "17 4 * * *" # 06:17 Sofia time in winter, after the ДВ is published
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: watch-dv
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - run: uv sync --locked
+      - name: watch
+        id: watch
+        run: |
+          set +e
+          uv run murtvi watch --out "$RUNNER_TEMP/watch.json" --md "$RUNNER_TEMP/watch.md"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/watch.md" >> "$GITHUB_STEP_SUMMARY"
+          # 0: nothing new for the corpus; 3: an amendment is missing; anything else fails.
+          [ "$code" = 0 ] || [ "$code" = 3 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-dv
+          path: ${{ runner.temp }}/watch.*
+          retention-days: 30
+      - name: alert
+        if: steps.watch.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create dv-watch --color 000000 --description "ДВ watcher: amendment missing from the recipes" 2>/dev/null || true
+          open=$(gh issue list --label dv-watch --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/watch.md"
+          else
+            gh issue create --label dv-watch --title "ДВ: amendments missing from the consolidation recipes" --body-file "$RUNNER_TEMP/watch.md"
+          fi

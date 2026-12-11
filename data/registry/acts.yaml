@@ -123,7 +123,11 @@ acts:
     forms: [Закона за данък върху добавената стойност]
     predecessors:
       - {title: Закон за данък върху добавената стойност (1999), note: "отм. с ЗДДС от 2006 г."}
-    promulgated: {year: 2006, number: 63, verified: false}
+    promulgated:
+      year: 2006
+      number: 63
+      verified: true
+      evidence: "ДВ бр. 63/2006 (04.08.2006), idMat=2310 — the promulgated text; history note in ДВ бр. 110/2026, idMat=248036"
 
   - slug: zkpo
     kind: zakon

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:38:06Z",
+  "generatedAt": "2026-12-11T18:06:50Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -203,6 +203,35 @@
       }
     },
     {
+      "slug": "zdds",
+      "kind": "zakon",
+      "title": "Закон за данък върху добавената стойност",
+      "short": "ЗДДС",
+      "promulgated": {
+        "year": 2006,
+        "number": 63,
+        "date": "2006-08-04",
+        "idObj": 312
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 110,
+        "date": "2026-12-08",
+        "idObj": 12761
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 98.6,
+        "references": 2516,
+        "findings": {
+          "proven": 0,
+          "probable": 48,
+          "signal": 7
+        }
+      }
+    },
+    {
       "slug": "zdvp",
       "kind": "zakon",
       "title": "Закон за движението по пътищата",
@@ -320,10 +349,10 @@
     }
   ],
   "totals": {
-    "acts": 11,
-    "references": 11400,
+    "acts": 12,
+    "references": 13916,
     "proven": 0,
-    "probable": 41,
-    "signal": 37
+    "probable": 89,
+    "signal": 44
   }
 }

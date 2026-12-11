@@ -324906,13 +324906,13 @@
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_183_al_1_t_5__r1",
         "statement": "check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 7)",
-        "source": "/-- чл. 183, ал. 1, т. 5 от ЗДвП → чл. 80, т. 1 от ЗДвП -/\ndef r_zdvp_chl_183_al_1_t_5__r1 : Reference :=\n  ⟨⟨8, [.art 183 0 0, .para 1 0 0, .item 5 0 0]⟩, ⟨8, [.art 80 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2012 8 7), none⟩, some 1562⟩\ntheorem f_zdvp_chl_183_al_1_t_5__r1 : check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (8000040960, g8000040960)) (List.mem_flatten.mpr ⟨p_30, List.mem_of_getElem? (i := 30) rfl, List.mem_of_getElem? (i := 2) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_183_al_1_t_5__r1_blame : firstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000040960, g8000040960)) (List.mem_flatten.mpr ⟨p_30, List.mem_of_getElem? (i := 30) rfl, List.mem_of_getElem? (i := 2) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 183, ал. 1, т. 5 от ЗДвП → чл. 80, т. 1 от ЗДвП -/\ndef r_zdvp_chl_183_al_1_t_5__r1 : Reference :=\n  ⟨⟨9, [.art 183 0 0, .para 1 0 0, .item 5 0 0]⟩, ⟨9, [.art 80 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2012 8 7), none⟩, some 1562⟩\ntheorem f_zdvp_chl_183_al_1_t_5__r1 : check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (9000040960, g9000040960)) (List.mem_flatten.mpr ⟨p_33, List.mem_of_getElem? (i := 33) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_183_al_1_t_5__r1_blame : firstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000040960, g9000040960)) (List.mem_flatten.mpr ⟨p_33, List.mem_of_getElem? (i := 33) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T15:48:40+00:00",
+        "checked": "2026-12-11T18:24:38+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -324998,13 +324998,13 @@
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_189e_al_13__r4",
         "statement": "check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 11) = .defect .voided\nfirstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1)",
-        "source": "/-- чл. 189е, ал. 13 от ЗДвП → чл. 189, ал. 13 от ЗДвП -/\ndef r_zdvp_chl_189e_al_13__r4 : Reference :=\n  ⟨⟨8, [.art 189 6 0, .para 13 0 0]⟩, ⟨8, [.art 189 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2019 1 1), none⟩, some 1286⟩\ntheorem f_zdvp_chl_189e_al_13__r4 : check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (8000096768, g8000096768)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 74) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_189e_al_13__r4_blame : firstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000096768, g8000096768)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 74) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 189е, ал. 13 от ЗДвП → чл. 189, ал. 13 от ЗДвП -/\ndef r_zdvp_chl_189e_al_13__r4 : Reference :=\n  ⟨⟨9, [.art 189 6 0, .para 13 0 0]⟩, ⟨9, [.art 189 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2019 1 1), none⟩, some 1286⟩\ntheorem f_zdvp_chl_189e_al_13__r4 : check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (9000096768, g9000096768)) (List.mem_flatten.mpr ⟨p_35, List.mem_of_getElem? (i := 35) rfl, List.mem_of_getElem? (i := 1) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_189e_al_13__r4_blame : firstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000096768, g9000096768)) (List.mem_flatten.mpr ⟨p_35, List.mem_of_getElem? (i := 35) rfl, List.mem_of_getElem? (i := 1) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T15:48:40+00:00",
+        "checked": "2026-12-11T18:24:38+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

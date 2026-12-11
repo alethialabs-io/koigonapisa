@@ -38511,13 +38511,13 @@
         "module": "Corpus.Zzlpspoin",
         "theorem": "Corpus.Zzlpspoin.f_zzlpspoin_zr_par_9__r2",
         "statement": "check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4)",
-        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨11, [.sec .zr 9 0 0]⟩, ⟨11, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 4), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (11000009728, g11000009728)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 37) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000009728, g11000009728)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 37) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨12, [.sec .zr 9 0 0]⟩, ⟨12, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 4), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (12000009728, g12000009728)) (List.mem_flatten.mpr ⟨p_44, List.mem_of_getElem? (i := 44) rfl, List.mem_of_getElem? (i := 64) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000009728, g12000009728)) (List.mem_flatten.mpr ⟨p_44, List.mem_of_getElem? (i := 44) rfl, List.mem_of_getElem? (i := 64) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T15:48:40+00:00",
+        "checked": "2026-12-11T18:24:38+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

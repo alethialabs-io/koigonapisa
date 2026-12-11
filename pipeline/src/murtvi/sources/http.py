@@ -24,7 +24,7 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 
-USER_AGENT = "koigonapisa/0.1 (+https://github.com/alethialabs-io/murtvichlenove)"
+USER_AGENT = "koigonapisa/0.1 (+https://github.com/alethialabs-io/koigonapisa)"
 ROBOTS_AGENT = "koigonapisa"
 
 #: Never contacted, under any flag. See docs/RESEARCH.md §4 (robots + database right).

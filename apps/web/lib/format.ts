@@ -42,7 +42,7 @@ export function causeLabel(type: Cause["type"], lang: Lang): string {
 }
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://koigonapisa.bg").replace(/\/$/, "");
-export const REPO_URL = "https://github.com/alethialabs-io/murtvichlenove";
+export const REPO_URL = "https://github.com/alethialabs-io/koigonapisa";
 
 /** Locale-aware public path: bg has no prefix. */
 export function localePath(lang: Lang, p: string): string {

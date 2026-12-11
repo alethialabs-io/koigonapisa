@@ -154,7 +154,7 @@ export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}
     out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — health ${s.health.score}/100, ${s.health.findings.proven + s.health.findings.probable + s.health.findings.signal} findings`);
   }
   out.push("", "## Docs", "");
-  out.push(`- [Methodology](${SITE_URL}/en/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/en/za-ai)`, `- [Downloads](${SITE_URL}/en/danni)`, `- [Source code](https://github.com/alethialabs-io/murtvichlenove)`);
+  out.push(`- [Methodology](${SITE_URL}/en/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/en/za-ai)`, `- [Downloads](${SITE_URL}/en/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);
   if (opts.full) {
     out.push("", "## All findings", "");
     for (const a of acts) for (const f of a.findings) out.push(findingMarkdown(f, "en", { heading: 3 }), "", findingMarkdown(f, "bg", { heading: 3 }), "");

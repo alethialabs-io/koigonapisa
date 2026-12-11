@@ -1,0 +1,95 @@
+{
+  "$comment": "Confirmed reading errors (#63). Each entry names the regression test that keeps it fixed; apps/web/tests/corrections.test.ts fails if a named test disappears. Newest first.",
+  "corrections": [
+    {
+      "id": "C-2026-010",
+      "date": "2026-12-11",
+      "area": "decree-reader",
+      "act": null,
+      "wrong": "The site's form sent the server the dates read from a decree without marking which one is the violation's own („в нарушение от …“), so the server could pick a different violation date than the same text pasted into the API (2 of the 25 test decrees).",
+      "fix": "286ea2b",
+      "test": "apps/web/tests/decree-real.test.ts :: the browser's stripped reading gives the server's result"
+    },
+    {
+      "id": "C-2026-009",
+      "date": "2026-12-11",
+      "area": "decree-reader",
+      "act": null,
+      "wrong": "Citations in real decrees were lost or cut: „, вр.“ after a comma ended the chain; „чл. 100ал.1“ and „чл. 209 а“ were misread; „пр. 1“, „изр. 2“ ended the chain; act titles ran on into the next clause or stopped at a date inside them; „нарушение на КЗ чл. 483“ lost its act; ordinance and АУАН dates were taken for the violation date.",
+      "fix": "153c6d6, e04514f",
+      "test": "apps/web/tests/decree-real.test.ts :: citations"
+    },
+    {
+      "id": "C-2026-008",
+      "date": "2026-12-10",
+      "area": "findings",
+      "act": "zdvp",
+      "wrong": "An act's name was read past its end (into „или на наредбата …“ and into the words leading to the next citation), so references were sent to the wrong act.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_codes.py :: test_zdvp_extractor_other_acts"
+    },
+    {
+      "id": "C-2026-007",
+      "date": "2026-12-10",
+      "area": "findings",
+      "act": "zdvp",
+      "wrong": "„чл. 574, ал. 6“ right after a citation of чл. 574 of the Кодекс за застраховането was read as an article of ЗДвП, which has none, and flagged as missing.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_codes.py :: test_zdvp_extractor_other_acts"
+    },
+    {
+      "id": "C-2026-006",
+      "date": "2026-12-10",
+      "area": "findings",
+      "act": "zdvp",
+      "wrong": "„чл. IV, буква „а“ от него“ (a treaty named just before) and „подбуква …, от Регламент“ were read as provisions of ЗДвП.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_codes.py :: test_zdvp_extractor_other_acts"
+    },
+    {
+      "id": "C-2026-005",
+      "date": "2026-12-10",
+      "area": "consolidation",
+      "act": "zdvp",
+      "wrong": "Amendment instructions whose outer quotation marks the ДВ text dropped were not applied, leaving the old text in place.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_codes.py :: test_zdvp_dropped_outer_quotes"
+    },
+    {
+      "id": "C-2026-004",
+      "date": "2026-12-10",
+      "area": "consolidation",
+      "act": "zdvp",
+      "wrong": "An article renumbering spread over several §§ of one amending law (ДВ бр. 51/2007, §§ 33–35: чл. 148а/148б) was applied in part, so references to the renumbered articles looked broken.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_timeline_export.py :: test_article_cascade_across_sections"
+    },
+    {
+      "id": "C-2026-003",
+      "date": "2026-12-10",
+      "area": "consolidation",
+      "act": "zdvp",
+      "wrong": "New text of the form „§ 12б. (1) …“ was not placed as a section with its first paragraph.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_amend.py :: test_payload_section_with_first_paragraph"
+    },
+    {
+      "id": "C-2026-002",
+      "date": "2026-12-10",
+      "area": "consolidation",
+      "act": "zdvp",
+      "wrong": "Additions to „the transitional provisions of <the act named in full>“ were not placed in that act's zone.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_codes.py :: test_zone_of_the_target_act_named_in_full"
+    },
+    {
+      "id": "C-2026-001",
+      "date": "2026-12-10",
+      "area": "consolidation",
+      "act": "zdvp",
+      "wrong": "A Constitutional Court ruling that voids a point of an amending law (КС Решение № 3/2026 on § 45, т. 3 of the бр. 64/2025 law) was not applied: чл. 147, ал. 9а showed as in force instead of voided.",
+      "fix": "69993a8",
+      "test": "pipeline/tests/test_timeline_export.py :: test_ruling_voids_a_point_of_an_amending_act"
+    }
+  ]
+}

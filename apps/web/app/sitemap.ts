@@ -5,7 +5,7 @@ import type { MetadataRoute } from "next";
 import { getActs, getAllFindings, getIndex } from "@/lib/data";
 import { SITE_URL } from "@/lib/format";
 
-const STATIC = ["/", "/aktove", "/labirint", "/metodologia", "/danni", "/pokritie", "/proveri/np", "/za-proekta", "/pregled", "/za-ai"];
+const STATIC = ["/", "/aktove", "/labirint", "/metodologia", "/danni", "/pokritie", "/popravki", "/proveri/np", "/za-proekta", "/pregled", "/za-ai"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = getIndex().generatedAt;

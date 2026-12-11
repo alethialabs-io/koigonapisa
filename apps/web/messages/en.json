@@ -22,7 +22,8 @@
     "themeDark": "Dark theme",
     "themeSystem": "System theme",
     "coverage": "Coverage",
-    "search": "Search"
+    "search": "Search",
+    "corrections": "Corrections"
   },
   "demo": {
     "banner": "Demo data — fictional acts",
@@ -489,5 +490,18 @@
     "permalink": "Permalink",
     "printedData": "Consolidated from the official ДВ issues, data as of {asOf}. Not an official text.",
     "sources": "ДВ issues this text is built from, up to this date"
+  },
+  "corrections": {
+    "eyebrow": "Corrections",
+    "title": "Corrections",
+    "lede": "Every confirmed reading error — in a finding, in the consolidated text or in the penalty-decree checker — is listed here with its fix and the test that keeps it from coming back.",
+    "report": "Found an error? Write to us or open a GitHub issue; once confirmed, it goes here.",
+    "fixed": "Fixed in",
+    "test": "test:",
+    "area": {
+      "findings": "finding",
+      "consolidation": "consolidation",
+      "decree-reader": "decree checker"
+    }
   }
 }

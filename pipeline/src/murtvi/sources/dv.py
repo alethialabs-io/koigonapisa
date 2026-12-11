@@ -172,6 +172,7 @@ _ISSUE_RE = re.compile(r"брой:\s*(\d+),\s*от дата\s*(\d{1,2})\.(\d{1,2
 _BR = "\x0b"
 _WS_RE = re.compile(r"\s+")
 _BLOCK_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "li"}
+_SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
 def _element_lines(el: lhtml.HtmlElement) -> list[str]:
@@ -182,7 +183,13 @@ def _element_lines(el: lhtml.HtmlElement) -> list[str]:
         if node.tag == "br":
             buf.append(_BR)
         elif isinstance(node.tag, str) and node.text:
-            buf.append(_WS_RE.sub(" ", node.text))
+            text = _WS_RE.sub(" ", node.text)
+            if node.tag.lower() == "sup" and text.strip().isdigit() and "".join(buf)[-1:].isdigit():
+                # „чл. 143<sup>11</sup>“ (ДВ бр. 100/2022, § 20): a superscript on bare digits
+                # stays a superscript; flattened it would read чл. 14311. After a letter
+                # („143я<sup>8</sup>“) the plain digits are the stacked-suffix convention.
+                text = text.strip().translate(_SUP)
+            buf.append(text)
         for child in node:
             if isinstance(child.tag, str) and child.tag.lower() in _BLOCK_TAGS:
                 continue  # nested blocks are emitted on their own

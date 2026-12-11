@@ -119,7 +119,8 @@ RANK: dict[SegType, int] = {
 def format_segment(seg: Segment) -> str:
     """One segment as Bulgarian citation text (no zone). A stacked suffix is written
     with its superscript as plain digits, as ДВ HTML renders it: чл. 143я1 (= 143я¹)."""
-    suf = suffix_text(seg.s) + (str(seg.sup) if seg.sup else "")
+    sup = str(seg.sup) if seg.sup else ""
+    suf = suffix_text(seg.s) + (sup if seg.s else "".join(_SUP_DIGITS[int(c)] for c in sup))
     if seg.t in _UNIT_KW:
         return f"{_UNIT_KW[seg.t]} {seg.n}{suf}"
     if seg.t == "letter":
@@ -154,6 +155,8 @@ def format_path(path: Sequence[Segment], *, zone_style: str = "short") -> str:
 def segment_slug(seg: Segment) -> str:
     if seg.t == "letter":
         return f"b-{suffix_slug(seg.n)}"
+    if seg.sup and not seg.s:
+        return f"{_SLUG_KW[seg.t]}-{seg.n}_{seg.sup}"  # чл. 143¹¹ (no letter): chl-143_11
     return f"{_SLUG_KW[seg.t]}-{seg.n}{suffix_slug(seg.s)}{seg.sup or ''}"
 
 
@@ -168,6 +171,7 @@ def path_slug(path: Sequence[Segment]) -> str:
 
 
 _SLUG_TOKEN_RE = re.compile(r"^([a-z]+)-(\d+)?([a-z]*)(\d*)$")
+_SLUG_BARE_SUP_RE = re.compile(r"^([a-z]+)-(\d+)_(\d+)$")
 
 
 def parse_slug(slug: str) -> Path:
@@ -179,6 +183,10 @@ def parse_slug(slug: str) -> Path:
     for token in slug.split("/"):
         if token in ZONES:
             zone = token
+            continue
+        b = _SLUG_BARE_SUP_RE.match(token)
+        if b and b.group(1) in _KW_SLUG and _KW_SLUG[b.group(1)] not in ("letter", "sec"):
+            out.append(Segment(t=_KW_SLUG[b.group(1)], n=int(b.group(2)), sup=int(b.group(3))))
             continue
         m = _SLUG_TOKEN_RE.match(token)
         if not m or m.group(1) not in _KW_SLUG:
@@ -259,8 +267,11 @@ _KW_RE: list[tuple[SegType, re.Pattern[str]]] = [
     ("letter", re.compile(r"(?:б\.|буква\b|букви\b)\s*", re.IGNORECASE)),
     ("sec", re.compile(r"(?:§§?|параграф(?:и|а)?\b)\s*", re.IGNORECASE)),
 ]
-#: "143я1" = 143я¹ (stacked suffix); a superscript only ever follows a letter suffix.
-_NUM_RE = re.compile(r"(\d+)(?:([а-я])(\d+)?)?(?![а-яА-Я\d])")
+#: "143я1" = 143я¹ (stacked suffix): a superscript after a letter suffix is written as plain
+#: digits. A superscript straight after the number („чл. 143¹¹“, a ДВ typo that drops the
+#: letter) keeps its superscript digits (sources/dv.py).
+_SUP_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+_NUM_RE = re.compile(r"(\d+)(?:([а-я])(\d+)?)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+)?(?![а-яА-Я\d])")
 # An unquoted letter followed by ". 3" is the keyword "т. 3", not a буква ("„а“ и т. 3").
 _LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s*\d)")
 _BARE_LETTER_END_RE = re.compile(r"\s*(?:[,;.:)\]–—-]|$|(?:и|или)\s+[„\"]?[а-я][“\"]?(?![а-я]))")
@@ -302,6 +313,8 @@ def _match_designator(t: SegType, text: str, pos: int) -> tuple[Segment, int] | 
         return None
     s = letter_index(m.group(2)) if m.group(2) else 0
     sup = int(m.group(3)) if m.group(3) else 0
+    if m.group(4):
+        sup = int("".join(str(_SUP_DIGITS.index(c)) for c in m.group(4)))
     return Segment(t=t, n=int(m.group(1)), s=s, sup=sup), m.end()
 
 

@@ -284,3 +284,18 @@ def test_commaless_deeper_designator_continues_the_path():
     assert [p[-1].n for p in cm.targets[0].expand()] == list(range(1, 10))
     cm = parse_citation("ал. 2 ал. 3")  # a same-rank designator does not continue
     assert cm is not None and cm.targets[0].start == (S(t="para", n=2),)
+
+
+def test_a_superscript_on_bare_digits_is_not_part_of_the_number() -> None:
+    """#94: ДВ бр. 100/2022, § 20 cites „чл. 143<sup>11</sup>“ (the я is missing)."""
+    m = parse_citation("чл. 143¹¹, ал. 1 и 4")
+    assert m is not None
+    art = m.targets[0].start[0]
+    assert (art.t, art.n, art.s, art.sup) == ("art", 143, 0, 11)
+    path = m.targets[0].start
+    assert format_path(path) == "чл. 143¹¹, ал. 1"
+    assert path_slug(path) == "chl-143_11/al-1"
+    assert parse_slug("chl-143_11/al-1") == path
+    # the stacked-suffix convention is unchanged
+    s = parse_citation("чл. 143я8, ал. 1")
+    assert s is not None and format_path(s.targets[0].start) == "чл. 143я8, ал. 1"

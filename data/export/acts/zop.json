@@ -366469,6 +366469,19 @@
           "fact": "чл. 71, ал. 5 от ЗОП: repealed, ДВ, бр. 88 от 2023 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_pzr_par_27__r1",
+        "statement": "check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22)",
+        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨8, [.sec .pzr 27 0 0]⟩, ⟨8, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000036352, g8000036352)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 4) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000036352, g8000036352)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 4) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:16:20+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 27 от ПЗР на ЗОП препраща към чл. 71, ал. 5 от ЗОП, която е отменена с ДВ, бр. 88 от 2023 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 27 of the Transitional and Final Provisions of ЗОП cites Art. 71(5) of ЗОП, which has been repealed by State Gazette No. 88/2023. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -366555,6 +366568,19 @@
           "fact": "чл. 39 от ЗОП: repealed, ДВ, бр. 86 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_1__r2",
+        "statement": "check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18)",
+        "source": "/-- § 29, т. 1 от ПЗР на ЗОП → чл. 39 от ЗОП -/\ndef r_zop_pzr_par_29_t_1__r2 : Reference :=\n  ⟨⟨8, [.sec .pzr 29 0 0, .item 1 0 0]⟩, ⟨8, [.art 39 0 0]⟩, .explicit, ⟨(ymd 2017 6 30), none⟩, some 437⟩\ntheorem f_zop_pzr_par_29_t_1__r2 : check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000019968, g8000019968)) (List.mem_flatten.mpr ⟨p_26, List.mem_of_getElem? (i := 26) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_1__r2_blame : firstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000019968, g8000019968)) (List.mem_flatten.mpr ⟨p_26, List.mem_of_getElem? (i := 26) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:16:20+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 29, т. 1 от ПЗР на ЗОП препраща към чл. 39 от ЗОП, която е отменена с ДВ, бр. 86 от 2018 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 29, item 1 of the Transitional and Final Provisions of ЗОП cites Art. 39 of ЗОП, which has been repealed by State Gazette No. 86/2018. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -366630,6 +366656,19 @@
           "fact": "§ 29, т. 5, б. „б“ от ПЗР на ЗОП препраща към чл. 67, ал. 8, т. 2 от ЗОП"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_5_b_b__r1",
+        "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
+        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨8, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨8, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (8000034304, g8000034304)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 0) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000034304, g8000034304)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 0) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:16:20+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 29, т. 5, б. „б“ от ПЗР на ЗОП препраща към чл. 67, ал. 8, т. 2 от ЗОП, която към 11.12.2026 не съществува. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 29, item 5, letter „б“ of the Transitional and Final Provisions of ЗОП cites Art. 67(8), item 2 of ЗОП, which does not exist on 2026-12-11. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -366716,6 +366755,19 @@
           "fact": "чл. 97 от ЗОП: repealed, ДВ, бр. 86 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_6__r1",
+        "statement": "check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18)",
+        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨8, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨8, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000049664, g8000049664)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000049664, g8000049664)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:16:20+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 29, т. 6 от ПЗР на ЗОП препраща към чл. 97 от ЗОП, която е отменена с ДВ, бр. 86 от 2018 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 29, item 6 of the Transitional and Final Provisions of ЗОП cites Art. 97 of ЗОП, which has been repealed by State Gazette No. 86/2018. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

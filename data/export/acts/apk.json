@@ -151385,6 +151385,19 @@
           "fact": "чл. 137, ал. 3 от АПК: inserted, ДВ, бр. 15 от 2021 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Apk",
+        "theorem": "Corpus.Apk.f_apk_chl_137_al_5__r5",
+        "statement": "check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23)",
+        "source": "/-- чл. 137, ал. 5 от АПК → чл. 137, ал. 3 от АПК -/\ndef r_apk_chl_137_al_5__r5 : Reference :=\n  ⟨⟨1, [.art 137 0 0, .para 5 0 0]⟩, ⟨1, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2021 2 23), none⟩, some 575⟩\ntheorem f_apk_chl_137_al_5__r5 : check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_apk_chl_137_al_5__r5_blame : firstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T11:53:19+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 137, ал. 5 от АПК препраща към чл. 137, ал. 3 от АПК. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 137, ал. 4 (от 23.02.2021, ДВ, бр. 15 от 2021 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 137(5) of АПК cites Art. 137(3) of АПК. When the reference was enacted, a different text stood there; after renumbering it is now Art. 137(4) of АПК (since 2021-02-23, State Gazette No. 15/2021). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -151471,6 +151484,19 @@
           "fact": "чл. 260, ал. 1 от АПК: repealed, ДВ, бр. 64 от 2007 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Apk",
+        "theorem": "Corpus.Apk.f_apk_pzr_par_5__r1",
+        "statement": "check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11)",
+        "source": "/-- § 5 от ПЗР на АПК → чл. 260, ал. 1 от АПК -/\ndef r_apk_pzr_par_5__r1 : Reference :=\n  ⟨⟨1, [.sec .pzr 5 0 0]⟩, ⟨1, [.art 260 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2006 7 13), none⟩, some 989⟩\ntheorem f_apk_pzr_par_5__r1 : check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_apk_pzr_par_5__r1_blame : firstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T11:53:19+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 5 от ПЗР на АПК препраща към чл. 260, ал. 1 от АПК, която е отменена с ДВ, бр. 64 от 2007 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 5 of the Transitional and Final Provisions of АПК cites Art. 260(1) of АПК, which has been repealed by State Gazette No. 64/2007. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

@@ -18,7 +18,7 @@ from typing import Annotated, Any
 
 import typer
 
-from murtvi import config, watch
+from murtvi import blast, config, watch
 from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
@@ -317,6 +317,49 @@ def watch_cmd(
     typer.echo(text)
     if any(r.hits for r in reports):
         raise typer.Exit(3)
+
+
+@app.command("blast")
+def blast_cmd(
+    bill: Annotated[int, typer.Argument(help="parliament.bg bill id (L_Act_id).")],
+    slug: Annotated[str, typer.Option(help="Act the bill amends (acts.yaml slug).")],
+    as_of: Annotated[str | None, typer.Option(help="Day to test against; default: today.")] = None,
+    md: Annotated[Path | None, typer.Option(help="Write the report Markdown here.")] = None,
+) -> None:
+    """Which references in force would a draft bill break (repeal, renumber, drop a part)?"""
+    reg = load_registry()
+    act_reg = reg.get(slug)
+    fetcher = _fetcher()
+    d = json.loads(fetcher.get(f"{parliament.BASE}/bill/{bill}").content)
+    files = [f["FILENAME"] for f in d.get("file_list") or []]
+    name = next((f for f in files if f.lower().endswith(".rtf")), None) or next(
+        (f for f in files if f.lower().endswith(".pdf")), None
+    )
+    if name is None:
+        raise typer.BadParameter(f"bill {bill} has no RTF or PDF file: {files}")
+    folder = d.get("A_ns_folder") or name.split("-")[0]
+    raw = fetcher.get(f"https://www.parliament.bg/bills/{folder}/{name}").content
+    exp = config.data_dir() / "export" / "acts"
+    act = json.loads((exp / f"{slug}.json").read_text(encoding="utf-8"))
+    refs = [
+        r
+        for f in sorted(exp.glob("*.json"))
+        for r in json.loads(f.read_text("utf-8"))["references"]
+    ]
+    rep = blast.blast_radius(
+        blast.bill_text(raw, name),
+        act,
+        refs,
+        title=act_reg.title,
+        genitive=act_reg.genitive,
+        as_of=as_of or date.today().isoformat(),
+    )
+    text = blast.report_markdown(
+        rep, bill=d.get("L_Act_sign") or str(bill), title=d.get("L_ActL_title") or ""
+    )
+    if md:
+        md.write_text(text + "\n", encoding="utf-8")
+    typer.echo(text)
 
 
 _ASSEMBLIES = "1,2,7,50,51,52,55,56,57,58,59,60,61,62"

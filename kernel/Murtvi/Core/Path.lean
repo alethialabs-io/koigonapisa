@@ -23,8 +23,8 @@ Bulgarian alphabet (а = 1, б = 2, …), `0` for none: чл. 12а = `.art 12 1`
 superscript on a stacked suffix: чл. 143я¹ = `.art 143 30 1`.
 For `.letter c` (буква), `c` is the letter's index: б. „в“ = `.letter 3`. -/
 inductive Seg where
-  | part     (n : Nat)                                    -- Част
-  | division (n : Nat)                                    -- Дял
+  | part     (n : Nat) (s : Nat := 0)                     -- Част (част четвърта „а“ = `.part 4 1`)
+  | division (n : Nat) (s : Nat := 0)                     -- Дял
   | chapter  (n : Nat) (s : Nat := 0)                     -- Глава
   | section  (n : Nat) (s : Nat := 0)                     -- Раздел
   | art      (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Член

@@ -30,7 +30,7 @@ and must quarantine the consolidation step (BLUEPRINT §3).
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 import regex
@@ -526,6 +526,12 @@ class _Ctx:
     stacked: bool = False
     #: All units an enumerated context names ("В т. 4 и 9 думата …"); ``path`` is the last.
     many: tuple[Path, ...] = ()
+    #: The context is an annex ("В приложение № 2 към глава деветнадесета „а“ …"), which
+    #: our paths do not model.
+    annex: bool = False
+
+
+_ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложение(?:\s*№\s*\d+[а-я]?)?\b", regex.I)
 
 
 def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
@@ -701,6 +707,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
+    if ctx.annex or _ANNEX_CTX_RE.match(text):
+        # "В приложение № 2 към глава деветнадесета „а“ се създава част трета:" (ДВ бр.
+        # 18/2020, § 63, т. 2): never a unit of the act; so the points under it
+        ctx = replace(ctx, annex=True)
+        return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
     ctx, rest = _read_context(text, ctx)
     rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
     rest = _close_nested(rest)

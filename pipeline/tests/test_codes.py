@@ -1052,3 +1052,23 @@ def test_section_title_quoted_in_its_heading() -> None:
     _apply(st, "След чл. 187 се създава наименование раздел ІІа: „Раздел ІІа „Конкурс за "
            "повишаване в длъжност“.", _Ctx(path=parse_slug("glava-9")))  # fmt: skip
     assert st.nodes["glava-9/razdel-2a"].heading == "Конкурс за повишаване в длъжност"
+
+
+def test_instructions_on_an_annex_are_never_units_of_the_act() -> None:
+    """ "В приложение № 2 към глава деветнадесета „а“ се създава част трета:" (ДВ бр.
+    18/2020, § 63, т. 2) is no "част трета" of ЗДДС; so are the points under such a context."""
+    ops, sub = classify_text("В приложение № 2 към глава деветнадесета „а“ се създава част трета:",
+                             _Ctx(), payload=["„Част трета", "1. Зърно.“"])  # fmt: skip
+    assert [(o.kind, o.note, o.targets) for o in ops] == [("unparsed", "annex", [])]
+    ops, _ = classify_text("В т. 3 думата „отпадъци“ се заменя с „стоки“.", sub)
+    assert [(o.kind, o.note) for o in ops] == [("unparsed", "annex")]
+
+
+def test_a_part_with_a_letter_suffix_keeps_it_in_lean() -> None:
+    """ "Създава се част четвърта „а“ с чл. 65а" (ЗДДС, ДВ бр. 96/2019): `.part 4 1`, not the
+    `.part 4` of част четвърта."""
+    from murtvi.certify.lean import lean_seg, seg_key
+
+    (seg,) = parse_slug("chast-4a")
+    assert lean_seg(seg_key(seg)) == ".part 4 1"
+    assert lean_seg(seg_key(parse_slug("chast-4")[0])) == ".part 4 0"

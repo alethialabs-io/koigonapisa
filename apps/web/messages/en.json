@@ -200,7 +200,8 @@
     "onlyFindings": "Defects and signals only",
     "showAll": "Show all {n}",
     "noFindingsInView": "No defective references in this view. Show all {n}",
-    "noEdges": "No references on the selected day."
+    "noEdges": "No references on the selected day.",
+    "explore": "Explore the graph (zoom, labels)"
   },
   "finding": {
     "eyebrow": "Finding",

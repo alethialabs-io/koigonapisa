@@ -100,6 +100,8 @@ export function Labyrinth(props: LabyrinthProps) {
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
   const [webgl, setWebgl] = useState(true);
+  // The overview is drawn as a static SVG from server positions; WebGL starts only on use.
+  const [live, setLive] = useState(false);
   // Bumped when an async build finishes, so the restyle effect runs on the new renderer.
   const [built, setBuilt] = useState(0);
   const [onlyFindings, setOnlyFindings] = useState(true);
@@ -141,6 +143,7 @@ export function Labyrinth(props: LabyrinthProps) {
   useEffect(() => {
     const el = container.current;
     if (!el) return;
+    if (!live && view === props.graph && props.positions) return;
     let killed = false;
     (async () => {
       // Let the page settle first: the WebGL renderer is not needed for first paint.
@@ -212,7 +215,7 @@ export function Labyrinth(props: LabyrinthProps) {
       sigma.current?.renderer.kill();
       sigma.current = null;
     };
-  }, [view, resolvedTheme, props.graph, props.positions]);
+  }, [view, resolvedTheme, props.graph, props.positions, live]);
 
   // Day and focus only restyle what is already drawn.
   useEffect(() => {
@@ -303,6 +306,20 @@ export function Labyrinth(props: LabyrinthProps) {
         style={{ background: "var(--surface)" }}
       >
         {!webgl ? <p className="p-6 text-[13px] text-text-secondary">{t("noWebgl")}</p> : null}
+        {!live && !focus && props.positions ? (
+          <OverviewSvg
+            graph={props.graph}
+            positions={props.positions}
+            edges={edges}
+            dark={resolvedTheme === "dark"}
+            exploreLabel={t("explore")}
+            onExplore={() => setLive(true)}
+            onNode={(id) => {
+              setLive(true);
+              setFocus(id);
+            }}
+          />
+        ) : null}
       </div>
 
       <section aria-labelledby="graph-table">
@@ -361,6 +378,85 @@ export function Labyrinth(props: LabyrinthProps) {
           </button>
         ) : null}
       </section>
+    </div>
+  );
+}
+
+/** The overview without WebGL: one SVG from server positions, styled for the selected day. */
+function OverviewSvg(p: {
+  graph: GraphData;
+  positions: Positions;
+  edges: EdgeView[];
+  dark: boolean;
+  exploreLabel: string;
+  onExplore: () => void;
+  onNode: (id: string) => void;
+}) {
+  const c = palette(p.dark);
+  const pts = Object.values(p.positions);
+  const xs = pts.map((q) => q[0]);
+  const ys = pts.map((q) => q[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const W = 1000;
+  const H = 560;
+  const pad = 40;
+  const k = Math.min((W - 2 * pad) / Math.max(x1 - x0, 1e-6), (H - 2 * pad) / Math.max(y1 - y0, 1e-6));
+  const ox = (W - k * (x1 - x0)) / 2;
+  const oy = (H - k * (y1 - y0)) / 2;
+  // Sigma draws y upwards; keep the same picture.
+  const at = (id: string): [number, number] | null => {
+    const q = p.positions[id];
+    return q ? [ox + (q[0] - x0) * k, H - (oy + (q[1] - y0) * k)] : null;
+  };
+  const ordered = [...p.edges].sort((a, b) => (a.state === "ok" ? 0 : 1) - (b.state === "ok" ? 0 : 1));
+  return (
+    <div className="relative h-full w-full">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" aria-hidden="true">
+        {ordered.map((e, i) => {
+          const a = at(e.source);
+          const b = at(e.target);
+          if (!a || !b) return null;
+          const ok = e.state === "ok";
+          return (
+            <line
+              key={i}
+              x1={a[0]}
+              y1={a[1]}
+              x2={b[0]}
+              y2={b[1]}
+              stroke={ok ? c.mid : c.ink}
+              strokeOpacity={ok ? 0.45 : 1}
+              strokeWidth={ok ? 1 : 1.8}
+              strokeDasharray={e.state === "defect" ? "6 4" : e.state === "signal" ? "1.5 3.5" : undefined}
+              strokeLinecap="round"
+            />
+          );
+        })}
+        {p.graph.nodes.map((n) => {
+          const a = at(n.id);
+          if (!a) return null;
+          return (
+            <circle
+              key={n.id}
+              cx={a[0]}
+              cy={a[1]}
+              r={2.5 + Math.sqrt(n.inDegree ?? 0) * 1.2}
+              fill={c.mid}
+              className="cursor-pointer"
+              onClick={() => p.onNode(n.id)}
+            >
+              <title>{n.label}</title>
+            </circle>
+          );
+        })}
+      </svg>
+      <button
+        type="button"
+        onClick={p.onExplore}
+        className="vx-clamp absolute bottom-4 right-4 inline-flex h-9 items-center border border-input bg-background px-3.5 text-[13px] font-medium hover:bg-surface-muted"
+      >
+        {p.exploreLabel}
+      </button>
     </div>
   );
 }

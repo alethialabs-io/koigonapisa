@@ -97,6 +97,8 @@ export function Labyrinth(props: LabyrinthProps) {
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
   const [webgl, setWebgl] = useState(true);
+  // Bumped when an async build finishes, so the restyle effect runs on the new renderer.
+  const [built, setBuilt] = useState(0);
   const [onlyFindings, setOnlyFindings] = useState(true);
   const [tableAll, setTableAll] = useState(false);
   const acts = useMemo(() => new Set(props.acts), [props.acts]);
@@ -198,6 +200,7 @@ export function Labyrinth(props: LabyrinthProps) {
         renderer.on("clickNode", ({ node }) => setFocus((f) => (f === node ? "" : node)));
         sigma.current = { renderer, graph: g as unknown as GraphLike };
         setWebgl(true);
+        setBuilt((b) => b + 1);
       } catch {
         setWebgl(false);
       }
@@ -239,7 +242,7 @@ export function Labyrinth(props: LabyrinthProps) {
       });
     });
     s.renderer.refresh();
-  }, [edges, reach, focus, resolvedTheme, view]);
+  }, [edges, reach, focus, resolvedTheme, view, built]);
 
   const rows = edges.filter((e) => (!onlyFindings || e.state !== "ok") && (!reach || (reach.has(e.source) && reach.has(e.target))));
   const visible = tableAll ? rows : rows.slice(0, TABLE_PAGE);
@@ -322,6 +325,19 @@ export function Labyrinth(props: LabyrinthProps) {
               </tr>
             </thead>
             <tbody>
+              {visible.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="py-6 text-center text-[13px] text-text-secondary">
+                    {onlyFindings && edges.length > 0 ? (
+                      <button type="button" className="mc-link" onClick={() => setOnlyFindings(false)}>
+                        {t("noFindingsInView", { n: edges.length })}
+                      </button>
+                    ) : (
+                      t("noEdges")
+                    )}
+                  </td>
+                </tr>
+              ) : null}
               {visible.map((e, i) => (
                 <tr key={`${e.source}-${e.target}-${i}`} className="border-b border-border-faint">
                   <td className="py-2 pr-3">{node(e.source)}</td>

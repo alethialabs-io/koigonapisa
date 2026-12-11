@@ -9,6 +9,7 @@ import { formatDate, formatDv } from "@/lib/format";
 import { stepStop, stopIndexAt, type Stop } from "@/lib/legal/timeline";
 import type { Lang } from "@/lib/trust";
 import { useDay } from "./day";
+import { yearTicks } from "@/lib/year-ticks";
 
 export interface ScrubberLabels {
   label: string;
@@ -66,7 +67,7 @@ export function Scrubber({ stops, lang, labels }: { stops: Stop[]; lang: Lang; l
     return `${head} · ${labels.inForce.replace("{date}", formatDate(s.day, lang))}`;
   };
 
-  const years = stops.map((s, i) => ({ i, y: s.day.slice(0, 4) })).filter((x, k, arr) => k === 0 || arr[k - 1]!.y !== x.y);
+  const years = yearTicks(stops.map((s) => s.day));
 
   return (
     <>
@@ -144,3 +145,4 @@ export function Scrubber({ stops, lang, labels }: { stops: Stop[]; lang: Lang; l
     </>
   );
 }
+

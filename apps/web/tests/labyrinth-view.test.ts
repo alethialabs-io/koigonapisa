@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { getGraph } from "@/lib/data";
 import { egoGraph, neighbourhood, searchNodes } from "@/lib/labyrinth-view";
+import { yearTicks } from "@/lib/year-ticks";
 
 const g = getGraph();
 
@@ -33,5 +34,14 @@ describe("labyrinth view", () => {
     expect(searchNodes(g, "ч")).toEqual([]);
     expect(searchNodes(g, "ГПК").length).toBeLessThanOrEqual(30);
     expect(searchNodes(g, "чл. 78а от ГПК")[0]?.label).toContain("78а");
+  });
+});
+
+describe("scrubber year labels", () => {
+  it("never crowd and always show the latest year", () => {
+    const days = ["1998-01-01", "1999-01-01", "2000-01-01", "2001-01-01", ...Array.from({ length: 96 }, (_, k) => `${2002 + Math.floor(k / 4)}-0${(k % 4) + 1}-01`)];
+    const ticks = yearTicks(days);
+    for (let k = 1; k < ticks.length; k++) expect((ticks[k]!.i - ticks[k - 1]!.i) / (days.length - 1)).toBeGreaterThanOrEqual(0.05);
+    expect(ticks.at(-1)!.y).toBe(days.at(-1)!.slice(0, 4));
   });
 });

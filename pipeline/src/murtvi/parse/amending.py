@@ -277,6 +277,11 @@ RE_IN_FORCE = _rx(
     r"от\s+(?P<d>\d{1,2})\s*(?P<mon>" + "|".join(_MONTHS) + r")\s+(?P<y>\d{4})\s*г\."
     r"|от\s+(?P<dd>\d{1,2})\.(?P<mm>\d{1,2})\.(?P<yy>\d{4})"
     r"|от\s+(?:деня|датата)\s+на\s+обнародването"
+    # "от датата, определена в Решение на Съвета на Европейския съюз за приемането на еврото
+    # от Република България" (ЗВЕРБ, ДВ бр. 70/2024, § 60); "от датата на въвеждане на
+    # еврото в Република България": the euro day, see EURO_DAY
+    r"|(?P<euro>от\s+датата,?\s+(?:определена\s+в\s+Решение\b[^.;]{0,120}?приемането\s+на"
+    r"\s+еврото|на\s+въвеждане\s+на\s+еврото))"
     r"|(?P<n>\d+|един|два|две|три|четири|пет|шест|седем|осем|девет|десет|дванадесет)\s+"
     r"(?P<unit>дни|ден|месеца|месец|години|година)\s+след\s+обнародването"
     # "в едномесечен срок от обнародването", "в 12-месечен срок …" (ЗК, ДВ бр. 96/2017)
@@ -284,6 +289,10 @@ RE_IN_FORCE = _rx(
     r"\s+(?:деня\s+на\s+)?обнародването"
     r")"
 )
+#: The day the euro was introduced in Bulgaria: "1 януари 2026 г. – датата, определена в
+#: Решение (ЕС) 2025/1407 на Съвета от 8 юли 2025 година относно приемането на еврото от
+#: България" (ПМС № 371 от 30.12.2025, § 12, ДВ бр. 1/2026, idMat 240409).
+EURO_DAY = "2026-01-01"
 _NUM_WORDS = {"един": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5, "шест": 6,
               "седем": 7, "осем": 8, "девет": 9, "десет": 10, "дванадесет": 12}  # fmt: skip
 
@@ -977,7 +986,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             continue
         local = _citations(subject)
         kw_rep: dict[str, Any] = {"targets": _resolve(ctx, local)} if local else {}
-        if regex.match(r"\s*(?:Част|Дял|Глава)\b", subject) and (h := parse_heading(subject)):
+        # "Досегашната глава осемнадесета „…“ с чл. 152 – 159 се отменя" (ДВ бр. 105/2014,
+        # § 18, after § 17 created a new глава осемнадесета): the old one, by its number
+        head = regex.sub(r"^\s*[Дд]осегашн(?:ата|ият|ото|ия|а)\s+(\w)", lambda x: x[1].upper(),
+                         subject)  # fmt: skip
+        if regex.match(r"\s*(?:Част|Дял|Глава)\b", head) and (h := parse_heading(head)):
             # "Глава двадесет и шеста с чл. 368 и 369 се отменя" (ДВ бр. 32/2010): the
             # chapter goes with its articles (a new one may be created in its place)
             kw_rep["targets"] = [(h[0],), *kw_rep.get("targets", [])]
@@ -1073,7 +1086,9 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         )
         tg = _citations(clause)
         iso = rule = None
-        if m.group("mon"):
+        if m.group("euro"):
+            iso, rule = EURO_DAY, "date"
+        elif m.group("mon"):
             iso = f"{m.group('y')}-{_MONTHS[m.group('mon').lower()]:02d}-{int(m.group('d')):02d}"
             rule = "date"
         elif m.group("dd"):

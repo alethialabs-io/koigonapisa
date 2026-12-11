@@ -234,6 +234,37 @@ def test_article_cascade_across_sections(registry: Registry) -> None:
     ]
 
 
+def test_new_chapter_created_before_the_old_one_is_repealed(registry: Registry) -> None:
+    # ДВ бр. 105/2014, §§ 17 – 18 (ЗДДС): "Създава се нова глава осемнадесета с чл. 152 –
+    # 159и", then "Досегашната глава осемнадесета … с чл. 152 – 159 се отменя"
+    base = [*BASE[:7], "Глава втора", "СТАРА", "Чл. 4. Старо.", "Чл. 5. Старо пет.", *BASE[7:]]
+    zid = [
+        *ZID[:3],
+        "§ 1. Създава се нова глава втора с чл. 4 и 4а:",
+        "„Глава втора",
+        "НОВА",
+        "Чл. 4. Ново.",
+        "Чл. 4а. Ново а.“",
+        "§ 2. Досегашната глава втора „Стара“ с чл. 4 и 5 се отменя.",
+        *ZID[-3:],
+    ]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid)],
+    )
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    final = c.history.final
+    assert final is not None
+    assert final.nodes["glava-2"].status == "live"
+    assert [final.nodes[k].text for k in ("chl-4", "chl-4a")] == ["Ново.", "Ново а."]
+    assert final.nodes["chl-5"].status == "repealed"
+
+
 def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:
     # КС Решение № 3/2026 (ДВ бр. 23/2026) voids § 45, т. 3 of the ЗИД на ЗДвП (бр. 64/2025),
     # which created чл. 147, ал. 9а before it entered into force

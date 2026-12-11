@@ -623,6 +623,16 @@ class ActState:
                     op = replace(op, anchor=spaced)
                 elif op.kind in ("replace-words", "delete-words"):
                     op = replace(op, old=spaced)
+        if not hits:
+            for alt, new_text, why in _respelled(needle, op):
+                if hits := self._occurrences(scope, alt, op):
+                    step.warnings.append(f"„{needle}“ read as „{alt}“ ({why})")
+                    needle = alt
+                    if op.kind == "insert-words":
+                        op = replace(op, anchor=alt)
+                    elif op.kind in ("replace-words", "delete-words"):
+                        op = replace(op, old=alt, new=new_text)
+                    break
         if not hits and op.kind == "replace-words" and op.new and "“" not in needle:
             # "след думата „полицай“ запетаята се заменя с „и“" in "„разследващ полицай“,
             # …" (ДВ бр. 16/2026, § 40): a quotation closes after the word; the quote stays
@@ -1418,6 +1428,32 @@ _HANDLERS = {
     "renumber": ActState._renumber,
     "repeal": ActState._repeal,
 }
+
+
+def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
+    """Other spellings of quoted words the text does not have as written, each with the
+    new words that go with it and why: ДВ types a space wrong, the text does not."""
+    out: list[tuple[str, str | None, str]] = []
+    # "думите „по чл.12, ал. 2“" for "по чл. 12, ал. 2" (ДВ бр. 108/2006, § 101, т. 16)
+    spaced = re.sub(r"\b(чл|ал|т|б)\.(?=\d)", r"\1. ", needle)
+    if spaced != needle:
+        out.append((spaced, op.new, "a space after the abbreviation"))
+    if needle.startswith(",") and needle[1:2].isalpha():
+        if re.search(r"запетаята\s+след\s+(?:тях|него|нея)", op.raw):
+            # "думите „,идентификационен номер … кодекс“ и запетаята след тях се заличават"
+            # (бр. 102/2022, § 30): the comma after them goes; the one before is a stray
+            out.append((needle[1:], op.new, "a stray comma"))
+        else:
+            # "думите „,ал. 1 за облагаемия оборот …“ се заличават" in "по реда на чл. 96,
+            # ал. 1 за …" (бр. 115/2025, § 25); "„,декларацията по чл. 125, ал. 2, …“ се
+            # заменят с „или декларацията …“" (бр. 106/2023, § 16): the comma before them
+            new = " " + op.new if op.new and op.new[:1].isalnum() else op.new
+            out.append((", " + needle[1:], new, "the comma before them"))
+    # "„държавата членка-домакин“" in "държавата членка – домакин" (бр. 102/2022, § 4)
+    dashed = re.sub(r"(?<=[а-я])-(?=[а-я])", " – ", needle)
+    if dashed != needle and needle.count("-") == 1:
+        out.append((dashed, op.new, "a dash"))
+    return out
 
 
 def _opens_sentence(text: str, i: int) -> bool:

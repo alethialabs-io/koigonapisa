@@ -16,8 +16,11 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, "../../"),
   outputFileTracingIncludes: {
     "/**/*": ["../../data/export/**/*.json", "../../data/demo/export/**/*.json"],
-    // Geist with Cyrillic for the share cards (lib/og-card.tsx).
+    // Geist with Cyrillic for the share cards (lib/og-card.tsx): every route that draws one.
     "/[locale]/nahodka/**/*": ["./assets/og/*.ttf"],
+    "/[locale]/akt/**/*": ["./assets/og/*.ttf"],
+    "/[locale]/opengraph-image": ["./assets/og/*.ttf"],
+    "/[locale]/twitter-image": ["./assets/og/*.ttf"],
   },
   transpilePackages: ["@murtvi/schema"],
   async headers() {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:46:15Z",
+  "generatedAt": "2026-12-11T14:04:58Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -79,7 +79,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 1160,
+        "references": 1158,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -232,6 +232,35 @@
       }
     },
     {
+      "slug": "zsv",
+      "kind": "zakon",
+      "title": "Закон за съдебната власт",
+      "short": "ЗСВ",
+      "promulgated": {
+        "year": 2007,
+        "number": 64,
+        "date": "2007-08-07",
+        "idObj": 421
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 99,
+        "date": "2026-10-30",
+        "idObj": 12707
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 97.2,
+        "references": 1202,
+        "findings": {
+          "proven": 0,
+          "probable": 49,
+          "signal": 0
+        }
+      }
+    },
+    {
       "slug": "zzlpspoin",
       "kind": "zakon",
       "title": "Закон за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения",
@@ -262,10 +291,10 @@
     }
   ],
   "totals": {
-    "acts": 9,
-    "references": 8542,
+    "acts": 10,
+    "references": 9742,
     "proven": 0,
-    "probable": 25,
+    "probable": 74,
     "signal": 0
   }
 }

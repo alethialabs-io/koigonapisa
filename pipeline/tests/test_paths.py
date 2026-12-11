@@ -271,3 +271,16 @@ def test_letter_spaced_heading() -> None:
     )
     assert parse_heading("Р а з д е л I") == (Segment(t="section", n=1), "")
     assert parse_heading("Т а к с и") is None
+
+
+def test_commaless_deeper_designator_continues_the_path():
+    """ "в ал. 2 т. 21 се отменя" (ДВ бр. 48/2023, § 32, ЗСВ чл. 30): т. 21 of ал. 2, not
+    ал. 2 itself; "по чл. 417 ал. 1, т. 1 – 9" (ГПК чл. 420) the same."""
+    cm = parse_citation("ал. 2 т. 21 се отменя")
+    assert cm is not None
+    assert cm.targets[0].start == (S(t="para", n=2), S(t="item", n=21))
+    cm = parse_citation("чл. 417 ал. 1, т. 1 – 9")
+    assert cm is not None
+    assert [p[-1].n for p in cm.targets[0].expand()] == list(range(1, 10))
+    cm = parse_citation("ал. 2 ал. 3")  # a same-rank designator does not continue
+    assert cm is not None and cm.targets[0].start == (S(t="para", n=2),)

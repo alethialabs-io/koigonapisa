@@ -266,6 +266,7 @@ _LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s
 _BARE_LETTER_END_RE = re.compile(r"\s*(?:[,;.:)\]–—-]|$|(?:и|или)\s+[„\"]?[а-я][“\"]?(?![а-я]))")
 _ENUM_SEP_RE = re.compile(r"\s*,\s*|\s+(?:и|или)\s+")
 _RANGE_SEP_RE = re.compile(r"\s*[–—‒-]\s*")
+_WS_RE = re.compile(r"\s+")
 _ZONE_TAIL_RE = re.compile(r"\s+от\s+" + ZONE_PHRASE, re.IGNORECASE)
 
 
@@ -350,7 +351,14 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
         # Next group: ", ал. 2" (deeper), " и чл. 6" (new branch), " – чл. 8" (range).
         m_sep = _ENUM_SEP_RE.match(text, cur) or _RANGE_SEP_RE.match(text, cur)
         if not m_sep:
-            break
+            # "в ал. 2 т. 21 се отменя" (ДВ бр. 48/2023, § 32): a deeper designator
+            # without its comma still continues the path
+            m_ws = _WS_RE.match(text, cur)
+            deeper = _match_kw(text, m_ws.end()) if m_ws else None
+            if deeper is None or RANK[deeper[0]] <= RANK[level]:
+                break
+            level, cur = deeper
+            continue
         nxt = _match_kw(text, m_sep.end())
         if nxt is None:
             break

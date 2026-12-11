@@ -37,7 +37,7 @@ from murtvi.amend.instructions import (
 )
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
-from murtvi.legal.alphabet import index_letter, transliterate
+from murtvi.legal.alphabet import index_letter, letter_index, transliterate
 from murtvi.legal.paths import format_path, path_slug
 from murtvi.model import (
     Act,
@@ -56,6 +56,7 @@ from murtvi.model import (
     Index,
     Path,
     Reference,
+    Segment,
     TimelineEntry,
     Totals,
     Unit,
@@ -63,7 +64,16 @@ from murtvi.model import (
     Version,
     dump,
 )
-from murtvi.parse.amending import _CTX_ACT_RE, _MONTHS, AmendOp, extract_in_force
+from murtvi.parse.amending import (
+    _CTX_ACT_RE,
+    _MONTHS,
+    AmendOp,
+    _citations,
+    _Ctx,
+    _expand,
+    classify_text,
+    extract_in_force,
+)
 from murtvi.parse.dvpdf import denominate_leva
 from murtvi.parse.ks import ks_ops
 from murtvi.parse.normalize import normalize_inline
@@ -80,6 +90,7 @@ from murtvi.timeline import (
     Source,
     VersionRec,
     build_groups,
+    in_force_date,
     resolve_in_force,
     run,
 )
@@ -357,9 +368,34 @@ _POSTPONE_OWN_SEC_RE = re.compile(
     r"§\s*(\d+))\s+думите"
 )
 _POSTPONE_RE = re.compile(
-    r"(?:\b[Вв]\s+§\s*(?P<sec>\d+)[^„]*?)?думите\s+„(?P<old>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“\s+"
-    r"се\s+заменят\s+с\s+„(?P<new>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“"
+    r"(?:\b[Вв]\s+§\s*(?P<sec>\d+)[^„]*?)?думите\s+„(?P<old>\d{1,2}\s+\w+\s+\d{4}\s*г\.|"
+    r"(?P<n>\d+|\w+)\s+(?P<unit>години|година|месеца|месец|дни|ден)\s+след\s+обнародването"
+    r"[^„“]*(?:„[^„“]*)?)“\s+се\s+заменят\s+с\s+„(?:от\s+)?(?P<new>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“"
 )
+#: "В Закона за изменение и допълнение на Закона за съдебната власт (обн., ДВ, бр. 62 от
+#: 2016 г.; изм., …) в преходните и заключителните разпоредби се правят следните
+#: изменения:" (ДВ бр. 11/2020, § 71); "… (ДВ, бр. 62 от 2016 г.) в § 229 от преходните и
+#: заключителните разпоредби се правят …" (ДВ бр. 76/2016, § 11)
+_POSTPONE_HEAD2_RE = re.compile(
+    r"\bВ\s+Закона\s+за\s+(?:изменение|допълнение)[^()]*?\s+на\s+(?P<act>[^()]+?)\s*"
+    r"\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)\s+в\s+"
+    r"(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
+)
+#: "1. Създава се нова т. 2: „2. параграфи 156, 158 и 195, които влизат в сила от 1 януари
+#: 2018 г.;“." (ДВ бр. 76/2016, § 11): a new in-force clause of that §
+_POSTPONE_ADD_RE = re.compile(
+    r"Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:?\s*„(?P<clause>\d+\.\s*параграф.+?влиза(?:т)?\s+в\s+сила.+?)[;.]?“"
+)
+_PERIOD_UNIT = {"год": "y", "мес": "m", "дн": "d", "ден": "d"}
+_NUM_WORDS_BG = {"един": 1, "една": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5,
+                 "шест": 6, "седем": 7, "осем": 8, "девет": 9, "десет": 10}  # fmt: skip
+
+
+def _period_rule(n: str, unit: str) -> str | None:
+    """ "три години" → "promulgation+3y", the rule an in-force clause of that wording has."""
+    k = int(n) if n.isdigit() else _NUM_WORDS_BG.get(n.lower())
+    u = next((v for p, v in _PERIOD_UNIT.items() if unit.lower().startswith(p)), None)
+    return f"promulgation+{k}{u}" if k and u else None
 
 
 def _bg_date(text: str) -> str | None:
@@ -369,17 +405,146 @@ def _bg_date(text: str) -> str | None:
     return f"{m.group(3)}-{_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
 
 
+#: "параграф 194 относно чл. 360о – 360т, които влизат в сила …" (ДВ бр. 62/2016, § 229)
+_CLAUSE_ABOUT_RE = re.compile(r"\bотносно\s+(?P<what>(?:чл\.|член).+?)(?:,\s*(?:който|които)\s|$)")
+_ART_LINE_RE = re.compile(r"(?:„)?Чл\.\s*(\d+)([а-я]?)\.")
+_PARA_LINE_RE = re.compile(r"„?\((\d+[а-я]?)\)")
+
+
+def split_by_clauses(
+    located: list[Located], clauses: list[AmendOp], promulgated: str
+) -> list[Located]:
+    """An in-force clause on some articles of a § that creates several ("2. параграф 194
+    относно чл. 360о – 360т, които влизат в сила 6 месеца след обнародването"; "3.
+    параграф 194 относно чл. 360в, ал. 2, чл. 360ж, чл. 360з, ал. 1 и чл. 360м, които
+    влизат в сила три години след обнародването", ДВ бр. 62/2016, § 229): those articles,
+    or paragraphs, are created on their own date; the rest of the § on the § date."""
+    about: dict[str, list[tuple[Path, tuple[str, str]]]] = {}
+    partial: list[AmendOp] = []
+    for c in clauses:
+        m = _CLAUSE_ABOUT_RE.search(c.raw)
+        secs = [t for t in c.targets if len(t) == 1 and t[0].t == "sec"]
+        if m is None or len(secs) != 1:
+            continue
+        partial.append(c)
+        date = in_force_date(promulgated, c.in_force_rule, c.in_force)
+        about.setdefault(path_slug(secs[0]), []).extend((u, date) for u in _units_of(m["what"]))
+    if not about:
+        return located
+    others = [c for c in clauses if all(c is not p for p in partial)]
+    out: list[Located] = []
+    for loc in located:
+        spec = about.get(path_slug(loc.top.path))
+        if spec is None:
+            out.append(loc)
+            continue
+        # the rest of the § is in force on the § date, as if those clauses were not there
+        rest = resolve_in_force(promulgated, others, loc.instruction.path)
+        if loc.op.kind == "insert" and loc.op.payload:
+            pieces = _split_insert(loc, spec)
+            out += [x if x.in_force else replace(x, in_force=rest) for x in pieces]
+            continue
+        hit = [d for u, d in spec for t in loc.op.targets if u == t[: len(u)]]
+        out.append(replace(loc, in_force=hit[0] if hit else rest))
+    return out
+
+
+def _para_seg(label: str) -> Segment:
+    """ "3а" → ал. 3а."""
+    m = re.fullmatch(r"(\d+)([а-я]?)", label)
+    assert m is not None
+    return Segment(t="para", n=int(m.group(1)), s=letter_index(m.group(2)) if m.group(2) else 0)
+
+
+def _units_of(text: str) -> list[Path]:
+    """The units cited, a range of lettered articles in full ("чл. 360о – 360т")."""
+    out: list[Path] = []
+    for t in _citations(text):
+        ends = t.expand() if t.is_range else []
+        a, b = (ends[0], ends[-1]) if ends else ((), ())
+        if len(a) == len(b) == 1 and a[0].t == b[0].t == "art" and a[0].n == b[0].n:
+            out += [(Segment(t="art", n=a[0].n, s=k),) for k in range(a[0].s, b[0].s + 1)]
+        else:
+            out += _expand([t])
+    return out
+
+
+def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> list[Located]:
+    dates = {path_slug(p): d for p, d in spec}
+    rest: list[str] = []
+    later: dict[str, tuple[Path, tuple[str, str], list[str]]] = {}
+    # "Създават се ал. 7 и 8: „(7) … (8) …“" (ДВ бр. 54/2010, § 14, т. 2, ЗДвП чл. 147):
+    # paragraphs of the article the op names
+    t0 = loc.op.targets[0] if loc.op.targets else ()
+    art: Path | None = t0[:1] if len(t0) >= 2 and t0[0].t == "art" else None
+    taken: str | None = None  # the paragraph taken out, whose points follow it
+    for line in loc.op.payload:
+        head = _ART_LINE_RE.match(line)
+        para: Segment | None = None
+        if head is not None:
+            sfx = head.group(2)
+            art = (Segment(t="art", n=int(head.group(1)), s=letter_index(sfx) if sfx else 0),)
+            mp = _PARA_LINE_RE.match(line[head.end() :].strip())
+            para = _para_seg(mp.group(1)) if mp else None
+            taken = None
+        elif art is not None and (mp := _PARA_LINE_RE.match(line)) is not None:
+            para = _para_seg(mp.group(1))
+            taken = None
+        elif art is not None and not re.match(r"„?\d+\.|„?[а-я]\)", line):
+            art, taken = None, None  # a heading closes the article
+        if art is not None and path_slug(art) in dates:
+            k = path_slug(art)
+            later.setdefault(k, (art, dates[k], []))[2].append(line)
+            continue
+        if art is not None and para is not None:
+            pk = path_slug((*art, para))
+            if pk in dates:
+                body = line
+                if head is not None:
+                    rest.append(line[: head.end()])  # the article stays, without that ал.
+                    body = line[head.end() :].strip()
+                later.setdefault(pk, ((*art, para), dates[pk], []))[2].append(body)
+                taken = pk
+                continue
+        if taken is not None and para is None:
+            later[taken][2].append(line)  # a point of the paragraph taken out
+            continue
+        rest.append(line)
+    if not later:
+        return [loc]
+    kept = {path_slug(a) for line in rest if (h := _ART_LINE_RE.match(line))
+            for a in [(Segment(t="art", n=int(h.group(1)),
+                               s=letter_index(h.group(2)) if h.group(2) else 0),)]}  # fmt: skip
+    gone = {path_slug(t) for t, _, _ in later.values()}
+    targets = [
+        t for t in loc.op.targets
+        if path_slug(t) not in gone and (len(t) != 1 or t[-1].t != "art" or path_slug(t) in kept)
+    ]  # fmt: skip
+    out = [replace(loc, op=replace(loc.op, payload=rest, targets=targets))] if targets else []
+    for target, date, lines in later.values():
+        out.append(replace(loc, op=replace(loc.op, payload=lines, targets=[target]), in_force=date))
+    return out
+
+
 def postponements(
     amendments: list[tuple[Source, list[str]]], names: list[str]
-) -> dict[tuple[int, int], list[tuple[int, str, str, str]]]:
+) -> dict[tuple[int, int], list[tuple[int, str, str, str, str]]]:
     """Dates moved in an earlier amending act's ПЗР: "В § 25 от преходните и
     заключителните разпоредби на Закона за изменение и допълнение на Гражданския
     процесуален кодекс (ДВ, бр. 11 от 2023 г.) думите „1 юли 2024 г.“ се заменят с „1 юли
     2025 г.“" (ДВ бр. 67/2024). Keyed by that act's issue: (§, old ISO date, new ISO date,
     the moving act). Only an in-force clause of that § is moved (in consolidate_sources);
-    a transitional deadline with the same words is not a clause and is left alone."""
-    out: dict[tuple[int, int], list[tuple[int, str, str, str]]] = {}
+    a transitional deadline with the same words is not a clause and is left alone.
+
+    The moved act is an amending act of ours, or another act's ЗИД in the recipe that
+    amends ours in its ПЗР (ДВ бр. 11/2023, § 21 amends ЗСВ; бр. 67/2024 moves its § 25):
+    the last item names it ("" for ours), and only the source of that title is moved."""
+    out: dict[tuple[int, int], list[tuple[int, str, str, str, str]]] = {}
+    titles: dict[tuple[int, int], list[str]] = {}
+    for s, _ in amendments:
+        titles.setdefault((s.dv.number, s.dv.year), []).append(" ".join(s.title.split()))
     for src, lines in amendments:
+        of = ""
         cur: tuple[int, int, int | None] | None = None
         # "Закон за изменение на Закона за търговския регистър (ДВ, бр. 34 от 2006 г.)":
         # "В § 56 от преходните и заключителните разпоредби думите „1 октомври 2006 г.“
@@ -387,24 +552,39 @@ def postponements(
         own = next((m for x in lines[:20] if (m := _POSTPONE_OWN_RE.match(x))), None)
         if own is not None and any(own.group("act").startswith(n) for n in names):
             own = None
-        for line in lines:
-            h = _POSTPONE_HEAD_RE.search(line)
+        for k, line in enumerate(lines):
+            h = _POSTPONE_HEAD_RE.search(line) or _POSTPONE_HEAD2_RE.search(line)
             mo = _POSTPONE_OWN_SEC_RE.match(line) if own is not None else None
-            if h is not None and any(h.group("act").strip().startswith(n) for n in names):
+            act = " ".join(h.group("act").split()) if h is not None else ""
+            key = (int(h.group("n")), int(h.group("y"))) if h is not None else (0, 0)
+            foreign = h is not None and any(t.endswith(" на " + act) for t in titles.get(key, []))
+            if h is not None and (any(act.startswith(n) for n in names) or foreign):
                 ms = re.match(r"(?:§\s*\d+\.\s*)?В\s+§\s*(\d+)", line)
-                cur = (int(h.group("n")), int(h.group("y")), int(ms.group(1)) if ms else None)
+                hsec = h.groupdict().get("sec")
+                cur = (*key, int(ms.group(1)) if ms else int(hsec) if hsec else None)
+                of = "" if any(act.startswith(n) for n in names) else act
             elif own is not None and mo is not None:
                 cur = (int(own.group("n")), int(own.group("y")), int(mo.group(1) or mo.group(2)))
+                of = ""
             elif re.match(r"§\s*\d+\.", line):
                 cur = None
             if cur is None:
                 continue
+            by = f"срокът е изменен с ДВ, бр. {src.dv.number}/{src.dv.year}"
             for m in _POSTPONE_RE.finditer(line):
                 sec = int(m.group("sec")) if m.group("sec") else cur[2]
-                old, new = _bg_date(m.group("old")), _bg_date(m.group("new"))
+                old = (_bg_date(m.group("old")) if m.group("n") is None
+                       else _period_rule(m.group("n"), m.group("unit")))  # fmt: skip
+                new = _bg_date(m.group("new"))
                 if sec is not None and old and new:
-                    by = f"срокът е изменен с ДВ, бр. {src.dv.number}/{src.dv.year}"
-                    out.setdefault((cur[0], cur[1]), []).append((sec, old, new, by))
+                    out.setdefault((cur[0], cur[1]), []).append((sec, old, new, by, of))
+            both = line
+            if re.search(r"Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:\s*$", line) and k + 1 < len(lines):
+                both = f"{line} {lines[k + 1]}"  # the new point on the next line
+            if (ma := _POSTPONE_ADD_RE.search(both)) is not None and cur[2] is not None:
+                # the clause text stands in for the new date; "+" marks it
+                clause = ma.group("clause")
+                out.setdefault((cur[0], cur[1]), []).append((cur[2], "+", clause, by, of))
     return out
 
 
@@ -536,10 +716,22 @@ def consolidate_sources(
             split_instructions(am_lines), own=own, target_title=title, target_genitive=target_gen
         )
         ops = [c.op for c in clauses]
-        for sec, old_date, new_date, by in moved.get((src.dv.number, src.dv.year), []):
+        for sec, old_date, new_date, by, of in moved.get((src.dv.number, src.dv.year), []):
+            if of and not " ".join(src.title.split()).endswith(" на " + of):
+                continue
+            if old_date == "+":
+                added, _ = classify_text(new_date, _Ctx(), unit=f"§ {sec}")
+                ops += [replace(o, raw=f"{o.raw} [{by}]")
+                        for o in added if o.kind == "set-in-force"]  # fmt: skip
+                continue
             for k, o in enumerate(ops):
-                if o.in_force == old_date and re.match(rf"§\s*{sec}\b", o.unit):
-                    ops[k] = replace(o, in_force=new_date, raw=f"{o.raw} [{by}]")
+                if (
+                    o.in_force == old_date or (o.in_force is None and o.in_force_rule == old_date)
+                ) and re.match(rf"§\s*{sec}\b", o.unit):
+                    ops[k] = replace(
+                        o, in_force=new_date, in_force_rule="date", raw=f"{o.raw} [{by}]"
+                    )
+        located = split_by_clauses(located, ops, src.promulgated)
         seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
     hist = run(state, base_src, base_in_force, groups)

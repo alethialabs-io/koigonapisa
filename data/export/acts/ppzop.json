@@ -5176,6 +5176,173 @@
       ]
     },
     {
+      "slug": "glava-3a",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 3,
+          "s": 1,
+          "sup": 0
+        }
+      ],
+      "label": "глава трета „а“",
+      "heading": "ЦЕНТРАЛИЗИРАНА ЕЛЕКТРОННА ПЛАТФОРМА",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-26",
+            "to": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 882
+        },
+        {
+          "span": {
+            "from": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 882
+        }
+      ]
+    },
+    {
+      "slug": "glava-3a/razdel-1",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 3,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава трета „а“, раздел I",
+      "heading": "Общи положения",
+      "parent": "glava-3a",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-26",
+            "to": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 883
+        },
+        {
+          "span": {
+            "from": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 883
+        }
+      ]
+    },
+    {
       "slug": "chl-9a",
       "path": [
         {
@@ -5186,6 +5353,7 @@
         }
       ],
       "label": "чл. 9а",
+      "parent": "glava-3a/razdel-1",
       "versions": [
         {
           "span": {
@@ -5479,6 +5647,7 @@
         }
       ],
       "label": "чл. 9б",
+      "parent": "glava-3a/razdel-1",
       "versions": [
         {
           "span": {
@@ -5562,6 +5731,7 @@
         }
       ],
       "label": "чл. 9в",
+      "parent": "glava-3a/razdel-1",
       "versions": [
         {
           "span": {
@@ -5855,6 +6025,7 @@
         }
       ],
       "label": "чл. 9г",
+      "parent": "glava-3a/razdel-1",
       "versions": [
         {
           "span": {
@@ -6114,6 +6285,7 @@
         }
       ],
       "label": "чл. 9д",
+      "parent": "glava-3a/razdel-1",
       "versions": [
         {
           "span": {
@@ -6407,6 +6579,7 @@
         }
       ],
       "label": "чл. 9е",
+      "parent": "glava-3a/razdel-1",
       "versions": [
         {
           "span": {
@@ -7494,6 +7667,93 @@
       ]
     },
     {
+      "slug": "glava-3a/razdel-2",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 3,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава трета „а“, раздел II",
+      "heading": "Регистрация в платформата",
+      "parent": "glava-3a",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-26",
+            "to": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 901
+        },
+        {
+          "span": {
+            "from": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 901
+        }
+      ]
+    },
+    {
       "slug": "chl-9zh",
       "path": [
         {
@@ -7504,6 +7764,7 @@
         }
       ],
       "label": "чл. 9ж",
+      "parent": "glava-3a/razdel-2",
       "versions": [
         {
           "span": {
@@ -8251,6 +8512,7 @@
         }
       ],
       "label": "чл. 9з",
+      "parent": "glava-3a/razdel-2",
       "versions": [
         {
           "span": {
@@ -8510,6 +8772,7 @@
         }
       ],
       "label": "чл. 9и",
+      "parent": "glava-3a/razdel-2",
       "versions": [
         {
           "span": {
@@ -8883,6 +9146,93 @@
       ]
     },
     {
+      "slug": "glava-3a/razdel-3",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 3,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава трета „а“, раздел III",
+      "heading": "Обмен на документи и съобщения",
+      "parent": "glava-3a",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-26",
+            "to": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 915
+        },
+        {
+          "span": {
+            "from": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 915
+        }
+      ]
+    },
+    {
       "slug": "chl-9k",
       "path": [
         {
@@ -8893,6 +9243,7 @@
         }
       ],
       "label": "чл. 9к",
+      "parent": "glava-3a/razdel-3",
       "versions": [
         {
           "span": {
@@ -9332,6 +9683,125 @@
       ]
     },
     {
+      "slug": "glava-3a/razdel-4",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 3,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "глава трета „а“, раздел IV",
+      "heading": "Защита при подаване на заявления за участие, оферти и проекти",
+      "parent": "glava-3a",
+      "versions": [
+        {
+          "span": {
+            "from": "2019-02-26",
+            "to": "2019-11-01"
+          },
+          "published": "2019-02-26",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 920
+        },
+        {
+          "span": {
+            "from": "2019-11-01",
+            "to": "2020-04-01"
+          },
+          "published": "2019-02-26",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 920
+        },
+        {
+          "span": {
+            "from": "2020-04-01"
+          },
+          "published": "2020-03-27",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2020,
+              "number": 29,
+              "date": "2020-03-27",
+              "idObj": 10058
+            },
+            "by": {
+              "act": "pms-49-2020-2020-29",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 8,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 8 от ПМС 49/2020 (ДВ, бр. 29 от 2020 г.)",
+              "slug": "par-8"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 920
+        }
+      ]
+    },
+    {
       "slug": "chl-9l",
       "path": [
         {
@@ -9342,6 +9812,7 @@
         }
       ],
       "label": "чл. 9л",
+      "parent": "glava-3a/razdel-4",
       "versions": [
         {
           "span": {
@@ -45989,6 +46460,59 @@
       ]
     },
     {
+      "slug": "glava-5/razdel-10a",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 10,
+          "s": 1,
+          "sup": 0
+        }
+      ],
+      "label": "глава пета, раздел Xа",
+      "heading": "Определяне и участие на наблюдатели при провеждане на процедури за възлагане на обществени поръчки",
+      "parent": "glava-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-07-23"
+          },
+          "published": "2024-07-23",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2024,
+              "number": 62,
+              "date": "2024-07-23",
+              "idObj": 11724
+            },
+            "by": {
+              "act": "pms-257-2024-2024-62",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 25,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 25 от ПМС 257/2024 (ДВ, бр. 62 от 2024 г.)",
+              "slug": "par-25"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1009
+        }
+      ]
+    },
+    {
       "slug": "chl-67a",
       "path": [
         {
@@ -45999,7 +46523,7 @@
         }
       ],
       "label": "чл. 67а",
-      "parent": "glava-5",
+      "parent": "glava-5/razdel-10a",
       "versions": [
         {
           "span": {
@@ -47167,7 +47691,7 @@
         }
       ],
       "label": "чл. 67б",
-      "parent": "glava-5",
+      "parent": "glava-5/razdel-10a",
       "versions": [
         {
           "span": {
@@ -47945,7 +48469,7 @@
         }
       ],
       "label": "чл. 67в",
-      "parent": "glava-5",
+      "parent": "glava-5/razdel-10a",
       "versions": [
         {
           "span": {
@@ -48099,7 +48623,7 @@
         }
       ],
       "label": "чл. 67г",
-      "parent": "glava-5",
+      "parent": "glava-5/razdel-10a",
       "versions": [
         {
           "span": {
@@ -48137,6 +48661,59 @@
       ]
     },
     {
+      "slug": "glava-5/razdel-10b",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 10,
+          "s": 2,
+          "sup": 0
+        }
+      ],
+      "label": "глава пета, раздел Xб",
+      "heading": "Изисквания към лицата, които осъществяват предварителен контрол за законосъобразност по чл. 237б от ЗОП",
+      "parent": "glava-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-07-23"
+          },
+          "published": "2024-07-23",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2024,
+              "number": 62,
+              "date": "2024-07-23",
+              "idObj": 11724
+            },
+            "by": {
+              "act": "pms-257-2024-2024-62",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ПМС 257/2024 (ДВ, бр. 62 от 2024 г.)",
+              "slug": "par-26"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1048
+        }
+      ]
+    },
+    {
       "slug": "chl-67d",
       "path": [
         {
@@ -48147,7 +48724,7 @@
         }
       ],
       "label": "чл. 67д",
-      "parent": "glava-5",
+      "parent": "glava-5/razdel-10b",
       "versions": [
         {
           "span": {
@@ -48195,7 +48772,7 @@
         }
       ],
       "label": "чл. 67е",
-      "parent": "glava-5",
+      "parent": "glava-5/razdel-10b",
       "versions": [
         {
           "span": {
@@ -81272,6 +81849,59 @@
       ]
     },
     {
+      "slug": "glava-14/razdel-2a",
+      "path": [
+        {
+          "t": "chapter",
+          "n": 14,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "section",
+          "n": 2,
+          "s": 1,
+          "sup": 0
+        }
+      ],
+      "label": "глава четиринадесета, раздел IIа",
+      "heading": "Условия и ред за осъществяване на задължителен контрол на процедури за възлагане на обществени поръчки на стойност над 5 000 000 лв.",
+      "parent": "glava-14",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-07-23"
+          },
+          "published": "2024-07-23",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2024,
+              "number": 62,
+              "date": "2024-07-23",
+              "idObj": 11724
+            },
+            "by": {
+              "act": "pms-257-2024-2024-62",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 42,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 42 от ПМС 257/2024 (ДВ, бр. 62 от 2024 г.)",
+              "slug": "par-42"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1057
+        }
+      ]
+    },
+    {
       "slug": "chl-130a",
       "path": [
         {
@@ -81282,7 +81912,7 @@
         }
       ],
       "label": "чл. 130а",
-      "parent": "glava-14",
+      "parent": "glava-14/razdel-2a",
       "versions": [
         {
           "span": {
@@ -81838,7 +82468,7 @@
         }
       ],
       "label": "чл. 130б",
-      "parent": "glava-14",
+      "parent": "glava-14/razdel-2a",
       "versions": [
         {
           "span": {
@@ -82046,7 +82676,7 @@
         }
       ],
       "label": "чл. 130в",
-      "parent": "glava-14",
+      "parent": "glava-14/razdel-2a",
       "versions": [
         {
           "span": {
@@ -82254,7 +82884,7 @@
         }
       ],
       "label": "чл. 130г",
-      "parent": "glava-14",
+      "parent": "glava-14/razdel-2a",
       "versions": [
         {
           "span": {
@@ -82462,7 +83092,7 @@
         }
       ],
       "label": "чл. 130д",
-      "parent": "glava-14",
+      "parent": "glava-14/razdel-2a",
       "versions": [
         {
           "span": {
@@ -88327,625 +88957,6 @@
           "textSha256": "e9d376b278b2df67c56eb1588e630918bc68ef9e9c0f5252b670f5cf5315f4a7",
           "consolidation": "verbatim",
           "lineage": 807
-        }
-      ]
-    },
-    {
-      "slug": "glava-3a",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 3,
-          "s": 1,
-          "sup": 0
-        }
-      ],
-      "label": "глава трета „а“",
-      "heading": "ЦЕНТРАЛИЗИРАНА ЕЛЕКТРОННА ПЛАТФОРМА",
-      "versions": [
-        {
-          "span": {
-            "from": "2019-02-26",
-            "to": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 882
-        },
-        {
-          "span": {
-            "from": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 882
-        }
-      ]
-    },
-    {
-      "slug": "glava-3a/razdel-1",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 3,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "глава трета „а“, раздел I",
-      "heading": "Общи положения",
-      "parent": "glava-3a",
-      "versions": [
-        {
-          "span": {
-            "from": "2019-02-26",
-            "to": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 883
-        },
-        {
-          "span": {
-            "from": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 883
-        }
-      ]
-    },
-    {
-      "slug": "glava-3a/razdel-2",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 3,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "глава трета „а“, раздел II",
-      "heading": "Регистрация в платформата",
-      "parent": "glava-3a",
-      "versions": [
-        {
-          "span": {
-            "from": "2019-02-26",
-            "to": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 901
-        },
-        {
-          "span": {
-            "from": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 901
-        }
-      ]
-    },
-    {
-      "slug": "glava-3a/razdel-3",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 3,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 3,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "глава трета „а“, раздел III",
-      "heading": "Обмен на документи и съобщения",
-      "parent": "glava-3a",
-      "versions": [
-        {
-          "span": {
-            "from": "2019-02-26",
-            "to": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 915
-        },
-        {
-          "span": {
-            "from": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 915
-        }
-      ]
-    },
-    {
-      "slug": "glava-3a/razdel-4",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 3,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "глава трета „а“, раздел IV",
-      "heading": "Защита при подаване на заявления за участие, оферти и проекти",
-      "parent": "glava-3a",
-      "versions": [
-        {
-          "span": {
-            "from": "2019-02-26",
-            "to": "2019-11-01"
-          },
-          "published": "2019-02-26",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 920
-        },
-        {
-          "span": {
-            "from": "2019-11-01",
-            "to": "2020-04-01"
-          },
-          "published": "2019-02-26",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2019,
-              "number": 17,
-              "date": "2019-02-26",
-              "idObj": 9000
-            },
-            "by": {
-              "act": "pms-30-2019-2019-17",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
-              "slug": "pzr/par-2"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 920
-        },
-        {
-          "span": {
-            "from": "2020-04-01"
-          },
-          "published": "2020-03-27",
-          "status": "live",
-          "cause": {
-            "type": "amended",
-            "dv": {
-              "year": 2020,
-              "number": 29,
-              "date": "2020-03-27",
-              "idObj": 10058
-            },
-            "by": {
-              "act": "pms-49-2020-2020-29",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 8,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 8 от ПМС 49/2020 (ДВ, бр. 29 от 2020 г.)",
-              "slug": "par-8"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 920
-        }
-      ]
-    },
-    {
-      "slug": "glava-5/razdel-10a",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 10,
-          "s": 1,
-          "sup": 0
-        }
-      ],
-      "label": "глава пета, раздел Xа",
-      "heading": "Определяне и участие на наблюдатели при провеждане на процедури за възлагане на обществени поръчки",
-      "parent": "glava-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2024-07-23"
-          },
-          "published": "2024-07-23",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2024,
-              "number": 62,
-              "date": "2024-07-23",
-              "idObj": 11724
-            },
-            "by": {
-              "act": "pms-257-2024-2024-62",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 25,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 25 от ПМС 257/2024 (ДВ, бр. 62 от 2024 г.)",
-              "slug": "par-25"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1009
-        }
-      ]
-    },
-    {
-      "slug": "glava-5/razdel-10b",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 10,
-          "s": 2,
-          "sup": 0
-        }
-      ],
-      "label": "глава пета, раздел Xб",
-      "heading": "Изисквания към лицата, които осъществяват предварителен контрол за законосъобразност по чл. 237б от ЗОП",
-      "parent": "glava-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2024-07-23"
-          },
-          "published": "2024-07-23",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2024,
-              "number": 62,
-              "date": "2024-07-23",
-              "idObj": 11724
-            },
-            "by": {
-              "act": "pms-257-2024-2024-62",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ПМС 257/2024 (ДВ, бр. 62 от 2024 г.)",
-              "slug": "par-26"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1048
-        }
-      ]
-    },
-    {
-      "slug": "glava-14/razdel-2a",
-      "path": [
-        {
-          "t": "chapter",
-          "n": 14,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "section",
-          "n": 2,
-          "s": 1,
-          "sup": 0
-        }
-      ],
-      "label": "глава четиринадесета, раздел IIа",
-      "heading": "Условия и ред за осъществяване на задължителен контрол на процедури за възлагане на обществени поръчки на стойност над 5 000 000 лв.",
-      "parent": "glava-14",
-      "versions": [
-        {
-          "span": {
-            "from": "2024-07-23"
-          },
-          "published": "2024-07-23",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2024,
-              "number": 62,
-              "date": "2024-07-23",
-              "idObj": 11724
-            },
-            "by": {
-              "act": "pms-257-2024-2024-62",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 42,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 42 от ПМС 257/2024 (ДВ, бр. 62 от 2024 г.)",
-              "slug": "par-42"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1057
         }
       ]
     },
@@ -110201,7 +110212,7 @@
       "end": 117,
       "live": {
         "from": "2019-03-01",
-        "to": "2021-05-01"
+        "to": "2020-04-01"
       },
       "intended": 200
     },
@@ -110251,7 +110262,7 @@
       "end": 117,
       "live": {
         "from": "2019-03-01",
-        "to": "2021-05-01"
+        "to": "2020-04-01"
       },
       "intended": 204
     },
@@ -110301,12 +110312,162 @@
       "end": 251,
       "live": {
         "from": "2019-03-01",
-        "to": "2021-05-01"
+        "to": "2020-04-01"
       },
       "intended": 200
     },
     {
       "id": "ppzop-chl-47-al-3--r8",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 47,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 47, ал. 3 от ППЗОП",
+        "slug": "chl-47/al-3"
+      },
+      "tgt": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 39,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 39, ал. 2 от ППЗОП",
+        "slug": "chl-39/al-2"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 39, ал. 2 и 3",
+      "start": 97,
+      "end": 117,
+      "live": {
+        "from": "2020-04-01",
+        "to": "2021-05-01"
+      },
+      "intended": 200
+    },
+    {
+      "id": "ppzop-chl-47-al-3--r9",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 47,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 47, ал. 3 от ППЗОП",
+        "slug": "chl-47/al-3"
+      },
+      "tgt": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 39,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 39, ал. 3 от ППЗОП",
+        "slug": "chl-39/al-3"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 39, ал. 2 и 3",
+      "start": 97,
+      "end": 117,
+      "live": {
+        "from": "2020-04-01",
+        "to": "2021-05-01"
+      },
+      "intended": 204
+    },
+    {
+      "id": "ppzop-chl-47-al-3--r10",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 47,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 47, ал. 3 от ППЗОП",
+        "slug": "chl-47/al-3"
+      },
+      "tgt": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 39,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 39, ал. 2 от ППЗОП",
+        "slug": "chl-39/al-2"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 39, ал. 2",
+      "start": 235,
+      "end": 251,
+      "live": {
+        "from": "2020-04-01",
+        "to": "2021-05-01"
+      },
+      "intended": 200
+    },
+    {
+      "id": "ppzop-chl-47-al-3--r11",
       "src": {
         "act": "ppzop",
         "path": [
@@ -110354,7 +110515,7 @@
       }
     },
     {
-      "id": "ppzop-chl-47-al-3--r9",
+      "id": "ppzop-chl-47-al-3--r12",
       "src": {
         "act": "ppzop",
         "path": [
@@ -127647,7 +127808,7 @@
       "end": 45,
       "live": {
         "from": "2016-04-15",
-        "to": "2020-04-01"
+        "to": "2019-03-01"
       },
       "intended": 200
     },
@@ -127997,7 +128158,7 @@
       "end": 191,
       "live": {
         "from": "2016-04-15",
-        "to": "2020-04-01"
+        "to": "2019-03-01"
       },
       "intended": 507
     },
@@ -128327,6 +128488,106 @@
         "path": [
           {
             "t": "art",
+            "n": 39,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 39, ал. 2 от ППЗОП",
+        "slug": "chl-39/al-2"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 39, ал. 2",
+      "start": 29,
+      "end": 45,
+      "live": {
+        "from": "2019-03-01",
+        "to": "2020-04-01"
+      },
+      "intended": 200
+    },
+    {
+      "id": "ppzop-chl-91-al-5--r16",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 91,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 91, ал. 5 от ППЗОП",
+        "slug": "chl-91/al-5"
+      },
+      "tgt": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 91,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 91, ал. 2 от ППЗОП",
+        "slug": "chl-91/al-2"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 2",
+      "start": 183,
+      "end": 191,
+      "live": {
+        "from": "2019-03-01",
+        "to": "2020-04-01"
+      },
+      "intended": 507
+    },
+    {
+      "id": "ppzop-chl-91-al-5--r17",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 91,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 91, ал. 5 от ППЗОП",
+        "slug": "chl-91/al-5"
+      },
+      "tgt": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
             "n": 54,
             "s": 0,
             "sup": 0
@@ -128351,7 +128612,7 @@
       "intended": 322
     },
     {
-      "id": "ppzop-chl-91-al-5--r16",
+      "id": "ppzop-chl-91-al-5--r18",
       "src": {
         "act": "ppzop",
         "path": [
@@ -128400,7 +128661,7 @@
       "intended": 323
     },
     {
-      "id": "ppzop-chl-91-al-5--r17",
+      "id": "ppzop-chl-91-al-5--r19",
       "src": {
         "act": "ppzop",
         "path": [
@@ -128449,7 +128710,7 @@
       "intended": 324
     },
     {
-      "id": "ppzop-chl-91-al-5--r18",
+      "id": "ppzop-chl-91-al-5--r20",
       "src": {
         "act": "ppzop",
         "path": [
@@ -128498,7 +128759,7 @@
       "intended": 326
     },
     {
-      "id": "ppzop-chl-91-al-5--r19",
+      "id": "ppzop-chl-91-al-5--r21",
       "src": {
         "act": "ppzop",
         "path": [
@@ -128547,7 +128808,7 @@
       "intended": 327
     },
     {
-      "id": "ppzop-chl-91-al-5--r20",
+      "id": "ppzop-chl-91-al-5--r22",
       "src": {
         "act": "ppzop",
         "path": [
@@ -128596,7 +128857,7 @@
       "intended": 328
     },
     {
-      "id": "ppzop-chl-91-al-5--r21",
+      "id": "ppzop-chl-91-al-5--r23",
       "src": {
         "act": "ppzop",
         "path": [
@@ -133825,46 +134086,14 @@
         "slug": "chl-102"
       },
       "tgt": {
-        "act": "ppzop",
+        "act": "zop",
         "path": [
           {
             "t": "art",
             "n": 142,
             "s": 0,
             "sup": 0
-          }
-        ],
-        "label": "чл. 142 от ППЗОП",
-        "slug": "chl-142"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 142",
-      "start": 97,
-      "end": 107,
-      "live": {
-        "from": "2016-04-15",
-        "to": "2020-04-01"
-      },
-      "intended": 802
-    },
-    {
-      "id": "ppzop-chl-102--r2",
-      "src": {
-        "act": "ppzop",
-        "path": [
-          {
-            "t": "art",
-            "n": 102,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 102 от ППЗОП",
-        "slug": "chl-102"
-      },
-      "tgt": {
-        "act": "zop",
-        "path": [
+          },
           {
             "t": "para",
             "n": 1,
@@ -133872,12 +134101,12 @@
             "sup": 0
           }
         ],
-        "label": "ал. 1 от ЗОП",
-        "slug": "al-1"
+        "label": "чл. 142, ал. 1 от ЗОП",
+        "slug": "chl-142/al-1"
       },
       "kind": "explicit",
-      "quote": "ал. 1 ЗОП",
-      "start": 108,
+      "quote": "по чл. 142 ал. 1 ЗОП",
+      "start": 97,
       "end": 117,
       "live": {
         "from": "2016-04-15",
@@ -149485,7 +149714,8 @@
       "start": 48,
       "end": 69,
       "live": {
-        "from": "2019-03-01"
+        "from": "2019-03-01",
+        "to": "2021-07-01"
       }
     },
     {
@@ -149520,7 +149750,8 @@
       "start": 169,
       "end": 172,
       "live": {
-        "from": "2019-03-01"
+        "from": "2019-03-01",
+        "to": "2021-07-01"
       }
     },
     {
@@ -149574,6 +149805,89 @@
     },
     {
       "id": "ppzop-chl-122v-al-1--r7",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 122,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 122в, ал. 1 от ППЗОП",
+        "slug": "chl-122v/al-1"
+      },
+      "tgt": {
+        "act": "unresolved",
+        "path": [
+          {
+            "t": "art",
+            "n": 122,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 122, ал. 1 от АОП",
+        "slug": "chl-122/al-1"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 122, ал. 1 АОП",
+      "start": 48,
+      "end": 69,
+      "live": {
+        "from": "2021-07-01"
+      }
+    },
+    {
+      "id": "ppzop-chl-122v-al-1--r8",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 122,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 122в, ал. 1 от ППЗОП",
+        "slug": "chl-122v/al-1"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [],
+        "label": "ЗОП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "ЗОП",
+      "start": 169,
+      "end": 172,
+      "live": {
+        "from": "2021-07-01"
+      }
+    },
+    {
+      "id": "ppzop-chl-122v-al-1--r9",
       "src": {
         "act": "ppzop",
         "path": [
@@ -164654,19 +164968,6 @@
           "fact": "чл. 79, ал. 1, т. 7 от ППЗОП не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Ppzop",
-        "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r1",
-        "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r1 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r1 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 79, ал. 1, т. 7 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r1 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 79 0 0, .para 1 0 0, .item 7 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r1 : check corpus r_ppzop_chl_65_al_1_t_2__r1 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r1_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T11:53:19+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 65, ал. 1, т. 2 от ППЗОП препраща към чл. 79, ал. 1, т. 7 от ППЗОП, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 65(1), item 2 of ППЗОП cites Art. 79(1), item 7 of ППЗОП, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -164747,19 +165048,6 @@
           "fact": "чл. 79, ал. 1, т. 8 от ППЗОП не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Ppzop",
-        "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r2",
-        "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r2 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r2 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 79, ал. 1, т. 8 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r2 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 79 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r2 : check corpus r_ppzop_chl_65_al_1_t_2__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r2_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r2 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T11:53:19+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 65, ал. 1, т. 2 от ППЗОП препраща към чл. 79, ал. 1, т. 8 от ППЗОП, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 65(1), item 2 of ППЗОП cites Art. 79(1), item 8 of ППЗОП, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -164840,19 +165128,6 @@
           "fact": "чл. 164, ал. 1, т. 9 от ППЗОП не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Ppzop",
-        "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r3",
-        "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r3 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r3 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 164, ал. 1, т. 9 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r3 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 164 0 0, .para 1 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r3 : check corpus r_ppzop_chl_65_al_1_t_2__r3 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r3_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r3 = some (ymd 2019 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T11:53:19+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 65, ал. 1, т. 2 от ППЗОП препраща към чл. 164, ал. 1, т. 9 от ППЗОП, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 65(1), item 2 of ППЗОП cites Art. 164(1), item 9 of ППЗОП, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -164933,19 +165208,6 @@
           "fact": "чл. 164, ал. 1, т. 10 от ППЗОП не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Ppzop",
-        "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r4",
-        "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r4 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r4 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 164, ал. 1, т. 10 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r4 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 164 0 0, .para 1 0 0, .item 10 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r4 : check corpus r_ppzop_chl_65_al_1_t_2__r4 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r4_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r4 = some (ymd 2019 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T11:53:19+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 65, ал. 1, т. 2 от ППЗОП препраща към чл. 164, ал. 1, т. 10 от ППЗОП, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 65(1), item 2 of ППЗОП cites Art. 164(1), item 10 of ППЗОП, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

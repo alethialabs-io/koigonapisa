@@ -7,7 +7,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from murtvi.amend.engine import ActState, Change, apply_group, parse_payload
+from murtvi.amend.engine import ActState, Change, Step, apply_group, parse_payload
 from murtvi.amend.instructions import ops_for_act, split_instructions
 from murtvi.legal.paths import parse_slug, path_slug
 from murtvi.model import Segment
@@ -370,3 +370,147 @@ def test_payload_section_with_first_paragraph() -> None:
         ("par-12b/al-1", "Първо."),
         ("par-12b/al-2", "Второ по ал. 1."),
     ]
+
+
+def test_text_to_the_end_is_deleted_after_the_words() -> None:
+    """ "след думите „X“ се поставя точка и текстът докрая се заличава" (ДВ бр. 100/2010,
+    § 2): the text ends after X with the mark put; with none put, its own mark stays."""
+    st_ = base_state()
+    s = st_.apply(
+        AmendOp("delete-words", "§ 1",
+                "В ал. 1 след думите „Мерките по ал. 2“ се поставя точка и текстът докрая се "
+                "заличава.",
+                targets=[P("chl-1/al-1")], anchor="Мерките по ал. 2", new=".", note="to end"),
+        ch(),
+    )  # fmt: skip
+    assert s.ok and st_.nodes["chl-1/al-1"].text == "Мерките по ал. 2."
+    s = st_.apply(
+        AmendOp("delete-words", "§ 2", "В т. 1 след думата „подаде“ текстът до края се заличава;",
+                targets=[P("chl-3/t-1")], anchor="подаде", note="to end"),
+        ch(2),
+    )  # fmt: skip
+    assert s.ok and st_.nodes["chl-3/t-1"].text == "подаде;"
+    bad = st_.apply(
+        AmendOp("delete-words", "§ 3", "…", targets=[P("chl-1/al-2")], anchor="никога",
+                note="to end"),
+        ch(3),
+    )  # fmt: skip
+    assert not bad.ok and st_.nodes["chl-1/al-2"].text == "Органът е Комисията."
+
+
+def test_comma_belongs_to_its_own_anchor() -> None:
+    """ДВ бр. 100/2010, § 4, т. 2 (ЗИД на СК): the comma is put after „приемно семейство“
+    only; the words added after „Социално подпомагане“ follow the quoted name with a space
+    (ЗСУ, ДВ бр. 24/2019, § 2 of the ПЗР, quotes the result without a comma)."""
+    act = parse_structure([
+        "ЗАКОН", "за примерните препратки",
+        "Чл. 1. Детето се настанява в приемно семейство или в специализирана институция, "
+        "посочени от дирекция „Социално подпомагане“.",
+    ])[0]  # fmt: skip
+    st_ = ActState.from_parsed(act, "base")
+    raw = ("В ал. 7, изречение второ след думите „приемно семейство“ се поставя запетая, "
+           "съюзът „или“ се заличава, а след думите „Социално подпомагане“ се добавя „или му се "
+           "предоставя социална услуга – резидентен тип“.")  # fmt: skip
+    t = [P("chl-1")]
+    steps = [
+        st_.apply(AmendOp("insert-words", "§ 4", raw, targets=t, anchor="приемно семейство",
+                          new=",", note="след"), ch()),
+        st_.apply(AmendOp("delete-words", "§ 4", raw, targets=t, old="или"), ch()),
+        st_.apply(AmendOp("insert-words", "§ 4", raw, targets=t, anchor="Социално подпомагане",
+                          new="или му се предоставя социална услуга – резидентен тип",
+                          note="след"), ch()),
+    ]  # fmt: skip
+    assert all(s.ok for s in steps), [s.reason for s in steps]
+    assert st_.nodes["chl-1"].text == (
+        "Детето се настанява в приемно семейство, в специализирана институция, посочени от "
+        "дирекция „Социално подпомагане“ или му се предоставя социална услуга – резидентен тип."
+    )
+
+
+def test_words_that_open_a_sentence_match_capitalised() -> None:
+    """ "В ал. 5 след думата „разрешението“ се добавя „по ал. 3“" in "Разрешението се издава
+    за срок две години." (ДВ бр. 106/2023, § 10, т. 5 of the ЗИД на СК). Only at the start
+    of a sentence: mid-sentence the capitalised word is another one."""
+    st_ = base_state()
+    s = st_.apply(
+        AmendOp("insert-words", "§ 1", "след думата „органът“ се добавя „по ал. 1“",
+                targets=[P("chl-1/al-2")], anchor="органът", new="по ал. 1", note="след"),
+        ch(),
+    )  # fmt: skip
+    assert s.ok and st_.nodes["chl-1/al-2"].text == "Органът по ал. 1 е Комисията."
+    bad = st_.apply(
+        AmendOp("replace-words", "§ 2", "думата „комисията“ се заменя с „агенцията“",
+                targets=[P("chl-1/al-2")], old="комисията", new="агенцията"),
+        ch(2),
+    )  # fmt: skip
+    assert not bad.ok and st_.nodes["chl-1/al-2"].text == "Органът по ал. 1 е Комисията."
+
+
+def test_comma_put_after_the_added_words_goes_before_them() -> None:
+    """ "В т. 9 след думата „заеми“ се добавя „включително банкови кредити“ и се поставя
+    запетая" (ДВ бр. 86/2018, § 3 of the ЗИД на ЗОП) in "за заеми, независимо …": the
+    text's own comma now follows the added words, and the comma put goes before them."""
+    act = parse_structure(["ЗАКОН", "за примерните препратки",
+                           "Чл. 1. За заеми, независимо от това дали са свързани."])[0]  # fmt: skip
+    st_ = ActState.from_parsed(act, "base")
+    raw = ("В чл. 1 след думата „заеми“ се добавя „включително банкови кредити“ и се поставя "
+           "запетая.")  # fmt: skip
+    s = st_.apply(AmendOp("insert-words", "§ 3", raw, targets=[P("chl-1")], anchor="заеми",
+                          new="включително банкови кредити", note="след"), ch())  # fmt: skip
+    assert s.ok and st_.nodes["chl-1"].text == (
+        "За заеми, включително банкови кредити, независимо от това дали са свързани."
+    )
+
+
+def _one_unit(text: str) -> ActState:
+    act = parse_structure(["ЗАКОН", "за примерните препратки", f"Чл. 1. {text}"])[0]
+    return ActState.from_parsed(act, "base")
+
+
+def _insert(st_: ActState, raw: str, anchor: str, new: str | None = None) -> Step:
+    kind = "delete-words" if new is None else "insert-words"
+    note = "to end" if new is None else "след"
+    return st_.apply(AmendOp(kind, "§ 1", raw, targets=[P("chl-1")], anchor=anchor, new=new,
+                             note=note), ch())  # fmt: skip
+
+
+def test_comma_put_after_the_added_words_where_there_is_none() -> None:
+    """ "В т. 4 след думата „категории“ се добавя „М2, М3“ и се поставя запетая" (ДВ бр.
+    64/2025, § 45 of the ЗИД на ЗДвП) in "категории N2, N3": the comma follows М3."""
+    st_ = _one_unit("Превозни средства от категории N2, N3 и О4.")
+    s = _insert(st_, "В чл. 1 след думата „категории“ се добавя „М2, М3“ и се поставя запетая.",
+                "категории", "М2, М3")  # fmt: skip
+    assert s.ok and st_.nodes["chl-1"].text == "Превозни средства от категории М2, М3, N2, N3 и О4."
+
+
+def test_words_after_a_quoted_name_continue_it_or_join_another_member() -> None:
+    """„Гражданска отговорност“ + „на автомобилистите“ (ДВ бр. 103/2005) continues the
+    name; „глоба“ + „или имуществена санкция“ (ДВ бр. 64/2025) joins another member."""
+    st_ = _one_unit("Застраховка „Гражданска отговорност“ и наказание „глоба“.")
+    _insert(st_, "след думите „Гражданска отговорност“ се добавя „на автомобилистите“",
+            "Гражданска отговорност", "на автомобилистите")  # fmt: skip
+    _insert(st_, "след думата „глоба“ се добавя „или имуществена санкция“", "глоба",
+            "или имуществена санкция")  # fmt: skip
+    assert st_.nodes["chl-1"].text == (
+        "Застраховка „Гражданска отговорност на автомобилистите“ и наказание „глоба“ или "
+        "имуществена санкция."
+    )
+
+
+def test_text_to_the_end_after_a_quoted_name_keeps_the_quote() -> None:
+    """ "В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;" (ДВ бр.
+    43/2002, § 71 of the ЗИД на ЗДвП)."""
+    st_ = _one_unit("застраховка „Гражданска отговорност“ или други документи;")
+    s = _insert(st_, "В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;",
+                "Гражданска отговорност")  # fmt: skip
+    assert s.ok and st_.nodes["chl-1"].text == "застраховка „Гражданска отговорност“;"
+
+
+def test_comma_put_after_the_added_words_at_a_sentence_end_goes_before_them() -> None:
+    """ "В ал. 2 след думите „органите на съдебната власт“ се добавя „омбудсмана“ и се
+    поставя запетая" (ДВ бр. 63/2025, § 15 of the ЗИД на АПК), where the words end a
+    sentence: the comma separates the members."""
+    st_ = _one_unit("Изявления от органите на съдебната власт.")
+    _insert(st_, "след думите „органите на съдебната власт“ се добавя „омбудсмана“ и се поставя "
+                 "запетая.", "органите на съдебната власт", "омбудсмана")  # fmt: skip
+    assert st_.nodes["chl-1"].text == "Изявления от органите на съдебната власт, омбудсмана."

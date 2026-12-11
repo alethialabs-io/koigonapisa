@@ -284810,19 +284810,6 @@
           "fact": "чл. 47, ал. 4 от ГПК: repealed, ДВ, бр. 86 от 2017 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Gpk",
-        "theorem": "Corpus.Gpk.f_gpk_chl_47_al_7__r4",
-        "statement": "check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31)",
-        "source": "/-- чл. 47, ал. 7 от ГПК → чл. 47, ал. 4 от ГПК -/\ndef r_gpk_chl_47_al_7__r4 : Reference :=\n  ⟨⟨3, [.art 47 0 0, .para 7 0 0]⟩, ⟨3, [.art 47 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, some 159⟩\ntheorem f_gpk_chl_47_al_7__r4 : check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (3000024064, g3000024064)) (List.mem_flatten.mpr ⟨p_10, List.mem_of_getElem? (i := 10) rfl, List.mem_of_getElem? (i := 85) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_gpk_chl_47_al_7__r4_blame : firstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000024064, g3000024064)) (List.mem_flatten.mpr ⟨p_10, List.mem_of_getElem? (i := 10) rfl, List.mem_of_getElem? (i := 85) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T10:18:04+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 47, ал. 7 от ГПК препраща към чл. 47, ал. 4 от ГПК, която е отменена с ДВ, бр. 86 от 2017 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 47(7) of ГПК cites Art. 47(4) of ГПК, which has been repealed by State Gazette No. 86/2017. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -284896,19 +284883,6 @@
           "fact": "чл. 78а от ГПК: ks-voided, ДВ, бр. 57 от 2024 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Gpk",
-        "theorem": "Corpus.Gpk.f_gpk_chl_329_al_2__r3",
-        "statement": "check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9)",
-        "source": "/-- чл. 329, ал. 2 от ГПК → чл. 78а от ГПК -/\ndef r_gpk_chl_329_al_2__r3 : Reference :=\n  ⟨⟨3, [.art 329 0 0, .para 2 0 0]⟩, ⟨3, [.art 78 1 0]⟩, .explicit, ⟨(ymd 2024 7 1), none⟩, some 2883⟩\ntheorem f_gpk_chl_329_al_2__r3 : check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_gpk_chl_329_al_2__r3_blame : firstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T10:18:04+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 329, ал. 2 от ГПК препраща към чл. 78а от ГПК. Когато препратката е приета, там е стоял друг текст (от 09.07.2024, ДВ, бр. 57 от 2024 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 329(2) of ГПК cites Art. 78а of ГПК. When the reference was enacted, a different text stood there (since 2024-07-09, State Gazette No. 57/2024). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -284984,19 +284958,6 @@
           "fact": "чл. 218а, ал. 1, б. „а“ от ГПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
-      "proof": {
-        "module": "Corpus.Gpk",
-        "theorem": "Corpus.Gpk.f_gpk_pzr_par_2_al_5__r4",
-        "statement": "check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1)",
-        "source": "/-- § 2, ал. 5 от ПЗР на ГПК → чл. 218а, ал. 1, б. „а“ от ГПК -/\ndef r_gpk_pzr_par_2_al_5__r4 : Reference :=\n  ⟨⟨3, [.sec .pzr 2 0 0, .para 5 0 0]⟩, ⟨3, [.art 218 1 0, .para 1 0 0, .letter 1]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, none⟩\ntheorem f_gpk_pzr_par_2_al_5__r4 : check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_gpk_pzr_par_2_al_5__r4_blame : firstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T10:18:04+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "§ 2, ал. 5 от ПЗР на ГПК препраща към чл. 218а, ал. 1, б. „а“ от ГПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 2(5) of the Transitional and Final Provisions of ГПК cites Art. 218а(1), letter „а“ of ГПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

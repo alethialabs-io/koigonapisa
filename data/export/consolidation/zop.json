@@ -17853,7 +17853,7 @@
       "inForce": "2023-10-20",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "delete-words",
         "unit": "§ 34, т. 2, б. „а“",
         "targets": [
           {
@@ -17861,10 +17861,13 @@
             "label": "чл. 112, ал. 7, т. 2"
           }
         ],
+        "new": ";",
+        "anchor": "кандидати",
+        "note": "to end",
         "raw": "В т. 2 след думата „кандидати“ се поставя точка и запетая и текстът до края се заличава;"
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-112/al-7/t-2"
       ],

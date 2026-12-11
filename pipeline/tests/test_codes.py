@@ -72,6 +72,20 @@ def test_sentence_delete_insert_and_comma_tidy() -> None:
     assert st.nodes["chl-1/al-1"].enactment != before  # new citing words
 
 
+def test_number_appended_to_a_citation_is_new_citing_words() -> None:
+    """ "В чл. 100, ал. 2, т. 3 накрая се добавя „и 3“" (ДВ бр. 100/2010, § 13 of the ЗИД
+    на СК) cites the ал. 3 that the same act creates in чл. 93 (§ 9): the reference's
+    intent dates from this amendment. A number appended to plain words does not."""
+    st = _state("Чл. 1. В случая по чл. 93, ал. 2.", "Чл. 2. Срокът е 2")
+    before = st.nodes["chl-1"].enactment
+    _apply(st, "В чл. 1 накрая се добавя „и 3“.")
+    assert st.nodes["chl-1"].text == "В случая по чл. 93, ал. 2 и 3."
+    assert st.nodes["chl-1"].enactment != before
+    before = st.nodes["chl-2"].enactment
+    _apply(st, "В чл. 2 накрая се добавя „и 3“.")
+    assert st.nodes["chl-2"].enactment == before
+
+
 def test_quote_lists_and_before() -> None:
     st = _state("Чл. 1. Министърът и кметът по чл. 2.")
     _apply(st, "В чл. 1 думите „Министърът“ и „кметът“ се заменят съответно с „Органът“ и "
@@ -207,6 +221,23 @@ def test_postponement_of_an_earlier_amending_act() -> None:
              "„1 юли 2024 г.“ се заменят с „1 юли 2025 г.“."]  # fmt: skip
     got = postponements([(src, lines)], ["Гражданския процесуален кодекс"])
     assert got[(11, 2023)][0][:3] == (25, "2024-07-01", "2025-07-01")
+
+
+def test_postponement_by_a_single_section_law() -> None:
+    """ДВ бр. 101/2019 moves the in-force date of the ЗСУ (бр. 24/2019), whose § 2 of the
+    ПЗР amends СК, in a law of one section ("Параграф единствен")."""
+    from murtvi.export.build import postponements
+    from murtvi.model import DvIssue
+    from murtvi.timeline import Source
+
+    src = Source(id="x", title="ЗИ на ЗСУ", short="ЗИ на ЗСУ",
+                 dv=DvIssue(year=2019, number=101, date="2019-12-27"), url="", sha256="",
+                 id_mat=1)  # fmt: skip
+    lines = ["ЗАКОН", "за изменение на Закона за социалните услуги (ДВ, бр. 24 от 2019 г.)",
+             "Параграф единствен. В преходните и заключителните разпоредби в § 45 думите "
+             "„1 януари 2020 г.“ се заменят с „1 юли 2020 г.“."]  # fmt: skip
+    got = postponements([(src, lines)], ["Семейния кодекс"])
+    assert got[(24, 2019)][0][:3] == (45, "2020-01-01", "2020-07-01")
 
 
 def test_nested_quote_closes_outer_and_renumbered_context() -> None:

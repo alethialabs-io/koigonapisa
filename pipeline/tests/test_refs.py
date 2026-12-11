@@ -24,7 +24,7 @@ def test_registry_covers_the_slice(registry):
     assert registry.resolve("ЗЗД") == "zzd"
     assert registry.resolve("Конституцията") == "konstitutsiya"
     verified = {a.slug for a in registry.acts if a.promulgated and a.promulgated.verified}
-    assert verified == {"apk", "gpk", "ppzop", "zann", "zdvp", "zop", "zsv", "zzlpspoin"}
+    assert verified == {"apk", "gpk", "ppzop", "sk", "zann", "zdvp", "zop", "zsv", "zzlpspoin"}
     assert registry.get("gpk").promulgated.number == 59  # type: ignore[union-attr]
 
 

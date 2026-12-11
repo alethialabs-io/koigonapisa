@@ -1,0 +1,4747 @@
+{
+  "act": "sk",
+  "asOf": "2026-12-11",
+  "complete": {
+    "through": "2026-12-11",
+    "evidence": "History note of СК in ДВ бр. 115/2025 (idMat=240237, ЗИД на СК): \"(обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 и 82 от 2009 г., бр. 98 и 100 от 2010 г., бр. 82 от 2012 г., бр. 68 от 2013 г., бр. 74 от 2016 г., бр. 103 от 2017 г., бр. 24 и 101 от 2019 г., бр. 103 от 2020 г., бр. 67 и 106 от 2023 г. и бр. 26 и 52 от 2025 г.)\" plus бр. 115/2025 itself. Every issue but one was resolved by `murtvi discover`, the material page's issue number checked. Every law in every issue of the note was then read for \"Семейния кодекс (обн., …\": бр. 100/2010 carries a second law that amends СК, the ЗИД на ГПК (§ 23 creates чл. 127а); every other issue has one. бр. 101/2019 has no material that names СК: its only law, the ЗИ на ЗСУ (Параграф единствен), moves the in-force date of the ЗСУ (бр. 24/2019, § 45) from 1.01.2020 to 1.07.2020, and with it § 2 of the ЗСУ's ПЗР, which amends СК (applied as a postponement). The base (бр. 47/2009) is the ДВ material \"Семеен кодекс\", found in the issue's TOC; the 40th Народно събрание is not in parliament.bg's adopted-laws lists. After бр. 115/2025, every law of the 51st and 52nd Народно събрание (parliament.bg, A_ns_id 61 and 62, and the current list) published in ДВ up to бр. 109/2026, ratifications excepted (61 laws), was read on parliament.bg: none amends СК (the ЗДБРБГ за 2026 г., бр. 69/2026, only refers to чл. 152, ал. 1). Laws missing from parliament.bg's lists would be missed. КС (index fetched 2026-12-10; every решение since 2009 read by its диспозитив or, where the index has none, its page): the only ruling on СК, Решение № 11 от 28.07.2022 по к.д. № 3/2022, rejects the ombudsman's request on § 5 ПР of the ЗИД на СК (бр. 103/2020). No unit of СК has been declared unconstitutional. Not applied (the ДВ wording does not fit the text; the units are marked partial): бр. 106/2023, § 8 (чл. 84: a new ал. 3, old ал. 3–5 become ал. 4–6, but the old ал. 6 is neither repealed nor moved, so no slot is free); § 15, т. 3, б. „а“ (чл. 95, ал. 3: „данни“, the text reads \"данните\"); § 23, т. 2 (чл. 112, ал. 3: „министъра на правосъдието“, the text reads \"министърът\"). The ЗДБРБГ за 2025 г. (§ 34, т. 2) moves deadlines in §§ 33, 36 and 39 of the ПЗР of the ЗИД на СК (бр. 106/2023), transitional provisions of that act, not units of СК."
+  },
+  "baseInForce": "2009-10-01",
+  "steps": [
+    {
+      "source": "zid-zpoo-2009-74",
+      "dv": "бр. 74/2009",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=25033",
+      "instruction": "§ 47",
+      "inForce": "2009-10-01",
+      "inForceRule": "от 2009-10-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 47, т. 1",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-94/al-6",
+            "label": "чл. 94, ал. 6"
+          }
+        ],
+        "old": "министъра на образованието и науката",
+        "new": "министъра на образованието, младежта и науката",
+        "raw": "В чл. 94, ал. 6 думите „министъра на образованието и науката“ се заменят с „министъра на образованието, младежта и науката“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zpoo-2009-74",
+      "dv": "бр. 74/2009",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=25033",
+      "instruction": "§ 47",
+      "inForce": "2009-10-01",
+      "inForceRule": "от 2009-10-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 47, т. 2",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-114/al-1",
+            "label": "чл. 114, ал. 1"
+          }
+        ],
+        "old": "Министерството на образованието и науката",
+        "new": "Министерството на образованието, младежта и науката",
+        "raw": "В чл. 114, ал. 1 думите „Министерството на образованието и науката“ се заменят с „Министерството на образованието, младежта и науката“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-114/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zbds-2009-82",
+      "dv": "бр. 82/2009",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=25652",
+      "instruction": "§ 73",
+      "inForce": "2009-10-20",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 73",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-137/al-4",
+            "label": "чл. 137, ал. 4"
+          }
+        ],
+        "old": "Закона за българските документи за самоличност",
+        "new": "Закона за българските лични документи",
+        "raw": "В Семейния кодекс (обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 от 2009 г.) в чл. 137, ал. 4 думите „Закона за българските документи за самоличност“ се заменят със „Закона за българските лични документи“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-137/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 1",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 1",
+        "targets": [
+          {
+            "slug": "chl-21/al-4/t-1",
+            "label": "чл. 21, ал. 4, т. 1"
+          }
+        ],
+        "old": "значително по-голям принос",
+        "new": "липса на съвместен принос",
+        "note": "lead text",
+        "raw": "В чл. 21, ал. 4 в текста преди т. 1 думите „значително по-голям принос“ се заменят с „липса на съвместен принос“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-21/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 2",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 2",
+        "targets": [
+          {
+            "slug": "chl-23/al-1",
+            "label": "чл. 23, ал. 1"
+          }
+        ],
+        "new": ".",
+        "anchor": "изцяло с лично имущество",
+        "note": "to end",
+        "raw": "В чл. 23, ал. 1 след думите „изцяло с лично имущество“ се поставя точка и текстът докрая се заличава."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-23/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 3",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 3",
+        "targets": [
+          {
+            "slug": "chl-39/al-3",
+            "label": "чл. 39, ал. 3"
+          }
+        ],
+        "new": "в деня на нотариалното удостоверяване, когато е сключен по време на брака",
+        "anchor": "регистър",
+        "note": "след",
+        "raw": "В чл. 39, ал. 3 след думата „регистър“ се добавя „в деня на нотариалното удостоверяване, когато е сключен по време на брака“ и се създават изречения второ и трето: „Когато договорът е сключен преди встъпването в брак, той се представя за вписване от нотариуса в деня на получаване от него на удостоверението за сключване на граждански брак. Ако договорът подлежи на вписване в друг съдебен район, се прилага чл. 25, ал. 6 от Закона за нотариусите и нотариалната дейност.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 3",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 3",
+        "targets": [
+          {
+            "slug": "chl-39/al-3",
+            "label": "чл. 39, ал. 3"
+          }
+        ],
+        "note": "изречения второ и трето",
+        "sentence": "второ",
+        "raw": "В чл. 39, ал. 3 след думата „регистър“ се добавя „в деня на нотариалното удостоверяване, когато е сключен по време на брака“ и се създават изречения второ и трето: „Когато договорът е сключен преди встъпването в брак, той се представя за вписване от нотариуса в деня на получаване от него на удостоверението за сключване на граждански брак. Ако договорът подлежи на вписване в друг съдебен район, се прилага чл. 25, ал. 6 от Закона за нотариусите и нотариалната дейност.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 4",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 4, т. 1",
+        "targets": [
+          {
+            "slug": "chl-59/al-6",
+            "label": "чл. 59, ал. 6"
+          }
+        ],
+        "old": "синдром на",
+        "sentence": "второ",
+        "raw": "В ал. 6, изречение второ думите „синдром на“ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-59/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 4",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 4, т. 2",
+        "targets": [
+          {
+            "slug": "chl-59/al-7",
+            "label": "чл. 59, ал. 7"
+          }
+        ],
+        "new": ",",
+        "anchor": "приемно семейство",
+        "note": "след",
+        "sentence": "второ",
+        "raw": "В ал. 7, изречение второ след думите „приемно семейство“ се поставя запетая, съюзът „или“ се заличава, а след думите „Социално подпомагане“ се добавя „или му се предоставя социална услуга – резидентен тип“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-59/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 4",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 4, т. 2",
+        "targets": [
+          {
+            "slug": "chl-59/al-7",
+            "label": "чл. 59, ал. 7"
+          }
+        ],
+        "old": "или",
+        "sentence": "второ",
+        "raw": "В ал. 7, изречение второ след думите „приемно семейство“ се поставя запетая, съюзът „или“ се заличава, а след думите „Социално подпомагане“ се добавя „или му се предоставя социална услуга – резидентен тип“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-59/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 4",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 4, т. 2",
+        "targets": [
+          {
+            "slug": "chl-59/al-7",
+            "label": "чл. 59, ал. 7"
+          }
+        ],
+        "new": "или му се предоставя социална услуга – резидентен тип",
+        "anchor": "Социално подпомагане",
+        "note": "след",
+        "sentence": "второ",
+        "raw": "В ал. 7, изречение второ след думите „приемно семейство“ се поставя запетая, съюзът „или“ се заличава, а след думите „Социално подпомагане“ се добавя „или му се предоставя социална услуга – резидентен тип“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-59/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 5",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 5",
+        "targets": [
+          {
+            "slug": "chl-65/al-2",
+            "label": "чл. 65, ал. 2"
+          }
+        ],
+        "old": "и",
+        "raw": "В чл. 65, ал. 2 съюзът „и“ се заличава, а след думата „години“ се добавя „както и на Дирекция „Социално подпомагане“ по настоящия адрес на детето“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-65/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 5",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 5",
+        "targets": [
+          {
+            "slug": "chl-65/al-2",
+            "label": "чл. 65, ал. 2"
+          }
+        ],
+        "new": "както и на Дирекция „Социално подпомагане“ по настоящия адрес на детето",
+        "anchor": "години",
+        "note": "след",
+        "raw": "В чл. 65, ал. 2 съюзът „и“ се заличава, а след думата „години“ се добавя „както и на Дирекция „Социално подпомагане“ по настоящия адрес на детето“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-65/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 6",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 6, т. 1",
+        "targets": [
+          {
+            "slug": "chl-66",
+            "label": "чл. 66"
+          }
+        ],
+        "old": "от другия родител и от детето",
+        "heading": true,
+        "raw": "В заглавието думите „от другия родител и от детето“ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-66"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 6",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 6, т. 2",
+        "targets": [
+          {
+            "slug": "chl-66/al-5",
+            "label": "чл. 66, ал. 5"
+          }
+        ],
+        "payload": [
+          "„(5) Извън случаите по ал. 1 и 4 припознаването може да бъде оспорено по съдебен ред чрез иск, предявен в едногодишен срок от извършването му, от Дирекция „Социално подпомагане“ по настоящия адрес на детето и от прокурора.“"
+        ],
+        "raw": "Създава се ал. 5:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-66/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 7",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 7, т. 1",
+        "targets": [
+          {
+            "slug": "chl-84/al-1",
+            "label": "чл. 84, ал. 1"
+          }
+        ],
+        "note": "изречение второ",
+        "sentence": "второ",
+        "raw": "В ал. 1 се създава изречение второ: „Ако съгласието е дадено след настаняването, 7-дневният срок тече от деня на даване на съгласието.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 7",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 7, т. 2",
+        "targets": [
+          {
+            "slug": "chl-84/al-2",
+            "label": "чл. 84, ал. 2"
+          }
+        ],
+        "note": "изречение трето",
+        "sentence": "трето",
+        "raw": "В ал. 2 се създава изречение трето: „Когато на детето е предоставена социална услуга – резидентен тип, или е настанено в приемно семейство и родителят не е поискал прекратяване на настаняването без основателни причини в срока по чл. 93, ал. 2, Дирекция „Социално подпомагане“ уведомява регионалната дирекция за социално подпомагане за вписването на детето в регистъра, ако интересите на детето налагат това.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 8",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 8",
+        "targets": [
+          {
+            "slug": "chl-92",
+            "label": "чл. 92"
+          }
+        ],
+        "sentence": "първо",
+        "raw": "В чл. 92 изречение първо се изменя така: „Родителят може да оттегли предварително даденото си съгласие за пълно осиновяване със заявление с нотариална заверка на подписа до подаване на молба за осиновяване по чл. 95, ал. 5, съответно до даване на съгласие за осиновяване от определения от Съвета по международно осиновяване по реда на чл. 114, ал. 7 осиновяващ.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-92"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 9",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 2",
+        "targets": [
+          {
+            "slug": "chl-93/al-3",
+            "label": "чл. 93, ал. 3"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-93/al-4",
+            "label": "чл. 93, ал. 4"
+          }
+        ],
+        "raw": "Досегашната ал. 3 става ал. 4."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-93/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 9",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 9, т. 1",
+        "targets": [
+          {
+            "slug": "chl-93/al-3",
+            "label": "чл. 93, ал. 3"
+          }
+        ],
+        "payload": [
+          "„(3) Осиновяване без съгласие на родителя при условията на ал. 2 се допуска и когато на детето е предоставена социална услуга – резидентен тип, или е настанено в приемно семейство и е вписано в регистъра на деца за пълно осиновяване.“"
+        ],
+        "raw": "Създава се нова ал. 3:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-93/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 10",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 10",
+        "targets": [
+          {
+            "slug": "chl-94/al-2",
+            "label": "чл. 94, ал. 2"
+          }
+        ],
+        "old": "както и",
+        "sentence": "второ",
+        "raw": "В чл. 94, ал. 2, изречение второ думите „както и“ се заличават и накрая се поставя запетая и се добавя „както и на институцията, предоставяща социалната услуга – резидентен тип“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 10",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 10",
+        "targets": [
+          {
+            "slug": "chl-94/al-2",
+            "label": "чл. 94, ал. 2"
+          }
+        ],
+        "new": "както и на институцията, предоставяща социалната услуга – резидентен тип",
+        "sentence": "второ",
+        "raw": "В чл. 94, ал. 2, изречение второ думите „както и“ се заличават и накрая се поставя запетая и се добавя „както и на институцията, предоставяща социалната услуга – резидентен тип“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 11",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 11, т. 1",
+        "targets": [
+          {
+            "slug": "chl-97/al-1",
+            "label": "чл. 97, ал. 1"
+          }
+        ],
+        "old": "изслушва доклада на",
+        "new": "изисква доклад от",
+        "sentence": "второ",
+        "raw": "В ал. 1, изречение второ думите „изслушва доклада на“ се заменят с „изисква доклад от“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-97/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 11",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 11, т. 2",
+        "targets": [
+          {
+            "slug": "chl-97/al-3",
+            "label": "чл. 97, ал. 3"
+          }
+        ],
+        "old": "Агенцията за социално подпомагане",
+        "new": "съответната регионална дирекция за социално подпомагане",
+        "raw": "В ал. 3 думите „Агенцията за социално подпомагане“ се заменят със „съответната регионална дирекция за социално подпомагане“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-97/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 12",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 12",
+        "targets": [
+          {
+            "slug": "chl-98/al-1",
+            "label": "чл. 98, ал. 1"
+          }
+        ],
+        "old": "чл. 93, ал. 2",
+        "new": "чл. 100, ал. 2",
+        "sentence": "първо",
+        "raw": "В чл. 98, ал. 1, изречение първо думите „чл. 93, ал. 2“ се заменят с „чл. 100, ал. 2“, думата „14-дневен“ се заменя със „7-дневен“, а думата „съобщаване“ се заменя с „обявяването“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-98/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 12",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 12",
+        "targets": [
+          {
+            "slug": "chl-98/al-1",
+            "label": "чл. 98, ал. 1"
+          }
+        ],
+        "old": "14-дневен",
+        "new": "7-дневен",
+        "sentence": "първо",
+        "raw": "В чл. 98, ал. 1, изречение първо думите „чл. 93, ал. 2“ се заменят с „чл. 100, ал. 2“, думата „14-дневен“ се заменя със „7-дневен“, а думата „съобщаване“ се заменя с „обявяването“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-98/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 12",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 12",
+        "targets": [
+          {
+            "slug": "chl-98/al-1",
+            "label": "чл. 98, ал. 1"
+          }
+        ],
+        "old": "съобщаване",
+        "new": "обявяването",
+        "sentence": "първо",
+        "raw": "В чл. 98, ал. 1, изречение първо думите „чл. 93, ал. 2“ се заменят с „чл. 100, ал. 2“, думата „14-дневен“ се заменя със „7-дневен“, а думата „съобщаване“ се заменя с „обявяването“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-98/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 13",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 13",
+        "targets": [
+          {
+            "slug": "chl-100/al-2/t-3",
+            "label": "чл. 100, ал. 2, т. 3"
+          }
+        ],
+        "new": "и 3",
+        "raw": "В чл. 100, ал. 2, т. 3 накрая се добавя „и 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-100/al-2/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 14",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 14",
+        "targets": [
+          {
+            "slug": "chl-105",
+            "label": "чл. 105"
+          }
+        ],
+        "payload": [
+          "„Право на информация",
+          "Чл. 105. (1) Осиновителите или навършилият шестнадесет години осиновен могат да поискат от окръжния съд, постановил решението за допускане на осиновяването, да им бъде предоставена информация за произхода на осиновения, когато важни обстоятелства налагат това. Окръжният съд в съдебно заседание при закрити врата, след като изслуша рождените родители на осиновения и заключението на прокурора, се произнася с решение.",
+          "(2) Решението на окръжния съд може да се обжалва от осиновителите и осиновения и да се протестира от прокурора.“"
+        ],
+        "raw": "Член 105 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-105",
+        "chl-105/al-1",
+        "chl-105/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 15",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 15, т. 1",
+        "targets": [
+          {
+            "slug": "chl-106/al-6",
+            "label": "чл. 106, ал. 6"
+          },
+          {
+            "slug": "chl-106/al-7",
+            "label": "чл. 106, ал. 7"
+          }
+        ],
+        "payload": [
+          "„(6) Прокурорът има право да поиска прекратяване на осиновяването в защита на обществения интерес. В случаите по ал. 1, т. 1 искът се предявява в сроковете по ал. 3 и 4, а по ал. 1, т. 2 – до навършване на пълнолетие на детето.",
+          "(7) Дирекция „Социално подпомагане“ има право да поиска прекратяване на осиновяването по ал. 1, ако то противоречи на интереса на детето. В случаите по ал. 1, т. 1 искът се предявява в сроковете по ал. 3 и 4, а по ал. 1, т. 2 – до навършване на пълнолетие на детето.“"
+        ],
+        "raw": "Алинеи 6 и 7 се изменят така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-106/al-6",
+        "chl-106/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 15",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 15, т. 2",
+        "targets": [
+          {
+            "slug": "chl-106/al-9",
+            "label": "чл. 106, ал. 9"
+          }
+        ],
+        "payload": [
+          "„(9) По делата за прекратяване на осиновяването, извън случаите по ал. 8, участва прокурор.“"
+        ],
+        "raw": "Създава се ал. 9:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-106/al-9"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 16",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 16, т. 1",
+        "targets": [
+          {
+            "slug": "chl-113/al-1/t-3",
+            "label": "чл. 113, ал. 1, т. 3"
+          }
+        ],
+        "old": "постоянно",
+        "new": "обичайно",
+        "raw": "В ал. 1, т. 3 думата „постоянно“ се заменя с „обичайно“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-1/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 16",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 16, т. 2",
+        "targets": [
+          {
+            "slug": "chl-113/al-5",
+            "label": "чл. 113, ал. 5"
+          }
+        ],
+        "payload": [
+          "„(5) За вписване в регистрите по ал. 1, т. 2 и 3 се заплащат такси в размери, определени с тарифа на Министерския съвет.“"
+        ],
+        "raw": "Създава се ал. 5:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 17",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 17",
+        "targets": [
+          {
+            "slug": "chl-118/al-2",
+            "label": "чл. 118, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Решението по ал. 1 може да се обжалва по реда на чл. 98.“"
+        ],
+        "raw": "В чл. 118 ал. 2 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-118/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 18, т. 1",
+        "targets": [
+          {
+            "slug": "chl-152/al-1",
+            "label": "чл. 152, ал. 1"
+          }
+        ],
+        "new": "ненавършил пълнолетие",
+        "anchor": "български гражданин",
+        "note": "преди",
+        "raw": "В ал. 1 преди думите „български гражданин“ се добавя „ненавършил пълнолетие“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 18, т. 2",
+        "targets": [
+          {
+            "slug": "chl-152/al-2",
+            "label": "чл. 152, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Изплащането по ал. 1 се дължи, когато по изпълнителното дело се установи, че неизправният длъжник няма доходи и не притежава имущество, върху които да се насочи принудителното изпълнение.“"
+        ],
+        "raw": "Алинея 2 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 18, т. 3",
+        "targets": [
+          {
+            "slug": "chl-152/al-3",
+            "label": "чл. 152, ал. 3"
+          }
+        ],
+        "raw": "Алинея 3 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-3",
+        "chl-152/al-3/t-1",
+        "chl-152/al-3/t-2",
+        "chl-152/al-3/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 18, т. 4",
+        "targets": [
+          {
+            "slug": "chl-152/al-4",
+            "label": "чл. 152, ал. 4"
+          }
+        ],
+        "old": "144 и",
+        "raw": "В ал. 4 думите „144 и“ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 18, т. 5",
+        "targets": [
+          {
+            "slug": "chl-152/al-5",
+            "label": "чл. 152, ал. 5"
+          },
+          {
+            "slug": "chl-152/al-6",
+            "label": "чл. 152, ал. 6"
+          }
+        ],
+        "payload": [
+          "„(5) Издръжката се изплаща считано от първо число на месеца, следващ месеца, през който са установени обстоятелствата по ал. 2.",
+          "(6) Неизправният длъжник е задължен да възстанови платената от държавата издръжка заедно със законната лихва.“"
+        ],
+        "raw": "Алинеи 5 и 6 се изменят така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-5",
+        "chl-152/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 18, т. 7",
+        "targets": [
+          {
+            "slug": "chl-152/al-7",
+            "label": "чл. 152, ал. 7"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-152/al-8",
+            "label": "чл. 152, ал. 8"
+          }
+        ],
+        "raw": "Досегашната ал. 7 става ал. 8."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-8"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41709",
+      "instruction": "§ 18",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 18, т. 6",
+        "targets": [
+          {
+            "slug": "chl-152/al-7",
+            "label": "чл. 152, ал. 7"
+          }
+        ],
+        "payload": [
+          "„(7) Държавата се смята за присъединен взискател за частното държавно вземане за платената от общината издръжка по образуваното изпълнително дело заедно със законната лихва. В тези случаи дължимите такси и разноски се събират направо от длъжника.“"
+        ],
+        "raw": "Създава се нова ал. 7:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-gpk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41671",
+      "instruction": "§ 23",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 23",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-127a",
+            "label": "чл. 127а"
+          }
+        ],
+        "payload": [
+          "„Спор при разногласие между родители за пътуване на дете в чужбина",
+          "Чл. 127а. (1) Въпросите, свързани с пътуване на дете в чужбина и издаването на необходимите лични документи за това, се решават по общо съгласие на родителите.",
+          "(2) Когато родителите не постигнат съгласие по ал. 1, спорът между тях се решава от районния съд по настоящия адрес на детето.",
+          "(3) Производството започва по молба на единия от родителите. Съдът изслушва другия родител, освен ако не се яви без уважителни причини. Съдът може и по своя инициатива да събира доказателства.",
+          "(4) Съдът може да допусне предварително изпълнение на постановеното решение.“"
+        ],
+        "raw": "В Семейния кодекс (обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 и 82 от 2009 г.) се създава чл. 127а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127a",
+        "chl-127a/al-1",
+        "chl-127a/al-2",
+        "chl-127a/al-3",
+        "chl-127a/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zz-2010-98",
+      "dv": "бр. 98/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41376",
+      "instruction": "§ 94",
+      "inForce": "2011-01-01",
+      "inForceRule": "от 2011-01-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 94",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-94/al-2",
+            "label": "чл. 94, ал. 2"
+          }
+        ],
+        "old": "регионалния център по здравеопазване",
+        "new": "регионалната здравна инспекция",
+        "raw": "В Семейния кодекс (обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 и 82 от 2009 г.) в чл. 94, ал. 2 думите „регионалния център по здравеопазване“ се заменят с „регионалната здравна инспекция“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-za-2012-82",
+      "dv": "бр. 82/2012",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=69470",
+      "instruction": "§ 15",
+      "inForce": "2012-10-30",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 15, т. 1",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-94/al-7",
+            "label": "чл. 94, ал. 7"
+          }
+        ],
+        "old": "председателят и",
+        "raw": "В чл. 94, ал. 7 думите „председателят и“ се заличават и накрая се поставя запетая и се добавя „освен ако в закон е предвидено друго“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-za-2012-82",
+      "dv": "бр. 82/2012",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=69470",
+      "instruction": "§ 15",
+      "inForce": "2012-10-30",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 15, т. 1",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-94/al-7",
+            "label": "чл. 94, ал. 7"
+          }
+        ],
+        "new": "освен ако в закон е предвидено друго",
+        "raw": "В чл. 94, ал. 7 думите „председателят и“ се заличават и накрая се поставя запетая и се добавя „освен ако в закон е предвидено друго“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-za-2012-82",
+      "dv": "бр. 82/2012",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=69470",
+      "instruction": "§ 15",
+      "inForce": "2012-10-30",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 15, т. 2",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-114/al-6",
+            "label": "чл. 114, ал. 6"
+          }
+        ],
+        "old": "председателят и",
+        "raw": "В чл. 114, ал. 6 думите „председателят и“ се заличават и накрая се поставя запетая и се добавя „освен ако в закон е предвидено друго“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-114/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-za-2012-82",
+      "dv": "бр. 82/2012",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=69470",
+      "instruction": "§ 15",
+      "inForce": "2012-10-30",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 15, т. 2",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-114/al-6",
+            "label": "чл. 114, ал. 6"
+          }
+        ],
+        "new": "освен ако в закон е предвидено друго",
+        "raw": "В чл. 114, ал. 6 думите „председателят и“ се заличават и накрая се поставя запетая и се добавя „освен ако в закон е предвидено друго“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-114/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zm-2013-68",
+      "dv": "бр. 68/2013",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=77659",
+      "instruction": "§ 54",
+      "inForce": "2013-08-02",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 54, т. 1",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-94/al-6",
+            "label": "чл. 94, ал. 6"
+          }
+        ],
+        "old": "министъра на образованието, младежта и науката",
+        "new": "министъра на образованието и науката",
+        "raw": "В чл. 94, ал. 6 думите „министъра на образованието, младежта и науката“ се заменят с „министъра на образованието и науката“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zm-2013-68",
+      "dv": "бр. 68/2013",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=77659",
+      "instruction": "§ 54",
+      "inForce": "2013-08-02",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 54, т. 2",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-114/al-1",
+            "label": "чл. 114, ал. 1"
+          }
+        ],
+        "old": "Министерството на образованието, младежта и науката",
+        "new": "Министерството на образованието и науката",
+        "raw": "В чл. 114, ал. 1 думите „Министерството на образованието, младежта и науката“ се заменят с „Министерството на образованието и науката“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-114/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zyulnts-2016-74",
+      "dv": "бр. 74/2016",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107550",
+      "instruction": "§ 29",
+      "inForce": "2018-01-01",
+      "inForceRule": "от 2018-01-01",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 29",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-116/al-1",
+            "label": "чл. 116, ал. 1"
+          }
+        ],
+        "old": "вписано в Централния регистър по чл. 45, ал. 1 от Закона за юридическите лица с нестопанска цел",
+        "raw": "В Семейния кодекс (обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 и 82 от 2009 г., бр. 98 и 100 от 2010 г., бр. 82 от 2012 г. и бр. 68 от 2013 г.) в чл. 116, ал. 1 думите „вписано в Централния регистър по чл. 45, ал. 1 от Закона за юридическите лица с нестопанска цел“ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-116/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zoarakvsd-2017-103",
+      "dv": "бр. 103/2017",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=121172",
+      "instruction": "§ 6",
+      "inForce": "2018-01-01",
+      "inForceRule": "от 2018-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 6, т. 1",
+        "act": "Семейния кодекс",
+        "to": [
+          {
+            "slug": "chl-158/al-1",
+            "label": "чл. 158, ал. 1"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-158",
+        "chl-158/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zoarakvsd-2017-103",
+      "dv": "бр. 103/2017",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=121172",
+      "instruction": "§ 6",
+      "inForce": "2018-01-01",
+      "inForceRule": "от 2018-01-01",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 6, т. 2",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-158/al-2",
+            "label": "чл. 158, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Установяването на обстоятелствата относно съдимостта на лицата се извършва служебно от органа по настойничеството и по попечителството.“"
+        ],
+        "raw": "Създава се ал. 2:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-158/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 1",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-59/al-7",
+            "label": "чл. 59, ал. 7"
+          }
+        ],
+        "old": "приемно семейство, в специализирана институция, посочени от дирекция „Социално подпомагане“ или му се предоставя социална услуга – резидентен тип",
+        "new": "приемно семейство или социална или интегрирана здравно-социална услуга за резидентна грижа, посочени от дирекция „Социално подпомагане“",
+        "note": "unbalanced quotes",
+        "sentence": "второ",
+        "raw": "В чл. 59, ал. 7, изречение второ думите „приемно семейство, в специализирана институция, посочени от дирекция „Социално подпомагане“ или му се предоставя социална услуга – резидентен тип“ се заменят с „приемно семейство или социална или интегрирана здравно-социална услуга за резидентна грижа, посочени от дирекция „Социално подпомагане“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-59/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 2, б. „а“",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-84/al-2",
+            "label": "чл. 84, ал. 2"
+          }
+        ],
+        "old": "специализирана институция",
+        "new": "социална или интегрирана здравно-социална услуга за резидентна грижа",
+        "sentence": "първо",
+        "raw": "В изречение първо думите „специализирана институция“ се заменят със „социална или интегрирана здравно-социална услуга за резидентна грижа“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 2, б. „б“",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-84/al-2",
+            "label": "чл. 84, ал. 2"
+          }
+        ],
+        "old": "на детето е предоставена социална услуга – резидентен тип, или",
+        "new": "детето",
+        "sentence": "трето",
+        "raw": "В изречение трето думите „на детето е предоставена социална услуга – резидентен тип, или“ се заменят с „детето“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 3, б. „а“",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-93/al-2",
+            "label": "чл. 93, ал. 2"
+          }
+        ],
+        "old": "специализирана институция",
+        "new": "социална или интегрирана здравно-социална услуга за резидентна грижа",
+        "sentence": "първо",
+        "raw": "В ал. 2 в изречение първо думите „специализирана институция“ се заменят със „социална или интегрирана здравно-социална услуга за резидентна грижа“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-93/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 3, б. „б“",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-93/al-3",
+            "label": "чл. 93, ал. 3"
+          }
+        ],
+        "old": "на детето е предоставена социална услуга – резидентен тип, или",
+        "new": "детето",
+        "raw": "В ал. 3 думите „на детето е предоставена социална услуга – резидентен тип, или“ се заменят с „детето“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-93/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 4",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-94/al-2",
+            "label": "чл. 94, ал. 2"
+          }
+        ],
+        "old": "ръководителят на специализираната институция, в която е настанено детето, както и на институцията, предоставяща социалната услуга – резидентен тип",
+        "new": "ръководителят на социалната или интегрираната здравно-социална услуга за резидентна грижа",
+        "sentence": "второ",
+        "raw": "В чл. 94, ал. 2, изречение второ думите „ръководителят на специализираната институция, в която е настанено детето, както и на институцията, предоставяща социалната услуга – резидентен тип“ се заменят с „ръководителят на социалната или интегрираната здравно-социална услуга за резидентна грижа“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-94/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 2, т. 5",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-137",
+            "label": "чл. 137"
+          }
+        ],
+        "heading": true,
+        "raw": "Заглавието на чл. 137 се изменя така: „Особени случаи на представителство и грижа“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-137"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 2, т. 6",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-138a",
+            "label": "чл. 138а"
+          }
+        ],
+        "payload": [
+          "„Социални услуги при спор относно родителски права",
+          "Чл. 138а. (1) Дирекция „Социално подпомагане“ представя доклади и становища в изпълнение на задължения по тази глава въз основа на становища, изготвени по нейно искане от доставчици на социални услуги.",
+          "(2) По искане на дирекция „Социално подпомагане“ доставчиците на социални услуги оказват подкрепа и съдействие за и при осъществяване на контакти между родителите и децата, както и между родителите – в случай на конфликт между тях.",
+          "(3) По предложение на дирекция „Социално подпомагане“ в производства по тази глава съдът с решението може да определи ползване на задължителни социални услуги от родителите, самостоятелно или заедно с детето.“"
+        ],
+        "raw": "В глава девета „Отношения между родители и деца“ се създава чл. 138а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-138a",
+        "chl-138a/al-1",
+        "chl-138a/al-2",
+        "chl-138a/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 7",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-143/al-4",
+            "label": "чл. 143, ал. 4"
+          }
+        ],
+        "old": "лице, което осъществява заместваща грижа по чл. 137",
+        "new": "лице по чл. 137, на което са възложени грижи за дете",
+        "sentence": "първо",
+        "raw": "В чл. 143, ал. 4, изречение първо думите „лице, което осъществява заместваща грижа по чл. 137“ се заменят с „лице по чл. 137, на което са възложени грижи за дете“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-143/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 8",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-153/al-3",
+            "label": "чл. 153, ал. 3"
+          }
+        ],
+        "old": "специализирана институция",
+        "new": "социална или интегрирана здравно-социална услуга за резидентна грижа",
+        "sentence": "второ",
+        "raw": "В чл. 153, ал. 3, изречение второ думите „специализирана институция“ се заменят със „социална или интегрирана здравно-социална услуга за резидентна грижа“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-153/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zsu-2019-24",
+      "dv": "бр. 24/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135546",
+      "instruction": "§ 2",
+      "inForce": "2020-07-01",
+      "inForceRule": "от 2020-07-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 2, т. 9",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-173/al-1",
+            "label": "чл. 173, ал. 1"
+          }
+        ],
+        "old": "управителят на специализираната институция",
+        "new": "ръководителят на социалната или интегрираната здравно-социална услуга за резидентна грижа",
+        "raw": "В чл. 173, ал. 1 думите „управителят на специализираната институция“ се заменят с „ръководителят на социалната или интегрираната здравно-социална услуга за резидентна грижа“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 1",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 1, т. 1",
+        "targets": [
+          {
+            "slug": "chl-62/al-1",
+            "label": "чл. 62, ал. 1"
+          }
+        ],
+        "note": "изречения трето и четвърто",
+        "sentence": "трето",
+        "raw": "В ал. 1 се създават изречения трето и четвърто: „Ако обстоятелствата, опровергаващи бащинството, са узнати по-късно по независещи от ищеца причини, искът може да бъде предявен до изтичане на една година от узнаване на тези обстоятелства, но не по-късно от навършване на пълнолетие на детето. Съдът решава спора, като взема предвид интереса на детето.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-62/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 1",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 1, т. 2",
+        "targets": [
+          {
+            "slug": "chl-62/al-4",
+            "label": "чл. 62, ал. 4"
+          }
+        ],
+        "payload": [
+          "„(4) Детето може да оспори бащинството от навършването на четиринадесетгодишна възраст до една година от навършването на пълнолетие.“"
+        ],
+        "raw": "Алинея 4 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-62/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 1",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 1, т. 4",
+        "targets": [
+          {
+            "slug": "chl-62/al-5",
+            "label": "чл. 62, ал. 5"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-62/al-6",
+            "label": "чл. 62, ал. 6"
+          }
+        ],
+        "raw": "Досегашната ал. 5 става ал. 6."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-62/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 1",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 1, т. 3",
+        "targets": [
+          {
+            "slug": "chl-62/al-5",
+            "label": "чл. 62, ал. 5"
+          }
+        ],
+        "payload": [
+          "„(5) Трето лице, което твърди, че е биологичен баща на детето, може да оспори бащинството до изтичане на една година от узнаването на раждането. Този иск задължително се съединява с иск за установяване на произход. Съдът решава спора, като взема предвид интереса на детето.“"
+        ],
+        "raw": "Създава се нова ал. 5:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-62/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 2",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 2, т. 1",
+        "to": [
+          {
+            "slug": "chl-63/al-1",
+            "label": "чл. 63, ал. 1"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-63",
+        "chl-63/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 2",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 2, т. 2",
+        "targets": [
+          {
+            "slug": "chl-63/al-2",
+            "label": "чл. 63, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Страна по исковете за оспорване на бащинство може да бъде и лицето, което твърди, че е биологичен баща.“"
+        ],
+        "raw": "Създава се ал. 2:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-63/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 3",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 3, т. 1",
+        "targets": [
+          {
+            "slug": "chl-66/al-1",
+            "label": "чл. 66, ал. 1"
+          }
+        ],
+        "note": "изречение второ",
+        "sentence": "второ",
+        "raw": "В ал. 1 се създава ново изречение второ: „Дирекция „Социално подпомагане“ по настоящия адрес на детето може да оспори припознаването чрез възражение по същия ред, ако е в интерес на детето.“, а досегашното изречение второ става изречение трето."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-66/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 3",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 3, т. 2",
+        "targets": [
+          {
+            "slug": "chl-66/al-5",
+            "label": "чл. 66, ал. 5"
+          }
+        ],
+        "payload": [
+          "„(5) Извън случаите по ал. 1 и 4 припознаването може да бъде оспорено от всяко лице, което твърди, че е родител на припознатия, чрез иск, предявен в едногодишен срок от узнаването на припознаването. Този иск задължително се съединява с иск за установяване на произход. Съдът решава спора, като взема предвид интереса на детето.“"
+        ],
+        "raw": "Алинея 5 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-66/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2020-103",
+      "dv": "бр. 103/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154109",
+      "instruction": "§ 3",
+      "inForce": "2020-12-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 3, т. 3",
+        "targets": [
+          {
+            "slug": "chl-66/al-6",
+            "label": "чл. 66, ал. 6"
+          }
+        ],
+        "payload": [
+          "„(6) Припознаването може да бъде оспорено и от прокурора в защита на обществения интерес чрез иск, предявен в едногодишен срок от узнаването му. Като ответници се призовават припозналият, припознатият и другият родител.“"
+        ],
+        "raw": "Създава се ал. 6:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-66/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zchrb-2023-67",
+      "dv": "бр. 67/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=197941",
+      "instruction": "§ 20",
+      "inForce": "2023-08-08",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 20",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-127b",
+            "label": "чл. 127б"
+          }
+        ],
+        "payload": [
+          "„Забрана за напускане на страната на дете, изложено на риск от извеждане от страната по смисъла на чл. 32, параграф 1, буква „в“ от Регламент (ЕС) 2018/1862 на Европейския парламент и на Съвета от 28 ноември 2018 година за създаването, функционирането и използването на Шенгенската информационна система (ШИС) в областта на полицейското сътрудничество и съдебното сътрудничество по наказателноправни въпроси, за изменение и отмяна на Решение 2007/533/ПВР на Съвета и за отмяна на Регламент (ЕО) № 1986/2006 на Европейския парламент и на Съвета и Решение 2010/261/ЕС на Комисията (ОВ, L 312/56 от 7 декември 2018 г.)",
+          "Чл. 127б. (1) Районният съд по настоящия адрес на детето разглежда искане за налагане на забрана за напускане на страната на дете при конкретен и явен риск от незаконно извеждане на детето от родител, настойник, попечител или роднина.",
+          "(2) Незаконно е извеждането на дете с обичайно местопребиваване в Република България, извършено в нарушение на правото на ефективно упражняване на родителските права и задължения, придобити по силата на решение, на закона или на споразумение.",
+          "(3) Производството започва по молба на родител, настойник или попечител. Съдът изслушва другия родител, освен ако не се яви без уважителни причини. Съдът може и по своя инициатива да събира доказателства.",
+          "(4) Съдът уведомява незабавно органите за граничен контрол при Министерството на вътрешните работи за образуваното производство. До влизането в сила на съдебното решение детето може да напуска страната само с разпореждане на съда.",
+          "(5) Съдът обявява решението си в 14-дневен срок от образуването на делото, като забраната за напускане на страната може да е за срок до една година. Съдът може да допусне предварително изпълнение на постановеното решение.",
+          "(6) Решението на районния съд може да се обжалва пред окръжния съд в 7-дневен срок от съобщаването. В едномесечен срок от постъпването на жалбата окръжният съд се произнася с решение, което е окончателно. Разпореждането по ал. 4 може да се обжалва по същия ред.",
+          "(7) Препис от съдебното решение по ал. 5 се изпраща незабавно на компетентните органи на Министерството на вътрешните работи за въвеждане на сигнал в Шенгенската информационна система.",
+          "(8) Забраната за напускане на страната може да бъде отменена с решение на районния съд по молба на родител, настойник или попечител, ако се представят доказателства, че рискът от незаконно извеждане на детето е отпаднал. Съдът разглежда молбата за отмяна по реда на ал. 3 и уведомява компетентните органи по реда на ал. 7.“"
+        ],
+        "raw": "В Семейния кодекс (обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 и 82 от 2009 г., бр. 98 и 100 от 2010 г., бр. 82 от 2012 г., бр. 68 от 2013 г., бр. 74 от 2016 г., бр. 103 от 2017 г., бр. 24 и 101 от 2019 г. и бр. 103 от 2020 г.) се създава чл. 127б:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127b",
+        "chl-127b/al-1",
+        "chl-127b/al-2",
+        "chl-127b/al-3",
+        "chl-127b/al-4",
+        "chl-127b/al-5",
+        "chl-127b/al-6",
+        "chl-127b/al-7",
+        "chl-127b/al-8"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 1",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 1",
+        "targets": [
+          {
+            "slug": "chl-6/al-2",
+            "label": "чл. 6, ал. 2"
+          },
+          {
+            "slug": "chl-6/al-3",
+            "label": "чл. 6, ал. 3"
+          },
+          {
+            "slug": "chl-6/al-4",
+            "label": "чл. 6, ал. 4"
+          }
+        ],
+        "raw": "В чл. 6 ал. 2, 3 и 4 се отменят."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-6/al-2",
+        "chl-6/al-3",
+        "chl-6/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 3",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 3, т. 1",
+        "targets": [
+          {
+            "slug": "chl-77/al-2",
+            "label": "чл. 77, ал. 2"
+          }
+        ],
+        "old": "регистъра по чл. 83",
+        "new": "информационната система по чл. 83, ал. 1",
+        "sentence": "второ",
+        "raw": "В ал. 2, изречение второ думите „регистъра по чл. 83“ се заменят с „информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-77/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 3",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 3, т. 2",
+        "targets": [
+          {
+            "slug": "chl-77/al-4",
+            "label": "чл. 77, ал. 4"
+          }
+        ],
+        "payload": [
+          "„(4) Оценката за наличието на емоционална връзка по ал. 3 се извършва от вещо лице – психолог. Дирекция „Социално подпомагане“ оказва съдействие при извършването на оценката.“"
+        ],
+        "raw": "Създава се ал. 4:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-77/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 4",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 4",
+        "targets": [
+          {
+            "slug": "chl-79",
+            "label": "чл. 79"
+          }
+        ],
+        "payload": [
+          "„Разлика във възрастта",
+          "Чл. 79. (1) Осиновяващият трябва да е най-малко с петнадесет години, но не повече от петдесет години по-възрастен от осиновявания. Когато осиновяването се извършва едновременно или последователно от двама съпрузи и за единия от тях разликата във възрастта е налице, не се изисква такава разлика за другия съпруг.",
+          "(2) Разлика във възрастта не се изисква, когато съпруг осиновява дете на своя съпруг, при осиновяване от баба и дядо или от единия от тях и при осиновяване от роднина по съребрена линия от трета степен.“"
+        ],
+        "raw": "Член 79 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-79",
+        "chl-79/al-1",
+        "chl-79/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 5",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 5",
+        "targets": [
+          {
+            "slug": "chl-80/al-3",
+            "label": "чл. 80, ал. 3"
+          }
+        ],
+        "new": "изисква становище от дирекция „Социално подпомагане“ по постоянен адрес на ищците и",
+        "anchor": "съдът",
+        "note": "след",
+        "raw": "В чл. 80, ал. 3 след думата „съдът“ се добавя „изисква становище от дирекция „Социално подпомагане“ по постоянен адрес на ищците и“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-80/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 6",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 6, т. 1",
+        "targets": [
+          {
+            "slug": "chl-82/al-1",
+            "label": "чл. 82, ал. 1"
+          }
+        ],
+        "payload": [
+          "„(1) Пълно осиновяване се допуска, когато осиновяваният и осиновяващият са вписани в информационната система по чл. 83, ал. 1.“"
+        ],
+        "raw": "Алинея 1 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-82/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 6",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 6, т. 2",
+        "targets": [
+          {
+            "slug": "chl-82/al-3",
+            "label": "чл. 82, ал. 3"
+          }
+        ],
+        "old": "регистъра на осиновяващи по чл. 85",
+        "new": "информационната система по чл. 83, ал. 1",
+        "raw": "В ал. 3 думите „регистъра на осиновяващи по чл. 85“ се заменят с „информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-82/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 7",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 7",
+        "targets": [
+          {
+            "slug": "chl-83",
+            "label": "чл. 83"
+          }
+        ],
+        "payload": [
+          "„Национална електронна информационна система за пълно осиновяване",
+          "Чл. 83. (1) Министерството на труда и социалната политика създава, води и поддържа Национална електронна информационна система за пълно осиновяване.",
+          "(2) Информационната система по ал. 1 съдържа данни за:",
+          "1. децата, които може да бъдат осиновени при условията на пълно осиновяване;",
+          "2. лицата, които желаят да осиновят дете при условията на пълно осиновяване, и данните от електронната платформа по чл. 85, ал. 1;",
+          "3. изразените предпочитания на лицата, които желаят да осиновят дете при условията на пълно осиновяване;",
+          "4. всички етапи от процедурите, свързани с осиновяването;",
+          "5. всички обстоятелства от значение за осиновяването.",
+          "(3) Достъп до данните в информационната система по ал. 1 имат председателите и членовете на съветите по чл. 94 и длъжностни лица от Министерството на труда и социалната политика, Държавната агенция за закрила на детето и Агенцията за социално подпомагане, определени със заповед на министъра на труда и социалната политика.",
+          "(4) Министърът на труда и социалната политика, съгласувано с министъра на правосъдието, определя с наредба реда за вписването, воденето, съхраняването, поддържането и функционирането на информационна система по ал. 1, както и нивото на достъп до данните в системата на лицата по ал. 3.",
+          "(5) Министърът на труда и социалната политика ръководи и координира функционирането на информационната система по ал. 1 и определя със заповед длъжностните лица от Министерството на труда и социалната политика, които отговарят за правилното функциониране и поддържане на системата.",
+          "(6) Въз основа на данните от информационната система по ал. 1 Министерството на труда и социалната политика извършва наблюдение и ежегодно изготвя анализ относно изпълнението на държавната политика в областта на националното осиновяване.",
+          "(7) В наредбата по ал. 4 се определят и условията и редът за:",
+          "1. извършване на социалното проучване по чл. 86, ал. 2;",
+          "2. извършване на служебни проверки от значение за процеса на осиновяване;",
+          "3. провеждане на обучения на лицата, които желаят да осиновят дете при условията на пълно осиновяване;",
+          "4. оказване на подкрепа чрез социални услуги на лицата, които желаят да осиновят дете при условията на пълно осиновяване;",
+          "5. предоставяне на информация и съдействие;",
+          "6. издаване, подновяване и отнемане на разрешението по чл. 86, ал. 3 за вписване в информационната система по ал. 1.“"
+        ],
+        "raw": "Член 83 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-83",
+        "chl-83/al-1",
+        "chl-83/al-2",
+        "chl-83/al-2/t-1",
+        "chl-83/al-2/t-2",
+        "chl-83/al-2/t-3",
+        "chl-83/al-2/t-4",
+        "chl-83/al-2/t-5",
+        "chl-83/al-3",
+        "chl-83/al-4",
+        "chl-83/al-5",
+        "chl-83/al-6",
+        "chl-83/al-7",
+        "chl-83/al-7/t-1",
+        "chl-83/al-7/t-2",
+        "chl-83/al-7/t-3",
+        "chl-83/al-7/t-4",
+        "chl-83/al-7/t-5",
+        "chl-83/al-7/t-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 8, т. 1",
+        "targets": [
+          {
+            "slug": "chl-84",
+            "label": "чл. 84"
+          }
+        ],
+        "old": "в регионалните регистри на деца",
+        "new": "на деца в Националната електронна информационна система",
+        "heading": true,
+        "raw": "В заглавието думите „в регионалните регистри на деца“ се заменят с „на деца в Националната електронна информационна система“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 8, т. 2",
+        "targets": [
+          {
+            "slug": "chl-84/al-1",
+            "label": "чл. 84, ал. 1"
+          },
+          {
+            "slug": "chl-84/al-2",
+            "label": "чл. 84, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(1) За дете, настанено по административен ред съгласно Закона за закрила на детето, чиито родители са неизвестни или са дали съгласие за пълно осиновяване, дирекция „Социално подпомагане“ по настоящия адрес на детето в 7-дневен срок от настаняването издава заповед за вписването му в информационната система по чл. 83, ал. 1 и я изпраща чрез регионалната дирекция за социално подпомагане на Министерството на труда и социалната политика. Когато съгласието е дадено след настаняването, 7-дневният срок тече от деня на даване на съгласието.",
+          "(2) Когато детето, чиито родители не са дали съгласие за пълно осиновяване, е настанено по реда на Закона за закрила на детето в социална или интегрирана здравно-социална услуга за резидентна грижа или приемно семейство и родителят без основателна причина не е поискал прекратяване на настаняването и връщане на детето или промяна на мярката и настаняване в семейство на роднини или близки, директорът на дирекция „Социално подпомагане“ по настоящия адрес на детето в 7-дневен срок от изтичане на срока по чл. 93, ал. 2 издава заповед за вписване на детето в информационната система по чл. 83, ал. 1 и я изпраща чрез регионалната дирекция за социално подпомагане до Министерството на труда и социалната политика. Към уведомлението се прилага копие от искането за настаняване по съдебен ред по чл. 27, ал. 2 от Закона за закрила на детето, когато не е постановено съдебно решение.“"
+        ],
+        "raw": "Алинеи 1 и 2 се изменят така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-1",
+        "chl-84/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 8, т. 7",
+        "targets": [
+          {
+            "slug": "chl-84/al-7",
+            "label": "чл. 84, ал. 7"
+          },
+          {
+            "slug": "chl-84/al-8",
+            "label": "чл. 84, ал. 8"
+          }
+        ],
+        "payload": [
+          "„(7) Вписването на дете в информационната система по чл. 83, ал. 1 се извършва от Министерството на труда и социалната политика въз основа на мотивирана заповед на директора на дирекция „Социално подпомагане“, която подлежи на оспорване по реда на Административнопроцесуалния кодекс.",
+          "(8) Отказът за вписване на дете в информационната система по чл. 83, ал. 1 се извършва с мотивирана заповед на директора на дирекция „Социално подпомагане“, която подлежи на оспорване по реда на Административнопроцесуалния кодекс.“"
+        ],
+        "raw": "Създават се ал. 7 и 8:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-7",
+        "chl-84/al-8"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 8, т. 3",
+        "targets": [
+          {
+            "slug": "chl-84/al-3",
+            "label": "чл. 84, ал. 3"
+          }
+        ],
+        "payload": [
+          "„(3) Дете, което е настанено по реда на Закона за закрила на детето в социална или интегрирана здравно-социална услуга за резидентна грижа или приемно семейство, се вписва в информационната система по чл. 83, ал. 1 въз основа на съдебно решение на районния съд по настоящия адрес на детето, когато в срока по чл. 93, ал. 2 родителят е поискал прекратяване на настаняването и връщане на детето, или промяна на мярката и настаняване в семейство на роднини или близки, но не са изпълнени условията за това поради неоказване на съдействие от страна на родителите, не са отпаднали основанията за настаняване извън семейството по чл. 25, ал. 1, т. 2, 3 или 4 от Закона за закрила на детето или няма семейство на роднини или близки, което да е дало съгласие за временно настаняване на детето по чл. 27, ал. 3 от Закона за закрила на детето. Директорът на дирекция „Социално подпомагане“ по настоящия адрес на детето подава молба до съда в едномесечен срок от разглеждането на искането на родителя, към която прилага мотивирана оценка на причините за неуспешната реинтеграция или за промяна на мярката. Молбата се разглежда по реда на бързото производство по глава двадесет и пета от Гражданския процесуален кодекс.“"
+        ],
+        "raw": "Създава се нова ал. 3:"
+      },
+      "ok": false,
+      "reason": "chl-84/al-3 already exists",
+      "touched": [
+        "chl-84/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 8, т. 4",
+        "targets": [
+          {
+            "slug": "chl-84/al-3",
+            "label": "чл. 84, ал. 3"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-84/al-4",
+            "label": "чл. 84, ал. 4"
+          }
+        ],
+        "raw": "Досегашната ал. 3 става ал. 4 и се изменя така:"
+      },
+      "ok": false,
+      "reason": "chl-84/al-4 is occupied",
+      "touched": [
+        "chl-84/al-3",
+        "chl-84/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 8, т. 4",
+        "targets": [
+          {
+            "slug": "chl-84/al-4",
+            "label": "чл. 84, ал. 4"
+          }
+        ],
+        "payload": [
+          "„(4) Дете, чиито родители са починали, лишени са от родителски права или са поставени под пълно запрещение, може да бъде вписано в информационната система по чл. 83, ал. 1 по молба на настойника или попечителя до дирекция „Социално подпомагане“. Вписването се извършва, ако е в интерес на детето, въз основа на заповед на директора на дирекцията. Дирекция „Социално подпомагане“ изисква становище за интереса на детето от органа по настойничеството и по попечителството. Когато детето е настанено по реда на Закона за закрила на детето в социална или интегрирана здравно-социална услуга за резидентна грижа или приемно семейство, директорът на дирекция „Социално подпомагане“ по настоящия адрес на детето в едномесечен срок от настъпването на основанието за учредяване на настойничество или попечителство издава заповед за вписването на детето в информационната система по чл. 83, ал. 1 и я изпраща чрез регионалната дирекция за социално подпомагане на Министерството на труда и социалната политика.“"
+        ],
+        "raw": "Досегашната ал. 3 става ал. 4 и се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 8, т. 5",
+        "targets": [
+          {
+            "slug": "chl-84/al-4",
+            "label": "чл. 84, ал. 4"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-84/al-5",
+            "label": "чл. 84, ал. 5"
+          }
+        ],
+        "raw": "Досегашната ал. 4 става ал. 5 и в нея думите „регистъра по реда на ал. 3“ се заменят с „информационната система по чл. 83, ал. 1 по реда на ал. 4“."
+      },
+      "ok": false,
+      "reason": "chl-84/al-5 is occupied",
+      "touched": [
+        "chl-84/al-4",
+        "chl-84/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 8, т. 5",
+        "targets": [
+          {
+            "slug": "chl-84/al-5",
+            "label": "чл. 84, ал. 5"
+          }
+        ],
+        "old": "регистъра по реда на ал. 3",
+        "new": "информационната система по чл. 83, ал. 1 по реда на ал. 4",
+        "raw": "Досегашната ал. 4 става ал. 5 и в нея думите „регистъра по реда на ал. 3“ се заменят с „информационната система по чл. 83, ал. 1 по реда на ал. 4“."
+      },
+      "ok": false,
+      "reason": "text not found: „регистъра по реда на ал. 3“",
+      "touched": [
+        "chl-84/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 8, т. 6",
+        "targets": [
+          {
+            "slug": "chl-84/al-5",
+            "label": "чл. 84, ал. 5"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-84/al-6",
+            "label": "чл. 84, ал. 6"
+          }
+        ],
+        "raw": "Досегашната ал. 5 става ал. 6 и се изменя така:"
+      },
+      "ok": false,
+      "reason": "chl-84/al-6 is occupied",
+      "touched": [
+        "chl-84/al-5",
+        "chl-84/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 8",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 8, т. 6",
+        "targets": [
+          {
+            "slug": "chl-84/al-6",
+            "label": "чл. 84, ал. 6"
+          }
+        ],
+        "payload": [
+          "„(6) Вписване на дете в информационната система по чл. 83, ал. 1 може да се извърши на основание подадена от родителите молба до директора на дирекция „Социално подпомагане“, ако вписването е в интерес на детето, и към молбата са приложени декларации за съгласие за пълно осиновяване от двамата родители. Вписването се извършва въз основа на мотивирана заповед на директора на дирекция „Социално подпомагане“.“"
+        ],
+        "raw": "Досегашната ал. 5 става ал. 6 и се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-84/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 9",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 9",
+        "targets": [
+          {
+            "slug": "chl-85",
+            "label": "чл. 85"
+          }
+        ],
+        "payload": [
+          "„Електронна платформа за кандидатстване за осиновяване на деца при условията на пълно осиновяване",
+          "Чл. 85. (1) Министерството на труда и социалната политика създава и поддържа Електронна платформа за кандидатстване за осиновяване на деца при условията на пълно осиновяване, която е неразделна част от Националната електронна информационна система за пълно осиновяване.",
+          "(2) Редът за кандидатстване чрез електронната платформа по ал. 1 се определя в наредбата по чл. 83, ал. 4.“"
+        ],
+        "raw": "Член 85 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-85",
+        "chl-85/al-1",
+        "chl-85/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 10",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 10, т. 1",
+        "targets": [
+          {
+            "slug": "chl-86",
+            "label": "чл. 86"
+          }
+        ],
+        "old": "Националния регистър на осиновяващи",
+        "new": "Националната електронна информационна система",
+        "heading": true,
+        "raw": "В заглавието думите „Националния регистър на осиновяващи“ се заменят с „Националната електронна информационна система“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-86"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 10",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 10, т. 2",
+        "targets": [
+          {
+            "slug": "chl-86/al-1",
+            "label": "чл. 86, ал. 1"
+          }
+        ],
+        "payload": [
+          "„(1) Лице, което желае да осинови дете при условията на пълно осиновяване, кандидатства чрез електронната платформа по чл. 85, ал. 1 за разрешение за вписване в информационната система по чл. 83, ал. 1.“"
+        ],
+        "raw": "Алинея 1 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-86/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 10",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 10, т. 3",
+        "targets": [
+          {
+            "slug": "chl-86/al-2",
+            "label": "чл. 86, ал. 2"
+          }
+        ],
+        "note": "изречение второ",
+        "sentence": "второ",
+        "raw": "В ал. 2 се създава изречение второ: „Когато лицето желае да осинови дете с обичайно местопребиваване в чужбина, въз основа на социалното проучване дирекция „Социално подпомагане“ издава удостоверение за годност по образец, приложение към наредбата по чл. 83, ал. 4.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-86/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 10",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 10, т. 4",
+        "targets": [
+          {
+            "slug": "chl-86/al-3",
+            "label": "чл. 86, ал. 3"
+          },
+          {
+            "slug": "chl-86/al-4",
+            "label": "чл. 86, ал. 4"
+          }
+        ],
+        "payload": [
+          "„(3) Вписването в информационната система по чл. 83, ал. 1 се извършва от Министерството на труда и социалната политика въз основа на заповед на директора на дирекция „Социално подпомагане“ за издаване на разрешение за вписване в информационната система.",
+          "(4) Заповедта на директора на дирекция „Социално подпомагане“ за отказ за издаване на разрешение за вписване в информационната система по чл. 83, ал. 1 подлежи на оспорване по реда на Административнопроцесуалния кодекс.“"
+        ],
+        "raw": "Алинеи 3 и 4 се изменят така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-86/al-3",
+        "chl-86/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 10",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 10, т. 5",
+        "targets": [
+          {
+            "slug": "chl-86/al-5",
+            "label": "чл. 86, ал. 5"
+          }
+        ],
+        "new": "по ал. 3",
+        "anchor": "разрешението",
+        "note": "след",
+        "raw": "В ал. 5 след думата „разрешението“ се добавя „по ал. 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-86/al-5"
+      ],
+      "warnings": [
+        "„разрешението“ read as „Разрешението“ (opens a sentence)"
+      ]
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 10",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 10, т. 6",
+        "targets": [
+          {
+            "slug": "chl-86/al-6",
+            "label": "чл. 86, ал. 6"
+          }
+        ],
+        "raw": "Алинея 6 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-86/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 11",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 11, т. 1",
+        "targets": [
+          {
+            "slug": "chl-87",
+            "label": "чл. 87"
+          }
+        ],
+        "old": "регистъра",
+        "new": "Националната електронна информационна система за пълно осиновяване",
+        "heading": true,
+        "raw": "В заглавието думата „регистъра“ се заменя с думите „Националната електронна информационна система за пълно осиновяване“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-87"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 11",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 11, т. 2",
+        "targets": [
+          {
+            "slug": "chl-87/al-2",
+            "label": "чл. 87, ал. 2"
+          }
+        ],
+        "old": "регистъра",
+        "new": "информационната система по чл. 83, ал. 1",
+        "sentence": "първо",
+        "raw": "В ал. 2, изречение първо думата „регистъра“ се заменя с думите „информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-87/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 11",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 11, т. 3",
+        "targets": [
+          {
+            "slug": "chl-87/al-4",
+            "label": "чл. 87, ал. 4"
+          }
+        ],
+        "payload": [
+          "„(4) Отбелязването и заличаването се извършват от Министерството на труда и социалната политика въз основа на заповед на директора на дирекция „Социално подпомагане“ за отбелязване на изменението или заличаването от информационната система по чл. 83, ал. 1.“"
+        ],
+        "raw": "Алинея 4 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-87/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 12",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 12",
+        "targets": [
+          {
+            "slug": "chl-88",
+            "label": "чл. 88"
+          }
+        ],
+        "payload": [
+          "„Защита на личните данни",
+          "Чл. 88. Министерството на труда и социалната политика и Агенцията за социално подпомагане предприемат мерки за защита на личните данни в информационната система по чл. 83, ал. 1 и платформата по чл. 85, ал. 1.“"
+        ],
+        "raw": "Член 88 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-88"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 13",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 13",
+        "targets": [
+          {
+            "slug": "chl-91/al-4",
+            "label": "чл. 91, ал. 4"
+          }
+        ],
+        "payload": [
+          "„(4) Писменото съгласие от родителите на осиновявания в случаите на пълно осиновяване се дава с декларация по образец, приложение към наредбата по чл. 83, ал. 4.“"
+        ],
+        "raw": "В чл. 91 се създава ал. 4:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-91/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 14",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 14",
+        "targets": [
+          {
+            "slug": "chl-93/al-2",
+            "label": "чл. 93, ал. 2"
+          },
+          {
+            "slug": "chl-93/al-3",
+            "label": "чл. 93, ал. 3"
+          }
+        ],
+        "payload": [
+          "„(2) Осиновяване без съгласие на родителя се допуска, когато детето е настанено в социална или интегрирана здравно-социална услуга за резидентна грижа или приемно семейство и родителят в срок до 6 месеца от датата на настаняването по административен ред съгласно Закона за закрила на детето без основателна причина не е поискал прекратяване на настаняването и връщане на детето или промяна на мярката и настаняване в семейство на роднини или близки по реда на Закона за закрила на детето.",
+          "(3) Осиновяване без съгласие на родителя се допуска и когато родителят в срока по ал. 2 е поискал прекратяване на настаняването и връщане на детето или промяна на мярката и настаняване в семейство на роднини или близки, но не са изпълнени условията за това поради неоказване на съдействие от страна на родителите, не са отпаднали основанията по чл. 25, ал. 1, т. 2, 3 или 4 от Закона за закрила на детето или няма семейство на роднини или близки, изразило съгласие по чл. 27, ал. 3 от Закона за закрила на детето.“"
+        ],
+        "raw": "В чл. 93 ал. 2 и 3 се изменят така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-93/al-2",
+        "chl-93/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 15, т. 1",
+        "targets": [
+          {
+            "slug": "chl-95/al-1",
+            "label": "чл. 95, ал. 1"
+          }
+        ],
+        "old": "регистъра",
+        "new": "информационната система по чл. 83, ал. 1",
+        "everywhere": true,
+        "raw": "В ал. 1 навсякъде думите „регистъра“ се заменят с „информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 15, т. 2",
+        "targets": [
+          {
+            "slug": "chl-95/al-2",
+            "label": "чл. 95, ал. 2"
+          }
+        ],
+        "raw": "Алинея 2 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 15, т. 3, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-95/al-3",
+            "label": "чл. 95, ал. 3"
+          }
+        ],
+        "old": "данни",
+        "new": "доклад",
+        "sentence": "първо",
+        "raw": "В изречение първо думата „данни“ се заменя с „доклад“;"
+      },
+      "ok": false,
+      "reason": "text not found: „данни“",
+      "touched": [
+        "chl-95/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 15, т. 3, б. „б“",
+        "targets": [
+          {
+            "slug": "chl-95/al-3",
+            "label": "чл. 95, ал. 3"
+          }
+        ],
+        "note": "изречение второ и изречение трето",
+        "sentence": "второ",
+        "raw": "Създават се ново изречение второ и изречение трето: „Докладът се изготвя по образец, приложение към наредбата по чл. 83, ал. 4. Решението на Съвета по осиновяване се съобщава на дирекция „Социално подпомагане“ по настоящия адрес на детето и дирекция „Социално подпомагане“ по постоянния адрес на осиновяващия.“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 15, т. 3, б. „в“",
+        "targets": [
+          {
+            "slug": "chl-95/al-3",
+            "label": "чл. 95, ал. 3"
+          }
+        ],
+        "new": "на осиновяващия с детето",
+        "sentence": "четвърто",
+        "raw": "Досегашното изречение второ става изречение четвърто, като в него накрая се добавят думите „на осиновяващия с детето“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 15, т. 4",
+        "targets": [
+          {
+            "slug": "chl-95/al-4",
+            "label": "чл. 95, ал. 4"
+          }
+        ],
+        "raw": "Алинея 4 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 15, т. 5",
+        "targets": [
+          {
+            "slug": "chl-95/al-5",
+            "label": "чл. 95, ал. 5"
+          }
+        ],
+        "new": "до",
+        "anchor": "срок",
+        "note": "след",
+        "sentence": "първо",
+        "raw": "В ал. 5, изречение първо след думата „срок“ се добавя „до“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 15, т. 6",
+        "targets": [
+          {
+            "slug": "chl-95/al-6",
+            "label": "чл. 95, ал. 6"
+          }
+        ],
+        "new": "дирекция „Социално подпомагане“ по настоящия адрес на детето и дирекция „Социално подпомагане“ по постоянния адрес на осиновяващия",
+        "raw": "В ал. 6 накрая се добавя „дирекция „Социално подпомагане“ по настоящия адрес на детето и дирекция „Социално подпомагане“ по постоянния адрес на осиновяващия“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 15, т. 7",
+        "targets": [
+          {
+            "slug": "chl-95/al-7",
+            "label": "чл. 95, ал. 7"
+          }
+        ],
+        "old": "в Националния регистър на осиновяващи за пълно осиновяване",
+        "new": "от Министерството на труда и социалната политика в информационната система по чл. 83, ал. 1 след писмено уведомление от съответната дирекция „Социално подпомагане“",
+        "note": "unbalanced quotes",
+        "raw": "В ал. 7 думите „в Националния регистър на осиновяващи за пълно осиновяване“ се заменят с „от Министерството на труда и социалната политика в информационната система по чл. 83, ал. 1 след писмено уведомление от съответната дирекция „Социално подпомагане“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 15",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 15, т. 8",
+        "targets": [
+          {
+            "slug": "chl-95/al-8",
+            "label": "чл. 95, ал. 8"
+          }
+        ],
+        "payload": [
+          "„(8) Когато в информационната система по чл. 83, ал. 1 за пълно осиновяване няма вписани подходящи осиновяващи, Съветът по осиновяване не може да определи подходящи осиновяващи от вписаните лица или определените осиновяващи са отказали да осиновят дете със здравословен проблем, специални нужди или на по-висока възраст, регионалната дирекция за социално подпомагане предприема мерки, определени в наредбата по чл. 83, ал. 4.“"
+        ],
+        "raw": "Създава се ал. 8:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-95/al-8"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 16",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 16",
+        "targets": [
+          {
+            "slug": "chl-97/al-1",
+            "label": "чл. 97, ал. 1"
+          }
+        ],
+        "old": "При пълно осиновяване",
+        "sentence": "второ",
+        "raw": "В чл. 97, ал. 1, изречение второ думите „При пълно осиновяване“ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-97/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 17",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 17",
+        "targets": [
+          {
+            "slug": "chl-100/al-2/t-1",
+            "label": "чл. 100, ал. 2, т. 1"
+          }
+        ],
+        "new": "винаги",
+        "anchor": "Осиновяването",
+        "note": "след; lead text",
+        "raw": "В чл. 100, ал. 2 в текста преди т. 1 след думата „Осиновяването“ се добавя „винаги“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-100/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 18",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 18",
+        "targets": [
+          {
+            "slug": "chl-103/al-2",
+            "label": "чл. 103, ал. 2"
+          }
+        ],
+        "raw": "В чл. 103 ал. 2 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-103/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 19",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 19, т. 1",
+        "to": [
+          {
+            "slug": "chl-104/al-1",
+            "label": "чл. 104, ал. 1"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1 и в нея думата „две“ се заменя с „три“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-104",
+        "chl-104/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 19",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 19, т. 1",
+        "targets": [
+          {
+            "slug": "chl-104/al-1",
+            "label": "чл. 104, ал. 1"
+          }
+        ],
+        "old": "две",
+        "new": "три",
+        "raw": "Досегашният текст става ал. 1 и в нея думата „две“ се заменя с „три“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-104/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 19",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 19, т. 2",
+        "targets": [
+          {
+            "slug": "chl-104/al-2",
+            "label": "чл. 104, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Осиновителите и осиновеният имат право да ползват социални услуги по време на процедурата за осиновяване и след осиновяването, като при насочването от дирекция „Социално подпомагане“ се взема предвид и докладът на водещия случая социален работник.“"
+        ],
+        "raw": "Създава се ал. 2:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-104/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 20",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 20",
+        "targets": [
+          {
+            "slug": "chl-105",
+            "label": "чл. 105"
+          }
+        ],
+        "payload": [
+          "„Право на информация",
+          "Чл. 105. (1) Осиновителите, навършилият осемнадесет години осиновен, неговите низходящи, съпругът, съответно съпругата може да поискат от окръжния съд, постановил решението за допускане на осиновяването, да им бъде предоставена информация за произхода на осиновения.",
+          "(2) Окръжният съд в съдебно заседание при закрити врата, след като уведоми за производството родителите по произход на осиновения без негово присъствие и изслуша заключението на прокурора, се произнася с решение. Уведомяването на родителите по произход на осиновения не се извършва в случаите, когато те не може да бъдат установени по реда на Гражданския процесуален кодекс или са починали.",
+          "(3) Решението на окръжния съд може да се обжалва от молителя и да се протестира от прокурора.",
+          "(4) Държавните органи и органите на местно самоуправление, които съхраняват информацията за дата, номер на дело и съд, постановил осиновяването, са длъжни да я предоставят на поискалия информацията, за да упражни правото по ал. 1, както и информация за произхода на осиновения или касаеща лично него, когато съдът е допуснал разкриването на данните със съдебно решение.“"
+        ],
+        "raw": "Член 105 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-105",
+        "chl-105/al-1",
+        "chl-105/al-2",
+        "chl-105/al-3",
+        "chl-105/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 21",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 21",
+        "targets": [
+          {
+            "slug": "chl-105a",
+            "label": "чл. 105а"
+          }
+        ],
+        "payload": [
+          "„Посредничество относно произхода на осиновени лица",
+          "Чл. 105а. (1) Посредничество относно произхода на осиновени лица може да извършва юридическо лице с нестопанска цел за осъществяване на общественополезна дейност, получило разрешение от министъра на труда и социалната политика, наричано по-нататък посредник относно произхода.",
+          "(2) Разрешението по ал. 1 се издава за срок от две години.",
+          "(3) Редът и условията за издаване и отнемане на разрешение по ал. 1 и за дейността на посредниците относно произхода се определят с наредба на министъра на труда и социалната политика.",
+          "(4) Посредничеството относно произхода на осиновени лица се извършва по искане на лицата по чл. 105, ал. 1, получили съдебно решение по чл. 105, ал. 2, и включва консултиране за осъществяване по подходящ начин на контакт с родителите по произход и подпомагане на срещи между осиновен и родители по произход.“"
+        ],
+        "raw": "В глава осма, раздел ІІІ се създава чл. 105а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-105a",
+        "chl-105a/al-1",
+        "chl-105a/al-2",
+        "chl-105a/al-3",
+        "chl-105a/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 22",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 22, т. 1",
+        "targets": [
+          {
+            "slug": "chl-106/al-5",
+            "label": "чл. 106, ал. 5"
+          }
+        ],
+        "payload": [
+          "„(5) В случаите по ал. 1, т. 2 съдът изисква становище от дирекция „Социално подпомагане“ по настоящия адрес на осиновителя тогава, когато процедурата по прекратяване на пълно осиновяване започва в периода на наблюдение след осиновяването по чл. 104. Във всички останали случаи преди разглеждането на иска съдът разпорежда извършването на експертна оценка от дирекция „Социално подпомагане“ относно степента на разстройване на отношенията между осиновителя и осиновения.“"
+        ],
+        "raw": "Алинея 5 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-106/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 22",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 22, т. 2",
+        "targets": [
+          {
+            "slug": "chl-106/al-8",
+            "label": "чл. 106, ал. 8"
+          }
+        ],
+        "new": "и осиновеният е навършил 25-годишна възраст",
+        "anchor": "дееспособни",
+        "note": "след",
+        "raw": "В ал. 8 след думите „дееспособни“ се добавя „и осиновеният е навършил 25-годишна възраст“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-106/al-8"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 23",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 23, т. 1",
+        "targets": [
+          {
+            "slug": "chl-112/al-2/t-1",
+            "label": "чл. 112, ал. 2, т. 1"
+          }
+        ],
+        "old": "осъществява",
+        "new": "ръководи",
+        "raw": "В ал. 2, т. 1 думата „осъществява“ се заменя с „ръководи“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-112/al-2/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 23",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 23, т. 2",
+        "targets": [
+          {
+            "slug": "chl-112/al-3",
+            "label": "чл. 112, ал. 3"
+          }
+        ],
+        "new": "или упълномощено от него лице",
+        "anchor": "министъра на правосъдието",
+        "note": "след",
+        "raw": "В ал. 3 след думите „министъра на правосъдието“ се добавя „или упълномощено от него лице“."
+      },
+      "ok": false,
+      "reason": "text not found: „министъра на правосъдието“",
+      "touched": [
+        "chl-112/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 23",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 23, т. 3",
+        "targets": [
+          {
+            "slug": "chl-112/al-6",
+            "label": "чл. 112, ал. 6"
+          }
+        ],
+        "old": "ал. 4",
+        "new": "ал. 5",
+        "raw": "В ал. 6 накрая думите „ал. 4“ се заменят с „ал. 5“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-112/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 24",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 24, т. 1",
+        "targets": [
+          {
+            "slug": "chl-113/al-2",
+            "label": "чл. 113, ал. 2"
+          }
+        ],
+        "new": "по ал. 1, т. 1",
+        "anchor": "децата",
+        "note": "след",
+        "raw": "В ал. 2 след думата „децата“ се добавя „по ал. 1, т. 1“, а думите „му в регионалния регистър“ се заменят с „на детето в информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 24",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 24, т. 1",
+        "targets": [
+          {
+            "slug": "chl-113/al-2",
+            "label": "чл. 113, ал. 2"
+          }
+        ],
+        "old": "му в регионалния регистър",
+        "new": "на детето в информационната система по чл. 83, ал. 1",
+        "raw": "В ал. 2 след думата „децата“ се добавя „по ал. 1, т. 1“, а думите „му в регионалния регистър“ се заменят с „на детето в информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 24",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 24, т. 4",
+        "targets": [
+          {
+            "slug": "chl-113/al-4",
+            "label": "чл. 113, ал. 4"
+          },
+          {
+            "slug": "chl-113/al-5",
+            "label": "чл. 113, ал. 5"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-113/al-5",
+            "label": "чл. 113, ал. 5"
+          },
+          {
+            "slug": "chl-113/al-6",
+            "label": "чл. 113, ал. 6"
+          }
+        ],
+        "raw": "Досегашните ал. 4 и 5 стават съответно ал. 5 и 6."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-5",
+        "chl-113/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 24",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 24, т. 3",
+        "targets": [
+          {
+            "slug": "chl-113/al-3",
+            "label": "чл. 113, ал. 3"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-113/al-4",
+            "label": "чл. 113, ал. 4"
+          }
+        ],
+        "raw": "Досегашната ал. 3 става ал. 4 и в нея думите „регионалния регистър“ се заменят с „информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 24",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 24, т. 2",
+        "targets": [
+          {
+            "slug": "chl-113/al-3",
+            "label": "чл. 113, ал. 3"
+          }
+        ],
+        "payload": [
+          "„(3) Срокът по ал. 2 не се взема предвид в случаите, когато са налице основания за вписване на дете над 7-годишна възраст, дете с увреждания или при осиновяване на братя и сестри.“"
+        ],
+        "raw": "Създава се нова ал. 3:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 24",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 24, т. 3",
+        "targets": [
+          {
+            "slug": "chl-113/al-4",
+            "label": "чл. 113, ал. 4"
+          }
+        ],
+        "old": "регионалния регистър",
+        "new": "информационната система по чл. 83, ал. 1",
+        "raw": "Досегашната ал. 3 става ал. 4 и в нея думите „регионалния регистър“ се заменят с „информационната система по чл. 83, ал. 1“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-113/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 25",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 25",
+        "targets": [
+          {
+            "slug": "chl-114/al-1",
+            "label": "чл. 114, ал. 1"
+          }
+        ],
+        "old": "Министерството на образованието и науката",
+        "new": "Агенцията за социално подпомагане",
+        "raw": "В чл. 114, ал. 1 думите „Министерството на образованието и науката“ се заменят с „Агенцията за социално подпомагане“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-114/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 26",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 26",
+        "targets": [
+          {
+            "slug": "chl-115/t-3",
+            "label": "чл. 115, т. 3"
+          }
+        ],
+        "new": "по заявленията",
+        "anchor": "правосъдието",
+        "note": "след",
+        "raw": "В чл. 115, т. 3 след думата „правосъдието“ се добавя „по заявленията“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-115/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 27",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 27",
+        "targets": [
+          {
+            "slug": "chl-117/al-1",
+            "label": "чл. 117, ал. 1"
+          }
+        ],
+        "new": "или упълномощено от него лице",
+        "anchor": "правосъдието",
+        "note": "след",
+        "raw": "В чл. 117, ал. 1 след думата „правосъдието“ се добавя „или упълномощено от него лице“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-117/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 28",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 28, т. 1",
+        "targets": [
+          {
+            "slug": "chl-153/al-1",
+            "label": "чл. 153, ал. 1"
+          }
+        ],
+        "new": "както и на непридружени малолетни чужденци, които са на територията на Република България.",
+        "sentence": "първо",
+        "raw": "В ал. 1, изречение първо накрая се поставя запетая и се добавя „както и на непридружени малолетни чужденци, които са на територията на Република България.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-153/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 28",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 28, т. 2",
+        "targets": [
+          {
+            "slug": "chl-153/al-2",
+            "label": "чл. 153, ал. 2"
+          }
+        ],
+        "new": "както и на непридружени непълнолетни чужденци, които са на територията на Република България.",
+        "sentence": "първо",
+        "raw": "В ал. 2, изречение първо накрая се поставя запетая и се добавя „както и на непридружени непълнолетни чужденци, които са на територията на Република България.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-153/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 29",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 29",
+        "targets": [
+          {
+            "slug": "chl-156/al-3",
+            "label": "чл. 156, ал. 3"
+          },
+          {
+            "slug": "chl-156/al-4",
+            "label": "чл. 156, ал. 4"
+          },
+          {
+            "slug": "chl-156/al-5",
+            "label": "чл. 156, ал. 5"
+          }
+        ],
+        "payload": [
+          "„(3) За настойник на непридружен малолетен чужденец може да се назначи и лице измежду роднини, близки или други пълнолетни лица, пребиваващи в страната на законно основание, които са дали писмено съгласие за това и за които е извършена преценка, че ще полагат за него грижа с оглед най-добрия му интерес. В този случай не се назначава настойнически съвет.",
+          "(4) Преценката за най-добрия интерес на непридружения малолетен чужденец се извършва от дирекция „Социално подпомагане“ по настоящия адрес на лицето.",
+          "(5) Настойникът по ал. 3 удостоверява липсата на пречки по чл. 158 с официален документ, а при невъзможност за представяне на такъв, с декларация, за верността на която носи отговорност по чл. 313 от Наказателния кодекс.“"
+        ],
+        "raw": "В чл. 156 се създават ал. 3, 4 и 5:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-156/al-3",
+        "chl-156/al-4",
+        "chl-156/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 30",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 30, т. 4",
+        "targets": [
+          {
+            "slug": "chl-173/al-4",
+            "label": "чл. 173, ал. 4"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-173/al-5",
+            "label": "чл. 173, ал. 5"
+          }
+        ],
+        "raw": "Досегашната ал. 4 става ал. 5 и в нея думите „ал. 2“ се заменят с „ал. 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 30",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 30, т. 4",
+        "targets": [
+          {
+            "slug": "chl-173/al-5",
+            "label": "чл. 173, ал. 5"
+          }
+        ],
+        "old": "ал. 2",
+        "new": "ал. 3",
+        "raw": "Досегашната ал. 4 става ал. 5 и в нея думите „ал. 2“ се заменят с „ал. 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 30",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 30, т. 3",
+        "targets": [
+          {
+            "slug": "chl-173/al-3",
+            "label": "чл. 173, ал. 3"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-173/al-4",
+            "label": "чл. 173, ал. 4"
+          }
+        ],
+        "raw": "Досегашната ал. 3 става ал. 4 и в нея думите „ал. 1 и 2“ се заменят с „ал. 1 – 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 30",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 30, т. 2",
+        "targets": [
+          {
+            "slug": "chl-173/al-2",
+            "label": "чл. 173, ал. 2"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-173/al-3",
+            "label": "чл. 173, ал. 3"
+          }
+        ],
+        "raw": "Досегашната ал. 2 става ал. 3."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 30",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 30, т. 1",
+        "targets": [
+          {
+            "slug": "chl-173/al-2",
+            "label": "чл. 173, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Настойник, съответно попечител, на непридружен малолетен или непълнолетен чужденец, който е настанен по реда на чл. 26 от Закона за закрила на детето в социална или интегрирана здравно-социална услуга за резидентна грижа, е нейният ръководител.“"
+        ],
+        "raw": "Създава се нова ал. 2:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 30",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 30, т. 3",
+        "targets": [
+          {
+            "slug": "chl-173/al-4",
+            "label": "чл. 173, ал. 4"
+          }
+        ],
+        "old": "ал. 1 и 2",
+        "new": "ал. 1 – 3",
+        "raw": "Досегашната ал. 3 става ал. 4 и в нея думите „ал. 1 и 2“ се заменят с „ал. 1 – 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 31",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 31",
+        "targets": [
+          {
+            "slug": "chl-174/al-1",
+            "label": "чл. 174, ал. 1"
+          },
+          {
+            "slug": "chl-174/al-2",
+            "label": "чл. 174, ал. 2"
+          }
+        ],
+        "old": "ал. 2",
+        "new": "ал. 2 и 3",
+        "raw": "В чл. 174, ал. 1 и 2 думите „ал. 2“ се заменят с „ал. 2 и 3“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-174/al-1",
+        "chl-174/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 32",
+      "inForce": "2023-12-22",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 32",
+        "targets": [
+          {
+            "slug": "chl-173a",
+            "label": "чл. 173а"
+          }
+        ],
+        "payload": [
+          "„Права на детето под настойничество или под попечителство",
+          "Чл. 173а. Детето, поставено под настойничество или под попечителство, има правата по чл. 124, ал. 1 и 3.“"
+        ],
+        "raw": "Създава се чл. 173а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-173a"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2023-106",
+      "dv": "бр. 106/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
+      "instruction": "§ 2",
+      "inForce": "2025-01-01",
+      "inForceRule": "от 2025-01-01",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 2",
+        "targets": [
+          {
+            "slug": "chl-47/al-1/t-1",
+            "label": "чл. 47, ал. 1, т. 1"
+          }
+        ],
+        "raw": "В чл. 47, ал. 1 т. 1 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-47/al-1/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zdbrbg-2025-26",
+      "dv": "бр. 26/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
+      "instruction": "§ 34",
+      "inForce": "2025-01-01",
+      "inForceRule": "от 2025-01-01",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 34, т. 1",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-105a",
+            "label": "чл. 105а"
+          }
+        ],
+        "raw": "Член 105а се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-105a",
+        "chl-105a/al-1",
+        "chl-105a/al-2",
+        "chl-105a/al-3",
+        "chl-105a/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zchrb-2025-52",
+      "dv": "бр. 52/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=235575",
+      "instruction": "§ 45",
+      "inForce": "2025-07-01",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 45",
+        "act": "Семейния кодекс",
+        "targets": [
+          {
+            "slug": "chl-127b",
+            "label": "чл. 127б"
+          }
+        ],
+        "payload": [
+          "„Съдебно производство по молба за налагане на забрана за извеждане от страната на дете в риск",
+          "Чл. 127б. (1) Районният съд по настоящия адрес на детето образува дело по молба от родител, настойник или попечител за налагане на забрана за извеждане от страната на дете с обичайно местопребиваване в Република България при риск съгласно чл. 32, параграф 1, буква „в“ от Регламент (ЕС) 2018/1862 на Европейския парламент и на Съвета от 28 ноември 2018 г. за създаването, функционирането и използването на Шенгенската информационна система (ШИС) в областта на полицейското сътрудничество и съдебното сътрудничество по наказателноправни въпроси, за изменение и отмяна на Решение 2007/533/ПВР на Съвета и за отмяна на Регламент (ЕО) № 1986/2006 на Европейския парламент и на Съвета и Решение 2010/261/ЕС на Комисията (ОВ, L 312/56 от 7 декември 2018 г.), наричан по-нататък „Регламент (ЕС) 2018/1862“.",
+          "(2) Незаконно е извеждането на дете, когато е извършено от родител, настойник, попечител или друг роднина на детето в нарушение на правото на ефективно упражняване на родителските права и задължения, възникнали на основание съдебно решение, закон или споразумение.",
+          "(3) С образуване на делото по ал. 1 и когато съдът установи, че е налице риск по чл. 32, параграф 1, буква „в“ от Регламент (ЕС) 2018/1862, районният съд незабавно се произнася с разпореждане, че детето не може да бъде извеждано от страната до постановяване на окончателното съдебно решение. Когато наложи забрана за напускане на страната, съдът незабавно уведомява компетентните органи на Министерството на вътрешните работи за въвеждане на сигнал в Шенгенската информационна система. Разпореждането може да се измени от съда, който го е постановил, при констатирана промяна на обстоятелствата.",
+          "(4) Съдът изслушва другия родител, освен когато не се яви без уважителни причини. Съдът може и по своя инициатива да събира доказателства.",
+          "(5) Съдът постановява решението си в 14-дневен срок от образуване на делото, като може да наложи забрана за напускане на страната за срок до една година.",
+          "(6) Решението по ал. 5 може да се обжалва пред окръжния съд в 7-дневен срок от съобщаването. В едномесечен срок от постъпването на жалбата окръжният съд се произнася с решение, което е окончателно.",
+          "(7) Препис от влязлото в сила съдебно решение се изпраща незабавно на компетентните органи на Министерството на вътрешните работи за въвеждане на сигнал в Шенгенската информационна система.",
+          "(8) Забраната за напускане на страната може да бъде отменена с решение на районния съд по настоящия адрес на детето по молба на родител, настойник или попечител, когато се представят доказателства, че рискът от незаконно извеждане е отпаднал. Съдът разглежда молбата за отмяна по реда на ал. 4 и уведомява компетентните органи съгласно ал. 7“."
+        ],
+        "raw": "В Семейния кодекс (обн., ДВ, бр. 47 от 2009 г.; изм., бр. 74 и 82 от 2009 г., бр. 98 и 100 от 2010 г., бр. 82 от 2012 г., бр. 68 от 2013 г., бр. 74 от 2016 г., бр. 103 от 2017 г., бр. 24 и 101 от 2019 г., бр. 103 от 2020 г., бр. 67 и 106 от 2023 г. и бр. 26 от 2025 г.) чл. 127б се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127b",
+        "chl-127b/al-1",
+        "chl-127b/al-2",
+        "chl-127b/al-3",
+        "chl-127b/al-4",
+        "chl-127b/al-5",
+        "chl-127b/al-6",
+        "chl-127b/al-7",
+        "chl-127b/al-8"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 1",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 1",
+        "targets": [
+          {
+            "slug": "chl-47/al-1/t-1",
+            "label": "чл. 47, ал. 1, т. 1"
+          }
+        ],
+        "payload": [
+          "„1. при нарушаване на чл. 6, ал. 1 – от непълнолетния съпруг, не по-късно от 6 месеца от навършване на пълнолетието, ако няма деца от брака и съпругата не е бременна;“."
+        ],
+        "raw": "В чл. 47, ал. 1 се създава нова т. 1:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-47/al-1/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 2",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "append-words",
+        "unit": "§ 2",
+        "targets": [
+          {
+            "slug": "chl-51/al-1",
+            "label": "чл. 51, ал. 1"
+          }
+        ],
+        "new": "включително при пътуване на децата в чужбина и издаването на лични документи за това",
+        "sentence": "второ",
+        "raw": "В чл. 51, ал. 1, изречение второ накрая се добавя „включително при пътуване на децата в чужбина и издаването на лични документи за това“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-51/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 3",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 3",
+        "targets": [
+          {
+            "slug": "chl-59",
+            "label": "чл. 59"
+          }
+        ],
+        "payload": [
+          "„Упражняване на родителските права и задължения след развода",
+          "Чл. 59. (1) При развод съпрузите по общо съгласие решават въпросите относно отглеждането и възпитанието на ненавършилите пълнолетие деца от брака в техен интерес. Споразумение може да се постигне във всяко положение на делото и за съвместно упражняване на родителските права и задължения, като в този случай родителите договарят конкретни мерки за разпределяне на правата и задълженията между тях. Споразумението може да бъде постигнато, включително със съдействието на медиатор. Съдът утвърждава споразумението по реда на чл. 49, ал. 5.",
+          "(2) Когато не се постигне споразумение по ал. 1, съдът служебно определя местоживеенето на децата, на кого от родителите се предоставя упражняването на родителските права и задължения, режима на лични отношения между децата и родителите, издръжката на децата, възможността за пътуване на детето в чужбина и издаването на лични документи за това, както и мерките относно упражняването на тези права и задължения.",
+          "(3) Когато и двамата родители са заявили желание за предоставяне упражняването на родителските права и това е в най-добрия интерес на детето, съдът може да постанови съвместно упражняване на родителските права и задължения след развода, като определи конкретни мерки за всеки родител. Когато родителите не постигнат съгласие за някои от правата и задълженията си, съдът разрешава разногласията между тях.",
+          "(4) Режимът на лични отношения между родителите и децата включва период или дни, в които родителят може да вижда и взема децата – през училищните ваканции, официалните празници и личните празници на детето и на родителя, както и по друго време, включително неприсъствено чрез телефонни разговори, писма, електронни съобщения и други подходящи средства за комуникация.",
+          "(5) Родителят, при когото детето живее, съдейства на другия родител и своевременно му предоставя информация за всяко дете, уведомява другия родител предварително и представя съответен документ, когато определеният режим не може да се спази поради болест на детето, училищна заетост или друга основателна причина и трябва да бъде променен за определен ден, седмица или друг период от време.",
+          "(6) Съдът решава въпросите по ал. 2 – 4 с оглед най-добрия интерес на детето, след като прецени всички обстоятелства като: възпитателските качества на родителите, полаганите до момента грижи и отношението към децата, желанието на родителите, привързаността на децата към родителите, пола и възрастта на децата, възможността за помощ от трети лица – близки на родителите, социалното обкръжение и материалните възможности.",
+          "(7) Размерът на издръжката трябва да осигури условията на живот на детето, които е имало преди развода, освен ако това би създало особени затруднения на дължащия издръжка родител.",
+          "(8) Съдът изслушва родителите, както и децата при условията на чл. 15 от Закона за закрила на детето, взема становище от дирекция „Социално подпомагане“ и когато е уместно, изслушва и други лица. При данни, че е налице отчуждаващо поведение, съдът изслушва и вещо лице – психолог. При наличие на отчуждаващо поведение или опасност от възникване на такова поведение, съдът определя мерки за преодоляването му, като предписва задължително поведение за родителя, изменя постановените мерки или постановява нови.",
+          "(9) По изключение, когато интересите на детето налагат това, съдът може да постанови то да живее при дядо и баба или в семейство на други роднини или близки, с тяхно съгласие. В случай че това не е възможно, детето се настанява в приемно семейство или социална или интегрирана здравно-социална услуга за резидентна грижа, посочени от дирекция „Социално подпомагане“. Във всички случаи съдът определя подходящ режим на лични отношения между детето и родителите.",
+          "(10) При необходимост съдът определя подходящи защитни мерки за осигуряване на изпълнение на решението по ал. 2 и 9, като:",
+          "1. осъществяване на личните отношения между родителя и детето в присъствието на определено лице, на определено място, включително в защитена среда, осигурена от доставчик на социална услуга по настоящия адрес на детето или по местопребиваването му, под надзор на психолог или социален работник;",
+          "2. поемане на разходите за пътуване на детето, а когато е необходимо – и на лицето, което го придружава.",
+          "(11) В случай че обстоятелствата се изменят, включително при искане за промяна в местоживеенето на детето в друго населено място или в чужбина без съгласието на другия родител, при неспазване на режима за лични отношения, ограничаване на личните контакти на детето с другия родител и неизпълнение на задълженията по ал. 5, съдът по молба на засегнатия родител, по искане на дирекция „Социално подпомагане“ или служебно може да измени режима на лични отношения и при необходимост да определи допълнителни мерки.“"
+        ],
+        "raw": "Член 59 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-59",
+        "chl-59/al-1",
+        "chl-59/al-2",
+        "chl-59/al-3",
+        "chl-59/al-4",
+        "chl-59/al-5",
+        "chl-59/al-6",
+        "chl-59/al-7",
+        "chl-59/al-8",
+        "chl-59/al-9",
+        "chl-59/al-10",
+        "chl-59/al-10/t-1",
+        "chl-59/al-10/t-2",
+        "chl-59/al-11"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 4",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 4",
+        "targets": [
+          {
+            "slug": "chl-126/al-1",
+            "label": "чл. 126, ал. 1"
+          }
+        ],
+        "note": "изречение второ",
+        "sentence": "второ",
+        "raw": "В чл. 126, ал. 1 се създава изречение второ: „За промяна на местоживеене на детето, която води до съществена промяна на центъра на неговия социален и семеен живот, е необходимо съгласие на двамата родители, включително при постановено решение по чл. 59 и 127.“"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-126/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 5",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 5, т. 1",
+        "targets": [
+          {
+            "slug": "chl-127/al-1",
+            "label": "чл. 127, ал. 1"
+          }
+        ],
+        "payload": [
+          "„(1) Родителите може да постигнат съгласие относно местоживеенето на детето, упражняването на родителските права, включително за пътуване на детето в чужбина и издаването на необходимите лични документи за това, за личните отношения с детето и издръжката му. Родителите може да поискат от районния съд по настоящия адрес на детето да утвърди споразумението им. Утвърденото споразумение има сила на изпълнително основание по чл. 404, т. 1 от Гражданския процесуален кодекс.“"
+        ],
+        "raw": "Алинея 1 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 5",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 5, т. 2",
+        "targets": [
+          {
+            "slug": "chl-127/al-2",
+            "label": "чл. 127, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Ако родителите не постигнат споразумение по ал. 1, те може да се обърнат към медиатор, с изключение на случаите на домашно насилие, или да отнесат спора до районния съд по настоящия адрес на детето, който се произнася относно местоживеенето на детето, упражняването на родителските права, личните отношения с детето и издръжката му съгласно чл. 59, 142, 143 и 144.“"
+        ],
+        "raw": "Алинея 2 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 5",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 5, т. 3",
+        "targets": [
+          {
+            "slug": "chl-127/al-4",
+            "label": "чл. 127, ал. 4"
+          }
+        ],
+        "old": "по чл. 59, ал. 8",
+        "new": "по чл. 59, ал. 10",
+        "raw": "В ал. 4 думите „по чл. 59, ал. 8“ се заменят с „по чл. 59, ал. 10“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127/al-4"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 6",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 6",
+        "targets": [
+          {
+            "slug": "chl-127a",
+            "label": "чл. 127а"
+          }
+        ],
+        "payload": [
+          "„Спор при разногласие между родители за пътуване на дете в чужбина",
+          "Чл. 127а. (1) Когато въпросите, свързани с пътуване на дете в чужбина и издаването на лични документи за това, не са уредени съгласно чл. 51, 59 и 127, и родителите не постигнат съгласие, спорът между тях се решава от районния съд по настоящия адрес на детето.",
+          "(2) Производството започва по молба на единия от родителите. Съдът изслушва другия родител, освен ако не се яви без уважителни причини. Съдът може и по своя инициатива да събира доказателства. Съдът може да допусне предварително изпълнение на постановеното решение.",
+          "(3) Алинеи 1 и 2 се прилагат и когато въпросите, свързани с пътуване на дете в чужбина и издаването на лични документи за това, са уредени съгласно чл. 51, 59 и 127, но е налице промяна в обстоятелствата.“"
+        ],
+        "raw": "Член 127а се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-127a",
+        "chl-127a/al-1",
+        "chl-127a/al-2",
+        "chl-127a/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 7",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 7",
+        "targets": [
+          {
+            "slug": "chl-128/al-2",
+            "label": "чл. 128, ал. 2"
+          }
+        ],
+        "old": "чл. 59, ал. 8 и 9",
+        "new": "чл. 59, ал. 10 и 11",
+        "raw": "В чл. 128, ал. 2 думите „чл. 59, ал. 8 и 9“ се заменят с „чл. 59, ал. 10 и 11“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-128/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 8",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 8",
+        "targets": [
+          {
+            "slug": "chl-134/t-2",
+            "label": "чл. 134, т. 2"
+          }
+        ],
+        "old": "чл. 59, ал. 8",
+        "new": "чл. 59, ал. 10",
+        "raw": "В чл. 134, т. 2 думите „чл. 59, ал. 8“ се заменят с „чл. 59, ал. 10“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-134/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 9",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 9",
+        "targets": [
+          {
+            "slug": "chl-138b",
+            "label": "чл. 138б"
+          }
+        ],
+        "payload": [
+          "„Привременни мерки при спор относно родителски права",
+          "Чл. 138б. Съдът, пред който делото за родителски права е висящо, може при всяко положение на делото служебно или по искане на всяка от страните да определя или изменя привременни мерки по този кодекс и съобразно чл. 323 от Гражданския процесуален кодекс, включително при постановеното по-рано решение по чл. 59 и 127. До приключване на делото допуснатите привременни мерки се прилагат вместо постановеното по-рано решение по чл. 59 и 127.“"
+        ],
+        "raw": "В глава девета се създава чл. 138б:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-138b"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-sk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240237",
+      "instruction": "§ 10",
+      "inForce": "2025-12-30",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 10",
+        "targets": [
+          {
+            "slug": "dr/par-2a",
+            "label": "§ 2а от ДР"
+          }
+        ],
+        "payload": [
+          "„§ 2а. „Пътуване на детето“ по смисъла на този кодекс е кратковременно напускане на територията на Република България, което не води до промяна на местоживеенето на детето в друга държава.“"
+        ],
+        "raw": "В допълнителните разпоредби се създава § 2а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "dr/par-2a"
+      ],
+      "warnings": []
+    }
+  ]
+}

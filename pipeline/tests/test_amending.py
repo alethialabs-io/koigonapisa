@@ -190,3 +190,29 @@ def test_stacked_suffix_context_is_a_path():
     ops, _ = classify_text("В ал. 2 след думите „X“ се добавя „Y“.", ctx, unit="x")
     assert labels(ops[0].targets) == ["чл. 143п1, ал. 2"]
     assert ops[0].targets[0][0].sup == 1 and ops[0].note == "след"
+
+
+def test_text_to_the_end_is_deleted_after_the_words():
+    # ДВ бр. 100/2010, § 2 (ЗИД на СК)
+    o = one("В чл. 23, ал. 1 след думите „изцяло с лично имущество“ се поставя точка и текстът "
+            "докрая се заличава.")  # fmt: skip
+    assert (o.kind, o.anchor, o.new, o.note) == ("delete-words", "изцяло с лично имущество",
+                                                 ".", "to end")  # fmt: skip
+    assert labels(o.targets) == ["чл. 23, ал. 1"]
+    # ДВ бр. 88/2023, § 34 (ЗИД на ЗОП): not a bare "се поставя запетая"
+    o = one("В т. 2 след думата „кандидати“ се поставя точка и запетая и текстът до края се "
+            "заличава;")  # fmt: skip
+    assert (o.kind, o.anchor, o.new) == ("delete-words", "кандидати", ";")
+    # ДВ бр. 43/2002, § 71 (ЗИД на ЗДвП): no mark is put
+    o = one("В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;")
+    assert (o.kind, o.anchor, o.new) == ("delete-words", "Гражданска отговорност", None)
+
+
+def test_append_words_named_as_words():
+    # ДВ бр. 106/2023, § 15, т. 3, б. „в“ (ЗИД на СК)
+    ops, _ = classify_text("досегашното изречение второ става изречение четвърто, като в него "
+                           "накрая се добавят думите „на осиновяващия с детето“.",
+                           _Ctx(), unit="x")  # fmt: skip
+    assert [(o.kind, o.new, o.sentence) for o in ops] == [
+        ("append-words", "на осиновяващия с детето", "четвърто")
+    ]

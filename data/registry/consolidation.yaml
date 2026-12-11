@@ -920,3 +920,91 @@ acts:
         Laws missing from parliament.bg's lists would be missed. КС: the only ruling on
         ЗАНН in the court's index (fetched 2026-12-10) after the seed, Решение № 12/2025
         on чл. 79б, ал. 2, rejects the request.
+
+  sk:
+    # Rebuilt from ДВ alone (issue #27): the promulgated text (ДВ бр. 47/2009, in force
+    # 1.10.2009) plus every amending material in the history note of бр. 115/2025.
+    base: {idMat: 22498, idObj: 1544, parliament: null}
+    amendments:
+      # бр. 74/2009
+      - {idMat: 25033, idObj: 1803, parliament: 9770, short: ЗИД на ЗПОО,
+         act: "Закон за изменение и допълнение на Закона за професионалното образование и обучение"}
+      # бр. 82/2009
+      - {idMat: 25652, idObj: 1823, parliament: null, short: ЗИД на ЗБДС,
+         act: "Закон за изменение и допълнение на Закона за българските документи за самоличност"}
+      # бр. 98/2010
+      - {idMat: 41376, idObj: 2402, parliament: 10042, short: ЗИД на ЗЗ,
+         act: "Закон за изменение и допълнение на Закона за здравето"}
+      # бр. 100/2010: two laws amend СК
+      - {idMat: 41709, idObj: 2384, parliament: 10014, short: ЗИД на СК,
+         act: "Закон за изменение и допълнение на Семейния кодекс"}
+      # § 23 creates чл. 127а; found by reading every law of the issue
+      - {idMat: 41671, idObj: 2384, parliament: 9954, short: ЗИД на ГПК,
+         act: "Закон за изменение и допълнение на Гражданския процесуален кодекс"}
+      # бр. 82/2012
+      - {idMat: 69470, idObj: 3079, parliament: 14026, short: ЗИД на ЗА,
+         act: "Закон за изменение на Закона за администрацията"}
+      # бр. 68/2013
+      - {idMat: 77659, idObj: 3612, parliament: 14469, short: ЗИД на ЗМ,
+         act: "Закон за изменение на Закона за младежта"}
+      # бр. 74/2016
+      - {idMat: 107550, idObj: 6121, parliament: 15570, short: ЗИД на ЗЮЛНЦ,
+         act: "Закон за изменение и допълнение на Закона за юридическите лица с нестопанска цел"}
+      # бр. 103/2017
+      - {idMat: 121172, idObj: 7679, parliament: 77824, short: ЗИД на ЗОАРАКВСД,
+         act: "Закон за допълнение на Закона за ограничаване на административното регулиране и административния контрол върху стопанската дейност"}
+      # бр. 24/2019: § 2 of the ПЗР, in force 1.01.2020 (§ 45) …
+      - {idMat: 135546, idObj: 9040, parliament: 156809, short: ЗСУ,
+         act: "Закон за социалните услуги"}
+      # бр. 101/2019: … moved to 1.07.2020 (Параграф единствен of the ЗИ на ЗСУ)
+      - {idMat: 144195, idObj: 9938, parliament: 157267, short: ЗИ на ЗСУ,
+         act: "Закон за изменение на Закона за социалните услуги"}
+      # бр. 103/2020
+      - {idMat: 154109, idObj: 10279, parliament: 163324, short: ЗИД на СК,
+         act: "Закон за изменение и допълнение на Семейния кодекс"}
+      # бр. 67/2023
+      - {idMat: 197941, idObj: 11300, parliament: 164822, short: ЗИД на ЗЧРБ,
+         act: "Закон за изменение и допълнение на Закона за чужденците в Република България"}
+      # бр. 106/2023
+      - {idMat: 201987, idObj: 11404, parliament: 164927, short: ЗИД на СК,
+         act: "Закон за изменение и допълнение на Семейния кодекс"}
+      # бр. 26/2025
+      - {idMat: 233694, idObj: 11945, parliament: 166100, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2025 г."}
+      # бр. 52/2025
+      - {idMat: 235575, idObj: 12025, parliament: 166119, short: ЗИД на ЗЧРБ,
+         act: "Закон за изменение и допълнение на Закона за чужденците в Република България"}
+      # бр. 115/2025
+      - {idMat: 240237, idObj: 12225, parliament: 166330, short: ЗИД на СК,
+         act: "Закон за изменение и допълнение на Семейния кодекс"}
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        History note of СК in ДВ бр. 115/2025 (idMat=240237, ЗИД на СК): "(обн., ДВ, бр. 47
+        от 2009 г.; изм., бр. 74 и 82 от 2009 г., бр. 98 и 100 от 2010 г., бр. 82 от 2012 г.,
+        бр. 68 от 2013 г., бр. 74 от 2016 г., бр. 103 от 2017 г., бр. 24 и 101 от 2019 г.,
+        бр. 103 от 2020 г., бр. 67 и 106 от 2023 г. и бр. 26 и 52 от 2025 г.)" plus бр.
+        115/2025 itself. Every issue but one was resolved by `murtvi discover`, the
+        material page's issue number checked. Every law in every issue of the note was then
+        read for "Семейния кодекс (обн., …": бр. 100/2010 carries a second law that amends
+        СК, the ЗИД на ГПК (§ 23 creates чл. 127а); every other issue has one. бр. 101/2019 has no
+        material that names СК: its only law, the ЗИ на ЗСУ (Параграф единствен), moves
+        the in-force date of the ЗСУ (бр. 24/2019, § 45) from 1.01.2020 to 1.07.2020, and
+        with it § 2 of the ЗСУ's ПЗР, which amends СК (applied as a postponement). The
+        base (бр. 47/2009) is the ДВ material "Семеен кодекс", found in the issue's TOC;
+        the 40th Народно събрание is not in parliament.bg's adopted-laws lists. After бр.
+        115/2025, every law of the 51st and 52nd Народно събрание (parliament.bg, A_ns_id
+        61 and 62, and the current list) published in ДВ up to бр. 109/2026, ratifications
+        excepted (61 laws), was read on parliament.bg: none amends СК (the ЗДБРБГ за 2026
+        г., бр. 69/2026, only refers to чл. 152, ал. 1). Laws missing from parliament.bg's
+        lists would be missed. КС (index fetched 2026-12-10; every решение since 2009 read
+        by its диспозитив or, where the index has none, its page): the only ruling on СК,
+        Решение № 11 от 28.07.2022 по к.д. № 3/2022, rejects the ombudsman's request on § 5
+        ПР of the ЗИД на СК (бр. 103/2020). No unit of СК has been declared
+        unconstitutional. Not applied (the ДВ wording does not fit the text; the units are
+        marked partial): бр. 106/2023, § 8 (чл. 84: a new ал. 3, old ал. 3–5 become ал. 4–6,
+        but the old ал. 6 is neither repealed nor moved, so no slot is free); § 15, т. 3,
+        б. „а“ (чл. 95, ал. 3: „данни“, the text reads "данните"); § 23, т. 2 (чл. 112, ал.
+        3: „министъра на правосъдието“, the text reads "министърът"). The ЗДБРБГ за 2025 г.
+        (§ 34, т. 2) moves deadlines in §§ 33, 36 and 39 of the ПЗР of the ЗИД на СК (бр.
+        106/2023), transitional provisions of that act, not units of СК.

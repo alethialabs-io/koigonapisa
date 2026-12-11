@@ -491,7 +491,8 @@ class ActState:
 
     def _words_once(self, op: AmendOp, change: Change, step: Step) -> None:
         scope = self._scope(op)
-        needle = op.anchor if op.kind == "insert-words" else op.old
+        to_end = op.kind == "delete-words" and op.note == "to end"
+        needle = op.anchor if op.kind == "insert-words" or to_end else op.old
         if op.kind in ("append-words", "prepend-words"):
             self._edge_words(op, change, step, scope)
             return
@@ -500,6 +501,18 @@ class ActState:
             return
         assert needle is not None
         hits = self._occurrences(scope, needle, op)
+        if not hits and needle[:1].islower() and (op.kind in ("insert-words", "replace-words")
+                                                  or to_end):  # fmt: skip
+            # "В ал. 5 след думата „разрешението“ се добавя „по ал. 3“" in "Разрешението се
+            # издава …" (ДВ бр. 106/2023, § 10): the words open a sentence
+            cap = needle[:1].upper() + needle[1:]
+            hits = [(n, i) for n, i in self._occurrences(scope, cap, op)
+                    if _opens_sentence(n.heading or "" if op.heading else n.text, i)]  # fmt: skip
+            if hits:
+                step.warnings.append(f"„{needle}“ read as „{cap}“ (opens a sentence)")
+                needle = cap
+                if op.kind == "replace-words" and op.new:
+                    op = replace(op, old=cap, new=op.new[:1].upper() + op.new[1:])
         if op.kind == "replace-words" and op.new and op.old and op.new.startswith(op.old):
             # "министъра на транспорта" → "министъра на транспорта, информационните …":
             # an occurrence that already reads the new words was changed by name earlier
@@ -565,6 +578,14 @@ class ActState:
         j = i + len(needle)
         if op.kind == "replace-words":
             return text[:i] + (op.new or "") + text[j:]
+        if op.kind == "delete-words" and op.note == "to end":
+            # "след думите „X“ се поставя точка и текстът докрая се заличава": the text ends
+            # after X, with the mark put, or else with the unit's own final mark
+            if text[i - 1 : i] == "„" and text[j : j + 1] == "“":
+                j += 1  # "след думите „Гражданска отговорност“" in "застраховка „Гражданска
+                # отговорност“ или …" (ДВ бр. 43/2002, § 71): the quoted name stays whole
+            own = re.search(r"[.;:,]\s*$", text[j:])
+            return text[:j] + (op.new or (own.group(0).strip() if own else ""))
         if op.kind == "delete-words":
             start = i
             if re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата))", op.raw):
@@ -586,10 +607,26 @@ class ActState:
                 new = f"„{new}“"  # a letter designator, quoted like its neighbours
         if op.note and op.note.startswith("пред"):
             return text[:i] + new + " " + text[i:]
-        sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "
-        if sep == ", " and text[i - 1 : i] == "„" and text[j : j + 1] == "“":
+        comma = _comma_put(op.raw, op.anchor or needle, op.new or "")
+        if comma == "after" and not re.match(r"\s*(?:[,.;:]|$)", text[j:]):
+            # "след думата „категории“ се добавя „М2, М3“ и се поставя запетая" in
+            # "категории N2, N3" (ДВ бр. 64/2025, § 45): the comma follows the added words;
+            # where the text already has one there ("за заеми, независимо …", ДВ бр. 86/2018,
+            # § 3), or the text ends there ("изявления от органите на съдебната власт.", ДВ
+            # бр. 63/2025, § 15), the comma put goes before them
+            new, comma = new + ",", None
+        sep = ", " if comma else " "
+        if (
+            text[i - 1 : i] == "„"
+            and text[j : j + 1] == "“"
+            and (comma or re.match(r"(?:или|и|както|а|но)\s", new))
+        ):
             # "след думите „Електронен подател“ се поставя запетая" in "услугата „Електронен
-            # подател“ при …" (ДВ бр. 29/2020, § 16): the comma follows the quoted name
+            # подател“ при …" (ДВ бр. 29/2020, § 16): the comma follows the quoted name; so
+            # do words that join another member ("след думите „Социално подпомагане“ се
+            # добавя „или …“" in "дирекция „Социално подпомагане“.", ДВ бр. 100/2010, § 4).
+            # Other words continue the name: „Гражданска отговорност на автомобилистите“
+            # (ДВ бр. 103/2005)
             j += 1
         return text[:j] + sep + new + text[j:]
 
@@ -647,6 +684,16 @@ class ActState:
             and _NUMBER_RE.fullmatch(bare)
         ):
             # "след думите „ал. 3“ се добавя „или 4“" (ДВ бр. 86/2018, чл. 179 ЗОП)
+            n.enactment = self._enact()
+            return
+        if (
+            op.kind == "append-words"
+            and bare != new
+            and _NUMBER_RE.fullmatch(bare)
+            and re.search(_DESIGNATOR + r"\s*\d+[а-я]?\s*" + re.escape(new) + r"(?!\d)", n.text)
+        ):
+            # "В чл. 100, ал. 2, т. 3 накрая се добавя „и 3“" in "в случая по чл. 93, ал. 2."
+            # (ДВ бр. 100/2010, § 13, with a new ал. 3 of чл. 93 in § 9)
             n.enactment = self._enact()
             return
         if _CITES_RE.search(new) or (
@@ -1045,6 +1092,36 @@ _HANDLERS = {
     "renumber": ActState._renumber,
     "repeal": ActState._repeal,
 }
+
+
+def _opens_sentence(text: str, i: int) -> bool:
+    """Index ``i`` starts the text or a sentence of it."""
+    return not text[:i].strip() or re.search(r"[.!?]“?\s+$", text[:i]) is not None
+
+
+def _comma_put(raw: str, anchor: str, new: str) -> Literal["before", "after"] | None:
+    """Where a comma is put with the words added after these: "след думите „X“ се поставя
+    запетая и се добавя „Y“" (before Y), "след думите „X“ се добавя „Y“ и се поставя
+    запетая" (after Y). Only this op's clause counts: in "след
+    думите „приемно семейство“ се поставя запетая, …, а след думите „Социално подпомагане“
+    се добавя „…“" (ДВ бр. 100/2010, § 4, т. 2) the second words follow without one. When
+    the clause is not found as written, the anchor alone decides, then the instruction."""
+    clause = (
+        re.escape(anchor) + r"[“\s]*(?P<a>се\s+поставя\s+запетая,?\s+(?:и\s+)?)?(?:се\s+)?"
+        r"добавя(?:т)?\s+(?:се\s+)?(?:думите\s+|думата\s+)?„"
+        + re.escape(new[:40])
+        + r"[^„“]*(?:„[^„“]*“[^„“]*)*“(?P<b>\s+и\s+се\s+поставя\s+запетая)?"
+    )
+    hits = list(re.finditer(clause, raw))
+    if hits:
+        if any(m.group("a") for m in hits):
+            return "before"
+        return "after" if any(m.group("b") for m in hits) else None
+    put = r"[“\s]*се\s+поставя\s+запетая"
+    ends = [m.end() for m in re.finditer(re.escape(anchor), raw)]
+    if not ends:
+        return "before" if re.search(r"поставя\s+запетая", raw) else None
+    return "before" if any(re.match(put, raw[e:]) for e in ends) else None
 
 
 def _blocked(state: ActState, op: AmendOp) -> bool:

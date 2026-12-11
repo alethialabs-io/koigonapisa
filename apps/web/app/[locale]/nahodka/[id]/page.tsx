@@ -11,6 +11,7 @@ import { FindingPanel } from "@/components/inspector";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
+import { prerenderedFindings } from "@/lib/render-budget";
 import { findReference, getAct, getAllFindings, getFinding, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import { findingMarkdown, findingUrl } from "@/lib/markdown";
@@ -19,10 +20,11 @@ import { TIER_LABEL, type Lang } from "@/lib/trust";
 import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
-  return getAllFindings().map((f) => ({ id: f.id }));
+  return prerenderedFindings(getAllFindings()).map((f) => ({ id: f.id }));
 }
 
-export const dynamicParams = false;
+// Findings past the prerender budget render on first request (lib/render-budget.ts).
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;

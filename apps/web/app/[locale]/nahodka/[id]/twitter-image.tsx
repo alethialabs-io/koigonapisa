@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { prerenderedFindings } from "@/lib/render-budget";
 import { getAllFindings } from "@/lib/data";
 import { findingCard } from "@/lib/og-card";
 
@@ -9,7 +10,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return getAllFindings().map((f) => ({ id: f.id }));
+  return prerenderedFindings(getAllFindings()).map((f) => ({ id: f.id }));
 }
 
 /** The finding's Legal Bug Card (see lib/og-card.tsx). */

@@ -478,6 +478,13 @@ def split_by_clauses(
         # the rest of the § is in force on the § date, as if those clauses were not there
         rest = resolve_in_force(promulgated, others, loc.instruction.path)
         if loc.op.kind == "insert" and loc.op.payload:
+            # "§ 43 относно чл. 157а, ал. 4 … от 1 април 2021 г." on a new чл. 157а in force
+            # from 1 юли 2021 г. (ЗИД на ЗДДС, ДВ бр. 104/2020, § 125): a paragraph cannot
+            # stand before the article the op creates; it comes with it
+            created = {path_slug(t) for t in loc.op.targets if t[-1].t == "art"}
+            spec = [(u, d) for u, d in spec
+                    if not (len(u) > 1 and path_slug(u[:1]) in created and u[0].t == "art"
+                            and _named_date(u[:1], spec, rest) > d[0])]  # fmt: skip
             pieces = _split_insert(loc, spec)
             out += [x if x.in_force else replace(x, in_force=_frame_date(x, spec) or rest)
                     for x in pieces]  # fmt: skip
@@ -486,6 +493,11 @@ def split_by_clauses(
         hit = [d for u, d in spec for t in loc.op.targets if u == t[: len(u)]]
         out.append(replace(loc, in_force=hit[-1] if hit else rest))
     return out
+
+
+def _named_date(art: Path, spec: list[tuple[Path, tuple[str, str]]], rest: tuple[str, str]) -> str:
+    """The day an article an op creates stands from: its own clause's, else the § date."""
+    return next((d[0] for u, d in spec if u == art), rest[0])
 
 
 def _frame_date(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> tuple[str, str] | None:
@@ -624,6 +636,8 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
     t0 = loc.op.targets[0] if loc.op.targets else ()
     art: Path | None = t0[:1] if len(t0) >= 2 and t0[0].t == "art" else None
     taken: str | None = None  # the paragraph taken out, whose points follow it
+    whole = False  # an article the op creates, taken out whole from its heading line
+    left: list[Path] = []  # paragraphs left in the frame
     for line in loc.op.payload:
         head = _ART_LINE_RE.match(line)
         para: Segment | None = None
@@ -638,7 +652,12 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
             taken = None
         elif art is not None and not re.match(r"„?\d+\.|„?[а-я]\)", line):
             art, taken = None, None  # a heading closes the article
-        if art is not None and path_slug(art) in dates:
+        if head is not None:
+            whole = path_slug(art) in dates if art is not None else False
+        # "§ 20 относно чл. 151 … с изключение на … чл. 151, ал. 5, 6, 7 и 9" (ДВ бр. 54/2010,
+        # § 38) on "Създават се ал. 5 – 9": a date for the article is not one for the
+        # paragraphs an op adds to it
+        if art is not None and whole:
             k = path_slug(art)
             later.setdefault(k, (art, dates[k], []))[2].append(line)
             continue
@@ -655,6 +674,8 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
         if taken is not None and para is None:
             later[taken][2].append(line)  # a point of the paragraph taken out
             continue
+        if art is not None and para is not None:
+            left.append((*art, para))
         rest.append(line)
     if not later:
         return [loc]
@@ -666,6 +687,10 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
         t for t in loc.op.targets
         if path_slug(t) not in gone and (len(t) != 1 or t[-1].t != "art" or path_slug(t) in kept)
     ]  # fmt: skip
+    if any(len(t) > 1 and t[-1].t == "para" for t in loc.op.targets):
+        # "Създават се ал. 3а – 3ж" with ал. 3а, 3б, 3г and 3ж dated (ДВ бр. 105/2018, § 14,
+        # т. 2; ЗДвП чл. 179): the range's ends are gone, ал. 3в, 3д and 3е stay
+        targets = [t for t in left if path_slug(t) not in gone]
     out = [replace(loc, op=replace(loc.op, payload=rest, targets=targets))] if targets else []
     for target, date, lines in later.values():
         out.append(replace(loc, op=replace(loc.op, payload=lines, targets=[target]), in_force=date))

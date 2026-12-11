@@ -1263,3 +1263,26 @@ def test_in_force_clause_on_a_point_about_articles_then_more_points() -> None:
         "chl-10a": "2024-05-03",
         "chl-10b": "2023-08-05",
     }
+
+
+def test_a_paragraph_dated_before_its_new_article_comes_with_it() -> None:
+    """ЗИД на ЗДДС (ДВ бр. 104/2020), § 43 creates раздел IIIа with чл. 157а and 157б (from
+    1 юли 2021 г.); § 125, т. 2: "§ 43 относно чл. 157а, ал. 4 … от 1 април 2021 г.": a
+    paragraph cannot stand before the article the op creates, so ал. 4 comes with it."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.export.build import split_by_clauses
+
+    lines = ["ЗАКОН", "за изменение и допълнение на Закона за проба",
+             "§ 43. В глава осемнадесета се създава раздел IIIа с чл. 157а и 157б:",
+             "„Раздел IIIа", "Специален режим", "Чл. 157а. (1) Първа.", "(2) Втора.",
+             "(3) Трета.", "(4) Четвърта.", "(5) Пета.", "Чл. 157б. Шести.“",
+             "Заключителни разпоредби",
+             "§ 125. Законът влиза в сила от 1 юли 2021 г., с изключение на:",
+             "1. параграф 43 относно чл. 157а, ал. 4, които влизат в сила от 1 април "
+             "2021 г."]  # fmt: skip
+    located, clauses = ops_for_act(split_instructions(lines), own=True, target_title="Закон за "
+                                   "проба", target_genitive="Закона за проба")  # fmt: skip
+    got = split_by_clauses(located, [c.op for c in clauses], "2020-12-08")
+    assert len(got) == 1 and got[0].in_force is not None
+    assert got[0].in_force[0] == "2021-07-01"
+    assert "(4) Четвърта." in got[0].op.payload

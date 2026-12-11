@@ -369,3 +369,36 @@ def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:
         ("2023-06-20", "2023-07-01", "pending"),
         ("2023-07-01", None, "voided"),
     ]
+
+
+def _live_on(c, slug: str, day: str) -> bool:  # type: ignore[no-untyped-def]
+    return any(
+        v.start <= day and (v.stop is None or day < v.stop) and v.status == "live"
+        for v in c.history.versions.get(slug, [])
+    )
+
+
+def test_paragraphs_a_clause_leaves_out_of_a_range_stay(registry: Registry) -> None:
+    # ДВ бр. 105/2018 (ЗДвП), § 14, т. 2: "Създават се ал. 3а – 3ж" and § 21, т. 2: "§ 14,
+    # т. 2 относно чл. 179, ал. 3а, 3б, 3г и 3ж, които влизат в сила от 16 август 2019 г.":
+    # ал. 3в, 3д and 3е are created on the § date
+    t = "Закон за изменение и допълнение на Закона за примерните препратки"
+    zid = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се създават ал. 3а – 3г:",
+        "„(3а) А.", "(3б) Б.", "(3в) В.", "(3г) Г.“",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 2. Законът влиза в сила от 1 юли 2023 г., с изключение на:",
+        "1. параграф 1 относно чл. 1, ал. 3а и 3г, които влизат в сила от 1 януари 2024 г.",
+        ZID[-1],
+    ]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), BASE),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", t), zid)],
+    )  # fmt: skip
+    assert _live_on(c, "chl-1/al-3v", "2023-07-01")
+    assert _live_on(c, "chl-1/al-3b", "2023-07-01")
+    assert not _live_on(c, "chl-1/al-3a", "2023-07-01")
+    for s in ("chl-1/al-3a", "chl-1/al-3b", "chl-1/al-3v", "chl-1/al-3g"):
+        assert _live_on(c, s, "2025-01-01"), s

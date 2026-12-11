@@ -714,7 +714,8 @@ def _punctuation_as_words(text: str) -> str:
 
 _ABOUT_AT_RE = regex.compile(r"\s+относно\s+(?=чл\.|член)")
 _ABOUT_END_RE = regex.compile(
-    r"(?:,\s*(?:и\s+)?|\s+и\s+)(?:§|параграф)|,\s*(?:който|която|което|които)\s|$"
+    r"(?:,\s*(?:и\s+)?|\s+и\s+)(?:§|параграф)|,\s*(?:който|която|което|които)\s"
+    r"|\s+влиза(?:т)?\s+в\s+сила|,\s*с\s+изключение|$"
 )
 _ABOUT_END_POINT_RE = regex.compile(r"(?:,\s*(?:и\s+)?|\s+и\s+)(?=т\.\s*\d)")
 

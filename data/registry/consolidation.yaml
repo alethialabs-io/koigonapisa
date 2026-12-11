@@ -974,6 +974,8 @@ acts:
       # бр. 52/2025
       - {idMat: 235575, idObj: 12025, parliament: 166119, short: ЗИД на ЗЧРБ,
          act: "Закон за изменение и допълнение на Закона за чужденците в Република България"}
+      # ДВ idObj 12225 (date unknown): added by the ДВ watcher on 2026-12-11; check before merging
+      - {idMat: 240237, idObj: 12225, parliament: null, short: "ЗИД на СК", act: "Закон за изменение и допълнение на Семейния кодекс"}
     complete:
       through: "2026-12-11"
       evidence: >-

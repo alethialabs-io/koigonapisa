@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatDate } from "@/lib/format";
+import { egoGraph, searchNodes } from "@/lib/labyrinth-view";
 import { findingActiveAt, inSpan, type RefState } from "@/lib/legal/timeline";
 import type { Lang } from "@/lib/trust";
 import { DayLink, useDay } from "./day";
@@ -17,11 +18,12 @@ import { StateMark } from "./marks";
 type FindingLite = Pick<Finding, "id" | "kind" | "tier" | "brokenSince" | "tgt">;
 
 export interface LabyrinthProps {
+  /** The neighbourhood of the findings (lib/labyrinth-view.ts), not the whole corpus graph. */
   graph: GraphData;
   findings: FindingLite[];
   targets: Record<string, Pick<Unit, "versions">>;
-  /** node id → page path (act/slug) */
-  hrefs: Record<string, string>;
+  /** Acts with pages: a node links to /akt/{node id} when its act is one of them. */
+  acts: string[];
   lang: Lang;
 }
 
@@ -33,7 +35,7 @@ interface EdgeView {
 }
 
 /** Edges live on `day`, each with its state recomputed for that day. */
-export function edgesAt(props: Pick<LabyrinthProps, "graph" | "findings" | "targets">, day: string): EdgeView[] {
+export function edgesAt(props: { graph: GraphData; findings: FindingLite[]; targets: LabyrinthProps["targets"] }, day: string): EdgeView[] {
   const byId = new Map(props.findings.map((f) => [f.id, f]));
   return props.graph.edges
     .filter((e) => !e.live || inSpan(e.live, day))
@@ -46,9 +48,6 @@ export function edgesAt(props: Pick<LabyrinthProps, "graph" | "findings" | "targ
 }
 
 /** Breadth-first reach from `start` over `edges`: node → depth. */
-/** Fully transparent, as sigma parses it. */
-const CLEAR = "#00000000";
-
 export function reachFrom(start: string, edges: Pick<EdgeView, "source" | "target">[]): Map<string, number> {
   const adj = new Map<string, string[]>();
   for (const e of edges) adj.set(e.source, [...(adj.get(e.source) ?? []), e.target]);
@@ -66,11 +65,25 @@ export function reachFrom(start: string, edges: Pick<EdgeView, "source" | "targe
   return depth;
 }
 
+/** Fully transparent, as sigma parses it. */
+const CLEAR = "#00000000";
+const MAX_NODES = 200;
+const TABLE_PAGE = 50;
+
 function palette(dark: boolean) {
   return dark
     ? { ink: RAMP.gray50, mid: RAMP.gray400, faint: RAMP.gray700, bg: RAMP.gray1050 }
     : { ink: RAMP.gray950, mid: RAMP.gray600, faint: RAMP.gray300, bg: RAMP.gray50 };
 }
+
+type SigmaLike = { kill(): void; refresh(): void; on(ev: string, cb: (p: { node: string }) => void): void };
+type GraphLike = {
+  hasNode(id: string): boolean;
+  forEachEdge(cb: (key: string, attrs: Record<string, unknown>, source: string, target: string) => void): void;
+  forEachNode(cb: (id: string, attrs: Record<string, unknown>) => void): void;
+  mergeEdgeAttributes(key: string, attrs: Record<string, unknown>): void;
+  mergeNodeAttributes(id: string, attrs: Record<string, unknown>): void;
+};
 
 export function Labyrinth(props: LabyrinthProps) {
   const { day } = useDay();
@@ -78,17 +91,52 @@ export function Labyrinth(props: LabyrinthProps) {
   const ts = useTranslations("status");
   const { resolvedTheme } = useTheme();
   const container = useRef<HTMLDivElement>(null);
+  const sigma = useRef<{ renderer: SigmaLike; graph: GraphLike } | null>(null);
   const [focus, setFocus] = useState<string>("");
+  const [full, setFull] = useState<GraphData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [query, setQuery] = useState("");
   const [webgl, setWebgl] = useState(true);
-  const edges = useMemo(() => edgesAt(props, day), [props, day]);
-  const reach = useMemo(() => (focus ? reachFrom(focus, edges) : null), [focus, edges]);
-  const labels = useMemo(() => new Map(props.graph.nodes.map((n) => [n.id, n.label])), [props.graph.nodes]);
+  const [onlyFindings, setOnlyFindings] = useState(true);
+  const [tableAll, setTableAll] = useState(false);
+  const acts = useMemo(() => new Set(props.acts), [props.acts]);
 
+  // The graph on screen: the findings' neighbourhood, or the focused provision's reach.
+  const view = useMemo<GraphData>(() => {
+    if (!focus) return props.graph;
+    const source = full ?? props.graph;
+    return egoGraph(source, focus, (e) => !e.live || inSpan(e.live, day), 3, MAX_NODES);
+    // `day` is deliberately left out: the reach is taken on the day of focusing, and moving the
+    // scrubber restyles that view instead of rebuilding it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus, full, props.graph]);
+  const edges = useMemo(() => edgesAt({ graph: view, findings: props.findings, targets: props.targets }, day), [view, props.findings, props.targets, day]);
+  const reach = useMemo(() => (focus ? reachFrom(focus, edges) : null), [focus, edges]);
+  const labels = useMemo(() => new Map(view.nodes.map((n) => [n.id, n.label])), [view.nodes]);
+  const matches = useMemo(() => searchNodes(full ?? props.graph, query), [full, props.graph, query]);
+
+  async function loadFull() {
+    if (full || loading) return;
+    setLoading(true);
+    try {
+      const res = await fetch("/api/v1/graph.json");
+      if (res.ok) setFull((await res.json()) as GraphData);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function pick(value: string) {
+    setQuery(value);
+    const hit = (full ?? props.graph).nodes.find((n) => n.label === value);
+    if (hit) setFocus(hit.id);
+  }
+
+  // Build and lay out once per view (a few hundred nodes at most).
   useEffect(() => {
     const el = container.current;
     if (!el) return;
     let killed = false;
-    let renderer: { kill(): void } | undefined;
     (async () => {
       const [{ default: Graph }, { default: Sigma, DEFAULT_STYLES }, rendering, fa2] = await Promise.all([
         import("graphology"),
@@ -99,42 +147,30 @@ export function Labyrinth(props: LabyrinthProps) {
       if (killed) return;
       const c = palette(resolvedTheme === "dark");
       const g = new Graph({ type: "directed", multi: true });
-      const acts = [...new Set(props.graph.nodes.map((n) => n.act))];
-      props.graph.nodes.forEach((n, i) => {
-        const sector = (acts.indexOf(n.act) / acts.length) * Math.PI * 2;
+      const actList = [...new Set(view.nodes.map((n) => n.act))];
+      view.nodes.forEach((n, i) => {
+        const sector = (actList.indexOf(n.act) / Math.max(actList.length, 1)) * Math.PI * 2;
         const angle = sector + (i % 7) * 0.25;
         const r = 1 + (i % 3) * 0.4;
-        const d = reach?.get(n.id);
-        const dim = reach !== null && d === undefined;
         g.addNode(n.id, {
           x: Math.cos(angle) * r,
           y: Math.sin(angle) * r,
-          size: 4 + Math.sqrt(n.inDegree ?? 0) * 2.5 + (n.id === focus ? 3 : 0),
-          label: d !== undefined && d > 0 ? `${n.label} · ${d}` : n.label,
-          color: dim ? c.faint : n.id === focus ? c.ink : c.mid,
+          size: 3 + Math.sqrt(n.inDegree ?? 0) * 1.5,
+          label: n.label,
+          color: c.mid,
         });
       });
-      for (const e of edges) {
+      for (const e of view.edges) {
         if (!g.hasNode(e.source) || !g.hasNode(e.target)) continue;
-        const dim = reach !== null && !(reach.has(e.source) && reach.has(e.target));
-        g.addDirectedEdge(e.source, e.target, {
-          color: dim ? c.faint : e.state === "ok" ? c.mid : c.ink,
-          // Solid edges draw on the plain layer; dashed/dotted ones leave it transparent so their gaps stay open.
-          plainColor: e.state === "ok" ? (dim ? c.faint : c.mid) : CLEAR,
-          dashColor: e.state === "ok" ? CLEAR : dim ? c.faint : c.ink,
-          size: e.state === "ok" ? 1.2 : 2,
-          dashSize: e.state === "defect" ? 6 : e.state === "signal" ? 1.5 : 1,
-          gapSize: e.state === "defect" ? 4 : e.state === "signal" ? 3.5 : 0,
-        });
+        g.addDirectedEdge(e.source, e.target, { color: c.mid, plainColor: c.mid, dashColor: CLEAR, size: 1.2, dashSize: 1, gapSize: 0 });
       }
-      fa2.default.assign(g, { iterations: 120, settings: { ...fa2.default.inferSettings(g), gravity: 1.5, slowDown: 4 } });
+      fa2.default.assign(g, { iterations: 80, settings: { ...fa2.default.inferSettings(g), gravity: 1.5, slowDown: 4, barnesHutOptimize: g.order > 300 } });
       try {
-        renderer = new Sigma(g, el, {
+        const renderer = new Sigma(g, el, {
           primitives: {
             edges: {
               paths: [rendering.pathLine(), rendering.pathLoop()],
               extremities: [rendering.extremityArrow()],
-              // Per-edge attributes reach a layer only when declared here.
               variables: {
                 plainColor: { type: "color", default: CLEAR },
                 dashColor: { type: "color", default: CLEAR },
@@ -154,75 +190,124 @@ export function Labyrinth(props: LabyrinthProps) {
             },
           },
           styles: {
-            // A `nodes` block replaces sigma's defaults wholesale, so extend them.
-            nodes: { ...DEFAULT_STYLES.nodes, labelColor: c.ink, labelFont: "Geist, system-ui, sans-serif", labelSize: 12, labelVisibility: "visible" },
+            nodes: { ...DEFAULT_STYLES.nodes, labelColor: c.ink, labelFont: "Geist, system-ui, sans-serif", labelSize: 12 },
           },
-          settings: { labelRenderedSizeThreshold: 0, itemSizesReference: "screen", autoRescale: true, stagePadding: 40, gestureTarget: "page" },
-        } as never);
-        (renderer as unknown as { on: (ev: string, cb: (p: { node: string }) => void) => void }).on("clickNode", ({ node }) => setFocus((f) => (f === node ? "" : node)));
+          // Labels only where there is room for them (sigma's own collision grid), not all at once.
+          settings: { labelRenderedSizeThreshold: 6, labelDensity: 0.4, itemSizesReference: "screen", autoRescale: true, stagePadding: 40, gestureTarget: "page" },
+        } as never) as unknown as SigmaLike;
+        renderer.on("clickNode", ({ node }) => setFocus((f) => (f === node ? "" : node)));
+        sigma.current = { renderer, graph: g as unknown as GraphLike };
+        setWebgl(true);
       } catch {
         setWebgl(false);
       }
     })();
     return () => {
       killed = true;
-      renderer?.kill();
+      sigma.current?.renderer.kill();
+      sigma.current = null;
     };
-  }, [props.graph.nodes, edges, reach, focus, resolvedTheme]);
+  }, [view, resolvedTheme]);
 
-  const rings = reach ? [...reach.entries()].sort((a, b) => a[1] - b[1]) : [];
+  // Day and focus only restyle what is already drawn.
+  useEffect(() => {
+    const s = sigma.current;
+    if (!s) return;
+    const c = palette(resolvedTheme === "dark");
+    const state = new Map<string, EdgeView>();
+    for (const e of edges) state.set(`${e.source}\u0000${e.target}`, e);
+    s.graph.forEachEdge((key, _a, source, target) => {
+      const e = state.get(`${source}\u0000${target}`);
+      const dim = !e || (reach !== null && !(reach.has(source) && reach.has(target)));
+      const st = e?.state ?? "ok";
+      s.graph.mergeEdgeAttributes(key, {
+        hidden: !e,
+        plainColor: st === "ok" ? (dim ? c.faint : c.mid) : CLEAR,
+        dashColor: st === "ok" ? CLEAR : dim ? c.faint : c.ink,
+        size: st === "ok" ? 1.2 : 2,
+        dashSize: st === "defect" ? 6 : st === "signal" ? 1.5 : 1,
+        gapSize: st === "defect" ? 4 : st === "signal" ? 3.5 : 0,
+      });
+    });
+    s.graph.forEachNode((id) => {
+      const d = reach?.get(id);
+      const dim = reach !== null && d === undefined;
+      s.graph.mergeNodeAttributes(id, {
+        color: dim ? c.faint : id === focus ? c.ink : c.mid,
+        forceLabel: id === focus,
+        zIndex: id === focus ? 2 : 0,
+      });
+    });
+    s.renderer.refresh();
+  }, [edges, reach, focus, resolvedTheme, view]);
+
+  const rows = edges.filter((e) => (!onlyFindings || e.state !== "ok") && (!reach || (reach.has(e.source) && reach.has(e.target))));
+  const visible = tableAll ? rows : rows.slice(0, TABLE_PAGE);
+  const href = (id: string) => (acts.has(id.split("/")[0]!) ? `/akt/${id}` : null);
+  const node = (id: string) => {
+    const h = href(id);
+    const l = labels.get(id) ?? id;
+    return h ? <DayLink href={h} className="hover:underline">{l}</DayLink> : l;
+  };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1 text-[13px]">
-          <span className="vx-eyebrow">{t("focus")}</span>
-          <select
-            value={focus}
-            onChange={(e) => setFocus(e.target.value)}
+          <span className="vx-eyebrow">{t("search")}</span>
+          <input
+            type="search"
+            list="labyrinth-nodes"
+            value={query}
+            onFocus={loadFull}
+            onChange={(e) => pick(e.target.value)}
+            placeholder={t("searchPlaceholder")}
             aria-label={t("focusLabel")}
-            className="h-9 min-w-64 rounded-sm border border-input bg-input-fill px-2 text-[13px]"
-          >
-            <option value="">{t("focusNone")}</option>
-            {props.graph.nodes.map((n) => (
-              <option key={n.id} value={n.id}>
-                {n.label}
-              </option>
+            className="h-9 w-80 rounded-sm border border-input bg-input-fill px-2 text-[13px]"
+          />
+          <datalist id="labyrinth-nodes">
+            {matches.map((m) => (
+              <option key={m.id} value={m.label} />
             ))}
-          </select>
+          </datalist>
         </label>
-        {reach ? <p className="font-mono text-[12px] text-text-secondary">{t("reach", { count: reach.size - 1 })}</p> : null}
+        {focus ? (
+          <button type="button" onClick={() => { setFocus(""); setQuery(""); }} className="mc-link h-9 text-[13px]">
+            {t("back")}
+          </button>
+        ) : null}
         <div className="ml-auto flex flex-wrap gap-4">
           <StateMark state="ok" label={ts("ok")} />
           <StateMark state="defect" label={ts("defect")} />
           <StateMark state="signal" label={ts("signal")} />
         </div>
       </div>
+      <p className="font-mono text-[12px] text-text-secondary" aria-live="polite">
+        {loading
+          ? t("searchLoading")
+          : focus
+            ? `${t("focused", { label: labels.get(focus) ?? focus, nodes: view.nodes.length })}${view.nodes.length >= MAX_NODES ? ` ${t("capped", { max: MAX_NODES })}` : ""}`
+            : t("overview", { nodes: view.nodes.length, edges: edges.length })}
+      </p>
 
       <div
         ref={container}
         role="img"
         aria-label={t("canvasLabel")}
-        className="mc-panel h-[520px] w-full overflow-hidden"
+        className="mc-panel h-[560px] w-full overflow-hidden"
         style={{ background: "var(--surface)" }}
       >
         {!webgl ? <p className="p-6 text-[13px] text-text-secondary">{t("noWebgl")}</p> : null}
       </div>
 
-      {rings.length > 1 ? (
-        <ol className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[12px] text-text-secondary">
-          {rings.map(([id, d]) => (
-            <li key={id}>
-              {d} · {labels.get(id)}
-            </li>
-          ))}
-        </ol>
-      ) : null}
-
       <section aria-labelledby="graph-table">
-        <h2 id="graph-table" className="text-xl tracking-tight">
-          {t("table")}
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="graph-table" className="text-xl tracking-tight">{t("table")}</h2>
+          <label className="flex items-center gap-2 text-[13px] text-text-secondary">
+            <input type="checkbox" checked={onlyFindings} onChange={(e) => setOnlyFindings(e.target.checked)} />
+            {t("onlyFindings")}
+          </label>
+        </div>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[640px] text-[14px]">
             <caption className="sr-only">
@@ -230,34 +315,33 @@ export function Labyrinth(props: LabyrinthProps) {
             </caption>
             <thead>
               <tr className="border-b border-border text-left">
-                <th scope="col" className="vx-eyebrow py-2 font-medium">{t("from")}</th>
-                <th scope="col" className="vx-eyebrow py-2 font-medium">{t("to")}</th>
-                <th scope="col" className="vx-eyebrow py-2 font-medium">{t("status")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pr-3 font-medium">{t("from")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pr-3 font-medium">{t("to")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pr-3 font-medium">{t("status")}</th>
                 <th scope="col" className="vx-eyebrow py-2 font-medium">{t("finding")}</th>
               </tr>
             </thead>
             <tbody>
-              {edges
-                .filter((e) => !reach || (reach.has(e.source) && reach.has(e.target)))
-                .map((e, i) => (
-                  <tr key={`${e.source}-${e.target}-${i}`} className="border-b border-border-faint">
-                    <td className="py-2">
-                      {props.hrefs[e.source] ? <DayLink href={props.hrefs[e.source]!} className="hover:underline">{labels.get(e.source)}</DayLink> : labels.get(e.source)}
-                    </td>
-                    <td className="py-2">
-                      {props.hrefs[e.target] ? <DayLink href={props.hrefs[e.target]!} className="hover:underline">{labels.get(e.target)}</DayLink> : labels.get(e.target)}
-                    </td>
-                    <td className="py-2">
-                      <StateMark state={e.state} label={ts(e.state)} />
-                    </td>
-                    <td className="py-2 font-mono text-[12px]">
-                      {e.finding ? <DayLink href={`/nahodka/${e.finding}`} className="mc-link">{e.finding}</DayLink> : "–"}
-                    </td>
-                  </tr>
-                ))}
+              {visible.map((e, i) => (
+                <tr key={`${e.source}-${e.target}-${i}`} className="border-b border-border-faint">
+                  <td className="py-2 pr-3">{node(e.source)}</td>
+                  <td className="py-2 pr-3">{node(e.target)}</td>
+                  <td className="py-2 pr-3">
+                    <StateMark state={e.state} label={ts(e.state)} />
+                  </td>
+                  <td className="py-2 font-mono text-[12px]">
+                    {e.finding ? <DayLink href={`/nahodka/${e.finding}`} className="mc-link">{e.finding}</DayLink> : "–"}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
+        {!tableAll && rows.length > TABLE_PAGE ? (
+          <button type="button" onClick={() => setTableAll(true)} className="mc-link mt-3 text-[13px]">
+            {t("showAll", { n: rows.length })}
+          </button>
+        ) : null}
       </section>
     </div>
   );

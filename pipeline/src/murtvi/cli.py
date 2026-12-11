@@ -8,7 +8,9 @@ Every ``fetch`` goes through the manifest: a URL already fetched is served from
 
 from __future__ import annotations
 
+import datetime as dt
 import json
+import os
 import re
 import sys
 from dataclasses import asdict
@@ -43,6 +45,9 @@ Refresh = Annotated[bool, typer.Option("--refresh", help="Fetch again even if in
 
 
 def _fetcher(refresh: bool = False, refetch_missing: bool = False) -> Fetcher:
+    # MURTVI_REFETCH_MISSING=1 on CI runners: the manifests are committed, data/raw is not
+    # (or only partly, from the Actions cache).
+    refetch_missing = refetch_missing or os.environ.get("MURTVI_REFETCH_MISSING") == "1"
     return Fetcher(
         RawStore(config.raw_dir()),
         config.manifests_dir(),
@@ -300,6 +305,10 @@ def watch_cmd(
     out: Annotated[Path | None, typer.Option(help="Write the report JSON here.")] = None,
     md: Annotated[Path | None, typer.Option(help="Write the report Markdown here.")] = None,
     max_materials: Annotated[int, typer.Option(help="Laws read per issue at most.")] = 8,
+    issue: Annotated[
+        list[int] | None,
+        typer.Option(help="Scan this ДВ issue (idObj) instead of the RSS; repeatable."),
+    ] = None,
 ) -> None:
     """Read the ДВ RSS; report which materials of new issues amend an act of the corpus.
 
@@ -311,10 +320,15 @@ def watch_cmd(
     # Issues and materials do not change once published. On a CI runner the manifests are
     # committed but data/raw is not, so fetch again what the store lacks.
     fetcher = _fetcher(refetch_missing=True)
-    _, items = dv.fetch_rss(_fetcher(refresh=True))
+    if issue:
+        todo: list[tuple[int, str | None]] = [(i, None) for i in issue]
+    else:
+        _, items = dv.fetch_rss(_fetcher(refresh=True))
+        new = watch.new_issues(items, watch.known_issues(raw))
+        todo = [(i, its[0].pub_date) for i, its in new.items()]
     reports = [
-        watch.scan_issue(fetcher, id_obj, its[0].pub_date, acts, max_materials=max_materials)
-        for id_obj, its in watch.new_issues(items, watch.known_issues(raw)).items()
+        watch.scan_issue(fetcher, id_obj, pub, acts, max_materials=max_materials)
+        for id_obj, pub in todo
     ]
     if out:
         out.write_text(json.dumps(watch.report_json(reports), ensure_ascii=False, indent=1) + "\n")
@@ -324,6 +338,24 @@ def watch_cmd(
     typer.echo(text)
     if any(r.hits for r in reports):
         raise typer.Exit(3)
+
+
+@app.command("watch-apply")
+def watch_apply_cmd(
+    report: Annotated[Path, typer.Argument(help="The JSON written by `murtvi watch --out`.")],
+) -> None:
+    """Add the watcher's hits to consolidation.yaml; print the slugs that changed, one a line."""
+    path = config.registry_path().parent / "consolidation.yaml"
+    text, changed = watch.apply_hits(
+        path.read_text(encoding="utf-8"),
+        json.loads(report.read_text(encoding="utf-8")),
+        today=dt.date.today().isoformat(),
+    )
+    if changed:
+        path.write_text(text, encoding="utf-8")
+        load_recipes()  # the edited file must still load
+    for slug in changed:
+        typer.echo(slug)
 
 
 @app.command("blast")

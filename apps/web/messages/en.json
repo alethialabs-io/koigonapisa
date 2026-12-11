@@ -2,7 +2,9 @@
   "meta": {
     "title": "koigonapisa.bg",
     "tagline": "Where does the law lead?",
-    "description": "Every cross-reference in Bulgarian legislation, checked with Lean 4 proofs. Open source by Alethia Labs."
+    "description": "Every cross-reference in Bulgarian legislation, checked with Lean 4 proofs. Open source by Alethia Labs.",
+    "notOfficial": "An independent open-source project by Alethia Labs. This is not an official government website.",
+    "notOfficialSource": "The official text of the law is in the State Gazette"
   },
   "nav": {
     "label": "Main navigation",

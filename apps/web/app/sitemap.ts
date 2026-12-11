@@ -23,6 +23,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((p) => ({
     url: `${SITE_URL}${p === "/" ? "" : p}`,
     lastModified,
-    alternates: { languages: { bg: `${SITE_URL}${p === "/" ? "" : p}`, en: `${SITE_URL}/en${p === "/" ? "" : p}` } },
   }));
 }

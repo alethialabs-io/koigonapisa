@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:07:28Z",
+  "generatedAt": "2026-12-11T20:42:28Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -222,11 +222,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.9,
-        "references": 2755,
+        "score": 99.8,
+        "references": 2751,
         "findings": {
           "proven": 0,
-          "probable": 2,
+          "probable": 8,
           "signal": 7
         }
       }
@@ -251,11 +251,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.9,
-        "references": 1171,
+        "score": 98.9,
+        "references": 1149,
         "findings": {
           "proven": 0,
-          "probable": 2,
+          "probable": 18,
           "signal": 1
         }
       }
@@ -280,11 +280,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 98.9,
-        "references": 1817,
+        "score": 99.9,
+        "references": 1834,
         "findings": {
           "proven": 0,
-          "probable": 29,
+          "probable": 4,
           "signal": 0
         }
       }
@@ -350,9 +350,9 @@
   ],
   "totals": {
     "acts": 12,
-    "references": 14135,
+    "references": 14126,
     "proven": 0,
-    "probable": 66,
+    "probable": 63,
     "signal": 44
   }
 }

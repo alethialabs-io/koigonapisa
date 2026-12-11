@@ -9220,6 +9220,36 @@
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
+      "instruction": "§ 122",
+      "inForce": "2019-03-01",
+      "inForceRule": "от 2019-03-01",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 122",
+        "targets": [
+          {
+            "slug": "chl-256a",
+            "label": "чл. 256а"
+          }
+        ],
+        "payload": [
+          "„Чл. 256а. Възложител, който не изпрати в срок информацията, подлежаща на публикуване в Регистъра на обществените поръчки или в „Официален вестник“ на Европейския съюз, се наказва с глоба в размер от 200 до 1000 лв.",
+          "Чл. 256б. Възложител, който замени избрания изпълнител в нарушение на чл. 116, ал. 1, т. 4 или 5 или допусне замяна или включване на нов подизпълнител при изпълнение на договор за обществена поръчка в нарушение на чл. 66, ал. 14, се наказва с глоба в размер 2 на сто от стойността на сключения договор с включен ДДС, но не повече от 5000 лв."
+        ],
+        "raw": "Създават се чл. 256а – чл. 256в:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-256a",
+        "chl-256b"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2018-86",
+      "dv": "бр. 86/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
       "instruction": "§ 123",
       "inForce": "2019-03-01",
       "inForceRule": "от 2019-03-01",
@@ -10182,6 +10212,59 @@
         "unit": "§ 23",
         "targets": [
           {
+            "slug": "chl-39a",
+            "label": "чл. 39а"
+          }
+        ],
+        "payload": [
+          "„Възлагане чрез електронна платформа",
+          "Чл. 39а.",
+          "(2) Платформата по ал. 1 осигурява най-малко възможност за:",
+          "1. подготовка и публикуване на решенията, обявленията и документациите за обществени поръчки;",
+          "2. подготовка и получаване на запитвания и предоставяне на разяснения;",
+          "3. подготовка и изпращане на покани;",
+          "4. подготовка и подаване на заявления за участие и оферти;",
+          "5. оценяване на офертите;",
+          "6. сключване на договор;",
+          "7. подготовка и подаване на заявки по договори;",
+          "8. приемане и обработване на електронни фактури;",
+          "9. свързване със системи за електронно разплащане;",
+          "10. подготовка и публикуване на документите по чл. 36, ал. 1, т. 5;",
+          "11. обмен на друга информация и документи."
+        ],
+        "raw": "Създава се чл. 39а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a",
+        "chl-39a/al-2",
+        "chl-39a/al-2/t-1",
+        "chl-39a/al-2/t-2",
+        "chl-39a/al-2/t-3",
+        "chl-39a/al-2/t-4",
+        "chl-39a/al-2/t-5",
+        "chl-39a/al-2/t-6",
+        "chl-39a/al-2/t-7",
+        "chl-39a/al-2/t-8",
+        "chl-39a/al-2/t-9",
+        "chl-39a/al-2/t-10",
+        "chl-39a/al-2/t-11"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2018-86",
+      "dv": "бр. 86/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
+      "instruction": "§ 23",
+      "inForce": "2019-11-01",
+      "inForceRule": "от 2019-11-01",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 23",
+        "targets": [
+          {
             "slug": "chl-39a/al-1",
             "label": "чл. 39а, ал. 1"
           }
@@ -10191,9 +10274,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-1"
+      ],
       "warnings": []
     },
     {
@@ -10217,10 +10302,14 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
-      "warnings": []
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-4"
+      ],
+      "warnings": [
+        "chl-39a/al-4 created, but chl-39a/al-3 does not exist"
+      ]
     },
     {
       "source": "zid-zop-2018-86",
@@ -10243,9 +10332,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-5"
+      ],
       "warnings": []
     },
     {
@@ -10269,9 +10360,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-6"
+      ],
       "warnings": []
     },
     {
@@ -10295,9 +10388,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-7"
+      ],
       "warnings": []
     },
     {
@@ -10321,9 +10416,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-8"
+      ],
       "warnings": []
     },
     {
@@ -10347,9 +10444,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-9"
+      ],
       "warnings": []
     },
     {
@@ -10375,9 +10474,13 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-10",
+        "chl-39a/al-10/t-1",
+        "chl-39a/al-10/t-2"
+      ],
       "warnings": []
     },
     {
@@ -10401,9 +10504,11 @@
         ],
         "raw": "Създава се чл. 39а:"
       },
-      "ok": false,
-      "reason": "parent chl-39a does not exist",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-11"
+      ],
       "warnings": []
     },
     {
@@ -11401,17 +11506,11 @@
         "unit": "§ 122",
         "targets": [
           {
-            "slug": "chl-256a",
-            "label": "чл. 256а"
-          },
-          {
             "slug": "chl-256v",
             "label": "чл. 256в"
           }
         ],
         "payload": [
-          "„Чл. 256а. Възложител, който не изпрати в срок информацията, подлежаща на публикуване в Регистъра на обществените поръчки или в „Официален вестник“ на Европейския съюз, се наказва с глоба в размер от 200 до 1000 лв.",
-          "Чл. 256б. Възложител, който замени избрания изпълнител в нарушение на чл. 116, ал. 1, т. 4 или 5 или допусне замяна или включване на нов подизпълнител при изпълнение на договор за обществена поръчка в нарушение на чл. 66, ал. 14, се наказва с глоба в размер 2 на сто от стойността на сключения договор с включен ДДС, но не повече от 5000 лв.",
           "Чл. 256в. Възложител, който не изпълни задължението си по чл. 122, ал. 2, се наказва с глоба в размер от 1000 до 3000 лв.“"
         ],
         "raw": "Създават се чл. 256а – чл. 256в:"
@@ -11419,8 +11518,6 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-256a",
-        "chl-256b",
         "chl-256v"
       ],
       "warnings": []
@@ -11441,6 +11538,34 @@
       "ok": false,
       "reason": "op kind 'unparsed' cannot be applied",
       "touched": [],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2018-86",
+      "dv": "бр. 86/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
+      "instruction": "§ 19",
+      "inForce": "2020-01-01",
+      "inForceRule": "от 2020-01-01",
+      "op": {
+        "kind": "insert",
+        "unit": "§ 19",
+        "targets": [
+          {
+            "slug": "chl-36a/al-5",
+            "label": "чл. 36а, ал. 5"
+          }
+        ],
+        "payload": [
+          "(5) Профилът на купувача се поддържа на платформата по чл. 39а, ал. 1.“"
+        ],
+        "raw": "Създава се чл. 36а:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-36a/al-5"
+      ],
       "warnings": []
     },
     {
@@ -12805,6 +12930,41 @@
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
+      "instruction": "§ 13",
+      "inForce": "2020-01-01",
+      "inForceRule": "от 2020-01-01",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 13, т. 2",
+        "targets": [
+          {
+            "slug": "chl-36a/al-3",
+            "label": "чл. 36а, ал. 3"
+          },
+          {
+            "slug": "chl-36a/al-4",
+            "label": "чл. 36а, ал. 4"
+          },
+          {
+            "slug": "chl-36a/al-5",
+            "label": "чл. 36а, ал. 5"
+          }
+        ],
+        "raw": "Алинеи 3, 4 и 5 се отменят."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-36a/al-3",
+        "chl-36a/al-4",
+        "chl-36a/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2019-102",
+      "dv": "бр. 102/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
       "instruction": "§ 14",
       "inForce": "2020-01-01",
       "inForceRule": "от 2020-01-01",
@@ -12827,6 +12987,33 @@
       "reason": null,
       "touched": [
         "chl-37"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2019-102",
+      "dv": "бр. 102/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
+      "instruction": "§ 15",
+      "inForce": "2020-01-01",
+      "inForceRule": "от 2020-01-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 15",
+        "targets": [
+          {
+            "slug": "chl-39a/al-2/t-10",
+            "label": "чл. 39а, ал. 2, т. 10"
+          }
+        ],
+        "old": "чл. 36, ал. 1, т. 5",
+        "new": "чл. 36, ал. 1, т. 7",
+        "raw": "В чл. 39а, ал. 2, т. 10 думите „чл. 36, ал. 1, т. 5“ се заменят с „чл. 36, ал. 1, т. 7“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-2/t-10"
       ],
       "warnings": []
     },
@@ -14991,34 +15178,6 @@
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
-      "instruction": "§ 19",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "insert",
-        "unit": "§ 19",
-        "targets": [
-          {
-            "slug": "chl-36a/al-5",
-            "label": "чл. 36а, ал. 5"
-          }
-        ],
-        "payload": [
-          "(5) Профилът на купувача се поддържа на платформата по чл. 39а, ал. 1.“"
-        ],
-        "raw": "Създава се чл. 36а:"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-36a/al-5"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2018-86",
-      "dv": "бр. 86/2018",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
       "instruction": "§ 23",
       "inForce": "2021-01-01",
       "inForceRule": "от 2021-01-01",
@@ -15027,25 +15186,11 @@
         "unit": "§ 23",
         "targets": [
           {
-            "slug": "chl-39a",
-            "label": "чл. 39а"
+            "slug": "chl-39a/al-3",
+            "label": "чл. 39а, ал. 3"
           }
         ],
         "payload": [
-          "„Възлагане чрез електронна платформа",
-          "Чл. 39а.",
-          "(2) Платформата по ал. 1 осигурява най-малко възможност за:",
-          "1. подготовка и публикуване на решенията, обявленията и документациите за обществени поръчки;",
-          "2. подготовка и получаване на запитвания и предоставяне на разяснения;",
-          "3. подготовка и изпращане на покани;",
-          "4. подготовка и подаване на заявления за участие и оферти;",
-          "5. оценяване на офертите;",
-          "6. сключване на договор;",
-          "7. подготовка и подаване на заявки по договори;",
-          "8. приемане и обработване на електронни фактури;",
-          "9. свързване със системи за електронно разплащане;",
-          "10. подготовка и публикуване на документите по чл. 36, ал. 1, т. 5;",
-          "11. обмен на друга информация и документи.",
           "(3) Централните органи за покупки могат да използват платформи за електронно възлагане, различни от платформата по ал. 1, при условие че е осигурена техническа съвместимост и свързаност с нея, и платформите, използвани от тези органи, предоставят възможностите по ал. 2, т. 1 – 9 и 11. Централните органи за покупки са длъжни да изпълнят изискванията по чл. 35 и 36, преди да публикуват съответната информация на техните платформи."
         ],
         "raw": "Създава се чл. 39а:"
@@ -15053,82 +15198,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-39a",
-        "chl-39a/al-2",
-        "chl-39a/al-2/t-1",
-        "chl-39a/al-2/t-2",
-        "chl-39a/al-2/t-3",
-        "chl-39a/al-2/t-4",
-        "chl-39a/al-2/t-5",
-        "chl-39a/al-2/t-6",
-        "chl-39a/al-2/t-7",
-        "chl-39a/al-2/t-8",
-        "chl-39a/al-2/t-9",
-        "chl-39a/al-2/t-10",
-        "chl-39a/al-2/t-11",
         "chl-39a/al-3"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2019-102",
-      "dv": "бр. 102/2019",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
-      "instruction": "§ 13",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2020-01-01; with the unit it amends",
-      "op": {
-        "kind": "repeal",
-        "unit": "§ 13, т. 2",
-        "targets": [
-          {
-            "slug": "chl-36a/al-3",
-            "label": "чл. 36а, ал. 3"
-          },
-          {
-            "slug": "chl-36a/al-4",
-            "label": "чл. 36а, ал. 4"
-          },
-          {
-            "slug": "chl-36a/al-5",
-            "label": "чл. 36а, ал. 5"
-          }
-        ],
-        "raw": "Алинеи 3, 4 и 5 се отменят."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-36a/al-3",
-        "chl-36a/al-4",
-        "chl-36a/al-5"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2019-102",
-      "dv": "бр. 102/2019",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
-      "instruction": "§ 15",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2020-01-01; with the unit it amends",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 15",
-        "targets": [
-          {
-            "slug": "chl-39a/al-2/t-10",
-            "label": "чл. 39а, ал. 2, т. 10"
-          }
-        ],
-        "old": "чл. 36, ал. 1, т. 5",
-        "new": "чл. 36, ал. 1, т. 7",
-        "raw": "В чл. 39а, ал. 2, т. 10 думите „чл. 36, ал. 1, т. 5“ се заменят с „чл. 36, ал. 1, т. 7“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-39a/al-2/t-10"
       ],
       "warnings": []
     },
@@ -15636,10 +15706,10 @@
         "new": "При възлагането",
         "raw": "В ал. 1 думата „Възлагането“ се заменя с „При възлагането“, след думите „квалификационна система“ се добавя „както и при провеждане на конкурси за проект“, а думите „осъществява с електронни средства чрез използване на“ се заменят с „използва“."
       },
-      "ok": false,
-      "reason": "target chl-39a/al-1 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-39a"
+        "chl-39a/al-1"
       ],
       "warnings": []
     },
@@ -15664,10 +15734,10 @@
         "note": "след",
         "raw": "В ал. 1 думата „Възлагането“ се заменя с „При възлагането“, след думите „квалификационна система“ се добавя „както и при провеждане на конкурси за проект“, а думите „осъществява с електронни средства чрез използване на“ се заменят с „използва“."
       },
-      "ok": false,
-      "reason": "target chl-39a/al-1 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-39a"
+        "chl-39a/al-1"
       ],
       "warnings": []
     },
@@ -15691,10 +15761,10 @@
         "new": "използва",
         "raw": "В ал. 1 думата „Възлагането“ се заменя с „При възлагането“, след думите „квалификационна система“ се добавя „както и при провеждане на конкурси за проект“, а думите „осъществява с електронни средства чрез използване на“ се заменят с „използва“."
       },
-      "ok": false,
-      "reason": "target chl-39a/al-1 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-39a"
+        "chl-39a/al-1"
       ],
       "warnings": []
     },
@@ -15736,6 +15806,262 @@
         "chl-39a/al-2/t-10",
         "chl-39a/al-2/t-11",
         "chl-39a/al-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 8",
+        "targets": [
+          {
+            "slug": "chl-39a/al-9",
+            "label": "чл. 39а, ал. 9"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-12",
+            "label": "чл. 39а, ал. 12"
+          }
+        ],
+        "raw": "Досегашната ал. 9 става ал. 12."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-12"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 9",
+        "targets": [
+          {
+            "slug": "chl-39a/al-10",
+            "label": "чл. 39а, ал. 10"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-13",
+            "label": "чл. 39а, ал. 13"
+          }
+        ],
+        "raw": "Досегашната ал. 10 става ал. 13 и в нея в текста преди т. 1 думите „ал. 9“ се заменят с „ал. 12“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-13",
+        "chl-39a/al-13/t-1",
+        "chl-39a/al-13/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 9, т. 9",
+        "targets": [
+          {
+            "slug": "chl-39a/al-13/t-1",
+            "label": "чл. 39а, ал. 13, т. 1"
+          }
+        ],
+        "old": "ал. 9",
+        "new": "ал. 12",
+        "note": "lead text",
+        "raw": "Досегашната ал. 10 става ал. 13 и в нея в текста преди т. 1 думите „ал. 9“ се заменят с „ал. 12“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-13"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 10",
+        "targets": [
+          {
+            "slug": "chl-39a/al-11",
+            "label": "чл. 39а, ал. 11"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-14",
+            "label": "чл. 39а, ал. 14"
+          }
+        ],
+        "raw": "Досегашната ал. 11 става ал. 14."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-14"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 6",
+        "targets": [
+          {
+            "slug": "chl-39a/al-6",
+            "label": "чл. 39а, ал. 6"
+          },
+          {
+            "slug": "chl-39a/al-7",
+            "label": "чл. 39а, ал. 7"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-9",
+            "label": "чл. 39а, ал. 9"
+          },
+          {
+            "slug": "chl-39a/al-10",
+            "label": "чл. 39а, ал. 10"
+          }
+        ],
+        "raw": "Досегашните ал. 6 и 7 стават съответно ал. 9 и 10."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-9",
+        "chl-39a/al-10"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 4",
+        "targets": [
+          {
+            "slug": "chl-39a/al-4",
+            "label": "чл. 39а, ал. 4"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-7",
+            "label": "чл. 39а, ал. 7"
+          }
+        ],
+        "raw": "Досегашната ал. 4 става ал. 7."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 7",
+        "targets": [
+          {
+            "slug": "chl-39a/al-8",
+            "label": "чл. 39а, ал. 8"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-11",
+            "label": "чл. 39а, ал. 11"
+          }
+        ],
+        "raw": "Досегашната ал. 8 става ал. 11 и в нея думите „ал. 6 и 7“ се заменят с „ал. 9 и 10“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-11"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zop-2020-107",
+      "dv": "бр. 107/2020",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
+      "instruction": "§ 9",
+      "inForce": "2021-01-01",
+      "inForceRule": "от 2021-01-01",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 9, т. 5",
+        "targets": [
+          {
+            "slug": "chl-39a/al-5",
+            "label": "чл. 39а, ал. 5"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-39a/al-8",
+            "label": "чл. 39а, ал. 8"
+          }
+        ],
+        "raw": "Досегашната ал. 5 става ал. 8 и в нея след думите „и 8“ се добавя „и ал. 8“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-39a/al-8"
       ],
       "warnings": []
     },
@@ -15795,75 +16121,6 @@
       "inForce": "2021-01-01",
       "inForceRule": "от 2021-01-01",
       "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 4",
-        "targets": [
-          {
-            "slug": "chl-39a/al-4",
-            "label": "чл. 39а, ал. 4"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-7",
-            "label": "чл. 39а, ал. 7"
-          }
-        ],
-        "raw": "Досегашната ал. 4 става ал. 7."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-39a/al-7",
-        "chl-39a/al-7/t-1",
-        "chl-39a/al-7/t-2",
-        "chl-39a/al-7/t-3",
-        "chl-39a/al-7/t-4",
-        "chl-39a/al-7/t-5",
-        "chl-39a/al-7/t-6",
-        "chl-39a/al-7/t-7"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 5",
-        "targets": [
-          {
-            "slug": "chl-39a/al-5",
-            "label": "чл. 39а, ал. 5"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-8",
-            "label": "чл. 39а, ал. 8"
-          }
-        ],
-        "raw": "Досегашната ал. 5 става ал. 8 и в нея след думите „и 8“ се добавя „и ал. 8“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-39a/al-8"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
         "kind": "insert-words",
         "unit": "§ 9, т. 5",
         "targets": [
@@ -15877,81 +16134,10 @@
         "note": "след",
         "raw": "Досегашната ал. 5 става ал. 8 и в нея след думите „и 8“ се добавя „и ал. 8“."
       },
-      "ok": false,
-      "reason": "text not found: „и 8“",
-      "touched": [
-        "chl-39a/al-8"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 6",
-        "targets": [
-          {
-            "slug": "chl-39a/al-6",
-            "label": "чл. 39а, ал. 6"
-          },
-          {
-            "slug": "chl-39a/al-7",
-            "label": "чл. 39а, ал. 7"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-9",
-            "label": "чл. 39а, ал. 9"
-          },
-          {
-            "slug": "chl-39a/al-10",
-            "label": "чл. 39а, ал. 10"
-          }
-        ],
-        "raw": "Досегашните ал. 6 и 7 стават съответно ал. 9 и 10."
-      },
-      "ok": false,
-      "reason": "chl-39a/al-6 does not exist",
-      "touched": [
-        "chl-39a",
-        "chl-39a/al-7"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 7",
-        "targets": [
-          {
-            "slug": "chl-39a/al-8",
-            "label": "чл. 39а, ал. 8"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-11",
-            "label": "чл. 39а, ал. 11"
-          }
-        ],
-        "raw": "Досегашната ал. 8 става ал. 11 и в нея думите „ал. 6 и 7“ се заменят с „ал. 9 и 10“."
-      },
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-39a/al-11"
+        "chl-39a/al-8"
       ],
       "warnings": []
     },
@@ -15975,131 +16161,10 @@
         "new": "ал. 9 и 10",
         "raw": "Досегашната ал. 8 става ал. 11 и в нея думите „ал. 6 и 7“ се заменят с „ал. 9 и 10“."
       },
-      "ok": false,
-      "reason": "text not found: „ал. 6 и 7“",
-      "touched": [
-        "chl-39a/al-11"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 8",
-        "targets": [
-          {
-            "slug": "chl-39a/al-9",
-            "label": "чл. 39а, ал. 9"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-12",
-            "label": "чл. 39а, ал. 12"
-          }
-        ],
-        "raw": "Досегашната ал. 9 става ал. 12."
-      },
-      "ok": false,
-      "reason": "chl-39a/al-9 does not exist",
-      "touched": [
-        "chl-39a"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 9",
-        "targets": [
-          {
-            "slug": "chl-39a/al-10",
-            "label": "чл. 39а, ал. 10"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-13",
-            "label": "чл. 39а, ал. 13"
-          }
-        ],
-        "raw": "Досегашната ал. 10 става ал. 13 и в нея в текста преди т. 1 думите „ал. 9“ се заменят с „ал. 12“."
-      },
-      "ok": false,
-      "reason": "chl-39a/al-10 does not exist",
-      "touched": [
-        "chl-39a"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 9, т. 9",
-        "targets": [
-          {
-            "slug": "chl-39a/al-13/t-1",
-            "label": "чл. 39а, ал. 13, т. 1"
-          }
-        ],
-        "old": "ал. 9",
-        "new": "ал. 12",
-        "note": "lead text",
-        "raw": "Досегашната ал. 10 става ал. 13 и в нея в текста преди т. 1 думите „ал. 9“ се заменят с „ал. 12“."
-      },
-      "ok": false,
-      "reason": "target chl-39a/al-13 does not exist",
-      "touched": [
-        "chl-39a"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zop-2020-107",
-      "dv": "бр. 107/2020",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
-      "instruction": "§ 9",
-      "inForce": "2021-01-01",
-      "inForceRule": "от 2021-01-01",
-      "op": {
-        "kind": "renumber",
-        "unit": "§ 9, т. 10",
-        "targets": [
-          {
-            "slug": "chl-39a/al-11",
-            "label": "чл. 39а, ал. 11"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-39a/al-14",
-            "label": "чл. 39а, ал. 14"
-          }
-        ],
-        "raw": "Досегашната ал. 11 става ал. 14."
-      },
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-39a/al-14"
+        "chl-39a/al-11"
       ],
       "warnings": []
     },
@@ -17723,9 +17788,7 @@
       "touched": [
         "chl-39a/al-6"
       ],
-      "warnings": [
-        "chl-39a/al-6 created, but chl-39a/al-5 does not exist"
-      ]
+      "warnings": []
     },
     {
       "source": "zpk-2023-84",
@@ -17880,10 +17943,10 @@
         "sentence": "второ",
         "raw": "В ал. 9, изречение второ думата „публикуват“ се заменя с „прилагат“."
       },
-      "ok": false,
-      "reason": "target chl-39a/al-9 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-39a"
+        "chl-39a/al-9"
       ],
       "warnings": []
     },

@@ -13,7 +13,7 @@ payload with its own instruction. Context ("В чл. 20:" → "а) в ал. 1:" 
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
 from murtvi.legal.alphabet import index_letter, letter_index
@@ -75,6 +75,21 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     line = lines[i]
     nxt = lines[i + 1] if i + 1 < len(lines) else ""
     if depth <= 0 and stack and line.endswith("“") and _PARA_START_RE.match(nxt):
+        stack[-1].payload[-1] = line[:-1].rstrip()
+        return 1
+    # "§ 22. Член 103 се изменя така: „… 4. …ал. 5, т. 1.“ / 5. …ал. 5, т. 1.“" (ДВ бр.
+    # 115/2025): the next point of the new text, closed again; a § with no points of its
+    # own would start them at "1."
+    if (
+        depth <= 0
+        and stack
+        and len(stack) == 1
+        and not stack[0].children
+        and line.endswith("“")
+        and nxt.endswith("“")
+        and (pm := re.match(r"(\d+)\.\s", line.lstrip("„"))) is not None
+        and nxt.startswith(f"{int(pm.group(1)) + 1}. ")
+    ):
         stack[-1].payload[-1] = line[:-1].rstrip()
         return 1
     return depth
@@ -202,7 +217,10 @@ _ADOPTED_BY_RE = re.compile(
 
 
 def _norm_name(s: str) -> str:
+    """Case, quotes and a hyphen inside a word aside: "Наказателнопроцесуалния кодекс" (ДВ
+    бр. 109/2007, § 28) names the Наказателно-процесуалния кодекс."""
     s = _ADOPTED_BY_RE.sub("", " ".join(s.split()))
+    s = re.sub(r"(?<=\w)-(?=\w)", "", s)
     return " ".join(s.replace("„", "").replace("“", "").split()).rstrip(" ,").lower()
 
 
@@ -220,15 +238,21 @@ _IN_THE_ACT_RE = re.compile(
 
 
 def ops_for_act(
-    tops: list[Instruction], *, own: bool, target_title: str, target_genitive: str | None = None
+    tops: list[Instruction],
+    *,
+    own: bool,
+    target_title: str,
+    target_genitive: str | None = None,
+    aliases: Sequence[str] = (),
 ) -> tuple[list[Located], list[Located]]:
     """Ops that amend the target act, and the material's own in-force clauses.
 
     ``own`` = the material *is* an amending act of the target (a ЗИД), so ops in its
     main body without an act context apply to the target. Otherwise only ops under
-    a "В <target> (…)" context count.
+    a "В <target> (…)" context count; ``aliases`` are other forms of the target's name
+    that ДВ uses ("Наказателно-процесуалня кодекс", ДВ бр. 20/2021, § 345).
     """
-    want = _norm_name(target_genitive or act_genitive(target_title))
+    want = {_norm_name(x) for x in (target_genitive or act_genitive(target_title), *aliases)}
     mine: list[Located] = []
     in_force: list[Located] = []
 
@@ -248,7 +272,7 @@ def ops_for_act(
                 continue
             targets_us = (
                 (o.act is None and own and ins.zone is None)
-                or (o.act is not None and _norm_name(o.act) == want)
+                or (o.act is not None and _norm_name(o.act) in want)
                 # "Навсякъде в закона думите …" in the ЗИД's own ДР (ДВ бр. 51/2007, § 63)
                 or (
                     o.act is None

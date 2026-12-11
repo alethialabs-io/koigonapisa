@@ -27,7 +27,7 @@ from referencing import Registry as SchemaRegistry
 from referencing import Resource
 
 from murtvi import config
-from murtvi.amend.engine import ActState, Change, order_key
+from murtvi.amend.engine import ActState, Change, is_prefix, order_key
 from murtvi.amend.instructions import (
     Instruction,
     Located,
@@ -38,7 +38,7 @@ from murtvi.amend.instructions import (
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
-from murtvi.legal.paths import format_path, parse_citation, path_slug
+from murtvi.legal.paths import format_path, parse_citation, parse_slug, path_slug
 from murtvi.model import (
     Act,
     ActSummary,
@@ -71,6 +71,7 @@ from murtvi.parse.amending import (
     _citations,
     _Ctx,
     _expand,
+    about_spans,
     classify_text,
     extract_in_force,
 )
@@ -379,12 +380,28 @@ _POSTPONE_RE = re.compile(
 _POSTPONE_HEAD2_RE = re.compile(
     r"\bВ\s+Закона\s+за\s+(?:изменение|допълнение)[^()]*?\s+на\s+(?P<act>[^()]+?)\s*"
     r"\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)\s+в\s+"
-    r"(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
+    r"(?:(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
+    # "(ДВ, бр. 98 от 2013 г.) в § 10 накрая се добавя …" (ДВ бр. 104/2013, § 5)
+    r"|§\s*(?P<sec2>\d+)\s+накрая)"
 )
 #: "1. Създава се нова т. 2: „2. параграфи 156, 158 и 195, които влизат в сила от 1 януари
-#: 2018 г.;“." (ДВ бр. 76/2016, § 11): a new in-force clause of that §
+#: 2018 г.;“." (ДВ бр. 76/2016, § 11): a new in-force clause of that §; "В § 68 … накрая се
+#: добавя „и § 2 - 10, … § 37 - 51, …, които влизат в сила от 1 януари 2010 г.“" (ДВ бр.
+#: 32/2009 on the ЗИД на ДОПК of бр. 12/2009)
 _POSTPONE_ADD_RE = re.compile(
-    r"Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:?\s*„(?P<clause>\d+\.\s*параграф.+?влиза(?:т)?\s+в\s+сила.+?)[;.]?“"
+    r"(?:Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:?\s*„(?=\d+\.\s*параграф)|"
+    # "в § 10 накрая се добавя „с изключение на § 7, т. 1, …, които влизат в сила от 1
+    # януари 2014 г.“" (ДВ бр. 104/2013, § 5, on the ЗИД на ДОПК of бр. 98/2013)
+    r"накрая\s+се\s+добавя\s+„(?:и|с\s+изключение\s+на)\s+(?=§|параграф))"
+    r"(?P<clause>.+?влиза(?:т)?\s+в\s+сила.+?);?“"
+)
+#: "4. В § 141, т. 4 след думите „чл. 36а, ал. 5“ се поставя запетая и се добавя „която
+#: влиза в сила от 1 януари 2020 г.“" (ДВ бр. 102/2019, § 61, on the ЗИД на ЗОП of бр.
+#: 86/2018): a clause of its own for the words before, inside a point of that §
+_POSTPONE_AFTER_RE = re.compile(
+    r"В\s+§\s*(?P<sec>\d+),\s*т\.\s*(?P<pt>\d+)\s+след\s+думите\s+„(?P<after>[^“]+)“\s+се\s+"
+    r"поставя\s+запетая\s+и\s+се\s+добавя\s+„(?P<clause>(?:който|която|което|които)\s+"
+    r"влиза(?:т)?\s+в\s+сила[^“]+?)“"
 )
 _PERIOD_UNIT = {"год": "y", "мес": "m", "дн": "d", "ден": "d"}
 _NUM_WORDS_BG = {"един": 1, "една": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5,
@@ -406,6 +423,9 @@ def _bg_date(text: str) -> str | None:
 
 
 #: "параграф 194 относно чл. 360о – 360т, които влизат в сила …" (ДВ бр. 62/2016, § 229)
+#: A unit that names crimes itself: "от престъпление по чл. 114а – 114с, …" (ЗАНН чл. 83а),
+#: "тежки умишлени престъпления по глава първа, …" (НПК чл. 172, ал. 2)
+_NAMES_CRIMES_RE = re.compile(r"престъплени\w*\s+(?:\S+\s+){0,3}?по\s+(?:чл\.|глава)")
 _CLAUSE_ABOUT_RE = re.compile(r"\bотносно\s+(?P<what>(?:чл\.|член).+?)(?:,\s*(?:който|които)\s|$)")
 _ART_LINE_RE = re.compile(r"(?:„)?Чл\.\s*(\d+)([а-я]?)\.")
 _PARA_LINE_RE = re.compile(r"„?\((\d+[а-я]?)\)")
@@ -419,34 +439,97 @@ def split_by_clauses(
     параграф 194 относно чл. 360в, ал. 2, чл. 360ж, чл. 360з, ал. 1 и чл. 360м, които
     влизат в сила три години след обнародването", ДВ бр. 62/2016, § 229): those articles,
     or paragraphs, are created on their own date; the rest of the § on the § date."""
-    about: dict[str, list[tuple[Path, tuple[str, str]]]] = {}
-    partial: list[AmendOp] = []
+    #: (the unit "относно" qualifies, the units it names, their date)
+    about: list[tuple[Path, list[Path], tuple[str, str]]] = []
+    others: list[AmendOp] = []
     for c in clauses:
-        m = _CLAUSE_ABOUT_RE.search(c.raw)
-        secs = [t for t in c.targets if len(t) == 1 and t[0].t == "sec"]
-        if m is None or len(secs) != 1:
-            continue
-        partial.append(c)
-        date = in_force_date(promulgated, c.in_force_rule, c.in_force)
-        about.setdefault(path_slug(secs[0]), []).extend((u, date) for u in _units_of(m["what"]))
+        # each "относно" qualifies the unit named right before it: "параграф 194 относно чл.
+        # 360о – 360т"; "1. параграф 10 и § 43, т. 3 относно чл. 173, ал. 8, 9 и 10, които
+        # влизат в сила от 1 януари 2021 г.; 2. … § 43, т. 3 относно чл. 173, ал. 12, 13 и ал.
+        # 15, т. 2, които влизат в сила от 1 юли 2022 г." (ДВ бр. 14/2022, § 51); "параграф 19
+        # относно чл. 36а, ал. 5 и § 23 относно чл. 39а, ал. 2, т. 5 – 7 и 9 и ал. 3, които
+        # …" (ЗИД на ЗОП, ДВ бр. 86/2018, § 141, т. 4); its units run to the next § named
+        qualified: list[Path] = []
+        prev = 0
+        for a, b in about_spans(c.raw):
+            before = _citations(c.raw[prev:a])
+            q = before[-1].start if before and not before[-1].is_range else ()
+            what = c.raw[a:b].strip().removeprefix("относно")
+            prev = b
+            if not q or q[0].t != "sec" or not any(t == q for t in c.targets):
+                continue
+            date = in_force_date(promulgated, c.in_force_rule, c.in_force)
+            about.append((q, _units_of(what), date))
+            qualified.append(q)
+        rest_targets = [t for t in c.targets if t not in qualified]
+        if not qualified:
+            others.append(c)
+        elif rest_targets:
+            others.append(replace(c, targets=rest_targets))
     if not about:
         return located
-    others = [c for c in clauses if all(c is not p for p in partial)]
     out: list[Located] = []
     for loc in located:
-        spec = about.get(path_slug(loc.top.path))
-        if spec is None:
+        spec = [(u, d) for q, units, d in about if _names(q, loc.instruction.path)
+                for u in units]  # fmt: skip
+        if not spec:
             out.append(loc)
             continue
         # the rest of the § is in force on the § date, as if those clauses were not there
         rest = resolve_in_force(promulgated, others, loc.instruction.path)
         if loc.op.kind == "insert" and loc.op.payload:
+            # "§ 43 относно чл. 157а, ал. 4 … от 1 април 2021 г." on a new чл. 157а in force
+            # from 1 юли 2021 г. (ЗИД на ЗДДС, ДВ бр. 104/2020, § 125): a paragraph cannot
+            # stand before the article the op creates; it comes with it
+            created = {path_slug(t) for t in loc.op.targets if t[-1].t == "art"}
+            spec = [(u, d) for u, d in spec
+                    if not (len(u) > 1 and path_slug(u[:1]) in created and u[0].t == "art"
+                            and _named_date(u[:1], spec, rest) > d[0])]  # fmt: skip
             pieces = _split_insert(loc, spec)
-            out += [x if x.in_force else replace(x, in_force=rest) for x in pieces]
+            out += [x if x.in_force else replace(x, in_force=_frame_date(x, spec) or rest)
+                    for x in pieces]  # fmt: skip
             continue
+        # a clause added later ("… се добавя „която влиза в сила …“") overrides
         hit = [d for u, d in spec for t in loc.op.targets if u == t[: len(u)]]
-        out.append(replace(loc, in_force=hit[0] if hit else rest))
+        out.append(replace(loc, in_force=hit[-1] if hit else rest))
     return out
+
+
+def _named_date(art: Path, spec: list[tuple[Path, tuple[str, str]]], rest: tuple[str, str]) -> str:
+    """The day an article an op creates stands from: its own clause's, else the § date."""
+    return next((d[0] for u, d in spec if u == art), rest[0])
+
+
+def _frame_date(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> tuple[str, str] | None:
+    """The date of what is left of an insertion once the units the clauses name are cut
+    out, when each of its paragraphs is named through its points: "§ 23 относно чл. 39а,
+    ал. 1, ал. 2, т. 1 – 4, 8, 10 и 11 и ал. 4 – 11 … от 1 ноември 2019 г." and "§ 23
+    относно чл. 39а, ал. 2, т. 5 – 7 и 9 и ал. 3 … от 1 януари 2021 г." (ЗИД на ЗОП, ДВ бр.
+    86/2018, § 141): чл. 39а and its ал. 2 stand from the first of those days."""
+    if not loc.op.targets:
+        return None
+    art = loc.op.targets[0]
+    if art[-1].t in ("part", "division", "chapter", "section"):
+        # "10. В дял четвърти се създава глава двадесет и първа „а“ с чл. 182а – 182д" and
+        # "т. 10 относно чл. 182а – 182г … 9 месеца …", "т. 10 относно чл. 182д … три дни …"
+        # (ДВ бр. 66/2023, § 46): the chapter stands from the first of its articles' days;
+        # with an article no clause names (it stays in the frame), from the date of the rest
+        if any(_ART_LINE_RE.match(x) for x in loc.op.payload):
+            return None
+        return min((d for _, d in spec), default=None)
+    paras = [_para_seg(m.group(1)) for x in loc.op.payload if (m := _PARA_LINE_RE.match(x))]
+    dates = [d for u, d in spec if len(u) > len(art) and u[: len(art)] == art]
+    for p in paras:
+        if not any(len(u) > len(art) + 1 and u[: len(art) + 1] == (*art, p) for u, _ in spec):
+            return None  # a paragraph no clause names: the act's own date
+    return min(dates) if dates else None
+
+
+def _names(q: Path, path: Path) -> bool:
+    """``q`` names ``path`` or an ancestor of it; zones aside (a clause writes "§ 43")."""
+    return len(q) <= len(path) and all(
+        (a.t, a.n, a.s) == (b.t, b.n, b.s) for a, b in zip(q, path, strict=False)
+    )
 
 
 def _para_seg(label: str) -> Segment:
@@ -469,6 +552,81 @@ def _units_of(text: str) -> list[Path]:
     return out
 
 
+def _fill_letters(paths: list[Path]) -> list[Path]:
+    """ "глава тридесет и първа „а“ с чл. 411а – 411е": the articles between two lettered
+    endpoints of one number too."""
+    out = list(paths)
+    arts = [p for p in paths if len(p) == 1 and p[0].t == "art"]
+    for a in arts:
+        for b in arts:
+            if a[0].n == b[0].n and a[0].s + 1 < b[0].s:
+                out += [(Segment(t="art", n=a[0].n, s=k),) for k in range(a[0].s + 1, b[0].s)]
+    return out
+
+
+def defer_to_pending(groups: list[Group]) -> list[Group]:
+    """An op on a unit that an earlier act creates but has not yet put in force takes
+    effect with it: глава 31а (ДВ бр. 13/2011, in force 1.01.2012) is amended by бр. 61/2011
+    and its чл. 411а, ал. 4 voided by КС (бр. 93/2011) before that day. So do edits of
+    words such an act puts in."""
+    made = [
+        (h, _fill_letters(list(loc.op.targets)))
+        for h in groups
+        for loc in h.ops
+        if loc.op.kind == "insert"
+    ]
+    put = [
+        (h, loc)
+        for h in groups
+        for loc in h.ops
+        if loc.op.kind in ("replace-words", "insert-words", "append-words")
+    ]
+
+    def before(h: Group, g: Group) -> bool:
+        # published earlier: a recipe may list the КС rulings last (ГПК), and бр. 55/2025
+        # re-enacting чл. 78а after КС Решение № 11/2024 voided it is no earlier act
+        return (h.source.dv.date or "", h.order) < (g.source.dv.date or "", g.order)
+
+    out: list[Group] = []
+    for g in groups:
+        keep: list[Located] = []
+        later: dict[str, list[Located]] = {}
+        for loc in g.ops:
+            dates = [
+                h.in_force
+                for h, paths in made
+                if before(h, g)
+                and h.source.id != g.source.id
+                and h.in_force > g.in_force
+                and any(is_prefix(p, t) for p in paths for t in loc.op.targets)
+            ]
+            if loc.op.kind in ("replace-words", "delete-words") and loc.op.old:
+                # "думите „244а – 246“ се заменят с „243 – 246“" (ДВ бр. 61/2011, § 1): words
+                # an earlier act puts in from a later day (бр. 13/2011, from 1.01.2012)
+                dates += [
+                    h.in_force
+                    for h, x in put
+                    if before(h, g)
+                    and h.source.id != g.source.id
+                    and h.in_force > g.in_force
+                    and loc.op.old in (x.op.new or "")
+                    and any(t in x.op.targets for t in loc.op.targets)
+                ]
+            if dates:
+                later.setdefault(max(dates), []).append(loc)
+            else:
+                keep.append(loc)
+        if not later:
+            out.append(g)
+            continue
+        if keep:
+            out.append(replace(g, ops=keep))
+        for k, (date, ops) in enumerate(sorted(later.items())):
+            out.append(replace(g, ops=ops, in_force=date, rule=f"{g.rule}; with the unit it amends",
+                               order=g.order + k + 1))  # fmt: skip
+    return out
+
+
 def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> list[Located]:
     dates = {path_slug(p): d for p, d in spec}
     rest: list[str] = []
@@ -478,6 +636,8 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
     t0 = loc.op.targets[0] if loc.op.targets else ()
     art: Path | None = t0[:1] if len(t0) >= 2 and t0[0].t == "art" else None
     taken: str | None = None  # the paragraph taken out, whose points follow it
+    whole = False  # an article the op creates, taken out whole from its heading line
+    left: list[Path] = []  # paragraphs left in the frame
     for line in loc.op.payload:
         head = _ART_LINE_RE.match(line)
         para: Segment | None = None
@@ -492,7 +652,12 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
             taken = None
         elif art is not None and not re.match(r"„?\d+\.|„?[а-я]\)", line):
             art, taken = None, None  # a heading closes the article
-        if art is not None and path_slug(art) in dates:
+        if head is not None:
+            whole = path_slug(art) in dates if art is not None else False
+        # "§ 20 относно чл. 151 … с изключение на … чл. 151, ал. 5, 6, 7 и 9" (ДВ бр. 54/2010,
+        # § 38) on "Създават се ал. 5 – 9": a date for the article is not one for the
+        # paragraphs an op adds to it
+        if art is not None and whole:
             k = path_slug(art)
             later.setdefault(k, (art, dates[k], []))[2].append(line)
             continue
@@ -509,6 +674,8 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
         if taken is not None and para is None:
             later[taken][2].append(line)  # a point of the paragraph taken out
             continue
+        if art is not None and para is not None:
+            left.append((*art, para))
         rest.append(line)
     if not later:
         return [loc]
@@ -520,6 +687,10 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
         t for t in loc.op.targets
         if path_slug(t) not in gone and (len(t) != 1 or t[-1].t != "art" or path_slug(t) in kept)
     ]  # fmt: skip
+    if any(len(t) > 1 and t[-1].t == "para" for t in loc.op.targets):
+        # "Създават се ал. 3а – 3ж" with ал. 3а, 3б, 3г and 3ж dated (ДВ бр. 105/2018, § 14,
+        # т. 2; ЗДвП чл. 179): the range's ends are gone, ал. 3в, 3д and 3е stay
+        targets = [t for t in left if path_slug(t) not in gone]
     out = [replace(loc, op=replace(loc.op, payload=rest, targets=targets))] if targets else []
     for target, date, lines in later.values():
         out.append(replace(loc, op=replace(loc.op, payload=lines, targets=[target]), in_force=date))
@@ -559,8 +730,8 @@ def postponements(
             key = (int(h.group("n")), int(h.group("y"))) if h is not None else (0, 0)
             foreign = h is not None and any(t.endswith(" на " + act) for t in titles.get(key, []))
             if h is not None and (any(act.startswith(n) for n in names) or foreign):
-                ms = re.match(r"(?:§\s*\d+\.\s*)?В\s+§\s*(\d+)", line)
-                hsec = h.groupdict().get("sec")
+                ms = re.match(r"(?:(?:§\s*\d+|Параграф\s+единствен)\.\s*)?В\s+§\s*(\d+)", line)
+                hsec = h.groupdict().get("sec") or h.groupdict().get("sec2")
                 cur = (*key, int(ms.group(1)) if ms else int(hsec) if hsec else None)
                 of = "" if any(act.startswith(n) for n in names) else act
             elif own is not None and mo is not None:
@@ -581,6 +752,9 @@ def postponements(
             both = line
             if re.search(r"Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:\s*$", line) and k + 1 < len(lines):
                 both = f"{line} {lines[k + 1]}"  # the new point on the next line
+            if (mf := _POSTPONE_AFTER_RE.search(line)) is not None:
+                what = f"{mf['pt']}\x1f{mf['after']}\x1f{mf['clause']}"
+                out.setdefault((cur[0], cur[1]), []).append((int(mf["sec"]), "after", what, by, of))
             if (ma := _POSTPONE_ADD_RE.search(both)) is not None and cur[2] is not None:
                 # the clause text stands in for the new date; "+" marks it
                 clause = ma.group("clause")
@@ -713,11 +887,25 @@ def consolidate_sources(
             continue
         own = target_gen in src.title
         located, clauses = ops_for_act(
-            split_instructions(am_lines), own=own, target_title=title, target_genitive=target_gen
+            split_instructions(am_lines),
+            own=own,
+            target_title=title,
+            target_genitive=target_gen,
+            aliases=names,
         )
         ops = [c.op for c in clauses]
         for sec, old_date, new_date, by, of in moved.get((src.dv.number, src.dv.year), []):
             if of and not " ".join(src.title.split()).endswith(" на " + of):
+                continue
+            if old_date == "after":
+                pt, after, words = new_date.split("\x1f")
+                for o in list(ops):
+                    if re.match(rf"§\s*{sec},\s*т\.\s*{pt}\b", o.unit) and after in o.raw:
+                        cut = o.raw.index(after) + len(after)
+                        added, _ = classify_text(f"{o.raw[:cut]}, {words}", _Ctx(), unit=o.unit)
+                        ops += [replace(a, raw=f"{a.raw} [{by}]")
+                                for a in added if a.kind == "set-in-force"]  # fmt: skip
+                        break
                 continue
             if old_date == "+":
                 added, _ = classify_text(new_date, _Ctx(), unit=f"§ {sec}")
@@ -734,6 +922,7 @@ def consolidate_sources(
         located = split_by_clauses(located, ops, src.promulgated)
         seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
+    groups = defer_to_pending(groups)
     hist = run(state, base_src, base_in_force, groups)
     return Consolidated(
         slug,
@@ -889,7 +1078,9 @@ def build_units(c: Consolidated) -> list[Unit]:
                 path=list(last.path),
                 label=format_path(last.path),
                 heading=last.heading,
-                parent=last.parent,
+                # a parent changes without a new version ("наименованието „Раздел І …“ се
+                # заличава", ДВ бр. 63/2017, § 37 on НПК): the final state's
+                parent=st.nodes[slug].parent if slug in st.nodes else last.parent,
                 versions=[_version(r, short_of) for r in recs],
             )
         )
@@ -917,10 +1108,24 @@ def _lineage_at(units: dict[str, Unit], slug: str, date: str) -> int | None:
     return None
 
 
+def _slug_at(by_lineage: dict[int, list[tuple[str, str, str | None]]], lineage: int,
+             date: str) -> str | None:  # fmt: skip
+    """Where a unit of that lineage stood on that day."""
+    for slug, a, b in by_lineage.get(lineage, []):
+        if a <= date and (b is None or date < b):
+            return slug
+    return None
+
+
 def build_references(
     c: Consolidated, units: list[Unit], registry: Registry
 ) -> tuple[list[Reference], dict[str, VersionRec]]:
     by_slug = {u.slug: u for u in units}
+    by_lineage: dict[int, list[tuple[str, str, str | None]]] = {}
+    for u in units:
+        for v in u.versions:
+            if v.lineage is not None:
+                by_lineage.setdefault(v.lineage, []).append((u.slug, v.span.from_, v.span.to))
     refs: list[Reference] = []
     origin: dict[str, VersionRec] = {}
     spent = _amending_units(c)
@@ -929,17 +1134,37 @@ def build_references(
     # words are in force. Not from publication: an amendment that inserts ал. 4 and in
     # the same act rewrites "ал. 1 – 3" as "ал. 1 – 4" (both in force later) means the
     # new ал. 4, not the one that stands there while the change is pending.
-    enacted: dict[tuple[int, int], str] = {}
+    #: the live versions of each (lineage, enactment), under whatever number they stood
+    carried: dict[tuple[int, int], list[tuple[str, str | None, str]]] = {}
     for recs in c.history.versions.values():
         for rec in recs:
             if rec.status != "live":
                 continue
             k = (rec.node.lineage, rec.node.enactment)
-            if k not in enacted or rec.start < enacted[k]:
-                enacted[k] = rec.start
+            carried.setdefault(k, []).append((rec.start, rec.stop, rec.node.text or ""))
+
+    def words_since(k: tuple[int, int], quote: str, start: str) -> str:
+        """The first day of the unbroken run of versions up to ``start`` that read
+        ``quote``. "Досегашната ал. 7 става ал. 8 и в нея думите „2, 3 и 5“ се заменят с
+        „2, 3, 5 и 6“" (ЗДДС, ДВ бр. 97/2017, § 7): "ал. 6" is the new ал. 6 the same §
+        creates, not the one that stood there when the unit was enacted."""
+        day = start
+        while (prev := next((a for a, b, t in carried.get(k, []) if b == day and quote in t),
+                            None)) is not None:  # fmt: skip
+            day = prev
+        return day
 
     def exists(p: Path) -> bool:
         return path_slug(p) in by_slug
+
+    crime_units = {
+        u.slug
+        for u in by_slug.values()
+        if any(v.text and _NAMES_CRIMES_RE.search(v.text) for v in u.versions)
+    }
+
+    def names_crimes(p: Path) -> bool:
+        return path_slug(p) in crime_units
 
     def lead_bases(path: Path, date: str) -> tuple[Path, ...]:
         """Units cited by the lead-in ("… :") of the citing unit's parent on ``date``."""
@@ -973,6 +1198,7 @@ def build_references(
                 registry=registry,
                 exists=exists,
                 bases=lead_bases(rec.node.path, rec.start),
+                names_crimes=names_crimes,
             ):
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])
@@ -1002,8 +1228,19 @@ def build_references(
             )
             intended = None
             if m.act == c.slug and m.path and not _COMMENCEMENT_RE.match(sp.rec.node.text):
-                since = enacted.get((sp.rec.node.lineage, sp.rec.node.enactment), sp.start)
-                intended = _lineage_at(by_slug, path_slug(m.path), min(since, sp.start))
+                since = words_since((sp.rec.node.lineage, sp.rec.node.enactment), m.quote,
+                                    sp.start)  # fmt: skip
+                tgt_then = m.path
+                was = _slug_at(by_lineage, sp.rec.node.lineage, since)
+                if (
+                    was is not None
+                    and m.path[:1] == src_path[:1]
+                    and was.split("/")[0] != slug.split("/")[0]
+                ):
+                    # "лицата по ал. 1 и 2" in чл. 247б, ал. 3, renumbered as чл. 247в (ДВ бр.
+                    # 110/2020): on the day its words were enacted they meant чл. 247б, ал. 1
+                    tgt_then = (*parse_slug(was)[:1], *m.path[1:])
+                intended = _lineage_at(by_slug, path_slug(tgt_then), since)
             refs.append(
                 Reference.model_validate(
                     {

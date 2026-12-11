@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 98.6,
-      "references": 1202,
+      "references": 1186,
       "findings": {
         "proven": 0,
         "probable": 16,
@@ -1058,7 +1058,7 @@
         "date": "2011-10-21",
         "idObj": 2788
       },
-      "change": "Изменен с ЗИД на ЗМ: 2 приложени промени",
+      "change": "Изменен с ЗИД на ЗМ: 3 приложени промени",
       "units": [
         "chl-141/al-4",
         "chl-164/al-8"
@@ -1949,7 +1949,7 @@
         "date": "2016-08-09",
         "idObj": 6064
       },
-      "change": "Изменен с ЗИД на ЗСВ: 422 приложени промени, 4 неприложени (частична консолидация)",
+      "change": "Изменен с ЗИД на ЗСВ: 423 приложени промени, 4 неприложени (частична консолидация)",
       "units": [
         "chl-18/al-1/t-4",
         "chl-18/al-1/t-11",
@@ -4037,15 +4037,26 @@
         "chl-68v/t-3",
         "chl-68d/al-1",
         "chl-68d/al-3",
+        "glava-4/razdel-6a",
         "chl-100a",
         "chl-100a/al-1",
         "chl-100a/al-2",
+        "chl-100b",
+        "chl-100v",
+        "chl-100v/al-1",
+        "chl-100v/al-2",
+        "chl-100g",
+        "chl-100d",
         "chl-100e",
         "chl-100e/al-1",
         "chl-100e/al-2",
+        "glava-4/razdel-7a",
         "chl-107a",
         "chl-107a/al-1",
         "chl-107a/al-2",
+        "chl-107b",
+        "chl-107b/al-1",
+        "chl-107b/al-2",
         "chl-107v",
         "chl-136/al-1",
         "chl-136/al-2",
@@ -90230,7 +90241,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -90254,6 +90266,37 @@
               ],
               "label": "§ 26 от ЗИД на ЗСВ (ДВ, бр. 1 от 2011 г.)",
               "slug": "par-26"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1907
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
             }
           },
           "consolidation": "derived",
@@ -90526,7 +90569,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -90556,6 +90600,37 @@
           "textSha256": "b8c80b75da6358103dea69c12442d773a172a7f3f50b13a31b5ca4758176e9c1",
           "consolidation": "derived",
           "lineage": 1911
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1911
         }
       ]
     },
@@ -90574,7 +90649,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -90598,6 +90674,37 @@
               ],
               "label": "§ 26 от ЗИД на ЗСВ (ДВ, бр. 1 от 2011 г.)",
               "slug": "par-26"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1912
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
             }
           },
           "consolidation": "derived",
@@ -90626,7 +90733,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -90656,6 +90764,37 @@
           "textSha256": "9c10bad33e8f4d73350b8d53b97b5d2a17491b1c94f66a1d277acfa0b4a264df",
           "consolidation": "derived",
           "lineage": 1913
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1913
         }
       ]
     },
@@ -90680,7 +90819,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -90708,6 +90848,37 @@
           },
           "text": "Съставът на съда се председателства от най-старшия по длъжност или ранг съдия.",
           "textSha256": "fe6787e17b726baca92e6eb18bd12ccaddf28a05844e79634e81412d0945f9f1",
+          "consolidation": "derived",
+          "lineage": 1914
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
+            }
+          },
           "consolidation": "derived",
           "lineage": 1914
         }
@@ -90762,7 +90933,8 @@
         },
         {
           "span": {
-            "from": "2016-08-09"
+            "from": "2016-08-09",
+            "to": "2022-07-28"
           },
           "published": "2016-08-09",
           "status": "live",
@@ -90792,6 +90964,37 @@
           "textSha256": "cc673dc571fddfed6ff7cc0c1b54e2ff99568621811e154f23995e4fdc99bf1f",
           "consolidation": "derived",
           "lineage": 1915
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1915
         }
       ]
     },
@@ -90810,7 +91013,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -90838,6 +91042,37 @@
           },
           "text": "Председателят на специализирания наказателен съд има съответно правомощията на председател на окръжен съд.",
           "textSha256": "6dd112cb76c905caeca9b57bc7d8bd8c3cd9b6be92fb931743434a428d291d2b",
+          "consolidation": "derived",
+          "lineage": 1916
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 15,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 15 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-15"
+            }
+          },
           "consolidation": "derived",
           "lineage": 1916
         }
@@ -94879,7 +95114,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -94903,6 +95139,37 @@
               ],
               "label": "§ 28 от ЗИД на ЗСВ (ДВ, бр. 1 от 2011 г.)",
               "slug": "par-28"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1922
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 16,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 16 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-16"
             }
           },
           "consolidation": "derived",
@@ -95175,7 +95442,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -95199,6 +95467,37 @@
               ],
               "label": "§ 28 от ЗИД на ЗСВ (ДВ, бр. 1 от 2011 г.)",
               "slug": "par-28"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1926
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 16,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 16 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-16"
             }
           },
           "consolidation": "derived",
@@ -95295,7 +95594,8 @@
         },
         {
           "span": {
-            "from": "2017-11-14"
+            "from": "2017-11-14",
+            "to": "2022-07-28"
           },
           "published": "2017-11-10",
           "status": "live",
@@ -95325,6 +95625,37 @@
           "textSha256": "9a0161683a02d5a9ef6a863f7079d5f11e0b1cbb65cf973c08498838e6a9e453",
           "consolidation": "derived",
           "lineage": 1927
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 16,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 16 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-16"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1927
         }
       ]
     },
@@ -95349,7 +95680,8 @@
       "versions": [
         {
           "span": {
-            "from": "2011-01-04"
+            "from": "2011-01-04",
+            "to": "2022-07-28"
           },
           "published": "2011-01-04",
           "status": "live",
@@ -95377,6 +95709,37 @@
           },
           "text": "Когато командироването по ал. 1 не е възможно, председателят на Върховния касационен съд може да командирова съдия от окръжен или апелативен съд със съответен ранг при спазване на условията на чл. 227.",
           "textSha256": "a0336a65c54544b76edcf94ec90e078113d7cf310aa4153939d73ceabb536b26",
+          "consolidation": "derived",
+          "lineage": 1928
+        },
+        {
+          "span": {
+            "from": "2022-07-28"
+          },
+          "published": "2022-04-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2022,
+              "number": 32,
+              "date": "2022-04-26",
+              "idObj": 10804
+            },
+            "by": {
+              "act": "zid-zsv-2022-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 16,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 16 от ЗИД на ЗСВ (ДВ, бр. 32 от 2022 г.)",
+              "slug": "par-16"
+            }
+          },
           "consolidation": "derived",
           "lineage": 1928
         }
@@ -131519,8 +131882,8 @@
               "slug": "zr/par-11"
             }
           },
-          "text": "За стаж по ал. 1 – 7 се зачита стажът, придобит на длъжност или професия, за която се изисква висше юридическо образование, включително стаж на лицата с висше юридическо образование на длъжност разследващ полицай с висше юридическо образование в системата на Министерството на вътрешните работи, разследващ полицай с висше юридическо образование в Министерството на отбраната.",
-          "textSha256": "d20e5e1a2b75578561874628fa015c07cdd8538a518c7b68f77dc2f6dd9b66d1",
+          "text": "За стаж по ал. 1 – 7 се зачита стажът, придобит на длъжност или професия, за която се изисква висше юридическо образование, включително стаж на лицата с висше юридическо образование на длъжност разследващ полицай с висше юридическо образование в системата на Министерството на вътрешните работи, разследващ полицай с висше юридическо образование в Министерството на отбраната или разследващ митнически инспектор в Агенция „Митници“.",
+          "textSha256": "8e565f7c5387d2e4808e1fb47fcfeb3b6d88310fbf7ccafa7cf504cb797bb6c8",
           "consolidation": "derived",
           "lineage": 767
         }
@@ -167877,7 +168240,7 @@
         }
       ],
       "label": "глава девета, раздел IIа",
-      "heading": "„Конкурс за повишаване в длъжност и за преместване на съдия, прокурор и следовател в органите на съдебната власт. Избор на административни ръководители на органите на съдебната власт",
+      "heading": "Конкурс за повишаване в длъжност и за преместване на съдия, прокурор и следовател в органите на съдебната власт. Избор на административни ръководители на органите на съдебната власт",
       "parent": "glava-9",
       "versions": [
         {
@@ -167924,7 +168287,7 @@
         }
       ],
       "label": "чл. 188",
-      "parent": "glava-9/razdel-2",
+      "parent": "glava-9/razdel-2a",
       "versions": [
         {
           "span": {
@@ -170142,7 +170505,7 @@
         }
       ],
       "label": "чл. 190",
-      "parent": "glava-9/razdel-2",
+      "parent": "glava-9/razdel-2a",
       "versions": [
         {
           "span": {
@@ -170198,7 +170561,7 @@
         }
       ],
       "label": "чл. 191",
-      "parent": "glava-9/razdel-2",
+      "parent": "glava-9/razdel-2a",
       "versions": [
         {
           "span": {
@@ -184884,8 +185247,8 @@
               "slug": "par-117"
             }
           },
-          "text": "Комисията по атестирането и конкурсите към съответната колегия започва периодичното атестиране не по-късно от 6 месеца преди изтичането на петгодишния срок.",
-          "textSha256": "6280106d428972d20ef2b449b9ae10bb618f4ee748cbe82a6f10bb16c22b71de",
+          "text": "Комисията по атестирането и конкурсите към съответната колегия започва периодичното атестиране не по-късно от шест месеца преди изтичането на петгодишния срок.",
+          "textSha256": "5822a22f08b9991b020d5d09507fdaa854db41ded3a345950b6321925311daf3",
           "consolidation": "derived",
           "lineage": 970
         },
@@ -225623,7 +225986,7 @@
         }
       ],
       "label": "чл. 308",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -227471,7 +227834,7 @@
         }
       ],
       "label": "чл. 310",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -232737,7 +233100,7 @@
         }
       ],
       "label": "чл. 317",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -232947,7 +233310,7 @@
         }
       ],
       "label": "чл. 318",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -233451,7 +233814,7 @@
         }
       ],
       "label": "чл. 319",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -235603,7 +235966,7 @@
         }
       ],
       "label": "чл. 323",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -236407,7 +236770,7 @@
         }
       ],
       "label": "чл. 325",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -236847,7 +237210,7 @@
         }
       ],
       "label": "чл. 326",
-      "parent": "glava-16",
+      "parent": "glava-16/razdel-1",
       "versions": [
         {
           "span": {
@@ -327965,7 +328328,8 @@
       "live": {
         "from": "2012-07-07",
         "to": "2016-04-12"
-      }
+      },
+      "intended": 815
     },
     {
       "id": "zsv-chl-175-al-1--r1",
@@ -329011,7 +329375,8 @@
       "live": {
         "from": "2012-07-07",
         "to": "2016-08-09"
-      }
+      },
+      "intended": 815
     },
     {
       "id": "zsv-chl-176-al-2--r1",
@@ -361306,7 +361671,8 @@
       "start": 153,
       "end": 170,
       "live": {
-        "from": "2016-08-09"
+        "from": "2016-08-09",
+        "to": "2022-07-28"
       },
       "intended": 445
     },
@@ -361349,7 +361715,8 @@
       "start": 153,
       "end": 170,
       "live": {
-        "from": "2016-08-09"
+        "from": "2016-08-09",
+        "to": "2022-07-28"
       },
       "intended": 446
     },
@@ -361392,7 +361759,8 @@
       "start": 153,
       "end": 170,
       "live": {
-        "from": "2016-08-09"
+        "from": "2016-08-09",
+        "to": "2022-07-28"
       },
       "intended": 1906
     },
@@ -361435,7 +361803,8 @@
       "start": 153,
       "end": 170,
       "live": {
-        "from": "2016-08-09"
+        "from": "2016-08-09",
+        "to": "2022-07-28"
       },
       "intended": 447
     },
@@ -361478,7 +361847,8 @@
       "start": 153,
       "end": 170,
       "live": {
-        "from": "2016-08-09"
+        "from": "2016-08-09",
+        "to": "2022-07-28"
       },
       "intended": 2540
     },
@@ -362147,7 +362517,8 @@
       "start": 373,
       "end": 380,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 1032
     },
@@ -362196,7 +362567,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 3111
     },
@@ -362245,7 +362617,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 1034
     },
@@ -362294,7 +362667,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 1035
     },
@@ -362343,7 +362717,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 1821
     },
@@ -362392,7 +362767,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 2746
     },
@@ -362441,7 +362817,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 2747
     },
@@ -362490,7 +362867,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 2748
     },
@@ -362539,7 +362917,8 @@
       "start": 594,
       "end": 612,
       "live": {
-        "from": "2017-11-14"
+        "from": "2017-11-14",
+        "to": "2022-07-28"
       },
       "intended": 2749
     },
@@ -362588,7 +362967,8 @@
       "start": 23,
       "end": 31,
       "live": {
-        "from": "2011-01-04"
+        "from": "2011-01-04",
+        "to": "2022-07-28"
       },
       "intended": 1927
     },
@@ -362631,7 +363011,8 @@
       "start": 193,
       "end": 200,
       "live": {
-        "from": "2011-01-04"
+        "from": "2011-01-04",
+        "to": "2022-07-28"
       },
       "intended": 1032
     },
@@ -411140,13 +411521,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_chl_201_al_2__r1",
         "statement": "check corpus r_zsv_chl_201_al_2__r1 (ymd 2026 12 11) = .defect .voided\nfirstBreak corpus r_zsv_chl_201_al_2__r1 = some (ymd 2011 11 29)",
-        "source": "/-- чл. 201, ал. 2 от ЗСВ → чл. 209а от ЗСВ -/\ndef r_zsv_chl_201_al_2__r1 : Reference :=\n  ⟨⟨9, [.art 201 0 0, .para 2 0 0]⟩, ⟨9, [.art 209 1 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1820⟩\ntheorem f_zsv_chl_201_al_2__r1 : check corpus r_zsv_chl_201_al_2__r1 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (9000107016, g9000107016)) (List.mem_flatten.mpr ⟨p_32, List.mem_of_getElem? (i := 32) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_201_al_2__r1_blame : firstBreak corpus r_zsv_chl_201_al_2__r1 = some (ymd 2011 11 29) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000107016, g9000107016)) (List.mem_flatten.mpr ⟨p_32, List.mem_of_getElem? (i := 32) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 201, ал. 2 от ЗСВ → чл. 209а от ЗСВ -/\ndef r_zsv_chl_201_al_2__r1 : Reference :=\n  ⟨⟨11, [.art 201 0 0, .para 2 0 0]⟩, ⟨11, [.art 209 1 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1820⟩\ntheorem f_zsv_chl_201_al_2__r1 : check corpus r_zsv_chl_201_al_2__r1 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (11000107016, g11000107016)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 64) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_201_al_2__r1_blame : firstBreak corpus r_zsv_chl_201_al_2__r1 = some (ymd 2011 11 29) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000107016, g11000107016)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 64) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -411967,13 +412348,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_2_al_1__r1",
         "statement": "check corpus r_zsv_pzr_par_2_al_1__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_2_al_1__r1 = some (ymd 2016 4 12)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗСВ → чл. 21 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_1__r1 : Reference :=\n  ⟨⟨9, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨9, [.art 21 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 61⟩\ntheorem f_zsv_pzr_par_2_al_1__r1 : check corpus r_zsv_pzr_par_2_al_1__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000010752, g9000010752)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_1__r1_blame : firstBreak corpus r_zsv_pzr_par_2_al_1__r1 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000010752, g9000010752)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗСВ → чл. 21 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_1__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 21 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 61⟩\ntheorem f_zsv_pzr_par_2_al_1__r1 : check corpus r_zsv_pzr_par_2_al_1__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000010752, g11000010752)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_1__r1_blame : firstBreak corpus r_zsv_pzr_par_2_al_1__r1 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000010752, g11000010752)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412072,13 +412453,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_2_al_1__r2",
         "statement": "check corpus r_zsv_pzr_par_2_al_1__r2 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_2_al_1__r2 = some (ymd 2012 7 7)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗСВ → чл. 23, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨9, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨9, [.art 23 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 74⟩\ntheorem f_zsv_pzr_par_2_al_1__r2 : check corpus r_zsv_pzr_par_2_al_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zsv_pzr_par_2_al_1__r2 = some (ymd 2012 7 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗСВ → чл. 23, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 23 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 74⟩\ntheorem f_zsv_pzr_par_2_al_1__r2 : check corpus r_zsv_pzr_par_2_al_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zsv_pzr_par_2_al_1__r2 = some (ymd 2012 7 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412171,13 +412552,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_2_al_2__r1",
         "statement": "check corpus r_zsv_pzr_par_2_al_2__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_2_al_2__r1 = some (ymd 2016 4 12)",
-        "source": "/-- § 2, ал. 2 от ПЗР на ЗСВ → чл. 21 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨9, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨9, [.art 21 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 61⟩\ntheorem f_zsv_pzr_par_2_al_2__r1 : check corpus r_zsv_pzr_par_2_al_2__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000010752, g9000010752)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zsv_pzr_par_2_al_2__r1 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000010752, g9000010752)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 2 от ПЗР на ЗСВ → чл. 21 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨11, [.art 21 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 61⟩\ntheorem f_zsv_pzr_par_2_al_2__r1 : check corpus r_zsv_pzr_par_2_al_2__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000010752, g11000010752)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zsv_pzr_par_2_al_2__r1 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000010752, g11000010752)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412276,13 +412657,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_2_al_2__r2",
         "statement": "check corpus r_zsv_pzr_par_2_al_2__r2 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_2_al_2__r2 = some (ymd 2012 7 7)",
-        "source": "/-- § 2, ал. 2 от ПЗР на ЗСВ → чл. 23, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_2__r2 : Reference :=\n  ⟨⟨9, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨9, [.art 23 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 74⟩\ntheorem f_zsv_pzr_par_2_al_2__r2 : check corpus r_zsv_pzr_par_2_al_2__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_2__r2_blame : firstBreak corpus r_zsv_pzr_par_2_al_2__r2 = some (ymd 2012 7 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 2 от ПЗР на ЗСВ → чл. 23, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_2_al_2__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨11, [.art 23 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 74⟩\ntheorem f_zsv_pzr_par_2_al_2__r2 : check corpus r_zsv_pzr_par_2_al_2__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_2_al_2__r2_blame : firstBreak corpus r_zsv_pzr_par_2_al_2__r2 = some (ymd 2012 7 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412381,13 +412762,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_3_al_1__r1",
         "statement": "check corpus r_zsv_pzr_par_3_al_1__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_3_al_1__r1 = some (ymd 2016 4 12)",
-        "source": "/-- § 3, ал. 1 от ПЗР на ЗСВ → чл. 23, ал. 1 от ЗСВ -/\ndef r_zsv_pzr_par_3_al_1__r1 : Reference :=\n  ⟨⟨9, [.sec .pzr 3 0 0, .para 1 0 0]⟩, ⟨9, [.art 23 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 72⟩\ntheorem f_zsv_pzr_par_3_al_1__r1 : check corpus r_zsv_pzr_par_3_al_1__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_3_al_1__r1_blame : firstBreak corpus r_zsv_pzr_par_3_al_1__r1 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 3, ал. 1 от ПЗР на ЗСВ → чл. 23, ал. 1 от ЗСВ -/\ndef r_zsv_pzr_par_3_al_1__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 3 0 0, .para 1 0 0]⟩, ⟨11, [.art 23 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 72⟩\ntheorem f_zsv_pzr_par_3_al_1__r1 : check corpus r_zsv_pzr_par_3_al_1__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_3_al_1__r1_blame : firstBreak corpus r_zsv_pzr_par_3_al_1__r1 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412486,13 +412867,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_3_al_1__r2",
         "statement": "check corpus r_zsv_pzr_par_3_al_1__r2 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_3_al_1__r2 = some (ymd 2016 4 12)",
-        "source": "/-- § 3, ал. 1 от ПЗР на ЗСВ → чл. 23, ал. 2 от ЗСВ -/\ndef r_zsv_pzr_par_3_al_1__r2 : Reference :=\n  ⟨⟨9, [.sec .pzr 3 0 0, .para 1 0 0]⟩, ⟨9, [.art 23 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 73⟩\ntheorem f_zsv_pzr_par_3_al_1__r2 : check corpus r_zsv_pzr_par_3_al_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_3_al_1__r2_blame : firstBreak corpus r_zsv_pzr_par_3_al_1__r2 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000011776, g9000011776)) (List.mem_flatten.mpr ⟨p_29, List.mem_of_getElem? (i := 29) rfl, List.mem_of_getElem? (i := 75) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 3, ал. 1 от ПЗР на ЗСВ → чл. 23, ал. 2 от ЗСВ -/\ndef r_zsv_pzr_par_3_al_1__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 3 0 0, .para 1 0 0]⟩, ⟨11, [.art 23 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 73⟩\ntheorem f_zsv_pzr_par_3_al_1__r2 : check corpus r_zsv_pzr_par_3_al_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_3_al_1__r2_blame : firstBreak corpus r_zsv_pzr_par_3_al_1__r2 = some (ymd 2016 4 12) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000011776, g11000011776)) (List.mem_flatten.mpr ⟨p_38, List.mem_of_getElem? (i := 38) rfl, List.mem_of_getElem? (i := 89) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412585,13 +412966,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_8__r2",
         "statement": "check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4)",
-        "source": "/-- § 8 от ПЗР на ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_8__r2 : Reference :=\n  ⟨⟨9, [.sec .pzr 8 0 0]⟩, ⟨9, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 764⟩\ntheorem f_zsv_pzr_par_8__r2 : check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000083968, g9000083968)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_8__r2_blame : firstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000083968, g9000083968)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 8 от ПЗР на ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_8__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 8 0 0]⟩, ⟨11, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 764⟩\ntheorem f_zsv_pzr_par_8__r2 : check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000083968, g11000083968)) (List.mem_flatten.mpr ⟨p_40, List.mem_of_getElem? (i := 40) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_8__r2_blame : firstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000083968, g11000083968)) (List.mem_flatten.mpr ⟨p_40, List.mem_of_getElem? (i := 40) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412698,13 +413079,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_8__r3",
         "statement": "check corpus r_zsv_pzr_par_8__r3 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_zsv_pzr_par_8__r3 = some (ymd 2011 1 4)",
-        "source": "/-- § 8 от ПЗР на ЗСВ → чл. 164, ал. 4 от ЗСВ -/\ndef r_zsv_pzr_par_8__r3 : Reference :=\n  ⟨⟨9, [.sec .pzr 8 0 0]⟩, ⟨9, [.art 164 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 765⟩\ntheorem f_zsv_pzr_par_8__r3 : check corpus r_zsv_pzr_par_8__r3 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (9000083968, g9000083968)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_8__r3_blame : firstBreak corpus r_zsv_pzr_par_8__r3 = some (ymd 2011 1 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000083968, g9000083968)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 8 от ПЗР на ЗСВ → чл. 164, ал. 4 от ЗСВ -/\ndef r_zsv_pzr_par_8__r3 : Reference :=\n  ⟨⟨11, [.sec .pzr 8 0 0]⟩, ⟨11, [.art 164 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 765⟩\ntheorem f_zsv_pzr_par_8__r3 : check corpus r_zsv_pzr_par_8__r3 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (11000083968, g11000083968)) (List.mem_flatten.mpr ⟨p_40, List.mem_of_getElem? (i := 40) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_8__r3_blame : firstBreak corpus r_zsv_pzr_par_8__r3 = some (ymd 2011 1 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000083968, g11000083968)) (List.mem_flatten.mpr ⟨p_40, List.mem_of_getElem? (i := 40) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413148,13 +413529,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_30_al_5_t_1__r1",
         "statement": "check corpus r_zsv_pzr_par_30_al_5_t_1__r1 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_zsv_pzr_par_30_al_5_t_1__r1 = some (ymd 2009 5 4)",
-        "source": "/-- § 30, ал. 5, т. 1 от ПЗР на ЗСВ → чл. 385, ал. 5 от ЗСВ -/\ndef r_zsv_pzr_par_30_al_5_t_1__r1 : Reference :=\n  ⟨⟨9, [.sec .pzr 30 0 0, .para 5 0 0, .item 1 0 0]⟩, ⟨9, [.art 385 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 1630⟩\ntheorem f_zsv_pzr_par_30_al_5_t_1__r1 : check corpus r_zsv_pzr_par_30_al_5_t_1__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (9000197120, g9000197120)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_30_al_5_t_1__r1_blame : firstBreak corpus r_zsv_pzr_par_30_al_5_t_1__r1 = some (ymd 2009 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000197120, g9000197120)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 30, ал. 5, т. 1 от ПЗР на ЗСВ → чл. 385, ал. 5 от ЗСВ -/\ndef r_zsv_pzr_par_30_al_5_t_1__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 30 0 0, .para 5 0 0, .item 1 0 0]⟩, ⟨11, [.art 385 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 1630⟩\ntheorem f_zsv_pzr_par_30_al_5_t_1__r1 : check corpus r_zsv_pzr_par_30_al_5_t_1__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000197120, g11000197120)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_30_al_5_t_1__r1_blame : firstBreak corpus r_zsv_pzr_par_30_al_5_t_1__r1 = some (ymd 2009 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000197120, g11000197120)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413259,13 +413640,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_30_al_5_t_2__r1",
         "statement": "check corpus r_zsv_pzr_par_30_al_5_t_2__r1 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_zsv_pzr_par_30_al_5_t_2__r1 = some (ymd 2009 5 4)",
-        "source": "/-- § 30, ал. 5, т. 2 от ПЗР на ЗСВ → чл. 386, ал. 1 от ЗСВ -/\ndef r_zsv_pzr_par_30_al_5_t_2__r1 : Reference :=\n  ⟨⟨9, [.sec .pzr 30 0 0, .para 5 0 0, .item 2 0 0]⟩, ⟨9, [.art 386 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 1632⟩\ntheorem f_zsv_pzr_par_30_al_5_t_2__r1 : check corpus r_zsv_pzr_par_30_al_5_t_2__r1 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (9000197632, g9000197632)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 74) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_30_al_5_t_2__r1_blame : firstBreak corpus r_zsv_pzr_par_30_al_5_t_2__r1 = some (ymd 2009 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000197632, g9000197632)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 74) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 30, ал. 5, т. 2 от ПЗР на ЗСВ → чл. 386, ал. 1 от ЗСВ -/\ndef r_zsv_pzr_par_30_al_5_t_2__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 30 0 0, .para 5 0 0, .item 2 0 0]⟩, ⟨11, [.art 386 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 1632⟩\ntheorem f_zsv_pzr_par_30_al_5_t_2__r1 : check corpus r_zsv_pzr_par_30_al_5_t_2__r1 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (11000197632, g11000197632)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 88) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_30_al_5_t_2__r1_blame : firstBreak corpus r_zsv_pzr_par_30_al_5_t_2__r1 = some (ymd 2009 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000197632, g11000197632)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 88) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -414456,13 +414837,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_chl_360z_al_5__r1",
         "statement": "check corpus r_zsv_chl_360z_al_5__r1 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_zsv_chl_360z_al_5__r1 = some (ymd 2025 7 1)",
-        "source": "/-- чл. 360з, ал. 5 от ЗСВ → чл. 360з, ал. 3 от ЗСВ -/\ndef r_zsv_chl_360z_al_5__r1 : Reference :=\n  ⟨⟨9, [.art 360 8 0, .para 5 0 0]⟩, ⟨9, [.art 360 8 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 1), none⟩, some 2907⟩\ntheorem f_zsv_chl_360z_al_5__r1 : check corpus r_zsv_chl_360z_al_5__r1 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (9000184384, g9000184384)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 35) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_360z_al_5__r1_blame : firstBreak corpus r_zsv_chl_360z_al_5__r1 = some (ymd 2025 7 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000184384, g9000184384)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 35) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 360з, ал. 5 от ЗСВ → чл. 360з, ал. 3 от ЗСВ -/\ndef r_zsv_chl_360z_al_5__r1 : Reference :=\n  ⟨⟨11, [.art 360 8 0, .para 5 0 0]⟩, ⟨11, [.art 360 8 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 1), none⟩, some 2907⟩\ntheorem f_zsv_chl_360z_al_5__r1 : check corpus r_zsv_chl_360z_al_5__r1 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (11000184384, g11000184384)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_360z_al_5__r1_blame : firstBreak corpus r_zsv_chl_360z_al_5__r1 = some (ymd 2025 7 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000184384, g11000184384)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -414811,13 +415192,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_chl_175b_al_2_t_2__r6",
         "statement": "check corpus r_zsv_chl_175b_al_2_t_2__r6 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_zsv_chl_175b_al_2_t_2__r6 = some (ymd 2020 2 11)",
-        "source": "/-- чл. 175б, ал. 2, т. 2 от ЗСВ → чл. 175б, ал. 2, т. 6 от ЗСВ -/\ndef r_zsv_chl_175b_al_2_t_2__r6 : Reference :=\n  ⟨⟨9, [.art 175 2 0, .para 2 0 0, .item 2 0 0]⟩, ⟨9, [.art 175 2 0, .para 2 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, none⟩\ntheorem f_zsv_chl_175b_al_2_t_2__r6 : check corpus r_zsv_chl_175b_al_2_t_2__r6 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (9000089616, g9000089616)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_175b_al_2_t_2__r6_blame : firstBreak corpus r_zsv_chl_175b_al_2_t_2__r6 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000089616, g9000089616)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 175б, ал. 2, т. 2 от ЗСВ → чл. 175б, ал. 2, т. 6 от ЗСВ -/\ndef r_zsv_chl_175b_al_2_t_2__r6 : Reference :=\n  ⟨⟨11, [.art 175 2 0, .para 2 0 0, .item 2 0 0]⟩, ⟨11, [.art 175 2 0, .para 2 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, none⟩\ntheorem f_zsv_chl_175b_al_2_t_2__r6 : check corpus r_zsv_chl_175b_al_2_t_2__r6 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (11000089616, g11000089616)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 1) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_175b_al_2_t_2__r6_blame : firstBreak corpus r_zsv_chl_175b_al_2_t_2__r6 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000089616, g11000089616)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 1) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -414984,13 +415365,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_chl_175b_al_2_t_4__r6",
         "statement": "check corpus r_zsv_chl_175b_al_2_t_4__r6 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_zsv_chl_175b_al_2_t_4__r6 = some (ymd 2020 2 11)",
-        "source": "/-- чл. 175б, ал. 2, т. 4 от ЗСВ → чл. 175б, ал. 2, т. 6 от ЗСВ -/\ndef r_zsv_chl_175b_al_2_t_4__r6 : Reference :=\n  ⟨⟨9, [.art 175 2 0, .para 2 0 0, .item 4 0 0]⟩, ⟨9, [.art 175 2 0, .para 2 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, none⟩\ntheorem f_zsv_chl_175b_al_2_t_4__r6 : check corpus r_zsv_chl_175b_al_2_t_4__r6 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (9000089616, g9000089616)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_175b_al_2_t_4__r6_blame : firstBreak corpus r_zsv_chl_175b_al_2_t_4__r6 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000089616, g9000089616)) (List.mem_flatten.mpr ⟨p_31, List.mem_of_getElem? (i := 31) rfl, List.mem_of_getElem? (i := 87) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 175б, ал. 2, т. 4 от ЗСВ → чл. 175б, ал. 2, т. 6 от ЗСВ -/\ndef r_zsv_chl_175b_al_2_t_4__r6 : Reference :=\n  ⟨⟨11, [.art 175 2 0, .para 2 0 0, .item 4 0 0]⟩, ⟨11, [.art 175 2 0, .para 2 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, none⟩\ntheorem f_zsv_chl_175b_al_2_t_4__r6 : check corpus r_zsv_chl_175b_al_2_t_4__r6 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (11000089616, g11000089616)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 1) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_175b_al_2_t_4__r6_blame : firstBreak corpus r_zsv_chl_175b_al_2_t_4__r6 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000089616, g11000089616)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 1) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -415194,13 +415575,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_chl_360z_al_10__r1",
         "statement": "check corpus r_zsv_chl_360z_al_10__r1 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_zsv_chl_360z_al_10__r1 = some (ymd 2025 7 1)",
-        "source": "/-- чл. 360з, ал. 10 от ЗСВ → чл. 360з, ал. 7 от ЗСВ -/\ndef r_zsv_chl_360z_al_10__r1 : Reference :=\n  ⟨⟨9, [.art 360 8 0, .para 10 0 0]⟩, ⟨9, [.art 360 8 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2025 7 1), none⟩, some 2911⟩\ntheorem f_zsv_chl_360z_al_10__r1 : check corpus r_zsv_chl_360z_al_10__r1 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (9000184384, g9000184384)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 35) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_360z_al_10__r1_blame : firstBreak corpus r_zsv_chl_360z_al_10__r1 = some (ymd 2025 7 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000184384, g9000184384)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 35) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 360з, ал. 10 от ЗСВ → чл. 360з, ал. 7 от ЗСВ -/\ndef r_zsv_chl_360z_al_10__r1 : Reference :=\n  ⟨⟨11, [.art 360 8 0, .para 10 0 0]⟩, ⟨11, [.art 360 8 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2025 7 1), none⟩, some 2911⟩\ntheorem f_zsv_chl_360z_al_10__r1 : check corpus r_zsv_chl_360z_al_10__r1 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (11000184384, g11000184384)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_360z_al_10__r1_blame : firstBreak corpus r_zsv_chl_360z_al_10__r1 = some (ymd 2025 7 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000184384, g11000184384)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -415313,13 +415694,13 @@
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_chl_360z_al_10__r2",
         "statement": "check corpus r_zsv_chl_360z_al_10__r2 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_zsv_chl_360z_al_10__r2 = some (ymd 2025 7 1)",
-        "source": "/-- чл. 360з, ал. 10 от ЗСВ → чл. 360з, ал. 8 от ЗСВ -/\ndef r_zsv_chl_360z_al_10__r2 : Reference :=\n  ⟨⟨9, [.art 360 8 0, .para 10 0 0]⟩, ⟨9, [.art 360 8 0, .para 8 0 0]⟩, .explicit, ⟨(ymd 2025 7 1), none⟩, some 2912⟩\ntheorem f_zsv_chl_360z_al_10__r2 : check corpus r_zsv_chl_360z_al_10__r2 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (9000184384, g9000184384)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 35) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_360z_al_10__r2_blame : firstBreak corpus r_zsv_chl_360z_al_10__r2 = some (ymd 2025 7 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000184384, g9000184384)) (List.mem_flatten.mpr ⟨p_34, List.mem_of_getElem? (i := 34) rfl, List.mem_of_getElem? (i := 35) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 360з, ал. 10 от ЗСВ → чл. 360з, ал. 8 от ЗСВ -/\ndef r_zsv_chl_360z_al_10__r2 : Reference :=\n  ⟨⟨11, [.art 360 8 0, .para 10 0 0]⟩, ⟨11, [.art 360 8 0, .para 8 0 0]⟩, .explicit, ⟨(ymd 2025 7 1), none⟩, some 2912⟩\ntheorem f_zsv_chl_360z_al_10__r2 : check corpus r_zsv_chl_360z_al_10__r2 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (11000184384, g11000184384)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zsv_chl_360z_al_10__r2_blame : firstBreak corpus r_zsv_chl_360z_al_10__r2 = some (ymd 2025 7 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000184384, g11000184384)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

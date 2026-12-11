@@ -132,6 +132,17 @@ _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 # The space after "1." / "а)" is sometimes missing in ДВ HTML ("1.пълнотата …").
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
+# "a) непреодолима сила;" with a Latin "a" (ДВ бр. 106/2023, § 5, чл. 80, ал. 2, т. 1 and 3)
+_LATIN_LOOKALIKE = str.maketrans("aeopcxyk", "аеорсхук")
+
+
+def cyrillic_letter(line: str) -> str:
+    """The line with a Latin look-alike letter designator ("a)") spelled in Cyrillic."""
+    if len(line) > 2 and line[1] == ")" and line[0] in "aeopcxyk":
+        return line[0].translate(_LATIN_LOOKALIKE) + line[1:]
+    return line
+
+
 _CLOSING_RE = re.compile(
     r"^(?:(?:Законът|Кодексът|Наредбата|Правилникът|Постановлението|Правилата)\s+(?:е|са)\s+"
     r"(?:приет|приета|прието|приети)\b|Председател на Народното събрание|Министър-председател\s*:)"
@@ -154,7 +165,7 @@ def _is_unit_start(line: str) -> bool:
         or _SEC_RE.match(line)
         or _PARA_RE.match(line)
         or _ITEM_RE.match(line)
-        or _LETTER_RE.match(line)
+        or _LETTER_RE.match(cyrillic_letter(line))
         or parse_heading(line)
         or parse_zone(line)
     )
@@ -178,6 +189,14 @@ _INSTRUCTION_RE = re.compile(
 
 
 # --------------------------------------------------------------------------- parser
+
+
+def bare_title(title: str) -> str:
+    """ "Раздел ІІа „Конкурс за повишаване …“" (ДВ бр. 1/2011, § 59): a heading's title set
+    in quotes of its own is not quoted."""
+    if title.startswith("„") and title.count("„") == 1:
+        return title[1:].removesuffix("“").strip()
+    return title
 
 
 class _ActBuilder:
@@ -230,7 +249,7 @@ class _ActBuilder:
             path = (*(self.heads["chapter"].path if "chapter" in self.heads else ()), seg)
         parent = self.heading_parent()
         u = self.add(path, "", parent, line)
-        u.heading = title or None
+        u.heading = bare_title(title) or None
         self.heads[t] = u
         self.zone = None
         self.top = self.para = self.item = self.letter = None
@@ -402,7 +421,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             b.para_unit(m, i)
         elif b.top is not None and (m := _ITEM_RE.match(line)):
             b.item_unit(m, i)
-        elif b.top is not None and (m := _LETTER_RE.match(line)):
+        elif b.top is not None and (m := _LETTER_RE.match(cyrillic_letter(line))):
             b.letter_unit(m, i)
         elif (
             i + 1 < n

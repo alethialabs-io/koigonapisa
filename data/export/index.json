@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:23:50Z",
+  "generatedAt": "2026-12-11T21:00:35Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2144,
+        "references": 2142,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -83,6 +83,35 @@
         "findings": {
           "proven": 0,
           "probable": 2,
+          "signal": 1
+        }
+      }
+    },
+    {
+      "slug": "npk",
+      "kind": "kodeks",
+      "title": "Наказателно-процесуален кодекс",
+      "short": "НПК",
+      "promulgated": {
+        "year": 2005,
+        "number": 86,
+        "date": "2005-10-28",
+        "idObj": 229
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 59,
+        "date": "2026-06-30",
+        "idObj": 12566
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 100.0,
+        "references": 1673,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
           "signal": 1
         }
       }
@@ -174,6 +203,35 @@
       }
     },
     {
+      "slug": "zdds",
+      "kind": "zakon",
+      "title": "Закон за данък върху добавената стойност",
+      "short": "ЗДДС",
+      "promulgated": {
+        "year": 2006,
+        "number": 63,
+        "date": "2006-08-04",
+        "idObj": 312
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 110,
+        "date": "2026-12-08",
+        "idObj": 12761
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.9,
+        "references": 2755,
+        "findings": {
+          "proven": 0,
+          "probable": 2,
+          "signal": 7
+        }
+      }
+    },
+    {
       "slug": "zdvp",
       "kind": "zakon",
       "title": "Закон за движението по пътищата",
@@ -252,7 +310,7 @@
       "consolidation": "partial",
       "health": {
         "score": 98.6,
-        "references": 1202,
+        "references": 1186,
         "findings": {
           "proven": 0,
           "probable": 16,
@@ -291,10 +349,10 @@
     }
   ],
   "totals": {
-    "acts": 10,
-    "references": 9742,
+    "acts": 12,
+    "references": 14152,
     "proven": 0,
-    "probable": 38,
-    "signal": 36
+    "probable": 41,
+    "signal": 44
   }
 }

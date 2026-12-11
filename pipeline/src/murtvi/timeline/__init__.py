@@ -175,19 +175,26 @@ def build_groups(
     return list(groups.values())
 
 
+_WHOLE = ("art", "chapter", "part", "division")
+
+
 def _moves_articles(g: Group, *, some: bool = False) -> bool:
-    """The § only creates or renumbers whole articles (``some``: it renumbers one, and
-    may then amend it: "Досегашният чл. 148б става чл. 148в и в него …")."""
+    """The § only creates or renumbers whole articles or chapters (``some``: it renumbers
+    one, and may then amend it: "Досегашният чл. 148б става чл. 148в и в него …"; or it
+    repeals the old units by their old numbers: "Досегашната глава осемнадесета … с чл.
+    152 – 159 се отменя", ДВ бр. 105/2014, § 18, after § 17 created the new one)."""
+
+    def whole(loc: Located) -> bool:
+        return all(len(t) == 1 and t[0].t in _WHOLE for t in loc.op.targets)
+
     if some:
         return any(
-            loc.op.kind == "renumber"
-            and all(len(t) == 1 and t[0].t == "art" for t in loc.op.targets)
+            (loc.op.kind == "renumber" and whole(loc))
+            or (loc.op.kind == "repeal" and "досегашн" in loc.op.raw.lower() and whole(loc))
             for loc in g.ops
         )
     return bool(g.ops) and all(
-        loc.op.kind in ("insert", "renumber")
-        and not loc.op.sentence
-        and all(len(t) == 1 and t[0].t == "art" for t in loc.op.targets)
+        loc.op.kind in ("insert", "renumber") and not loc.op.sentence and whole(loc)
         for loc in g.ops
     )
 

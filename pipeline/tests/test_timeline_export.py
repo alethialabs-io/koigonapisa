@@ -21,7 +21,7 @@ from murtvi.export.build import (
     validate,
     write_json,
 )
-from murtvi.legal.paths import parse_slug
+from murtvi.legal.paths import parse_slug, path_slug
 from murtvi.model import DvIssue, Finding, dump
 from murtvi.parse.amending import AmendOp
 from murtvi.refs.registry import Registry
@@ -234,6 +234,115 @@ def test_article_cascade_across_sections(registry: Registry) -> None:
     ]
 
 
+def test_new_chapter_created_before_the_old_one_is_repealed(registry: Registry) -> None:
+    # ДВ бр. 105/2014, §§ 17 – 18 (ЗДДС): "Създава се нова глава осемнадесета с чл. 152 –
+    # 159и", then "Досегашната глава осемнадесета … с чл. 152 – 159 се отменя"
+    base = [*BASE[:7], "Глава втора", "СТАРА", "Чл. 4. Старо.", "Чл. 5. Старо пет.", *BASE[7:]]
+    zid = [
+        *ZID[:3],
+        "§ 1. Създава се нова глава втора с чл. 4 и 4а:",
+        "„Глава втора",
+        "НОВА",
+        "Чл. 4. Ново.",
+        "Чл. 4а. Ново а.“",
+        "§ 2. Досегашната глава втора „Стара“ с чл. 4 и 5 се отменя.",
+        *ZID[-3:],
+    ]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid)],
+    )
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    final = c.history.final
+    assert final is not None
+    assert final.nodes["glava-2"].status == "live"
+    assert [final.nodes[k].text for k in ("chl-4", "chl-4a")] == ["Ново.", "Ново а."]
+    assert final.nodes["chl-5"].status == "repealed"
+
+
+def test_a_citation_the_amending_act_rewrote_means_the_unit_it_created(
+    registry: Registry,
+) -> None:
+    # ДВ бр. 97/2017, § 7 (ЗДДС чл. 79): "Създава се нова ал. 6 … Досегашната ал. 7 става
+    # ал. 8 и в нея думите „2, 3 и 5“ се заменят с „2, 3, 5 и 6“": the "6" it writes is the
+    # new ал. 6, though the words of the unit were enacted before it
+    base = [*BASE[:2], "Чл. 1. (1) Първа.", "(2) Стара втора.", "(3) Алинеи 1 и 9 се прилагат.",
+            *BASE[7:]]  # fmt: skip
+    zid = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се правят следните изменения:",
+        "1. Създава се нова ал. 2:",
+        "„(2) Нова втора.“",
+        "2. Досегашната ал. 2 става ал. 3.",
+        "3. Досегашната ал. 3 става ал. 4 и в нея думите „1 и 9“ се заменят с „1, 2 и 9“.",
+        *ZID[-3:],
+    ]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid)],
+    )
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    act = build_act(c, registry, "2026-12-10")
+    assert [(f.src.slug, f.tgt.slug, f.kind) for f in act.findings] == [
+        ("chl-1/al-4", "chl-1/al-9", "dangling")
+    ]
+
+
+def test_a_clause_added_after_words_of_another_clause(registry: Registry) -> None:
+    # ЗИД на ЗОП (ДВ бр. 86/2018), § 141, т. 4: "параграф 19 относно чл. 36а, ал. 5 и § 23
+    # относно чл. 39а, ал. 2 …, които влизат в сила от 1 януари 2021 г."; ДВ бр. 102/2019,
+    # § 56, т. 4: "В § 141, т. 4 след думите „чл. 36а, ал. 5“ се поставя запетая и се добавя „която
+    # влиза в сила от 1 януари 2020 г.“"
+    t = "Закон за изменение и допълнение на Закона за примерните препратки"
+    z1 = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се създава ал. 4:",
+        "„(4) Четвърта.“",
+        "§ 2. Създава се чл. 2а:",
+        "„Чл. 2а. Нов.“",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 3. Законът влиза в сила от 1 юли 2023 г., с изключение на:",
+        "1. параграф 1 относно чл. 1, ал. 4 и § 2 относно чл. 2а, които влизат в сила от 1 "
+        "януари 2030 г.",
+        ZID[-1],
+    ]
+    z2 = [
+        *ZID[:3],
+        "§ 1. В чл. 3 думите „по чл. 9“ се заменят с „по чл. 2“.",
+        "§ 2. В Закона за изменение и допълнение на Закона за примерните препратки (ДВ, бр. 50 "
+        "от 2023 г.) в преходните и заключителните разпоредби се правят следните изменения:",
+        "1. В § 3, т. 1 след думите „чл. 1, ал. 4“ се поставя запетая и се добавя „която влиза "
+        "в сила от 1 януари 2029 г.“.",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 3. Законът влиза в сила от 1 януари 2024 г.",
+        ZID[-1],
+    ]
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), BASE),
+        amendments=[
+            (src("zid-zpp-2023-50", 50, "2023-06-20", t), z1),
+            (src("zid-zpp-2023-90", 90, "2023-11-10", t), z2),
+        ],
+    )
+    got = {(g.source.id, path_slug(s.op.targets[0])): g.in_force for g, s in c.history.steps}
+    assert got[("zid-zpp-2023-50", "chl-1/al-4")] == "2029-01-01"
+    assert got[("zid-zpp-2023-50", "chl-2a")] == "2030-01-01"
+
+
 def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:
     # КС Решение № 3/2026 (ДВ бр. 23/2026) voids § 45, т. 3 of the ЗИД на ЗДвП (бр. 64/2025),
     # which created чл. 147, ал. 9а before it entered into force
@@ -260,3 +369,36 @@ def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:
         ("2023-06-20", "2023-07-01", "pending"),
         ("2023-07-01", None, "voided"),
     ]
+
+
+def _live_on(c, slug: str, day: str) -> bool:  # type: ignore[no-untyped-def]
+    return any(
+        v.start <= day and (v.stop is None or day < v.stop) and v.status == "live"
+        for v in c.history.versions.get(slug, [])
+    )
+
+
+def test_paragraphs_a_clause_leaves_out_of_a_range_stay(registry: Registry) -> None:
+    # ДВ бр. 105/2018 (ЗДвП), § 14, т. 2: "Създават се ал. 3а – 3ж" and § 21, т. 2: "§ 14,
+    # т. 2 относно чл. 179, ал. 3а, 3б, 3г и 3ж, които влизат в сила от 16 август 2019 г.":
+    # ал. 3в, 3д and 3е are created on the § date
+    t = "Закон за изменение и допълнение на Закона за примерните препратки"
+    zid = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се създават ал. 3а – 3г:",
+        "„(3а) А.", "(3б) Б.", "(3в) В.", "(3г) Г.“",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 2. Законът влиза в сила от 1 юли 2023 г., с изключение на:",
+        "1. параграф 1 относно чл. 1, ал. 3а и 3г, които влизат в сила от 1 януари 2024 г.",
+        ZID[-1],
+    ]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), BASE),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", t), zid)],
+    )  # fmt: skip
+    assert _live_on(c, "chl-1/al-3v", "2023-07-01")
+    assert _live_on(c, "chl-1/al-3b", "2023-07-01")
+    assert not _live_on(c, "chl-1/al-3a", "2023-07-01")
+    for s in ("chl-1/al-3a", "chl-1/al-3b", "chl-1/al-3v", "chl-1/al-3g"):
+        assert _live_on(c, s, "2025-01-01"), s

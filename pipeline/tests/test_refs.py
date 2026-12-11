@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from murtvi.legal.paths import format_path
+from murtvi.legal.paths import format_path, parse_slug, path_slug
 from murtvi.model import Interval, dump
 from murtvi.refs.extract import UNRESOLVED, extract_refs, to_references
 from murtvi.refs.registry import load_registry
@@ -24,7 +24,19 @@ def test_registry_covers_the_slice(registry):
     assert registry.resolve("ЗЗД") == "zzd"
     assert registry.resolve("Конституцията") == "konstitutsiya"
     verified = {a.slug for a in registry.acts if a.promulgated and a.promulgated.verified}
-    assert verified == {"apk", "gpk", "ppzop", "sk", "zann", "zdvp", "zop", "zsv", "zzlpspoin"}
+    assert verified == {
+        "apk",
+        "gpk",
+        "npk",
+        "ppzop",
+        "sk",
+        "zann",
+        "zdds",
+        "zdvp",
+        "zop",
+        "zsv",
+        "zzlpspoin",
+    }
     assert registry.get("gpk").promulgated.number == 59  # type: ignore[union-attr]
 
 
@@ -133,3 +145,82 @@ def test_references_export_validates(naredba_iems, registry):
             assert u.text[r.start : r.end] == r.quote  # type: ignore[index]
             n += 1
     assert n >= 100
+
+
+def test_crimes_cited_without_an_act_are_crimes_of_the_criminal_code(registry):
+    # НПК чл. 35, ал. 3: crimes are defined only in НК
+    text = ("Окръжният съд разглежда делата за престъпления от общ характер по чл. 201 – 205, "
+            "чл. 212, ал. 1 – 4, чл. 212а, 226 и чл. 285 – 289.")  # fmt: skip
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-35/al-3"), registry=registry)
+    assert refs and {r.act for r in refs} == {"nk"}
+    assert "chl-212a" in {path_slug(r.path) for r in refs}
+
+
+def test_crime_by_an_article_of_this_act_stays_in_it(registry):
+    text = "за престъпление по чл. 5 от този закон, а за нарушение по ал. 1 – глоба"
+    refs = extract_refs(text, act="zsv", src=parse_slug("chl-35/al-3"), registry=registry)
+    assert [(r.act, path_slug(r.path)) for r in refs] == [("zsv", "chl-5"), ("zsv", "chl-35/al-1")]
+
+
+def test_crime_with_no_criminal_code_registered_is_out_of_scope(registry, monkeypatch):
+    monkeypatch.setattr(registry, "resolve", lambda name: None)
+    refs = extract_refs("за престъпление по чл. 5", act="zsv", src=parse_slug("chl-1"),
+                        registry=registry)  # fmt: skip
+    assert [r.act for r in refs] == [UNRESOLVED]
+
+
+def test_a_bare_and_after_a_quoted_letter_is_a_conjunction(registry):
+    # ЗДДС § 1, т. 83, б. „а“ от ДР: "… с изключение на тези по буква „з“, и" (б. „б“ follows)
+    text = "недвижими имоти по т. 82, с изключение на тези по буква „з“, и"
+    refs = extract_refs(text, act="zdds", src=parse_slug("dr/par-1/t-83/b-a"), registry=registry)
+    assert [path_slug(r.path) for r in refs] == ["dr/par-1/t-82", "dr/par-1/t-83/b-z"]
+
+
+def test_articles_of_this_treaty_or_of_a_numbered_directive_are_not_ours(registry):
+    # ЗДДС § 1, т. 2 от ДР: "в чл. 299 от този договор"; § 1а, т. 5: "член 143, букви б) и
+    # в) от Директива 2006/112/ЕО"
+    for src, text in [
+        ("dr/par-1/t-2", "посочена за всяка държава членка в чл. 299 от този договор, като:"),
+        (
+            "dr/par-1a/t-5",
+            "приложното поле на член 143, букви б) и в) от Директива 2006/112/ЕО по отношение на",
+        ),
+    ]:
+        refs = extract_refs(text, act="zdds", src=parse_slug(src), registry=registry)
+        assert refs and {r.act for r in refs} == {UNRESOLVED}, text
+
+
+def test_a_long_list_of_crimes_is_read_at_once(registry):
+    # НПК чл. 194, ал. 6: the crime context over a long list must not backtrack (an export
+    # of all acts hung on it, heavy.yml run 48842564701)
+    import time
+
+    text = ("За престъпления по чл. 201, чл. 202, ал. 1 и 2, чл. 203, ал. 1, чл. 219, ал. 3 и 4, "
+            "чл. 220, 224, 225б, 225в, 254а, чл. 254б, ал. 2, чл. 282, 282а, 283, 283а, 283б, "
+            "чл. 294, ал. 4 и чл. 301 – 307 разследването се извършва от следовател.")  # fmt: skip
+    t = time.monotonic()
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-194/al-6"), registry=registry)
+    assert time.monotonic() - t < 1.0
+    assert refs and {r.act for r in refs} == {"nk"}
+
+
+def test_a_crime_named_through_a_paragraph_of_this_act_stays_in_it(registry):
+    # ЗАНН чл. 83б, ал. 1, т. 1: "престъплението по чл. 83а, ал. 1 или 2" is the crime ЗАНН
+    # чл. 83а, ал. 1 and 2 name ("от престъпление по чл. 114а – 114с, …"); НПК чл. 177, ал. 2:
+    # "тежко умишлено престъпление по чл. 172, ал. 2"; a bare article stays a crime of НК
+    def names(p):
+        return path_slug(p) in {"chl-83a/al-1", "chl-83a/al-2", "chl-172/al-2"}
+
+    text = (
+        "наказателно производство за престъплението по чл. 83а, ал. 1 или 2 не може да се образува"
+    )
+    refs = extract_refs(text, act="zann", src=parse_slug("chl-83b/al-1/t-1"), registry=registry,
+                        names_crimes=names)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in refs] == [
+        ("zann", "chl-83a/al-1"),
+        ("zann", "chl-83a/al-2"),
+    ]
+    text = "данни за друго тежко умишлено престъпление по чл. 172, ал. 2."
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-177/al-2"), registry=registry,
+                        names_crimes=names)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in refs] == [("npk", "chl-172/al-2")]

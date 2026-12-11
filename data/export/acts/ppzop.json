@@ -174,6 +174,7 @@
         "chl-48/al-4",
         "chl-48/al-5",
         "chl-48/al-6",
+        "glava-5/razdel-6",
         "chl-49",
         "chl-49/al-1",
         "chl-49/al-2",
@@ -210,6 +211,7 @@
         "chl-60a",
         "chl-61/t-1",
         "chl-61/t-2",
+        "glava-5/razdel-9",
         "chl-62",
         "chl-62/al-1",
         "chl-62/al-1/t-1",
@@ -369,6 +371,7 @@
         "chl-134",
         "chl-135/al-1",
         "chl-135/al-3",
+        "glava-14/razdel-4",
         "chl-136",
         "chl-136/al-1",
         "chl-136/al-1/t-1",
@@ -855,7 +858,7 @@
         "date": "2024-07-23",
         "idObj": 11724
       },
-      "change": "Изменен с ПМС 257/2024: 72 приложени промени, 3 неприложени (частична консолидация)",
+      "change": "Изменен с ПМС 257/2024: 72 приложени промени, 4 неприложени (частична консолидация)",
       "units": [
         "chl-1/t-10",
         "chl-1/t-12",
@@ -34977,7 +34980,8 @@
         },
         {
           "span": {
-            "from": "2016-04-15"
+            "from": "2016-04-15",
+            "to": "2019-03-01"
           },
           "published": "2016-04-08",
           "status": "live",
@@ -34991,6 +34995,38 @@
             }
           },
           "consolidation": "verbatim",
+          "lineage": 275
+        },
+        {
+          "span": {
+            "from": "2019-03-01"
+          },
+          "published": "2019-02-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
           "lineage": 275
         }
       ]
@@ -43871,7 +43907,8 @@
         },
         {
           "span": {
-            "from": "2016-04-15"
+            "from": "2016-04-15",
+            "to": "2019-03-01"
           },
           "published": "2016-04-08",
           "status": "live",
@@ -43885,6 +43922,38 @@
             }
           },
           "consolidation": "verbatim",
+          "lineage": 375
+        },
+        {
+          "span": {
+            "from": "2019-03-01"
+          },
+          "published": "2019-02-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
           "lineage": 375
         }
       ]
@@ -84619,7 +84688,8 @@
         },
         {
           "span": {
-            "from": "2016-04-15"
+            "from": "2016-04-15",
+            "to": "2019-03-01"
           },
           "published": "2016-04-08",
           "status": "live",
@@ -84633,6 +84703,38 @@
             }
           },
           "consolidation": "verbatim",
+          "lineage": 761
+        },
+        {
+          "span": {
+            "from": "2019-03-01"
+          },
+          "published": "2019-02-26",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2019,
+              "number": 17,
+              "date": "2019-02-26",
+              "idObj": 9000
+            },
+            "by": {
+              "act": "pms-30-2019-2019-17",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 2 от ПМС 30/2019 (ДВ, бр. 17 от 2019 г.)",
+              "slug": "pzr/par-2"
+            }
+          },
+          "consolidation": "derived",
           "lineage": 761
         }
       ]
@@ -164972,13 +165074,13 @@
         "module": "Corpus.Ppzop",
         "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r1",
         "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r1 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r1 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 79, ал. 1, т. 7 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r1 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 79 0 0, .para 1 0 0, .item 7 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r1 : check corpus r_ppzop_chl_65_al_1_t_2__r1 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r1_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 79, ал. 1, т. 7 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r1 : Reference :=\n  ⟨⟨5, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 79 0 0, .para 1 0 0, .item 7 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r1 : check corpus r_ppzop_chl_65_al_1_t_2__r1 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000040448, g5000040448)) (List.mem_flatten.mpr ⟨p_25, List.mem_of_getElem? (i := 25) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r1_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000040448, g5000040448)) (List.mem_flatten.mpr ⟨p_25, List.mem_of_getElem? (i := 25) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -165065,13 +165167,13 @@
         "module": "Corpus.Ppzop",
         "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r2",
         "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r2 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r2 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 79, ал. 1, т. 8 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r2 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 79 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r2 : check corpus r_ppzop_chl_65_al_1_t_2__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r2_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r2 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000040448, g4000040448)) (List.mem_flatten.mpr ⟨p_19, List.mem_of_getElem? (i := 19) rfl, List.mem_of_getElem? (i := 30) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 79, ал. 1, т. 8 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r2 : Reference :=\n  ⟨⟨5, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 79 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r2 : check corpus r_ppzop_chl_65_al_1_t_2__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000040448, g5000040448)) (List.mem_flatten.mpr ⟨p_25, List.mem_of_getElem? (i := 25) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r2_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r2 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000040448, g5000040448)) (List.mem_flatten.mpr ⟨p_25, List.mem_of_getElem? (i := 25) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -165158,13 +165260,13 @@
         "module": "Corpus.Ppzop",
         "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r3",
         "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r3 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r3 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 164, ал. 1, т. 9 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r3 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 164 0 0, .para 1 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r3 : check corpus r_ppzop_chl_65_al_1_t_2__r3 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r3_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r3 = some (ymd 2019 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 164, ал. 1, т. 9 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r3 : Reference :=\n  ⟨⟨5, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 164 0 0, .para 1 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r3 : check corpus r_ppzop_chl_65_al_1_t_2__r3 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r3_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r3 = some (ymd 2019 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -165251,13 +165353,13 @@
         "module": "Corpus.Ppzop",
         "theorem": "Corpus.Ppzop.f_ppzop_chl_65_al_1_t_2__r4",
         "statement": "check corpus r_ppzop_chl_65_al_1_t_2__r4 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_ppzop_chl_65_al_1_t_2__r4 = some (ymd 2019 3 1)",
-        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 164, ал. 1, т. 10 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r4 : Reference :=\n  ⟨⟨4, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨4, [.art 164 0 0, .para 1 0 0, .item 10 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r4 : check corpus r_ppzop_chl_65_al_1_t_2__r4 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r4_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r4 = some (ymd 2019 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "source": "/-- чл. 65, ал. 1, т. 2 от ППЗОП → чл. 164, ал. 1, т. 10 от ППЗОП -/\ndef r_ppzop_chl_65_al_1_t_2__r4 : Reference :=\n  ⟨⟨5, [.art 65 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 164 0 0, .para 1 0 0, .item 10 0 0]⟩, .explicit, ⟨(ymd 2019 3 1), none⟩, none⟩\ntheorem f_ppzop_chl_65_al_1_t_2__r4 : check corpus r_ppzop_chl_65_al_1_t_2__r4 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_ppzop_chl_65_al_1_t_2__r4_blame : firstBreak corpus r_ppzop_chl_65_al_1_t_2__r4 = some (ymd 2019 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T14:37:23+00:00",
+        "checked": "2026-12-11T21:13:42+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

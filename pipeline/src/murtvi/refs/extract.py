@@ -42,7 +42,10 @@ _SELF_RE = re.compile(
     r"(?:закон|кодекс|правилник|наредба|наредбата|постановление|устав|акт)\b",
     re.IGNORECASE,
 )
-_LINK_RE = re.compile(r"\s*,?\s*(?:от|на|по|съгласно|към)\s+")
+#: "… и 393 от особената част на Наказателния кодекс" (НПК чл. 172, ал. 2): the act still
+_LINK_RE = re.compile(
+    r"\s*,?\s*(?:от|на|по|съгласно|към)\s+(?:(?:общата|особената)\s+част\s+(?:на\s+)?)?"
+)
 _PREP_RE = re.compile(
     r"(?:по|съгласно|съобразно|на основание|при условията на|по реда на)\s+$", re.IGNORECASE
 )
@@ -51,7 +54,9 @@ _DEFINITION_RE = re.compile(r"по\s+смисъла\s+на\s+$", re.IGNORECASE)
 _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление)"
-    r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?)?"
+    r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?"
+    # "Директива 2006/112/ЕО" (ЗДДС, § 1а, т. 5 от ДР)
+    r"|\s+\d+/\d+/(?:ЕС|ЕО|ЕИО|Евратом)\b)?"
     # the name stops before "или"/"се" and before the word that leads into the next
     # citation ("… от Закона за пътищата или на наредбата по чл. 139, ал. 3")
     r"(?:\s+(?:№|(?:за|на|относно)(?=\s))"
@@ -79,12 +84,21 @@ _AMEND_CTX_RE = re.compile(
     r"създава|създават|добавя|добавят)\b"
 )
 _BEFORE_ACT_RE = re.compile(
+    # "член 143, букви б) и в) от Директива 2006/112/ЕО": letters written "б)", as EU acts do
+    r"(?:\)(?:\s*(?:,|и|или)\s*[а-я]\))*)?"
     r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:,?\s*подбуква\s*„\w{1,4}“)?(?:\s*„[а-я]{1,2}“)*"
     # "по чл. 130, ал. 8, т. 4, предложение първо от Конституцията" (ЗСВ, чл. 312, ал. 3)
     r"(?:,?\s*(?:предл\.|предложение)\s+\w+)?"
 )
 #: "при условията на чл. IV, буква „а“ от него": "от него" names an act cited before in
 #: words, never the citing act.
+#: "в чл. 299 от този договор" (ЗДДС, § 1, т. 2 от ДР): "this" treaty, directive or
+#: regulation is one the sentence named, never the citing act.
+_THIS_OTHER_RE = re.compile(
+    r"\s*,?\s*(?:от|на)\s+(?:този|тази|това|настоящия|настоящата|настоящото)\s+"
+    r"(?:договор|директива|регламент|конвенция|споразумение|протокол)\b",
+    re.IGNORECASE,
+)
 _ANAPHOR_RE = re.compile(r"\s*,?\s*от\s+(?:него|нея|тях)\b")
 _EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
@@ -151,6 +165,22 @@ def _act_tail(
 
 
 _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
+#: "делата за престъпления от общ характер по чл. 201 – 205, чл. 212, ал. 1 – 4, чл.
+#: 212а, 226, …" (НПК чл. 35, ал. 3): crimes are defined only in the Наказателния кодекс,
+#: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
+_CRIME_CTX_RE = re.compile(
+    r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+(?!по\b)[^\s.;:,]+){0,5}\s+по\s+"
+    # possessive: a long list ("по чл. 95 - 110, 115, 116, …", НПК чл. 35, ал. 2) must not
+    # be tried every way its numbers and spaces can be split
+    r"(?:чл\.|ал\.|т\.|б\.|буква\b|букви\b|или\b|и\b|\d+[а-я]?(?![\dа-я])|„[а-я]“|[–-]|,|\s+)*+$",
+    re.IGNORECASE,
+)
+_CRIMINAL_CODE = "Наказателния кодекс"
+
+
+def _clause_start(text: str, pos: int) -> int:
+    """Start of the clause holding ``pos``: after the last ";" or sentence end."""
+    return max(_sentence_start(text, pos), text.rfind(";", 0, pos) + 1)
 
 
 def _sentence_start(text: str, pos: int) -> int:
@@ -190,6 +220,7 @@ def extract_refs(
     registry: Registry,
     exists: Callable[[Path], bool] | None = None,
     bases: tuple[Path, ...] = (),
+    names_crimes: Callable[[Path], bool] | None = None,
 ) -> list[RefMatch]:
     """All references in one unit's normalized text, in order of appearance.
 
@@ -197,6 +228,10 @@ def extract_refs(
     "Контролът по ал. 1, т. 2, букви „г“ и „д“ …: 1. … по буква „г“"): an elliptical
     citation that names no unit from the citing unit is read against them, when exactly
     one reading names a unit that ever existed.
+
+    ``names_crimes`` (optional) tells whether a unit of this act names crimes itself
+    ("престъпление по чл. 114а – 114с, …"): a crime cited by a paragraph of such a unit
+    is cited through this act, not as a crime of the Наказателния кодекс.
 
     ``exists`` (optional) tells whether a unit of this act ever existed. It settles
     elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
@@ -242,6 +277,10 @@ def extract_refs(
         target_act, act_text, is_self = act, None, False
         if tail is not None:
             target_act, act_text, end, is_self = tail
+        elif (mto := _THIS_OTHER_RE.match(text, end)) is not None:
+            target_act, act_text = UNRESOLVED, mto.group(0).strip(" ,")
+            end = mto.end()
+            tail = (target_act, act_text, end, False)
         elif (man := _ANAPHOR_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, man.group(0).strip(" ,")
             end = man.end()
@@ -276,6 +315,23 @@ def extract_refs(
             ):
                 target_act, act_text = ahead
                 tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t == "art"
+            and _CRIME_CTX_RE.search(text[_clause_start(text, k.start()) : k.start()])
+            # "престъплението по чл. 83а, ал. 1 или 2" (ЗАНН чл. 83б), "престъпление по чл.
+            # 172, ал. 2" (НПК чл. 177): a paragraph of this act that itself names crimes
+            and not (
+                names_crimes is not None
+                and len(cm.targets[0].start) > 1
+                and names_crimes(cm.targets[0].start)
+            )
+        ):
+            # НК if registered, else an act out of scope; the citing act only if it is НК
+            nk = registry.resolve(_CRIMINAL_CODE)
+            target_act, act_text = (nk, None) if nk else (UNRESOLVED, _CRIMINAL_CODE)
+            tail = (target_act, act_text, end, False)
         if (
             tail is None
             and exists is not None

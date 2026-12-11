@@ -27,7 +27,7 @@ from referencing import Registry as SchemaRegistry
 from referencing import Resource
 
 from murtvi import config
-from murtvi.amend.engine import ActState, Change, order_key
+from murtvi.amend.engine import ActState, Change, is_prefix, order_key
 from murtvi.amend.instructions import (
     Instruction,
     Located,
@@ -38,7 +38,7 @@ from murtvi.amend.instructions import (
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
-from murtvi.legal.paths import format_path, parse_citation, path_slug
+from murtvi.legal.paths import format_path, parse_citation, parse_slug, path_slug
 from murtvi.model import (
     Act,
     ActSummary,
@@ -382,9 +382,13 @@ _POSTPONE_HEAD2_RE = re.compile(
     r"(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
 )
 #: "1. Създава се нова т. 2: „2. параграфи 156, 158 и 195, които влизат в сила от 1 януари
-#: 2018 г.;“." (ДВ бр. 76/2016, § 11): a new in-force clause of that §
+#: 2018 г.;“." (ДВ бр. 76/2016, § 11): a new in-force clause of that §; "В § 68 … накрая се
+#: добавя „и § 2 - 10, … § 37 - 51, …, които влизат в сила от 1 януари 2010 г.“" (ДВ бр.
+#: 32/2009 on the ЗИД на ДОПК of бр. 12/2009)
 _POSTPONE_ADD_RE = re.compile(
-    r"Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:?\s*„(?P<clause>\d+\.\s*параграф.+?влиза(?:т)?\s+в\s+сила.+?)[;.]?“"
+    r"(?:Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:?\s*„(?=\d+\.\s*параграф)|"
+    r"накрая\s+се\s+добавя\s+„и\s+(?=§|параграф))"
+    r"(?P<clause>.+?влиза(?:т)?\s+в\s+сила.+?);?“"
 )
 _PERIOD_UNIT = {"год": "y", "мес": "m", "дн": "d", "ден": "d"}
 _NUM_WORDS_BG = {"един": 1, "една": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5,
@@ -466,6 +470,75 @@ def _units_of(text: str) -> list[Path]:
             out += [(Segment(t="art", n=a[0].n, s=k),) for k in range(a[0].s, b[0].s + 1)]
         else:
             out += _expand([t])
+    return out
+
+
+def _fill_letters(paths: list[Path]) -> list[Path]:
+    """ "глава тридесет и първа „а“ с чл. 411а – 411е": the articles between two lettered
+    endpoints of one number too."""
+    out = list(paths)
+    arts = [p for p in paths if len(p) == 1 and p[0].t == "art"]
+    for a in arts:
+        for b in arts:
+            if a[0].n == b[0].n and a[0].s + 1 < b[0].s:
+                out += [(Segment(t="art", n=a[0].n, s=k),) for k in range(a[0].s + 1, b[0].s)]
+    return out
+
+
+def defer_to_pending(groups: list[Group]) -> list[Group]:
+    """An op on a unit that an earlier act creates but has not yet put in force takes
+    effect with it: глава 31а (ДВ бр. 13/2011, in force 1.01.2012) is amended by бр. 61/2011
+    and its чл. 411а, ал. 4 voided by КС (бр. 93/2011) before that day. So do edits of
+    words such an act puts in."""
+    made = [
+        (h, _fill_letters(list(loc.op.targets)))
+        for h in groups
+        for loc in h.ops
+        if loc.op.kind == "insert"
+    ]
+    put = [
+        (h, loc)
+        for h in groups
+        for loc in h.ops
+        if loc.op.kind in ("replace-words", "insert-words", "append-words")
+    ]
+    out: list[Group] = []
+    for g in groups:
+        keep: list[Located] = []
+        later: dict[str, list[Located]] = {}
+        for loc in g.ops:
+            dates = [
+                h.in_force
+                for h, paths in made
+                if h.order < g.order
+                and h.source.id != g.source.id
+                and h.in_force > g.in_force
+                and any(is_prefix(p, t) for p in paths for t in loc.op.targets)
+            ]
+            if loc.op.kind in ("replace-words", "delete-words") and loc.op.old:
+                # "думите „244а – 246“ се заменят с „243 – 246“" (ДВ бр. 61/2011, § 1): words
+                # an earlier act puts in from a later day (бр. 13/2011, from 1.01.2012)
+                dates += [
+                    h.in_force
+                    for h, x in put
+                    if h.order < g.order
+                    and h.source.id != g.source.id
+                    and h.in_force > g.in_force
+                    and loc.op.old in (x.op.new or "")
+                    and any(t in x.op.targets for t in loc.op.targets)
+                ]
+            if dates:
+                later.setdefault(max(dates), []).append(loc)
+            else:
+                keep.append(loc)
+        if not later:
+            out.append(g)
+            continue
+        if keep:
+            out.append(replace(g, ops=keep))
+        for k, (date, ops) in enumerate(sorted(later.items())):
+            out.append(replace(g, ops=ops, in_force=date, rule=f"{g.rule}; with the unit it amends",
+                               order=g.order + k + 1))  # fmt: skip
     return out
 
 
@@ -559,7 +632,7 @@ def postponements(
             key = (int(h.group("n")), int(h.group("y"))) if h is not None else (0, 0)
             foreign = h is not None and any(t.endswith(" на " + act) for t in titles.get(key, []))
             if h is not None and (any(act.startswith(n) for n in names) or foreign):
-                ms = re.match(r"(?:§\s*\d+\.\s*)?В\s+§\s*(\d+)", line)
+                ms = re.match(r"(?:(?:§\s*\d+|Параграф\s+единствен)\.\s*)?В\s+§\s*(\d+)", line)
                 hsec = h.groupdict().get("sec")
                 cur = (*key, int(ms.group(1)) if ms else int(hsec) if hsec else None)
                 of = "" if any(act.startswith(n) for n in names) else act
@@ -713,7 +786,11 @@ def consolidate_sources(
             continue
         own = target_gen in src.title
         located, clauses = ops_for_act(
-            split_instructions(am_lines), own=own, target_title=title, target_genitive=target_gen
+            split_instructions(am_lines),
+            own=own,
+            target_title=title,
+            target_genitive=target_gen,
+            aliases=names,
         )
         ops = [c.op for c in clauses]
         for sec, old_date, new_date, by, of in moved.get((src.dv.number, src.dv.year), []):
@@ -734,6 +811,7 @@ def consolidate_sources(
         located = split_by_clauses(located, ops, src.promulgated)
         seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
+    groups = defer_to_pending(groups)
     hist = run(state, base_src, base_in_force, groups)
     return Consolidated(
         slug,
@@ -889,7 +967,9 @@ def build_units(c: Consolidated) -> list[Unit]:
                 path=list(last.path),
                 label=format_path(last.path),
                 heading=last.heading,
-                parent=last.parent,
+                # a parent changes without a new version ("наименованието „Раздел І …“ се
+                # заличава", ДВ бр. 63/2017, § 37 on НПК): the final state's
+                parent=st.nodes[slug].parent if slug in st.nodes else last.parent,
                 versions=[_version(r, short_of) for r in recs],
             )
         )
@@ -917,10 +997,24 @@ def _lineage_at(units: dict[str, Unit], slug: str, date: str) -> int | None:
     return None
 
 
+def _slug_at(by_lineage: dict[int, list[tuple[str, str, str | None]]], lineage: int,
+             date: str) -> str | None:  # fmt: skip
+    """Where a unit of that lineage stood on that day."""
+    for slug, a, b in by_lineage.get(lineage, []):
+        if a <= date and (b is None or date < b):
+            return slug
+    return None
+
+
 def build_references(
     c: Consolidated, units: list[Unit], registry: Registry
 ) -> tuple[list[Reference], dict[str, VersionRec]]:
     by_slug = {u.slug: u for u in units}
+    by_lineage: dict[int, list[tuple[str, str, str | None]]] = {}
+    for u in units:
+        for v in u.versions:
+            if v.lineage is not None:
+                by_lineage.setdefault(v.lineage, []).append((u.slug, v.span.from_, v.span.to))
     refs: list[Reference] = []
     origin: dict[str, VersionRec] = {}
     spent = _amending_units(c)
@@ -1002,8 +1096,19 @@ def build_references(
             )
             intended = None
             if m.act == c.slug and m.path and not _COMMENCEMENT_RE.match(sp.rec.node.text):
-                since = enacted.get((sp.rec.node.lineage, sp.rec.node.enactment), sp.start)
-                intended = _lineage_at(by_slug, path_slug(m.path), min(since, sp.start))
+                since = min(enacted.get((sp.rec.node.lineage, sp.rec.node.enactment), sp.start),
+                            sp.start)  # fmt: skip
+                tgt_then = m.path
+                was = _slug_at(by_lineage, sp.rec.node.lineage, since)
+                if (
+                    was is not None
+                    and m.path[:1] == src_path[:1]
+                    and was.split("/")[0] != slug.split("/")[0]
+                ):
+                    # "лицата по ал. 1 и 2" in чл. 247б, ал. 3, renumbered as чл. 247в (ДВ бр.
+                    # 110/2020): on the day its words were enacted they meant чл. 247б, ал. 1
+                    tgt_then = (*parse_slug(was)[:1], *m.path[1:])
+                intended = _lineage_at(by_slug, path_slug(tgt_then), since)
             refs.append(
                 Reference.model_validate(
                     {

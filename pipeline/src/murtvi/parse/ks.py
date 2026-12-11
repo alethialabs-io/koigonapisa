@@ -161,7 +161,9 @@ def _partial_op(
     within the sentence it names ("чл. 28, ал. 1, изречение първо относно думите „…“",
     КС Решение № 6/2021); the engine checks the words are there. Any other partial
     voiding is logged, not guessed."""
-    if phrase:
+    if phrase or sentence:
+        # a sentence with no words quoted is voided whole (КС Решение № 13/2021: "чл. 64,
+        # ал. 2, изречение второ" of НПК)
         return [AmendOp(kind="delete-words", unit=f"т. {k}", raw=raw, targets=[t], old=phrase,
                         note="ks-voided-words", sentence=sentence)
                 for t in targets]  # fmt: skip
@@ -197,6 +199,8 @@ def _split_partial(chunk: str) -> tuple[str, list[tuple[str, str | None, str | N
                 d = f"{arts[-1].group(0)}, {d}"
         q = _QUOTED_PART_RE.match(m.group("p"))
         sent = q.group("s").lower() if q and q.group("s") else None
+        if q is None and (ms := re.fullmatch(r",?\s+(?:изр\.|изречение)\s+(\w+)", m.group("p"))):
+            sent = ms.group(1).lower()  # "чл. 64, ал. 2, изречение второ": the sentence
         parts.append((d, q.group("q") if q else None, sent))
         cuts.append((start, m.end()))
     whole = chunk

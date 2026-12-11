@@ -220,6 +220,7 @@ def extract_refs(
     registry: Registry,
     exists: Callable[[Path], bool] | None = None,
     bases: tuple[Path, ...] = (),
+    names_crimes: Callable[[Path], bool] | None = None,
 ) -> list[RefMatch]:
     """All references in one unit's normalized text, in order of appearance.
 
@@ -227,6 +228,10 @@ def extract_refs(
     "Контролът по ал. 1, т. 2, букви „г“ и „д“ …: 1. … по буква „г“"): an elliptical
     citation that names no unit from the citing unit is read against them, when exactly
     one reading names a unit that ever existed.
+
+    ``names_crimes`` (optional) tells whether a unit of this act names crimes itself
+    ("престъпление по чл. 114а – 114с, …"): a crime cited by a paragraph of such a unit
+    is cited through this act, not as a crime of the Наказателния кодекс.
 
     ``exists`` (optional) tells whether a unit of this act ever existed. It settles
     elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
@@ -315,6 +320,13 @@ def extract_refs(
             and cm.targets[0].start
             and cm.targets[0].start[0].t == "art"
             and _CRIME_CTX_RE.search(text[_clause_start(text, k.start()) : k.start()])
+            # "престъплението по чл. 83а, ал. 1 или 2" (ЗАНН чл. 83б), "престъпление по чл.
+            # 172, ал. 2" (НПК чл. 177): a paragraph of this act that itself names crimes
+            and not (
+                names_crimes is not None
+                and len(cm.targets[0].start) > 1
+                and names_crimes(cm.targets[0].start)
+            )
         ):
             # НК if registered, else an act out of scope; the citing act only if it is НК
             nk = registry.resolve(_CRIMINAL_CODE)

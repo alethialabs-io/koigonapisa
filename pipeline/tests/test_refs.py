@@ -180,3 +180,25 @@ def test_a_long_list_of_crimes_is_read_at_once(registry):
     refs = extract_refs(text, act="npk", src=parse_slug("chl-194/al-6"), registry=registry)
     assert time.monotonic() - t < 1.0
     assert refs and {r.act for r in refs} == {"nk"}
+
+
+def test_a_crime_named_through_a_paragraph_of_this_act_stays_in_it(registry):
+    # ЗАНН чл. 83б, ал. 1, т. 1: "престъплението по чл. 83а, ал. 1 или 2" is the crime ЗАНН
+    # чл. 83а, ал. 1 and 2 name ("от престъпление по чл. 114а – 114с, …"); НПК чл. 177, ал. 2:
+    # "тежко умишлено престъпление по чл. 172, ал. 2"; a bare article stays a crime of НК
+    def names(p):
+        return path_slug(p) in {"chl-83a/al-1", "chl-83a/al-2", "chl-172/al-2"}
+
+    text = (
+        "наказателно производство за престъплението по чл. 83а, ал. 1 или 2 не може да се образува"
+    )
+    refs = extract_refs(text, act="zann", src=parse_slug("chl-83b/al-1/t-1"), registry=registry,
+                        names_crimes=names)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in refs] == [
+        ("zann", "chl-83a/al-1"),
+        ("zann", "chl-83a/al-2"),
+    ]
+    text = "данни за друго тежко умишлено престъпление по чл. 172, ал. 2."
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-177/al-2"), registry=registry,
+                        names_crimes=names)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in refs] == [("npk", "chl-172/al-2")]

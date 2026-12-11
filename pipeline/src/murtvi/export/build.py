@@ -414,6 +414,9 @@ def _bg_date(text: str) -> str | None:
 
 
 #: "параграф 194 относно чл. 360о – 360т, които влизат в сила …" (ДВ бр. 62/2016, § 229)
+#: A unit that names crimes itself: "от престъпление по чл. 114а – 114с, …" (ЗАНН чл. 83а),
+#: "тежки умишлени престъпления по глава първа, …" (НПК чл. 172, ал. 2)
+_NAMES_CRIMES_RE = re.compile(r"престъплени\w*\s+(?:\S+\s+){0,3}?по\s+(?:чл\.|глава)")
 _CLAUSE_ABOUT_RE = re.compile(r"\bотносно\s+(?P<what>(?:чл\.|член).+?)(?:,\s*(?:който|които)\s|$)")
 _ART_LINE_RE = re.compile(r"(?:„)?Чл\.\s*(\d+)([а-я]?)\.")
 _PARA_LINE_RE = re.compile(r"„?\((\d+[а-я]?)\)")
@@ -1045,6 +1048,15 @@ def build_references(
     def exists(p: Path) -> bool:
         return path_slug(p) in by_slug
 
+    crime_units = {
+        u.slug
+        for u in by_slug.values()
+        if any(v.text and _NAMES_CRIMES_RE.search(v.text) for v in u.versions)
+    }
+
+    def names_crimes(p: Path) -> bool:
+        return path_slug(p) in crime_units
+
     def lead_bases(path: Path, date: str) -> tuple[Path, ...]:
         """Units cited by the lead-in ("… :") of the citing unit's parent on ``date``."""
         if len(path) < 2:
@@ -1077,6 +1089,7 @@ def build_references(
                 registry=registry,
                 exists=exists,
                 bases=lead_bases(rec.node.path, rec.start),
+                names_crimes=names_crimes,
             ):
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])

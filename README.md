@@ -57,6 +57,11 @@ one theorem per finding, checked by the kernel            no sorry, standard axi
 apps/web/ (Next.js)   site · REST API · MCP server · fine checker
 ```
 
+**It stays current.** Every morning a watcher on GitHub Actions reads the new ДВ issue. When a
+law amends an act of the corpus, it adds the law to the act's recipe, rebuilds and re-certifies
+the act, and opens a pull request that says which findings appeared or healed. A person checks it
+against the ДВ before it is merged ([`watch-dv.yml`](.github/workflows/watch-dv.yml)).
+
 **Lean proves the rule; the pipeline proves the reading.** Every finding says which part rests on
 which, with the ДВ material it came from. Method: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 

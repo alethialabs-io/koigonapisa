@@ -85,7 +85,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <h2 id="lb-h" className="text-xl tracking-tight">{t("leaderboard")}</h2>
             <Link href="/aktove" className="mc-link text-[13px] text-text-secondary">{t("leaderboardAll")}</Link>
           </div>
-          <table className="mt-4 w-full text-[14px]">
+          <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[420px] text-[14px]">
             <thead>
               <tr className="border-b border-border text-left">
                 <th scope="col" className="vx-eyebrow py-2 font-medium">{ta("act")}</th>
@@ -101,17 +102,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <td className="py-2.5">
                     <Link href={`/akt/${a.slug}`} className="hover:underline">
                       <span className="font-medium">{a.short}</span>{" "}
-                      <span className="text-text-secondary">{lang === "en" ? (a.titleEn ?? a.title) : a.title}</span>
+                      <span className="hidden text-text-secondary sm:inline">{lang === "en" ? (a.titleEn ?? a.title) : a.title}</span>
                     </Link>
                   </td>
                   <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.score}</td>
-                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.findings.proven}</td>
-                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.findings.probable}</td>
-                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.findings.signal}</td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">
+                    {a.health.findings.proven > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.proven}</Link> : <span className="text-text-tertiary">0</span>}
+                  </td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">
+                    {a.health.findings.probable > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.probable}</Link> : <span className="text-text-tertiary">0</span>}
+                  </td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">
+                    {a.health.findings.signal > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.signal}</Link> : <span className="text-text-tertiary">0</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         </section>
 
         <section aria-labelledby="lt-h">

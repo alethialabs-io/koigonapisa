@@ -3,9 +3,9 @@
 
 import { defineRouting } from "next-intl/routing";
 
-/** Bulgarian is the default and carries no prefix; English lives under /en. */
+/** Bulgarian only (#100), without a prefix. English pages were retired; proxy.ts redirects /en/*. */
 export const routing = defineRouting({
-  locales: ["bg", "en"],
+  locales: ["bg"],
   defaultLocale: "bg",
   localePrefix: "as-needed",
   localeDetection: false,

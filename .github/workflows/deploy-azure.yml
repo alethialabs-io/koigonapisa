@@ -44,7 +44,7 @@ jobs:
         run: |
           docker run -d --name site -p 3000:3000 "$IMAGE:${{ github.sha }}"
           for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 2; done
-          for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /en/opengraph-image; do
+          for p in / /akt/zdvp /akt/zdvp/chl-189z /api/v1/index.json /opengraph-image /vklyuchete-se /join.txt /prinos /podkrepa; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000$p"); echo "$code $p"
             [ "$code" = 200 ] || { docker logs site | tail -50; exit 1; }
           done

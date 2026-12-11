@@ -5,7 +5,7 @@ import type { MetadataRoute } from "next";
 import { getActs, getAllFindings, getIndex } from "@/lib/data";
 import { SITE_URL } from "@/lib/format";
 
-const STATIC = ["/", "/aktove", "/labirint", "/metodologia", "/danni", "/pokritie", "/popravki", "/proveri/np", "/za-proekta", "/pregled", "/za-ai"];
+const STATIC = ["/", "/aktove", "/labirint", "/metodologia", "/danni", "/pokritie", "/popravki", "/proveri/np", "/za-proekta", "/pregled", "/za-ai", "/vklyuchete-se", "/prinos", "/podkrepa"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = getIndex().generatedAt;
@@ -23,6 +23,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((p) => ({
     url: `${SITE_URL}${p === "/" ? "" : p}`,
     lastModified,
-    alternates: { languages: { bg: `${SITE_URL}${p === "/" ? "" : p}`, en: `${SITE_URL}/en${p === "/" ? "" : p}` } },
   }));
 }

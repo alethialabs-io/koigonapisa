@@ -52957,7 +52957,7 @@
         "slug": "chl-83b/al-1/t-1"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -52972,7 +52972,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -52981,8 +52981,7 @@
       "end": 66,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-1--r2",
@@ -53012,7 +53011,7 @@
         "slug": "chl-83b/al-1/t-1"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53027,7 +53026,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -53036,8 +53035,7 @@
       "end": 66,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-1--r3",
@@ -53283,7 +53281,7 @@
         "slug": "chl-83b/al-1/t-2"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53298,7 +53296,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -53307,8 +53305,7 @@
       "end": 68,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-2--r2",
@@ -53338,7 +53335,7 @@
         "slug": "chl-83b/al-1/t-2"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53353,7 +53350,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -53362,8 +53359,7 @@
       "end": 68,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-2--r3",
@@ -53751,7 +53747,7 @@
         "slug": "chl-83b/al-1/t-3"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53766,7 +53762,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -53775,8 +53771,7 @@
       "end": 109,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r6",
@@ -53806,7 +53801,7 @@
         "slug": "chl-83b/al-1/t-3"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53821,7 +53816,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -53830,8 +53825,7 @@
       "end": 109,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r7",
@@ -53909,7 +53903,7 @@
         "slug": "chl-83b/al-1/t-4"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53924,7 +53918,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -53933,8 +53927,7 @@
       "end": 68,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-4--r2",
@@ -53964,7 +53957,7 @@
         "slug": "chl-83b/al-1/t-4"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -53979,7 +53972,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -53988,8 +53981,7 @@
       "end": 68,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-5--r1",
@@ -54019,7 +54011,7 @@
         "slug": "chl-83b/al-1/t-5"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -54034,7 +54026,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -54043,8 +54035,7 @@
       "end": 68,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-5--r2",
@@ -54074,7 +54065,7 @@
         "slug": "chl-83b/al-1/t-5"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -54089,7 +54080,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -54098,8 +54089,7 @@
       "end": 68,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-5--r3",
@@ -55432,7 +55422,7 @@
         "slug": "chl-83g/al-5/t-1/b-a"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -55447,7 +55437,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -55456,8 +55446,7 @@
       "end": 61,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-a--r2",
@@ -55493,7 +55482,7 @@
         "slug": "chl-83g/al-5/t-1/b-a"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -55508,7 +55497,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -55517,8 +55506,7 @@
       "end": 61,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-b--r1",
@@ -55554,7 +55542,7 @@
         "slug": "chl-83g/al-5/t-1/b-b"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -55569,7 +55557,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 1 от ЗАНН",
+        "label": "чл. 83а, ал. 1 от НК",
         "slug": "chl-83a/al-1"
       },
       "kind": "explicit",
@@ -55578,8 +55566,7 @@
       "end": 75,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 511
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-b--r2",
@@ -55615,7 +55602,7 @@
         "slug": "chl-83g/al-5/t-1/b-b"
       },
       "tgt": {
-        "act": "zann",
+        "act": "nk",
         "path": [
           {
             "t": "art",
@@ -55630,7 +55617,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 83а, ал. 2 от ЗАНН",
+        "label": "чл. 83а, ал. 2 от НК",
         "slug": "chl-83a/al-2"
       },
       "kind": "explicit",
@@ -55639,8 +55626,7 @@
       "end": 75,
       "live": {
         "from": "2025-10-31"
-      },
-      "intended": 516
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-2--r1",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T18:06:50Z",
+  "generatedAt": "2026-12-11T20:07:28Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2144,
+        "references": 2142,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -107,11 +107,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.9,
+        "score": 100.0,
         "references": 1673,
         "findings": {
           "proven": 0,
-          "probable": 3,
+          "probable": 1,
           "signal": 1
         }
       }
@@ -222,11 +222,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 98.6,
-        "references": 2516,
+        "score": 99.9,
+        "references": 2755,
         "findings": {
           "proven": 0,
-          "probable": 48,
+          "probable": 2,
           "signal": 7
         }
       }
@@ -252,7 +252,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1172,
+        "references": 1171,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -280,11 +280,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.9,
-        "references": 1834,
+        "score": 98.9,
+        "references": 1817,
         "findings": {
           "proven": 0,
-          "probable": 4,
+          "probable": 29,
           "signal": 0
         }
       }
@@ -350,9 +350,9 @@
   ],
   "totals": {
     "acts": 12,
-    "references": 13916,
+    "references": 14135,
     "proven": 0,
-    "probable": 89,
+    "probable": 66,
     "signal": 44
   }
 }

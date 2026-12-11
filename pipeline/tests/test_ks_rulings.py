@@ -4,10 +4,10 @@
 
 ``fixtures/constcourt/rulings-voiding.jsonl``: every ruling of constcourt.bg's index
 whose operative part says „Обявява за противоконституцион…“ (71), with the ops the
-parser gives for each act it names, reviewed by hand against the ruling's text. Taken from the index fetched
-2026-12-10T11:39:15Z (sha256 bbcd5f89…c165a, data/manifests/constcourt.jsonl); each row
-carries the ruling's URL. A
-ruling the parser cannot read exactly must come out ``unparsed`` (flagged), never as a
+parser gives for each act it names, reviewed by hand against the ruling's text. Taken
+from the index fetched 2026-12-10T11:39:15Z (sha256 bbcd5f89…c165a,
+data/manifests/constcourt.jsonl); each row carries the ruling's URL. A ruling the parser
+cannot read exactly must come out ``unparsed`` (flagged), never as a
 guess; the cases below pin the readings that were wrong before.
 """
 

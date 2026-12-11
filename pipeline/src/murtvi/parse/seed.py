@@ -44,7 +44,9 @@ _MONTHS = {
 _HIST_ITEM_RE = re.compile(
     r"ДВ\.?\s*бр\.\s*(\d+)\s+от\s+(\d{1,2})\s+(" + "|".join(_MONTHS) + r")\s+(\d{4})", re.I
 )
-_HIST_LINE_RE = re.compile(r"^(?:Обн\.|обн\.)\s*ДВ")
+#: APIS form: "Обн., ДВ, бр. 92 от 28.11.1969 г., изм., бр. 54 от 11.07.1978 г., …"
+_HIST_APIS_ITEM_RE = re.compile(r"бр\.\s*(\d+)\s+от\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s*г")
+_HIST_LINE_RE = re.compile(r"^(?:Обн\.|обн\.),?\s*ДВ")
 #: Start of the transitional provisions of an amending act appended by the consolidator.
 _FOREIGN_ZONE_RE = re.compile(r"разпоредби\s+(?:КЪМ|към)\s+\S", re.I)
 _JUNK_RE = re.compile(r"^(?:PAGE|NUMPAGES)\s+\\\*|^\s*$")
@@ -60,7 +62,9 @@ _NOTE_RE = re.compile(
     r"\s*\(\s*" + _NOTE_HEAD + r"(?:[^()]|\([^()]*\))*?(?:ДВ|РКС|Решение)(?:[^()]|\([^()]*\))*\)",
     re.I,
 )
-_ISSUE_RE = re.compile(r"ДВ,?\s*бр\.\s*(\d+)\s+от\s+(\d{4})")
+#: "ДВ, бр. 59 от 1998 г."; APIS drops "ДВ" after the first issue of a note ("(Изм. - ДВ,
+#: бр. 59 от 1998 г., бр. 39 от 2011 г.)", "…, отм., бр. 109 от 2020 г.").
+_ISSUE_RE = re.compile(r"(?:ДВ,?\s*)?бр\.\s*(\d+)\s+от\s+(\d{4})")
 _IN_FORCE_RE = re.compile(r"в\s+сила\s+от\s+(\d{1,2})\.(\d{1,2})\.(\d{4})")
 _REPEAL_RE = re.compile(r"\bотм\.", re.I)
 _RESTORE_RE = re.compile(r"възстановен", re.I)
@@ -122,6 +126,9 @@ def strip_notes(line: str) -> tuple[str, list[SeedNote]]:
     out = re.sub(r"\s{2,}", " ", out).strip()
     # "Глава седемнадесета „а“ . ОБЩИ" after a note was cut out of the heading
     out = re.sub(r"\s+([.,;:])", r"\1", out)
+    if notes:
+        # APIS closes a repealed unit's note with a full stop: "Чл. 65. (Отм. - ДВ, …)."
+        out = re.sub(r"(?<=\.)\.$", "", out)
     return out, notes
 
 
@@ -152,10 +159,22 @@ class SeedDoc:
 
 
 def parse_history(line: str) -> list[DvIssue]:
-    out = []
+    """Issues of a history line, in either form: lex.bg-style "ДВ. бр.105 от 29 Декември
+    2005г." or APIS-style "бр. 54 от 11.07.1978 г." ("в сила от 1.07.1982 г." is not an
+    issue). Each issue once, in the order of the line."""
+    found: list[tuple[int, DvIssue]] = []
     for m in _HIST_ITEM_RE.finditer(line):
         n, d, mon, y = int(m.group(1)), int(m.group(2)), _MONTHS[m.group(3).lower()], m.group(4)
-        out.append(DvIssue(year=int(y), number=n, date=dt.date(int(y), mon, d).isoformat()))
+        found.append(
+            (m.start(), DvIssue(year=int(y), number=n, date=dt.date(int(y), mon, d).isoformat()))
+        )
+    for m in _HIST_APIS_ITEM_RE.finditer(line):
+        n, d, mon, y = (int(g) for g in m.groups())
+        found.append((m.start(), DvIssue(year=y, number=n, date=dt.date(y, mon, d).isoformat())))
+    out: list[DvIssue] = []
+    for _, issue in sorted(found, key=lambda t: t[0]):
+        if all((x.year, x.number) != (issue.year, issue.number) for x in out):
+            out.append(issue)
     return out
 
 
@@ -232,6 +251,76 @@ def unwrap_pdf_text(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
+#: Page furniture of an APIS printout ("стр. 3 от 38").
+_APIS_PAGE_RE = re.compile(r"^стр\.\s*\d+\s+от\s+\d+$")
+#: An editor's note of the publisher, not law: "(*) Бел. ред. - …", "(*) (Бел. ред. - …".
+_APIS_EDITOR_RE = re.compile(r"^\(\*\)\s*\(?\s*Бел\.\s*ред\.")
+#: The footnote marker "(*)" that points to such a note.
+_APIS_STAR_RE = re.compile(r"\s*\(\*\)")
+#: "Глава пета", "Раздел VII", optionally followed by notes only.
+_APIS_HEADING_RE = re.compile(r"^(?:Част|Дял|Глава|Раздел)\s+\S+(?:\s+„[^“]*“|\s+\"[^\"]*\")?$")
+#: A heading or zone title printed in capitals ("ОСОБЕНИ РАЗПОРЕДБИ").
+_APIS_CAPS_RE = re.compile(r"^[А-ЯЁЪЮЯ][А-ЯЁЪЮЯ\s,.\-–\"„“]*[А-ЯЁЪЮЯ\"“]$")
+#: A zone title in capitals followed by lower case ("ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ към
+#: Закона за …"), or the closing formula of the 1969 act.
+_APIS_START_RE = re.compile(
+    r"^(?:(?:ПРЕХОДНИ|ЗАКЛЮЧИТЕЛНИ|ДОПЪЛНИТЕЛН[А-Я]*)\s|Изпълнението\s+на\s+настоящия\s+закон)"
+)
+#: A line that is a consolidator's note and nothing else ("(Нова - ДВ, бр. 79 от 2005 г.)").
+_APIS_NOTE_LINE_RE = re.compile(r"^\([^()]*ДВ[^()]*\)$")
+
+
+def unwrap_apis_pdf_text(text: str) -> str:
+    """One provision per line from ``pdftotext`` output of an APIS consolidated text
+    printed to PDF (the ЗАНН copy on rta.government.bg).
+
+    Unlike the АОП's layout (:func:`unwrap_pdf_text`), APIS prints a heading's
+    designator, its notes and its title on separate lines ("Глава пета" / "(Нова - ДВ,
+    бр. 79 от 2005 г.)" / "ОСОБЕНИ РАЗПОРЕДБИ"), zone titles in capitals, page numbers
+    "стр. N от M", and its own editor's notes "(*) Бел. ред. - …" with "(*)" markers in
+    the text. Page numbers and editor's notes are dropped (they are not law); the title
+    of a heading gets a line of its own so that :func:`read_seed` and the structural
+    parser see the ДВ shape."""
+    out: list[str] = []
+    in_editor_note = False
+    prev_heading = False  # the last line is a bare designator ("Глава пета" + notes)
+    prev_caps = False  # the last line is a title in capitals
+    for raw in text.replace("\f", "\n").splitlines():
+        line = raw.strip()
+        if not line or _APIS_PAGE_RE.match(line):
+            continue
+        if _APIS_EDITOR_RE.match(line):
+            in_editor_note = True
+            continue
+        starts = (
+            bool(_PROVISION_START_RE.match(line) or _APIS_START_RE.match(line))
+            or parse_zone(line) is not None
+        )
+        if in_editor_note:
+            if not starts:
+                continue
+            in_editor_note = False
+        line = _APIS_STAR_RE.sub("", line).strip()
+        caps = bool(_APIS_CAPS_RE.match(line)) and len(line) > 3
+        if not out or _APIS_HEADING_RE.match(line):
+            out.append(line)
+        elif prev_heading and _APIS_NOTE_LINE_RE.match(line):
+            out[-1] += " " + line  # the heading's own note
+        elif caps and not prev_caps:
+            out.append(line)  # the title of a heading, or a zone
+        elif prev_heading:
+            out.append(line)  # a title in lower case ("Общи положения")
+        elif starts and not (caps and prev_caps):
+            out.append(line)
+        else:
+            out[-1] += " " + line
+        prev_heading = bool(_APIS_HEADING_RE.match(line)) or (
+            prev_heading and bool(_APIS_NOTE_LINE_RE.match(line))
+        )
+        prev_caps = caps or (prev_caps and not starts and not prev_heading)
+    return "\n".join(out) + "\n"
+
+
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -244,5 +333,6 @@ __all__ = [
     "read_note",
     "read_seed",
     "strip_notes",
+    "unwrap_apis_pdf_text",
     "unwrap_pdf_text",
 ]

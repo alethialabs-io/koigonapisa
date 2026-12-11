@@ -5,7 +5,7 @@
 #   docker build -t koigonapisa . && docker run -p 3000:3000 koigonapisa
 # Built and pushed to ghcr.io by .github/workflows/deploy-azure.yml, never on a laptop.
 
-FROM node:24-bookworm-slim AS build
+FROM mirror.gcr.io/library/node:24-bookworm-slim AS build
 WORKDIR /repo
 RUN corepack enable
 COPY . .
@@ -15,7 +15,7 @@ ARG NEXT_PUBLIC_SITE_URL=https://zakon.alethialabs.io
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN pnpm --filter web build
 
-FROM node:24-bookworm-slim
+FROM mirror.gcr.io/library/node:24-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./

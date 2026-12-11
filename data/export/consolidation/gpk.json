@@ -15052,6 +15052,104 @@
       "warnings": []
     },
     {
+      "source": "reshenie-11-ks-2024-57",
+      "dv": "бр. 57/2024",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=220620",
+      "instruction": "",
+      "inForce": "2024-07-09",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "т. 1",
+        "targets": [
+          {
+            "slug": "chl-78a",
+            "label": "чл. 78а"
+          },
+          {
+            "slug": "chl-140a",
+            "label": "чл. 140а"
+          },
+          {
+            "slug": "chl-140b",
+            "label": "чл. 140б"
+          },
+          {
+            "slug": "chl-267/al-3",
+            "label": "чл. 267, ал. 3"
+          },
+          {
+            "slug": "chl-314a",
+            "label": "чл. 314а"
+          },
+          {
+            "slug": "chl-341a",
+            "label": "чл. 341а"
+          },
+          {
+            "slug": "chl-374a",
+            "label": "чл. 374а"
+          }
+        ],
+        "note": "ks-voided",
+        "raw": "Обявява за противоконституционни чл. 78а, чл. 140а, чл. 140б, чл. 267, ал. 3, чл. 314а, чл. 341а и чл. 374а от Гражданския процесуален кодекс"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-78a",
+        "chl-78a/al-1",
+        "chl-78a/al-2",
+        "chl-140a",
+        "chl-140a/al-1",
+        "chl-140a/al-1/t-1",
+        "chl-140a/al-1/t-2",
+        "chl-140a/al-1/t-3",
+        "chl-140a/al-1/t-4",
+        "chl-140a/al-1/t-5",
+        "chl-140a/al-1/t-6",
+        "chl-140a/al-2",
+        "chl-140a/al-2/t-1",
+        "chl-140a/al-2/t-2",
+        "chl-140a/al-2/t-3",
+        "chl-140a/al-2/t-4",
+        "chl-140a/al-2/t-5",
+        "chl-140a/al-2/t-6",
+        "chl-140a/al-2/t-7",
+        "chl-140a/al-2/t-8",
+        "chl-140a/al-2/t-9",
+        "chl-140a/al-2/t-10",
+        "chl-140a/al-2/t-11",
+        "chl-140a/al-2/t-12",
+        "chl-140a/al-3",
+        "chl-140a/al-3/t-1",
+        "chl-140a/al-3/t-2",
+        "chl-140a/al-3/t-3",
+        "chl-140a/al-3/t-4",
+        "chl-140a/al-3/t-5",
+        "chl-140a/al-3/t-6",
+        "chl-140a/al-3/t-7",
+        "chl-140a/al-4",
+        "chl-140a/al-4/t-1",
+        "chl-140a/al-4/t-2",
+        "chl-140a/al-4/t-3",
+        "chl-140a/al-4/t-4",
+        "chl-140a/al-4/t-5",
+        "chl-140a/al-4/t-6",
+        "chl-140b",
+        "chl-140b/al-1",
+        "chl-140b/al-2",
+        "chl-140b/al-3",
+        "chl-140b/al-4",
+        "chl-140b/al-5",
+        "chl-267/al-3",
+        "chl-314a",
+        "chl-341a",
+        "chl-374a"
+      ],
+      "warnings": []
+    },
+    {
       "source": "zdbrbg-2025-26",
       "dv": "бр. 26/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
@@ -16117,104 +16215,6 @@
       "reason": null,
       "touched": [
         "chl-415/al-5"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "reshenie-11-ks-2024-57",
-      "dv": "бр. 57/2024",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=220620",
-      "instruction": "",
-      "inForce": "2025-07-12",
-      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването; with the unit it amends",
-      "op": {
-        "kind": "repeal",
-        "unit": "т. 1",
-        "targets": [
-          {
-            "slug": "chl-78a",
-            "label": "чл. 78а"
-          },
-          {
-            "slug": "chl-140a",
-            "label": "чл. 140а"
-          },
-          {
-            "slug": "chl-140b",
-            "label": "чл. 140б"
-          },
-          {
-            "slug": "chl-267/al-3",
-            "label": "чл. 267, ал. 3"
-          },
-          {
-            "slug": "chl-314a",
-            "label": "чл. 314а"
-          },
-          {
-            "slug": "chl-341a",
-            "label": "чл. 341а"
-          },
-          {
-            "slug": "chl-374a",
-            "label": "чл. 374а"
-          }
-        ],
-        "note": "ks-voided",
-        "raw": "Обявява за противоконституционни чл. 78а, чл. 140а, чл. 140б, чл. 267, ал. 3, чл. 314а, чл. 341а и чл. 374а от Гражданския процесуален кодекс"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-78a",
-        "chl-78a/al-1",
-        "chl-78a/al-2",
-        "chl-140a",
-        "chl-140a/al-1",
-        "chl-140a/al-1/t-1",
-        "chl-140a/al-1/t-2",
-        "chl-140a/al-1/t-3",
-        "chl-140a/al-1/t-4",
-        "chl-140a/al-1/t-5",
-        "chl-140a/al-1/t-6",
-        "chl-140a/al-2",
-        "chl-140a/al-2/t-1",
-        "chl-140a/al-2/t-2",
-        "chl-140a/al-2/t-3",
-        "chl-140a/al-2/t-4",
-        "chl-140a/al-2/t-5",
-        "chl-140a/al-2/t-6",
-        "chl-140a/al-2/t-7",
-        "chl-140a/al-2/t-8",
-        "chl-140a/al-2/t-9",
-        "chl-140a/al-2/t-10",
-        "chl-140a/al-2/t-11",
-        "chl-140a/al-2/t-12",
-        "chl-140a/al-3",
-        "chl-140a/al-3/t-1",
-        "chl-140a/al-3/t-2",
-        "chl-140a/al-3/t-3",
-        "chl-140a/al-3/t-4",
-        "chl-140a/al-3/t-5",
-        "chl-140a/al-3/t-6",
-        "chl-140a/al-3/t-7",
-        "chl-140a/al-4",
-        "chl-140a/al-4/t-1",
-        "chl-140a/al-4/t-2",
-        "chl-140a/al-4/t-3",
-        "chl-140a/al-4/t-4",
-        "chl-140a/al-4/t-5",
-        "chl-140a/al-4/t-6",
-        "chl-140b",
-        "chl-140b/al-1",
-        "chl-140b/al-2",
-        "chl-140b/al-3",
-        "chl-140b/al-4",
-        "chl-140b/al-5",
-        "chl-267/al-3",
-        "chl-314a",
-        "chl-341a",
-        "chl-374a"
       ],
       "warnings": []
     },

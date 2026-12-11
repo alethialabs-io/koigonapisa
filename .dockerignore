@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/.turbo
+.git
+data/raw
+pipeline/.venv
+kernel/.lake
+**/*.sqlite*
+apps/web/bench/results

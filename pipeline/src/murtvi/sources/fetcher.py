@@ -55,11 +55,16 @@ class Fetcher:
         client: PoliteClient | None = None,
         *,
         refresh: bool = False,
+        refetch_missing: bool = False,
     ) -> None:
         self.store = store
         self.manifests_dir = manifests_dir
         self._client = client
         self.refresh = refresh
+        #: Fetch again when the manifest lists a URL whose bytes are not in the store (a CI
+        #: runner has the committed manifests but no data/raw). Off by default: locally a
+        #: missing byte is a broken store and must not be papered over silently.
+        self.refetch_missing = refetch_missing
         self._manifests: dict[str, Manifest] = {}
 
     @property
@@ -91,13 +96,15 @@ class Fetcher:
         manifest = self.manifest_for(url)
         if not self.refresh:
             hit = manifest.lookup(method, url, body_sha)
-            if hit is not None:
-                if not self.store.has(hit.sha256):
+            if hit is not None and not self.store.has(hit.sha256):
+                if not self.refetch_missing:
                     raise MissingRawError(
                         f"{url} is in {manifest.path.name} (sha256 {hit.sha256}) but its bytes "
                         "are not in data/raw. Restore the raw store, or pass --refresh to "
                         "fetch again."
                     )
+                hit = None
+            if hit is not None:
                 return Fetched(hit, self.store.get(hit.sha256), cached=True)
         headers = {"Content-Type": content_type} if content_type else None
         resp = self.client.request(method, url, content=body, headers=headers)

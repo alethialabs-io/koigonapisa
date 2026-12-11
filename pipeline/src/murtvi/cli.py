@@ -42,8 +42,13 @@ app.add_typer(parse_app, name="parse")
 Refresh = Annotated[bool, typer.Option("--refresh", help="Fetch again even if in the manifest.")]
 
 
-def _fetcher(refresh: bool = False) -> Fetcher:
-    return Fetcher(RawStore(config.raw_dir()), config.manifests_dir(), refresh=refresh)
+def _fetcher(refresh: bool = False, refetch_missing: bool = False) -> Fetcher:
+    return Fetcher(
+        RawStore(config.raw_dir()),
+        config.manifests_dir(),
+        refresh=refresh,
+        refetch_missing=refetch_missing,
+    )
 
 
 def _emit(obj: Any) -> None:
@@ -303,7 +308,9 @@ def watch_cmd(
     recipes = load_recipes()
     acts = [watch.Tracked(a.slug, a.short, a.genitive) for a in reg.acts if a.slug in recipes]
     raw = {slug: {"base": r.base, "amendments": r.amendments} for slug, r in recipes.items()}
-    fetcher = _fetcher()  # issues and materials do not change once published
+    # Issues and materials do not change once published. On a CI runner the manifests are
+    # committed but data/raw is not, so fetch again what the store lacks.
+    fetcher = _fetcher(refetch_missing=True)
     _, items = dv.fetch_rss(_fetcher(refresh=True))
     reports = [
         watch.scan_issue(fetcher, id_obj, its[0].pub_date, acts, max_materials=max_materials)

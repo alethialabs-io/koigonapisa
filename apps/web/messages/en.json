@@ -612,7 +612,8 @@
     "outsideText": "A citation of an act not listed is always shown as “outside the corpus”. We do not say it is in order, and we do not say it is defective.",
     "next": "Next for checking fines",
     "nextText": "Ordered by how often they appear in penalty decrees (our estimate, not a measurement). Corrections welcome.",
-    "toChecker": "Check a penalty decree"
+    "toChecker": "Check a penalty decree",
+    "total": "Total, {count} acts"
   },
   "changes": {
     "eyebrow": "Amendments",

@@ -450,13 +450,15 @@ function OverviewSvg(p: {
           );
         })}
       </svg>
-      <button
-        type="button"
-        onClick={p.onExplore}
-        className="vx-clamp absolute bottom-4 right-4 inline-flex h-9 items-center border border-input bg-background px-3.5 text-[13px] font-medium hover:bg-surface-muted"
-      >
-        {p.exploreLabel}
-      </button>
+      <div className="absolute bottom-4 right-4">
+        <button
+          type="button"
+          onClick={p.onExplore}
+          className="vx-clamp inline-flex h-9 items-center border border-input bg-background px-3.5 text-[13px] font-medium hover:bg-surface-muted"
+        >
+          {p.exploreLabel}
+        </button>
+      </div>
     </div>
   );
 }

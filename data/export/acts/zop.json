@@ -366362,13 +366362,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_27__r1",
         "statement": "check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22)",
-        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨10, [.sec .pzr 27 0 0]⟩, ⟨10, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000036352, g10000036352)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000036352, g10000036352)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨10, [.sec .pzr 27 0 0]⟩, ⟨10, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000036352, g10000036352)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 17) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000036352, g10000036352)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 17) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366461,13 +366461,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_1__r2",
         "statement": "check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 1 от ПЗР на ЗОП → чл. 39 от ЗОП -/\ndef r_zop_pzr_par_29_t_1__r2 : Reference :=\n  ⟨⟨10, [.sec .pzr 29 0 0, .item 1 0 0]⟩, ⟨10, [.art 39 0 0]⟩, .explicit, ⟨(ymd 2017 6 30), none⟩, some 437⟩\ntheorem f_zop_pzr_par_29_t_1__r2 : check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000019968, g10000019968)) (List.mem_flatten.mpr ⟨p_35, List.mem_of_getElem? (i := 35) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_1__r2_blame : firstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000019968, g10000019968)) (List.mem_flatten.mpr ⟨p_35, List.mem_of_getElem? (i := 35) rfl, List.mem_of_getElem? (i := 84) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 1 от ПЗР на ЗОП → чл. 39 от ЗОП -/\ndef r_zop_pzr_par_29_t_1__r2 : Reference :=\n  ⟨⟨10, [.sec .pzr 29 0 0, .item 1 0 0]⟩, ⟨10, [.art 39 0 0]⟩, .explicit, ⟨(ymd 2017 6 30), none⟩, some 437⟩\ntheorem f_zop_pzr_par_29_t_1__r2 : check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000019968, g10000019968)) (List.mem_flatten.mpr ⟨p_35, List.mem_of_getElem? (i := 35) rfl, List.mem_of_getElem? (i := 83) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_1__r2_blame : firstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000019968, g10000019968)) (List.mem_flatten.mpr ⟨p_35, List.mem_of_getElem? (i := 35) rfl, List.mem_of_getElem? (i := 83) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366549,13 +366549,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_5_b_b__r1",
         "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
-        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨10, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨10, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (10000034304, g10000034304)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 14) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000034304, g10000034304)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 14) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨10, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨10, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (10000034304, g10000034304)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 13) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000034304, g10000034304)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 13) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366648,13 +366648,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_6__r1",
         "statement": "check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨10, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨10, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000049664, g10000049664)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 44) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000049664, g10000049664)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 44) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨10, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨10, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000049664, g10000049664)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000049664, g10000049664)) (List.mem_flatten.mpr ⟨p_36, List.mem_of_getElem? (i := 36) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

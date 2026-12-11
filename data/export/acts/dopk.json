@@ -165075,8 +165075,8 @@
               "slug": "par-20"
             }
           },
-          "text": "Оператор на платформа, който не изпълни задължението си за предоставяне на информация по чл. 143я8 в срока по чл. 14311, ал. 1 и 4, се наказва с имуществена санкция в размер от 5000 до 10 000 лв.",
-          "textSha256": "90f9849fd2684d14bf5c3a27e83eb50867ad935ca64ec35a531e0e6d763b80e5",
+          "text": "Оператор на платформа, който не изпълни задължението си за предоставяне на информация по чл. 143я8 в срока по чл. 143¹¹, ал. 1 и 4, се наказва с имуществена санкция в размер от 5000 до 10 000 лв.",
+          "textSha256": "50bae940cf14c998080f968789356293ffc3a7637721ac3b0d8d676ce05bd540",
           "consolidation": "derived",
           "lineage": 4013
         },
@@ -165108,8 +165108,8 @@
               "slug": "par-20"
             }
           },
-          "text": "Оператор на платформа, който не изпълни задължението си за предоставяне на информация по чл. 143я8 в срока по чл. 14311, ал. 1 и 4, се наказва с имуществена санкция в размер от 5000 до 10 000 лв.",
-          "textSha256": "90f9849fd2684d14bf5c3a27e83eb50867ad935ca64ec35a531e0e6d763b80e5",
+          "text": "Оператор на платформа, който не изпълни задължението си за предоставяне на информация по чл. 143я8 в срока по чл. 143¹¹, ал. 1 и 4, се наказва с имуществена санкция в размер от 5000 до 10 000 лв.",
+          "textSha256": "50bae940cf14c998080f968789356293ffc3a7637721ac3b0d8d676ce05bd540",
           "consolidation": "derived",
           "lineage": 4013
         }
@@ -301004,9 +301004,9 @@
         "path": [
           {
             "t": "art",
-            "n": 14311,
+            "n": 143,
             "s": 0,
-            "sup": 0
+            "sup": 11
           },
           {
             "t": "para",
@@ -301015,11 +301015,11 @@
             "sup": 0
           }
         ],
-        "label": "чл. 14311, ал. 1 от ДОПК",
-        "slug": "chl-14311/al-1"
+        "label": "чл. 143¹¹, ал. 1 от ДОПК",
+        "slug": "chl-143_11/al-1"
       },
       "kind": "explicit",
-      "quote": "по чл. 14311, ал. 1 и 4",
+      "quote": "по чл. 143¹¹, ал. 1 и 4",
       "start": 107,
       "end": 130,
       "live": {
@@ -301052,9 +301052,9 @@
         "path": [
           {
             "t": "art",
-            "n": 14311,
+            "n": 143,
             "s": 0,
-            "sup": 0
+            "sup": 11
           },
           {
             "t": "para",
@@ -301063,11 +301063,11 @@
             "sup": 0
           }
         ],
-        "label": "чл. 14311, ал. 4 от ДОПК",
-        "slug": "chl-14311/al-4"
+        "label": "чл. 143¹¹, ал. 4 от ДОПК",
+        "slug": "chl-143_11/al-4"
       },
       "kind": "explicit",
-      "quote": "по чл. 14311, ал. 1 и 4",
+      "quote": "по чл. 143¹¹, ал. 1 и 4",
       "start": 107,
       "end": 130,
       "live": {
@@ -322371,7 +322371,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -322498,9 +322498,9 @@
         "path": [
           {
             "t": "art",
-            "n": 14311,
+            "n": 143,
             "s": 0,
-            "sup": 0
+            "sup": 11
           },
           {
             "t": "para",
@@ -322509,8 +322509,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 14311, ал. 1 от ДОПК",
-        "slug": "chl-14311/al-1"
+        "label": "чл. 143¹¹, ал. 1 от ДОПК",
+        "slug": "chl-143_11/al-1"
       },
       "kind": "dangling",
       "tier": "probable",
@@ -322523,31 +322523,31 @@
           "source": "dv",
           "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=181522",
           "sha256": "d62a4b0fdfc70f93ef0016656caa8d144cc4a51fbfb102b5885bbd8841bea1de",
-          "quote": "по чл. 14311, ал. 1 и 4",
-          "fact": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 1 от ДОПК"
+          "quote": "по чл. 143¹¹, ал. 1 и 4",
+          "fact": "чл. 278д, ал. 1 от ДОПК препраща към чл. 143¹¹, ал. 1 от ДОПК"
         },
         {
           "source": "derived",
           "url": "https://web.archive.org/web/20220620234202id_/https://nra.bg/wps/wcm/connect/nra.bg25863/15dccc3f-e06f-45a8-89af-1f6154566d47/%D0%94%D0%9E%D0%9F%D0%9A_2021.doc?MOD=AJPERES&CACHEID=ROOTWORKSPACE.Z18_PPGAHG8009LJC0QTR5C2HH30I6-15dccc3f-e06f-45a8-89af-1f6154566d47-nSQn0gI",
           "sha256": "706fa5af4d347ef98c7e57e34ae8504218ed873ce9f02ae9ccb355b44d197753",
-          "fact": "чл. 14311, ал. 1 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
+          "fact": "чл. 143¹¹, ал. 1 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r2",
         "statement": "check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 14311, ал. 1 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 14311 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r2 : check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r2_blame : firstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 143¹¹, ал. 1 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 143 0 11, .para 1 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r2 : check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r2_blame : firstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 1 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 143¹¹, ал. 1 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(1) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
@@ -322579,9 +322579,9 @@
         "path": [
           {
             "t": "art",
-            "n": 14311,
+            "n": 143,
             "s": 0,
-            "sup": 0
+            "sup": 11
           },
           {
             "t": "para",
@@ -322590,8 +322590,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 14311, ал. 4 от ДОПК",
-        "slug": "chl-14311/al-4"
+        "label": "чл. 143¹¹, ал. 4 от ДОПК",
+        "slug": "chl-143_11/al-4"
       },
       "kind": "dangling",
       "tier": "probable",
@@ -322604,31 +322604,31 @@
           "source": "dv",
           "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=181522",
           "sha256": "d62a4b0fdfc70f93ef0016656caa8d144cc4a51fbfb102b5885bbd8841bea1de",
-          "quote": "по чл. 14311, ал. 1 и 4",
-          "fact": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 4 от ДОПК"
+          "quote": "по чл. 143¹¹, ал. 1 и 4",
+          "fact": "чл. 278д, ал. 1 от ДОПК препраща към чл. 143¹¹, ал. 4 от ДОПК"
         },
         {
           "source": "derived",
           "url": "https://web.archive.org/web/20220620234202id_/https://nra.bg/wps/wcm/connect/nra.bg25863/15dccc3f-e06f-45a8-89af-1f6154566d47/%D0%94%D0%9E%D0%9F%D0%9A_2021.doc?MOD=AJPERES&CACHEID=ROOTWORKSPACE.Z18_PPGAHG8009LJC0QTR5C2HH30I6-15dccc3f-e06f-45a8-89af-1f6154566d47-nSQn0gI",
           "sha256": "706fa5af4d347ef98c7e57e34ae8504218ed873ce9f02ae9ccb355b44d197753",
-          "fact": "чл. 14311, ал. 4 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
+          "fact": "чл. 143¹¹, ал. 4 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r3",
         "statement": "check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 14311, ал. 4 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r3 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 14311 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r3 : check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r3_blame : firstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 143¹¹, ал. 4 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r3 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 143 0 11, .para 4 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r3 : check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r3_blame : firstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 4 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 143¹¹, ал. 4 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(4) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
@@ -322711,7 +322711,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-11T22:29:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

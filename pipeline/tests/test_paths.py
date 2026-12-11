@@ -258,3 +258,16 @@ def test_citation_roundtrip(targets):
     assert cm is not None
     assert cm.end == len(text), text
     assert list(cm.targets) == targets, text
+
+
+def test_letter_spaced_heading() -> None:
+    # ДВ prints some headings letter-spaced: ГПК (бр. 59/2007) "Ч А С Т В Т О Р А", ЗИД на
+    # ДОПК (бр. 105/2006, § 15) "Г л а в а д в а д е с е т и с е д м а „а“"
+    assert parse_heading("Ч А С Т В Т О Р А") == (Segment(t="part", n=2), "")
+    assert parse_heading("Д Я Л П Ъ Р В И") == (Segment(t="division", n=1), "")
+    assert parse_heading("Г л а в а д в а д е с е т и с е д м а „а“") == (
+        Segment(t="chapter", n=27, s=1),
+        "",
+    )
+    assert parse_heading("Р а з д е л I") == (Segment(t="section", n=1), "")
+    assert parse_heading("Т а к с и") is None

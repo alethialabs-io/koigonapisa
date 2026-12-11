@@ -30,7 +30,13 @@ from murtvi.legal.alphabet import (
     suffix_slug,
     suffix_text,
 )
-from murtvi.legal.ordinals import from_roman, ordinal_word, parse_ordinal_prefix, to_roman
+from murtvi.legal.ordinals import (
+    _WORD_TO_INT,
+    from_roman,
+    ordinal_word,
+    parse_ordinal_prefix,
+    to_roman,
+)
 from murtvi.model import Path, Segment, SegType, Zone
 
 ZONES: tuple[Zone, ...] = ("dr", "pr", "zr", "pzr", "pdr")
@@ -434,12 +440,34 @@ _DIGITS_RE = re.compile(r"^(\d+)([а-я])?(?![а-яА-Я\d])\s*", re.IGNORECASE)
 _ROMAN_RE = re.compile(r"^([IVXLCDMІХ]+)([а-яa])?(?![a-zA-Zа-яА-Я\d])\s*")
 
 
+_UNSPACED_ORDINALS = {k.replace(" ", ""): k for k in _WORD_TO_INT}
+_SPACED_RE = re.compile(r"^(?:[А-Яа-я] ){3,}[А-Яа-я](?=\s|$)")
+
+
+def _unspace_heading(text: str) -> str:
+    """'Г л а в а д в а д е с е т и с е д м а „а“' (ДВ бр. 105/2006, § 15: letter-spaced
+    for print) → 'Глава двадесет и седма „а“'. The word breaks are lost; the ordinal is
+    recovered from its vocabulary."""
+    m = _SPACED_RE.match(text)
+    if not m:
+        return text
+    run = m.group(0).replace(" ", "")
+    kind = next((k for k in ("глава", "раздел", "дял", "част") if run.lower().startswith(k)), None)
+    if kind is None:
+        return text
+    tail = run[len(kind) :].lower()
+    phrase = _UNSPACED_ORDINALS.get(tail)
+    if tail and phrase is None:
+        return text
+    return f"{run[: len(kind)]} {phrase or ''} {text[m.end() :].strip()}".replace("  ", " ").strip()
+
+
 def parse_heading(text: str) -> tuple[Segment, str] | None:
     """'Глава тридесет и трета „б“ ПРОИЗВОДСТВО…' → (chapter 33/2, 'ПРОИЗВОДСТВО…').
 
     Accepts ordinal words, Arabic digits and Roman numerals for every heading kind.
     """
-    m = _HEADING_RE.match(text.strip())
+    m = _HEADING_RE.match(_unspace_heading(text.strip()))
     if not m:
         return None
     kind = {"част": "part", "дял": "division", "глава": "chapter", "раздел": "section"}[

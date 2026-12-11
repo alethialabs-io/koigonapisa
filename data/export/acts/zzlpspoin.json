@@ -38472,6 +38472,19 @@
           "fact": "чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zzlpspoin",
+        "theorem": "Corpus.Zzlpspoin.f_zzlpspoin_zr_par_9__r2",
+        "statement": "check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4)",
+        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨7, [.sec .zr 9 0 0]⟩, ⟨7, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 4), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (7000009728, g7000009728)) (List.mem_flatten.mpr ⟨p_26, List.mem_of_getElem? (i := 26) rfl, List.mem_of_getElem? (i := 38) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000009728, g7000009728)) (List.mem_flatten.mpr ⟨p_26, List.mem_of_getElem? (i := 26) rfl, List.mem_of_getElem? (i := 38) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T09:57:00+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 9 от ЗР на ЗЗЛПСПОИН препраща към чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 9 of the Final Provisions of ЗЗЛПСПОИН cites Art. 19(1), item 3 of ЗЗЛПСПОИН, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

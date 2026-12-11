@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+name: Нов акт / Add an act
+description: Ask for a law, code or regulation to be added to the corpus.
+labels: ["enhancement", "area:pipeline"]
+body:
+  - type: input
+    id: act
+    attributes:
+      label: Act
+      placeholder: Закон за данъците върху доходите на физическите лица (ЗДДФЛ)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Who relies on it, and the kinds of broken references you expect in it.
+  - type: input
+    id: base
+    attributes:
+      label: Original promulgation (if known)
+      placeholder: ДВ бр. 95 от 2006 г.

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+name: Бъг в сайта или API / Site or API bug
+description: Something on the site, the API, the MCP server or the CLI does not work.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: URL, request, or command. No personal data.
+      render: shell

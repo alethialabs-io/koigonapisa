@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC0-1.0
 Every Bulgarian statute is checked by a theorem prover for references that lead nowhere.
 Built by [Alethia Labs](https://alethialabs.io).
 
-Status: **proposal, pending review.** Nothing in Phase 3 starts until this document is agreed. Research behind every decision is in [`RESEARCH.md`](./RESEARCH.md).
+Status: **agreed; kept as the record of the design.** The system as built is described in [`METHODOLOGY.md`](./METHODOLOGY.md); where they differ, the code and METHODOLOGY win. Research behind every decision is in [`RESEARCH.md`](./RESEARCH.md).
 
 ---
 

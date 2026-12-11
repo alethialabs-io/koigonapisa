@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+name: Грешна находка или текст / Wrong finding or text
+description: A finding, a provision's text or a status on the site is wrong.
+labels: ["bug", "area:pipeline"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every confirmed error is logged publicly on /popravki, with its fix and a regression test.
+        Please do not paste personal data (names, ЕГН, addresses from a penalty decree).
+  - type: input
+    id: url
+    attributes:
+      label: Page or API URL
+      placeholder: https://murtvichlenove.bg/nahodka/…
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: What the site says, and what it should say.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: The ДВ issue (бр./година) or the dv.parliament.bg / constcourt.bg link that shows it.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: You are
+      options: [A lawyer or jurist, A journalist, A developer, Other]

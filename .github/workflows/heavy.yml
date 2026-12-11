@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Heavy jobs, run here and not on a laptop. Start from the Actions tab, or:
+#   gh workflow run heavy.yml -f ref=<branch> -f job=certify
+#   gh run watch
+# certify  — Lean-certify data/export and push the certified export back to <ref>
+# web      — production build, then Lighthouse (mobile) on the main pages; report as an artifact
+# pipeline — the full pipeline suite with the kernel round-trip
+name: heavy
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to run on (certify pushes its result back to it)
+        required: true
+        default: main
+      job:
+        description: What to run
+        required: true
+        type: choice
+        options: [certify, web, pipeline, all]
+permissions:
+  contents: write
+concurrency:
+  group: heavy-${{ inputs.ref }}-${{ inputs.job }}
+  cancel-in-progress: false
+jobs:
+  certify:
+    if: inputs.job == 'certify' || inputs.job == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - name: Certify the export (one theorem per finding, kernel-checked)
+        working-directory: pipeline
+        run: uv run murtvi certify ../data/export --write
+      - name: Push the certified export back
+        run: |
+          if git diff --quiet -- data/export; then echo "already certified"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/export
+          git commit -m "export: certified on Actions (run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${{ inputs.ref }}"
+          git push origin "HEAD:${{ inputs.ref }}"
+
+  web:
+    if: inputs.job == 'web' || inputs.job == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web test
+      - name: Production build
+        run: pnpm --filter web build
+      - name: Lighthouse (mobile)
+        run: |
+          (pnpm --filter web start > /tmp/next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3020/ && break; sleep 2; done
+          mkdir -p lighthouse
+          echo "| page | performance | accessibility | best practices | SEO |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for p in / /proveri/np /akt/zdvp /akt/gpk/tekst /pregled /za-ai; do
+            f="lighthouse/$(echo "$p" | tr '/' '_' | sed 's/^_//;s/^$/home/').json"
+            npx -y lighthouse "http://localhost:3020$p" --quiet --chrome-flags="--headless=new --no-sandbox" \
+              --output=json --output-path="$f" || continue
+            node -e 'const r=require(process.argv[1]).categories;const s=k=>Math.round(r[k].score*100);console.log(`| ${process.argv[2]} | ${s("performance")} | ${s("accessibility")} | ${s("best-practices")} | ${s("seo")} |`)' "./$f" "$p" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse/
+
+  pipeline:
+    if: inputs.job == 'pipeline' || inputs.job == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - name: Full suite, kernel round-trip included
+        working-directory: pipeline
+        run: uv run pytest -q

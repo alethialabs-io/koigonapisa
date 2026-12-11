@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue
+    url: https://github.com/alethialabs-io/murtvichlenove/security/advisories/new
+    about: Report privately, not as an issue.
+  - name: Using the API and MCP server
+    url: https://github.com/alethialabs-io/murtvichlenove/blob/main/docs/USING.md
+    about: Examples for every endpoint and tool.

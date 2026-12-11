@@ -1,20 +1,27 @@
-# Cross-language entry points. See docs/BLUEPRINT.md.
-.PHONY: kernel kernel-guards pipeline-test web ingest reproduce
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+# Cross-language entry points. Light targets run locally; heavy ones run on GitHub Actions
+# (see CONTRIBUTING.md#heavy-jobs).
+.PHONY: help test web export blast certify-remote web-remote
 
-kernel:            ## Build and check every Lean proof
-	cd kernel && lake build
+help:              ## List the targets
+	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*## /\t/'
 
-kernel-guards:     ## Fail on sorry/admit/native_decide; audit axioms
-	./kernel/scripts/guards.sh
+test:              ## Pipeline and web unit tests (light)
+	cd pipeline && uv run pytest -q
+	pnpm --filter web test
 
-pipeline-test:
-	cd pipeline && uv run pytest
-
-web:
+web:               ## Site on http://localhost:3020 (dev server)
 	pnpm --filter web dev
 
-ingest:            ## make ingest ACT=zna
-	cd pipeline && uv run murtvi ingest $(ACT)
+export:            ## Rebuild acts from ДВ into data/export: make export ACTS="zdvp gpk"
+	cd pipeline && uv run murtvi export $(ACTS)
 
-reproduce:         ## make reproduce ACT=zna — rebuild from raw manifests and diff findings
-	cd pipeline && uv run murtvi reproduce $(ACT)
+blast:             ## What a draft bill would break: make blast BILL=167643 ACT=zdvp
+	cd pipeline && uv run murtvi blast $(BILL) --slug $(ACT)
+
+certify-remote:    ## Lean-certify data/export on Actions and push it back to this branch
+	gh workflow run heavy.yml -f ref=$$(git branch --show-current) -f job=certify
+
+web-remote:        ## Production build and Lighthouse on Actions
+	gh workflow run heavy.yml -f ref=$$(git branch --show-current) -f job=web

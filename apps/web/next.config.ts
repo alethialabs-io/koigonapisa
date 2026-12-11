@@ -8,6 +8,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // The container image (Dockerfile) runs the standalone server; Vercel builds without it.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // This repo is edited by several agents and people; do not let `next dev` write AGENTS.md.
   agentRules: false,
   experimental: { agentUpgrade: false },

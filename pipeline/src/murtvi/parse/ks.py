@@ -14,15 +14,21 @@ act it belongs to::
 The provisions listed before *our* act's name are voided (Конституция чл. 151,
 ал. 2: from three days after the ruling's promulgation, the ЗНА default the engine
 already applies). A provision voided only in part ("в частта …", "думите …",
-"изречение второ") is not a whole unit: it is reported as ``unparsed`` and never
-applied silently. Rulings that reject a petition ("Отхвърля искането …") change
-nothing.
+"изречение второ") is not a whole unit. When the ruling quotes the voided words of a
+single provision ("чл. 189з … в частта „28 и“"), they are struck (``delete-words``,
+note ``ks-voided-words``) and the rest of the provision stays in force; anything else
+(a sentence, a part described in prose, several provisions sharing one quote) is
+reported as ``unparsed`` and never applied silently. The qualifier may come before the
+act's name or after it ("чл. 240а, ал. 7 от Наказателния кодекс (обн. …) в частта …").
+Rulings that reject a petition ("Отхвърля искането …") change nothing.
 """
 
 from __future__ import annotations
 
 import re
+from typing import Any
 
+from murtvi.legal.alphabet import BG_ALPHABET
 from murtvi.parse.amending import AmendOp, _citations, _expand
 from murtvi.parse.normalize import normalize_inline
 
@@ -39,7 +45,13 @@ _OTHER_ACT_RE = re.compile(r"\s+(?:от|на)\s+(?:Закона|Кодекса|[
 _PART_RE = re.compile(r"в\s+частта|думите|думата|изречение|текста\s+„", re.I)
 
 
+#: "/обн. ДВ бр. 53 от 2014 г., посл. доп. …/": the court's older rulings put the
+#: promulgation between slashes, not parentheses.
+_SLASH_NOTE_RE = re.compile(r"/\s*(?:обн|ДВ|посл|изм)[^/]*/")
+
+
 def _strip_parens(text: str) -> str:
+    text = _SLASH_NOTE_RE.sub("", text)
     out, depth = [], 0
     for ch in text:
         if ch == "(":
@@ -61,22 +73,120 @@ _PARTIAL_RE = re.compile(
 _ART_RE = re.compile(r"(?:чл\.|§)\s*\d+[а-я]?")
 
 
-def _split_partial(chunk: str) -> tuple[str, list[str]]:
+def _rank(designator: str) -> int:
+    """чл./§ 0, ал. 1, т. 2: the level of a designator ("ал. 3")."""
+    m = re.match(r"\s*(чл\.|§|ал\.|т\.)", designator)
+    return {"чл.": 0, "§": 0, "ал.": 1, "т.": 2}[m.group(1)] if m else 9
+
+
+#: The designators right before a partial one ("чл. 178, ал. 3, " before "т. 5").
+_LEAD_RE = re.compile(
+    r"(?P<chain>(?:чл\.|§)\s*\d+[а-я]?(?:\s*,\s*(?:ал\.|т\.)\s*\d+[а-я]?)*?)\s*,\s*$"
+)
+#: The qualifier after the act's name: "… от Наказателния кодекс в частта „и когато …“",
+#: "… относно думите „…“"; group ``q`` is the quoted phrase, if quoted.
+_TRAILING_PART_RE = re.compile(
+    r"\s*,?\s*(?:в\s+частта(?:\s+(?:ѝ|му|им))?(?:\s*,?\s*относно\s+(?:думата|думите))?"
+    r"|относно\s+(?:думата|думите))\s*(?:„(?P<q>[^“”]*)[“”])?"
+)
+#: "в частта „X“" (optionally "относно думата") with nothing else: the words X.
+_QUOTED_PART_RE = re.compile(
+    r"\s+в\s+частта(?:\s+(?:ѝ|му|им))?\s*(?:относно\s+(?:думата|думите)\s*)?„(?P<q>[^“”]*)[“”]\s*$"
+)
+
+
+#: "… от Закона за държавната собственост, и чл. 27 …": the end of another act's list
+#: inside a chunk; our provisions follow it.
+_ACT_MENTION_RE = re.compile(
+    r"\s(?:от|на)\s+(?:Закона|Закон|Кодекса|Правилника|Наредбата|Наредба|Конституцията"
+    r"|[А-Я][а-я-]+(?:ия|ния|ския|ата)\s+(?:процесуален\s+)?кодекс)\b"
+)
+#: "… изменен с § 3 от Закона за изменение и допълнение на <our act>": a description of
+#: how our provision came about, not a voiding of the amending act.
+_HOW_MADE_RE = re.compile(
+    r"(?:създаден|изменен|отменен)\w*\s+с\s+§\s*\d+[а-я]?(?:,\s*т\.\s*\d+)?"
+    r"(?:,\s*б\.\s*„?[а-я]“?)?\s+от\s+(?:преходните\s+и\s+заключителните\s+разпоредби\s+на\s+)?"
+    r"Закона\s+за\s+(?:изменение|допълнение)(?:\s+и\s+(?:изменение|допълнение))?$",
+    re.I,
+)
+#: "… с които е изменена разпоредбата на чл. 169, ал. 4 …": the ruling voids provisions
+#: of another (amending) act; ours are only named as what they changed.
+_WHICH_RE = re.compile(r"\bс\s+(?:които|който|която|което)\b")
+#: "изразът „…“ от разпоредбата на чл. 3, ал. 2": the quoted words come first.
+_PHRASE_FIRST_RE = re.compile(
+    r"^\s*(?:изразът|израза|думите|думата|текстът|текста)\s*„(?P<q>[^“”]*)[“”]\s+"
+    r"(?:от|в)\s+(?:разпоредбата\s+на\s+)?"
+)
+#: Partial voiding of several provisions at once, or by several quotes: never guessed.
+_MANY_PARTS_RE = re.compile(r"в\s+частите|във\s+всяка\s+от|[“”]\s*(?:,|и)\s*„")
+#: "ал. 3 на чл. 55": written the other way round.
+_INVERTED_RE = re.compile(r"\b((?:ал\.|т\.)\s*\d+[а-я]?)\s+на\s+(чл\.\s*\d+[а-я]?)")
+
+
+def _letter_ranges(text: str) -> tuple[str, bool]:
+    """ "чл. 250а – чл. 250е" → "чл. 250а, чл. 250б, … чл. 250е" (the units between share
+    the number and take the letters in order). A range across й, ъ or ь, or across
+    numbers, cannot be read without the act: the second value says so."""
+    ambiguous = False
+
+    def one(m: re.Match[str]) -> str:
+        nonlocal ambiguous
+        n, a, b = m.group("n"), m.group("a"), m.group("b")
+        i, j = BG_ALPHABET.find(a), BG_ALPHABET.find(b)
+        letters = BG_ALPHABET[i : j + 1]
+        if i < 0 or j <= i or set(letters) & set("йъь"):
+            ambiguous = True
+            return m.group(0)
+        return ", ".join(f"чл. {n}{x}" for x in letters)
+
+    out = re.sub(
+        r"чл\.\s*(?P<n>\d+)(?P<a>[а-я])\s*[-–—]\s*(?:чл\.\s*)?(?P=n)(?P<b>[а-я])(?![а-я])",
+        one,
+        text,
+    )
+    if re.search(r"чл\.\s*\d+[а-я]?\s*[-–—]\s*(?:чл\.\s*)?\d+[а-я]", out):
+        ambiguous = True
+    return out, ambiguous
+
+
+def _partial_op(k: int, raw: str, targets: list[Any], phrase: str | None) -> AmendOp:
+    """Words of one provision quoted by the ruling are struck; any other partial voiding
+    is logged, not guessed."""
+    if phrase and len(targets) == 1:
+        return AmendOp(kind="delete-words", unit=f"т. {k}", raw=raw, targets=targets,
+                       old=phrase, note="ks-voided-words")  # fmt: skip
+    return AmendOp(kind="unparsed", unit=f"т. {k}", raw=raw, targets=targets,
+                   note="partial unconstitutionality")  # fmt: skip
+
+
+def _split_partial(chunk: str) -> tuple[str, list[tuple[str, str | None]]]:
     """The chunk without its partially voided designators, and those designators as
-    stand-alone citations ("чл. 217, ал. 3"). When the partial designator is the only
+    stand-alone citations ("чл. 217, ал. 3") with the quoted words, if that is all the
+    qualifier says. When the partial designator is the only
     one under its article ("чл. 280, ал. 1 в частта …"), the article goes with it."""
-    parts: list[str] = []
+    parts: list[tuple[str, str | None]] = []
     cuts: list[tuple[int, int]] = []
     for m in _PARTIAL_RE.finditer(chunk):
         d, start = m.group("d"), m.start()
         if not d.startswith(("чл.", "§")):
-            arts = list(_ART_RE.finditer(chunk, 0, m.start("d")))
-            if arts:
-                art = arts[-1]
-                d = f"{art.group(0)}, {d}"
-                if re.fullmatch(r"\s*,\s*", chunk[art.end() : m.start("d")]):
-                    start = art.start()
-        parts.append(d)
+            # "чл. 178, ал. 3, т. 5 в частта …": the designator directly before carries
+            # the path down to it (article and paragraph), and goes with it
+            if lead := _LEAD_RE.search(chunk, 0, m.start("d")):
+                # only the levels above it: in "чл. 217, ал. 2, ал. 3 в частта …" the
+                # sibling ал. 2 stays voided whole
+                segs = [x.strip() for x in lead.group("chain").split(",")]
+                keep: list[str] = []
+                for x in segs:
+                    if _rank(x) >= _rank(d):
+                        break
+                    keep.append(x)
+                d = ", ".join([*keep, d])
+                if len(keep) == len(segs):
+                    start = lead.start()
+            elif arts := list(_ART_RE.finditer(chunk, 0, m.start("d"))):
+                d = f"{arts[-1].group(0)}, {d}"
+        q = _QUOTED_PART_RE.match(m.group("p"))
+        parts.append((d, q.group("q") if q and "изр" not in m.group("p") else None))
         cuts.append((start, m.end()))
     whole = chunk
     for a, b in reversed(cuts):
@@ -102,6 +212,8 @@ def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
             if name is None:
                 continue
             before = what[: am.start()]
+            if _HOW_MADE_RE.search(before):
+                continue  # "изменен с § 3 от Закона за изменение … на <our act>"
             if re.search(r"разпоредби\s+на\s+Закона\s+за\s+(?:изменение|допълнение)", before[-90:]):
                 continue  # a transitional provision of the amending act, not of ours
             if re.search(r"(?:изменение|допълнение)$", before):
@@ -111,22 +223,77 @@ def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
                                    raw=f"Обявява за противоконституционна {what.strip()}",
                                    note="voids an amending provision"))  # fmt: skip
                 continue
+            # the qualifier may follow the act's name directly or after a clause about how
+            # the provision was made ("…, създадена с § 3, т. 4 от …, относно думите „…“"),
+            # but never past the next provision
+            seg_end = re.search(
+                r"(?:;|\s(?:и\s+)?(?:на\s+)?(?:чл\.|Член|член|§)\s*\d)",
+                what[am.end() + len(name) :],
+            )
+            seg = what[
+                am.end() + len(name) : am.end()
+                + len(name)
+                + (seg_end.start() if seg_end else len(what))
+            ]
+            after = _TRAILING_PART_RE.match(seg) or (
+                _TRAILING_PART_RE.search(seg)
+                if re.match(r"\s*,\s*(?:създаден|изменен)", seg)
+                else None
+            )
             chunk = what[: am.start()]
             # the provisions of our act follow the previous act's name ("… и на чл. 78а")
             chunk = _OTHER_ACT_RE.split(chunk)[-1]
+            # quoted words may name acts too („… чл. 15 от Закона за защита на конкуренцията“)
+            masked = re.sub(r"„[^“”]*[“”]", lambda q: "_" * len(q.group(0)), chunk)
+            if mentions := list(_ACT_MENTION_RE.finditer(masked)):
+                # "… от Закона за държавната собственост, и чл. 27, ал. 1": ours start at
+                # the first designator after the other act's name
+                rest = chunk[mentions[-1].end() :]
+                if _WHICH_RE.search(rest):
+                    ops.append(AmendOp(kind="unparsed", unit=f"т. {k}",
+                                       raw=f"Обявява за противоконституционна {what.strip()}",
+                                       targets=_expand(_citations(rest)),
+                                       note="voids an amending provision"))  # fmt: skip
+                    continue
+                lead = re.search(r"(?:,\s*|\s+и\s+)(?:на\s+)?(?=(?:чл\.|член|§))", rest)
+                chunk = rest[lead.end() :] if lead else ""
+            chunk = _INVERTED_RE.sub(r"\2, \1", chunk)
+            chunk = re.sub(r",?\s*(?:създаден|изменен)\w*\s+с\s+§.*$", "", chunk)
+            chunk, ranged = _letter_ranges(chunk)
+            phrase_first = _PHRASE_FIRST_RE.match(chunk)
+            if phrase_first:
+                chunk = chunk[phrase_first.end() :]
             raw = f"Обявява за противоконституционни {chunk.strip()} от {name}"
+            if (
+                ranged
+                or _MANY_PARTS_RE.search(chunk)
+                or (after is not None and _MANY_PARTS_RE.search(after.group(0)))
+            ):
+                if targets := _expand(_citations(chunk)):
+                    ops.append(AmendOp(kind="unparsed", unit=f"т. {k}", raw=raw, targets=targets,
+                                       note="partial unconstitutionality"))  # fmt: skip
+                continue
+            if phrase_first:
+                if targets := _expand(_citations(chunk)):
+                    ops.append(_partial_op(k, raw, targets, phrase_first.group("q")))
+                continue
             whole, partial = _split_partial(chunk)
             if targets := _expand(_citations(whole)):
-                if _PART_RE.search(whole):
+                if after is not None:
+                    # the qualifier follows the act's name: it covers the whole list
+                    q = after.group("q")
+                    if _PART_RE.search(whole) or re.search(r"изр\.|изречение", whole):
+                        q = None
+                    ops.append(_partial_op(k, raw + after.group(0), targets, q))
+                elif _PART_RE.search(whole):
                     ops.append(AmendOp(kind="unparsed", unit=f"т. {k}", raw=raw, targets=targets,
                                        note="partial unconstitutionality"))  # fmt: skip
                 else:
                     ops.append(AmendOp(kind="repeal", unit=f"т. {k}", raw=raw, targets=targets,
                                        note="ks-voided"))  # fmt: skip
-            for d in partial:
+            for d, q in partial:
                 if ptargets := _expand(_citations(d)):
-                    ops.append(AmendOp(kind="unparsed", unit=f"т. {k}", raw=raw, targets=ptargets,
-                                       note="partial unconstitutionality"))  # fmt: skip
+                    ops.append(_partial_op(k, raw, ptargets, q))
     return ops
 
 

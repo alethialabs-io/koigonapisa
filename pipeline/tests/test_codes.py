@@ -120,9 +120,10 @@ def test_constitutional_court_ruling_voids_whole_units_only() -> None:
     voided = [o for o in ops if o.kind == "repeal"]
     assert [path_slug(t) for o in voided for t in o.targets] == ["chl-78a", "chl-267/al-3"]
     assert all(o.note == "ks-voided" for o in voided)
-    assert [path_slug(t) for o in ops if o.kind == "unparsed" for t in o.targets] == [
-        "chl-280/al-1"
-    ]
+    # the quoted words of чл. 280, ал. 1 are struck, the rest stays in force
+    [words] = [o for o in ops if o.kind == "delete-words"]
+    assert [path_slug(t) for t in words.targets] == ["chl-280/al-1"]
+    assert (words.old, words.note) == ("съществен", "ks-voided-words")
     st = _state("Чл. 78а. Текст.", "Чл. 267. (1) Едно.", "(2) Две.", "(3) Три.")
     assert st.apply(voided[0], _change("ks")).ok
     for slug in ("chl-78a", "chl-267/al-3"):

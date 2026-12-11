@@ -427,23 +427,32 @@ def split_by_clauses(
     параграф 194 относно чл. 360в, ал. 2, чл. 360ж, чл. 360з, ал. 1 и чл. 360м, които
     влизат в сила три години след обнародването", ДВ бр. 62/2016, § 229): those articles,
     or paragraphs, are created on their own date; the rest of the § on the § date."""
-    about: dict[str, list[tuple[Path, tuple[str, str]]]] = {}
-    partial: list[AmendOp] = []
+    #: (the unit "относно" qualifies, the units it names, their date)
+    about: list[tuple[Path, list[Path], tuple[str, str]]] = []
+    others: list[AmendOp] = []
     for c in clauses:
         m = _CLAUSE_ABOUT_RE.search(c.raw)
-        secs = [t for t in c.targets if len(t) == 1 and t[0].t == "sec"]
-        if m is None or len(secs) != 1:
+        # the unit named right before "относно": "параграф 194 относно чл. 360о – 360т"; "1.
+        # параграф 10 и § 43, т. 3 относно чл. 173, ал. 8, 9 и 10, които влизат в сила от 1
+        # януари 2021 г.; 2. … § 43, т. 3 относно чл. 173, ал. 12, 13 и ал. 15, т. 2, които
+        # влизат в сила от 1 юли 2022 г." (ДВ бр. 14/2022, § 51): § 43, т. 3 on two dates
+        before = _citations(c.raw[: m.start()]) if m is not None else []
+        q = before[-1].start if before and not before[-1].is_range else ()
+        if m is None or not q or q[0].t != "sec" or not any(t == q for t in c.targets):
+            others.append(c)
             continue
-        partial.append(c)
         date = in_force_date(promulgated, c.in_force_rule, c.in_force)
-        about.setdefault(path_slug(secs[0]), []).extend((u, date) for u in _units_of(m["what"]))
+        about.append((q, _units_of(m["what"]), date))
+        rest_targets = [t for t in c.targets if t != q]
+        if rest_targets:
+            others.append(replace(c, targets=rest_targets))
     if not about:
         return located
-    others = [c for c in clauses if all(c is not p for p in partial)]
     out: list[Located] = []
     for loc in located:
-        spec = about.get(path_slug(loc.top.path))
-        if spec is None:
+        spec = [(u, d) for q, units, d in about if _names(q, loc.instruction.path)
+                for u in units]  # fmt: skip
+        if not spec:
             out.append(loc)
             continue
         # the rest of the § is in force on the § date, as if those clauses were not there
@@ -455,6 +464,13 @@ def split_by_clauses(
         hit = [d for u, d in spec for t in loc.op.targets if u == t[: len(u)]]
         out.append(replace(loc, in_force=hit[0] if hit else rest))
     return out
+
+
+def _names(q: Path, path: Path) -> bool:
+    """``q`` names ``path`` or an ancestor of it; zones aside (a clause writes "§ 43")."""
+    return len(q) <= len(path) and all(
+        (a.t, a.n, a.s) == (b.t, b.n, b.s) for a, b in zip(q, path, strict=False)
+    )
 
 
 def _para_seg(label: str) -> Segment:
@@ -1033,14 +1049,25 @@ def build_references(
     # words are in force. Not from publication: an amendment that inserts ал. 4 and in
     # the same act rewrites "ал. 1 – 3" as "ал. 1 – 4" (both in force later) means the
     # new ал. 4, not the one that stands there while the change is pending.
-    enacted: dict[tuple[int, int], str] = {}
+    #: the live versions of each (lineage, enactment), under whatever number they stood
+    carried: dict[tuple[int, int], list[tuple[str, str | None, str]]] = {}
     for recs in c.history.versions.values():
         for rec in recs:
             if rec.status != "live":
                 continue
             k = (rec.node.lineage, rec.node.enactment)
-            if k not in enacted or rec.start < enacted[k]:
-                enacted[k] = rec.start
+            carried.setdefault(k, []).append((rec.start, rec.stop, rec.node.text or ""))
+
+    def words_since(k: tuple[int, int], quote: str, start: str) -> str:
+        """The first day of the unbroken run of versions up to ``start`` that read
+        ``quote``. "Досегашната ал. 7 става ал. 8 и в нея думите „2, 3 и 5“ се заменят с
+        „2, 3, 5 и 6“" (ЗДДС, ДВ бр. 97/2017, § 7): "ал. 6" is the new ал. 6 the same §
+        creates, not the one that stood there when the unit was enacted."""
+        day = start
+        while (prev := next((a for a, b, t in carried.get(k, []) if b == day and quote in t),
+                            None)) is not None:  # fmt: skip
+            day = prev
+        return day
 
     def exists(p: Path) -> bool:
         return path_slug(p) in by_slug
@@ -1106,8 +1133,8 @@ def build_references(
             )
             intended = None
             if m.act == c.slug and m.path and not _COMMENCEMENT_RE.match(sp.rec.node.text):
-                since = min(enacted.get((sp.rec.node.lineage, sp.rec.node.enactment), sp.start),
-                            sp.start)  # fmt: skip
+                since = words_since((sp.rec.node.lineage, sp.rec.node.enactment), m.quote,
+                                    sp.start)  # fmt: skip
                 tgt_then = m.path
                 was = _slug_at(by_lineage, sp.rec.node.lineage, since)
                 if (

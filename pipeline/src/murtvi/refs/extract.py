@@ -54,7 +54,9 @@ _DEFINITION_RE = re.compile(r"по\s+смисъла\s+на\s+$", re.IGNORECASE)
 _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление)"
-    r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?)?"
+    r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?"
+    # "Директива 2006/112/ЕО" (ЗДДС, § 1а, т. 5 от ДР)
+    r"|\s+\d+/\d+/(?:ЕС|ЕО|ЕИО|Евратом)\b)?"
     # the name stops before "или"/"се" and before the word that leads into the next
     # citation ("… от Закона за пътищата или на наредбата по чл. 139, ал. 3")
     r"(?:\s+(?:№|(?:за|на|относно)(?=\s))"
@@ -82,12 +84,21 @@ _AMEND_CTX_RE = re.compile(
     r"създава|създават|добавя|добавят)\b"
 )
 _BEFORE_ACT_RE = re.compile(
+    # "член 143, букви б) и в) от Директива 2006/112/ЕО": letters written "б)", as EU acts do
+    r"(?:\)(?:\s*(?:,|и|или)\s*[а-я]\))*)?"
     r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:,?\s*подбуква\s*„\w{1,4}“)?(?:\s*„[а-я]{1,2}“)*"
     # "по чл. 130, ал. 8, т. 4, предложение първо от Конституцията" (ЗСВ, чл. 312, ал. 3)
     r"(?:,?\s*(?:предл\.|предложение)\s+\w+)?"
 )
 #: "при условията на чл. IV, буква „а“ от него": "от него" names an act cited before in
 #: words, never the citing act.
+#: "в чл. 299 от този договор" (ЗДДС, § 1, т. 2 от ДР): "this" treaty, directive or
+#: regulation is one the sentence named, never the citing act.
+_THIS_OTHER_RE = re.compile(
+    r"\s*,?\s*(?:от|на)\s+(?:този|тази|това|настоящия|настоящата|настоящото)\s+"
+    r"(?:договор|директива|регламент|конвенция|споразумение|протокол)\b",
+    re.IGNORECASE,
+)
 _ANAPHOR_RE = re.compile(r"\s*,?\s*от\s+(?:него|нея|тях)\b")
 _EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
@@ -259,6 +270,10 @@ def extract_refs(
         target_act, act_text, is_self = act, None, False
         if tail is not None:
             target_act, act_text, end, is_self = tail
+        elif (mto := _THIS_OTHER_RE.match(text, end)) is not None:
+            target_act, act_text = UNRESOLVED, mto.group(0).strip(" ,")
+            end = mto.end()
+            tail = (target_act, act_text, end, False)
         elif (man := _ANAPHOR_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, man.group(0).strip(" ,")
             end = man.end()

@@ -265,6 +265,39 @@ def test_new_chapter_created_before_the_old_one_is_repealed(registry: Registry) 
     assert final.nodes["chl-5"].status == "repealed"
 
 
+def test_a_citation_the_amending_act_rewrote_means_the_unit_it_created(
+    registry: Registry,
+) -> None:
+    # ДВ бр. 97/2017, § 7 (ЗДДС чл. 79): "Създава се нова ал. 6 … Досегашната ал. 7 става
+    # ал. 8 и в нея думите „2, 3 и 5“ се заменят с „2, 3, 5 и 6“": the "6" it writes is the
+    # new ал. 6, though the words of the unit were enacted before it
+    base = [*BASE[:2], "Чл. 1. (1) Първа.", "(2) Стара втора.", "(3) Алинеи 1 и 9 се прилагат.",
+            *BASE[7:]]  # fmt: skip
+    zid = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се правят следните изменения:",
+        "1. Създава се нова ал. 2:",
+        "„(2) Нова втора.“",
+        "2. Досегашната ал. 2 става ал. 3.",
+        "3. Досегашната ал. 3 става ал. 4 и в нея думите „1 и 9“ се заменят с „1, 2 и 9“.",
+        *ZID[-3:],
+    ]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid)],
+    )
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    act = build_act(c, registry, "2026-12-10")
+    assert [(f.src.slug, f.tgt.slug, f.kind) for f in act.findings] == [
+        ("chl-1/al-4", "chl-1/al-9", "dangling")
+    ]
+
+
 def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:
     # КС Решение № 3/2026 (ДВ бр. 23/2026) voids § 45, т. 3 of the ЗИД на ЗДвП (бр. 64/2025),
     # which created чл. 147, ал. 9а before it entered into force

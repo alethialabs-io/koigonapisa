@@ -26,7 +26,7 @@ from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import RANK, ZONES, parse_heading, parse_slug, parse_zone, path_slug
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
-from murtvi.parse.structure import ParsedAct, bare_title
+from murtvi.parse.structure import ParsedAct, bare_title, cyrillic_letter
 
 Status = Literal["live", "repealed", "voided"]
 Consolidation = Literal["verbatim", "derived", "partial"]
@@ -188,7 +188,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
             parent = para or art or anchor
             item = (*parent, Segment(t="item", n=int(m.group(1)), s=_sfx(m.group(2))))
             nodes.append(PNode(item, m.group(3)))
-        elif m := _LETTER_RE.match(line):
+        elif m := _LETTER_RE.match(cyrillic_letter(line)):
             parent = item or para or art or anchor
             nodes.append(
                 PNode((*parent, Segment(t="letter", n=letter_index(m.group(1)))), m.group(2))
@@ -1449,6 +1449,10 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
             # заменят с „или декларацията …“" (бр. 106/2023, § 16): the comma before them
             new = " " + op.new if op.new and op.new[:1].isalnum() else op.new
             out.append((", " + needle[1:], new, "the comma before them"))
+    # "„… чл. 100, ал. 1 и 2, чл. 151а и …“" (ДВ бр. 115/2025, § 54) in "… ал. 1 и 2 чл.
+    # 151а …", which бр. 14/2022, § 41 left without the comma: one comma the text lacks
+    for m in re.finditer(r",(?= )", needle):
+        out.append((needle[: m.start()] + needle[m.end() :], op.new, "a comma the text lacks"))
     # "„държавата членка-домакин“" in "държавата членка – домакин" (бр. 102/2022, § 4)
     dashed = re.sub(r"(?<=[а-я])-(?=[а-я])", " – ", needle)
     if dashed != needle and needle.count("-") == 1:

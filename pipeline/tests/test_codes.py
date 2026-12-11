@@ -1132,3 +1132,70 @@ def test_in_force_on_the_euro_day() -> None:
     ops, _ = classify_text("Законът влиза в сила от датата на въвеждане на еврото в Република "
                            "България.", _Ctx())  # fmt: skip
     assert [o.in_force for o in ops] == ["2026-01-01"]
+
+
+def test_quoted_words_with_a_comma_the_text_lacks() -> None:
+    """ДВ бр. 14/2022, § 41 replaced „и чл. 151а“ with „чл. 151а и чл. 156, ал. 1 и 16“, so
+    the text reads „ал. 1 и 2 чл. 151а“; бр. 115/2025, § 54 quotes it with the comma."""
+    st = _state("Чл. 1. На основание чл. 96, 97, 99, чл. 100, ал. 1 и 2 чл. 151а и чл. 156.")
+    _apply(st, "В чл. 1 думите „чл. 96, 97, 99, чл. 100, ал. 1 и 2, чл. 151а и чл. 156“ се "
+               "заменят с „чл. 96, 99, чл. 100, ал. 1 и 2, чл. 151а и чл. 156“.")  # fmt: skip
+    assert _text(st, "chl-1") == "На основание чл. 96, 99, чл. 100, ал. 1 и 2, чл. 151а и чл. 156."
+
+
+def test_a_letter_designator_typed_with_a_latin_letter() -> None:
+    """ "a) непреодолима сила;" with a Latin "a" (ДВ бр. 106/2023, § 5, чл. 80, ал. 2): буква
+    „а“ all the same, so "по букви „а“ – „в“" in буква „г“ finds it."""
+    st = _state("Чл. 80. (1) Текст.", "(2) Корекции не се извършват в случаите на:",
+                "1. загуба в резултат на:", "б) аварии;")  # fmt: skip
+    _apply(st, "В чл. 80 ал. 2 се изменя така:", payload=[
+        "„(2) Корекции не се извършват в случаите на:", "1. загуба в резултат на:",
+        "a) непреодолима сила;", "б) аварии;", "в) фири;", "г) други, различни от тези по букви "
+        "„а“ – „в“.“"])  # fmt: skip
+    assert _text(st, "chl-80/al-2/t-1") == "загуба в резултат на:"
+    assert _text(st, "chl-80/al-2/t-1/b-a") == "непреодолима сила;"
+
+
+def test_in_force_clauses_on_one_point_about_different_paragraphs() -> None:
+    """ДВ бр. 14/2022, § 51: "1. параграф 10 и § 43, т. 3 относно чл. 173, ал. 8, 9 и 10,
+    които влизат в сила от 1 януари 2021 г.; 2. параграф 42, т. 2 и § 43, т. 2, буква „в“ и
+    т. 3 относно чл. 173, ал. 12, 13 и ал. 15, т. 2, които влизат в сила от 1 юли 2022 г.":
+    the paragraphs § 43, т. 3 creates take the date of the clause that names them; § 10
+    keeps its own."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.export.build import split_by_clauses
+
+    lines = ["ЗАКОН", "за изменение и допълнение на Закона за проба",
+             "§ 10. В чл. 58 думите „едно“ се заменят с „две“.",
+             "§ 43. В чл. 173 се правят следните допълнения:",
+             "3. Създават се ал. 8 – 13:", "„(8) Осма.", "(9) Девета.", "(10) Десета.",
+             "(11) Единадесета.", "(12) Дванадесета.", "(13) Тринадесета.“",
+             "Заключителни разпоредби",
+             "§ 51. Законът влиза в сила от деня на обнародването му в „Държавен вестник“ с "
+             "изключение на:",
+             "1. параграф 10 и § 43, т. 3 относно чл. 173, ал. 8, 9 и 10, които влизат в сила "
+             "от 1 януари 2021 г.;",
+             "2. параграф 43, т. 3 относно чл. 173, ал. 12 и 13, които влизат в сила от 1 юли "
+             "2022 г."]  # fmt: skip
+    located, clauses = ops_for_act(split_instructions(lines), own=True, target_title="Закон за "
+                                   "проба", target_genitive="Закона за проба")  # fmt: skip
+    got = split_by_clauses(located, [c.op for c in clauses], "2022-02-18")
+    dates = {path_slug(t): x.in_force[0] for x in got if x.in_force for t in x.op.targets}
+    assert {
+        k: dates[k]
+        for k in (
+            "chl-173/al-8",
+            "chl-173/al-10",
+            "chl-173/al-11",
+            "chl-173/al-12",
+            "chl-173/al-13",
+        )
+    } == {
+        "chl-173/al-8": "2021-01-01",
+        "chl-173/al-10": "2021-01-01",
+        "chl-173/al-11": "2022-02-18",
+        "chl-173/al-12": "2022-07-01",
+        "chl-173/al-13": "2022-07-01",
+    }
+    rest = [x for x in got if path_slug(x.op.targets[0]) == "chl-58"]
+    assert rest and (rest[0].in_force is None or rest[0].in_force[0] == "2021-01-01")

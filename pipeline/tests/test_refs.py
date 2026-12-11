@@ -167,3 +167,24 @@ def test_crime_with_no_criminal_code_registered_is_out_of_scope(registry, monkey
     refs = extract_refs("за престъпление по чл. 5", act="zsv", src=parse_slug("chl-1"),
                         registry=registry)  # fmt: skip
     assert [r.act for r in refs] == [UNRESOLVED]
+
+
+def test_a_bare_and_after_a_quoted_letter_is_a_conjunction(registry):
+    # ЗДДС § 1, т. 83, б. „а“ от ДР: "… с изключение на тези по буква „з“, и" (б. „б“ follows)
+    text = "недвижими имоти по т. 82, с изключение на тези по буква „з“, и"
+    refs = extract_refs(text, act="zdds", src=parse_slug("dr/par-1/t-83/b-a"), registry=registry)
+    assert [path_slug(r.path) for r in refs] == ["dr/par-1/t-82", "dr/par-1/t-83/b-z"]
+
+
+def test_articles_of_this_treaty_or_of_a_numbered_directive_are_not_ours(registry):
+    # ЗДДС § 1, т. 2 от ДР: "в чл. 299 от този договор"; § 1а, т. 5: "член 143, букви б) и
+    # в) от Директива 2006/112/ЕО"
+    for src, text in [
+        ("dr/par-1/t-2", "посочена за всяка държава членка в чл. 299 от този договор, като:"),
+        (
+            "dr/par-1a/t-5",
+            "приложното поле на член 143, букви б) и в) от Директива 2006/112/ЕО по отношение на",
+        ),
+    ]:
+        refs = extract_refs(text, act="zdds", src=parse_slug(src), registry=registry)
+        assert refs and {r.act for r in refs} == {UNRESOLVED}, text

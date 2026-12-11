@@ -288,6 +288,14 @@ def _match_designator(t: SegType, text: str, pos: int) -> tuple[Segment, int] | 
             # "буква „е“, и предоставящата …": a bare "и" (or "а", "в", "с") followed by
             # a word is the conjunction or preposition, not a буква
             return None
+        if (
+            not quoted
+            and m.group(1) in "иа"
+            and re.search(r"[“\"”],?\s*$", text[max(0, pos - 4) : pos])
+        ):
+            # "с изключение на тези по буква „з“, и" (ЗДДС, § 1, т. 83, б. „а“ от ДР): after a
+            # quoted letter, a bare "и" is the conjunction that joins the next буква
+            return None
         return Segment(t="letter", n=letter_index(m.group(1))), m.end()
     m = _NUM_RE.match(text, pos)
     if not m:

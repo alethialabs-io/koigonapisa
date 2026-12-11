@@ -62,9 +62,15 @@ That is the **reading**, and it is checked by:
 |---|---|---|
 | **Доказано / Proven** | solid dot | Kernel-checked, **and** every fact is read verbatim from an official ДВ or КС text, **and** the defect kind's human-reviewed precision is ≥ 98% (Wilson 95% lower bound ≥ 95%) |
 | **Вероятно / Probable** | haloed dot | Kernel-checked, but at least one fact is derived by our consolidation, or the kind's precision has not yet met the bar |
-| **Сигнал / Signal** | ring | Heuristic, not kernel-checked (e.g. the cited act could not be identified) |
+| **Сигнал / Signal** | ring | Heuristic, not kernel-checked (e.g. the cited act could not be identified), or a defect strictly inside a range (below) |
 
 Until the first human review round is complete, **no finding is shown as Доказано**, however strong the kernel proof.
+
+**Ranges.** A range („чл. 164, ал. 1 – 7“, „букви „а“ – „ж““) is read as every unit between its
+endpoints. When a unit strictly inside the range is repealed, voided or missing but another unit
+of the same range still works, the defect is a **Сигнал**: the text never names that unit, and a
+reader still has somewhere to go. The endpoints, and units listed one by one („чл. 78 и 78а“),
+are named in the text and keep their tier.
 
 ## 5. Sources
 

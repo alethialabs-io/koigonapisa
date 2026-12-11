@@ -76680,19 +76680,6 @@
           "fact": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК"
         }
       ],
-      "proof": {
-        "module": "Corpus.Sk",
-        "theorem": "Corpus.Sk.f_sk_chl_106_al_1_t_1__r7",
-        "statement": "check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨5, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (5000041984, g5000041984)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000041984, g5000041984)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T14:16:20+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 11.12.2026 не съществува. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 106(1), item 1 of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-11. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -76761,19 +76748,6 @@
           "fact": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК"
         }
       ],
-      "proof": {
-        "module": "Corpus.Sk",
-        "theorem": "Corpus.Sk.f_sk_chl_106_al_3__r1",
-        "statement": "check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨5, [.art 106 0 0, .para 3 0 0]⟩, ⟨5, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (5000041984, g5000041984)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000041984, g5000041984)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T14:16:20+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 11.12.2026 не съществува. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 106(3) of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-11. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -76865,19 +76839,6 @@
           "fact": "чл. 6, ал. 4 от СК: repealed, ДВ, бр. 106 от 2023 г."
         }
       ],
-      "proof": {
-        "module": "Corpus.Sk",
-        "theorem": "Corpus.Sk.f_sk_chl_130_al_5__r1",
-        "statement": "check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 130, ал. 5 от СК → чл. 6, ал. 4 от СК -/\ndef r_sk_chl_130_al_5__r1 : Reference :=\n  ⟨⟨5, [.art 130 0 0, .para 5 0 0]⟩, ⟨5, [.art 6 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 21⟩\ntheorem f_sk_chl_130_al_5__r1 : check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000003072, g5000003072)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_sk_chl_130_al_5__r1_blame : firstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000003072, g5000003072)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-11T14:16:20+00:00",
-        "leanVersion": "4.36.0"
-      },
       "explanation": {
         "bg": "чл. 130, ал. 5 от СК препраща към чл. 6, ал. 4 от СК, която е отменена с ДВ, бр. 106 от 2023 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 130(5) of СК cites Art. 6(4) of СК, which has been repealed by State Gazette No. 106/2023. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

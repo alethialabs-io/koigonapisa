@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import os
 import re
 import sys
 from dataclasses import asdict
@@ -45,9 +44,6 @@ Refresh = Annotated[bool, typer.Option("--refresh", help="Fetch again even if in
 
 
 def _fetcher(refresh: bool = False, refetch_missing: bool = False) -> Fetcher:
-    # MURTVI_REFETCH_MISSING=1 on CI runners: the manifests are committed, data/raw is not
-    # (or only partly, from the Actions cache).
-    refetch_missing = refetch_missing or os.environ.get("MURTVI_REFETCH_MISSING") == "1"
     return Fetcher(
         RawStore(config.raw_dir()),
         config.manifests_dir(),

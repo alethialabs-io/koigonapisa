@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -63,8 +64,9 @@ class Fetcher:
         self.refresh = refresh
         #: Fetch again when the manifest lists a URL whose bytes are not in the store (a CI
         #: runner has the committed manifests but no data/raw). Off by default: locally a
-        #: missing byte is a broken store and must not be papered over silently.
-        self.refetch_missing = refetch_missing
+        #: missing byte is a broken store and must not be papered over silently. CI runners
+        #: set MURTVI_REFETCH_MISSING=1, which turns it on for every fetcher.
+        self.refetch_missing = refetch_missing or os.environ.get("MURTVI_REFETCH_MISSING") == "1"
         self._manifests: dict[str, Manifest] = {}
 
     @property

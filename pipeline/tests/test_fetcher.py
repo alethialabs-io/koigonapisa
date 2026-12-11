@@ -98,3 +98,11 @@ def test_http_errors_are_not_recorded(tmp_path):
     with pytest.raises(FetchError):
         f.get("https://www.constcourt.bg/bg/act-999999")
     assert not (tmp_path / "manifests" / "constcourt.jsonl").exists()
+
+
+def test_refetch_missing_from_the_environment(tmp_path, monkeypatch):
+    """export builds its own Fetcher: the CI switch must reach every fetcher."""
+    monkeypatch.setenv("MURTVI_REFETCH_MISSING", "1")
+    assert make(tmp_path, lambda r: httpx.Response(200)).refetch_missing
+    monkeypatch.delenv("MURTVI_REFETCH_MISSING")
+    assert not make(tmp_path, lambda r: httpx.Response(200)).refetch_missing

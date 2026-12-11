@@ -58,7 +58,7 @@ export default async function Reader({ params, searchParams }: { params: Params;
     list.push(r);
     refsBySrc.set(r.src.slug, list);
   }
-  const targets = targetsFor(act.references);
+  const targets = targetsFor(act.findings);
   const hrefs = targetHrefs(act.references);
   const last = [...act.timeline].reverse().find((e) => e.dv.date <= day);
   const prefix = localePath(lang, "").replace(/\/$/, "");

@@ -116,7 +116,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
             units={units}
             references={references}
             findings={findings}
-            targets={targetsFor(cited)}
+            targets={targetsFor(findings)}
             targetHref={targetHrefs(cited)}
           />
         </div>

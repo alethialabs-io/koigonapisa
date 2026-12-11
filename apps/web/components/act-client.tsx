@@ -29,7 +29,12 @@ export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" 
   const roots = act.units.filter((u) => !u.parent);
   // one pass, not one scan of every unit per unit (ЗДвП has thousands)
   const byParent = new Map<string, Unit[]>();
-  for (const u of act.units) if (u.parent) byParent.set(u.parent, [...(byParent.get(u.parent) ?? []), u]);
+  for (const u of act.units) {
+    if (!u.parent) continue;
+    const list = byParent.get(u.parent);
+    if (list) list.push(u);
+    else byParent.set(u.parent, [u]);
+  }
   const kids = (slug: string) => byParent.get(slug) ?? [];
 
   const Item = ({ u, depth }: { u: Unit; depth: number }) => {

@@ -51,7 +51,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const index = getIndex();
   const s = act.summary;
   const h = s.health;
-  const targets = targetsFor([...act.references, ...act.findings]);
+  const targets = targetsFor(act.findings);
   const stops = stopsForActs(relatedActs(act));
   const statusLabel = s.status === "repealed" ? t("repealed") : s.status === "pending" ? t("pendingAct") : t("inForce");
 

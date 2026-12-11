@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { getAct, getActs, getIndex } from "@/lib/data";
 import { SITE_URL, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
+import { effectiveDays, slimAct } from "@/lib/slim";
 import { actTitle, relatedActs, scrubberLabels, stopsForActs, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
@@ -39,6 +40,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale);
   const act = getAct(slug);
   if (!act) notFound();
+  const slim = slimAct(act);
   const lang = locale as Lang;
   const t = await getTranslations("act");
   const tt = await getTranslations("tier");
@@ -118,7 +120,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
           <section aria-labelledby="structure-h">
             <h2 id="structure-h" className="text-xl tracking-tight">{t("structure")}</h2>
             <div className="mt-3">
-              <ActTree act={act} targets={targets} />
+              <ActTree act={slim} targets={targets} />
             </div>
           </section>
           <div className="space-y-12">
@@ -143,12 +145,12 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
                 </p>
               ) : null}
             </section>
-            <ActFindings act={act} targets={targets} lang={lang} />
+            <ActFindings act={slim} targets={targets} lang={lang} />
           </div>
         </div>
 
         <div className="mt-16">
-          <TimelineStrip act={act} lang={lang} />
+          <TimelineStrip act={slim} effective={effectiveDays(act)} lang={lang} />
         </div>
       </Container>
       <Scrubber stops={stops} lang={lang} labels={scrubberLabels(ts)} />

@@ -159,3 +159,9 @@ pre {
     scroll-behavior: auto !important;
   }
 }
+
+/* The lockup's LABS tag is 55% of the text colour at 0.3125 × its size: at the footer's
+   22 px that is 6.9 px and 4.1:1 on the light surface. Darker here, so it reads (WCAG AA). */
+.footer-lockup .ah-mark__labs {
+  color: color-mix(in oklch, currentColor 80%, transparent);
+}

@@ -27,7 +27,10 @@ export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" 
   const tk = useTranslations("kind");
   const active = activeFindings(act.findings, act.references, targets, day);
   const roots = act.units.filter((u) => !u.parent);
-  const kids = (slug: string) => act.units.filter((u) => u.parent === slug);
+  // one pass, not one scan of every unit per unit (ЗДвП has thousands)
+  const byParent = new Map<string, Unit[]>();
+  for (const u of act.units) if (u.parent) byParent.set(u.parent, [...(byParent.get(u.parent) ?? []), u]);
+  const kids = (slug: string) => byParent.get(slug) ?? [];
 
   const Item = ({ u, depth }: { u: Unit; depth: number }) => {
     const v = versionAt(u, day);
@@ -111,7 +114,7 @@ export function ActFindings({ act, targets, lang }: { act: Pick<Act, "findings" 
 }
 
 /** Amendment timeline strip: every ДВ issue that touched the act, positioned in time. */
-export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "units" | "summary">; lang: Lang }) {
+export function TimelineStrip({ act, effective: eff0, lang }: { act: Pick<Act, "timeline" | "summary">; effective: Record<string, string>; lang: Lang }) {
   const { day, setDay } = useDay();
   const t = useTranslations("act");
   const tc = useTranslations("changes");
@@ -121,12 +124,7 @@ export function TimelineStrip({ act, lang }: { act: Pick<Act, "timeline" | "unit
   const t0 = Date.parse(tl[0]!.dv.date);
   const t1 = Math.max(Date.parse(tl.at(-1)!.dv.date), Date.parse(day));
   const pos = (d: string) => (t1 === t0 ? 0 : ((Date.parse(d) - t0) / (t1 - t0)) * 100);
-  const effective = (dv: { year: number; number: number; date: string }) =>
-    act.units
-      .flatMap((u) => u.versions)
-      .filter((v) => v.cause.dv?.year === dv.year && v.cause.dv.number === dv.number && v.span.from >= dv.date)
-      .map((v) => v.span.from)
-      .sort()[0] ?? dv.date;
+  const effective = (dv: { year: number; number: number; date: string }) => eff0[`${dv.year}-${dv.number}`] ?? dv.date;
   return (
     <section aria-labelledby="timeline-h">
       <div className="flex flex-wrap items-baseline justify-between gap-3">

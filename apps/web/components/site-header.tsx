@@ -25,7 +25,7 @@ export async function SiteHeader() {
         {t("skip")}
       </a>
       <div className="vx-wrap flex h-16 items-center gap-6">
-        <Link href="/" className="group flex flex-col leading-none" aria-label={m("title")}>
+        <Link href="/" className="group flex flex-col leading-none">
           <span className="vx-eyebrow !text-[9.5px]">{m("tagline")}</span>
           <span className="mt-1 text-[17px] font-semibold tracking-[-0.02em] text-text-primary">{m("title")}</span>
         </Link>

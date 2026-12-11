@@ -18,7 +18,7 @@ export async function SiteFooter() {
           <p className="vx-eyebrow mt-1">{m("tagline")}</p>
           <p className="mt-6 flex items-center gap-2 text-[13px] text-text-secondary">
             <span>{t("builtBy")}</span>
-            <a href="https://alethialabs.io" className="text-text-primary hover:opacity-80" rel="noopener">
+            <a href="https://alethialabs.io" className="footer-lockup text-text-primary hover:opacity-80" rel="noopener">
               <AlethiaLockup tag="labs" size={22} />
             </a>
           </p>

@@ -188,3 +188,17 @@ def test_articles_of_this_treaty_or_of_a_numbered_directive_are_not_ours(registr
     ]:
         refs = extract_refs(text, act="zdds", src=parse_slug(src), registry=registry)
         assert refs and {r.act for r in refs} == {UNRESOLVED}, text
+
+
+def test_a_long_list_of_crimes_is_read_at_once(registry):
+    # НПК чл. 194, ал. 6: the crime context over a long list must not backtrack (an export
+    # of all acts hung on it, heavy.yml run 48842564701)
+    import time
+
+    text = ("За престъпления по чл. 201, чл. 202, ал. 1 и 2, чл. 203, ал. 1, чл. 219, ал. 3 и 4, "
+            "чл. 220, 224, 225б, 225в, 254а, чл. 254б, ал. 2, чл. 282, 282а, 283, 283а, 283б, "
+            "чл. 294, ал. 4 и чл. 301 – 307 разследването се извършва от следовател.")  # fmt: skip
+    t = time.monotonic()
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-194/al-6"), registry=registry)
+    assert time.monotonic() - t < 1.0
+    assert refs and {r.act for r in refs} == {"nk"}

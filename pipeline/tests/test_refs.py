@@ -166,3 +166,17 @@ def test_crime_with_no_criminal_code_registered_is_out_of_scope(registry, monkey
     refs = extract_refs("за престъпление по чл. 5", act="zsv", src=parse_slug("chl-1"),
                         registry=registry)  # fmt: skip
     assert [r.act for r in refs] == [UNRESOLVED]
+
+
+def test_a_long_list_of_crimes_is_read_at_once(registry):
+    # НПК чл. 194, ал. 6: the crime context over a long list must not backtrack (an export
+    # of all acts hung on it, heavy.yml run 48842564701)
+    import time
+
+    text = ("За престъпления по чл. 201, чл. 202, ал. 1 и 2, чл. 203, ал. 1, чл. 219, ал. 3 и 4, "
+            "чл. 220, 224, 225б, 225в, 254а, чл. 254б, ал. 2, чл. 282, 282а, 283, 283а, 283б, "
+            "чл. 294, ал. 4 и чл. 301 – 307 разследването се извършва от следовател.")  # fmt: skip
+    t = time.monotonic()
+    refs = extract_refs(text, act="npk", src=parse_slug("chl-194/al-6"), registry=registry)
+    assert time.monotonic() - t < 1.0
+    assert refs and {r.act for r in refs} == {"nk"}

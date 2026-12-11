@@ -159,7 +159,9 @@ _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
 #: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
 _CRIME_CTX_RE = re.compile(
     r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+(?!по\b)[^\s.;:,]+){0,5}\s+по\s+"
-    r"(?:чл\.|ал\.|т\.|б\.|буква|букви|и|или|\d+[а-я]?|„[а-я]“|[–-]|,|\s)*$",
+    # possessive: a long list ("по чл. 95 - 110, 115, 116, …", НПК чл. 35, ал. 2) must not
+    # be tried every way its numbers and spaces can be split
+    r"(?:чл\.|ал\.|т\.|б\.|буква\b|букви\b|или\b|и\b|\d+[а-я]?(?![\dа-я])|„[а-я]“|[–-]|,|\s+)*+$",
     re.IGNORECASE,
 )
 _CRIMINAL_CODE = "Наказателния кодекс"

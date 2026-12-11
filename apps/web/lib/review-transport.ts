@@ -4,7 +4,7 @@
 import "server-only";
 import type { IssueDraft, ReviewInput } from "./review";
 
-export const REVIEW_REPO = process.env.GITHUB_REVIEW_REPO ?? "alethialabs-io/murtvichlenove";
+export const REVIEW_REPO = process.env.GITHUB_REVIEW_REPO ?? "alethialabs-io/koigonapisa";
 
 /** Files the public issue via the GitHub REST API. Throws on any non-2xx answer. */
 export async function createGithubIssue(draft: IssueDraft, token: string): Promise<{ number: number; url: string }> {

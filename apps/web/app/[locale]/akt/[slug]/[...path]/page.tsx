@@ -16,15 +16,12 @@ import type { Lang } from "@/lib/trust";
 import { actTitle, findingsUnder, refsUnder, relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
 
 /**
- * Unit pages are rendered on first request and then cached, not prerendered: a corpus of
- * 20+ codes has tens of thousands of units, and prerendering them all costs gigabytes of
- * build output. Unknown paths still 404 (the page calls notFound()).
+ * Unit pages render per request and are cached by the CDN (proxy.ts sets CDN-Cache-Control),
+ * not prerendered and not ISR: a corpus of 20+ codes has tens of thousands of units, and every
+ * deploy would otherwise rewrite them all into the ISR cache as crawlers walk the site (that
+ * spent the hosting plan's 200,000 ISR writes on launch day). Unknown paths still 404.
  */
-export function generateStaticParams() {
-  return [];
-}
-
-export const dynamicParams = true;
+export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string; slug: string; path: string[] }>;
 

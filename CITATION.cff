@@ -7,7 +7,7 @@ type: software
 authors:
   - name: Alethia Labs
     website: https://alethialabs.io
-repository-code: https://github.com/alethialabs-io/murtvichlenove
+repository-code: https://github.com/alethialabs-io/koigonapisa
 url: https://zakon.alethialabs.io
 license: [AGPL-3.0-only, Apache-2.0, CC0-1.0]
 keywords: [Bulgarian law, legal informatics, Lean 4, formal verification, LLM hallucination, open data]

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { prerenderedFindings } from "@/lib/render-budget";
-import { getAct, getActs, getAllFindings, getFinding, getIndex } from "@/lib/data";
+import { getAct, getFinding, getIndex } from "@/lib/data";
 import { actMarkdown, findingMarkdown, provisionMarkdown } from "@/lib/markdown";
 import type { Lang } from "@/lib/trust";
 
@@ -10,19 +9,8 @@ import type { Lang } from "@/lib/trust";
  * Markdown twins. Public URLs (`/akt/zpp.md`, `/en/nahodka/{id}.md`) are rewritten here by
  * proxy.ts; see lib/md-route.ts.
  */
-// Acts and the findings within the prerender budget (lib/render-budget.ts) are prerendered; the rest and unit twins render on first request (see the unit page).
-export const dynamicParams = true;
-
-export function generateStaticParams() {
-  const out: { locale: string; path: string[] }[] = [];
-  for (const locale of ["bg", "en"]) {
-    for (const a of getActs()) {
-      out.push({ locale, path: ["akt", a.summary.slug] });
-    }
-    for (const f of prerenderedFindings(getAllFindings())) out.push({ locale, path: ["nahodka", f.id] });
-  }
-  return out;
-}
+// Per request, cached by the CDN (proxy.ts), like the unit pages: no ISR writes.
+export const dynamic = "force-dynamic";
 
 const md = (body: string) => new Response(body, { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
 

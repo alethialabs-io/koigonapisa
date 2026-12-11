@@ -18,7 +18,7 @@ import { z } from "zod";
  */
 export const JSON_SCHEMA_PATH = "@murtvi/schema/murtvi.schema.json";
 export const JSON_SCHEMA_ID =
-  "https://github.com/alethialabs-io/murtvichlenove/packages/schema/murtvi.schema.json";
+  "https://github.com/alethialabs-io/koigonapisa/packages/schema/murtvi.schema.json";
 
 export const DateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/);

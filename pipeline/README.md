@@ -46,7 +46,7 @@ Every fetch reads the manifest first. A URL that is already listed is served fro
 
 ## Source etiquette (enforced in `sources/http.py`)
 
-- The User-Agent is fixed: `koigonapisa/0.1 (+https://github.com/alethialabs-io/murtvichlenove)`.
+- The User-Agent is fixed: `koigonapisa/0.1 (+https://github.com/alethialabs-io/koigonapisa)`.
 - Requests are limited to one per host every 2 s (≤ 0.5 req/s). This includes robots.txt and retries.
 - robots.txt is honored. A 404 means no restrictions. A 5xx or an unreachable host means disallow all (RFC 9309).
 - Retries back off exponentially on connection errors, 429 and 5xx, and honor `Retry-After`.

@@ -59,7 +59,7 @@ def main(src: Path, out: Path) -> None:
     db.executemany(
         "INSERT INTO meta VALUES (?, ?)",
         [("asOf", index["asOf"]), ("generatedAt", index["generatedAt"]), ("demo", str(index["demo"]).lower()),
-         ("license", "CC0-1.0"), ("source", "https://github.com/alethialabs-io/murtvichlenove")],
+         ("license", "CC0-1.0"), ("source", "https://github.com/alethialabs-io/koigonapisa")],
     )
     for summary in index["acts"]:
         act = json.loads((src / "acts" / f"{summary['slug']}.json").read_text("utf-8"))

@@ -92,7 +92,7 @@ export function ActFindings({ act, targets, lang }: { act: Pick<Act, "findings" 
   const tk = useTranslations("kind");
   const active = activeFindings(act.findings, act.references, targets, day);
   return (
-    <section aria-labelledby="findings-h">
+    <section id="findings" aria-labelledby="findings-h" className="scroll-mt-20">
       <h2 id="findings-h" className="text-xl tracking-tight">
         {t("findingsOnDay", { date: formatDate(day, lang) })}
       </h2>

@@ -61,7 +61,7 @@ curl https://zakon.alethialabs.io/api/v1/graph.json
 
 ## Bulk data
 
-Each release under [Releases](https://github.com/alethialabs-io/murtvichlenove/releases)
+Each release under [Releases](https://github.com/alethialabs-io/koigonapisa/releases)
 (`data-vYYYY.MM.DD`) contains:
 - the JSON export
 - a SQLite file

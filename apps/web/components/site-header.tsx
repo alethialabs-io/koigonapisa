@@ -12,6 +12,7 @@ const NAV = [
   ["/danni", "data"],
   ["/za-ai", "ai"],
   ["/za-proekta", "about"],
+  ["/vklyuchete-se", "join"],
 ] as const;
 
 export async function SiteHeader() {

@@ -7,8 +7,8 @@ import { Container } from "@/components/marks";
 import { SupportForm, TierButton } from "@/components/support-form";
 import { loadSupporters, stripeReady, TIERS } from "@/lib/support";
 
-/** Supporters are read from Stripe at most once an hour. */
-export const revalidate = 3600;
+/** Rendered per request so "payments open" follows the key; Stripe reads are still cached hourly. */
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

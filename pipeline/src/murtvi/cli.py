@@ -440,7 +440,9 @@ def certify_cmd(
 ) -> None:
     """Emit Lean facts + one theorem per finding, have the kernel check them, annotate."""
     try:
-        em = certify(export, kernel or config.repo_root() / "kernel", build=build, write=write)
+        # absolute: lake and lean run with the kernel as cwd
+        k = (kernel or config.repo_root() / "kernel").resolve()
+        em = certify(export.resolve(), k, build=build, write=write)
     except CertifyError as e:
         typer.echo(f"certify: {e}", err=True)
         raise typer.Exit(1) from e

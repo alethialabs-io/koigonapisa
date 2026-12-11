@@ -323846,6 +323846,19 @@
           "fact": "§ 1а, т. 39, б. „ж“ от ДР на ДОПК: inserted, ДВ, бр. 85 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Dopk",
+        "theorem": "Corpus.Dopk.f_dopk_chl_142g_al_1__r2",
+        "statement": "check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 142г, ал. 1 от ДОПК → § 1а, т. 39, б. „ж“ от ДР на ДОПК -/\ndef r_dopk_chl_142g_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 142 4 0, .para 1 0 0]⟩, ⟨2, [.sec .dr 1 1 0, .item 39 0 0, .letter 7]⟩, .explicit, ⟨(ymd 2021 5 1), none⟩, some 3207⟩\ntheorem f_dopk_chl_142g_al_1__r2 : check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (2050000520, g2050000520)) (List.mem_flatten.mpr ⟨p_9, List.mem_of_getElem? (i := 9) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_142g_al_1__r2_blame : firstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2050000520, g2050000520)) (List.mem_flatten.mpr ⟨p_9, List.mem_of_getElem? (i := 9) rfl, List.mem_of_getElem? (i := 43) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:37:23+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 142г, ал. 1 от ДОПК препраща към § 1а, т. 39, б. „ж“ от ДР на ДОПК. Когато препратката е приета, там е стоял друг текст; след преномериране той е § 1а, т. 39, б. „з“ от ДР (от 01.01.2026, ДВ, бр. 85 от 2026 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 142г(1) of ДОПК cites § 1а, item 39, letter „ж“ of the Additional Provisions of ДОПК. When the reference was enacted, a different text stood there; after renumbering it is now § 1а, item 39, letter „з“ of the Additional Provisions of ДОПК (since 2026-01-01, State Gazette No. 85/2026). The reference probably needs updating. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -324005,6 +324018,19 @@
           "fact": "чл. 14311, ал. 1 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
+      "proof": {
+        "module": "Corpus.Dopk",
+        "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r2",
+        "statement": "check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1)",
+        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 14311, ал. 1 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 14311 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r2 : check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r2_blame : firstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:37:23+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 1 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(1) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -324073,6 +324099,19 @@
           "fact": "чл. 14311, ал. 4 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
+      "proof": {
+        "module": "Corpus.Dopk",
+        "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r3",
+        "statement": "check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1)",
+        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 14311, ал. 4 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r3 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 14311 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r3 : check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r3_blame : firstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:37:23+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 14311, ал. 4 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(4) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -324147,6 +324186,19 @@
           "fact": "чл. 142, ал. 2, т. 2 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
+      "proof": {
+        "module": "Corpus.Dopk",
+        "theorem": "Corpus.Dopk.f_dopk_chl_142ya7_al_6__r1",
+        "statement": "check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 142я7, ал. 6 от ДОПК → чл. 142, ал. 2, т. 2 от ДОПК -/\ndef r_dopk_chl_142ya7_al_6__r1 : Reference :=\n  ⟨⟨2, [.art 142 30 7, .para 6 0 0]⟩, ⟨2, [.art 142 0 0, .para 2 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_dopk_chl_142ya7_al_6__r1 : check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 11) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (2000072704, g2000072704)) (List.mem_flatten.mpr ⟨p_6, List.mem_of_getElem? (i := 6) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_dopk_chl_142ya7_al_6__r1_blame : firstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000072704, g2000072704)) (List.mem_flatten.mpr ⟨p_6, List.mem_of_getElem? (i := 6) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-11T14:37:23+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 142я7, ал. 6 от ДОПК препраща към чл. 142, ал. 2, т. 2 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 142я7(6) of ДОПК cites Art. 142(2), item 2 of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."

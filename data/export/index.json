@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:15:19Z",
+  "generatedAt": "2026-12-11T11:46:15Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -117,6 +117,35 @@
       }
     },
     {
+      "slug": "sk",
+      "kind": "kodeks",
+      "title": "Семеен кодекс",
+      "short": "СК",
+      "promulgated": {
+        "year": 2009,
+        "number": 47,
+        "date": "2009-06-23",
+        "idObj": 1544
+      },
+      "lastAmended": {
+        "year": 2025,
+        "number": 115,
+        "date": "2025-12-30",
+        "idObj": 12225
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.6,
+        "references": 380,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
+          "signal": 0
+        }
+      }
+    },
+    {
       "slug": "zann",
       "kind": "zakon",
       "title": "Закон за административните нарушения и наказания",
@@ -165,7 +194,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1174,
+        "references": 1171,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -233,10 +262,10 @@
     }
   ],
   "totals": {
-    "acts": 8,
-    "references": 8165,
+    "acts": 9,
+    "references": 8542,
     "proven": 0,
-    "probable": 22,
+    "probable": 25,
     "signal": 0
   }
 }

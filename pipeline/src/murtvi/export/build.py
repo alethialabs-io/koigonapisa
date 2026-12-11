@@ -349,8 +349,12 @@ _POSTPONE_OWN_RE = re.compile(
     r"^за\s+изменение(?:\s+и\s+допълнение)?\s+на\s+(?P<act>[^()]+?)"
     r"\s*\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)\s*$"
 )
+#: "§ 1. В § 56 от преходните и заключителните разпоредби думите …" / "Параграф единствен.
+#: В преходните и заключителните разпоредби в § 45 думите …" (ДВ бр. 101/2019, ЗИ на ЗСУ)
 _POSTPONE_OWN_SEC_RE = re.compile(
-    r"^§\s*\d+\.\s*В\s+§\s*(\d+)\s+от\s+преходните\s+и\s+заключителните\s+разпоредби\s+думите"
+    r"^(?:§\s*\d+|Параграф\s+единствен)\.\s*В\s+(?:§\s*(\d+)\s+от\s+преходните\s+и\s+"
+    r"заключителните\s+разпоредби|преходните\s+и\s+заключителните\s+разпоредби\s+в\s+"
+    r"§\s*(\d+))\s+думите"
 )
 _POSTPONE_RE = re.compile(
     r"(?:\b[Вв]\s+§\s*(?P<sec>\d+)[^„]*?)?думите\s+„(?P<old>\d{1,2}\s+\w+\s+\d{4}\s*г\.)“\s+"
@@ -390,7 +394,7 @@ def postponements(
                 ms = re.match(r"(?:§\s*\d+\.\s*)?В\s+§\s*(\d+)", line)
                 cur = (int(h.group("n")), int(h.group("y")), int(ms.group(1)) if ms else None)
             elif own is not None and mo is not None:
-                cur = (int(own.group("n")), int(own.group("y")), int(mo.group(1)))
+                cur = (int(own.group("n")), int(own.group("y")), int(mo.group(1) or mo.group(2)))
             elif re.match(r"§\s*\d+\.", line):
                 cur = None
             if cur is None:

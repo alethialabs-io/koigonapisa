@@ -14311,6 +14311,18 @@
       "inDegree": 1
     },
     {
+      "id": "gpk/chl-322/al-2",
+      "act": "gpk",
+      "label": "чл. 322, ал. 2 от ГПК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-59",
+      "act": "sk",
+      "label": "чл. 59 от СК",
+      "inDegree": 7
+    },
+    {
       "id": "gpk/chl-322/al-3",
       "act": "gpk",
       "label": "чл. 322, ал. 3 от ГПК",
@@ -14323,12 +14335,6 @@
       "inDegree": 1
     },
     {
-      "id": "gpk/chl-322/al-2",
-      "act": "gpk",
-      "label": "чл. 322, ал. 2 от ГПК",
-      "inDegree": 3
-    },
-    {
       "id": "gpk/chl-322/al-4",
       "act": "gpk",
       "label": "чл. 322, ал. 4 от ГПК",
@@ -14339,6 +14345,12 @@
       "act": "gpk",
       "label": "чл. 6, ал. 1 от ГПК",
       "inDegree": 1
+    },
+    {
+      "id": "sk/chl-46/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 46, ал. 1, т. 2 от СК",
+      "inDegree": 2
     },
     {
       "id": "gpk/chl-323/al-2",
@@ -14371,6 +14383,12 @@
       "inDegree": 3
     },
     {
+      "id": "sk/chl-7",
+      "act": "sk",
+      "label": "чл. 7 от СК",
+      "inDegree": 3
+    },
+    {
       "id": "gpk/chl-329/al-1",
       "act": "gpk",
       "label": "чл. 329, ал. 1 от ГПК",
@@ -14393,6 +14411,18 @@
       "act": "gpk",
       "label": "чл. 78 от ГПК",
       "inDegree": 2
+    },
+    {
+      "id": "gpk/chl-330/al-3",
+      "act": "gpk",
+      "label": "чл. 330, ал. 3 от ГПК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-51",
+      "act": "sk",
+      "label": "чл. 51 от СК",
+      "inDegree": 3
     },
     {
       "id": "gpk/chl-331/al-2",
@@ -14878,7 +14908,7 @@
       "id": "gpk/chl-404/t-1",
       "act": "gpk",
       "label": "чл. 404, т. 1 от ГПК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "gpk/chl-405/al-4",
@@ -16372,7 +16402,7 @@
       "id": "gpk/chl-323",
       "act": "gpk",
       "label": "чл. 323 от ГПК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "gpk/chl-324",
@@ -17713,6 +17743,30 @@
       "inDegree": 0
     },
     {
+      "id": "sk/chl-59/al-2",
+      "act": "sk",
+      "label": "чл. 59, ал. 2 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-126/al-2",
+      "act": "sk",
+      "label": "чл. 126, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-127a",
+      "act": "sk",
+      "label": "чл. 127а от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-130/al-3",
+      "act": "sk",
+      "label": "чл. 130, ал. 3 от СК",
+      "inDegree": 3
+    },
+    {
       "id": "gpk/chl-290/al-3",
       "act": "gpk",
       "label": "чл. 290, ал. 3 от ГПК",
@@ -18487,6 +18541,30 @@
       "inDegree": 0
     },
     {
+      "id": "sk/chl-49/al-1",
+      "act": "sk",
+      "label": "чл. 49, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "gpk/chl-140a/al-1/t-5",
+      "act": "gpk",
+      "label": "чл. 140а, ал. 1, т. 5 от ГПК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-123/al-2",
+      "act": "sk",
+      "label": "чл. 123, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127/al-2",
+      "act": "sk",
+      "label": "чл. 127, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
       "id": "gpk/chl-140a/al-4",
       "act": "gpk",
       "label": "чл. 140а, ал. 4 от ГПК",
@@ -18622,6 +18700,18 @@
       "id": "gpk/chl-140/al-1",
       "act": "gpk",
       "label": "чл. 140, ал. 1 от ГПК",
+      "inDegree": 1
+    },
+    {
+      "id": "gpk/chl-140a/al-1/t-7",
+      "act": "gpk",
+      "label": "чл. 140а, ал. 1, т. 7 от ГПК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-128",
+      "act": "sk",
+      "label": "чл. 128 от СК",
       "inDegree": 1
     },
     {
@@ -22351,6 +22441,2004 @@
       "inDegree": 0
     },
     {
+      "id": "sk/chl-9/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 9, ал. 1, т. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-9/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 9, ал. 1, т. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-7/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 7, ал. 1, т. 2 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-7/al-1/t-3",
+      "act": "sk",
+      "label": "чл. 7, ал. 1, т. 3 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-9/al-1/t-3",
+      "act": "sk",
+      "label": "чл. 9, ал. 1, т. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-10/al-1",
+      "act": "sk",
+      "label": "чл. 10, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-9",
+      "act": "sk",
+      "label": "чл. 9 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-10/al-2",
+      "act": "sk",
+      "label": "чл. 10, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-9/al-2",
+      "act": "sk",
+      "label": "чл. 9, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-18/al-3",
+      "act": "sk",
+      "label": "чл. 18, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-19",
+      "act": "sk",
+      "label": "чл. 19 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-18/al-4",
+      "act": "sk",
+      "label": "чл. 18, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-19/al-3",
+      "act": "sk",
+      "label": "чл. 19, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-19/al-2",
+      "act": "sk",
+      "label": "чл. 19, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-27/al-2",
+      "act": "sk",
+      "label": "чл. 27, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-27/al-3",
+      "act": "sk",
+      "label": "чл. 27, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-19/al-4",
+      "act": "sk",
+      "label": "чл. 19, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-19/al-1",
+      "act": "sk",
+      "label": "чл. 19, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-23/al-2",
+      "act": "sk",
+      "label": "чл. 23, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-23/al-1",
+      "act": "sk",
+      "label": "чл. 23, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-24/al-5",
+      "act": "sk",
+      "label": "чл. 24, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-24/al-4",
+      "act": "sk",
+      "label": "чл. 24, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-29/al-3",
+      "act": "sk",
+      "label": "чл. 29, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-30/al-2",
+      "act": "sk",
+      "label": "чл. 30, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-30/al-1",
+      "act": "sk",
+      "label": "чл. 30, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-22/al-3",
+      "act": "sk",
+      "label": "чл. 22, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-31",
+      "act": "sk",
+      "label": "чл. 31 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-30",
+      "act": "sk",
+      "label": "чл. 30 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-29/al-1",
+      "act": "sk",
+      "label": "чл. 29, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-29/al-2",
+      "act": "sk",
+      "label": "чл. 29, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-34",
+      "act": "sk",
+      "label": "чл. 34 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-26",
+      "act": "sk",
+      "label": "чл. 26 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-39/al-4",
+      "act": "sk",
+      "label": "чл. 39, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-41/al-2",
+      "act": "sk",
+      "label": "чл. 41, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-40/al-2",
+      "act": "sk",
+      "label": "чл. 40, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-46/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 46, ал. 1, т. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-6",
+      "act": "sk",
+      "label": "чл. 6 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-47/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 47, ал. 1, т. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-6/al-1",
+      "act": "sk",
+      "label": "чл. 6, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-47/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 47, ал. 1, т. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-47/al-1/t-3",
+      "act": "sk",
+      "label": "чл. 47, ал. 1, т. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-7/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 7, ал. 1, т. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-47/al-1/t-4",
+      "act": "sk",
+      "label": "чл. 47, ал. 1, т. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-7/al-2",
+      "act": "sk",
+      "label": "чл. 7, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-47/al-3",
+      "act": "sk",
+      "label": "чл. 47, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-47/al-4",
+      "act": "sk",
+      "label": "чл. 47, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-47/al-5",
+      "act": "sk",
+      "label": "чл. 47, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-47/al-6",
+      "act": "sk",
+      "label": "чл. 47, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-7/al-2/t-3",
+      "act": "sk",
+      "label": "чл. 7, ал. 2, т. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-48/al-2",
+      "act": "sk",
+      "label": "чл. 48, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-61",
+      "act": "sk",
+      "label": "чл. 61 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-49/al-5",
+      "act": "sk",
+      "label": "чл. 49, ал. 5 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-49/al-4",
+      "act": "sk",
+      "label": "чл. 49, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-51/al-2",
+      "act": "sk",
+      "label": "чл. 51, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-51/al-1",
+      "act": "sk",
+      "label": "чл. 51, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-54/al-1",
+      "act": "sk",
+      "label": "чл. 54, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-52/al-2",
+      "act": "sk",
+      "label": "чл. 52, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-54/al-2",
+      "act": "sk",
+      "label": "чл. 54, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-56/al-4",
+      "act": "sk",
+      "label": "чл. 56, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-56/al-2",
+      "act": "sk",
+      "label": "чл. 56, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-56/al-3",
+      "act": "sk",
+      "label": "чл. 56, ал. 3 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-56/al-6",
+      "act": "sk",
+      "label": "чл. 56, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-56/al-5",
+      "act": "sk",
+      "label": "чл. 56, ал. 5 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-57/al-1",
+      "act": "sk",
+      "label": "чл. 57, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-56/al-1",
+      "act": "sk",
+      "label": "чл. 56, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-58",
+      "act": "sk",
+      "label": "чл. 58 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-54",
+      "act": "sk",
+      "label": "чл. 54 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-55",
+      "act": "sk",
+      "label": "чл. 55 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-56",
+      "act": "sk",
+      "label": "чл. 56 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-57",
+      "act": "sk",
+      "label": "чл. 57 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-59/al-1",
+      "act": "sk",
+      "label": "чл. 59, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-59/al-6",
+      "act": "sk",
+      "label": "чл. 59, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-59/al-3",
+      "act": "sk",
+      "label": "чл. 59, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-59/al-4",
+      "act": "sk",
+      "label": "чл. 59, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-59/al-10",
+      "act": "sk",
+      "label": "чл. 59, ал. 10 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-59/al-9",
+      "act": "sk",
+      "label": "чл. 59, ал. 9 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-61/al-3",
+      "act": "sk",
+      "label": "чл. 61, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-61/al-1",
+      "act": "sk",
+      "label": "чл. 61, ал. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-61/al-2",
+      "act": "sk",
+      "label": "чл. 61, ал. 2 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-61/al-4",
+      "act": "sk",
+      "label": "чл. 61, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-60/al-2",
+      "act": "sk",
+      "label": "чл. 60, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-62/al-3",
+      "act": "sk",
+      "label": "чл. 62, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-66/al-3",
+      "act": "sk",
+      "label": "чл. 66, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-65/al-1",
+      "act": "sk",
+      "label": "чл. 65, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-68",
+      "act": "sk",
+      "label": "чл. 68 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-70",
+      "act": "sk",
+      "label": "чл. 70 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-69",
+      "act": "sk",
+      "label": "чл. 69 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-71",
+      "act": "sk",
+      "label": "чл. 71 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-77/al-2",
+      "act": "sk",
+      "label": "чл. 77, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-1",
+      "act": "sk",
+      "label": "чл. 83, ал. 1 от СК",
+      "inDegree": 26
+    },
+    {
+      "id": "sk/chl-81/al-3",
+      "act": "sk",
+      "label": "чл. 81, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-81/al-1",
+      "act": "sk",
+      "label": "чл. 81, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-81/al-2",
+      "act": "sk",
+      "label": "чл. 81, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-82/al-1",
+      "act": "sk",
+      "label": "чл. 82, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-82/al-2",
+      "act": "sk",
+      "label": "чл. 82, ал. 2 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-82/al-3",
+      "act": "sk",
+      "label": "чл. 82, ал. 3 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-82/al-4",
+      "act": "sk",
+      "label": "чл. 82, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-2",
+      "act": "sk",
+      "label": "чл. 83, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-3",
+      "act": "sk",
+      "label": "чл. 83, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-94",
+      "act": "sk",
+      "label": "чл. 94 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-84/al-1",
+      "act": "sk",
+      "label": "чл. 84, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-84/al-2",
+      "act": "sk",
+      "label": "чл. 84, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-93/al-2",
+      "act": "sk",
+      "label": "чл. 93, ал. 2 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-84/al-4",
+      "act": "sk",
+      "label": "чл. 84, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-84/al-6",
+      "act": "sk",
+      "label": "чл. 84, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-86/al-1",
+      "act": "sk",
+      "label": "чл. 86, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-85/al-1",
+      "act": "sk",
+      "label": "чл. 85, ал. 1 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-86/al-2",
+      "act": "sk",
+      "label": "чл. 86, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-83/al-4",
+      "act": "sk",
+      "label": "чл. 83, ал. 4 от СК",
+      "inDegree": 6
+    },
+    {
+      "id": "sk/chl-86/al-3",
+      "act": "sk",
+      "label": "чл. 86, ал. 3 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-86/al-4",
+      "act": "sk",
+      "label": "чл. 86, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-86/al-5",
+      "act": "sk",
+      "label": "чл. 86, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-87/al-2",
+      "act": "sk",
+      "label": "чл. 87, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-87/al-4",
+      "act": "sk",
+      "label": "чл. 87, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-88",
+      "act": "sk",
+      "label": "чл. 88 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-89/al-4",
+      "act": "sk",
+      "label": "чл. 89, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-89/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 89, ал. 1, т. 2 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-89/al-1/t-3",
+      "act": "sk",
+      "label": "чл. 89, ал. 1, т. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-89/al-5",
+      "act": "sk",
+      "label": "чл. 89, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-89/al-1",
+      "act": "sk",
+      "label": "чл. 89, ал. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-89/al-6",
+      "act": "sk",
+      "label": "чл. 89, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-91/al-1",
+      "act": "sk",
+      "label": "чл. 91, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-89",
+      "act": "sk",
+      "label": "чл. 89 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-90",
+      "act": "sk",
+      "label": "чл. 90 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-91/al-3",
+      "act": "sk",
+      "label": "чл. 91, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-92",
+      "act": "sk",
+      "label": "чл. 92 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-95/al-5",
+      "act": "sk",
+      "label": "чл. 95, ал. 5 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-114/al-7",
+      "act": "sk",
+      "label": "чл. 114, ал. 7 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-93/al-3",
+      "act": "sk",
+      "label": "чл. 93, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-94/al-3",
+      "act": "sk",
+      "label": "чл. 94, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-94/al-2",
+      "act": "sk",
+      "label": "чл. 94, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-94/al-6",
+      "act": "sk",
+      "label": "чл. 94, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-94/al-1",
+      "act": "sk",
+      "label": "чл. 94, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-95/al-1",
+      "act": "sk",
+      "label": "чл. 95, ал. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-95/al-3",
+      "act": "sk",
+      "label": "чл. 95, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-95/al-6",
+      "act": "sk",
+      "label": "чл. 95, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-95/al-7",
+      "act": "sk",
+      "label": "чл. 95, ал. 7 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-96/al-2",
+      "act": "sk",
+      "label": "чл. 96, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-98/al-1",
+      "act": "sk",
+      "label": "чл. 98, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-97/al-1",
+      "act": "sk",
+      "label": "чл. 97, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-100/al-2",
+      "act": "sk",
+      "label": "чл. 100, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-99",
+      "act": "sk",
+      "label": "чл. 99 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-77",
+      "act": "sk",
+      "label": "чл. 77 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-78",
+      "act": "sk",
+      "label": "чл. 78 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-79",
+      "act": "sk",
+      "label": "чл. 79 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-80",
+      "act": "sk",
+      "label": "чл. 80 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-81",
+      "act": "sk",
+      "label": "чл. 81 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-82",
+      "act": "sk",
+      "label": "чл. 82 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-83",
+      "act": "sk",
+      "label": "чл. 83 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-84",
+      "act": "sk",
+      "label": "чл. 84 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-85",
+      "act": "sk",
+      "label": "чл. 85 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-86",
+      "act": "sk",
+      "label": "чл. 86 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-87",
+      "act": "sk",
+      "label": "чл. 87 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-91",
+      "act": "sk",
+      "label": "чл. 91 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-93",
+      "act": "sk",
+      "label": "чл. 93 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-95",
+      "act": "sk",
+      "label": "чл. 95 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-96",
+      "act": "sk",
+      "label": "чл. 96 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-97",
+      "act": "sk",
+      "label": "чл. 97 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-98",
+      "act": "sk",
+      "label": "чл. 98 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-100/al-2/t-3",
+      "act": "sk",
+      "label": "чл. 100, ал. 2, т. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-100/al-3",
+      "act": "sk",
+      "label": "чл. 100, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-101/al-1",
+      "act": "sk",
+      "label": "чл. 101, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-7/al-2/t-1",
+      "act": "sk",
+      "label": "чл. 7, ал. 2, т. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-7/al-2/t-2",
+      "act": "sk",
+      "label": "чл. 7, ал. 2, т. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-106/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 106, ал. 1, т. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-77/al-1",
+      "act": "sk",
+      "label": "чл. 77, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-80/al-1",
+      "act": "sk",
+      "label": "чл. 80, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-80/al-2",
+      "act": "sk",
+      "label": "чл. 80, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-82/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 82, ал. 1, т. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-89/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 89, ал. 1, т. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-89/al-1/t-4",
+      "act": "sk",
+      "label": "чл. 89, ал. 1, т. 4 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-89/al-2",
+      "act": "sk",
+      "label": "чл. 89, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-89/al-3",
+      "act": "sk",
+      "label": "чл. 89, ал. 3 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-106/al-2",
+      "act": "sk",
+      "label": "чл. 106, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-106/al-3",
+      "act": "sk",
+      "label": "чл. 106, ал. 3 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-106/al-5",
+      "act": "sk",
+      "label": "чл. 106, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-106/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 106, ал. 1, т. 2 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-104",
+      "act": "sk",
+      "label": "чл. 104 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-106/al-6",
+      "act": "sk",
+      "label": "чл. 106, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-106/al-4",
+      "act": "sk",
+      "label": "чл. 106, ал. 4 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-106/al-7",
+      "act": "sk",
+      "label": "чл. 106, ал. 7 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-106/al-1",
+      "act": "sk",
+      "label": "чл. 106, ал. 1 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-108",
+      "act": "sk",
+      "label": "чл. 108 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-110/al-1",
+      "act": "sk",
+      "label": "чл. 110, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-113/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 113, ал. 1, т. 1 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-111/al-1",
+      "act": "sk",
+      "label": "чл. 111, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-113/al-1/t-2",
+      "act": "sk",
+      "label": "чл. 113, ал. 1, т. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-111/al-2",
+      "act": "sk",
+      "label": "чл. 111, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-112/al-4",
+      "act": "sk",
+      "label": "чл. 112, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-110/al-2",
+      "act": "sk",
+      "label": "чл. 110, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-112/al-6",
+      "act": "sk",
+      "label": "чл. 112, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-113/al-5",
+      "act": "sk",
+      "label": "чл. 113, ал. 5 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-113/al-2",
+      "act": "sk",
+      "label": "чл. 113, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-113/al-3",
+      "act": "sk",
+      "label": "чл. 113, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-113/al-4",
+      "act": "sk",
+      "label": "чл. 113, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-114/al-5",
+      "act": "sk",
+      "label": "чл. 114, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-114/al-1",
+      "act": "sk",
+      "label": "чл. 114, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-114/al-2",
+      "act": "sk",
+      "label": "чл. 114, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-115/t-3",
+      "act": "sk",
+      "label": "чл. 115, т. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-121",
+      "act": "sk",
+      "label": "чл. 121 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-117/al-3",
+      "act": "sk",
+      "label": "чл. 117, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-117/al-2",
+      "act": "sk",
+      "label": "чл. 117, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-118/al-1",
+      "act": "sk",
+      "label": "чл. 118, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-117",
+      "act": "sk",
+      "label": "чл. 117 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-118/al-2",
+      "act": "sk",
+      "label": "чл. 118, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-119/al-1",
+      "act": "sk",
+      "label": "чл. 119, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-126/al-1",
+      "act": "sk",
+      "label": "чл. 126, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127",
+      "act": "sk",
+      "label": "чл. 127 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-126/al-3",
+      "act": "sk",
+      "label": "чл. 126, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127/al-1",
+      "act": "sk",
+      "label": "чл. 127, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-142",
+      "act": "sk",
+      "label": "чл. 142 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-143",
+      "act": "sk",
+      "label": "чл. 143 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-144",
+      "act": "sk",
+      "label": "чл. 144 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127/al-4",
+      "act": "sk",
+      "label": "чл. 127, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-128/al-2",
+      "act": "sk",
+      "label": "чл. 128, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-59/al-11",
+      "act": "sk",
+      "label": "чл. 59, ал. 11 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-130/al-4",
+      "act": "sk",
+      "label": "чл. 130, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-130/al-5",
+      "act": "sk",
+      "label": "чл. 130, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-6/al-4",
+      "act": "sk",
+      "label": "чл. 6, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-131/al-2",
+      "act": "sk",
+      "label": "чл. 131, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-131/al-1",
+      "act": "sk",
+      "label": "чл. 131, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-132/al-1/t-1",
+      "act": "sk",
+      "label": "чл. 132, ал. 1, т. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-131",
+      "act": "sk",
+      "label": "чл. 131 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-134/t-2",
+      "act": "sk",
+      "label": "чл. 134, т. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-135/al-1",
+      "act": "sk",
+      "label": "чл. 135, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-132",
+      "act": "sk",
+      "label": "чл. 132 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-134",
+      "act": "sk",
+      "label": "чл. 134 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-136",
+      "act": "sk",
+      "label": "чл. 136 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-135",
+      "act": "sk",
+      "label": "чл. 135 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-137/al-2",
+      "act": "sk",
+      "label": "чл. 137, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-137/al-1",
+      "act": "sk",
+      "label": "чл. 137, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-137/al-3",
+      "act": "sk",
+      "label": "чл. 137, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-125",
+      "act": "sk",
+      "label": "чл. 125 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-137/al-4",
+      "act": "sk",
+      "label": "чл. 137, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-165/al-3",
+      "act": "sk",
+      "label": "чл. 165, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-137/al-5",
+      "act": "sk",
+      "label": "чл. 137, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-143/al-4",
+      "act": "sk",
+      "label": "чл. 143, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-137",
+      "act": "sk",
+      "label": "чл. 137 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-151/al-2",
+      "act": "sk",
+      "label": "чл. 151, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-151/al-1",
+      "act": "sk",
+      "label": "чл. 151, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-152/al-2",
+      "act": "sk",
+      "label": "чл. 152, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-152/al-1",
+      "act": "sk",
+      "label": "чл. 152, ал. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-152/al-4",
+      "act": "sk",
+      "label": "чл. 152, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-145",
+      "act": "sk",
+      "label": "чл. 145 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-152/al-5",
+      "act": "sk",
+      "label": "чл. 152, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-155/al-2",
+      "act": "sk",
+      "label": "чл. 155, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-153/al-3",
+      "act": "sk",
+      "label": "чл. 153, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-155/al-1",
+      "act": "sk",
+      "label": "чл. 155, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-157",
+      "act": "sk",
+      "label": "чл. 157 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-156",
+      "act": "sk",
+      "label": "чл. 156 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-160/al-2",
+      "act": "sk",
+      "label": "чл. 160, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-160/al-1",
+      "act": "sk",
+      "label": "чл. 160, ал. 1 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-160/al-3",
+      "act": "sk",
+      "label": "чл. 160, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-155/al-3",
+      "act": "sk",
+      "label": "чл. 155, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-161",
+      "act": "sk",
+      "label": "чл. 161 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-159",
+      "act": "sk",
+      "label": "чл. 159 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-163/al-3",
+      "act": "sk",
+      "label": "чл. 163, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-163/al-2",
+      "act": "sk",
+      "label": "чл. 163, ал. 2 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-164/al-2",
+      "act": "sk",
+      "label": "чл. 164, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-129",
+      "act": "sk",
+      "label": "чл. 129 от СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/chl-165/al-2",
+      "act": "sk",
+      "label": "чл. 165, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-159/al-1",
+      "act": "sk",
+      "label": "чл. 159, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-165/al-4",
+      "act": "sk",
+      "label": "чл. 165, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-166/al-2",
+      "act": "sk",
+      "label": "чл. 166, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-167/al-1",
+      "act": "sk",
+      "label": "чл. 167, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-168/al-2",
+      "act": "sk",
+      "label": "чл. 168, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-164",
+      "act": "sk",
+      "label": "чл. 164 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-169/al-3",
+      "act": "sk",
+      "label": "чл. 169, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-169/al-1",
+      "act": "sk",
+      "label": "чл. 169, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-169/al-2",
+      "act": "sk",
+      "label": "чл. 169, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-170/al-2",
+      "act": "sk",
+      "label": "чл. 170, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-170/al-1",
+      "act": "sk",
+      "label": "чл. 170, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-171/al-6",
+      "act": "sk",
+      "label": "чл. 171, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-171/al-5",
+      "act": "sk",
+      "label": "чл. 171, ал. 5 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-173/al-4",
+      "act": "sk",
+      "label": "чл. 173, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-173/al-1",
+      "act": "sk",
+      "label": "чл. 173, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-173/al-2",
+      "act": "sk",
+      "label": "чл. 173, ал. 2 от СК",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-173/al-3",
+      "act": "sk",
+      "label": "чл. 173, ал. 3 от СК",
+      "inDegree": 4
+    },
+    {
+      "id": "sk/chl-174/al-1",
+      "act": "sk",
+      "label": "чл. 174, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-174/al-2",
+      "act": "sk",
+      "label": "чл. 174, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-175/al-1",
+      "act": "sk",
+      "label": "чл. 175, ал. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/pzr/par-5/al-1",
+      "act": "sk",
+      "label": "§ 5, ал. 1 от ПЗР на СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/pzr/par-5/al-2",
+      "act": "sk",
+      "label": "§ 5, ал. 2 от ПЗР на СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/pzr/par-5/al-3",
+      "act": "sk",
+      "label": "§ 5, ал. 3 от ПЗР на СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/pzr/par-6/al-1",
+      "act": "sk",
+      "label": "§ 6, ал. 1 от ПЗР на СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/pzr/par-6/al-2",
+      "act": "sk",
+      "label": "§ 6, ал. 2 от ПЗР на СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/pzr/par-8/al-2",
+      "act": "sk",
+      "label": "§ 8, ал. 2 от ПЗР на СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/pzr/par-8/al-1",
+      "act": "sk",
+      "label": "§ 8, ал. 1 от ПЗР на СК",
+      "inDegree": 2
+    },
+    {
+      "id": "sk/pzr/par-8/al-3",
+      "act": "sk",
+      "label": "§ 8, ал. 3 от ПЗР на СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-66/al-5",
+      "act": "sk",
+      "label": "чл. 66, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-66/al-1",
+      "act": "sk",
+      "label": "чл. 66, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-66/al-4",
+      "act": "sk",
+      "label": "чл. 66, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-93/al-4",
+      "act": "sk",
+      "label": "чл. 93, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-93/al-1",
+      "act": "sk",
+      "label": "чл. 93, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-106/al-9",
+      "act": "sk",
+      "label": "чл. 106, ал. 9 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-106/al-8",
+      "act": "sk",
+      "label": "чл. 106, ал. 8 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-113/al-1",
+      "act": "sk",
+      "label": "чл. 113, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127a/al-1",
+      "act": "sk",
+      "label": "чл. 127а, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127a/al-3",
+      "act": "sk",
+      "label": "чл. 127а, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-127a/al-2",
+      "act": "sk",
+      "label": "чл. 127а, ал. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127b/al-3",
+      "act": "sk",
+      "label": "чл. 127б, ал. 3 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-127b/al-1",
+      "act": "sk",
+      "label": "чл. 127б, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127b/al-6",
+      "act": "sk",
+      "label": "чл. 127б, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-127b/al-5",
+      "act": "sk",
+      "label": "чл. 127б, ал. 5 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127b/al-8",
+      "act": "sk",
+      "label": "чл. 127б, ал. 8 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-127b/al-4",
+      "act": "sk",
+      "label": "чл. 127б, ал. 4 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-127b/al-7",
+      "act": "sk",
+      "label": "чл. 127б, ал. 7 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-77/al-4",
+      "act": "sk",
+      "label": "чл. 77, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-77/al-3",
+      "act": "sk",
+      "label": "чл. 77, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-83/al-2/t-2",
+      "act": "sk",
+      "label": "чл. 83, ал. 2, т. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-5",
+      "act": "sk",
+      "label": "чл. 83, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-6",
+      "act": "sk",
+      "label": "чл. 83, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-7",
+      "act": "sk",
+      "label": "чл. 83, ал. 7 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-7/t-1",
+      "act": "sk",
+      "label": "чл. 83, ал. 7, т. 1 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-83/al-7/t-6",
+      "act": "sk",
+      "label": "чл. 83, ал. 7, т. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-84/al-7",
+      "act": "sk",
+      "label": "чл. 84, ал. 7 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-84/al-8",
+      "act": "sk",
+      "label": "чл. 84, ал. 8 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-85/al-2",
+      "act": "sk",
+      "label": "чл. 85, ал. 2 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-91/al-4",
+      "act": "sk",
+      "label": "чл. 91, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-95/al-8",
+      "act": "sk",
+      "label": "чл. 95, ал. 8 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-105/al-4",
+      "act": "sk",
+      "label": "чл. 105, ал. 4 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-105/al-1",
+      "act": "sk",
+      "label": "чл. 105, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-113/al-6",
+      "act": "sk",
+      "label": "чл. 113, ал. 6 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-113/al-1/t-3",
+      "act": "sk",
+      "label": "чл. 113, ал. 1, т. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-156/al-5",
+      "act": "sk",
+      "label": "чл. 156, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-156/al-3",
+      "act": "sk",
+      "label": "чл. 156, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-158",
+      "act": "sk",
+      "label": "чл. 158 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-173/al-5",
+      "act": "sk",
+      "label": "чл. 173, ал. 5 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-173a",
+      "act": "sk",
+      "label": "чл. 173а от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-124/al-1",
+      "act": "sk",
+      "label": "чл. 124, ал. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-124/al-3",
+      "act": "sk",
+      "label": "чл. 124, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-59/al-5",
+      "act": "sk",
+      "label": "чл. 59, ал. 5 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-138b",
+      "act": "sk",
+      "label": "чл. 138б от СК",
+      "inDegree": 0
+    },
+    {
       "id": "zann/chl-13/al-2",
       "act": "zann",
       "label": "чл. 13, ал. 2 от ЗАНН",
@@ -24883,28 +26971,16 @@
       "inDegree": 2
     },
     {
-      "id": "zdvp/chl-148b/al-2",
-      "act": "zdvp",
-      "label": "чл. 148б, ал. 2 от ЗДвП",
-      "inDegree": 1
-    },
-    {
-      "id": "zdvp/chl-165",
-      "act": "zdvp",
-      "label": "чл. 165 от ЗДвП",
-      "inDegree": 11
-    },
-    {
-      "id": "zdvp/chl-166",
-      "act": "zdvp",
-      "label": "чл. 166 от ЗДвП",
-      "inDegree": 7
-    },
-    {
       "id": "zdvp/chl-148b/al-3",
       "act": "zdvp",
       "label": "чл. 148б, ал. 3 от ЗДвП",
       "inDegree": 0
+    },
+    {
+      "id": "zdvp/chl-148b/al-2",
+      "act": "zdvp",
+      "label": "чл. 148б, ал. 2 от ЗДвП",
+      "inDegree": 1
     },
     {
       "id": "zdvp/chl-150a/al-1",
@@ -24983,6 +27059,18 @@
       "act": "zdvp",
       "label": "чл. 152, ал. 13 от ЗДвП",
       "inDegree": 0
+    },
+    {
+      "id": "zdvp/chl-165",
+      "act": "zdvp",
+      "label": "чл. 165 от ЗДвП",
+      "inDegree": 10
+    },
+    {
+      "id": "zdvp/chl-166",
+      "act": "zdvp",
+      "label": "чл. 166 от ЗДвП",
+      "inDegree": 6
     },
     {
       "id": "zdvp/chl-162/al-3",
@@ -55727,6 +57815,14 @@
       }
     },
     {
+      "source": "gpk/chl-322/al-2",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
       "source": "gpk/chl-322/al-3",
       "target": "gpk/chl-322/al-1",
       "status": "ok",
@@ -55745,6 +57841,14 @@
     {
       "source": "gpk/chl-322/al-4",
       "target": "gpk/chl-6/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "gpk/chl-322/al-4",
+      "target": "sk/chl-46/al-1/t-2",
       "status": "ok",
       "live": {
         "from": "2025-12-30"
@@ -55775,6 +57879,14 @@
       }
     },
     {
+      "source": "gpk/chl-328",
+      "target": "sk/chl-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
       "source": "gpk/chl-329/al-1",
       "target": "gpk/chl-78a",
       "status": "ok",
@@ -55797,6 +57909,14 @@
       "finding": "gpk-chl-329-al-2--r3",
       "live": {
         "from": "2024-07-01"
+      }
+    },
+    {
+      "source": "gpk/chl-330/al-3",
+      "target": "sk/chl-51",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
       }
     },
     {
@@ -59873,6 +61993,38 @@
       }
     },
     {
+      "source": "gpk/chl-280/al-3/t-2",
+      "target": "sk/chl-59/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2017-10-31"
+      }
+    },
+    {
+      "source": "gpk/chl-280/al-3/t-2",
+      "target": "sk/chl-126/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2017-10-31"
+      }
+    },
+    {
+      "source": "gpk/chl-280/al-3/t-2",
+      "target": "sk/chl-127a",
+      "status": "ok",
+      "live": {
+        "from": "2017-10-31"
+      }
+    },
+    {
+      "source": "gpk/chl-280/al-3/t-2",
+      "target": "sk/chl-130/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2017-10-31"
+      }
+    },
+    {
       "source": "gpk/chl-290/al-3",
       "target": "gpk/chl-290/al-2",
       "status": "ok",
@@ -60826,7 +62978,31 @@
     },
     {
       "source": "gpk/chl-140a/al-1/t-4",
+      "target": "sk/chl-49/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-12"
+      }
+    },
+    {
+      "source": "gpk/chl-140a/al-1/t-4",
       "target": "gpk/chl-322/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-12"
+      }
+    },
+    {
+      "source": "gpk/chl-140a/al-1/t-5",
+      "target": "sk/chl-123/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-12"
+      }
+    },
+    {
+      "source": "gpk/chl-140a/al-1/t-5",
+      "target": "sk/chl-127/al-2",
       "status": "ok",
       "live": {
         "from": "2025-07-12"
@@ -61075,6 +63251,14 @@
     {
       "source": "gpk/chl-140/al-6",
       "target": "gpk/chl-140/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-12"
+      }
+    },
+    {
+      "source": "gpk/chl-140a/al-1/t-7",
+      "target": "sk/chl-128",
       "status": "ok",
       "live": {
         "from": "2025-07-12"
@@ -66349,6 +68533,2649 @@
       }
     },
     {
+      "source": "sk/chl-9/al-1/t-1",
+      "target": "sk/chl-7",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-9/al-1/t-2",
+      "target": "sk/chl-7/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-9/al-1/t-2",
+      "target": "sk/chl-7/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-9/al-1/t-3",
+      "target": "sk/chl-7/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-9/al-1/t-3",
+      "target": "sk/chl-7/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-10/al-1",
+      "target": "sk/chl-9",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-10/al-2",
+      "target": "sk/chl-9/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-18/al-3",
+      "target": "sk/chl-19",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-18/al-4",
+      "target": "sk/chl-19",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-19/al-3",
+      "target": "sk/chl-19/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-19/al-3",
+      "target": "sk/chl-9/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-19/al-3",
+      "target": "sk/chl-27/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-19/al-3",
+      "target": "sk/chl-27/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-19/al-4",
+      "target": "sk/chl-19/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-23/al-2",
+      "target": "sk/chl-23/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-24/al-5",
+      "target": "sk/chl-24/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-29/al-3",
+      "target": "sk/chl-27/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-30/al-2",
+      "target": "sk/chl-30/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-30/al-2",
+      "target": "sk/chl-22/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-31",
+      "target": "sk/chl-29/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-31",
+      "target": "sk/chl-30",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-31",
+      "target": "sk/chl-29/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-31",
+      "target": "sk/chl-29/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-34",
+      "target": "sk/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-39/al-4",
+      "target": "sk/chl-19/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-41/al-2",
+      "target": "sk/chl-40/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-46/al-1/t-1",
+      "target": "sk/chl-6",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-46/al-1/t-1",
+      "target": "sk/chl-7",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-1/t-1",
+      "target": "sk/chl-6/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-1/t-2",
+      "target": "sk/chl-46/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-1/t-3",
+      "target": "sk/chl-7/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-1/t-4",
+      "target": "sk/chl-7/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-1/t-4",
+      "target": "sk/chl-7/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-1/t-4",
+      "target": "sk/chl-7/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-3",
+      "target": "sk/chl-7/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-4",
+      "target": "sk/chl-7/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-5",
+      "target": "sk/chl-7/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-47/al-6",
+      "target": "sk/chl-7/al-2/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-48/al-2",
+      "target": "sk/chl-61",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-49/al-5",
+      "target": "sk/chl-49/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-51/al-2",
+      "target": "sk/chl-51/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-54/al-1",
+      "target": "sk/chl-52/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-54/al-2",
+      "target": "sk/chl-54/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-56/al-4",
+      "target": "sk/chl-56/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-56/al-4",
+      "target": "sk/chl-56/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-56/al-6",
+      "target": "sk/chl-56/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-57/al-1",
+      "target": "sk/chl-56/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-57/al-1",
+      "target": "sk/chl-56/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-57/al-1",
+      "target": "sk/chl-56/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-57/al-1",
+      "target": "sk/chl-56/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-58",
+      "target": "sk/chl-54",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-58",
+      "target": "sk/chl-55",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-58",
+      "target": "sk/chl-56",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-58",
+      "target": "sk/chl-57",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-1",
+      "target": "sk/chl-49/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-2",
+      "target": "sk/chl-59/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-6",
+      "target": "sk/chl-59/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-6",
+      "target": "sk/chl-59/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-6",
+      "target": "sk/chl-59/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-10",
+      "target": "sk/chl-59/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-10",
+      "target": "sk/chl-59/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-61/al-3",
+      "target": "sk/chl-61/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-61/al-3",
+      "target": "sk/chl-61/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-61/al-4",
+      "target": "sk/chl-61/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-61/al-4",
+      "target": "sk/chl-61/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-61/al-4",
+      "target": "sk/chl-61/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-61/al-4",
+      "target": "sk/chl-60/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-62/al-3",
+      "target": "sk/chl-61/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-66/al-3",
+      "target": "sk/chl-65/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-68",
+      "target": "sk/chl-61",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-70",
+      "target": "sk/chl-68",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-70",
+      "target": "sk/chl-69",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-70",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-71",
+      "target": "sk/chl-61",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-77/al-2",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-81/al-3",
+      "target": "sk/chl-81/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-81/al-3",
+      "target": "sk/chl-81/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-82/al-1",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-82/al-2",
+      "target": "sk/chl-82/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-82/al-3",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-82/al-4",
+      "target": "sk/chl-82/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-2",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-3",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-3",
+      "target": "sk/chl-94",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-1",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-2",
+      "target": "sk/chl-93/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-2",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-4",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-6",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-86/al-1",
+      "target": "sk/chl-85/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-86/al-1",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-86/al-2",
+      "target": "sk/chl-83/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-86/al-3",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-86/al-4",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-86/al-5",
+      "target": "sk/chl-86/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-87/al-2",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-87/al-4",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-88",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-88",
+      "target": "sk/chl-85/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-89/al-4",
+      "target": "sk/chl-89/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-89/al-4",
+      "target": "sk/chl-89/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-89/al-5",
+      "target": "sk/chl-89/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-89/al-6",
+      "target": "sk/chl-89/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-91/al-1",
+      "target": "sk/chl-89",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-91/al-1",
+      "target": "sk/chl-90",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-91/al-3",
+      "target": "sk/chl-82/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-92",
+      "target": "sk/chl-95/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-92",
+      "target": "sk/chl-114/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-93/al-3",
+      "target": "sk/chl-93/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-94/al-3",
+      "target": "sk/chl-94/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-94/al-6",
+      "target": "sk/chl-94/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-1",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-3",
+      "target": "sk/chl-95/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-3",
+      "target": "sk/chl-83/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-6",
+      "target": "sk/chl-95/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-7",
+      "target": "sk/chl-95/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-7",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-96/al-2",
+      "target": "sk/chl-82/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-96/al-2",
+      "target": "sk/chl-82/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-98/al-1",
+      "target": "sk/chl-97/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-98/al-1",
+      "target": "sk/chl-100/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-77",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-78",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-79",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-80",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-81",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-82",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-83",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-84",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-85",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-86",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-87",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-88",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-89",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-90",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-91",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-92",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-93",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-94",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-95",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-96",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-97",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-99",
+      "target": "sk/chl-98",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-100/al-2/t-3",
+      "target": "sk/chl-93/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-100/al-2/t-3",
+      "target": "sk/chl-93/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-100/al-3",
+      "target": "sk/chl-89",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-101/al-1",
+      "target": "sk/chl-7/al-2/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-101/al-1",
+      "target": "sk/chl-7/al-2/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-77/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-78",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-79",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-80/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-80/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-81",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-82/al-1/t-1",
+      "status": "defect",
+      "finding": "sk-chl-106-al-1-t-1--r7",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-89/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-89/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-89/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-89/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-1/t-1",
+      "target": "sk/chl-89/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-2",
+      "target": "sk/chl-89/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-2",
+      "target": "sk/chl-89/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-2",
+      "target": "sk/chl-89/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-2",
+      "target": "sk/chl-89/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-2",
+      "target": "sk/chl-89/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-3",
+      "target": "sk/chl-82/al-1/t-1",
+      "status": "defect",
+      "finding": "sk-chl-106-al-3--r1",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-5",
+      "target": "sk/chl-106/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-5",
+      "target": "sk/chl-104",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-6",
+      "target": "sk/chl-106/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-6",
+      "target": "sk/chl-106/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-6",
+      "target": "sk/chl-106/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-6",
+      "target": "sk/chl-106/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-7",
+      "target": "sk/chl-106/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-7",
+      "target": "sk/chl-106/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-7",
+      "target": "sk/chl-106/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-7",
+      "target": "sk/chl-106/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-7",
+      "target": "sk/chl-106/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-108",
+      "target": "sk/chl-106/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-110/al-1",
+      "target": "sk/chl-113/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-110/al-1",
+      "target": "sk/chl-82/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-111/al-1",
+      "target": "sk/chl-113/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-111/al-1",
+      "target": "sk/chl-82/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-111/al-2",
+      "target": "sk/chl-111/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-112/al-4",
+      "target": "sk/chl-110/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-112/al-6",
+      "target": "sk/chl-113/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-2",
+      "target": "sk/chl-94",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-2",
+      "target": "sk/chl-113/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-2",
+      "target": "sk/chl-95",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-2",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-3",
+      "target": "sk/chl-113/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-4",
+      "target": "sk/chl-113/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-4",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-114/al-5",
+      "target": "sk/chl-114/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-114/al-5",
+      "target": "sk/chl-114/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-114/al-7",
+      "target": "sk/chl-95/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-115/t-3",
+      "target": "sk/chl-121",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-117/al-3",
+      "target": "sk/chl-117/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-118/al-1",
+      "target": "sk/chl-117",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-118/al-1",
+      "target": "sk/chl-97",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-118/al-2",
+      "target": "sk/chl-118/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-118/al-2",
+      "target": "sk/chl-98",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-119/al-1",
+      "target": "sk/chl-106/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-119/al-1",
+      "target": "sk/chl-106/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-126/al-1",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-126/al-1",
+      "target": "sk/chl-127",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-126/al-3",
+      "target": "sk/chl-126/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-1",
+      "target": "gpk/chl-404/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-2",
+      "target": "sk/chl-127/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-2",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-2",
+      "target": "sk/chl-142",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-2",
+      "target": "sk/chl-143",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-2",
+      "target": "sk/chl-144",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127/al-4",
+      "target": "sk/chl-59/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-128/al-2",
+      "target": "sk/chl-59/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-128/al-2",
+      "target": "sk/chl-59/al-11",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-130/al-4",
+      "target": "sk/chl-130/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-130/al-5",
+      "target": "sk/chl-6/al-4",
+      "status": "defect",
+      "finding": "sk-chl-130-al-5--r1",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-131/al-2",
+      "target": "sk/chl-131/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-132/al-1/t-1",
+      "target": "sk/chl-131",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-134/t-2",
+      "target": "sk/chl-59/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-135/al-1",
+      "target": "sk/chl-131",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-135/al-1",
+      "target": "sk/chl-132",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-135/al-1",
+      "target": "sk/chl-134",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-136",
+      "target": "sk/chl-131",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-136",
+      "target": "sk/chl-132",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-136",
+      "target": "sk/chl-135",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-2",
+      "target": "sk/chl-137/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-3",
+      "target": "sk/chl-125",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-3",
+      "target": "sk/chl-126/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-4",
+      "target": "sk/chl-137/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-4",
+      "target": "sk/chl-165/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-5",
+      "target": "sk/chl-137/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-143/al-4",
+      "target": "sk/chl-137",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "sk/chl-151/al-2",
+      "target": "sk/chl-151/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-152/al-2",
+      "target": "sk/chl-152/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-152/al-4",
+      "target": "sk/chl-145",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-152/al-5",
+      "target": "sk/chl-152/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-155/al-2",
+      "target": "sk/chl-153/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-155/al-2",
+      "target": "sk/chl-155/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-157",
+      "target": "sk/chl-156",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-160/al-2",
+      "target": "sk/chl-160/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-160/al-3",
+      "target": "sk/chl-160/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-160/al-3",
+      "target": "sk/chl-160/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-160/al-3",
+      "target": "sk/chl-155/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-161",
+      "target": "sk/chl-159",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-163/al-3",
+      "target": "sk/chl-163/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-163/al-3",
+      "target": "sk/chl-126/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-164/al-2",
+      "target": "sk/chl-125",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-164/al-2",
+      "target": "sk/chl-129",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-164/al-2",
+      "target": "sk/chl-129",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-165/al-2",
+      "target": "sk/chl-159/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-165/al-4",
+      "target": "sk/chl-130/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-165/al-4",
+      "target": "sk/chl-130/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-166/al-2",
+      "target": "sk/chl-82/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-167/al-1",
+      "target": "sk/chl-163/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-168/al-2",
+      "target": "sk/chl-164",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-168/al-2",
+      "target": "sk/chl-165/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-168/al-2",
+      "target": "sk/chl-165/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-169/al-3",
+      "target": "sk/chl-169/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-169/al-3",
+      "target": "sk/chl-169/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-170/al-2",
+      "target": "sk/chl-170/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-171/al-6",
+      "target": "sk/chl-171/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-173/al-4",
+      "target": "sk/chl-173/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-173/al-4",
+      "target": "sk/chl-173/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-173/al-4",
+      "target": "sk/chl-173/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-174/al-1",
+      "target": "sk/chl-173/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-174/al-1",
+      "target": "sk/chl-173/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-174/al-2",
+      "target": "sk/chl-173/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-174/al-2",
+      "target": "sk/chl-173/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-83",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-84",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-85",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-86",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-87",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-88",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-175/al-1",
+      "target": "sk/chl-95",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-5/al-1",
+      "target": "sk/chl-152/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-5/al-2",
+      "target": "sk/pzr/par-5/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-5/al-3",
+      "target": "sk/pzr/par-5/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-6/al-1",
+      "target": "sk/chl-83",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-6/al-1",
+      "target": "sk/chl-85",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-6/al-2",
+      "target": "sk/chl-85",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-8/al-2",
+      "target": "sk/pzr/par-8/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/pzr/par-8/al-3",
+      "target": "sk/pzr/par-8/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-66/al-5",
+      "target": "sk/chl-66/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-12-08"
+      }
+    },
+    {
+      "source": "sk/chl-66/al-5",
+      "target": "sk/chl-66/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-12-08"
+      }
+    },
+    {
+      "source": "sk/chl-93/al-4",
+      "target": "sk/chl-93/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-106/al-9",
+      "target": "sk/chl-106/al-8",
+      "status": "ok",
+      "live": {
+        "from": "2010-12-21"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-5",
+      "target": "sk/chl-113/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-1",
+      "target": "sk/chl-51",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-1",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-1",
+      "target": "sk/chl-127",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-3",
+      "target": "sk/chl-127a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-3",
+      "target": "sk/chl-127a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-3",
+      "target": "sk/chl-51",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-3",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127a/al-3",
+      "target": "sk/chl-127",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-127b/al-3",
+      "target": "sk/chl-127b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-01"
+      }
+    },
+    {
+      "source": "sk/chl-127b/al-6",
+      "target": "sk/chl-127b/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-01"
+      }
+    },
+    {
+      "source": "sk/chl-127b/al-8",
+      "target": "sk/chl-127b/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-01"
+      }
+    },
+    {
+      "source": "sk/chl-127b/al-8",
+      "target": "sk/chl-127b/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-01"
+      }
+    },
+    {
+      "source": "sk/chl-77/al-4",
+      "target": "sk/chl-77/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-2/t-2",
+      "target": "sk/chl-85/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-4",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-4",
+      "target": "sk/chl-83/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-5",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-6",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-7",
+      "target": "sk/chl-83/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-7/t-1",
+      "target": "sk/chl-86/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-7/t-6",
+      "target": "sk/chl-86/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-83/al-7/t-6",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-7",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-8",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-85/al-2",
+      "target": "sk/chl-85/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-85/al-2",
+      "target": "sk/chl-83/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-91/al-4",
+      "target": "sk/chl-83/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-8",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-95/al-8",
+      "target": "sk/chl-83/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-105/al-4",
+      "target": "sk/chl-105/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-6",
+      "target": "sk/chl-113/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-113/al-6",
+      "target": "sk/chl-113/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-156/al-5",
+      "target": "sk/chl-156/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-156/al-5",
+      "target": "sk/chl-158",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-173/al-5",
+      "target": "sk/chl-173/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-173a",
+      "target": "sk/chl-124/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-173a",
+      "target": "sk/chl-124/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-59/al-11",
+      "target": "sk/chl-59/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-138b",
+      "target": "gpk/chl-323",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-138b",
+      "target": "sk/chl-59",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
+      "source": "sk/chl-138b",
+      "target": "sk/chl-127",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
       "source": "zann/chl-13/al-2",
       "target": "zann/chl-13/al-1",
       "status": "ok",
@@ -70138,22 +74965,6 @@
       "status": "ok",
       "live": {
         "from": "2018-01-03"
-      }
-    },
-    {
-      "source": "zdvp/chl-148b/al-2",
-      "target": "zdvp/chl-165",
-      "status": "ok",
-      "live": {
-        "from": "2007-06-30"
-      }
-    },
-    {
-      "source": "zdvp/chl-148b/al-2",
-      "target": "zdvp/chl-166",
-      "status": "ok",
-      "live": {
-        "from": "2007-06-30"
       }
     },
     {

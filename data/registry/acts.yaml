@@ -190,7 +190,11 @@ acts:
     forms: [Семейния кодекс, Семейният кодекс]
     predecessors:
       - {title: Семеен кодекс (1985), note: "отм. със СК от 2009 г."}
-    promulgated: {year: 2009, number: 47, verified: false}
+    promulgated:
+      year: 2009
+      number: 47
+      verified: true
+      evidence: "ДВ бр. 47/2009 (23.06.2009), idMat=22498 — the promulgated text; history note in ДВ бр. 115/2025, idMat=240237"
 
   - slug: ppzdds
     kind: pravilnik

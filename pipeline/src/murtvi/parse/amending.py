@@ -178,10 +178,24 @@ RE_INSERT_WORDS_LOOSE = _rx(
     + r"се\s+добавя(?:т)?\s+„(?P<new>.+)“"
 )
 _END = r"(?:накрая|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
-RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")")
+#: "… като в него накрая се добавят думите „на осиновяващия с детето“" (ДВ бр. 106/2023,
+#: § 15): "думите" may stand before the words added
+RE_APPEND_WORDS = _rx(
+    _END + r"\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?:(?:думите|думата)\s+)?(?P<new>" + _Q + ")"
+)
 RE_PREPEND_WORDS = _rx(
     r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")"
 )
+#: "след думите „изцяло с лично имущество“ се поставя точка и текстът докрая се заличава"
+#: (ДВ бр. 100/2010, § 2): the unit's text ends after the words, with that mark if one is
+#: put ("В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;", ДВ бр.
+#: 43/2002, § 71: the unit's own final mark stays).
+RE_TRUNCATE = _rx(
+    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:се\s+поставя\s+"
+    r"(?P<p>точка\s+и\s+запетая|точка|запетая|двоеточие)\s+и\s+)?текстът\s+"
+    r"(?:докрая|до\s+края)\s+се\s+заличава"
+)
+_TRUNCATE_MARK = {"точка": ".", "точка и запетая": ";", "запетая": ",", "двоеточие": ":"}
 #: "В ал. 1 изречение второ се заличава" (a whole sentence, no quoted words).
 RE_DELETE_SENTENCE = _rx(
     r"изречение\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличава\b"
@@ -593,12 +607,25 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # written since the previous op ("В ал. 1 думите … се заменят с …, а в ал. 2 …"), or
     # inherits the previous op's units ("… и в нея думите …" after "става ал. 6").
     found: list[tuple[int, int, OpKind, dict[str, Any]]] = []
+    for m in RE_TRUNCATE.finditer(rest):
+        consumed.append(m.span())
+        mark = _TRUNCATE_MARK[" ".join(m.group("p").split())] if m.group("p") else None
+        kw_end: dict[str, Any] = {
+            "anchor": _unquote(m.group("anchor")),
+            "new": mark,
+            "note": "to end",
+        }
+        found.append((m.start(), m.end(), "delete-words", kw_end))
     for m in RE_CONJ_COMMA.finditer(rest):
+        if not free(m):
+            continue
         consumed.append(m.span())
         a = _unquote(m.group("anchor"))
         found.append((m.start(), m.end(), "replace-words",
                       {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
     for m in RE_COMMA_ONLY.finditer(rest):
+        if not free(m):
+            continue
         consumed.append(m.span())
         kw_comma: dict[str, Any] = {
             "anchor": _unquote(m.group("anchor")),

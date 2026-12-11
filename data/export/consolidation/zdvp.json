@@ -3876,7 +3876,7 @@
       "inForce": "2002-04-26",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "delete-words",
         "unit": "§ 71, т. 1, б. „б“",
         "targets": [
           {
@@ -3884,11 +3884,12 @@
             "label": "чл. 183, ал. 1, т. 1"
           }
         ],
-        "note": "words instruction not understood",
+        "anchor": "Гражданска отговорност",
+        "note": "to end",
         "raw": "В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;"
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-183/al-1/t-1"
       ],
@@ -13752,7 +13753,9 @@
         "chl-166/al-1",
         "chl-170b"
       ],
-      "warnings": []
+      "warnings": [
+        "„министърът на транспорта“ read as „Министърът на транспорта“ (opens a sentence)"
+      ]
     },
     {
       "source": "zid-zmvr-2009-93",
@@ -14647,7 +14650,7 @@
       "inForce": "2010-07-20",
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "delete-words",
         "unit": "§ 16, т. 2",
         "targets": [
           {
@@ -14655,11 +14658,13 @@
             "label": "чл. 148б, ал. 2"
           }
         ],
-        "note": "words instruction not understood",
+        "new": ".",
+        "anchor": "длъжностно лице",
+        "note": "to end",
         "raw": "В ал. 2 след думите „длъжностно лице“ се поставя точка и текстът докрая се заличава."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-148b/al-2"
       ],
@@ -21552,7 +21557,9 @@
         "chl-14/al-2",
         "chl-24a/al-2"
       ],
-      "warnings": []
+      "warnings": [
+        "„министърът на регионалното развитие“ read as „Министърът на регионалното развитие“ (opens a sentence)"
+      ]
     },
     {
       "source": "zid-zdvp-2015-37",
@@ -36297,7 +36304,9 @@
       "touched": [
         "chl-138/al-6"
       ],
-      "warnings": []
+      "warnings": [
+        "„министърът на икономиката“ read as „Министърът на икономиката“ (opens a sentence)"
+      ]
     },
     {
       "source": "zid-zekpsoitdu-2024-41",

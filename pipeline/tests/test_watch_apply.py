@@ -63,3 +63,11 @@ def test_known_materials_unknown_acts_and_missing_idmat_are_skipped() -> None:
     for rep in (_report("aa", 2), _report("zz", 70), _report("aa", None)):
         text, changed = apply_hits(RECIPES, rep, today="2026-12-12")
         assert changed == [] and text == RECIPES
+
+
+def test_a_law_already_in_another_acts_recipe_is_still_added() -> None:
+    """One law amends several acts (a ЗИД на СК also amends ГПК): bb lists 11, aa does not."""
+    text, changed = apply_hits(RECIPES, _report("aa", 11), today="2026-12-12")
+    d = yaml.safe_load(text)["recipes"]
+    assert changed == ["aa"]
+    assert [a["idMat"] for a in d["aa"]["amendments"]] == [2, 11]

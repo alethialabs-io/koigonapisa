@@ -182,10 +182,15 @@ def apply_hits(
     for rep in reports:
         for h in rep.get("hits") or []:
             slug, id_mat = h["slug"], h.get("id_mat")
-            if id_mat is None or re.search(rf"\bidMat: {id_mat}\b", recipes_text):
-                continue
             start = next((i for i, x in enumerate(lines) if x == f"  {slug}:"), None)
-            if start is None:
+            if id_mat is None or start is None:
+                continue
+            # One law can amend several acts: look for it in this act's recipe only.
+            stop = next(
+                (i for i in range(start + 1, len(lines)) if re.match(r"^  \S", lines[i])),
+                len(lines),
+            )
+            if any(re.search(rf"\bidMat: {id_mat}\b", x) for x in lines[start:stop]):
                 continue
             am = next(
                 (i for i in range(start + 1, len(lines)) if lines[i] == "    amendments:"), None
@@ -205,7 +210,6 @@ def apply_hits(
                 f" act: {_yaml_str(h['title'])}}}",
             ]
             lines[end:end] = entry
-            recipes_text = "\n".join(lines)
             if slug not in changed:
                 changed.append(slug)
     return "\n".join(lines), changed

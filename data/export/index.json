@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T09:53:21Z",
+  "generatedAt": "2026-12-11T10:15:19Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -23,7 +23,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.7,
-        "references": 453,
+        "references": 458,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 2143,
+        "references": 2144,
         "findings": {
           "proven": 0,
           "probable": 5,
@@ -108,10 +108,38 @@
       "consolidation": "partial",
       "health": {
         "score": 99.6,
-        "references": 630,
+        "references": 631,
         "findings": {
           "proven": 0,
           "probable": 4,
+          "signal": 0
+        }
+      }
+    },
+    {
+      "slug": "zann",
+      "kind": "zakon",
+      "title": "Закон за административните нарушения и наказания",
+      "short": "ЗАНН",
+      "promulgated": {
+        "year": 1969,
+        "number": 92,
+        "date": "1969-11-28"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 17,
+        "date": "2026-02-13",
+        "idObj": 12382
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 100.0,
+        "references": 552,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
           "signal": 0
         }
       }
@@ -137,7 +165,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1171,
+        "references": 1174,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -166,7 +194,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1832,
+        "references": 1834,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -195,7 +223,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.7,
-        "references": 211,
+        "references": 212,
         "findings": {
           "proven": 0,
           "probable": 1,
@@ -205,8 +233,8 @@
     }
   ],
   "totals": {
-    "acts": 7,
-    "references": 7600,
+    "acts": 8,
+    "references": 8165,
     "proven": 0,
     "probable": 22,
     "signal": 0

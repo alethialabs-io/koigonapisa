@@ -1,0 +1,151 @@
+{
+  "act": "zann",
+  "asOf": "2026-12-11",
+  "complete": {
+    "through": "2026-12-11",
+    "evidence": "History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): the issues up to бр. 64/2025 are exactly the seed's own history (which adds бр. 89/1998, a postponement), then бр. 115/2025 (ЗИД на НК) and бр. 17/2026 itself; both found with `murtvi discover`. After бр. 17/2026, every law of the 51st and 52nd Народно събрание (parliament.bg, A_ns_id 61 and 62) published in ДВ up to бр. 109/2026, ratifications excepted (52 laws), was read on parliament.bg: none amends ЗАНН (4 only refer to it). Laws missing from parliament.bg's lists would be missed. КС: the only ruling on ЗАНН in the court's index (fetched 2026-12-10) after the seed, Решение № 12/2025 on чл. 79б, ал. 2, rejects the request."
+  },
+  "seed": {
+    "url": "https://www.rta.government.bg/upload/15543/zann.pdf",
+    "original": "https://www.rta.government.bg/upload/15543/zann.pdf",
+    "publisher": "ИА „Автомобилна администрация“, копие от АПИС",
+    "origin": "APIS-derived copy hosted by rta.government.bg, not a text of the authority's own. The PDF is \"Microsoft: Print To PDF\" of a .docx (CreationDate 2025-11-18; its Author field names a person, not APIS). Its history line and notes are in the APIS layout (\"Обн., ДВ, бр. 92 от 28.11.1969 г., изм., бр. 54 от 11.07.1978 г., доп., …\"), identical to the court-hosted copies whose PDF Author is \"Apis Bulgaria LTD\" / \"Apis Europa JSC\" (pernik-adms, kyustendil-adms, radnevo-rs, dryanovo-rs .justice.bg). Chosen by the maintainer (#6) because no independent public text exists.",
+    "captured": "2025-11-18",
+    "fetched": "2026-12-11",
+    "sha256": "67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0",
+    "format": "application/pdf",
+    "converter": "pdftotext 26.09.0 (no -layout), then murtvi.parse.seed.unwrap_apis_pdf_text",
+    "text": "seeds/zann.txt",
+    "textSha256": "631adcf395142165b3e26d3b4d795a16cf32f96e5842a0e968ca9369bd1eb722",
+    "through": {
+      "year": 2025,
+      "number": 64
+    },
+    "inForce": "2025-10-31"
+  },
+  "baseInForce": "2025-10-31",
+  "steps": [
+    {
+      "source": "zid-nk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240236",
+      "instruction": "§ 7",
+      "inForce": "2026-01-03",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 7, т. 1",
+        "act": "Закона за административните нарушения и наказания",
+        "targets": [
+          {
+            "slug": "chl-83a/al-1/t-1",
+            "label": "чл. 83а, ал. 1, т. 1"
+          }
+        ],
+        "new": "чл. 234д",
+        "anchor": "227, ал. 1 – 5",
+        "note": "след; lead text",
+        "raw": "В чл. 83а, ал. 1 в текста преди т. 1 след думите „227, ал. 1 – 5“ се поставя запетая и се добавя „чл. 234д“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-83a/al-1"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-nk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240236",
+      "instruction": "§ 7",
+      "inForce": "2026-01-03",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 7, т. 2",
+        "act": "Закона за административните нарушения и наказания",
+        "targets": [
+          {
+            "slug": "chl-83g/al-13/t-1",
+            "label": "чл. 83г, ал. 13, т. 1"
+          },
+          {
+            "slug": "chl-83g/al-13/t-2",
+            "label": "чл. 83г, ал. 13, т. 2"
+          }
+        ],
+        "old": "имуществена",
+        "raw": "В чл. 83г, ал. 13, т. 1 и 2 думата „имуществена“ се заличава."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-83g/al-13/t-1",
+        "chl-83g/al-13/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-nk-2025-115",
+      "dv": "бр. 115/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=240236",
+      "instruction": "§ 7",
+      "inForce": "2026-01-03",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 7, т. 3",
+        "act": "Закона за административните нарушения и наказания",
+        "targets": [
+          {
+            "slug": "chl-83d/al-4/t-2",
+            "label": "чл. 83д, ал. 4, т. 2"
+          },
+          {
+            "slug": "chl-83d/al-4/t-3",
+            "label": "чл. 83д, ал. 4, т. 3"
+          }
+        ],
+        "old": "имуществена",
+        "raw": "В чл. 83д, ал. 4, т. 2 и 3 думата „имуществена“ се заличава."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-83d/al-4/t-2",
+        "chl-83d/al-4/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-za-2026-17",
+      "dv": "бр. 17/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241067",
+      "instruction": "§ 27",
+      "inForce": "2026-02-17",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "replace",
+        "unit": "§ 27",
+        "act": "Закона за административните нарушения и наказания",
+        "targets": [
+          {
+            "slug": "chl-63d/al-2",
+            "label": "чл. 63д, ал. 2"
+          }
+        ],
+        "payload": [
+          "„(2) Ако заплатеното от страната възнаграждение за адвокат е прекомерно съобразно действителната правна и фактическа сложност на делото, съдът може по мотивирано възражение за прекомерност, направено от насрещната страна, да присъди по-нисък размер на разноските в тази им част. При преценката за прекомерност съдът прилага съответно критериите за определяне на адвокатските възнаграждения по чл. 36, ал. 3 от Закона за адвокатурата и правилата за прилагането им, уредени в наредбата по чл. 36, ал. 4 от същия закон. Съдът не може да присъди по-нисък размер на разноските за адвокатско възнаграждение от размера на заплатеното възнаграждение на адвоката на насрещната страна.“"
+        ],
+        "raw": "В Закона за административните нарушения и наказания (обн., ДВ, бр. 92 от 1969 г.; изм., бр. 54 от 1978 г., бр. 28 от 1982 г., бр. 28 и 101 от 1983 г., бр. 89 от 1986 г., бр. 24 от 1987 г., бр. 94 от 1990 г., бр. 105 от 1991 г., бр. 59 от 1992 г., бр. 102 от 1995 г., бр. 12 и 110 от 1996 г., бр. 11, 15, 59 и 85 от 1998 г., бр. 51, 67 и 114 от 1999 г., бр. 92 от 2000 г., бр. 25, 61 и 101 от 2002 г., бр. 96 от 2004 г., бр. 39 и 79 от 2005 г., бр. 30, 33, 69 и 108 от 2006 г., бр. 51, 59 и 97 от 2007 г., бр. 12, 27 и 32 от 2009 г., бр. 10, 33, 39, 60 и 77 от 2011 г., бр. 19, 54 и 77 от 2012 г., бр. 17 от 2013 г., бр. 98 и 107 от 2014 г., бр. 81 от 2015 г., бр. 76 и 101 от 2016 г., бр. 63 и 101 от 2017 г., бр. 20 и 38 от 2018 г., бр. 83 и 94 от 2019 г., бр. 13 и 109 от 2020 г., бр. 21 от 2021 г., бр. 25 и 51 от 2022 г., бр. 80, 84 и 106 от 2023 г., бр. 39 и 79 от 2024 г. и бр. 50, 54, 61, 64 и 115 от 2025 г.) в чл. 63д ал. 2 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-63d/al-2"
+      ],
+      "warnings": []
+    }
+  ]
+}

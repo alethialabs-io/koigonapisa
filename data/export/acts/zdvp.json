@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 1171,
+      "references": 1174,
       "findings": {
         "proven": 0,
         "probable": 3,
@@ -245947,6 +245947,42 @@
       }
     },
     {
+      "id": "zdvp-chl-189-al-6--r2",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 6 от ЗДвП",
+        "slug": "chl-189/al-6"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 189,
+      "end": 238,
+      "live": {
+        "from": "1999-09-01",
+        "to": "2011-02-05"
+      }
+    },
+    {
       "id": "zdvp-dr-par-1-al-2--r1",
       "src": {
         "act": "zdvp",
@@ -266587,33 +266623,19 @@
         "slug": "chl-189/al-8"
       },
       "tgt": {
-        "act": "zdvp",
-        "path": [
-          {
-            "t": "art",
-            "n": 189,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 189, ал. 6 от ЗДвП",
-        "slug": "chl-189/al-6"
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
       },
       "kind": "explicit",
-      "quote": "по ал. 6",
-      "start": 209,
-      "end": 217,
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 49,
+      "end": 98,
       "live": {
         "from": "2011-02-05",
         "to": "2015-03-17"
-      },
-      "intended": 1540
+      }
     },
     {
       "id": "zdvp-chl-189-al-8--r2",
@@ -266660,13 +266682,99 @@
       "start": 209,
       "end": 217,
       "live": {
+        "from": "2011-02-05",
+        "to": "2015-03-17"
+      },
+      "intended": 1540
+    },
+    {
+      "id": "zdvp-chl-189-al-8--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 8 от ЗДвП",
+        "slug": "chl-189/al-8"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 49,
+      "end": 98,
+      "live": {
+        "from": "2015-03-17",
+        "to": "2025-09-07"
+      }
+    },
+    {
+      "id": "zdvp-chl-189-al-8--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 8 от ЗДвП",
+        "slug": "chl-189/al-8"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 6 от ЗДвП",
+        "slug": "chl-189/al-6"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 6",
+      "start": 209,
+      "end": 217,
+      "live": {
         "from": "2015-03-17",
         "to": "2025-09-07"
       },
       "intended": 1540
     },
     {
-      "id": "zdvp-chl-189-al-8--r3",
+      "id": "zdvp-chl-189-al-8--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -266710,7 +266818,42 @@
       "intended": 87
     },
     {
-      "id": "zdvp-chl-189-al-8--r4",
+      "id": "zdvp-chl-189-al-8--r6",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 8 от ЗДвП",
+        "slug": "chl-189/al-8"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 49,
+      "end": 98,
+      "live": {
+        "from": "2025-09-07"
+      }
+    },
+    {
+      "id": "zdvp-chl-189-al-8--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -277640,6 +277783,41 @@
       "quote": "този закон",
       "start": 17,
       "end": 27,
+      "live": {
+        "from": "2011-02-05"
+      }
+    },
+    {
+      "id": "zdvp-chl-189-al-14--r2",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 14 от ЗДвП",
+        "slug": "chl-189/al-14"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 189,
+      "end": 238,
       "live": {
         "from": "2011-02-05"
       }
@@ -300850,6 +301028,41 @@
         "slug": "chl-189zh/al-5"
       },
       "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 49,
+      "end": 98,
+      "live": {
+        "from": "2019-01-01"
+      }
+    },
+    {
+      "id": "zdvp-chl-189zh-al-5--r2",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189ж, ал. 5 от ЗДвП",
+        "slug": "chl-189zh/al-5"
+      },
+      "tgt": {
         "act": "zdvp",
         "path": [
           {
@@ -304317,7 +304530,7 @@
         "slug": "chl-189z"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zann",
         "path": [
           {
             "t": "art",
@@ -304326,7 +304539,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 28 от Закона за административните нарушения и наказания",
+        "label": "чл. 28 от ЗАНН",
         "slug": "chl-28"
       },
       "kind": "explicit",
@@ -304354,7 +304567,7 @@
         "slug": "chl-189z"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zann",
         "path": [
           {
             "t": "art",
@@ -304363,7 +304576,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 58г от Закона за административните нарушения и наказания",
+        "label": "чл. 58г от ЗАНН",
         "slug": "chl-58g"
       },
       "kind": "explicit",
@@ -304391,7 +304604,7 @@
         "slug": "chl-189z"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zann",
         "path": [
           {
             "t": "art",
@@ -304400,7 +304613,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 58г от Закона за административните нарушения и наказания",
+        "label": "чл. 58г от ЗАНН",
         "slug": "chl-58g"
       },
       "kind": "explicit",
@@ -307607,7 +307820,7 @@
         "slug": "chl-186a/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zann",
         "path": [
           {
             "t": "art",
@@ -307622,7 +307835,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 57, ал. 1 от Закона за административните нарушения и наказания",
+        "label": "чл. 57, ал. 1 от ЗАНН",
         "slug": "chl-57/al-1"
       },
       "kind": "explicit",
@@ -323108,13 +323321,13 @@
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_183_al_1_t_5__r1",
         "statement": "check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 11) = .defect .absent\nfirstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 7)",
-        "source": "/-- чл. 183, ал. 1, т. 5 от ЗДвП → чл. 80, т. 1 от ЗДвП -/\ndef r_zdvp_chl_183_al_1_t_5__r1 : Reference :=\n  ⟨⟨5, [.art 183 0 0, .para 1 0 0, .item 5 0 0]⟩, ⟨5, [.art 80 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2012 8 7), none⟩, some 1562⟩\ntheorem f_zdvp_chl_183_al_1_t_5__r1 : check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (5000040960, g5000040960)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 98) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_183_al_1_t_5__r1_blame : firstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000040960, g5000040960)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 98) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 183, ал. 1, т. 5 от ЗДвП → чл. 80, т. 1 от ЗДвП -/\ndef r_zdvp_chl_183_al_1_t_5__r1 : Reference :=\n  ⟨⟨6, [.art 183 0 0, .para 1 0 0, .item 5 0 0]⟩, ⟨6, [.art 80 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2012 8 7), none⟩, some 1562⟩\ntheorem f_zdvp_chl_183_al_1_t_5__r1 : check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 11) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (6000040960, g6000040960)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 22) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_183_al_1_t_5__r1_blame : firstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000040960, g6000040960)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 22) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323200,13 +323413,13 @@
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_189e_al_13__r4",
         "statement": "check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 11) = .defect .voided\nfirstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1)",
-        "source": "/-- чл. 189е, ал. 13 от ЗДвП → чл. 189, ал. 13 от ЗДвП -/\ndef r_zdvp_chl_189e_al_13__r4 : Reference :=\n  ⟨⟨5, [.art 189 6 0, .para 13 0 0]⟩, ⟨5, [.art 189 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2019 1 1), none⟩, some 1286⟩\ntheorem f_zdvp_chl_189e_al_13__r4 : check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (5000096768, g5000096768)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_189e_al_13__r4_blame : firstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000096768, g5000096768)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 70) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 189е, ал. 13 от ЗДвП → чл. 189, ал. 13 от ЗДвП -/\ndef r_zdvp_chl_189e_al_13__r4 : Reference :=\n  ⟨⟨6, [.art 189 6 0, .para 13 0 0]⟩, ⟨6, [.art 189 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2019 1 1), none⟩, some 1286⟩\ntheorem f_zdvp_chl_189e_al_13__r4 : check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (6000096768, g6000096768)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 94) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_189e_al_13__r4_blame : firstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000096768, g6000096768)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 94) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323304,13 +323517,13 @@
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_171_t_1_b_z__r5",
         "statement": "check corpus r_zdvp_chl_171_t_1_b_z__r5 (ymd 2026 12 11) = .defect .voided\nfirstBreak corpus r_zdvp_chl_171_t_1_b_z__r5 = some (ymd 2025 9 7)",
-        "source": "/-- чл. 171, т. 1, б. „з“ от ЗДвП → чл. 171, т. 1, б. „д“ от ЗДвП -/\ndef r_zdvp_chl_171_t_1_b_z__r5 : Reference :=\n  ⟨⟨5, [.art 171 0 0, .item 1 0 0, .letter 8]⟩, ⟨5, [.art 171 0 0, .item 1 0 0, .letter 5]⟩, .explicit, ⟨(ymd 2025 9 7), none⟩, some 1257⟩\ntheorem f_zdvp_chl_171_t_1_b_z__r5 : check corpus r_zdvp_chl_171_t_1_b_z__r5 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (5000087552, g5000087552)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 37) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_171_t_1_b_z__r5_blame : firstBreak corpus r_zdvp_chl_171_t_1_b_z__r5 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000087552, g5000087552)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 37) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 171, т. 1, б. „з“ от ЗДвП → чл. 171, т. 1, б. „д“ от ЗДвП -/\ndef r_zdvp_chl_171_t_1_b_z__r5 : Reference :=\n  ⟨⟨6, [.art 171 0 0, .item 1 0 0, .letter 8]⟩, ⟨6, [.art 171 0 0, .item 1 0 0, .letter 5]⟩, .explicit, ⟨(ymd 2025 9 7), none⟩, some 1257⟩\ntheorem f_zdvp_chl_171_t_1_b_z__r5 : check corpus r_zdvp_chl_171_t_1_b_z__r5 (ymd 2026 12 11) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (6000087552, g6000087552)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 61) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_zdvp_chl_171_t_1_b_z__r5_blame : firstBreak corpus r_zdvp_chl_171_t_1_b_z__r5 = some (ymd 2025 9 7) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000087552, g6000087552)) (List.mem_flatten.mpr ⟨p_23, List.mem_of_getElem? (i := 23) rfl, List.mem_of_getElem? (i := 61) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

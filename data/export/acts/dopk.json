@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.8,
-      "references": 2143,
+      "references": 2144,
       "findings": {
         "proven": 0,
         "probable": 5,
@@ -284455,6 +284455,42 @@
         "slug": "chl-279/al-3"
       },
       "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 124,
+      "end": 173,
+      "live": {
+        "from": "2021-05-01",
+        "to": "2023-01-01"
+      }
+    },
+    {
+      "id": "dopk-chl-279-al-3--r2",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 279,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 279, ал. 3 от ДОПК",
+        "slug": "chl-279/al-3"
+      },
+      "tgt": {
         "act": "dopk",
         "path": [
           {
@@ -284477,7 +284513,7 @@
       "intended": 4041
     },
     {
-      "id": "dopk-chl-279-al-3--r2",
+      "id": "dopk-chl-279-al-3--r3",
       "src": {
         "act": "dopk",
         "path": [
@@ -284520,7 +284556,7 @@
       "intended": 4042
     },
     {
-      "id": "dopk-chl-279-al-3--r3",
+      "id": "dopk-chl-279-al-3--r4",
       "src": {
         "act": "dopk",
         "path": [
@@ -284633,7 +284669,7 @@
         "slug": "chl-280/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zann",
         "path": [
           {
             "t": "art",
@@ -284642,7 +284678,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 20 от Закона за административните нарушения и наказания",
+        "label": "чл. 20 от ЗАНН",
         "slug": "chl-20"
       },
       "kind": "explicit",
@@ -302767,6 +302803,41 @@
       "quote": "този кодекс",
       "start": 213,
       "end": 224,
+      "live": {
+        "from": "2023-01-01"
+      }
+    },
+    {
+      "id": "dopk-chl-279-al-6--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 279,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 279, ал. 6 от ДОПК",
+        "slug": "chl-279/al-6"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 124,
+      "end": 173,
       "live": {
         "from": "2023-01-01"
       }
@@ -323634,7 +323705,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323738,7 +323809,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323819,7 +323890,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323900,7 +323971,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -323987,7 +324058,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

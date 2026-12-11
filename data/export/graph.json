@@ -10555,6 +10555,18 @@
       "inDegree": 1
     },
     {
+      "id": "dopk/chl-280/al-3",
+      "act": "dopk",
+      "label": "чл. 280, ал. 3 от ДОПК",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-20",
+      "act": "zann",
+      "label": "чл. 20 от ЗАНН",
+      "inDegree": 7
+    },
+    {
       "id": "dopk/dr/par-1/t-3/b-e",
       "act": "dopk",
       "label": "§ 1, т. 3, б. „е“ от ДР на ДОПК",
@@ -15034,7 +15046,7 @@
       "id": "gpk/chl-418",
       "act": "gpk",
       "label": "чл. 418 от ГПК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "gpk/chl-418/al-1",
@@ -21241,6 +21253,18 @@
       "inDegree": 2
     },
     {
+      "id": "ppzop/chl-141/al-1",
+      "act": "ppzop",
+      "label": "чл. 141, ал. 1 от ППЗОП",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-32",
+      "act": "zann",
+      "label": "чл. 32 от ЗАНН",
+      "inDegree": 3
+    },
+    {
       "id": "ppzop/pzr/par-1",
       "act": "ppzop",
       "label": "§ 1 от ПЗР на ППЗОП",
@@ -22324,6 +22348,1692 @@
       "id": "ppzop/chl-134a",
       "act": "ppzop",
       "label": "чл. 134а от ППЗОП",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-13/al-2",
+      "act": "zann",
+      "label": "чл. 13, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-13/al-1",
+      "act": "zann",
+      "label": "чл. 13, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-20/al-1",
+      "act": "zann",
+      "label": "чл. 20, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-13",
+      "act": "zann",
+      "label": "чл. 13 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-20/al-4",
+      "act": "zann",
+      "label": "чл. 20, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-20/al-3",
+      "act": "zann",
+      "label": "чл. 20, ал. 3 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-27/al-4",
+      "act": "zann",
+      "label": "чл. 27, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-15/al-2",
+      "act": "zann",
+      "label": "чл. 15, ал. 2 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-28/al-1",
+      "act": "zann",
+      "label": "чл. 28, ал. 1 от ЗАНН",
+      "inDegree": 4
+    },
+    {
+      "id": "zann/chl-20/al-2",
+      "act": "zann",
+      "label": "чл. 20, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-21",
+      "act": "zann",
+      "label": "чл. 21 от ЗАНН",
+      "inDegree": 7
+    },
+    {
+      "id": "zann/chl-28/al-2",
+      "act": "zann",
+      "label": "чл. 28, ал. 2 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-28/al-3",
+      "act": "zann",
+      "label": "чл. 28, ал. 3 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-58",
+      "act": "zann",
+      "label": "чл. 58 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-28/al-5",
+      "act": "zann",
+      "label": "чл. 28, ал. 5 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-28/al-4",
+      "act": "zann",
+      "label": "чл. 28, ал. 4 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-28/al-6",
+      "act": "zann",
+      "label": "чл. 28, ал. 6 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-28/al-7",
+      "act": "zann",
+      "label": "чл. 28, ал. 7 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-29",
+      "act": "zann",
+      "label": "чл. 29 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-28",
+      "act": "zann",
+      "label": "чл. 28 от ЗАНН",
+      "inDegree": 5
+    },
+    {
+      "id": "zann/chl-30",
+      "act": "zann",
+      "label": "чл. 30 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-2/al-1",
+      "act": "zann",
+      "label": "чл. 2, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-2/al-2",
+      "act": "zann",
+      "label": "чл. 2, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-31",
+      "act": "zann",
+      "label": "чл. 31 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-32/al-2",
+      "act": "zann",
+      "label": "чл. 32, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-32/al-1",
+      "act": "zann",
+      "label": "чл. 32, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-32/al-3",
+      "act": "zann",
+      "label": "чл. 32, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-33/al-2",
+      "act": "zann",
+      "label": "чл. 33, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-41",
+      "act": "zann",
+      "label": "чл. 41 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-34/al-2",
+      "act": "zann",
+      "label": "чл. 34, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-34/al-1",
+      "act": "zann",
+      "label": "чл. 34, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-37/al-4",
+      "act": "zann",
+      "label": "чл. 37, ал. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-37/al-3",
+      "act": "zann",
+      "label": "чл. 37, ал. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-37/al-4/t-1",
+      "act": "zann",
+      "label": "чл. 37, ал. 4, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-37/al-1",
+      "act": "zann",
+      "label": "чл. 37, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-37/al-2",
+      "act": "zann",
+      "label": "чл. 37, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-37/al-4/t-2",
+      "act": "zann",
+      "label": "чл. 37, ал. 4, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-39/al-4",
+      "act": "zann",
+      "label": "чл. 39, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-39/al-2",
+      "act": "zann",
+      "label": "чл. 39, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-40/al-5",
+      "act": "zann",
+      "label": "чл. 40, ал. 5 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-40/al-4",
+      "act": "zann",
+      "label": "чл. 40, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-43/al-9",
+      "act": "zann",
+      "label": "чл. 43, ал. 9 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-47/al-2",
+      "act": "zann",
+      "label": "чл. 47, ал. 2 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-47/al-1/b-a",
+      "act": "zann",
+      "label": "чл. 47, ал. 1, б. „а“ от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-47a",
+      "act": "zann",
+      "label": "чл. 47а от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-48/al-3",
+      "act": "zann",
+      "label": "чл. 48, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-48/al-2",
+      "act": "zann",
+      "label": "чл. 48, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-51/al-4",
+      "act": "zann",
+      "label": "чл. 51, ал. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-51/al-2",
+      "act": "zann",
+      "label": "чл. 51, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-51/al-4/t-1",
+      "act": "zann",
+      "label": "чл. 51, ал. 4, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-51/al-4/t-2",
+      "act": "zann",
+      "label": "чл. 51, ал. 4, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-47/al-1/b-b",
+      "act": "zann",
+      "label": "чл. 47, ал. 1, б. „б“ от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-51/al-4/t-3",
+      "act": "zann",
+      "label": "чл. 51, ал. 4, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-52/al-1",
+      "act": "zann",
+      "label": "чл. 52, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-44/al-4",
+      "act": "zann",
+      "label": "чл. 44, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-53/al-1",
+      "act": "zann",
+      "label": "чл. 53, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-54/al-1/t-4",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 4 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-34/al-1/b-a",
+      "act": "zann",
+      "label": "чл. 34, ал. 1, б. „а“ от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-34/al-1/b-b",
+      "act": "zann",
+      "label": "чл. 34, ал. 1, б. „б“ от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-34/al-1/b-v",
+      "act": "zann",
+      "label": "чл. 34, ал. 1, б. „в“ от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-1/t-5",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 5 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-54/al-1/t-6",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 6 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-34/al-3",
+      "act": "zann",
+      "label": "чл. 34, ал. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-1/t-8",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 8 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-54/al-1/t-9",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 9 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-54/al-2",
+      "act": "zann",
+      "label": "чл. 54, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-1",
+      "act": "zann",
+      "label": "чл. 54, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-54/al-3",
+      "act": "zann",
+      "label": "чл. 54, ал. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-46/al-4",
+      "act": "zann",
+      "label": "чл. 46, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-6",
+      "act": "zann",
+      "label": "чл. 54, ал. 6 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-54/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-54/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-54/al-1/t-7",
+      "act": "zann",
+      "label": "чл. 54, ал. 1, т. 7 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-54/al-6/t-3",
+      "act": "zann",
+      "label": "чл. 54, ал. 6, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-54/al-6/t-1",
+      "act": "zann",
+      "label": "чл. 54, ал. 6, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-7",
+      "act": "zann",
+      "label": "чл. 54, ал. 7 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-8",
+      "act": "zann",
+      "label": "чл. 54, ал. 8 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-52",
+      "act": "zann",
+      "label": "чл. 52 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-9",
+      "act": "zann",
+      "label": "чл. 54, ал. 9 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-54/al-4",
+      "act": "zann",
+      "label": "чл. 54, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-54/al-5",
+      "act": "zann",
+      "label": "чл. 54, ал. 5 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-57/al-3",
+      "act": "zann",
+      "label": "чл. 57, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-79b",
+      "act": "zann",
+      "label": "чл. 79б от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58/al-1a",
+      "act": "zann",
+      "label": "чл. 58, ал. 1а от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-57/al-1",
+      "act": "zann",
+      "label": "чл. 57, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58a",
+      "act": "zann",
+      "label": "чл. 58а от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-58v/al-2",
+      "act": "zann",
+      "label": "чл. 58в, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-58v/al-1",
+      "act": "zann",
+      "label": "чл. 58в, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-1",
+      "act": "zann",
+      "label": "чл. 58г, ал. 1 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-58g/al-2",
+      "act": "zann",
+      "label": "чл. 58г, ал. 2 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-58g/al-2/t-2",
+      "act": "zann",
+      "label": "чл. 58г, ал. 2, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-58g/al-2/t-1",
+      "act": "zann",
+      "label": "чл. 58г, ал. 2, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-2/t-3",
+      "act": "zann",
+      "label": "чл. 58г, ал. 2, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-36/al-2",
+      "act": "zann",
+      "label": "чл. 36, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-7",
+      "act": "zann",
+      "label": "чл. 58г, ал. 7 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-6",
+      "act": "zann",
+      "label": "чл. 58г, ал. 6 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-58g/al-3",
+      "act": "zann",
+      "label": "чл. 58г, ал. 3 от ЗАНН",
+      "inDegree": 4
+    },
+    {
+      "id": "zann/chl-58g/al-8",
+      "act": "zann",
+      "label": "чл. 58г, ал. 8 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-27/al-1",
+      "act": "zann",
+      "label": "чл. 27, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-27/al-2",
+      "act": "zann",
+      "label": "чл. 27, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-27/al-3",
+      "act": "zann",
+      "label": "чл. 27, ал. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-9",
+      "act": "zann",
+      "label": "чл. 58г, ал. 9 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-63",
+      "act": "zann",
+      "label": "чл. 63 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-12",
+      "act": "zann",
+      "label": "чл. 58г, ал. 12 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-45",
+      "act": "zann",
+      "label": "чл. 45 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-13",
+      "act": "zann",
+      "label": "чл. 58г, ал. 13 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-10",
+      "act": "zann",
+      "label": "чл. 58г, ал. 10 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-58g/al-14",
+      "act": "zann",
+      "label": "чл. 58г, ал. 14 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-15",
+      "act": "zann",
+      "label": "чл. 58г, ал. 15 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-16",
+      "act": "zann",
+      "label": "чл. 58г, ал. 16 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58g/al-4",
+      "act": "zann",
+      "label": "чл. 58г, ал. 4 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-5",
+      "act": "zann",
+      "label": "чл. 58г, ал. 5 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-11",
+      "act": "zann",
+      "label": "чл. 58г, ал. 11 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-58g/al-17",
+      "act": "zann",
+      "label": "чл. 58г, ал. 17 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-58d/t-2",
+      "act": "zann",
+      "label": "чл. 58д, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-59/al-1",
+      "act": "zann",
+      "label": "чл. 59, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-58d",
+      "act": "zann",
+      "label": "чл. 58д от ЗАНН",
+      "inDegree": 13
+    },
+    {
+      "id": "zann/chl-59/al-2",
+      "act": "zann",
+      "label": "чл. 59, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-60/al-1",
+      "act": "zann",
+      "label": "чл. 60, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-61/al-1",
+      "act": "zann",
+      "label": "чл. 61, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-55/al-2",
+      "act": "zann",
+      "label": "чл. 55, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-58d/t-4",
+      "act": "zann",
+      "label": "чл. 58д, т. 4 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-61/al-3",
+      "act": "zann",
+      "label": "чл. 61, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-2/t-1",
+      "act": "zann",
+      "label": "чл. 63, ал. 2, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-2/t-3",
+      "act": "zann",
+      "label": "чл. 63, ал. 2, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-2/t-4",
+      "act": "zann",
+      "label": "чл. 63, ал. 2, т. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-2/t-5",
+      "act": "zann",
+      "label": "чл. 63, ал. 2, т. 5 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-3",
+      "act": "zann",
+      "label": "чл. 63, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-6",
+      "act": "zann",
+      "label": "чл. 63, ал. 6 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-7",
+      "act": "zann",
+      "label": "чл. 63, ал. 7 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-7/t-3",
+      "act": "zann",
+      "label": "чл. 63, ал. 7, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-7/t-5",
+      "act": "zann",
+      "label": "чл. 63, ал. 7, т. 5 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63/al-9",
+      "act": "zann",
+      "label": "чл. 63, ал. 9 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63b/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 63б, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-79b/al-3",
+      "act": "zann",
+      "label": "чл. 79б, ал. 3 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-63b/al-2",
+      "act": "zann",
+      "label": "чл. 63б, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 63б, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-63b/al-3",
+      "act": "zann",
+      "label": "чл. 63б, ал. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-4",
+      "act": "zann",
+      "label": "чл. 63б, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-5",
+      "act": "zann",
+      "label": "чл. 63б, ал. 5 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-5/t-1/b-b",
+      "act": "zann",
+      "label": "чл. 63б, ал. 5, т. 1, б. „б“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63b/al-5/t-1/b-g",
+      "act": "zann",
+      "label": "чл. 63б, ал. 5, т. 1, б. „г“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63b/al-6",
+      "act": "zann",
+      "label": "чл. 63б, ал. 6 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-6/t-1/b-b",
+      "act": "zann",
+      "label": "чл. 63б, ал. 6, т. 1, б. „б“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63b/al-7",
+      "act": "zann",
+      "label": "чл. 63б, ал. 7 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-5/t-1/b-d",
+      "act": "zann",
+      "label": "чл. 63б, ал. 5, т. 1, б. „д“ от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-6/t-1/b-v",
+      "act": "zann",
+      "label": "чл. 63б, ал. 6, т. 1, б. „в“ от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b/al-8",
+      "act": "zann",
+      "label": "чл. 63б, ал. 8 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63b/al-1",
+      "act": "zann",
+      "label": "чл. 63б, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63d/al-4",
+      "act": "zann",
+      "label": "чл. 63д, ал. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63d/al-5",
+      "act": "zann",
+      "label": "чл. 63д, ал. 5 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-63d/al-3",
+      "act": "zann",
+      "label": "чл. 63д, ал. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-1/t-4",
+      "act": "zann",
+      "label": "чл. 70, ал. 1, т. 4 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-2/t-1",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-1",
+      "act": "zann",
+      "label": "чл. 70, ал. 1 от ЗАНН",
+      "inDegree": 7
+    },
+    {
+      "id": "zann/chl-70/al-2/t-7",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 7 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-2/t-8",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 8 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 70, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 70, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 70, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-3",
+      "act": "zann",
+      "label": "чл. 70, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-70/al-2",
+      "act": "zann",
+      "label": "чл. 70, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-71/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 71, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-70/al-2/t-2",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-2/t-4",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 4 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-71/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 71, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-70/al-2/t-3",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-70/al-2/t-6",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 6 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-71/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 71, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-71/al-2",
+      "act": "zann",
+      "label": "чл. 71, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-72/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 72, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-70/al-2/t-5",
+      "act": "zann",
+      "label": "чл. 70, ал. 2, т. 5 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-72/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 72, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-72/al-2",
+      "act": "zann",
+      "label": "чл. 72, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-72/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 72, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-72/al-3",
+      "act": "zann",
+      "label": "чл. 72, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-73/al-1",
+      "act": "zann",
+      "label": "чл. 73, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-78",
+      "act": "zann",
+      "label": "чл. 78 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-79b/al-2",
+      "act": "zann",
+      "label": "чл. 79б, ал. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-79b/al-1",
+      "act": "zann",
+      "label": "чл. 79б, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-63g",
+      "act": "zann",
+      "label": "чл. 63г от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-63b",
+      "act": "zann",
+      "label": "чл. 63б от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-79b/al-4",
+      "act": "zann",
+      "label": "чл. 79б, ал. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-82/al-3",
+      "act": "zann",
+      "label": "чл. 82, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-82/al-1",
+      "act": "zann",
+      "label": "чл. 82, ал. 1 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-82/al-4",
+      "act": "zann",
+      "label": "чл. 82, ал. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-2",
+      "act": "zann",
+      "label": "чл. 83а, ал. 2 от ЗАНН",
+      "inDegree": 22
+    },
+    {
+      "id": "zann/chl-83a/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 83а, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 6
+    },
+    {
+      "id": "zann/chl-83a/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 83а, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 6
+    },
+    {
+      "id": "zann/chl-83a/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 83а, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 6
+    },
+    {
+      "id": "zann/chl-83a/al-1/t-4",
+      "act": "zann",
+      "label": "чл. 83а, ал. 1, т. 4 от ЗАНН",
+      "inDegree": 5
+    },
+    {
+      "id": "zann/chl-83a/al-1",
+      "act": "zann",
+      "label": "чл. 83а, ал. 1 от ЗАНН",
+      "inDegree": 27
+    },
+    {
+      "id": "zann/chl-83a/al-3",
+      "act": "zann",
+      "label": "чл. 83а, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-4",
+      "act": "zann",
+      "label": "чл. 83а, ал. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-6",
+      "act": "zann",
+      "label": "чл. 83а, ал. 6 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-5/t-1",
+      "act": "zann",
+      "label": "чл. 83а, ал. 5, т. 1 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-83a/al-5/t-2",
+      "act": "zann",
+      "label": "чл. 83а, ал. 5, т. 2 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-83a/al-5/t-3",
+      "act": "zann",
+      "label": "чл. 83а, ал. 5, т. 3 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-83a/al-5/t-4",
+      "act": "zann",
+      "label": "чл. 83а, ал. 5, т. 4 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-83a/al-7",
+      "act": "zann",
+      "label": "чл. 83а, ал. 7 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-5",
+      "act": "zann",
+      "label": "чл. 83а, ал. 5 от ЗАНН",
+      "inDegree": 7
+    },
+    {
+      "id": "zann/chl-83a/al-8",
+      "act": "zann",
+      "label": "чл. 83а, ал. 8 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-8/t-1",
+      "act": "zann",
+      "label": "чл. 83а, ал. 8, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83a/al-8/t-2",
+      "act": "zann",
+      "label": "чл. 83а, ал. 8, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-9",
+      "act": "zann",
+      "label": "чл. 83а, ал. 9 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-10",
+      "act": "zann",
+      "label": "чл. 83а, ал. 10 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-11",
+      "act": "zann",
+      "label": "чл. 83а, ал. 11 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-12",
+      "act": "zann",
+      "label": "чл. 83а, ал. 12 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83b",
+      "act": "zann",
+      "label": "чл. 83б от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-83a/al-13",
+      "act": "zann",
+      "label": "чл. 83а, ал. 13 от ЗАНН",
+      "inDegree": 5
+    },
+    {
+      "id": "zann/chl-83a/al-14",
+      "act": "zann",
+      "label": "чл. 83а, ал. 14 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-15",
+      "act": "zann",
+      "label": "чл. 83а, ал. 15 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-1",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a",
+      "act": "zann",
+      "label": "чл. 83а от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-83b/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-1/t-4",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1, т. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-1/t-5",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1, т. 5 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-1/t-6",
+      "act": "zann",
+      "label": "чл. 83б, ал. 1, т. 6 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "gpk/chl-124/al-5",
+      "act": "gpk",
+      "label": "чл. 124, ал. 5 от ГПК",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83b/al-2",
+      "act": "zann",
+      "label": "чл. 83б, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-3",
+      "act": "zann",
+      "label": "чл. 83б, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-4/t-3/b-a",
+      "act": "zann",
+      "label": "чл. 83б, ал. 4, т. 3, б. „а“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-4/t-3/b-b",
+      "act": "zann",
+      "label": "чл. 83б, ал. 4, т. 3, б. „б“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-4/t-5",
+      "act": "zann",
+      "label": "чл. 83б, ал. 4, т. 5 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83b/al-4/t-1",
+      "act": "zann",
+      "label": "чл. 83б, ал. 4, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83b/al-4/t-2",
+      "act": "zann",
+      "label": "чл. 83б, ал. 4, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83b/al-4/t-3",
+      "act": "zann",
+      "label": "чл. 83б, ал. 4, т. 3 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83v/al-2",
+      "act": "zann",
+      "label": "чл. 83в, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83v/al-3",
+      "act": "zann",
+      "label": "чл. 83в, ал. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83v/al-1",
+      "act": "zann",
+      "label": "чл. 83в, ал. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-2",
+      "act": "zann",
+      "label": "чл. 83г, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-1/t-1",
+      "act": "zann",
+      "label": "чл. 83г, ал. 1, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-1/t-2",
+      "act": "zann",
+      "label": "чл. 83г, ал. 1, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-5/t-1/b-a",
+      "act": "zann",
+      "label": "чл. 83г, ал. 5, т. 1, б. „а“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-5/t-1/b-b",
+      "act": "zann",
+      "label": "чл. 83г, ал. 5, т. 1, б. „б“ от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-5/t-2",
+      "act": "zann",
+      "label": "чл. 83г, ал. 5, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-9",
+      "act": "zann",
+      "label": "чл. 83г, ал. 9 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-6/t-2",
+      "act": "zann",
+      "label": "чл. 83г, ал. 6, т. 2 от ЗАНН",
+      "inDegree": 3
+    },
+    {
+      "id": "zann/chl-83g/al-6/t-1",
+      "act": "zann",
+      "label": "чл. 83г, ал. 6, т. 1 от ЗАНН",
+      "inDegree": 4
+    },
+    {
+      "id": "zann/chl-83g/al-6/t-3",
+      "act": "zann",
+      "label": "чл. 83г, ал. 6, т. 3 от ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/chl-83g/al-6/t-4",
+      "act": "zann",
+      "label": "чл. 83г, ал. 6, т. 4 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-7/t-1",
+      "act": "zann",
+      "label": "чл. 83г, ал. 7, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-5/t-1",
+      "act": "zann",
+      "label": "чл. 83г, ал. 5, т. 1 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-11",
+      "act": "zann",
+      "label": "чл. 83г, ал. 11 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-12/t-1",
+      "act": "zann",
+      "label": "чл. 83г, ал. 12, т. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-12/t-2",
+      "act": "zann",
+      "label": "чл. 83г, ал. 12, т. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-14",
+      "act": "zann",
+      "label": "чл. 83г, ал. 14 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-13",
+      "act": "zann",
+      "label": "чл. 83г, ал. 13 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-16",
+      "act": "zann",
+      "label": "чл. 83г, ал. 16 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-18",
+      "act": "zann",
+      "label": "чл. 83г, ал. 18 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-17/t-2",
+      "act": "zann",
+      "label": "чл. 83г, ал. 17, т. 2 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-21",
+      "act": "zann",
+      "label": "чл. 83г, ал. 21 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-19",
+      "act": "zann",
+      "label": "чл. 83г, ал. 19 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-20",
+      "act": "zann",
+      "label": "чл. 83г, ал. 20 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83g/al-25",
+      "act": "zann",
+      "label": "чл. 83г, ал. 25 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-24",
+      "act": "zann",
+      "label": "чл. 83г, ал. 24 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83d/al-1",
+      "act": "zann",
+      "label": "чл. 83д, ал. 1 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83d/al-4/t-6",
+      "act": "zann",
+      "label": "чл. 83д, ал. 4, т. 6 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g/al-17",
+      "act": "zann",
+      "label": "чл. 83г, ал. 17 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83d/al-6",
+      "act": "zann",
+      "label": "чл. 83д, ал. 6 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83d/al-8",
+      "act": "zann",
+      "label": "чл. 83д, ал. 8 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83d/al-9",
+      "act": "zann",
+      "label": "чл. 83д, ал. 9 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83d/al-10",
+      "act": "zann",
+      "label": "чл. 83д, ал. 10 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83a/al-5/t-5",
+      "act": "zann",
+      "label": "чл. 83а, ал. 5, т. 5 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83e/al-1/t-3",
+      "act": "zann",
+      "label": "чл. 83е, ал. 1, т. 3 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83e/al-1/t-7",
+      "act": "zann",
+      "label": "чл. 83е, ал. 1, т. 7 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83d",
+      "act": "zann",
+      "label": "чл. 83д от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83e/al-2",
+      "act": "zann",
+      "label": "чл. 83е, ал. 2 от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83e/al-1/t-6",
+      "act": "zann",
+      "label": "чл. 83е, ал. 1, т. 6 от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83zh",
+      "act": "zann",
+      "label": "чл. 83ж от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-83g",
+      "act": "zann",
+      "label": "чл. 83г от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-83e",
+      "act": "zann",
+      "label": "чл. 83е от ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/chl-85a",
+      "act": "zann",
+      "label": "чл. 85а от ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/dr/par-1/al-1/t-7/b-b",
+      "act": "zann",
+      "label": "§ 1, ал. 1, т. 7, б. „б“ от ДР на ЗАНН",
+      "inDegree": 1
+    },
+    {
+      "id": "zann/dr/par-1/al-1/t-7/b-a",
+      "act": "zann",
+      "label": "§ 1, ал. 1, т. 7, б. „а“ от ДР на ЗАНН",
+      "inDegree": 2
+    },
+    {
+      "id": "zann/dr/par-1/al-1/t-7/b-v",
+      "act": "zann",
+      "label": "§ 1, ал. 1, т. 7, б. „в“ от ДР на ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/dr/par-2",
+      "act": "zann",
+      "label": "§ 2 от ДР на ЗАНН",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/dr/par-7",
+      "act": "zann",
+      "label": "§ 7 от ДР на ЗАНН",
       "inDegree": 0
     },
     {
@@ -25687,6 +27397,18 @@
       "inDegree": 2
     },
     {
+      "id": "zdvp/chl-189z",
+      "act": "zdvp",
+      "label": "чл. 189з от ЗДвП",
+      "inDegree": 0
+    },
+    {
+      "id": "zann/chl-58g",
+      "act": "zann",
+      "label": "чл. 58г от ЗАНН",
+      "inDegree": 1
+    },
+    {
       "id": "zdvp/chl-145a/al-2",
       "act": "zdvp",
       "label": "чл. 145а, ал. 2 от ЗДвП",
@@ -25957,6 +27679,12 @@
       "inDegree": 2
     },
     {
+      "id": "zdvp/chl-186a/al-3",
+      "act": "zdvp",
+      "label": "чл. 186а, ал. 3 от ЗДвП",
+      "inDegree": 1
+    },
+    {
       "id": "zdvp/chl-189/al-4v",
       "act": "zdvp",
       "label": "чл. 189, ал. 4в от ЗДвП",
@@ -25985,12 +27713,6 @@
       "act": "zdvp",
       "label": "чл. 186а, ал. 1, т. 2, б. „а“ от ЗДвП",
       "inDegree": 2
-    },
-    {
-      "id": "zdvp/chl-186a/al-3",
-      "act": "zdvp",
-      "label": "чл. 186а, ал. 3 от ЗДвП",
-      "inDegree": 1
     },
     {
       "id": "zdvp/chl-186a/al-5",
@@ -47752,6 +49474,14 @@
       }
     },
     {
+      "source": "dopk/chl-280/al-3",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2021-05-01"
+      }
+    },
+    {
       "source": "dopk/dr/par-1/t-3/b-a",
       "target": "dopk/chl-123/al-1/t-2",
       "status": "ok",
@@ -63055,6 +64785,14 @@
       }
     },
     {
+      "source": "ppzop/chl-141/al-1",
+      "target": "zann/chl-32",
+      "status": "ok",
+      "live": {
+        "from": "2016-04-15"
+      }
+    },
+    {
       "source": "ppzop/pzr/par-1",
       "target": "zop/chl-229/al-1/t-17",
       "status": "ok",
@@ -64608,6 +66346,2950 @@
       "status": "ok",
       "live": {
         "from": "2024-07-23"
+      }
+    },
+    {
+      "source": "zann/chl-13/al-2",
+      "target": "zann/chl-13/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-20/al-1",
+      "target": "zann/chl-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-20/al-4",
+      "target": "zann/chl-20/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-20/al-4",
+      "target": "zann/chl-20/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-27/al-4",
+      "target": "zann/chl-15/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-1",
+      "target": "zann/chl-20/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-1",
+      "target": "zann/chl-20/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-1",
+      "target": "zann/chl-20/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-1",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-2",
+      "target": "zann/chl-28/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-3",
+      "target": "zann/chl-58",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-5",
+      "target": "zann/chl-28/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-5",
+      "target": "zann/chl-28/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-5",
+      "target": "zann/chl-28/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-5",
+      "target": "zann/chl-28/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-6",
+      "target": "zann/chl-28/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-6",
+      "target": "zann/chl-28/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-6",
+      "target": "zann/chl-28/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-6",
+      "target": "zann/chl-28/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-7",
+      "target": "zann/chl-28/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-7",
+      "target": "zann/chl-28/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-7",
+      "target": "zann/chl-28/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-7",
+      "target": "zann/chl-28/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-7",
+      "target": "zann/chl-28/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-28/al-7",
+      "target": "zann/chl-28/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-29",
+      "target": "zann/chl-28",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-30",
+      "target": "zann/chl-2/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-30",
+      "target": "zann/chl-2/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-30",
+      "target": "zann/chl-31",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-30",
+      "target": "zann/chl-32",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-32/al-2",
+      "target": "zann/chl-32/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-32/al-3",
+      "target": "zann/chl-32/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-32/al-3",
+      "target": "zann/chl-32/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-33/al-2",
+      "target": "zann/chl-41",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-34/al-2",
+      "target": "zann/chl-34/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-37/al-4",
+      "target": "zann/chl-37/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-37/al-4/t-1",
+      "target": "zann/chl-37/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-37/al-4/t-1",
+      "target": "zann/chl-37/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-37/al-4/t-2",
+      "target": "zann/chl-37/al-4/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-39/al-4",
+      "target": "zann/chl-39/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-40/al-5",
+      "target": "zann/chl-40/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-40/al-5",
+      "target": "zann/chl-43/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-41",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-41",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-47/al-2",
+      "target": "zann/chl-47/al-1/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-47a",
+      "target": "zann/chl-13/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-48/al-3",
+      "target": "zann/chl-48/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-51/al-4",
+      "target": "zann/chl-51/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-51/al-4/t-1",
+      "target": "zann/chl-47/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-51/al-4/t-1",
+      "target": "zann/chl-47/al-1/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-51/al-4/t-2",
+      "target": "zann/chl-47/al-1/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-51/al-4/t-3",
+      "target": "zann/chl-47/al-1/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-51/al-4/t-3",
+      "target": "zann/chl-47/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-52/al-1",
+      "target": "zann/chl-44/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-53/al-1",
+      "target": "zann/chl-28",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-4",
+      "target": "zann/chl-34/al-1/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-4",
+      "target": "zann/chl-34/al-1/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-4",
+      "target": "zann/chl-34/al-1/b-v",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-5",
+      "target": "zann/chl-34/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-5",
+      "target": "zann/chl-34/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-6",
+      "target": "zann/chl-34/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-6",
+      "target": "zann/chl-28",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-8",
+      "target": "zann/chl-28",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-1/t-9",
+      "target": "zann/chl-33/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-2",
+      "target": "zann/chl-54/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-3",
+      "target": "zann/chl-46/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6",
+      "target": "zann/chl-54/al-1/t-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-6/t-3",
+      "target": "zann/chl-54/al-6/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-7",
+      "target": "zann/chl-54/al-1/t-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-8",
+      "target": "zann/chl-52",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-54/al-9",
+      "target": "zann/chl-54/al-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-57/al-3",
+      "target": "zann/chl-79b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58/al-1a",
+      "target": "zann/chl-57/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58a",
+      "target": "zann/chl-37/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58v/al-2",
+      "target": "zann/chl-58v/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58v/al-2",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58v/al-2",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-1",
+      "target": "zann/chl-52/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-1",
+      "target": "zann/chl-58g/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-2/t-2",
+      "target": "zann/chl-58g/al-2/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-2/t-3",
+      "target": "zann/chl-36/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-7",
+      "target": "zann/chl-58g/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-7",
+      "target": "zann/chl-58g/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-8",
+      "target": "zann/chl-27/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-8",
+      "target": "zann/chl-27/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-8",
+      "target": "zann/chl-27/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-8",
+      "target": "zann/chl-27/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-9",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-9",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-9",
+      "target": "zann/chl-63",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-12",
+      "target": "zann/chl-45",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-13",
+      "target": "zann/chl-58g/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-14",
+      "target": "zann/chl-58g/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-15",
+      "target": "zann/chl-58g/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-11",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-12",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-14",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-16",
+      "target": "zann/chl-58g/al-15",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-11",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-12",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-14",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-15",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58g/al-17",
+      "target": "zann/chl-58g/al-16",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-58d/t-2",
+      "target": "zann/chl-28",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-59/al-1",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-59/al-2",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-60/al-1",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-61/al-1",
+      "target": "zann/chl-55/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-61/al-1",
+      "target": "zann/chl-58d/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-61/al-3",
+      "target": "zann/chl-58d/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-2/t-1",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-2/t-3",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-2/t-4",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-2/t-5",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-3",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-6",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-7",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-7/t-3",
+      "target": "zann/chl-15/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-7/t-5",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-7/t-5",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-7/t-5",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63/al-9",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-1/t-2",
+      "target": "zann/chl-79b/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-2",
+      "target": "zann/chl-63b/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-3",
+      "target": "zann/chl-63b/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-4",
+      "target": "zann/chl-63b/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-5",
+      "target": "zann/chl-63b/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-5/t-1/b-b",
+      "target": "zann/chl-15/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-5/t-1/b-g",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-5/t-1/b-g",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-6",
+      "target": "zann/chl-63b/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-6/t-1/b-b",
+      "target": "zann/chl-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-6/t-1/b-b",
+      "target": "zann/chl-21",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-7",
+      "target": "zann/chl-63b/al-5/t-1/b-d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-7",
+      "target": "zann/chl-63b/al-6/t-1/b-v",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63b/al-8",
+      "target": "zann/chl-63b/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63d/al-4",
+      "target": "zann/chl-58d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63d/al-5",
+      "target": "zann/chl-63d/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-63d/al-5",
+      "target": "zann/chl-63d/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-1/t-4",
+      "target": "zann/chl-54/al-1/t-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-2/t-1",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-2/t-7",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-2/t-8",
+      "target": "zann/chl-70/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-2/t-8",
+      "target": "zann/chl-70/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-2/t-8",
+      "target": "zann/chl-70/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-2/t-8",
+      "target": "zann/chl-70/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-70/al-3",
+      "target": "zann/chl-70/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-1",
+      "target": "zann/chl-70/al-2/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-1",
+      "target": "zann/chl-70/al-2/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-1",
+      "target": "zann/chl-70/al-2/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-1",
+      "target": "zann/chl-70/al-2/t-8",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-2",
+      "target": "zann/chl-70/al-2/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-2",
+      "target": "zann/chl-70/al-2/t-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-3",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-1/t-3",
+      "target": "zann/chl-70/al-2/t-7",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-71/al-2",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-72/al-1/t-1",
+      "target": "zann/chl-70/al-2/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-72/al-1/t-1",
+      "target": "zann/chl-70/al-2/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-72/al-1/t-2",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-72/al-2",
+      "target": "zann/chl-72/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-72/al-2",
+      "target": "zann/chl-72/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-72/al-3",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-73/al-1",
+      "target": "zann/chl-70/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-78",
+      "target": "gpk/chl-418",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-79b/al-2",
+      "target": "zann/chl-79b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-79b/al-2",
+      "target": "zann/chl-63g",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-79b/al-3",
+      "target": "zann/chl-63b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-79b/al-4",
+      "target": "zann/chl-79b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-79b/al-4",
+      "target": "zann/chl-79b/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-79b/al-4",
+      "target": "zann/chl-79b/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-82/al-3",
+      "target": "zann/chl-82/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-82/al-4",
+      "target": "zann/chl-82/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-2",
+      "target": "zann/chl-83a/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-2",
+      "target": "zann/chl-83a/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-2",
+      "target": "zann/chl-83a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-2",
+      "target": "zann/chl-83a/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-2",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-3",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-4",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-6",
+      "target": "zann/chl-83a/al-5/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-6",
+      "target": "zann/chl-83a/al-5/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-6",
+      "target": "zann/chl-83a/al-5/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-6",
+      "target": "zann/chl-83a/al-5/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-7",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-7",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-7",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-8",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-8",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-8",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-8/t-1",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-8/t-1",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-8/t-2",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-9",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-9",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-9",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-9",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-10",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-11",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-11",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-5/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-5/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-5/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-12",
+      "target": "zann/chl-83a/al-5/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-13",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-14",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-14",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-14",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-14",
+      "target": "zann/chl-83a/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-15",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83a/al-15",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1",
+      "target": "zann/chl-83a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1",
+      "target": "zann/chl-83a/al-8/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-1",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-1",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-2",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-2",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-3",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-3",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-4",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-4",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-5",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-5",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-1/t-6",
+      "target": "gpk/chl-124/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-2",
+      "target": "zann/chl-83a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-2",
+      "target": "zann/chl-83a/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-2",
+      "target": "zann/chl-83a/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-2",
+      "target": "zann/chl-83a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-2",
+      "target": "zann/chl-83a/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-3",
+      "target": "zann/chl-83a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-4/t-3/b-a",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-4/t-3/b-b",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-4/t-5",
+      "target": "zann/chl-83b/al-4/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-4/t-5",
+      "target": "zann/chl-83b/al-4/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83b/al-4/t-5",
+      "target": "zann/chl-83b/al-4/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83v/al-2",
+      "target": "zann/chl-83b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83v/al-3",
+      "target": "zann/chl-83v/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-2",
+      "target": "zann/chl-83g/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-2",
+      "target": "zann/chl-83g/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-5/t-1/b-a",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-5/t-1/b-a",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-5/t-1/b-b",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-5/t-1/b-b",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-5/t-2",
+      "target": "zann/chl-83g/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-6/t-2",
+      "target": "zann/chl-83g/al-6/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-6/t-3",
+      "target": "zann/chl-83g/al-6/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-6/t-3",
+      "target": "zann/chl-83g/al-6/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-6/t-4",
+      "target": "zann/chl-83g/al-6/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-6/t-4",
+      "target": "zann/chl-83g/al-6/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-6/t-4",
+      "target": "zann/chl-83g/al-6/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-7/t-1",
+      "target": "zann/chl-83g/al-5/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-7/t-1",
+      "target": "zann/chl-83g/al-5/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-9",
+      "target": "zann/chl-83g/al-6/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-9",
+      "target": "zann/chl-83g/al-6/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-9",
+      "target": "zann/chl-83g/al-6/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-11",
+      "target": "zann/chl-83a/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-11",
+      "target": "zann/chl-83a/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-11",
+      "target": "zann/chl-83a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-11",
+      "target": "zann/chl-83a/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-12/t-1",
+      "target": "zann/chl-83a/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-12/t-1",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-12/t-2",
+      "target": "zann/chl-83a/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-12/t-2",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-14",
+      "target": "zann/chl-83g/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-16",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-16",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-16",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-16",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-16",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-16",
+      "target": "zann/chl-83a/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-18",
+      "target": "zann/chl-83g/al-17/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-18",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-18",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-18",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-18",
+      "target": "zann/chl-83a/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-21",
+      "target": "zann/chl-83g/al-19",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-21",
+      "target": "zann/chl-83g/al-20",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-21",
+      "target": "zann/chl-83a/al-12",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83g/al-25",
+      "target": "zann/chl-83g/al-24",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-1",
+      "target": "zann/chl-83g/al-14",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-4/t-6",
+      "target": "zann/chl-83g/al-17",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-6",
+      "target": "zann/chl-83a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-6",
+      "target": "zann/chl-83a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-6",
+      "target": "zann/chl-83a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-8",
+      "target": "zann/chl-83a/al-5/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-9",
+      "target": "zann/chl-83a/al-5/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83d/al-10",
+      "target": "zann/chl-83a/al-5/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83e/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83e/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83e/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83e/al-1/t-3",
+      "target": "zann/chl-83a/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83e/al-1/t-7",
+      "target": "zann/chl-83d",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83e/al-2",
+      "target": "zann/chl-83e/al-1/t-6",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83zh",
+      "target": "zann/chl-83b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83zh",
+      "target": "zann/chl-83g",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-83zh",
+      "target": "zann/chl-83e",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/chl-85a",
+      "target": "zann/chl-39/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/dr/par-1/al-1/t-7/b-b",
+      "target": "zann/dr/par-1/al-1/t-7/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/dr/par-1/al-1/t-7/b-v",
+      "target": "zann/dr/par-1/al-1/t-7/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/dr/par-1/al-1/t-7/b-v",
+      "target": "zann/dr/par-1/al-1/t-7/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/dr/par-2",
+      "target": "zann/chl-31",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/dr/par-2",
+      "target": "zann/chl-32",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
+      "source": "zann/dr/par-7",
+      "target": "zann/chl-13",
+      "status": "ok",
+      "live": {
+        "from": "2025-10-31"
       }
     },
     {
@@ -69365,6 +74047,14 @@
       }
     },
     {
+      "source": "zdvp/chl-189z",
+      "target": "zann/chl-58g",
+      "status": "ok",
+      "live": {
+        "from": "2025-05-13"
+      }
+    },
+    {
       "source": "zdvp/chl-145a/al-2",
       "target": "zdvp/chl-145a/al-1",
       "status": "ok",
@@ -69727,6 +74417,14 @@
     {
       "source": "zdvp/chl-186a/al-2",
       "target": "zdvp/chl-186a/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-08-01"
+      }
+    },
+    {
+      "source": "zdvp/chl-186a/al-3",
+      "target": "zann/chl-57/al-1",
       "status": "ok",
       "live": {
         "from": "2023-08-01"

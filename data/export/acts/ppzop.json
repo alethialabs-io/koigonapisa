@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.6,
-      "references": 630,
+      "references": 631,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -148381,7 +148381,7 @@
         "slug": "chl-141/al-1"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zann",
         "path": [
           {
             "t": "art",
@@ -148390,7 +148390,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 32 от Закона за административните нарушения и наказания",
+        "label": "чл. 32 от ЗАНН",
         "slug": "chl-32"
       },
       "kind": "explicit",
@@ -148432,6 +148432,41 @@
       "quote": "този правилник",
       "start": 75,
       "end": 89,
+      "live": {
+        "from": "2016-04-15"
+      }
+    },
+    {
+      "id": "ppzop-chl-142-al-3--r1",
+      "src": {
+        "act": "ppzop",
+        "path": [
+          {
+            "t": "art",
+            "n": 142,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 142, ал. 3 от ППЗОП",
+        "slug": "chl-142/al-3"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 125,
+      "end": 174,
       "live": {
         "from": "2016-04-15"
       }
@@ -164629,7 +164664,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -164722,7 +164757,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -164815,7 +164850,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -164908,7 +164943,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

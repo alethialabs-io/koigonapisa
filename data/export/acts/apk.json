@@ -19,7 +19,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.7,
-      "references": 453,
+      "references": 458,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -136175,6 +136175,41 @@
       "intended": 1682
     },
     {
+      "id": "apk-chl-212-al-2--r1",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "art",
+            "n": 212,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 212, ал. 2 от АПК",
+        "slug": "chl-212/al-2"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 44,
+      "end": 93,
+      "live": {
+        "from": "2019-01-01"
+      }
+    },
+    {
       "id": "apk-chl-213-t-3--r1",
       "src": {
         "act": "apk",
@@ -139949,6 +139984,41 @@
         "slug": "chl-287/al-3"
       },
       "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 206,
+      "end": 255,
+      "live": {
+        "from": "2006-07-13"
+      }
+    },
+    {
+      "id": "apk-chl-287-al-3--r3",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "art",
+            "n": 287,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 287, ал. 3 от АПК",
+        "slug": "chl-287/al-3"
+      },
+      "tgt": {
         "act": "apk",
         "path": [],
         "label": "АПК",
@@ -140097,6 +140167,41 @@
     },
     {
       "id": "apk-chl-290-al-3--r2",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "art",
+            "n": 290,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 290, ал. 3 от АПК",
+        "slug": "chl-290/al-3"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 180,
+      "end": 229,
+      "live": {
+        "from": "2006-07-13"
+      }
+    },
+    {
+      "id": "apk-chl-290-al-3--r3",
       "src": {
         "act": "apk",
         "path": [
@@ -140909,6 +141014,42 @@
     },
     {
       "id": "apk-chl-307-al-2--r1",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "art",
+            "n": 307,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 307, ал. 2 от АПК",
+        "slug": "chl-307/al-2"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 119,
+      "end": 168,
+      "live": {
+        "from": "2006-07-13",
+        "to": "2018-11-20"
+      }
+    },
+    {
+      "id": "apk-chl-307-al-2--r2",
       "src": {
         "act": "apk",
         "path": [
@@ -145086,6 +145227,41 @@
       }
     },
     {
+      "id": "apk-chl-307-al-4--r1",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "art",
+            "n": 307,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 307, ал. 4 от АПК",
+        "slug": "chl-307/al-4"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 119,
+      "end": 168,
+      "live": {
+        "from": "2018-11-20"
+      }
+    },
+    {
       "id": "apk-chl-114-al-8--r1",
       "src": {
         "act": "apk",
@@ -146203,6 +146379,41 @@
         "from": "2019-01-01"
       },
       "intended": 1654
+    },
+    {
+      "id": "apk-chl-227a-al-5--r5",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "art",
+            "n": 227,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 227а, ал. 5 от АПК",
+        "slug": "chl-227a/al-5"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [],
+        "label": "ЗАНН",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за административните нарушения и наказания",
+      "start": 67,
+      "end": 116,
+      "live": {
+        "from": "2019-01-01"
+      }
     },
     {
       "id": "apk-chl-240-al-1-t-1--r1",
@@ -151184,7 +151395,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -151283,7 +151494,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T09:57:00+00:00",
+        "checked": "2026-12-11T10:18:04+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -4,6 +4,8 @@
 # Heavy jobs, run here and not on a laptop. Start from the Actions tab, or:
 #   gh workflow run heavy.yml -f ref=<branch> -f job=certify
 #   gh run watch
+# export   — fetch from ДВ (cached), export <acts> (all if empty), certify, push back to <ref>
+#   gh workflow run heavy.yml -f ref=<branch> -f job=export -f acts="npk zdds"
 # certify  — Lean-certify data/export and push the certified export back to <ref>
 # web      — production build, then Lighthouse (mobile) on the main pages; report as an artifact
 # pipeline — the full pipeline suite with the kernel round-trip
@@ -19,13 +21,68 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [certify, web, pipeline, all]
+        options: [export, certify, web, pipeline, all]
+      acts:
+        description: "export: act slugs, space-separated (empty = every act in the registry)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
   group: heavy-${{ inputs.ref }}-${{ inputs.job }}
   cancel-in-progress: false
 jobs:
+  export:
+    if: inputs.job == 'export'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # data/raw is not committed; the manifests are. Refetch what the cache lacks.
+      MURTVI_REFETCH_MISSING: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - name: Restore the raw store (shared with the ДВ watcher)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Export
+        working-directory: pipeline
+        env:
+          ACTS: ${{ inputs.acts }}
+        run: |
+          # shellcheck disable=SC2086
+          uv run murtvi export $ACTS 2>&1 | grep -v "^cached" | tee ../export.log
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "findings|wrote" ../export.log >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Certify the export
+        working-directory: pipeline
+        run: uv run murtvi certify ../data/export --write
+      - name: Save the raw store
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+      - name: Push the export back
+        run: |
+          git add data/export data/manifests
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "export: ${{ inputs.acts || 'all acts' }}, certified on Actions (run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${{ inputs.ref }}"
+          git push origin "HEAD:${{ inputs.ref }}"
+
   certify:
     if: inputs.job == 'certify' || inputs.job == 'all'
     runs-on: ubuntu-latest

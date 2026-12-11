@@ -3,6 +3,7 @@
 
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
+import { isLocaleImage } from "./lib/locale-image";
 import { markdownRewrite } from "./lib/md-route";
 import { routing } from "./i18n/routing";
 
@@ -23,7 +24,7 @@ export default function proxy(request: NextRequest) {
   if (isPassThrough(request.nextUrl.pathname)) return NextResponse.next();
   // Next emits og:image/twitter:image URLs with the internal locale segment (`/bg/nahodka/…/
   // opengraph-image`); serve them as they are instead of redirecting crawlers to the unprefixed path.
-  if (/^\/(bg|en)\/.+\/(opengraph|twitter)-image$/.test(request.nextUrl.pathname)) return NextResponse.next();
+  if (isLocaleImage(request.nextUrl.pathname)) return NextResponse.next();
   return intl(request);
 }
 

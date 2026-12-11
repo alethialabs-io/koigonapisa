@@ -70,6 +70,26 @@ def test_missing_raw_bytes_never_trigger_a_silent_refetch(tmp_path):
         make(tmp_path, handler).get(url)
 
 
+def test_refetch_missing_fetches_what_the_store_lacks(tmp_path):
+    """A CI runner has the committed manifests but no raw store: refetch_missing fetches again."""
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url)
+        return httpx.Response(200, content=b"x")
+
+    url = "https://dv.parliament.bg/DVWeb/materiali.faces?idObj=1"
+    f = make(tmp_path, handler)
+    digest = f.get(url).sha256
+    f.store.path_for(digest).unlink()
+    g = make(tmp_path, handler)
+    g.refetch_missing = True
+    got = g.get(url)
+    assert not got.cached and got.content == b"x" and len(calls) == 2
+    assert g.get(url).cached  # the bytes are back; no third request
+    assert len(calls) == 2
+
+
 def test_http_errors_are_not_recorded(tmp_path):
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(404)
@@ -78,3 +98,11 @@ def test_http_errors_are_not_recorded(tmp_path):
     with pytest.raises(FetchError):
         f.get("https://www.constcourt.bg/bg/act-999999")
     assert not (tmp_path / "manifests" / "constcourt.jsonl").exists()
+
+
+def test_refetch_missing_from_the_environment(tmp_path, monkeypatch):
+    """export builds its own Fetcher: the CI switch must reach every fetcher."""
+    monkeypatch.setenv("MURTVI_REFETCH_MISSING", "1")
+    assert make(tmp_path, lambda r: httpx.Response(200)).refetch_missing
+    monkeypatch.delenv("MURTVI_REFETCH_MISSING")
+    assert not make(tmp_path, lambda r: httpx.Response(200)).refetch_missing

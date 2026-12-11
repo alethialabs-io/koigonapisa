@@ -5,11 +5,19 @@
 # issues amend an act of the corpus. A hit opens (or comments on) one issue labelled
 # "dv-watch", so a missing amendment is never silent. Polite: one RSS request, one
 # table of contents per new issue and at most 8 material pages, once a day.
+#
+# On a hit, the ingest job adds the material to the act's recipe, rebuilds and certifies
+# the act, and opens a pull request with what changed (findings new, healed, changed).
+# A person checks the recipe entry and the evidence before merging (#80).
 name: watch-dv
 on:
   schedule:
     - cron: "17 4 * * *" # 06:17 Sofia time in winter, after the ДВ is published
   workflow_dispatch:
+    inputs:
+      issue:
+        description: "Scan this ДВ issue (idObj) instead of the RSS (to replay or test)"
+        required: false
 permissions:
   contents: read
   issues: write
@@ -19,6 +27,8 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.watch.outputs.code }}
     timeout-minutes: 15
     defaults:
       run:
@@ -32,9 +42,11 @@ jobs:
       - run: uv sync --locked
       - name: watch
         id: watch
+        env:
+          ISSUE: ${{ inputs.issue }}
         run: |
           set +e
-          uv run murtvi watch --out "$RUNNER_TEMP/watch.json" --md "$RUNNER_TEMP/watch.md"
+          uv run murtvi watch --out "$RUNNER_TEMP/watch.json" --md "$RUNNER_TEMP/watch.md" ${ISSUE:+--issue "$ISSUE"}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/watch.md" >> "$GITHUB_STEP_SUMMARY"
@@ -57,3 +69,81 @@ jobs:
           else
             gh issue create --label dv-watch --title "ДВ: amendments missing from the consolidation recipes" --body-file "$RUNNER_TEMP/watch.md"
           fi
+
+  ingest:
+    needs: watch
+    if: needs.watch.outputs.code == '3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      MURTVI_REFETCH_MISSING: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - uses: actions/download-artifact@v4
+        with:
+          name: watch-dv
+          path: ${{ runner.temp }}/watch
+      # The raw store (fetched bytes by sha256) is not in git; keep it between runs so a
+      # rebuild reads ДВ only for what is new.
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Add the hits to the recipes
+        id: apply
+        working-directory: pipeline
+        run: |
+          slugs=$(uv run murtvi watch-apply "$RUNNER_TEMP/watch/watch.json" | tr '\n' ' ')
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "acts: ${slugs:-none (every hit is already in its recipe)}"
+      - name: Rebuild and certify
+        if: steps.apply.outputs.slugs != ''
+        working-directory: pipeline
+        run: |
+          cp -r ../data/export "$RUNNER_TEMP/before"
+          uv run murtvi export ${{ steps.apply.outputs.slugs }}
+          uv run murtvi certify ../data/export --write
+      - uses: actions/cache/save@v4
+        if: always() && steps.apply.outputs.slugs != ''
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+      - name: Open a pull request
+        if: steps.apply.outputs.slugs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="dv/watch-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/registry data/manifests data/export
+          git commit -m "corpus: amendments found by the ДВ watcher (${{ steps.apply.outputs.slugs }})"
+          git push origin "$branch"
+          {
+            echo "The ДВ watcher found amendments to acts of the corpus, added them to the recipes, rebuilt and certified the acts (run ${GITHUB_RUN_ID})."
+            echo
+            echo "**Before merging:** check each new recipe entry against the ДВ (it is marked \"added by the ДВ watcher\"), update the act's \`complete\` evidence, and read every op that was not applied in the run log."
+            echo
+            cat "$RUNNER_TEMP/watch/watch.md"
+            echo
+            echo "## What changed"
+            echo
+            python3 scripts/finding-diff.py "$RUNNER_TEMP/before" data/export ${{ steps.apply.outputs.slugs }}
+          } > "$RUNNER_TEMP/pr.md"
+          url=$(gh pr create --base main --head "$branch" --title "ДВ watcher: ${{ steps.apply.outputs.slugs }}" --body-file "$RUNNER_TEMP/pr.md")
+          open=$(gh issue list --label dv-watch --state open --json number --jq '.[0].number')
+          [ -z "$open" ] || gh issue comment "$open" --body "Rebuilt and certified: $url"

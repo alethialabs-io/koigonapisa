@@ -15,9 +15,9 @@ const nextConfig: NextConfig = {
   // handlers (which read it at request time) ship with it.
   outputFileTracingRoot: path.join(import.meta.dirname, "../../"),
   outputFileTracingIncludes: {
-    "/**/*": ["../../data/export/**/*.json", "../../data/demo/export/**/*.json"],
-    // Geist with Cyrillic for the share cards (lib/og-card.tsx).
-    "/[locale]/nahodka/**/*": ["./assets/og/*.ttf"],
+    // Plus Geist with Cyrillic for the share cards (lib/og-card.tsx). Route keys are globs, so
+    // a key like "/[locale]/…" is a character class and matches nothing: use the catch-all.
+    "/**/*": ["../../data/export/**/*.json", "../../data/demo/export/**/*.json", "./assets/og/*.ttf"],
   },
   transpilePackages: ["@murtvi/schema"],
   async headers() {

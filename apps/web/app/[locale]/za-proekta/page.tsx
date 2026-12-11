@@ -4,8 +4,11 @@
 import { AlethiaLockup } from "@alethialabs/brand/lockup";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CopyButton } from "@/components/copy-button";
 import { Container } from "@/components/marks";
 import { REPO_URL } from "@/lib/format";
+
+const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -38,6 +41,36 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             {t("source")}
           </a>
         </p>
+      </section>
+      <section id="press" className="mc-panel mt-8 max-w-3xl p-8" aria-labelledby="press-h">
+        <h2 id="press-h" className="vx-eyebrow">{t("press")}</h2>
+        <p className="mt-4 text-text-secondary">{t("pressText")}</p>
+        <h3 className="mt-6 text-[14px] font-medium">{t("pressLogos")}</h3>
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
+          {LOGOS.map((l) => (
+            <li key={l}>
+              <a className="mc-link font-mono text-[13px]" href={`/press/koigonapisa-${l}.svg`} download>
+                koigonapisa-{l}.svg
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-6 text-[14px] font-medium">{t("pressCards")}</h3>
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
+          <li>
+            <a className="mc-link" href={`/${locale}/opengraph-image`}>{t("pressCardHome")}</a>
+          </li>
+          <li>
+            <a className="mc-link" href={`/${locale}/akt/gpk/opengraph-image`}>{t("pressCardAct")}</a>
+          </li>
+        </ul>
+        <h3 className="mt-6 text-[14px] font-medium">{t("pressOneLiner")}</h3>
+        {(["oneLinerBg", "oneLinerEn"] as const).map((k) => (
+          <div key={k} className="mt-3 flex items-start justify-between gap-4 border-t border-border-faint pt-3">
+            <p className="text-[14px]" lang={k === "oneLinerBg" ? "bg" : "en"}>{t(k)}</p>
+            <CopyButton text={t(k)} label={t("pressCopy")} done={t("pressCopied")} failed={t("pressCopyFailed")} />
+          </div>
+        ))}
       </section>
     </Container>
   );

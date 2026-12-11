@@ -20,7 +20,7 @@ from typing import Any
 
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources import dv
-from murtvi.sources.discover import names_act
+from murtvi.sources.discover import acronym, names_act
 from murtvi.sources.fetcher import Fetcher
 
 
@@ -156,3 +156,60 @@ def report_markdown(reports: list[IssueReport]) -> str:
             out.append(f"- not read (over budget): {t}")
         out.append("")
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------------------------
+# Applying hits: the watcher's amendments go into the recipes, for review in a pull request
+# ---------------------------------------------------------------------------------------------
+
+
+def _yaml_str(s: str) -> str:
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def apply_hits(
+    recipes_text: str, reports: list[dict[str, Any]], *, today: str
+) -> tuple[str, list[str]]:
+    """Append every hit of ``reports`` (the JSON of :func:`report_json`) to the amendments of
+    its act in ``consolidation.yaml`` (as text, so comments and layout stay). A material
+    already in the recipe, or one without an idMat, is skipped. Returns the new text and
+    the slugs that changed.
+
+    The entry is marked as added by the watcher: a person checks it (and the recipe's
+    ``complete`` evidence) before the pull request is merged."""
+    lines = recipes_text.split("\n")
+    changed: list[str] = []
+    for rep in reports:
+        for h in rep.get("hits") or []:
+            slug, id_mat = h["slug"], h.get("id_mat")
+            start = next((i for i, x in enumerate(lines) if x == f"  {slug}:"), None)
+            if id_mat is None or start is None:
+                continue
+            # One law can amend several acts: look for it in this act's recipe only.
+            stop = next(
+                (i for i in range(start + 1, len(lines)) if re.match(r"^  \S", lines[i])),
+                len(lines),
+            )
+            if any(re.search(rf"\bidMat: {id_mat}\b", x) for x in lines[start:stop]):
+                continue
+            am = next(
+                (i for i in range(start + 1, len(lines)) if lines[i] == "    amendments:"), None
+            )
+            if am is None:
+                continue
+            end = am + 1  # first line after the amendments list
+            while end < len(lines) and (lines[end].startswith("      ") or not lines[end].strip()):
+                end += 1
+            while lines[end - 1].strip() == "":
+                end -= 1
+            when = rep.get("pub_date") or "date unknown"
+            entry = [
+                f"      # ДВ idObj {h['id_obj']} ({when}): added by the ДВ watcher on {today};"
+                " check before merging",
+                f"      - {{idMat: {id_mat}, idObj: {h['id_obj']}, parliament: null,"
+                f" short: {_yaml_str(acronym(h['title']))}, act: {_yaml_str(h['title'])}}}",
+            ]
+            lines[end:end] = entry
+            if slug not in changed:
+                changed.append(slug)
+    return "\n".join(lines), changed

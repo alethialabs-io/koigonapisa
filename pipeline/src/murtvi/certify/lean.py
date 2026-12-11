@@ -431,7 +431,7 @@ def annotate(
         p = em.proofs.get(f.id)
         if p is None:
             continue
-        f.proof = Proof(
+        new = Proof(
             module=p["module"],
             theorem=p["theorem"],
             statement=p["statement"],
@@ -440,3 +440,9 @@ def annotate(
             checked=checked,
             leanVersion=lean_version,
         )
+        # The same proof checked again keeps the day it was first checked, so a re-run
+        # does not rewrite every act's file (and a diff shows only what changed).
+        old = f.proof
+        if old is not None and old.model_copy(update={"checked": checked}) == new:
+            new = old
+        f.proof = new

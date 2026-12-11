@@ -124,3 +124,83 @@ export async function findingCard(id: string): Promise<Response> {
     { ...CARD_SIZE, fonts: await loadFonts(), headers: { "Cache-Control": "public, max-age=3600" } },
   );
 }
+
+// ---------------------------------------------------------------------------------------------
+// Site cards: the share image of the home page and of every act page
+// ---------------------------------------------------------------------------------------------
+
+type Lang = "bg" | "en";
+
+const n = (x: number, lang: Lang) => x.toLocaleString(lang === "bg" ? "bg-BG" : "en-GB").replace(/ | /g, " ");
+
+export function deadRefs(count: number, lang: Lang): string {
+  if (lang === "en") return `${n(count, lang)} dead ${count === 1 ? "reference" : "references"}`;
+  return `${n(count, lang)} ${count === 1 ? "мъртва препратка" : "мъртви препратки"}`;
+}
+
+/** What the home card says (tested apart from the drawing). */
+export function homeCardContent(lang: Lang) {
+  const t = getIndex().totals;
+  const dead = t.proven + t.probable;
+  const acts = lang === "en" ? `in ${t.acts} ${t.acts === 1 ? "act" : "acts"}` : `в ${t.acts} ${t.acts === 1 ? "акт" : "акта"}`;
+  return {
+    eyebrow: lang === "en" ? "Where does the law lead?" : "Къде води законът?",
+    title: `${deadRefs(dead, lang)} ${acts}`,
+    text:
+      lang === "en"
+        ? `${n(t.references, lang)} cross-references in Bulgarian law, each checked against the State Gazette. Every dead one has a Lean 4 proof.`
+        : `${n(t.references, lang)} препратки в българските закони, проверени срещу Държавен вестник. Всяка мъртва има доказателство в Lean 4.`,
+    path: "",
+  };
+}
+
+/** What an act's card says; undefined for an unknown act. */
+export function actCardContent(slug: string, lang: Lang) {
+  const a = getIndex().acts.find((x) => x.slug === slug);
+  if (!a) return undefined;
+  const h = a.health;
+  const dead = h.findings.proven + h.findings.probable;
+  const refs = lang === "en" ? `${n(h.references, lang)} references checked` : `${n(h.references, lang)} проверени препратки`;
+  const health = lang === "en" ? `health ${h.score}` : `здраве ${h.score}`;
+  return {
+    eyebrow: a.short,
+    title: lang === "en" ? (a.titleEn ?? a.title) : a.title,
+    text: [deadRefs(dead, lang), refs, health].join(" · "),
+    path: `/akt/${slug}`,
+  };
+}
+
+function titleSize(text: string): number {
+  if (text.length <= 40) return 72;
+  if (text.length <= 70) return 60;
+  if (text.length <= 110) return 50;
+  return 42;
+}
+
+export async function siteCard(c: { eyebrow: string; title: string; text: string; path: string }, lang: Lang): Promise<Response> {
+  const mono = { fontFamily: "Geist Mono", fontSize: 22, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: C.textSecondary };
+  const url = `${SITE_URL.replace(/^https?:\/\//, "")}${lang === "en" ? "/en" : ""}${c.path}`;
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.background, color: C.textPrimary, fontFamily: "Geist", padding: "56px 64px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img width={40} height={40} src={`data:image/svg+xml;utf8,${encodeURIComponent(MARK)}`} />
+          <div style={{ fontSize: 36, fontWeight: 600, letterSpacing: "-0.03em" }}>koigonapisa.bg</div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center" }}>
+          <div style={{ ...mono, color: C.textTertiary }}>{c.eyebrow}</div>
+          <div style={{ display: "flex", fontSize: titleSize(c.title), fontWeight: 600, lineHeight: 1.08, letterSpacing: "-0.03em", marginTop: 18, maxWidth: 1072 }}>
+            {c.title}
+          </div>
+          <div style={{ display: "flex", fontSize: 28, lineHeight: 1.35, color: C.textSecondary, marginTop: 24, maxWidth: 1000 }}>{c.text}</div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${C.borderStrong}`, paddingTop: 24 }}>
+          <div style={{ fontFamily: "Geist Mono", fontSize: 22, color: C.textSecondary }}>{url}</div>
+          <div style={{ fontSize: 22, color: C.textSecondary }}>{lang === "en" ? "Built by Alethia Labs" : "Изградено от Alethia Labs"}</div>
+        </div>
+      </div>
+    ),
+    { ...CARD_SIZE, fonts: await loadFonts(), headers: { "Cache-Control": "public, max-age=3600" } },
+  );
+}

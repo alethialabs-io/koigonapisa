@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
@@ -118,13 +119,21 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
                         for r in rows
                     ],
                 }
-                tl.write_text(json.dumps(doc, ensure_ascii=False) + "\n", encoding="utf-8")
+                _write_if_changed(tl, doc)
             path = export / "acts" / f"{a.summary.slug}.json"
-            path.write_text(
-                json.dumps(dump(a), ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
+            text = json.dumps(dump(a), ensure_ascii=False, indent=2) + "\n"
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                path.write_text(text, encoding="utf-8")
     return em
+
+
+def _write_if_changed(path: Path, doc: dict[str, Any]) -> None:
+    """Write a timeline; if only its "checked" time would change, leave the file alone."""
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))
+        if {**old, "checked": doc["checked"]} == doc:
+            return
+    path.write_text(json.dumps(doc, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def audit_axioms(

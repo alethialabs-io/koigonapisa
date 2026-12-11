@@ -354,7 +354,9 @@ def test_unknown_text_marks_partial_and_changes_nothing(needle: str) -> None:
     st_ = article(3)
     before = {k: (v.text, v.lineage) for k, v in st_.nodes.items()}
     target = _para(2)
-    if needle in st_.nodes[path_slug(target)].text or not needle.strip():
+    # A lowercase word also matches its capitalised form at the start of a sentence
+    # ("текст" in "Текст 2."), so any case-insensitive occurrence is not "unknown".
+    if needle.lower() in st_.nodes[path_slug(target)].text.lower() or not needle.strip():
         return
     s = st_.apply(AmendOp("replace-words", "§ 1", "", targets=[target], old=needle, new="x"), ch())
     assert not s.ok

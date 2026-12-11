@@ -5,11 +5,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
+import { WordDiff } from "@/components/word-diff";
 import { Link } from "@/i18n/navigation";
 import { getAct } from "@/lib/data";
 import { formatDate, formatDv, localePath } from "@/lib/format";
 import { dvIssueUrl } from "@/lib/legal/check";
-import { changesInIssue, parseIssueKey, type UnitChange } from "@/lib/legal/changes";
+import { changesInIssue, parseIssueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
 
 export function generateStaticParams() {
@@ -38,22 +39,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: t("issueTitle", { dv: formatDv(hit.changes.dv, lang), act: hit.act.summary.short }),
     alternates: { canonical: localePath(lang, `/akt/${slug}/izmenenia/${issue}`) },
   };
-}
-
-function Diff({ c }: { c: UnitChange }) {
-  return (
-    <p className="mc-text mt-2 whitespace-pre-wrap text-[14px] leading-relaxed">
-      {c.diff.map((r, i) =>
-        r.op === "same" ? (
-          <span key={i}>{r.text}</span>
-        ) : r.op === "del" ? (
-          <del key={i} className="bg-surface-sunken text-text-tertiary line-through decoration-text-tertiary">{r.text}</del>
-        ) : (
-          <ins key={i} className="bg-surface-muted font-medium no-underline underline-offset-2 [text-decoration-line:underline]">{r.text}</ins>
-        ),
-      )}
-    </p>
-  );
 }
 
 /** What one ДВ issue changed in one act: provision by provision, word by word, with the source. */
@@ -91,7 +76,7 @@ export default async function IssueChanges({ params }: { params: Params }) {
             {c.kind === "repealed" || c.kind === "voided" ? (
               c.before ? <p className="mc-text mt-2 text-[14px] text-text-tertiary line-through">{c.before}</p> : null
             ) : (
-              <Diff c={c} />
+              <WordDiff diff={c.diff} />
             )}
           </li>
         ))}

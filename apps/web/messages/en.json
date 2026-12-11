@@ -448,7 +448,13 @@
       "other": "changed"
     },
     "open": "What changed",
-    "all": "All amendments, word by word"
+    "all": "All amendments, word by word",
+    "betweenHeading": "Compare two dates",
+    "betweenTitle": "{act}: what changed from {from} to {to}",
+    "betweenMetaTitle": "{act}: changes between two dates",
+    "fromLabel": "From",
+    "toLabel": "To",
+    "compare": "Compare"
   },
   "search": {
     "title": "Search",

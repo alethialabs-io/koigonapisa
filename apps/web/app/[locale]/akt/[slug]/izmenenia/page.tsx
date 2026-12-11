@@ -11,6 +11,7 @@ import { formatDate, formatDv, localePath } from "@/lib/format";
 import { issueCounts, issueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
 import { actTitle } from "@/lib/view";
+import { RangeForm } from "./range-form";
 
 export function generateStaticParams() {
   return [];
@@ -44,6 +45,8 @@ export default async function ChangesList({ params }: { params: Params }) {
       </p>
       <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("listTitle", { act: act.summary.short })}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("listLede", { title: actTitle(act, lang) })}</p>
+      <h2 className="mt-8 text-[15px] font-medium">{t("betweenHeading")}</h2>
+      <RangeForm lang={lang} slug={slug} />
       <ol className="mt-10 max-w-4xl divide-y divide-border border-y border-border">
         {rows.map((r) => (
           <li key={issueKey(r.dv)} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-4">

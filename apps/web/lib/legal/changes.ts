@@ -9,6 +9,7 @@
 
 import type { Act, DvIssue, Unit, Version } from "@murtvi/schema";
 import { wordDiff, type DiffRun } from "./diff";
+import { isIsoDate, versionAt } from "./timeline";
 
 export type ChangeKind = "inserted" | "amended" | "repealed" | "voided" | "other";
 
@@ -86,4 +87,58 @@ function findDv(act: Act, dv: { year: number; number: number }): DvIssue | undef
 /** Number of provisions each issue of the act changed, newest first. */
 export function issueCounts(act: Act): { dv: DvIssue; change: string; count: number }[] {
   return [...act.timeline].reverse().map((e) => ({ dv: e.dv, change: e.change, count: changesInIssue(act, e.dv)?.changes.length ?? 0 }));
+}
+
+export interface RangeChange extends Omit<UnitChange, "by" | "from"> {
+  /** The ДВ issues whose versions took effect in (from, to], oldest first. */
+  by: DvIssue[];
+}
+
+/** The text a version gives the reader on its day: nothing once repealed or voided. */
+const shown = (v: Version | undefined) => (v && (v.status === "live" || v.status === "pending") ? v.text : undefined);
+
+/**
+ * Every provision whose text or status differs between two days (#44), with a word-level diff of
+ * the text on `from` against the text on `to` and the ДВ issues that changed it in between.
+ */
+export function changesBetween(act: Act, from: string, to: string): RangeChange[] {
+  const out: RangeChange[] = [];
+  for (const u of act.units) {
+    if (u.path.length === 0) continue;
+    const a = versionAt(u, from);
+    const b = versionAt(u, to);
+    if (a === b) continue;
+    const before = shown(a);
+    const after = shown(b);
+    if (before === after && (a?.status ?? "none") === (b?.status ?? "none")) continue;
+    if (!before && !after && (!b || b.status === "live" || b.status === "pending")) continue;
+    const kind: ChangeKind = !after ? (b?.status === "voided" ? "voided" : b?.status === "repealed" ? "repealed" : "other") : !before ? "inserted" : before === after ? "other" : "amended";
+    const seen = new Set<string>();
+    const by: DvIssue[] = [];
+    for (const v of [...u.versions].sort((x, y) => x.span.from.localeCompare(y.span.from))) {
+      if (v.span.from <= from || v.span.from > to || !v.cause.dv) continue;
+      const k = issueKey(v.cause.dv);
+      if (!seen.has(k)) {
+        seen.add(k);
+        by.push(v.cause.dv);
+      }
+    }
+    out.push({
+      unit: { slug: u.slug, label: u.label, path: u.path },
+      kind,
+      ...(before ? { before } : {}),
+      ...(after ? { after } : {}),
+      diff: wordDiff(before ?? "", after ?? ""),
+      by,
+    });
+  }
+  return out;
+}
+
+/** The two days to compare, oldest first; defaults to the year before the data's date. */
+export function rangeOf(ot: string | undefined, to: string | undefined, asOf: string): [string, string] {
+  const end = isIsoDate(to) ? to : asOf;
+  const yearBefore = `${Number(end.slice(0, 4)) - 1}${end.slice(4)}`;
+  const start = isIsoDate(ot) ? ot : isIsoDate(yearBefore) ? yearBefore : yearBefore.replace(/-29$/, "-28");
+  return start <= end ? [start, end] : [end, start];
 }

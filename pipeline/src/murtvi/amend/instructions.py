@@ -187,6 +187,9 @@ class Located:
     op: AmendOp
     instruction: Instruction
     top: Instruction
+    #: (date, rule) set by an in-force clause on part of the op ("параграф 194 относно чл.
+    #: 360о – 360т"), over the date of its instruction
+    in_force: tuple[str, str] | None = None
 
 
 #: "Правилника за прилагане на Закона за обществените поръчки, приет с Постановление № 73

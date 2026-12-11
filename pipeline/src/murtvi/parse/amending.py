@@ -126,6 +126,17 @@ RE_CONJ_COMMA = _rx(
     r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза|думата)\s+(?P<old>" + _Q
     + r")\s+се\s+заменя\s+(?:със|с)\s+запетая"
 )  # fmt: skip
+#: "съюзът „и“ след думите „X“ се заменя със запетая" (ДВ бр. 1/2011, § 51): the same.
+RE_CONJ_COMMA_AFTER = _rx(
+    r"(?:съюзът|съюза)\s+(?P<old>" + _Q + r")\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q
+    + r")\s+се\s+заменя\s+(?:със|с)\s+запетая"
+)  # fmt: skip
+#: "запетаята след думата „съд“ се заменя със съюза „и“" (ДВ бр. 42/2009, § 29) = replace
+#: "съд," with "съд и".
+RE_COMMA_CONJ = _rx(
+    r"запетаята\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+се\s+заменя\s+"
+    r"(?:със|с)\s+(?:съюза|съюзът|думата|думите)\s+(?P<new>" + _Q + r")"
+)  # fmt: skip
 #: "след думите „X“ се поставя запетая" (with nothing added after it).
 RE_COMMA_ONLY = _rx(
     r"след\s+(?:думите|думата)\s+(?P<anchor>"
@@ -153,8 +164,23 @@ RE_REPLACE_WORDS_LIST = _rx(
     _WORDS + r"\s+(?P<olds>" + _QLIST + r")\s+се\s+заменят\s+(?P<resp>съответно\s+)?"
     r"(?:с|със)\s*(?P<news>" + _QLIST + r"|" + _Q + r")"
 )
-#: "думите „A“, „B“ и „C“ се заличават" / "думите „A“ и „B“ се заличават".
-RE_DELETE_WORDS_LIST = _rx(_WORDS + r"\s+(?P<olds>" + _QLIST + r")\s+се\s+заличават")
+#: The same with "съответно" where one “ closed an inner and the outer quote: "думите
+#: „Комисия „Професионална етика и превенция на корупцията“ и „Комисията по …“ се заменят
+#: съответно с „…“ и „…“" (ДВ бр. 28/2016, § 47).
+RE_REPLACE_WORDS_LIST_LOOSE = _rx(
+    _WORDS + r"\s+„(?P<olds>[^“]*„[^“]*“(?:\s*(?:,|и)\s*„[^„“]*)+)““?\s+се\s+заменят\s+"
+    r"съответно\s+(?:с|със)\s*(?P<news>" + _QLIST + r")"
+)
+#: "думите „A“, „B“ и „C“ се заличават" / "думите „A“ и „B“ се заличават" / "думите „A“ и
+#: думите „B“ се заличават" (ДВ бр. 62/2016, § 33).
+RE_DELETE_WORDS_LIST = _rx(
+    _WORDS + r"\s+(?P<olds>" + _QLIST + r")\s+се\s+заличават"
+    # not "запетаята след думата „документ“ и думите „…“ се заличават" (ДВ бр. 100/2010,
+    # ГПК чл. 133) nor "запетаята пред думата „освен“ и думите …" (ДВ бр. 64/2025, ЗДвП
+    # чл. 104а): there "думата" is only the place of the comma
+    r"|(?<!(?:след|пред)\s+)(?:думите|думата)\s+(?P<olds>" + _Q
+    + r"\s+и\s+(?:думите|думата)\s+" + _Q + r")\s+се\s+заличават"
+)  # fmt: skip
 RE_DELETE_WORDS = _rx(
     _WORDS + r"\s+(?P<old>" + _Q + r")(?:\s+и\s+[^„“]{0,40}?)?\s+се\s+заличава(?:т)?"
 )
@@ -177,7 +203,11 @@ RE_INSERT_WORDS_LOOSE = _rx(
     + _PUNCT
     + r"се\s+добавя(?:т)?\s+„(?P<new>.+)“"
 )
-_END = r"(?:накрая|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
+#: "накрая на изречение първо се поставя запетая и се добавя „…“" (ДВ бр. 62/2016, § 142)
+_END = (
+    r"(?:накрая(?:\s+на\s+изречение\s+(?P<endsent>първо|второ|трето|четвърто|пето))?"
+    r"|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
+)
 #: "… като в него накрая се добавят думите „на осиновяващия с детето“" (ДВ бр. 106/2023,
 #: § 15): "думите" may stand before the words added
 RE_APPEND_WORDS = _rx(
@@ -199,6 +229,11 @@ _TRUNCATE_MARK = {"точка": ".", "точка и запетая": ";", "за�
 #: "В ал. 1 изречение второ се заличава" (a whole sentence, no quoted words).
 RE_DELETE_SENTENCE = _rx(
     r"изречение\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличава\b"
+)
+#: "В чл. 167, ал. 3 изречения второ и трето се заличават." (ДВ бр. 49/2018, § 4)
+RE_DELETE_SENTENCES = _rx(
+    r"изречения\s+(?P<a>първо|второ|трето|четвърто|пето|шесто)\s+и\s+"
+    r"(?P<b>второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличават\b"
 )
 #: "Наименованието на глава трета се изменя така:", "Заглавието на чл. 5 се изменя така:".
 _HEADING_OF_RE = regex.compile(
@@ -409,6 +444,30 @@ def _apply_zone(path: Path, zone: Zone | None) -> Path:
         return path
     return tuple(s.model_copy(update={"zone": zone}) if s.t == "sec" and not s.zone else s
                  for s in path)  # fmt: skip
+
+
+_ORD = {"първо": 1, "второ": 2, "трето": 3, "четвърто": 4, "пето": 5, "шесто": 6}
+
+
+def _sentence_deletes_last(ops: list[AmendOp], first: int) -> None:
+    """ "В ал. 8 изречение първо се заличава, а в изречение второ думите „…“ се заменят"
+    (ДВ бр. 11/2020, § 8): sentences are numbered as the text stood before the
+    instruction, so a deleted sentence goes after the edits of the later ones."""
+    k = first
+    while k < len(ops):
+        d = ops[k]
+        n = _ORD.get(d.sentence or "")
+        if d.kind == "delete-words" and d.old is None and n is not None:
+            later = [
+                j for j in range(k + 1, len(ops))
+                if ops[j].kind in ("replace-words", "delete-words", "insert-words")
+                and (ops[j].old or ops[j].anchor) and _ORD.get(ops[j].sentence or "", 0) > n
+                and ops[j].targets == d.targets
+            ]  # fmt: skip
+            if later:
+                ops.insert(later[-1], ops.pop(k))
+                continue
+        k += 1
 
 
 def _expand(targets: list[Target]) -> list[Path]:
@@ -623,6 +682,20 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         a = _unquote(m.group("anchor"))
         found.append((m.start(), m.end(), "replace-words",
                       {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
+    for m in RE_CONJ_COMMA_AFTER.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        a = _unquote(m.group("anchor"))
+        found.append((m.start(), m.end(), "replace-words",
+                      {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
+    for m in RE_COMMA_CONJ.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        a = _unquote(m.group("anchor"))
+        found.append((m.start(), m.end(), "replace-words",
+                      {"old": f"{a},", "new": f"{a} {_unquote(m.group('new'))}"}))  # fmt: skip
     for m in RE_COMMA_ONLY.finditer(rest):
         if not free(m):
             continue
@@ -638,6 +711,16 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         news = [_unquote(q) for q in _top_quotes(m.group("news"))]
         if len(news) == 1:
             news = news * len(olds)
+        if len(olds) != len(news):
+            continue
+        consumed.append(m.span())
+        for old_w, new_w in zip(olds, news, strict=True):
+            found.append((m.start(), m.end(), "replace-words", {"old": old_w, "new": new_w}))
+    for m in RE_REPLACE_WORDS_LIST_LOOSE.finditer(rest):
+        if not free(m):
+            continue
+        olds = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("olds"))]
+        news = [_unquote(q) for q in _top_quotes(m.group("news"))]
         if len(olds) != len(news):
             continue
         consumed.append(m.span())
@@ -677,7 +760,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         if not free(m):
             continue
         consumed.append(m.span())
-        found.append((m.start(), m.end(), "append-words", {"new": _unquote(m.group("new"))}))
+        kw_app: dict[str, Any] = {"new": _unquote(m.group("new"))}
+        if m.group("endsent"):
+            kw_app["sentence"] = m.group("endsent").lower()
+        found.append((m.start(), m.end(), "append-words", kw_app))
     for m in RE_PREPEND_WORDS.finditer(rest):
         if not free(m):
             continue
@@ -693,13 +779,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             continue
         consumed.append(m.span())
         found.append((m.start(), m.end(), "delete-words", {"sentence": m.group("w").lower()}))
+    for m in RE_DELETE_SENTENCES.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        # the later sentence first, so the earlier one keeps its number
+        for w in (m.group("b"), m.group("a")):
+            found.append((m.start(), m.end(), "delete-words", {"sentence": w.lower()}))
     implied = False
     for m in RE_RENUMBER.finditer(rest):
         if not free(m):
             continue
         consumed.append(m.span())
-        if regex.search(r"изречени", m.group("from"), regex.I):
-            implied = True  # "досегашното изречение трето става изречение четвърто"
+        if regex.search(r"изречени", m.group("from"), regex.I) or (
+            regex.match(r"текст", m.group("from"), regex.I)
+            and regex.match(r"\s*изречение", rest[m.end() :], regex.I)
+        ):
+            # "досегашното изречение трето става изречение четвърто"; "досегашният текст на
+            # алинеята става изречение първо и се изменя така: „…“" (ДВ бр. 48/2023, § 32):
+            # the sentence ops that follow say it all
+            implied = True
             continue
         src = _citations(m.group("from"))
         cm = parse_citation(rest, m.end())
@@ -720,20 +819,55 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             consumed.append(mi.span())
             tgts = _citations(what)
             heading = parse_heading(what)
+            headings = [heading] if heading is not None else []
+            if heading is None and (
+                mh := regex.match(r"^раздели\s+(\S+)\s+и\s+(\S+)$", what.strip(), regex.I)
+            ):
+                # "В глава девета се създават раздели Iа и Iб:" (ДВ бр. 62/2016, § 86)
+                hs = [parse_heading(f"раздел {x}") for x in mh.groups()]
+                headings = [h for h in hs if h is not None] if all(hs) else []
+            named = regex.match(
+                r"^наименование(?:\s+(?P<h>(?:раздел|глава)\s+\S+))?$", what.strip(), regex.I
+            )
+            if named is not None and not headings:
+                # "След чл. 187 се създава наименование раздел ІІа: „Раздел ІІа „…““ (ДВ бр.
+                # 1/2011, § 59); "преди чл. 307 се създава наименование: „Раздел І …“" (бр.
+                # 62/2016, § 166): a heading alone, named in the clause or by its new text
+                if not payload and (mq := regex.search(r":\s*(„.*)$", rest)) is not None:
+                    payload = [mq.group(1).rstrip(" .;")]
+                hn = parse_heading(named.group("h")) if named.group("h") else None
+                if hn is None and payload:
+                    hn = parse_heading(payload[0].lstrip("„").strip())
+                headings = [hn] if hn is not None else []
+                tgts = []
             paths = _resolve(ctx, tgts)
+            if (zr := _ZONE_RX.search(what)) is not None and regex.search(
+                r"разпоредб[аи]\s+с\s+(?:нов|нови)\s+§", what, regex.I
+            ):
+                # "След чл. 409 се създава допълнителна разпоредба с нов § 1:" (ДВ бр.
+                # 62/2016, § 203): the § of that zone
+                paths = [_apply_zone(p, zone_from_match(zr)) for p in paths]
             if (zd := regex.search(r"подразделение\s+„([^“]+)“", what)) is not None and (
                 zm := _ZONE_RX.search(zd.group(1))
             ) is not None:
                 paths = [_apply_zone(p, zone_from_match(zm)) for p in paths]
-            if heading is not None:
+            if headings:
                 # "В глава пета се създава раздел Xa с чл. 67а – 67г" (ДВ бр. 62/2024,
                 # § 25): the раздел of that глава
                 # (only a раздел nests: base slugs are "glava-5/razdel-10a", but "glava-33b"
                 # under any част)
                 ch = tuple(x for x in ctx.path if x.t == "chapter")
-                hp: Path = (*ch, heading[0]) if heading[0].t == "section" else (heading[0],)
-                paths = [hp, *paths]
+                hps: list[Path] = [
+                    (*ch, h[0]) if h[0].t == "section" else (h[0],) for h in headings
+                ]
+                paths = [*hps, *paths]
             kw: dict[str, Any] = {"payload": payload, "note": None if paths else what.strip()}
+            # a раздел with no глава named: the engine nests it in the глава of the article
+            # the clause places it by ("След чл. 187", "преди чл. 307")
+            place = regex.search(r"(?:след|преди)\s+чл\.\s*(\d+[а-я]?)", rest[: mi.start()],
+                                 regex.I)  # fmt: skip
+            if named is not None and paths and paths[0][0].t == "section" and place is not None:
+                kw["anchor"] = f"чл. {place.group(1)}"
             if paths:
                 kw["targets"] = paths
             elif (sm := _SENT_MENTION_RE.match(what.strip())) is not None:
@@ -767,6 +901,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     prev_end = 0
     prev_targets: list[Path] | None = None
     prev_sentence: str | None = None
+    first = len(ops)
     for start, end, kind, kw in sorted(found, key=lambda f: f[0]):
         seg = mask_quotes(rest[prev_end:start]) if start >= prev_end else ""
         cits = _citations(rest[prev_end:start]) if start >= prev_end else []
@@ -805,6 +940,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         prev_targets = list(o.to) if kind == "renumber" else list(o.targets)
         prev_sentence = o.sentence
         prev_end = max(prev_end, end)
+    _sentence_deletes_last(ops, first)
     # A words instruction no pattern took (unbalanced quotes in ДВ: „и „Процедури …“) is
     # logged, never dropped: "думите „…“" outside every match becomes an unparsed op.
     masked = mask_quotes(rest)
@@ -851,7 +987,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # "в текста преди т. 1" = the lead-in of the unit, not т. 1 itself.
     if regex.search(r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
         for o in ops:
-            if o.kind in ("replace-words", "delete-words", "insert-words", "append-words"):
+            # "в текста преди т. 1 изречение второ се изменя така" (ДВ бр. 29/2019, § 17):
+            # a sentence of the lead-in
+            if o.kind in ("replace-words", "delete-words", "insert-words", "append-words") or (
+                o.kind == "replace" and o.sentence
+            ):
                 o.note = "; ".join(x for x in (o.note, "lead text") if x)
     # "текстът преди т. 1 се изменя така: „…“" replaces the lead-in alone (ДВ бр. 86/2018)
     # "основният текст се изменя така: „Последният ден от срока по ал. 1 изтича:“" (ДВ бр.

@@ -4080,7 +4080,9 @@
       "touched": [
         "chl-241"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-241: the comma before „ал. 1“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-apk-2018-77",
@@ -6781,7 +6783,9 @@
       "touched": [
         "chl-18a/al-1"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-18a/al-1: the comma before „както и по факс“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-zeu-2023-80",
@@ -6996,7 +7000,38 @@
       "touched": [
         "chl-29/al-6"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-29/al-6: the comma before „факс“ gives way to the conjunction"
+      ]
+    },
+    {
+      "source": "zid-zeu-2023-80",
+      "dv": "бр. 80/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
+      "instruction": "§ 34",
+      "inForce": "2023-09-19",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 34, т. 3, б. „а“",
+        "act": "Административнопроцесуалния кодекс",
+        "targets": [
+          {
+            "slug": "chl-85/al-1/t-1",
+            "label": "чл. 85, ал. 1, т. 1"
+          }
+        ],
+        "old": "факс",
+        "raw": "В т. 1 думата „факс“ и думите „факса или телекса“ се заличават;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-85/al-1/t-1"
+      ],
+      "warnings": [
+        "chl-85/al-1/t-1: the comma before „факс“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-zeu-2023-80",
@@ -7050,7 +7085,9 @@
       "touched": [
         "chl-85/al-1/t-2"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-85/al-1/t-2: the comma before „факс“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-zeu-2023-80",
@@ -7096,6 +7133,35 @@
             "label": "чл. 150, ал. 1, т. 2"
           }
         ],
+        "old": "факс",
+        "raw": "В т. 2 думата „факс“ и думите „факса или телекса“ се заличават;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-150/al-1/t-2"
+      ],
+      "warnings": [
+        "chl-150/al-1/t-2: the comma before „факс“ gives way to the conjunction"
+      ]
+    },
+    {
+      "source": "zid-zeu-2023-80",
+      "dv": "бр. 80/2023",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
+      "instruction": "§ 34",
+      "inForce": "2023-09-19",
+      "inForceRule": "от деня на обнародването",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 34, т. 5, б. „а“",
+        "act": "Административнопроцесуалния кодекс",
+        "targets": [
+          {
+            "slug": "chl-150/al-1/t-2",
+            "label": "чл. 150, ал. 1, т. 2"
+          }
+        ],
         "old": "факса или телекса",
         "raw": "В т. 2 думата „факс“ и думите „факса или телекса“ се заличават;"
       },
@@ -7104,7 +7170,9 @@
       "touched": [
         "chl-150/al-1/t-2"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-150/al-1/t-2: the comma before „факса или телекса“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-zeu-2023-80",
@@ -7131,7 +7199,9 @@
       "touched": [
         "chl-150/al-1/t-3"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-150/al-1/t-3: the comma before „факс“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-zeu-2023-80",

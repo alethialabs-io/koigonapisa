@@ -165,7 +165,9 @@ def build_groups(
     groups: dict[tuple[str, str], Group] = {}
     for i, loc in enumerate(located):
         top = loc.top.path
-        date, rule = resolve_in_force(source.promulgated, clauses, loc.instruction.path)
+        date, rule = loc.in_force or resolve_in_force(
+            source.promulgated, clauses, loc.instruction.path
+        )
         key = (loc.top.label, date)
         if key not in groups:
             groups[key] = Group(source, top, loc.top.label, [], date, rule, order0 + i)

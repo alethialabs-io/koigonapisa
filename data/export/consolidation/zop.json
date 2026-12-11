@@ -5230,7 +5230,7 @@
         "chl-89/al-4"
       ],
       "warnings": [
-        "2 occurrences of „договаряне“; comma after the first"
+        "„договаряне“ inside words edited by the same instruction kept"
       ]
     },
     {
@@ -7542,7 +7542,9 @@
       "touched": [
         "chl-229/al-1/t-4"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-229/al-1/t-4: the comma before „изготвяне“ gives way to the conjunction"
+      ]
     },
     {
       "source": "zid-zop-2018-86",
@@ -11178,12 +11180,8 @@
         "unit": "§ 130",
         "targets": [
           {
-            "slug": "chl-187/al-1",
-            "label": "чл. 187, ал. 1"
-          },
-          {
-            "slug": "t-3",
-            "label": "т. 3"
+            "slug": "chl-187/al-1/t-3",
+            "label": "чл. 187, ал. 1, т. 3"
           }
         ],
         "payload": [
@@ -11192,7 +11190,7 @@
         "raw": "В приложение № 20 към чл. 187, ал. 1 т. 3 се изменя така:"
       },
       "ok": false,
-      "reason": "target t-3 does not exist",
+      "reason": "target chl-187/al-1/t-3 does not exist",
       "touched": [
         "chl-187/al-1"
       ],
@@ -19353,12 +19351,14 @@
         "sentence": "второ",
         "raw": "В ал. 3, изречение второ накрая думите „предложената цена или разходи“ се заменят с „предложението“."
       },
-      "ok": false,
-      "reason": "text not found: „предложената цена или разходи“",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-72/al-3"
       ],
-      "warnings": []
+      "warnings": [
+        "„предложената цена или разходи“ not in sentence второ; found once"
+      ]
     },
     {
       "source": "zid-zop-2023-88",
@@ -20328,7 +20328,7 @@
         "chl-231/al-5"
       ],
       "warnings": [
-        "2 occurrences of „прилагат“ in chl-231/al-5; all changed"
+        "„прилагат“ inside words edited by the same instruction kept"
       ]
     },
     {
@@ -20356,7 +20356,7 @@
         "chl-231/al-5"
       ],
       "warnings": [
-        "3 occurrences of „изцяло или частично“ in chl-231/al-5; all changed"
+        "2 occurrences of „изцяло или частично“ in chl-231/al-5; all changed"
       ]
     },
     {

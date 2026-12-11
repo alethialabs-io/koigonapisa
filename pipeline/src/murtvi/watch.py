@@ -20,7 +20,7 @@ from typing import Any
 
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources import dv
-from murtvi.sources.discover import names_act
+from murtvi.sources.discover import acronym, names_act
 from murtvi.sources.fetcher import Fetcher
 
 
@@ -207,7 +207,7 @@ def apply_hits(
                 f"      # ДВ idObj {h['id_obj']} ({when}): added by the ДВ watcher on {today};"
                 " check before merging",
                 f"      - {{idMat: {id_mat}, idObj: {h['id_obj']}, parliament: null,"
-                f" act: {_yaml_str(h['title'])}}}",
+                f" short: {_yaml_str(acronym(h['title']))}, act: {_yaml_str(h['title'])}}}",
             ]
             lines[end:end] = entry
             if slug not in changed:

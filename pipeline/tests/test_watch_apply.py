@@ -42,6 +42,9 @@ def test_hit_is_appended_to_its_act_and_the_yaml_still_reads() -> None:
     d = yaml.safe_load(text)["recipes"]
     assert [a["idMat"] for a in d["aa"]["amendments"]] == [2, 50]
     assert d["aa"]["amendments"][-1]["act"] == "Закон за „X“"
+    zid = "Закон за изменение и допълнение на Семейния кодекс"
+    text2, _ = apply_hits(RECIPES, _report("aa", 51, zid), today="2026-12-12")
+    assert yaml.safe_load(text2)["recipes"]["aa"]["amendments"][-1]["short"] == "ЗИД на СК"
     assert d["aa"]["complete"] == "Evidence."
     assert [a["idMat"] for a in d["bb"]["amendments"]] == [11]
     assert "# comment kept" in text and "added by the ДВ watcher on 2026-12-12" in text
@@ -55,6 +58,7 @@ def test_last_act_in_the_file_and_quotes_in_titles() -> None:
         "idMat": 60,
         "idObj": 99,
         "parliament": None,
+        "short": "ЗК",
         "act": 'Закон "с кавички"',
     }
 

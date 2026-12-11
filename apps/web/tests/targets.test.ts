@@ -4,7 +4,7 @@
 /** targetsFor sends only span and status; every finding must read the same on every day. */
 
 import { describe, expect, it } from "vitest";
-import { getAct, getActs } from "@/lib/data";
+import { getAct, getActs, getIndex } from "@/lib/data";
 import { findingActiveAt } from "@/lib/legal/timeline";
 import { targetsFor } from "@/lib/view";
 
@@ -20,7 +20,7 @@ describe("slim targets", () => {
         if (!full) continue;
         expect(slim, f.id).toBeDefined();
         for (const v of slim!.versions) expect(Object.keys(v).sort()).toEqual(["span", "status"]);
-        const days = new Set<string>([act.summary.asOf ?? "2026-01-01"]);
+        const days = new Set<string>([getIndex().asOf]);
         for (const v of full.versions) {
           days.add(v.span.from);
           if (v.span.to) days.add(v.span.to);

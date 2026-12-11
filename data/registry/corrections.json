@@ -2,6 +2,15 @@
   "$comment": "Confirmed reading errors (#63). Each entry names the regression test that keeps it fixed; apps/web/tests/corrections.test.ts fails if a named test disappears. Newest first.",
   "corrections": [
     {
+      "id": "C-2026-011",
+      "date": "2026-12-11",
+      "area": "constitutional-court",
+      "act": "zdvp",
+      "wrong": "КС Решение № 4/2025 struck only the words „28 и“ from чл. 189з ЗДвП, but the whole article was shown as voided from 2025-05-13. The article stays in force: since that day чл. 28 ЗАНН (the minor-case exemption) applies to ЗДвП violations, and чл. 58г ЗАНН still does not.",
+      "fix": "c115cbd, 3ad7941",
+      "test": "pipeline/tests/test_ks_rulings.py :: test_words_after_the_act_name_are_struck_not_the_whole_provision"
+    },
+    {
       "id": "C-2026-010",
       "date": "2026-12-11",
       "area": "decree-reader",

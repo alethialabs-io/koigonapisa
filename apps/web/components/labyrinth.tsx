@@ -5,6 +5,7 @@
 
 import { RAMP } from "@alethialabs/brand/ramp-srgb";
 import type { Finding, Graph as GraphData, Unit } from "@murtvi/schema";
+import { FA2_ITERATIONS, seedPosition, type Positions } from "@/lib/labyrinth-seed";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -20,6 +21,8 @@ type FindingLite = Pick<Finding, "id" | "kind" | "tier" | "brokenSince" | "tgt">
 export interface LabyrinthProps {
   /** The neighbourhood of the findings (lib/labyrinth-view.ts), not the whole corpus graph. */
   graph: GraphData;
+  /** Server-computed positions for `graph` (the overview); other views are laid out here. */
+  positions?: Positions;
   findings: FindingLite[];
   targets: Record<string, Pick<Unit, "versions">>;
   /** Acts with pages: a node links to /akt/{node id} when its act is one of them. */
@@ -140,33 +143,32 @@ export function Labyrinth(props: LabyrinthProps) {
     if (!el) return;
     let killed = false;
     (async () => {
-      const [{ default: Graph }, { default: Sigma, DEFAULT_STYLES }, rendering, fa2] = await Promise.all([
+      // Let the page settle first: the WebGL renderer is not needed for first paint.
+      await new Promise<void>((r) => ("requestIdleCallback" in window ? window.requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 200)));
+      if (killed) return;
+      const [{ default: Graph }, { default: Sigma, DEFAULT_STYLES }, rendering] = await Promise.all([
         import("graphology"),
         import("sigma"),
         import("sigma/rendering"),
-        import("graphology-layout-forceatlas2"),
       ]);
       if (killed) return;
       const c = palette(resolvedTheme === "dark");
       const g = new Graph({ type: "directed", multi: true });
       const actList = [...new Set(view.nodes.map((n) => n.act))];
+      const given = view === props.graph ? props.positions : undefined;
       view.nodes.forEach((n, i) => {
-        const sector = (actList.indexOf(n.act) / Math.max(actList.length, 1)) * Math.PI * 2;
-        const angle = sector + (i % 7) * 0.25;
-        const r = 1 + (i % 3) * 0.4;
-        g.addNode(n.id, {
-          x: Math.cos(angle) * r,
-          y: Math.sin(angle) * r,
-          size: 3 + Math.sqrt(n.inDegree ?? 0) * 1.5,
-          label: n.label,
-          color: c.mid,
-        });
+        const [x, y] = given?.[n.id] ?? seedPosition(view.nodes, i, actList);
+        g.addNode(n.id, { x, y, size: 3 + Math.sqrt(n.inDegree ?? 0) * 1.5, label: n.label, color: c.mid });
       });
       for (const e of view.edges) {
         if (!g.hasNode(e.source) || !g.hasNode(e.target)) continue;
         g.addDirectedEdge(e.source, e.target, { color: c.mid, plainColor: c.mid, dashColor: CLEAR, size: 1.2, dashSize: 1, gapSize: 0 });
       }
-      fa2.default.assign(g, { iterations: 80, settings: { ...fa2.default.inferSettings(g), gravity: 1.5, slowDown: 4, barnesHutOptimize: g.order > 300 } });
+      if (!given) {
+        const { default: fa2 } = await import("graphology-layout-forceatlas2");
+        if (killed) return;
+        fa2.assign(g, { iterations: FA2_ITERATIONS, settings: { ...fa2.inferSettings(g), gravity: 1.5, slowDown: 4, barnesHutOptimize: g.order > 300 } });
+      }
       try {
         const renderer = new Sigma(g, el, {
           primitives: {
@@ -210,7 +212,7 @@ export function Labyrinth(props: LabyrinthProps) {
       sigma.current?.renderer.kill();
       sigma.current = null;
     };
-  }, [view, resolvedTheme]);
+  }, [view, resolvedTheme, props.graph, props.positions]);
 
   // Day and focus only restyle what is already drawn.
   useEffect(() => {

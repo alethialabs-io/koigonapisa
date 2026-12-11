@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { getGraph } from "@/lib/data";
 import { egoGraph, neighbourhood, searchNodes } from "@/lib/labyrinth-view";
 import { yearTicks } from "@/lib/year-ticks";
+import { layout } from "@/lib/labyrinth-layout";
 
 const g = getGraph();
 
@@ -43,5 +44,21 @@ describe("scrubber year labels", () => {
     const ticks = yearTicks(days);
     for (let k = 1; k < ticks.length; k++) expect((ticks[k]!.i - ticks[k - 1]!.i) / (days.length - 1)).toBeGreaterThanOrEqual(0.05);
     expect(ticks.at(-1)!.y).toBe(days.at(-1)!.slice(0, 4));
+  });
+});
+
+describe("server layout of the overview", () => {
+  it("gives every node a finite, deterministic position", () => {
+    const g = {
+      nodes: ["a", "b", "c"].map((id) => ({ id, act: "x", label: id, inDegree: 1 })),
+      edges: [
+        { source: "a", target: "b" },
+        { source: "b", target: "c" },
+      ],
+    } as unknown as Parameters<typeof layout>[0];
+    const p = layout(g);
+    expect(Object.keys(p).sort()).toEqual(["a", "b", "c"]);
+    for (const [x, y] of Object.values(p)) expect(Number.isFinite(x) && Number.isFinite(y)).toBe(true);
+    expect(layout(g)).toEqual(p);
   });
 });

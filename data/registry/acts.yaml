@@ -79,10 +79,15 @@ acts:
     kind: kodeks
     title: Наказателно-процесуален кодекс
     short: НПК
-    forms: [Наказателно-процесуалния кодекс, Наказателно-процесуалният кодекс]
+    # "Наказателно-процесуалня кодекс": so spelled in ДВ бр. 20/2021 (ЗИД на ЗЕС, § 345)
+    forms: [Наказателно-процесуалния кодекс, Наказателно-процесуалният кодекс, Наказателно-процесуалня кодекс]
     predecessors:
       - {title: Наказателно-процесуален кодекс (1974), note: "отм. с НПК от 2005 г."}
-    promulgated: {year: 2005, number: 86, verified: false}
+    promulgated:
+      year: 2005
+      number: 86
+      verified: true
+      evidence: "ДВ бр. 86/2005 (28.10.2005), idMat=973 — the promulgated text; history note in ДВ бр. 51/2026, idMat=243769, § 17"
 
   - slug: kt
     kind: kodeks

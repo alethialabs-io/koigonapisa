@@ -267,15 +267,22 @@ _RANGE_ON_RE = re.compile(r"\d|\s*[–-]\s*\d")
 
 def _cuts_number(text: str, end: int, needle: str) -> bool:
     """A needle ending in a number does not match inside a longer number or a range:
-    „чл. 182а, ал. 1“ is not found in "ал. 12" nor in "ал. 1 – 4"."""
+    „чл. 182а, ал. 1“ is not found in "ал. 12" nor in "ал. 1 – 4". A bare number ("числото
+    „278“" in "278 - 278в", ДВ бр. 27/2009, § 64) may open a range."""
+    if re.fullmatch(r"\d+", needle):
+        return end < len(text) and text[end].isdigit()
     return needle[-1:].isdigit() and _RANGE_ON_RE.match(text, end) is not None
 
 
 def _cuts_word(text: str, i: int, needle: str) -> bool:
     """Quoted words are whole words: „тълковник“ is not found in "тълковникът"; a quoted
-    number is a whole number: „7“ is not found in "чл. 37" (ДВ бр. 11/2020, § 25)."""
+    number is a whole number: „7“ is not found in "чл. 37" (ДВ бр. 11/2020, § 25), nor
+    „278“ in "278в" (ДВ бр. 27/2009, § 64 on НПК чл. 35, ал. 2: "278 - 278в")."""
     j = i + len(needle)
     after = needle[-1:].isalpha() and j < len(text) and text[j].isalpha()
+    if needle[-1:].isdigit() and j < len(text):
+        lettered = re.match(r"[а-я](?![а-яА-Я])", text[j : j + 2]) is not None
+        after = text[j].isdigit() or lettered
     before = i > 0 and (
         (needle[:1].isalpha() and text[i - 1].isalpha())
         or (needle[:1].isdigit() and text[i - 1].isdigit())
@@ -291,6 +298,9 @@ def _tidy(text: str) -> str:
     # а разноските … се заплащат …" with those words struck, ДВ бр. 55/2025)
     t = re.sub(r",(?=[.;])", "", t)
     t = re.sub(r"([;,:])\1+", r"\1", t)
+    # the first item of a list struck: "по чл. 95 – 110, 115" with „95 – 110“ deleted (ДВ
+    # бр. 74/2015, § 10) reads "по чл. 115"
+    t = re.sub(r"\b(чл|ал)\.,\s*", r"\1. ", t)
     return t.strip()
 
 
@@ -345,6 +355,23 @@ class ActState:
             (n for n in self.nodes.values() if is_prefix(path, n.path)),
             key=lambda n: order_key(n.path),
         )
+
+    def _members(self, path: Path) -> list[Node]:
+        """The units under a heading by parent ("Глава двадесет и шеста с чл. 368 и 369 се
+        отменя", ДВ бр. 32/2010): its articles and sections, with their own units."""
+        if not path or RANK[path[-1].t] >= 0:
+            return []
+        head = path_slug(path)
+        under = {head}
+        changed = True
+        while changed:
+            changed = False
+            for n in self.nodes.values():
+                if n.parent in under and n.slug not in under:
+                    under.add(n.slug)
+                    changed = True
+        tops = [n for n in self.nodes.values() if n.slug in under and n.slug != head]
+        return [m for n in tops for m in self.subtree(n.path)]
 
     def ordered(self) -> list[Node]:
         """Units in document order; headings sit just before their first article."""
@@ -487,6 +514,24 @@ class ActState:
                 i = text.find(ndl, i + len(ndl))
         return hits
 
+    def _other_ending(self, scope: list[Node], needle: str, op: AmendOp) -> str | None:
+        """The words with one of them (of 6+ letters) ending otherwise, if the unit has
+        exactly one such place; else None."""
+        words = needle.split()
+        found: set[str] = set()
+        for k, w in enumerate(words):
+            if len(w) < 6 or not w.isalpha():
+                continue
+            parts = [re.escape(x) for x in words]
+            parts[k] = re.escape(w[:-3]) + r"[а-яА-Я]{0,6}"
+            rx = re.compile(r"(?<![а-яА-Я])" + r"\s+".join(parts) + r"(?![а-яА-Я])")
+            for n in scope:
+                found |= {m.group(0) for m in rx.finditer(n.text) if m.group(0) != needle}
+        if len(found) != 1:
+            return None
+        (got,) = found
+        return got if len(self._occurrences(scope, got, op)) == 1 else None
+
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
         if op.everywhere and op.kind == "replace-words" and op.old and op.old[:1].islower():
             # "Навсякъде в закона думите „министърът на …“ се заменят с „министърът на …“"
@@ -561,6 +606,28 @@ class ActState:
                     op = replace(op, anchor=spaced)
                 elif op.kind in ("replace-words", "delete-words"):
                     op = replace(op, old=spaced)
+        if not hits and op.kind == "replace-words" and op.new and "“" not in needle:
+            # "след думата „полицай“ запетаята се заменя с „и“" in "„разследващ полицай“,
+            # …" (ДВ бр. 16/2026, § 40): a quotation closes after the word; the quote stays
+            for k in (m.start() for m in re.finditer(r"(?<=\w)(?=[ ,;])", needle)):
+                if op.new[:k] != needle[:k]:
+                    continue
+                quoted = needle[:k] + "“" + needle[k:]
+                if hits := self._occurrences(scope, quoted, op):
+                    step.warnings.append(f"„{needle}“ read as „{quoted}“")
+                    op = replace(op, old=quoted, new=op.new[:k] + "“" + op.new[k:])
+                    needle = quoted
+                    break
+        if not hits and op.kind in ("replace-words", "delete-words") and op.old:
+            # "правомощията си по чл. 369, ал. 4" in "правомощието си по чл. 369, ал. 4" (ДВ
+            # бр. 32/2010, § 51), "затворническо заведение" in "затворническото заведение"
+            # (бр. 63/2017, § 4): one word of the quote with another ending, once in the unit
+            got = self._other_ending(scope, needle, op)
+            if got is not None:
+                step.warnings.append(f"„{needle}“ read as „{got}“ (another word ending)")
+                hits = self._occurrences(scope, got, op)
+                needle = got
+                op = replace(op, old=got)
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if op.kind == "insert-words" and len(hits) > 1:
@@ -644,7 +711,8 @@ class ActState:
             return text[:j] + (op.new or (own.group(0).strip() if own else ""))
         if op.kind == "delete-words":
             start = i
-            if re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата))", op.raw):
+            if re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата)|след\s+(?:думите|думата)\s+"
+                         r"„[^„“]+“\s+и\s+(?:думите|думата))", op.raw):  # fmt: skip
                 # "след думата „мостри“ запетаята и думата „снимки“ се заличават" (ДВ бр.
                 # 29/2020, § 34): the comma before the words goes with them
                 start = text.rfind(",", 0, i)
@@ -663,7 +731,14 @@ class ActState:
             j += 1
             if re.fullmatch(r"[а-я]", new):
                 new = f"„{new}“"  # a letter designator, quoted like its neighbours
+        listed = _DESIG_RE.match(new) is not None and (
+            text[j : j + 1] == "," or text[max(0, i - 2) : i] == ", "
+        )
         if op.note and op.note.startswith("пред"):
+            if listed and _DESIG_RE.match(text, i):
+                # "преди думите „глава пета“ се добавя „глава трета, раздел III“" in "…, глава
+                # пета, …" (ДВ бр. 39/2016, § 146): an item of the list
+                return text[:i] + new + ", " + text[i:]
             return text[:i] + new + " " + text[i:]
         comma = _comma_put(op.raw, op.anchor or needle, op.new or "")
         if comma == "after" and not re.match(r"\s*(?:[,.;:]|$)", text[j:]):
@@ -674,9 +749,21 @@ class ActState:
             # бр. 63/2025, § 15), the comma put goes before them
             new, comma = new + ",", None
         sep = ", " if comma else " "
+        if listed and _DESIG_RE.match(needle) and not comma:
+            # "след думите „глава осма“ се добавя „глава осма „а“" in "…, глава осма, глава
+            # девета „а“, …" (ДВ бр. 60/2011, § 4)
+            sep = ", "
         if (
-            text[i - 1 : i] == "„"
-            and text[j : j + 1] == "“"
+            re.fullmatch(r"\d+[а-я]?", new)
+            and re.search(r"\d[а-я]?$", needle)
+            and text[j : j + 1] == ","
+        ):
+            # "след думите „чл. 219“ се добавя „220“" in "чл. 219, 224" (ДВ бр. 42/2015, § 2):
+            # a number put in a list of numbers
+            sep = ", "
+        if (
+            text[j : j + 1] == "“"
+            and (text[i - 1 : i] == "„" or text.rfind("„", 0, i) > text.rfind("“", 0, i))
             and (comma or re.match(r"(?:или|и|както|а|но)\s", new))
         ):
             # "след думите „Електронен подател“ се поставя запетая" in "услугата „Електронен
@@ -684,7 +771,9 @@ class ActState:
             # do words that join another member ("след думите „Социално подпомагане“ се
             # добавя „или …“" in "дирекция „Социално подпомагане“.", ДВ бр. 100/2010, § 4).
             # Other words continue the name: „Гражданска отговорност на автомобилистите“
-            # (ДВ бр. 103/2005)
+            # (ДВ бр. 103/2005). The anchor may be the name's last words: "след думата
+            # „сигурност“ се добавя „или на Министерството …“" in "Агенция „Национална
+            # сигурност“" (ДВ бр. 14/2015, § 107)
             j += 1
         return text[:j] + sep + new + text[j:]
 
@@ -745,13 +834,14 @@ class ActState:
             n.enactment = self._enact()
             return
         if (
-            op.kind == "append-words"
+            op.kind in ("append-words", "replace-words")
             and bare != new
             and _NUMBER_RE.fullmatch(bare)
             and re.search(_DESIGNATOR + r"\s*\d+[а-я]?\s*" + re.escape(new) + r"(?!\d)", n.text)
         ):
             # "В чл. 100, ал. 2, т. 3 накрая се добавя „и 3“" in "в случая по чл. 93, ал. 2."
-            # (ДВ бр. 100/2010, § 13, with a new ал. 3 of чл. 93 in § 9)
+            # (ДВ бр. 100/2010, § 13, with a new ал. 3 of чл. 93 in § 9); "в т. 1 думите „и 2“
+            # се заменят с „и 3“" in "по чл. 320, ал. 1 и 2" (ДВ бр. 63/2017, § 64)
             n.enactment = self._enact()
             return
         if _CITES_RE.search(new) or (
@@ -771,6 +861,8 @@ class ActState:
         if op.payload:
             return op.payload
         m = re.search(r"(?:така|следния текст)\s*:\s*(„.*)$", op.raw)
+        # "след чл. 479 се създава наименование „Раздел V Решение по …“." (ДВ бр. 63/2017)
+        m = m or re.search(r"се\s+създава\s+наименование\s*:?\s*(„(?:Раздел|Глава)\s.*“)", op.raw)
         return [m.group(1)] if m else []
 
     def _replace_lead(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
@@ -797,7 +889,15 @@ class ActState:
         if not op.targets:
             raise StepError("no target unit")
         for t in op.targets:
-            if self.live(t) is None:
+            if (
+                (n := self.get(t)) is not None
+                and n.status == "voided"
+                and not (op.heading or op.sentence or op.note)
+            ):
+                # "В чл. 351 ал. 2 се изменя така:" (ДВ бр. 96/2018), a month after КС
+                # Решение № 14/2018 voided it: the legislator enacts it anew
+                step.warnings.append(f"{n.slug} enacted anew after the КС voided it")
+            elif self.live(t) is None:
                 raise StepError(f"target {path_slug(t)} does not exist")
         payload = self._payload(op)
         if not payload:
@@ -891,7 +991,8 @@ class ActState:
         if span is None:
             raise StepError(f"sentence '{op.sentence}' not found in {n.slug}")
         if len(payload) > 1:
-            raise StepError("the new sentence spans several lines (with sub-units)")
+            self._replace_last_sentence_with_points(n, span, payload, change, step)
+            return
         q = re.match(r"„(?:[^„“]|„[^„“]*“)*“", payload[0].strip())
         if q is None:
             raise StepError("new sentence is not quoted")
@@ -904,6 +1005,35 @@ class ActState:
         # sentence is the legislator's as of this amendment
         self._reenact_if_cites(n, replace(op, new=new))
         self._touch(n, change, step)
+
+    def _replace_last_sentence_with_points(
+        self, n: Node, span: tuple[int, int], payload: list[str], change: Change, step: Step
+    ) -> None:
+        """ "В ал. 1 изречение второ се изменя така: „Искането се уважава, освен ако: / 1. … /
+        2. …“" (ДВ бр. 59/2026, § 18 on НПК чл. 423): the last sentence now leads into
+        points, which become the unit's own."""
+        lo, hi = span
+        zone = n.path[0].zone if n.path else None
+        pnodes = parse_payload(payload, n.path, zone)
+        kids = [p for p in pnodes if p.path[: len(n.path)] == n.path and len(p.path) > len(n.path)]
+        if (
+            n.text[hi:].strip()
+            or not pnodes
+            or pnodes[0].path != ()
+            or not pnodes[0].text.rstrip().endswith(":")
+            or len(kids) != len(pnodes) - 1
+            or any(is_prefix(n.path, m.path) and m.path != n.path for m in self.nodes.values())
+        ):
+            raise StepError("the new sentence spans several lines (with sub-units)")
+        n.text = _tidy(n.text[:lo] + pnodes[0].text.strip())
+        self._touch(n, change, step)
+        enact = self._enact()
+        for p in kids:
+            node = Node(path=p.path, text=p.text, heading=p.heading, lineage=self._fresh(),
+                        consolidation="derived", change=replace(change, type="inserted"),
+                        parent=path_slug(p.path[:-1]), enactment=enact)  # fmt: skip
+            self.nodes[node.slug] = node
+            step.touched.append(node.slug)
 
     def _insert_sentence(self, op: AmendOp, change: Change, step: Step) -> None:
         """ "В ал. 3 се създава (ново) изречение трето: „…“" (the sentences after it move
@@ -1157,12 +1287,27 @@ class ActState:
             n = self.get(t)
             if n is None:
                 raise StepError(f"{path_slug(t)} does not exist")
-            if n.status != "live":
+            if n.status != "live" and not (n.change and n.change.source == change.source):
                 raise StepError(f"{n.slug} is already {n.status}")
+            if n.status != "live":
+                # "Глава двадесет и шеста с чл. 368 и 369 се отменя" (§ 54), then "Член 369а
+                # се отменя" (§ 55, ДВ бр. 32/2010): the chapter took the article with it
+                step.warnings.append(f"{n.slug} already {n.status} by this act")
+        if op.note == "heading only":
+            # "наименованието „Раздел І …“ се заличава" (ДВ бр. 63/2017, § 37): the heading
+            # goes; its articles belong to the chapter
+            for t in op.targets:
+                h = self.nodes[path_slug(t)]
+                for n in self.nodes.values():
+                    if n.parent == h.slug:
+                        n.parent = h.parent or (path_slug(t[:-1]) if len(t) > 1 else None)
+                h.status = "repealed"
+                self._touch(h, change, step, "repealed")
+            return
         # A Constitutional Court ruling voids a provision (parse.ks); the legislator repeals.
         voided = op.note == "ks-voided"
         for t in op.targets:
-            for n in self.subtree(t):
+            for n in self.subtree(t) + self._members(t):
                 if n.status == "live":
                     n.status = "voided" if voided else "repealed"
                     self._touch(n, change, step, "ks-voided" if voided else "repealed")
@@ -1172,6 +1317,10 @@ class ActState:
 _BARE_DESIGNATOR_RE = re.compile(r"^(?:ал|т)\.\s*\d+[а-я]?$")
 #: … and the citation it can sit in ("чл. 39, ал. 2", "ал. 1, т. 3").
 _QUALIFIED_RE = re.compile(r"(?:чл|§|ал)\.\s*\d+[а-я]?\d*,\s*$")
+
+
+#: A designator that opens an item of a list ("глава осма", "раздел III", "чл. 220").
+_DESIG_RE = re.compile(r"(?:глава|глави|раздел|раздели|чл\.|ал\.|т\.|§)\s")
 
 
 def _comma_to_conj(text: str, i: int, needle: str, op: AmendOp) -> bool:

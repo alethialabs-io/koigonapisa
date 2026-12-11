@@ -133,9 +133,11 @@ RE_CONJ_COMMA_AFTER = _rx(
 )  # fmt: skip
 #: "запетаята след думата „съд“ се заменя със съюза „и“" (ДВ бр. 42/2009, § 29) = replace
 #: "съд," with "съд и".
+#: "след думата „полицай“ запетаята се заменя с „и“" (ДВ бр. 16/2026, § 40): the same.
 RE_COMMA_CONJ = _rx(
-    r"запетаята\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+се\s+заменя\s+"
-    r"(?:със|с)\s+(?:съюза|съюзът|думата|думите)\s+(?P<new>" + _Q + r")"
+    r"(?:запетаята\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")|след\s+(?:думите|"
+    r"думата)\s+(?P<anchor2>" + _Q + r")\s+запетаята)\s+се\s+заменя\s+"
+    r"(?:със|с)\s+(?:(?:съюза|съюзът|думата|думите)\s+)?(?P<new>" + _Q + r")"
 )  # fmt: skip
 #: "след думите „X“ се поставя запетая" (with nothing added after it).
 RE_COMMA_ONLY = _rx(
@@ -278,7 +280,8 @@ _NUM_WORDS = {"един": 1, "два": 2, "две": 2, "три": 3, "четир�
 
 _CTX_ACT_RE = regex.compile(
     r"^(?:Във|В)\s+(?P<act>(?:Закона|Кодекса|Конституцията|Правилника|Наредбата|Наредба|"
-    r"[А-Я][а-я-]+(?:ия|ния|ския|ния)\s+[^()]*?)[^()]*?)\s*\((?:обн|обнародван|ДВ)"
+    # "Наказателно-процесуалня кодекс" (sic, ДВ бр. 20/2021, § 345)
+    r"[А-Я][а-я-]+(?:ия|ния|ския|ня)\s+[^()]*?)[^()]*?)\s*\((?:обн|обнародван|ДВ)"
 )
 _ZONE_RX = re.compile(ZONE_PHRASE, re.IGNORECASE)
 _ZONE_OF_ACT_RE = regex.compile(
@@ -314,9 +317,15 @@ def _unquote(q: str) -> str:
 
 _NEXT_CLAUSE_RE = regex.compile(
     r"\s*(?:,\s*)?(?:и|а)\s+(?:думите|думата|след|числото|накрая)\b"
+    # "се добавя „глава първа „а“, след думите „…“ се добавя …" (ДВ бр. 61/2025, § 45)
+    r"|\s*,\s*след\s+(?:думите|думата)\b"
     # "думите „…, букви „б“ и „г“ се заменят с …" (ДВ бр. 9/2017, § 12)
     r"|\s+се\s+(?:заменя(?:т)?|заличава(?:т)?)\b"
 )
+#: "… се добавя „или на Агенция „Митници“." (ДВ бр. 93/2011, § 4): the end of the text
+_END_CLOSE_RE = regex.compile(r"[.;]?\s*$")
+#: "след думите „Агенция „Митници“ се добавя …" (ДВ бр. 51/2026, § 17): the anchor's quote
+_ANCHOR_CLOSE_RE = regex.compile(r"\s+се\s+добавя(?:т)?\b")
 
 
 def _close_nested(text: str) -> str:
@@ -325,13 +334,35 @@ def _close_nested(text: str) -> str:
     clause of the instruction, close the outer one too."""
     out: list[str] = []
     depth = 0
+    opened = 0  # where the outer quote opened
     for i, ch in enumerate(text):
         out.append(ch)
         if ch == "„":
+            if depth == 0:
+                opened = i
             depth += 1
         elif ch == "“" and depth > 0:
             depth -= 1
-            if depth == 1 and _NEXT_CLAUSE_RE.match(text, i + 1):
+            # not a letter designator ("след думите „букви „б“ се …"): the engine reads those
+            letter = regex.search(r"„[а-я]{1,2}$", text[:i]) is not None
+            words = regex.search(r"(?:думите|думата)\s*$", text[:opened]) is not None
+            if (
+                depth == 1
+                and (
+                    _NEXT_CLAUSE_RE.match(text, i + 1)
+                    or (words and not letter and _ANCHOR_CLOSE_RE.match(text, i + 1))
+                    or (
+                        not words
+                        and _END_CLOSE_RE.match(text, i + 1)
+                        # the quote holds words, not another instruction ("„и „Процедури …“ и
+                        # навсякъде след думите „институция“ се поставя …")
+                        and not regex.search(
+                            r"\b(?:думите|думата|се\s+(?:добавя|заменя|заличава|поставя))\b",
+                            text[opened:i],
+                        )
+                    )
+                )
+            ):
                 out.append("“")
                 depth = 0
     return "".join(out)
@@ -530,6 +561,11 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
             ctx.act = " ".join(ma.group("act").split())
             paren = rest.find("(")
             rest = rest[_skip_parens(rest, paren) :].strip()
+        # "1. В чл. 194, в ал. 1:" (ДВ бр. 7/2018, § 65): the context goes on
+        if (mi := regex.match(r"^(?:във|в)\s+(?=(?:ал|т)\.\s*\d)", rest)) is not None and (
+            not ctx.act or ctx.act == inherited.act
+        ):
+            return _read_context("В " + rest[mi.end() :], ctx)
         return ctx, rest
     if (zm := _ZONE_RX.match(body)) is not None:
         ctx = _Ctx(ctx.act, (), zone_from_match(zm), ctx.stacked)
@@ -617,6 +653,10 @@ _CONJ_TO_COMMA_RE = regex.compile(
 _COMMA_AND_WORD_DEL_RE = regex.compile(
     r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+запетаята\s+и\s+(?:думите|думата)\s+"
     r"„(?P<y>[^„“]+)“\s+се\s+заличава(?:т)?"
+    # "запетаята след думите „научната степен“ и думите „научното звание“ се заличават"
+    # (ДВ бр. 101/2010, § 49): the same, the comma named first
+    r"|запетаята\s+след\s+(?:думите|думата)\s+„(?P<x2>[^„“]+)“\s+и\s+(?:думите|думата)\s+"
+    r"„(?P<y2>[^„“]+)“\s+се\s+заличава(?:т)?"
 )
 #: "думите „Документите и съобщенията“ се заменят с „Документи и съобщения, изпратени чрез
 #: платформата“ и след тях се поставя запетая" (ДВ бр. 35/2021, § 2)
@@ -627,7 +667,9 @@ _REPLACE_THEN_COMMA_RE = regex.compile(
 
 
 def _punctuation_as_words(text: str) -> str:
-    text = _COMMA_AND_WORD_DEL_RE.sub(r"думите „\g<y>“ и запетаята пред тях се заличават", text)
+    text = _COMMA_AND_WORD_DEL_RE.sub(
+        lambda m: f"думите „{m['y'] or m['y2']}“ и запетаята пред тях се заличават", text
+    )
     text = _REPLACE_THEN_COMMA_RE.sub(r"\g<head>,“", text)
     text = _COMMA_ADD_COMMA_RE.sub(
         lambda m: f"се поставя запетая и се добавя „{m['y']}{',' if m['c'] else ''}“", text
@@ -648,6 +690,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     rest = _punctuation_as_words(rest)
     # "думите по „чл. 234 и 235“ се заменят" (ДВ бр. 86/2018, § 112): a misplaced quote
     rest = regex.sub(r"\b(думите|думата)\s+по\s+(?=„)", r"\1 ", rest)
+    # "след чл. 479 се създава наименование „Раздел V Решение по …“" (ДВ бр. 63/2017, § 100)
+    # = "се създава раздел V „Решение по …“"
+    rest = regex.sub(
+        r"се\s+създава\s+наименование\s+„(?P<k>Раздел|Глава)\s+(?P<n>[IVXLІ]+[а-я]?)\s+(?P<t>[^“]+)“",
+        lambda m: f"се създава {m['k'].lower()} {m['n']} „{m['t']}“",
+        rest,
+    )
     ops: list[AmendOp] = []
     everywhere = bool(RE_EVERYWHERE.search(rest))
     here = list(ctx.many) if ctx.many else ([ctx.path] if ctx.path else [])
@@ -656,6 +705,14 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         o = AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, everywhere=everywhere, **kw)
         ops.append(o)
         return o
+
+    in_chapter = len(ctx.path) == 1 and ctx.path[0].t == "chapter"
+    hd = regex.match(r"наименованието\s+„(?P<h>Раздел\s+[^“]+)“\s+се\s+заличава\b", rest)
+    if in_chapter and hd is not None and (h := parse_heading(hd.group("h"))) is not None:
+        # "В глава деветнадесета наименованието „Раздел І Предаване на съд“ се заличава"
+        # (ДВ бр. 63/2017, § 37): the heading goes, its articles stay in the chapter
+        op("repeal", targets=[(*ctx.path, h[0])], note="heading only")
+        return ops, ctx
 
     consumed: list[tuple[int, int]] = []
 
@@ -693,7 +750,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         if not free(m):
             continue
         consumed.append(m.span())
-        a = _unquote(m.group("anchor"))
+        a = _unquote(m.group("anchor") or m.group("anchor2"))
         found.append((m.start(), m.end(), "replace-words",
                       {"old": f"{a},", "new": f"{a} {_unquote(m.group('new'))}"}))  # fmt: skip
     for m in RE_COMMA_ONLY.finditer(rest):
@@ -887,6 +944,18 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             continue
         local = _citations(subject)
         kw_rep: dict[str, Any] = {"targets": _resolve(ctx, local)} if local else {}
+        if regex.match(r"\s*(?:Част|Дял|Глава)\b", subject) and (h := parse_heading(subject)):
+            # "Глава двадесет и шеста с чл. 368 и 369 се отменя" (ДВ бр. 32/2010): the
+            # chapter goes with its articles (a new one may be created in its place)
+            kw_rep["targets"] = [(h[0],), *kw_rep.get("targets", [])]
+        elif (
+            in_chapter
+            and regex.match(r"\s*[Рр]аздел\b", subject)
+            and (h := parse_heading(subject.strip()[:1].upper() + subject.strip()[1:]))
+        ):
+            # "В глава деветнадесета раздел ІІ с чл. 254, 255, 256 и 257 се отменя" (ДВ бр.
+            # 63/2017, § 46)
+            kw_rep["targets"] = [(*ctx.path, h[0]), *kw_rep.get("targets", [])]
         if sms := regex.search(
             r"\bизречени(?:е|я)\s+(?P<a>\w+)(?:\s+и\s+(?P<b>\w+))?\s*$", subject.strip(), regex.I
         ):

@@ -77,6 +77,21 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     if depth <= 0 and stack and line.endswith("“") and _PARA_START_RE.match(nxt):
         stack[-1].payload[-1] = line[:-1].rstrip()
         return 1
+    # "§ 22. Член 103 се изменя така: „… 4. …ал. 5, т. 1.“ / 5. …ал. 5, т. 1.“" (ДВ бр.
+    # 115/2025): the next point of the new text, closed again; a § with no points of its
+    # own would start them at "1."
+    if (
+        depth <= 0
+        and stack
+        and len(stack) == 1
+        and not stack[0].children
+        and line.endswith("“")
+        and nxt.endswith("“")
+        and (pm := re.match(r"(\d+)\.\s", line.lstrip("„"))) is not None
+        and nxt.startswith(f"{int(pm.group(1)) + 1}. ")
+    ):
+        stack[-1].payload[-1] = line[:-1].rstrip()
+        return 1
     return depth
 
 

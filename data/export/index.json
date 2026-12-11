@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:23:50Z",
+  "generatedAt": "2026-12-11T15:13:00Z",
   "asOf": "2026-12-11",
   "demo": false,
   "acts": [
@@ -83,6 +83,35 @@
         "findings": {
           "proven": 0,
           "probable": 2,
+          "signal": 1
+        }
+      }
+    },
+    {
+      "slug": "npk",
+      "kind": "kodeks",
+      "title": "Наказателно-процесуален кодекс",
+      "short": "НПК",
+      "promulgated": {
+        "year": 2005,
+        "number": 86,
+        "date": "2005-10-28",
+        "idObj": 229
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 59,
+        "date": "2026-06-30",
+        "idObj": 12566
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.9,
+        "references": 1673,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
           "signal": 1
         }
       }
@@ -194,7 +223,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1171,
+        "references": 1172,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -252,7 +281,7 @@
       "consolidation": "partial",
       "health": {
         "score": 98.6,
-        "references": 1202,
+        "references": 1186,
         "findings": {
           "proven": 0,
           "probable": 16,
@@ -291,10 +320,10 @@
     }
   ],
   "totals": {
-    "acts": 10,
-    "references": 9742,
+    "acts": 11,
+    "references": 11400,
     "proven": 0,
-    "probable": 38,
-    "signal": 36
+    "probable": 41,
+    "signal": 37
   }
 }

@@ -71,6 +71,7 @@ from murtvi.parse.amending import (
     _citations,
     _Ctx,
     _expand,
+    about_spans,
     classify_text,
     extract_in_force,
 )
@@ -425,10 +426,6 @@ def _bg_date(text: str) -> str | None:
 #: A unit that names crimes itself: "от престъпление по чл. 114а – 114с, …" (ЗАНН чл. 83а),
 #: "тежки умишлени престъпления по глава първа, …" (НПК чл. 172, ал. 2)
 _NAMES_CRIMES_RE = re.compile(r"престъплени\w*\s+(?:\S+\s+){0,3}?по\s+(?:чл\.|глава)")
-_ABOUT_RE = re.compile(r"\bотносно\s+(?=чл\.|член)")
-_ABOUT_STOP_RE = re.compile(
-    r"(?:,\s*(?:и\s+)?|\s+и\s+)(?:§|параграф)|,\s*(?:който|която|което|които)\s|$"
-)
 _CLAUSE_ABOUT_RE = re.compile(r"\bотносно\s+(?P<what>(?:чл\.|член).+?)(?:,\s*(?:който|които)\s|$)")
 _ART_LINE_RE = re.compile(r"(?:„)?Чл\.\s*(\d+)([а-я]?)\.")
 _PARA_LINE_RE = re.compile(r"„?\((\d+[а-я]?)\)")
@@ -454,15 +451,15 @@ def split_by_clauses(
         # …" (ЗИД на ЗОП, ДВ бр. 86/2018, § 141, т. 4); its units run to the next § named
         qualified: list[Path] = []
         prev = 0
-        for m in _ABOUT_RE.finditer(c.raw):
-            before = _citations(c.raw[prev : m.start()])
+        for a, b in about_spans(c.raw):
+            before = _citations(c.raw[prev:a])
             q = before[-1].start if before and not before[-1].is_range else ()
-            stop = _ABOUT_STOP_RE.search(c.raw, m.end())
-            prev = stop.start() if stop else len(c.raw)
+            what = c.raw[a:b].strip().removeprefix("относно")
+            prev = b
             if not q or q[0].t != "sec" or not any(t == q for t in c.targets):
                 continue
             date = in_force_date(promulgated, c.in_force_rule, c.in_force)
-            about.append((q, _units_of(c.raw[m.end() : prev]), date))
+            about.append((q, _units_of(what), date))
             qualified.append(q)
         rest_targets = [t for t in c.targets if t not in qualified]
         if not qualified:
@@ -500,6 +497,14 @@ def _frame_date(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> tuple
     if not loc.op.targets:
         return None
     art = loc.op.targets[0]
+    if art[-1].t in ("part", "division", "chapter", "section"):
+        # "10. В дял четвърти се създава глава двадесет и първа „а“ с чл. 182а – 182д" and
+        # "т. 10 относно чл. 182а – 182г … 9 месеца …", "т. 10 относно чл. 182д … три дни …"
+        # (ДВ бр. 66/2023, § 46): the chapter stands from the first of its articles' days;
+        # with an article no clause names (it stays in the frame), from the date of the rest
+        if any(_ART_LINE_RE.match(x) for x in loc.op.payload):
+            return None
+        return min((d for _, d in spec), default=None)
     paras = [_para_seg(m.group(1)) for x in loc.op.payload if (m := _PARA_LINE_RE.match(x))]
     dates = [d for u, d in spec if len(u) > len(art) and u[: len(art)] == art]
     for p in paras:

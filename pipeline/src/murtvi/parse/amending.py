@@ -712,6 +712,31 @@ def _punctuation_as_words(text: str) -> str:
     return text
 
 
+_ABOUT_AT_RE = regex.compile(r"\s+относно\s+(?=чл\.|член)")
+_ABOUT_END_RE = regex.compile(
+    r"(?:,\s*(?:и\s+)?|\s+и\s+)(?:§|параграф)|,\s*(?:който|която|което|които)\s|$"
+)
+_ABOUT_END_POINT_RE = regex.compile(r"(?:,\s*(?:и\s+)?|\s+и\s+)(?=т\.\s*\d)")
+
+
+def about_spans(clause: str) -> list[tuple[int, int]]:
+    """The "относно чл. …" qualifiers of an in-force clause, as (start, end) spans. Each
+    runs to the next § named ("параграф 19 относно чл. 36а, ал. 5 и § 23 относно …", ЗИД
+    на ЗОП, ДВ бр. 86/2018, § 141); after a point ("§ 14, … т. 10 относно чл. 182д, т. 11,
+    12 …", ДВ бр. 66/2023, § 46), to the next point too: the list of points goes on."""
+    out: list[tuple[int, int]] = []
+    for m in _ABOUT_AT_RE.finditer(clause):
+        end = _ABOUT_END_RE.search(clause, m.end())
+        stop = end.start() if end else len(clause)
+        if (
+            regex.search(r"\bт\.\s*\d+[а-я]?\s*$", clause[: m.start()])
+            and (pt := _ABOUT_END_POINT_RE.search(clause, m.end(), stop)) is not None
+        ):
+            stop = pt.start()
+        out.append((m.start(), stop))
+    return out
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
@@ -1084,6 +1109,14 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         clause = regex.sub(
             r",\s+и\s+(?=(?:т\.|ал\.|буква|б\.)\s*\d|(?:буква|б\.)\s*„)", " и ", clause
         )
+        # "§ 14, т. 7 и 8, т. 10 относно чл. 182д, т. 11, 12 …" (ДВ бр. 66/2023, § 46): the
+        # units after "относно" qualify т. 10 (export.build.split_by_clauses); the list of
+        # the clause goes on after them
+        for lo, hi in reversed(about_spans(clause)):
+            sec = regex.findall(r"(?:§|[Пп]араграф)\s*(\d+[а-я]?)", clause[:lo])
+            pt = _ABOUT_END_POINT_RE.match(clause, hi)
+            if sec and pt is not None:
+                clause = f"{clause[:hi]}, § {sec[-1]}, {clause[pt.end() :]}"
         tg = _citations(clause)
         iso = rule = None
         if m.group("euro"):

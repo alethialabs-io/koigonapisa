@@ -1230,3 +1230,36 @@ def test_in_force_clauses_with_two_qualified_sections_and_an_article_they_share(
         "chl-39a/al-2": "2021-01-01",
         "chl-39a/al-3": "2019-11-01",
     }
+
+
+def test_in_force_clause_on_a_point_about_articles_then_more_points() -> None:
+    """ЗИД (ДВ бр. 66/2023), § 46: "6. параграф 13, § 14, т. 7 и 8, т. 10 относно чл. 182д,
+    т. 11, 12, 13 …, които влизат в сила три дни след обнародването …; 8. параграф 14, т.
+    2, т. 10 относно чл. 182а – 182г, т. 14 … 9 месеца след обнародването": т. 11 is a
+    point of § 14, not of чл. 182д; the new chapter stands from its first article's day."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.export.build import split_by_clauses
+
+    lines = ["ЗАКОН", "за държавния бюджет за 2023 г.", "Преходни и заключителни разпоредби",
+             "§ 14. В Закона за проба (обн., ДВ, бр. 1 от 2000 г.) се правят следните "
+             "изменения:",
+             "1. Създава се глава втора „а“ с чл. 10а и 10б:", "„Глава втора „а“", "ПЛАЩАНИЯ",
+             "Чл. 10а. Първи.", "Чл. 10б. Втори.“",
+             "2. Член 11 се отменя.", "3. Член 12 се отменя.",
+             "Заключителни разпоредби",
+             "§ 46. Законът влиза в сила от 1 януари 2023 г., с изключение на:",
+             "1. параграф 14, т. 1 относно чл. 10б, т. 2, които влизат в сила три дни след "
+             "обнародването му в „Държавен вестник“;",
+             "2. параграф 14, т. 1 относно чл. 10а и т. 3, които влизат в сила 9 месеца след "
+             "обнародването му в „Държавен вестник“."]  # fmt: skip
+    located, clauses = ops_for_act(split_instructions(lines), own=False, target_title="Закон "
+                                   "за проба", target_genitive="Закона за проба")  # fmt: skip
+    assert [path_slug(t) for c in clauses for t in c.op.targets] == [
+        "par-14/t-1", "chl-10b", "par-14/t-2", "par-14/t-1", "chl-10a", "par-14/t-3"]  # fmt: skip
+    got = split_by_clauses(located, [c.op for c in clauses], "2023-08-01")
+    dates = {path_slug(t): x.in_force[0] for x in got if x.in_force for t in x.op.targets}
+    assert dates == {
+        "glava-2a": "2023-08-05",
+        "chl-10a": "2024-05-03",
+        "chl-10b": "2023-08-05",
+    }

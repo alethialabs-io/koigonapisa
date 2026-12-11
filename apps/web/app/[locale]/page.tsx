@@ -31,13 +31,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Container className="relative py-20 md:py-28">
           <p className="vx-eyebrow">{t("eyebrow")}</p>
           <h1 className="mt-5 max-w-4xl text-[length:var(--text-display-md)] leading-[1.05] md:text-[length:var(--text-display-lg)]">
-            <span className="tabular">{t("figure", { count: index.totals.proven })}</span>{" "}
+            <span className="tabular">{t("figure", { count: index.totals.proven + index.totals.probable })}</span>{" "}
             <span className="text-text-tertiary">{t("figureActs", { count: index.totals.acts })}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
           <p className="mt-4 font-mono text-[12px] tabular text-text-tertiary">
             {t("secondary", {
-              probable: index.totals.probable,
+              proven: index.totals.proven,
               signal: index.totals.signal,
               references: index.totals.references,
               date: formatDate(index.asOf, lang),

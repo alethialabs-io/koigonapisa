@@ -74,6 +74,10 @@ jobs:
           (pnpm --filter web start > /tmp/next.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3020/ && break; sleep 2; done
           mkdir -p lighthouse
+          # Warm up: compile caches and the first-run Chrome cost would otherwise land on the
+          # first page measured.
+          for p in / /proveri/np /akt/zdvp /akt/gpk/tekst /pregled /za-ai; do curl -s -o /dev/null "http://localhost:3020$p"; done
+          npx -y lighthouse http://localhost:3020/ --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/warmup.json || true
           echo "| page | performance | accessibility | best practices | SEO |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
           for p in / /proveri/np /akt/zdvp /akt/gpk/tekst /pregled /za-ai; do

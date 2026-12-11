@@ -76,10 +76,10 @@
   },
   "home": {
     "eyebrow": "Where does the law lead?",
-    "figure": "{count, plural, one {# proven dead reference} other {# proven dead references}}",
+    "figure": "{count, plural, one {# dead reference} other {# dead references}}",
     "figureActs": "in {count, plural, one {# act} other {# acts}}",
-    "lede": "We check every cross-reference in Bulgarian law: does it lead to a provision in force on the day you ask about? Every proven finding has a Lean 4 theorem and a link to the State Gazette.",
-    "secondary": "Plus {probable} probable and {signal} signal findings · {references} references checked · data as of {date}",
+    "lede": "We check every cross-reference in Bulgarian law: does it lead to a provision in force on the day you ask about? Every finding has a Lean 4 theorem and a link to the State Gazette.",
+    "secondary": "Checked by the Lean 4 kernel · {proven} confirmed by lawyers (review pending) · {signal} signals · {references} references checked · data as of {date}",
     "ctaActs": "See the leaderboard",
     "ctaMethod": "How we check",
     "leaderboard": "Most affected acts",

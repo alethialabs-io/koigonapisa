@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
+import { cdnCacheable } from "@/lib/cdn-cache";
 import { isLocaleImage } from "@/lib/locale-image";
 
 describe("share-image paths pass the locale proxy as they are", () => {
@@ -14,5 +15,17 @@ describe("share-image paths pass the locale proxy as they are", () => {
     for (const p of ["/bg", "/bg/akt/gpk", "/opengraph-image", "/akt/opengraph-image-x", "/de/opengraph-image"]) {
       expect(isLocaleImage(p), p).toBe(false);
     }
+  });
+});
+
+describe("cdnCacheable", () => {
+  it("covers unit pages and markdown twins, not act subpages", () => {
+    expect(cdnCacheable("/akt/zdvp/chl-189z")).toBe(true);
+    expect(cdnCacheable("/en/akt/gpk/chl-47/al-7")).toBe(true);
+    expect(cdnCacheable("/akt/zpp.md")).toBe(true);
+    expect(cdnCacheable("/akt/gpk/tekst")).toBe(false);
+    expect(cdnCacheable("/akt/gpk/izmenenia/12225")).toBe(false);
+    expect(cdnCacheable("/akt/gpk")).toBe(false);
+    expect(cdnCacheable("/")).toBe(false);
   });
 });

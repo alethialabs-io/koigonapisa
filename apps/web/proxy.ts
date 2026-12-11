@@ -3,6 +3,7 @@
 
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
+import { CDN_CACHE, cdnCacheable } from "./lib/cdn-cache";
 import { isLocaleImage } from "./lib/locale-image";
 import { markdownRewrite } from "./lib/md-route";
 import { routing } from "./i18n/routing";
@@ -15,6 +16,13 @@ const intl = createMiddleware(routing);
  * 2. Everything else that is a page goes through next-intl (bg unprefixed, en under /en).
  */
 export default function proxy(request: NextRequest) {
+  const res = route(request);
+  // 3. Per-request pages that only change with a deploy are cached at the CDN (no ISR writes).
+  if (res.status === 200 && cdnCacheable(request.nextUrl.pathname)) res.headers.set("CDN-Cache-Control", CDN_CACHE);
+  return res;
+}
+
+function route(request: NextRequest): NextResponse {
   const target = markdownRewrite(request.nextUrl.pathname);
   if (target) {
     const url = request.nextUrl.clone();

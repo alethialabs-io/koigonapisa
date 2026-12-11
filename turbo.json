@@ -1,10 +1,42 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**", "dist/**"] },
-    "dev": { "cache": false, "persistent": true },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/data/export/**",
+        "$TURBO_ROOT$/data/demo/**",
+        "$TURBO_ROOT$/data/registry/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
     "lint": {},
-    "check-types": { "dependsOn": ["^build"] },
-    "test": { "dependsOn": ["^build"] }
+    "check-types": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/data/export/**",
+        "$TURBO_ROOT$/data/demo/**",
+        "$TURBO_ROOT$/data/registry/**"
+      ]
+    }
   }
 }

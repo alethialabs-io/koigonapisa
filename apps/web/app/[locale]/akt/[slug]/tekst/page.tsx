@@ -8,7 +8,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getAct, getIndex } from "@/lib/data";
-import { formatDate, formatDv, localePath } from "@/lib/format";
+import { PrintButton } from "@/components/print-button";
+import { formatDate, formatDv, localePath, SITE_URL } from "@/lib/format";
 import { dvIssueUrl } from "@/lib/legal/check";
 import { splitRuns } from "@/lib/legal/highlight";
 import { referenceStateAt, referenceLiveAt, resolveDay, versionAt } from "@/lib/legal/timeline";
@@ -93,6 +94,7 @@ export default async function Reader({ params, searchParams }: { params: Params;
         <button type="submit" className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted">
           {t("show")}
         </button>
+        <PrintButton label={t("print")} />
         <Link href={`/akt/${slug}/izmenenia`} className="mc-link ml-auto text-[13px]">{t("changes")}</Link>
       </form>
       <p className="mt-4 max-w-3xl text-[12.5px] text-text-tertiary">{t("note", { asOf: formatDate(index.asOf, lang) })}</p>
@@ -155,6 +157,28 @@ export default async function Reader({ params, searchParams }: { params: Params;
           );
         })}
       </article>
+
+      {/* Printed only: where the text comes from, so a printout can be checked against the ДВ. */}
+      <section className="mt-10 hidden border-t border-border pt-4 text-[11px] leading-snug print:block" lang="bg">
+        <p>
+          {t("permalink")}: {SITE_URL}
+          {base}/tekst?den={day}
+        </p>
+        <p>
+          {t("printedData", { asOf: formatDate(index.asOf, lang) })}
+        </p>
+        <p className="mt-2 font-medium">{t("sources")}</p>
+        <ol className="mt-1 columns-2 gap-6">
+          {act.timeline
+            .filter((e) => e.dv.date <= day)
+            .map((e) => (
+              <li key={`${e.dv.year}-${e.dv.number}`}>
+                {formatDv(e.dv, lang)}
+                {dvIssueUrl(e.dv) ? ` — ${dvIssueUrl(e.dv)}` : ""}
+              </li>
+            ))}
+        </ol>
+      </section>
     </Container>
   );
 }

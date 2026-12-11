@@ -484,6 +484,10 @@
     "note": "Consolidated by us from the official ДВ issues, data as of {asOf}. Not an official text: when in doubt, check ДВ. Underlined references are marked by where they lead on this day.",
     "repealed": "repealed",
     "voided": "declared unconstitutional",
-    "read": "Read the full text on a date"
+    "read": "Read the full text on a date",
+    "print": "Print / PDF",
+    "permalink": "Permalink",
+    "printedData": "Consolidated from the official ДВ issues, data as of {asOf}. Not an official text.",
+    "sources": "ДВ issues this text is built from, up to this date"
   }
 }

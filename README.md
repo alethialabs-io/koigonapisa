@@ -16,7 +16,7 @@ official gazette (Държавен вестник) broke it. Texts are rebuilt o
 and the Lean 4 kernel checks every finding.
 
 > **Status:** 8 acts (АПК, ГПК, ДОПК, ЗАНН, ЗДвП, ЗОП, ППЗОП, ЗЗЛПСПОИН), 8,165 references,
-> 22 kernel-checked findings, data as of 11.12.2026. Site: **murtvichlenove.bg** (launching).
+> 22 kernel-checked findings, data as of 11.12.2026. Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)** (temporary address while the project gets its name).
 
 ## Why it matters
 
@@ -34,12 +34,12 @@ Method, eval set and raw answers: [`apps/web/bench/`](apps/web/bench/results.md)
 
 | You are | Start here |
 |---|---|
-| **Fined?** (наказателно постановление, фиш) | [`/proveri/np`](https://murtvichlenove.bg/proveri/np): paste the decree, and we check every provision it cites on the day of the violation. The text stays in your browser. |
-| **A lawyer, journalist or MP** | Findings with ДВ evidence on [`/pregled`](https://murtvichlenove.bg/pregled). A cleanup list per parliamentary committee: `GET /api/v1/digest?committee=<id>`. |
-| **Building legal AI** | An MCP server at `https://murtvichlenove.bg/mcp` (no key). Add it to any MCP client: `{"mcpServers":{"murtvichlenove":{"url":"https://murtvichlenove.bg/mcp"}}}`. REST and OpenAPI: [`docs/USING.md`](docs/USING.md). |
+| **Fined?** (наказателно постановление, фиш) | [`/proveri/np`](https://zakon.alethialabs.io/proveri/np): paste the decree, and we check every provision it cites on the day of the violation. The text stays in your browser. |
+| **A lawyer, journalist or MP** | Findings with ДВ evidence on [`/pregled`](https://zakon.alethialabs.io/pregled). A cleanup list per parliamentary committee: `GET /api/v1/digest?committee=<id>`. |
+| **Building legal AI** | An MCP server at `https://zakon.alethialabs.io/mcp` (no key). Add it to any MCP client: `{"mcpServers":{"murtvichlenove":{"url":"https://zakon.alethialabs.io/mcp"}}}`. REST and OpenAPI: [`docs/USING.md`](docs/USING.md). |
 | **Working with data** | Versioned releases (JSON, SQLite, SHA256SUMS) under [Releases](../../releases), CC0. Dataset card: [`docs/DATASET.md`](docs/DATASET.md). |
 | **Tracking a bill** | `murtvi blast <bill id> --slug <act>`: which references a draft bill on parliament.bg would break. See [`docs/BLAST-RADIUS.md`](docs/BLAST-RADIUS.md). |
-| **Contributing** | [`CONTRIBUTING.md`](CONTRIBUTING.md). Found a wrong finding? [Report it](../../issues/new?template=wrong-finding.yml): every correction is logged publicly at [`/popravki`](https://murtvichlenove.bg/popravki). |
+| **Contributing** | [`CONTRIBUTING.md`](CONTRIBUTING.md). Found a wrong finding? [Report it](../../issues/new?template=wrong-finding.yml): every correction is logged publicly at [`/popravki`](https://zakon.alethialabs.io/popravki). |
 
 ## How it works
 

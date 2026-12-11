@@ -13,7 +13,7 @@ body:
     id: url
     attributes:
       label: Page or API URL
-      placeholder: https://murtvichlenove.bg/nahodka/…
+      placeholder: https://zakon.alethialabs.io/nahodka/…
     validations:
       required: true
   - type: textarea

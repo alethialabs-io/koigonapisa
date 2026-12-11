@@ -11,11 +11,11 @@ text. Keep both when you show an answer to people.
 
 ## MCP server (for AI assistants and agents)
 
-`https://murtvichlenove.bg/mcp` (Streamable HTTP, read-only). Add it to Claude, Cursor or any
+`https://zakon.alethialabs.io/mcp` (Streamable HTTP, read-only). Add it to Claude, Cursor or any
 MCP client:
 
 ```json
-{ "mcpServers": { "murtvichlenove": { "url": "https://murtvichlenove.bg/mcp" } } }
+{ "mcpServers": { "murtvichlenove": { "url": "https://zakon.alethialabs.io/mcp" } } }
 ```
 
 | Tool | What it answers |
@@ -33,30 +33,30 @@ benchmark ([`apps/web/bench/results.md`](../apps/web/bench/results.md)).
 
 ## REST API
 
-Base `https://murtvichlenove.bg/api/v1`. OpenAPI: `/api/openapi.json`. Rate limits are per IP
+Base `https://zakon.alethialabs.io/api/v1`. OpenAPI: `/api/openapi.json`. Rate limits are per IP
 (check 60/min, check-decree 20/min, search 120/min). A limited request gets HTTP 429 with
 `Retry-After`.
 
 ```sh
 # Is a citation good on a date?
-curl -G https://murtvichlenove.bg/api/v1/check \
+curl -G https://zakon.alethialabs.io/api/v1/check \
   --data-urlencode 'q=чл. 189з от ЗДвП' --data-urlencode 'date=2025-06-01'
 
 # Every provision a penalty decree cites (the text is not logged or stored)
-curl https://murtvichlenove.bg/api/v1/check-decree -H 'Content-Type: application/json' \
+curl https://zakon.alethialabs.io/api/v1/check-decree -H 'Content-Type: application/json' \
   -d '{"text": "… в нарушение на чл. 21, ал. 1 от ЗДвП …", "date": "2025-03-12"}'
 
 # Full-text search over every version of every provision
-curl -G https://murtvichlenove.bg/api/v1/search --data-urlencode 'q=фиш' -d limit=5
+curl -G https://zakon.alethialabs.io/api/v1/search --data-urlencode 'q=фиш' -d limit=5
 
 # What changed since a day, for one parliamentary committee (Markdown or JSON)
-curl 'https://murtvichlenove.bg/api/v1/digest?committees'
-curl 'https://murtvichlenove.bg/api/v1/digest?since=2026-01-01&committee=3816&format=json'
+curl 'https://zakon.alethialabs.io/api/v1/digest?committees'
+curl 'https://zakon.alethialabs.io/api/v1/digest?since=2026-01-01&committee=3816&format=json'
 
 # Whole files
-curl https://murtvichlenove.bg/api/v1/index.json
-curl https://murtvichlenove.bg/api/v1/acts/zdvp.json
-curl https://murtvichlenove.bg/api/v1/graph.json
+curl https://zakon.alethialabs.io/api/v1/index.json
+curl https://zakon.alethialabs.io/api/v1/acts/zdvp.json
+curl https://zakon.alethialabs.io/api/v1/graph.json
 ```
 
 ## Bulk data

@@ -27,6 +27,7 @@ export default async function ForAI({ params }: { params: Promise<{ locale: stri
     },
     { title: t("llms"), text: t("llmsText"), code: `${SITE_URL}/llms.txt\n${SITE_URL}/llms-full.txt` },
     { title: t("md"), text: t("mdText"), code: `${SITE_URL}/akt/zpp.md\n${SITE_URL}/akt/zpp/chl-9.md\n${SITE_URL}/nahodka/kdp-chl-14--r1.md` },
+    { title: t("limits"), text: t("limitsText"), code: "check         60 / min\ncheck-decree  20 / min\nsearch       120 / min\n/mcp          60 / min\n\nHTTP 429 + Retry-After\nRateLimit-Limit, RateLimit-Remaining, RateLimit-Reset" },
     { title: t("api"), text: t("apiText"), code: `${SITE_URL}/api/v1/index.json\n${SITE_URL}/api/v1/acts/{slug}.json\n${SITE_URL}/api/v1/findings/{id}.json\n${SITE_URL}/api/v1/graph.json\n${SITE_URL}/api/openapi.json` },
   ];
   return (

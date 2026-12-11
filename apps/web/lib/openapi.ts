@@ -14,7 +14,7 @@ export function openApi(siteUrl: string, demo: boolean) {
       summary: "Cross-references in Bulgarian legislation, checked with Lean 4 proofs.",
       description:
         (demo ? "DEMO DEPLOYMENT: every act is fictional. " : "") +
-        "Read-only static JSON. Every finding carries a tier (proven, probable, signal). Lean proves that, given the recorded facts, the rule returns the verdict; it does not prove that the facts were read correctly. Quote the tier and this boundary with any finding. An MCP server is available at /mcp.",
+        "Read-only static JSON. Every finding carries a tier (proven, probable, signal). Lean proves that, given the recorded facts, the rule returns the verdict; it does not prove that the facts were read correctly. Quote the tier and this boundary with any finding. An MCP server is available at /mcp. Rate limits per client and minute: check 60, check-decree 20, search 120, /mcp 60; responses carry RateLimit-* headers and a refusal is 429 with Retry-After. The static JSON files and the dataset releases are not limited: use them for bulk access.",
       license: { name: "CC0-1.0 (data)", identifier: "CC0-1.0" },
       contact: { name: "Alethia Labs", url: "https://alethialabs.io" },
     },

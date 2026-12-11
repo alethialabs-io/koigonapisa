@@ -4,6 +4,7 @@
 import { getActs, getIndex, getTimelines } from "@/lib/data";
 import { todayInSofia } from "@/lib/legal/check";
 import { checkDecree, checkReading, MAX_DECREE_CHARS, parseReading } from "@/lib/legal/decree";
+import { LIMITS, limited } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ const NO_STORE = { "Cache-Control": "no-store" };
  * personal data: it travels in the body, never in a URL, and is neither logged nor stored. The
  * site's form sends only what the browser extracted (`reading`): the text stays on the device.
  */
-export async function POST(req: Request) {
+export const POST = limited(LIMITS.checkDecree, async (req: Request) => {
   let body: unknown;
   try {
     body = await req.json();
@@ -47,4 +48,4 @@ export async function POST(req: Request) {
     { demo: index.demo, ...(index.demo ? { notice: "DEMO DATA: every act in this dataset is fictional." } : {}), result },
     { headers: NO_STORE },
   );
-}
+});

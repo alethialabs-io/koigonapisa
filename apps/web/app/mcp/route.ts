@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { createMcpHandler } from "mcp-handler";
+import { LIMITS, limited } from "@/lib/rate-limit";
 import { z } from "zod";
 import { getActs, getIndex, getTimelines } from "@/lib/data";
 import { todayInSofia } from "@/lib/legal/check";
@@ -133,4 +134,6 @@ const handler = createMcpHandler(
   },
 );
 
-export { handler as GET, handler as POST, handler as DELETE };
+const limitedHandler = limited(LIMITS.mcp, handler);
+
+export { limitedHandler as GET, limitedHandler as POST, limitedHandler as DELETE };

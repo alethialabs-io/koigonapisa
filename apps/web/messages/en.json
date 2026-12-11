@@ -296,7 +296,9 @@
       "rule": "Citation rule",
       "ruleText": "When you quote a finding, state its tier (Proven, Probable, Signal), the trust boundary and the permalink.",
       "validate": "Validate citations before you answer",
-      "validateText": "The validate_citations tool takes text, such as your draft answer, and flags each citation: invented (no such provision ever existed), repealed, ks-voided, pending, or uncovered (the act is outside the corpus; nothing is claimed). check_decree does the same for a penalty decree on the date of the violation."
+      "validateText": "The validate_citations tool takes text, such as your draft answer, and flags each citation: invented (no such provision ever existed), repealed, ks-voided, pending, or uncovered (the act is outside the corpus; nothing is claimed). check_decree does the same for a penalty decree on the date of the violation.",
+      "limits": "Limits",
+      "limitsText": "The free public tier is limited per client per minute. Over the limit the answer is 429 with Retry-After. The static JSON files and the dataset releases are not limited: use them for bulk access."
     },
     "notFound": {
       "title": "This page leads nowhere",

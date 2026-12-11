@@ -138,7 +138,8 @@ export function changesBetween(act: Act, from: string, to: string): RangeChange[
 /** The two days to compare, oldest first; defaults to the year before the data's date. */
 export function rangeOf(ot: string | undefined, to: string | undefined, asOf: string): [string, string] {
   const end = isIsoDate(to) ? to : asOf;
-  const yearBefore = `${Number(end.slice(0, 4)) - 1}${end.slice(4)}`;
-  const start = isIsoDate(ot) ? ot : isIsoDate(yearBefore) ? yearBefore : yearBefore.replace(/-29$/, "-28");
+  // 29 February has no day a year before; take the 28th.
+  const yearBefore = `${Number(end.slice(0, 4)) - 1}${end.slice(4).replace(/^-02-29$/, "-02-28")}`;
+  const start = isIsoDate(ot) ? ot : yearBefore;
   return start <= end ? [start, end] : [end, start];
 }

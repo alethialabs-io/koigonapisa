@@ -1199,3 +1199,34 @@ def test_in_force_clauses_on_one_point_about_different_paragraphs() -> None:
     }
     rest = [x for x in got if path_slug(x.op.targets[0]) == "chl-58"]
     assert rest and (rest[0].in_force is None or rest[0].in_force[0] == "2021-01-01")
+
+
+def test_in_force_clauses_with_two_qualified_sections_and_an_article_they_share() -> None:
+    """ЗИД на ЗОП (ДВ бр. 86/2018), § 141: "3. … § 23 относно чл. 39а, ал. 1 и ал. 3 …, §
+    24 относно …, които влизат в сила от 1 ноември 2019 г.; 4. параграф 19 относно чл. 36а,
+    ал. 5 и § 23 относно чл. 39а, ал. 2, които влизат в сила от 1 януари 2021 г.": each
+    "относно" names the § before it; чл. 39а stands from the first of its paragraphs' days."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.export.build import split_by_clauses
+
+    lines = ["ЗАКОН", "за изменение и допълнение на Закона за проба",
+             "§ 19. В чл. 36а се създава ал. 5:", "„(5) Пета.“",
+             "§ 23. Създава се чл. 39а:", "„Чл. 39а. Платформа", "(1) Първа.", "(2) Втора.",
+             "(3) Трета.“", "§ 24. Член 43 се отменя.",
+             "Заключителни разпоредби",
+             "§ 141. Законът влиза в сила от 1 март 2019 г., с изключение на:",
+             "1. параграф 23 относно чл. 39а, ал. 1 и 3, § 24 относно отмяна на чл. 43, които "
+             "влизат в сила от 1 ноември 2019 г.;",
+             "2. параграф 19 относно чл. 36а, ал. 5 и § 23 относно чл. 39а, ал. 2, които влизат "
+             "в сила от 1 януари 2021 г."]  # fmt: skip
+    located, clauses = ops_for_act(split_instructions(lines), own=True, target_title="Закон за "
+                                   "проба", target_genitive="Закона за проба")  # fmt: skip
+    got = split_by_clauses(located, [c.op for c in clauses], "2018-10-16")
+    dates = {path_slug(t): x.in_force[0] for x in got if x.in_force for t in x.op.targets}
+    assert dates == {
+        "chl-36a/al-5": "2021-01-01",
+        "chl-39a": "2019-11-01",
+        "chl-39a/al-1": "2019-11-01",
+        "chl-39a/al-2": "2021-01-01",
+        "chl-39a/al-3": "2019-11-01",
+    }

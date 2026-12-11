@@ -394,6 +394,14 @@ _POSTPONE_ADD_RE = re.compile(
     r"накрая\s+се\s+добавя\s+„(?:и|с\s+изключение\s+на)\s+(?=§|параграф))"
     r"(?P<clause>.+?влиза(?:т)?\s+в\s+сила.+?);?“"
 )
+#: "4. В § 141, т. 4 след думите „чл. 36а, ал. 5“ се поставя запетая и се добавя „която
+#: влиза в сила от 1 януари 2020 г.“" (ДВ бр. 102/2019, § 61, on the ЗИД на ЗОП of бр.
+#: 86/2018): a clause of its own for the words before, inside a point of that §
+_POSTPONE_AFTER_RE = re.compile(
+    r"В\s+§\s*(?P<sec>\d+),\s*т\.\s*(?P<pt>\d+)\s+след\s+думите\s+„(?P<after>[^“]+)“\s+се\s+"
+    r"поставя\s+запетая\s+и\s+се\s+добавя\s+„(?P<clause>(?:който|която|което|които)\s+"
+    r"влиза(?:т)?\s+в\s+сила[^“]+?)“"
+)
 _PERIOD_UNIT = {"год": "y", "мес": "m", "дн": "d", "ден": "d"}
 _NUM_WORDS_BG = {"един": 1, "една": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5,
                  "шест": 6, "седем": 7, "осем": 8, "девет": 9, "десет": 10}  # fmt: skip
@@ -414,6 +422,10 @@ def _bg_date(text: str) -> str | None:
 
 
 #: "параграф 194 относно чл. 360о – 360т, които влизат в сила …" (ДВ бр. 62/2016, § 229)
+_ABOUT_RE = re.compile(r"\bотносно\s+(?=чл\.|член)")
+_ABOUT_STOP_RE = re.compile(
+    r"(?:,\s*(?:и\s+)?|\s+и\s+)(?:§|параграф)|,\s*(?:който|която|което|които)\s|$"
+)
 _CLAUSE_ABOUT_RE = re.compile(r"\bотносно\s+(?P<what>(?:чл\.|член).+?)(?:,\s*(?:който|които)\s|$)")
 _ART_LINE_RE = re.compile(r"(?:„)?Чл\.\s*(\d+)([а-я]?)\.")
 _PARA_LINE_RE = re.compile(r"„?\((\d+[а-я]?)\)")
@@ -431,20 +443,28 @@ def split_by_clauses(
     about: list[tuple[Path, list[Path], tuple[str, str]]] = []
     others: list[AmendOp] = []
     for c in clauses:
-        m = _CLAUSE_ABOUT_RE.search(c.raw)
-        # the unit named right before "относно": "параграф 194 относно чл. 360о – 360т"; "1.
-        # параграф 10 и § 43, т. 3 относно чл. 173, ал. 8, 9 и 10, които влизат в сила от 1
-        # януари 2021 г.; 2. … § 43, т. 3 относно чл. 173, ал. 12, 13 и ал. 15, т. 2, които
-        # влизат в сила от 1 юли 2022 г." (ДВ бр. 14/2022, § 51): § 43, т. 3 on two dates
-        before = _citations(c.raw[: m.start()]) if m is not None else []
-        q = before[-1].start if before and not before[-1].is_range else ()
-        if m is None or not q or q[0].t != "sec" or not any(t == q for t in c.targets):
+        # each "относно" qualifies the unit named right before it: "параграф 194 относно чл.
+        # 360о – 360т"; "1. параграф 10 и § 43, т. 3 относно чл. 173, ал. 8, 9 и 10, които
+        # влизат в сила от 1 януари 2021 г.; 2. … § 43, т. 3 относно чл. 173, ал. 12, 13 и ал.
+        # 15, т. 2, които влизат в сила от 1 юли 2022 г." (ДВ бр. 14/2022, § 51); "параграф 19
+        # относно чл. 36а, ал. 5 и § 23 относно чл. 39а, ал. 2, т. 5 – 7 и 9 и ал. 3, които
+        # …" (ЗИД на ЗОП, ДВ бр. 86/2018, § 141, т. 4); its units run to the next § named
+        qualified: list[Path] = []
+        prev = 0
+        for m in _ABOUT_RE.finditer(c.raw):
+            before = _citations(c.raw[prev : m.start()])
+            q = before[-1].start if before and not before[-1].is_range else ()
+            stop = _ABOUT_STOP_RE.search(c.raw, m.end())
+            prev = stop.start() if stop else len(c.raw)
+            if not q or q[0].t != "sec" or not any(t == q for t in c.targets):
+                continue
+            date = in_force_date(promulgated, c.in_force_rule, c.in_force)
+            about.append((q, _units_of(c.raw[m.end() : prev]), date))
+            qualified.append(q)
+        rest_targets = [t for t in c.targets if t not in qualified]
+        if not qualified:
             others.append(c)
-            continue
-        date = in_force_date(promulgated, c.in_force_rule, c.in_force)
-        about.append((q, _units_of(m["what"]), date))
-        rest_targets = [t for t in c.targets if t != q]
-        if rest_targets:
+        elif rest_targets:
             others.append(replace(c, targets=rest_targets))
     if not about:
         return located
@@ -459,11 +479,30 @@ def split_by_clauses(
         rest = resolve_in_force(promulgated, others, loc.instruction.path)
         if loc.op.kind == "insert" and loc.op.payload:
             pieces = _split_insert(loc, spec)
-            out += [x if x.in_force else replace(x, in_force=rest) for x in pieces]
+            out += [x if x.in_force else replace(x, in_force=_frame_date(x, spec) or rest)
+                    for x in pieces]  # fmt: skip
             continue
+        # a clause added later ("… се добавя „която влиза в сила …“") overrides
         hit = [d for u, d in spec for t in loc.op.targets if u == t[: len(u)]]
-        out.append(replace(loc, in_force=hit[0] if hit else rest))
+        out.append(replace(loc, in_force=hit[-1] if hit else rest))
     return out
+
+
+def _frame_date(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> tuple[str, str] | None:
+    """The date of what is left of an insertion once the units the clauses name are cut
+    out, when each of its paragraphs is named through its points: "§ 23 относно чл. 39а,
+    ал. 1, ал. 2, т. 1 – 4, 8, 10 и 11 и ал. 4 – 11 … от 1 ноември 2019 г." and "§ 23
+    относно чл. 39а, ал. 2, т. 5 – 7 и 9 и ал. 3 … от 1 януари 2021 г." (ЗИД на ЗОП, ДВ бр.
+    86/2018, § 141): чл. 39а and its ал. 2 stand from the first of those days."""
+    if not loc.op.targets:
+        return None
+    art = loc.op.targets[0]
+    paras = [_para_seg(m.group(1)) for x in loc.op.payload if (m := _PARA_LINE_RE.match(x))]
+    dates = [d for u, d in spec if len(u) > len(art) and u[: len(art)] == art]
+    for p in paras:
+        if not any(len(u) > len(art) + 1 and u[: len(art) + 1] == (*art, p) for u, _ in spec):
+            return None  # a paragraph no clause names: the act's own date
+    return min(dates) if dates else None
 
 
 def _names(q: Path, path: Path) -> bool:
@@ -680,6 +719,9 @@ def postponements(
             both = line
             if re.search(r"Създава\s+се\s+(?:нова\s+)?т\.\s*\d+:\s*$", line) and k + 1 < len(lines):
                 both = f"{line} {lines[k + 1]}"  # the new point on the next line
+            if (mf := _POSTPONE_AFTER_RE.search(line)) is not None:
+                what = f"{mf['pt']}\x1f{mf['after']}\x1f{mf['clause']}"
+                out.setdefault((cur[0], cur[1]), []).append((int(mf["sec"]), "after", what, by, of))
             if (ma := _POSTPONE_ADD_RE.search(both)) is not None and cur[2] is not None:
                 # the clause text stands in for the new date; "+" marks it
                 clause = ma.group("clause")
@@ -821,6 +863,16 @@ def consolidate_sources(
         ops = [c.op for c in clauses]
         for sec, old_date, new_date, by, of in moved.get((src.dv.number, src.dv.year), []):
             if of and not " ".join(src.title.split()).endswith(" на " + of):
+                continue
+            if old_date == "after":
+                pt, after, words = new_date.split("\x1f")
+                for o in list(ops):
+                    if re.match(rf"§\s*{sec},\s*т\.\s*{pt}\b", o.unit) and after in o.raw:
+                        cut = o.raw.index(after) + len(after)
+                        added, _ = classify_text(f"{o.raw[:cut]}, {words}", _Ctx(), unit=o.unit)
+                        ops += [replace(a, raw=f"{a.raw} [{by}]")
+                                for a in added if a.kind == "set-in-force"]  # fmt: skip
+                        break
                 continue
             if old_date == "+":
                 added, _ = classify_text(new_date, _Ctx(), unit=f"§ {sec}")

@@ -21,7 +21,7 @@ from murtvi.export.build import (
     validate,
     write_json,
 )
-from murtvi.legal.paths import parse_slug
+from murtvi.legal.paths import parse_slug, path_slug
 from murtvi.model import DvIssue, Finding, dump
 from murtvi.parse.amending import AmendOp
 from murtvi.refs.registry import Registry
@@ -296,6 +296,51 @@ def test_a_citation_the_amending_act_rewrote_means_the_unit_it_created(
     assert [(f.src.slug, f.tgt.slug, f.kind) for f in act.findings] == [
         ("chl-1/al-4", "chl-1/al-9", "dangling")
     ]
+
+
+def test_a_clause_added_after_words_of_another_clause(registry: Registry) -> None:
+    # ЗИД на ЗОП (ДВ бр. 86/2018), § 141, т. 4: "параграф 19 относно чл. 36а, ал. 5 и § 23
+    # относно чл. 39а, ал. 2 …, които влизат в сила от 1 януари 2021 г."; ДВ бр. 102/2019,
+    # § 61: "В § 141, т. 4 след думите „чл. 36а, ал. 5“ се поставя запетая и се добавя „която
+    # влиза в сила от 1 януари 2020 г.“"
+    t = "Закон за изменение и допълнение на Закона за примерните препратки"
+    z1 = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се създава ал. 4:",
+        "„(4) Четвърта.“",
+        "§ 2. Създава се чл. 2а:",
+        "„Чл. 2а. Нов.“",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 3. Законът влиза в сила от 1 юли 2023 г., с изключение на:",
+        "1. параграф 1 относно чл. 1, ал. 4 и § 2 относно чл. 2а, които влизат в сила от 1 "
+        "януари 2030 г.",
+        ZID[-1],
+    ]
+    z2 = [
+        *ZID[:3],
+        "§ 1. В чл. 3 думите „по чл. 9“ се заменят с „по чл. 2“.",
+        "§ 2. В Закона за изменение и допълнение на Закона за примерните препратки (ДВ, бр. 50 "
+        "от 2023 г.) в преходните и заключителните разпоредби се правят следните изменения:",
+        "1. В § 3, т. 1 след думите „чл. 1, ал. 4“ се поставя запетая и се добавя „която влиза "
+        "в сила от 1 януари 2029 г.“.",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 3. Законът влиза в сила от 1 януари 2024 г.",
+        ZID[-1],
+    ]
+    c = consolidate_sources(
+        slug="zpp",
+        short="ЗПП",
+        title=TITLE,
+        kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), BASE),
+        amendments=[
+            (src("zid-zpp-2023-50", 50, "2023-06-20", t), z1),
+            (src("zid-zpp-2023-90", 90, "2023-11-10", t), z2),
+        ],
+    )
+    got = {(g.source.id, path_slug(s.op.targets[0])): g.in_force for g, s in c.history.steps}
+    assert got[("zid-zpp-2023-50", "chl-1/al-4")] == "2029-01-01"
+    assert got[("zid-zpp-2023-50", "chl-2a")] == "2030-01-01"
 
 
 def test_ruling_voids_a_point_of_an_amending_act(registry: Registry) -> None:

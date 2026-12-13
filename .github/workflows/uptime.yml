@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Uptime (#81): every 20 minutes, the pages and APIs people and agents rely on must answer
+# 200 with what they promise. A failure opens one issue labelled "incident" (or comments on
+# the open one); the first green run after it closes it. No third-party monitor, no account.
+name: uptime
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+env:
+  SITE: https://zakon.alethialabs.io
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        id: probe
+        run: |
+          set -u
+          fail=0; : > report.md
+          # path | text the body must contain
+          while IFS='|' read -r path want; do
+            [ -z "$path" ] && continue
+            start=$(date +%s%3N)
+            code=$(curl -s -o body -w '%{http_code}' --max-time 20 -H 'User-Agent: koigonapisa-uptime' "$SITE$path" || echo 000)
+            ms=$(( $(date +%s%3N) - start ))
+            if [ "$code" = 200 ] && grep -qF -- "$want" body; then
+              echo "ok   $code ${ms}ms $path"
+            else
+              echo "FAIL $code ${ms}ms $path (wanted: $want)"
+              echo "- \`$path\`: HTTP $code in ${ms} ms, expected 200 containing “$want”" >> report.md
+              fail=1
+            fi
+          done <<'URLS'
+          /|koigonapisa
+          /aktove|ГПК
+          /akt/gpk/tekst|чл. 1
+          /akt/zdvp/chl-166_1|166
+          /api/v1/index.json|"asOf"
+          /api/v1/search?q=%D1%87%D0%BB.%2010%20%D0%93%D0%9F%D0%9A|"jump"
+          /feed.xml|<feed
+          /llms.txt|koigonapisa
+          URLS
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+      - name: Open or update the incident
+        if: steps.probe.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create incident -R "$GITHUB_REPOSITORY" -c B60205 -d "Production is failing an uptime probe" 2>/dev/null || true
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" -l incident -s open --json number -q '.[0].number')
+          body="$(cat report.md)
+
+          Run: $run"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" -R "$GITHUB_REPOSITORY" -b "$body"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" -l incident -t "Uptime: $SITE is failing" -b "$body"
+          fi
+      - name: Close a resolved incident
+        if: steps.probe.outputs.fail == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" -l incident -s open --json number -q '.[0].number' 2>/dev/null || true)
+          [ -n "$open" ] && gh issue close "$open" -R "$GITHUB_REPOSITORY" -c "All probes green again: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+      - name: Fail the run on a failed probe
+        if: steps.probe.outputs.fail == '1'
+        run: exit 1

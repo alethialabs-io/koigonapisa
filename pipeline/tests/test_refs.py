@@ -333,3 +333,11 @@ def test_an_alineya_after_a_proposal_or_in_connection_is_of_the_last_article(reg
                                           ("nk", "chl-195/al-1/t-9")]  # fmt: skip
     assert got("по чл. 294, ал. 4 във връзка с ал. 2, чл. 301 от Наказателния кодекс")[1:] == [
         ("nk", "chl-294/al-2"), ("nk", "chl-301")]  # fmt: skip
+
+
+def test_an_elided_alineya_of_the_only_alineya_with_points(registry):
+    # НПК чл. 24, ал. 4 "по чл. 25, т. 5": чл. 25 has ал. 1 with т. 1 – 6 and ал. 2
+    units = {"chl-25", "chl-25/al-1", "chl-25/al-1/t-5", "chl-25/al-2"}
+    refs = extract_refs("в случаите по чл. 25, т. 5", act="npk", src=parse_slug("chl-24/al-4"),
+                        registry=registry, exists=lambda p: path_slug(p) in units)  # fmt: skip
+    assert [path_slug(r.path) for r in refs] == ["chl-25/al-1/t-5"]

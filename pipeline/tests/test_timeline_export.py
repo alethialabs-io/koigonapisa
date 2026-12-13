@@ -507,3 +507,43 @@ def test_points_a_replacement_leaves_out_are_repealed_by_it(registry: Registry) 
         last = c.history.versions[slug][-1]
         assert (last.start, last.stop, last.status) == ("2023-07-01", None, "repealed")
     assert c.history.versions["chl-1/al-2"][-1].status == "live"
+
+
+def test_a_reference_into_another_act_of_the_corpus_is_judged(registry: Registry) -> None:
+    # #112: ЗОП citing НК, judged against the whole corpus; the finding stays on ЗОП
+    from murtvi.certify import lean
+    from murtvi.export.build import finish_act, prepare_act
+
+    sk_base = ["КОДЕКС", "Семеен кодекс", "Чл. 1. (1) Първа.", "(2) Втора.",
+               "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+               "§ 1. Кодексът влиза в сила от деня на обнародването му в „Държавен "
+               "вестник“."]  # fmt: skip
+    sk_zid = ["ЗАКОН", "за изменение и допълнение на Семейния кодекс",
+              "(обн., ДВ, бр. 47 от 2009 г.)", "§ 1. В чл. 1 ал. 2 се отменя.",
+              "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
+              "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    sk = consolidate_sources(
+        slug="sk", short="СК", title="Семеен кодекс", kind="kodeks", genitive="Семейния кодекс",
+        base=(src("sk", 47, "2009-06-23", "Семеен кодекс"), sk_base),
+        amendments=[(src("zid-sk-2023-50", 50, "2023-06-20",
+                         "Закон за изменение и допълнение на Семейния кодекс"), sk_zid)],
+    )  # fmt: skip
+    base = [*BASE[:4], "Чл. 1а. Прилага се чл. 1, ал. 2 от Семейния кодекс.", *BASE[4:]]
+    zpp = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base), amendments=[],
+    )  # fmt: skip
+    p_sk, p_zpp = prepare_act(sk, registry, "2026-12-10"), prepare_act(zpp, registry, "2026-12-10")
+    assert any(r.tgt.act == "sk" and r.tgt.slug == "chl-1/al-2" for r in p_zpp.refs)
+    corpus = lean.build_corpus([p_sk.act(), p_zpp.act()])
+    targets = {"sk": (sk, p_sk.units), "zpp": (zpp, p_zpp.units)}
+    act = finish_act(p_zpp, "2026-12-10", corpus=corpus, targets=targets)
+    got = [(f.act, f.tgt.act, f.tgt.slug, f.kind) for f in act.findings if f.tgt.act == "sk"]
+    assert got == [("zpp", "sk", "chl-1/al-2", "repealed")]
+    f = next(f for f in act.findings if f.tgt.act == "sk")
+    assert f.brokenSince is not None and f.brokenSince.date == "2023-07-01"
+    assert "zid-sk-2023-50" in (f.brokenSince.cause.by.act if f.brokenSince.cause and
+                               f.brokenSince.cause.by else "")  # fmt: skip
+    # judged alone, the act does not judge references into other acts
+    alone = build_act(zpp, registry, "2026-12-10")
+    assert not [f for f in alone.findings if f.tgt.act == "sk"]

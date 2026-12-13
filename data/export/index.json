@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:08:08Z",
+  "generatedAt": "2026-12-13T12:40:46Z",
   "asOf": "2026-12-13",
   "demo": false,
   "acts": [
@@ -288,6 +288,33 @@
       }
     },
     {
+      "slug": "zna",
+      "kind": "zakon",
+      "title": "Закон за нормативните актове",
+      "short": "ЗНА",
+      "promulgated": {
+        "year": 1973,
+        "number": 27,
+        "date": "1973-04-03"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 30,
+        "date": "2026-03-27"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 96.7,
+        "references": 63,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
+          "signal": 0
+        }
+      }
+    },
+    {
       "slug": "zop",
       "kind": "zakon",
       "title": "Закон за обществените поръчки",
@@ -376,10 +403,10 @@
     }
   ],
   "totals": {
-    "acts": 13,
-    "references": 15599,
+    "acts": 14,
+    "references": 15662,
     "proven": 0,
-    "probable": 41,
+    "probable": 44,
     "signal": 52
   }
 }

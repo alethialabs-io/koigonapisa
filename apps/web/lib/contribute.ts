@@ -100,12 +100,14 @@ export interface Reviewer {
 
 /**
  * Lawyers credited by the name they typed into the review form (the form says the name is
- * published); anonymous reviews are counted but not named.
+ * published); anonymous reviews are counted but not named. A review closed as not planned
+ * (a test, spam or a withdrawn submission) is neither.
  */
 export function reviewers(reviewIssues: GhIssue[]): { named: Reviewer[]; anonymous: number } {
   const counts = new Map<string, number>();
   let anonymous = 0;
   for (const i of reviewIssues) {
+    if (i.state_reason === "not_planned") continue;
     const m = /\*\*Рецензент \/ Reviewer:\*\*\s*(.+)/.exec(i.body ?? "");
     const who = m?.[1]?.trim() ?? "";
     if (!who || /^анонимен/.test(who)) anonymous++;

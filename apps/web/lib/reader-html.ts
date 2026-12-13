@@ -158,3 +158,27 @@ export function readerHtml(
   }
   return out.join("");
 }
+
+/** Where a provision sits in the reader on `day`: its page (1 when the act is one page) and anchor. */
+const layouts = new WeakMap<Act, Map<string, { shown: Shown[]; pages: ReaderPage[] }>>();
+
+export function readerHrefOf(act: Act, day: string, slug: string): string {
+  // Thousands of provision pages ask about the same act and day while prerendering.
+  let byDay = layouts.get(act);
+  if (!byDay) layouts.set(act, (byDay = new Map()));
+  let layout = byDay.get(day);
+  if (!layout) {
+    const shown = shownUnits(act, day);
+    byDay.set(day, (layout = { shown, pages: readerPages(shown) }));
+  }
+  const { shown, pages } = layout;
+  let at = shown.findIndex((x) => x.unit.slug === slug);
+  // not shown on its own (pending): its nearest shown ancestor
+  for (let s = slug; at < 0 && s.includes("/"); ) {
+    s = s.slice(0, s.lastIndexOf("/"));
+    at = shown.findIndex((x) => x.unit.slug === s);
+  }
+  const n = at < 0 ? 1 : pages.findIndex((p) => at >= p.start && at < p.end) + 1;
+  const anchor = at < 0 ? "" : `#${shown[at]!.unit.slug}`;
+  return `/akt/${act.summary.slug}/tekst${n > 1 ? `?chast=${n}` : ""}${anchor}`;
+}

@@ -10,6 +10,7 @@ import { Container, JsonLd } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
 import { getAct, getIndex } from "@/lib/data";
+import { readerHrefOf } from "@/lib/reader-html";
 import { SITE_URL, localePath } from "@/lib/format";
 import { versionAt } from "@/lib/legal/timeline";
 import { slugAlias } from "@/lib/slug-alias";
@@ -60,6 +61,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
   const t = await getTranslations("inspector");
   const ts = await getTranslations("scrubber");
   const tr = await getTranslations("review");
+  const tread = await getTranslations("reader");
   const references = refsUnder(act, units);
   const findings = findingsUnder(act, units);
   const cited = [...references, ...findings];
@@ -108,6 +110,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
         </h1>
         <p className="mt-1 text-text-secondary">{actTitle(act, lang)}</p>
         <p className="mt-4 flex flex-wrap gap-4 text-[13px] text-text-secondary">
+          <Link className="mc-link" href={readerHrefOf(act, index.asOf, unit.slug)}>{tread("inText")}</Link>
           <a className="mc-link" href={localePath(lang, `/akt/${slug}/${unitSlug}.md`)}>Markdown</a>
           <Link className="mc-link" href={`/pregled?target=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{tr("action")}</Link>
         </p>

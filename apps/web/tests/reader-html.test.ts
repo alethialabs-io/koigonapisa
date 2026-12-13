@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { getAct, getActs, getIndex } from "@/lib/data";
 import { versionAt } from "@/lib/legal/timeline";
-import { esc, PAGE_UNITS, readerHtml, readerPages, shownUnits } from "@/lib/reader-html";
+import { esc, PAGE_UNITS, readerHrefOf, readerHtml, readerPages, shownUnits } from "@/lib/reader-html";
 
 const labels = { repealed: "отм.", voided: "обявен за противоконституционен", state: (s: string) => `S:${s}` };
 
@@ -68,5 +68,16 @@ describe("reader html", () => {
     const pages = readerPages(shownUnits(getAct("gpk")!, getIndex().asOf));
     expect(pages.length).toBeGreaterThan(2);
     expect(pages[0]!.first).toBe("чл. 1");
+  });
+
+  it("a provision links to its page and anchor in the reader", () => {
+    const act = getAct("gpk")!;
+    const asOf = getIndex().asOf;
+    expect(readerHrefOf(act, asOf, "chl-1")).toBe("/akt/gpk/tekst#chl-1");
+    const shown = shownUnits(act, asOf);
+    const pages = readerPages(shown);
+    const second = shown[pages[1]!.start + 5]!.unit.slug;
+    expect(readerHrefOf(act, asOf, second)).toBe(`/akt/gpk/tekst?chast=2#${second}`);
+    expect(readerHrefOf(getAct("zna")!, asOf, "chl-2")).toBe("/akt/zna/tekst#chl-2");
   });
 });

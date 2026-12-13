@@ -23,7 +23,7 @@
       "references": 1834,
       "findings": {
         "proven": 0,
-        "probable": 4,
+        "probable": 3,
         "signal": 0
       }
     }
@@ -366368,111 +366368,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 27 от ПЗР на ЗОП препраща към чл. 71, ал. 5 от ЗОП, която е отменена с ДВ, бр. 88 от 2023 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 27 of the Transitional and Final Provisions of ЗОП cites Art. 71(5) of ЗОП, which has been repealed by State Gazette No. 88/2023. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "zop-pzr-par-29-t-1--r2",
-      "act": "zop",
-      "reference": "zop-pzr-par-29-t-1--r2",
-      "src": {
-        "act": "zop",
-        "path": [
-          {
-            "t": "sec",
-            "n": 29,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 29, т. 1 от ПЗР на ЗОП",
-        "slug": "pzr/par-29/t-1"
-      },
-      "tgt": {
-        "act": "zop",
-        "path": [
-          {
-            "t": "art",
-            "n": 39,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 39 от ЗОП",
-        "slug": "chl-39"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2018-10-18",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2018,
-            "number": 86,
-            "date": "2018-10-18",
-            "idObj": 8358
-          },
-          "by": {
-            "act": "zid-zop-2018-86",
-            "path": [
-              {
-                "t": "sec",
-                "n": 22,
-                "s": 0,
-                "sup": 0
-              }
-            ],
-            "label": "§ 22 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-            "slug": "par-22"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116448",
-          "sha256": "090f06f72d697e3df2ec82d4ea4e3864cfb0efb6d088348b513e666407444e77",
-          "quote": "член 39",
-          "fact": "§ 29, т. 1 от ПЗР на ЗОП препраща към чл. 39 от ЗОП"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
-          "sha256": "4c26803a438d0e9b8a09855f9e2eef709fb243955e1146f4872711935122f2d2",
-          "quote": "Член 39 се отменя.",
-          "fact": "чл. 39 от ЗОП: repealed, ДВ, бр. 86 от 2018 г."
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zop",
-        "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_1__r2",
-        "statement": "check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 1 от ПЗР на ЗОП → чл. 39 от ЗОП -/\ndef r_zop_pzr_par_29_t_1__r2 : Reference :=\n  ⟨⟨12, [.sec .pzr 29 0 0, .item 1 0 0]⟩, ⟨12, [.art 39 0 0]⟩, .explicit, ⟨(ymd 2017 6 30), none⟩, some 437⟩\ntheorem f_zop_pzr_par_29_t_1__r2 : check corpus r_zop_pzr_par_29_t_1__r2 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000019968, g12000019968)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 88) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_1__r2_blame : firstBreak corpus r_zop_pzr_par_29_t_1__r2 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000019968, g12000019968)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 88) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T12:56:52+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 29, т. 1 от ПЗР на ЗОП препраща към чл. 39 от ЗОП, която е отменена с ДВ, бр. 86 от 2018 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 29, item 1 of the Transitional and Final Provisions of ЗОП cites Art. 39 of ЗОП, which has been repealed by State Gazette No. 86/2018. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -366555,7 +366456,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -366654,7 +366555,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -18,11 +18,11 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.9,
+      "score": 100.0,
       "references": 1158,
       "findings": {
         "proven": 0,
-        "probable": 2,
+        "probable": 0,
         "signal": 1
       }
     }
@@ -258371,7 +258371,7 @@
         "slug": "pzr/par-2/al-5"
       },
       "tgt": {
-        "act": "gpk",
+        "act": "unresolved",
         "path": [
           {
             "t": "art",
@@ -258392,7 +258392,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 218а, ал. 1, б. „а“ от ГПК",
+        "label": "чл. 218а, ал. 1, б. „а“ от отменен акт",
         "slug": "chl-218a/al-1/b-a"
       },
       "kind": "explicit",
@@ -284925,180 +284925,6 @@
       "explanation": {
         "bg": "чл. 47, ал. 7 от ГПК препраща към чл. 47, ал. 4 от ГПК, която е отменена с ДВ, бр. 86 от 2017 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („ал. 1 - 5“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 47(7) of ГПК cites Art. 47(4) of ГПК, which has been repealed by State Gazette No. 86/2017. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („ал. 1 - 5“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
-    },
-    {
-      "id": "gpk-chl-329-al-2--r3",
-      "act": "gpk",
-      "reference": "gpk-chl-329-al-2--r3",
-      "src": {
-        "act": "gpk",
-        "path": [
-          {
-            "t": "art",
-            "n": 329,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 329, ал. 2 от ГПК",
-        "slug": "chl-329/al-2"
-      },
-      "tgt": {
-        "act": "gpk",
-        "path": [
-          {
-            "t": "art",
-            "n": 78,
-            "s": 1,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 78а от ГПК",
-        "slug": "chl-78a"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2024-07-09",
-        "cause": {
-          "type": "ks-voided",
-          "dv": {
-            "year": 2024,
-            "number": 57,
-            "date": "2024-07-05",
-            "idObj": 11719
-          },
-          "ruling": "Решение № 11 от 1 юли 2024 г. по конституционно дело № 11 от 2024 г."
-        }
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=185263",
-          "sha256": "2e840b1e35fdfde70faad8b8450f52ca029e0a00c02e9b20cf6db0409f59b39a",
-          "quote": "по реда на чл. 78 и 78а",
-          "fact": "чл. 329, ал. 2 от ГПК препраща към чл. 78а от ГПК"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=220620",
-          "sha256": "893e68dc08c8aff3469f2b7e2b3a59a410be309c7c276d8b7471a12f575fa31d",
-          "quote": "Обявява за противоконституционни чл. 78а, чл. 140а, чл. 140б, чл. 267, ал. 3, чл. 314а, чл. 341а и чл. 374а от Гражданския процесуален кодекс",
-          "fact": "чл. 78а от ГПК: ks-voided, ДВ, бр. 57 от 2024 г."
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Gpk",
-        "theorem": "Corpus.Gpk.f_gpk_chl_329_al_2__r3",
-        "statement": "check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 13) = .defect .misdirected\nfirstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9)",
-        "source": "/-- чл. 329, ал. 2 от ГПК → чл. 78а от ГПК -/\ndef r_gpk_chl_329_al_2__r3 : Reference :=\n  ⟨⟨3, [.art 329 0 0, .para 2 0 0]⟩, ⟨3, [.art 78 1 0]⟩, .explicit, ⟨(ymd 2024 7 1), none⟩, some 2884⟩\ntheorem f_gpk_chl_329_al_2__r3 : check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 13) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_gpk_chl_329_al_2__r3_blame : firstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T12:56:52+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 329, ал. 2 от ГПК препраща към чл. 78а от ГПК. Когато препратката е приета, там е стоял друг текст (от 09.07.2024, ДВ, бр. 57 от 2024 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 329(2) of ГПК cites Art. 78а of ГПК. When the reference was enacted, a different text stood there (since 2024-07-09, State Gazette No. 57/2024). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "gpk-pzr-par-2-al-5--r4",
-      "act": "gpk",
-      "reference": "gpk-pzr-par-2-al-5--r4",
-      "src": {
-        "act": "gpk",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 2, ал. 5 от ПЗР на ГПК",
-        "slug": "pzr/par-2/al-5"
-      },
-      "tgt": {
-        "act": "gpk",
-        "path": [
-          {
-            "t": "art",
-            "n": 218,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 218а, ал. 1, б. „а“ от ГПК",
-        "slug": "chl-218a/al-1/b-a"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2008-03-01"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=5259",
-          "sha256": "77751d316652fcb714eeb12527f88bd5a7b2f17aa690ba2c10e2a16ee466114d",
-          "quote": "по чл. 218а, ал. 1, буква „а“",
-          "fact": "§ 2, ал. 5 от ПЗР на ГПК препраща към чл. 218а, ал. 1, б. „а“ от ГПК"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3951",
-          "sha256": "8c57ffba669102b96b7d39cd5ea4ef2ddaabcefab168eab844c689772c9ec74a",
-          "fact": "чл. 218а, ал. 1, б. „а“ от ГПК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Gpk",
-        "theorem": "Corpus.Gpk.f_gpk_pzr_par_2_al_5__r4",
-        "statement": "check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1)",
-        "source": "/-- § 2, ал. 5 от ПЗР на ГПК → чл. 218а, ал. 1, б. „а“ от ГПК -/\ndef r_gpk_pzr_par_2_al_5__r4 : Reference :=\n  ⟨⟨3, [.sec .pzr 2 0 0, .para 5 0 0]⟩, ⟨3, [.art 218 1 0, .para 1 0 0, .letter 1]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, none⟩\ntheorem f_gpk_pzr_par_2_al_5__r4 : check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 13) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_gpk_pzr_par_2_al_5__r4_blame : firstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T12:56:52+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 2, ал. 5 от ПЗР на ГПК препраща към чл. 218а, ал. 1, б. „а“ от ГПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 2(5) of the Transitional and Final Provisions of ГПК cites Art. 218а(1), letter „а“ of ГПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     }
   ]

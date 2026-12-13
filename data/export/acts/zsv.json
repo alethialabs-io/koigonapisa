@@ -19,12 +19,12 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 98.6,
+      "score": 98.7,
       "references": 1186,
       "findings": {
         "proven": 0,
-        "probable": 16,
-        "signal": 33
+        "probable": 14,
+        "signal": 31
       }
     }
   },
@@ -399586,7 +399586,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -399597,8 +399597,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 3 от ЗСВ",
-        "slug": "chl-175b/al-2/t-3"
+        "label": "чл. 175б, ал. 1, т. 3 от ЗСВ",
+        "slug": "chl-175b/al-1/t-3"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -399607,7 +399607,7 @@
       "live": {
         "from": "2020-02-11"
       },
-      "intended": 3186
+      "intended": 2957
     },
     {
       "id": "zsv-chl-175b-al-2-t-2--r4",
@@ -399647,7 +399647,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -399658,8 +399658,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 4 от ЗСВ",
-        "slug": "chl-175b/al-2/t-4"
+        "label": "чл. 175б, ал. 1, т. 4 от ЗСВ",
+        "slug": "chl-175b/al-1/t-4"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -399668,7 +399668,7 @@
       "live": {
         "from": "2020-02-11"
       },
-      "intended": 3187
+      "intended": 2958
     },
     {
       "id": "zsv-chl-175b-al-2-t-2--r5",
@@ -399708,7 +399708,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -399719,8 +399719,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 5 от ЗСВ",
-        "slug": "chl-175b/al-2/t-5"
+        "label": "чл. 175б, ал. 1, т. 5 от ЗСВ",
+        "slug": "chl-175b/al-1/t-5"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -399728,7 +399728,8 @@
       "end": 148,
       "live": {
         "from": "2020-02-11"
-      }
+      },
+      "intended": 2959
     },
     {
       "id": "zsv-chl-175b-al-2-t-2--r6",
@@ -399768,7 +399769,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -399779,8 +399780,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 6 от ЗСВ",
-        "slug": "chl-175b/al-2/t-6"
+        "label": "чл. 175б, ал. 1, т. 6 от ЗСВ",
+        "slug": "chl-175b/al-1/t-6"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -399788,7 +399789,8 @@
       "end": 148,
       "live": {
         "from": "2020-02-11"
-      }
+      },
+      "intended": 2960
     },
     {
       "id": "zsv-chl-175b-al-2-t-3--r1",
@@ -400060,7 +400062,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -400071,8 +400073,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 3 от ЗСВ",
-        "slug": "chl-175b/al-2/t-3"
+        "label": "чл. 175б, ал. 1, т. 3 от ЗСВ",
+        "slug": "chl-175b/al-1/t-3"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -400081,7 +400083,7 @@
       "live": {
         "from": "2020-02-11"
       },
-      "intended": 3186
+      "intended": 2957
     },
     {
       "id": "zsv-chl-175b-al-2-t-4--r4",
@@ -400121,7 +400123,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -400132,8 +400134,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 4 от ЗСВ",
-        "slug": "chl-175b/al-2/t-4"
+        "label": "чл. 175б, ал. 1, т. 4 от ЗСВ",
+        "slug": "chl-175b/al-1/t-4"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -400142,7 +400144,7 @@
       "live": {
         "from": "2020-02-11"
       },
-      "intended": 3187
+      "intended": 2958
     },
     {
       "id": "zsv-chl-175b-al-2-t-4--r5",
@@ -400182,7 +400184,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -400193,8 +400195,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 5 от ЗСВ",
-        "slug": "chl-175b/al-2/t-5"
+        "label": "чл. 175б, ал. 1, т. 5 от ЗСВ",
+        "slug": "chl-175b/al-1/t-5"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -400202,7 +400204,8 @@
       "end": 197,
       "live": {
         "from": "2020-02-11"
-      }
+      },
+      "intended": 2959
     },
     {
       "id": "zsv-chl-175b-al-2-t-4--r6",
@@ -400242,7 +400245,7 @@
           },
           {
             "t": "para",
-            "n": 2,
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -400253,8 +400256,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 175б, ал. 2, т. 6 от ЗСВ",
-        "slug": "chl-175b/al-2/t-6"
+        "label": "чл. 175б, ал. 1, т. 6 от ЗСВ",
+        "slug": "chl-175b/al-1/t-6"
       },
       "kind": "explicit",
       "quote": "по т. 3 – 6",
@@ -400262,7 +400265,8 @@
       "end": 197,
       "live": {
         "from": "2020-02-11"
-      }
+      },
+      "intended": 2960
     },
     {
       "id": "zsv-chl-175v-al-6--r1",
@@ -411527,7 +411531,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412354,7 +412358,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412459,7 +412463,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412558,7 +412562,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412663,7 +412667,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412768,7 +412772,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412873,7 +412877,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412972,7 +412976,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413085,7 +413089,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413535,7 +413539,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413646,7 +413650,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -414843,7 +414847,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -415031,352 +415035,6 @@
       "explanation": {
         "bg": "чл. 195, ал. 4 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 195(4) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
-    },
-    {
-      "id": "zsv-chl-175b-al-2-t-2--r5",
-      "act": "zsv",
-      "reference": "zsv-chl-175b-al-2-t-2--r5",
-      "src": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 2 от ЗСВ",
-        "slug": "chl-175b/al-2/t-2"
-      },
-      "tgt": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 5 от ЗСВ",
-        "slug": "chl-175b/al-2/t-5"
-      },
-      "kind": "dangling",
-      "tier": "signal",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2020-02-11"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=145456",
-          "sha256": "0aedc0195f99b23e433841b0c592cc9a8e0a59ad7fbb660773f35ebfba68c1c0",
-          "quote": "по т. 3 – 6",
-          "fact": "чл. 175б, ал. 2, т. 2 от ЗСВ препраща към чл. 175б, ал. 2, т. 5 от ЗСВ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4034",
-          "sha256": "b51ad7677ed321da1a9448f25b6e0d4516ef9b299b0b77b711262884186faee3",
-          "fact": "чл. 175б, ал. 2, т. 5 от ЗСВ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "explanation": {
-        "bg": "чл. 175б, ал. 2, т. 2 от ЗСВ препраща към чл. 175б, ал. 2, т. 5 от ЗСВ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по т. 3 – 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 175б(2), item 2 of ЗСВ cites Art. 175б(2), item 5 of ЗСВ, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по т. 3 – 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
-    },
-    {
-      "id": "zsv-chl-175b-al-2-t-2--r6",
-      "act": "zsv",
-      "reference": "zsv-chl-175b-al-2-t-2--r6",
-      "src": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 2 от ЗСВ",
-        "slug": "chl-175b/al-2/t-2"
-      },
-      "tgt": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 6 от ЗСВ",
-        "slug": "chl-175b/al-2/t-6"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2020-02-11"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=145456",
-          "sha256": "0aedc0195f99b23e433841b0c592cc9a8e0a59ad7fbb660773f35ebfba68c1c0",
-          "quote": "по т. 3 – 6",
-          "fact": "чл. 175б, ал. 2, т. 2 от ЗСВ препраща към чл. 175б, ал. 2, т. 6 от ЗСВ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4034",
-          "sha256": "b51ad7677ed321da1a9448f25b6e0d4516ef9b299b0b77b711262884186faee3",
-          "fact": "чл. 175б, ал. 2, т. 6 от ЗСВ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zsv",
-        "theorem": "Corpus.Zsv.f_zsv_chl_175b_al_2_t_2__r6",
-        "statement": "check corpus r_zsv_chl_175b_al_2_t_2__r6 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_zsv_chl_175b_al_2_t_2__r6 = some (ymd 2020 2 11)",
-        "source": "/-- чл. 175б, ал. 2, т. 2 от ЗСВ → чл. 175б, ал. 2, т. 6 от ЗСВ -/\ndef r_zsv_chl_175b_al_2_t_2__r6 : Reference :=\n  ⟨⟨13, [.art 175 2 0, .para 2 0 0, .item 2 0 0]⟩, ⟨13, [.art 175 2 0, .para 2 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, none⟩\ntheorem f_zsv_chl_175b_al_2_t_2__r6 : check corpus r_zsv_chl_175b_al_2_t_2__r6 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (13000089616, g13000089616)) (List.mem_flatten.mpr ⟨p_48, List.mem_of_getElem? (i := 48) rfl, List.mem_of_getElem? (i := 5) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zsv_chl_175b_al_2_t_2__r6_blame : firstBreak corpus r_zsv_chl_175b_al_2_t_2__r6 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000089616, g13000089616)) (List.mem_flatten.mpr ⟨p_48, List.mem_of_getElem? (i := 48) rfl, List.mem_of_getElem? (i := 5) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T12:56:52+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 175б, ал. 2, т. 2 от ЗСВ препраща към чл. 175б, ал. 2, т. 6 от ЗСВ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 175б(2), item 2 of ЗСВ cites Art. 175б(2), item 6 of ЗСВ, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "zsv-chl-175b-al-2-t-4--r5",
-      "act": "zsv",
-      "reference": "zsv-chl-175b-al-2-t-4--r5",
-      "src": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 4 от ЗСВ",
-        "slug": "chl-175b/al-2/t-4"
-      },
-      "tgt": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 5 от ЗСВ",
-        "slug": "chl-175b/al-2/t-5"
-      },
-      "kind": "dangling",
-      "tier": "signal",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2020-02-11"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=145456",
-          "sha256": "0aedc0195f99b23e433841b0c592cc9a8e0a59ad7fbb660773f35ebfba68c1c0",
-          "quote": "по т. 3 – 6",
-          "fact": "чл. 175б, ал. 2, т. 4 от ЗСВ препраща към чл. 175б, ал. 2, т. 5 от ЗСВ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4034",
-          "sha256": "b51ad7677ed321da1a9448f25b6e0d4516ef9b299b0b77b711262884186faee3",
-          "fact": "чл. 175б, ал. 2, т. 5 от ЗСВ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "explanation": {
-        "bg": "чл. 175б, ал. 2, т. 4 от ЗСВ препраща към чл. 175б, ал. 2, т. 5 от ЗСВ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по т. 3 – 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 175б(2), item 4 of ЗСВ cites Art. 175б(2), item 5 of ЗСВ, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по т. 3 – 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
-    },
-    {
-      "id": "zsv-chl-175b-al-2-t-4--r6",
-      "act": "zsv",
-      "reference": "zsv-chl-175b-al-2-t-4--r6",
-      "src": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 4 от ЗСВ",
-        "slug": "chl-175b/al-2/t-4"
-      },
-      "tgt": {
-        "act": "zsv",
-        "path": [
-          {
-            "t": "art",
-            "n": 175,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 175б, ал. 2, т. 6 от ЗСВ",
-        "slug": "chl-175b/al-2/t-6"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2020-02-11"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=145456",
-          "sha256": "0aedc0195f99b23e433841b0c592cc9a8e0a59ad7fbb660773f35ebfba68c1c0",
-          "quote": "по т. 3 – 6",
-          "fact": "чл. 175б, ал. 2, т. 4 от ЗСВ препраща към чл. 175б, ал. 2, т. 6 от ЗСВ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4034",
-          "sha256": "b51ad7677ed321da1a9448f25b6e0d4516ef9b299b0b77b711262884186faee3",
-          "fact": "чл. 175б, ал. 2, т. 6 от ЗСВ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zsv",
-        "theorem": "Corpus.Zsv.f_zsv_chl_175b_al_2_t_4__r6",
-        "statement": "check corpus r_zsv_chl_175b_al_2_t_4__r6 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_zsv_chl_175b_al_2_t_4__r6 = some (ymd 2020 2 11)",
-        "source": "/-- чл. 175б, ал. 2, т. 4 от ЗСВ → чл. 175б, ал. 2, т. 6 от ЗСВ -/\ndef r_zsv_chl_175b_al_2_t_4__r6 : Reference :=\n  ⟨⟨13, [.art 175 2 0, .para 2 0 0, .item 4 0 0]⟩, ⟨13, [.art 175 2 0, .para 2 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, none⟩\ntheorem f_zsv_chl_175b_al_2_t_4__r6 : check corpus r_zsv_chl_175b_al_2_t_4__r6 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (13000089616, g13000089616)) (List.mem_flatten.mpr ⟨p_48, List.mem_of_getElem? (i := 48) rfl, List.mem_of_getElem? (i := 5) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zsv_chl_175b_al_2_t_4__r6_blame : firstBreak corpus r_zsv_chl_175b_al_2_t_4__r6 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000089616, g13000089616)) (List.mem_flatten.mpr ⟨p_48, List.mem_of_getElem? (i := 48) rfl, List.mem_of_getElem? (i := 5) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T12:56:52+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 175б, ал. 2, т. 4 от ЗСВ препраща към чл. 175б, ал. 2, т. 6 от ЗСВ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 175б(2), item 4 of ЗСВ cites Art. 175б(2), item 6 of ЗСВ, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -415581,7 +415239,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -415700,7 +415358,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T12:56:52+00:00",
+        "checked": "2026-12-13T13:24:08+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

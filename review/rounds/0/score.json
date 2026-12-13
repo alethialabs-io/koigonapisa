@@ -1,0 +1,80 @@
+{
+  "kinds": {
+    "absent": {
+      "confirm": 6,
+      "dispute": 0,
+      "unclear": 0,
+      "precision": 1.0,
+      "wilson": [
+        0.6096657120978346,
+        1.0
+      ],
+      "proven": false
+    },
+    "dangling": {
+      "confirm": 4,
+      "dispute": 9,
+      "unclear": 0,
+      "precision": 0.3076923076923077,
+      "wilson": [
+        0.12680703655710515,
+        0.5763065681945096
+      ],
+      "proven": false
+    },
+    "ks-voided": {
+      "confirm": 3,
+      "dispute": 0,
+      "unclear": 0,
+      "precision": 1.0,
+      "wilson": [
+        0.4385029682449546,
+        1.0
+      ],
+      "proven": false
+    },
+    "misdirected": {
+      "confirm": 8,
+      "dispute": 1,
+      "unclear": 0,
+      "precision": 0.8888888888888888,
+      "wilson": [
+        0.5650002944233439,
+        0.9801091123614551
+      ],
+      "proven": false
+    },
+    "repealed": {
+      "confirm": 52,
+      "dispute": 2,
+      "unclear": 0,
+      "precision": 0.9629629629629629,
+      "wilson": [
+        0.8746482308272452,
+        0.9897836320515545
+      ],
+      "proven": false
+    }
+  },
+  "missed": {
+    "dispute": 0,
+    "of": 40,
+    "wilson": [
+      0.0,
+      0.08762160119728664
+    ]
+  },
+  "agreement": {
+    "pairs": 125,
+    "raw": 0.976,
+    "kappa": 0.8623853211009173,
+    "kappaByKind": {
+      "absent": null,
+      "dangling": 0.8311688311688313,
+      "in-order": 0.4936708860759484,
+      "ks-voided": null,
+      "misdirected": 1.0,
+      "repealed": 0.6582278481012661
+    }
+  }
+}

@@ -314,6 +314,23 @@ def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
             for k in st.subtree(n.path):
                 k.status = "repealed"
                 k.change = Change("repealed", src.id, raw=f"({rep.raw})", dv=dv)
+            continue
+        # "(2) (… обявена за противоконституционна с РКС № 13 от 2022 г. – ДВ, бр. 79 от
+        # 2022 г.) Който системно …" (НК чл. 329): the seed prints a voided unit's text
+        void = next((x for x in reversed(notes) if x.voided), None)
+        if void is not None and re.search(r"обявен\s", void.raw) and len(n.path) > 1:
+            # "Чл. 259а. (Нов – …, обявен за противоконституционен с РКС № 14 от 2000 г.)
+            # (1) …": "обявен" (masculine) is the article, printed on the line of its ал. 1
+            n = st.nodes[path_slug(n.path[:1])]
+        if void is not None and n.status == "live":
+            dv = None
+            if void.issue is not None:
+                y, num = void.issue
+                date = doc.date_of(y, num)
+                dv = DvIssue(year=y, number=num, date=date) if date else None
+            for k in st.subtree(n.path):
+                k.status = "voided"
+                k.change = Change("ks-voided", src.id, raw=f"({void.raw})", dv=dv)
     return st
 
 

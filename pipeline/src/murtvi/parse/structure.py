@@ -167,8 +167,13 @@ def _is_unit_start(line: str) -> bool:
         or _ITEM_RE.match(line)
         or _LETTER_RE.match(cyrillic_letter(line))
         or parse_heading(line)
+        or _NAMED_PART_RE.match(line)
         or parse_zone(line)
     )
+
+
+#: A part named by a word, not numbered: "ОБЩА ЧАСТ", "Особена част" (НК)
+_NAMED_PART_RE = re.compile(r"^\s*(Обща|Особена)\s+част\s*$", re.IGNORECASE)
 
 
 def _quote_balance(line: str) -> int:
@@ -209,6 +214,7 @@ class _ActBuilder:
         self.item: ParsedUnit | None = None
         self.letter: ParsedUnit | None = None
         self.pending_heading: str | None = None
+        self.named: set[str] = set()  # parts named by a word ("Обща част"), not numbered
 
     # -- helpers -------------------------------------------------------------------
 
@@ -243,7 +249,10 @@ class _ActBuilder:
             path = (*(self.heads["part"].path if "part" in self.heads else ()), seg)
         elif t == "chapter":
             self.heads = {k: v for k, v in self.heads.items() if k in ("part", "division")}
-            path = (seg,)
+            part = self.heads.get("part")
+            # НК: "Обща част" and "Особена част" each number their chapters from "Глава
+            # първа"; a chapter is a chapter of its part
+            path = (*part.path, seg) if part is not None and part.slug in self.named else (seg,)
         else:  # section restarts per chapter
             self.heads = {k: v for k, v in self.heads.items() if k != "section"}
             path = (*(self.heads["chapter"].path if "chapter" in self.heads else ()), seg)
@@ -391,6 +400,16 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
         if zone is not None:
             b.zone = zone
             b.top = b.para = b.item = b.letter = None
+            mode = "body"
+            last_line_open = False
+            i += 1
+            continue
+
+        if (mp := _NAMED_PART_RE.match(line)) is not None:
+            # "ОБЩА ЧАСТ" / "ОСОБЕНА ЧАСТ" (Наказателен кодекс, ДВ бр. 26/1968)
+            seg = Segment(t="part", n=1 if mp.group(1).lower() == "обща" else 2)
+            b.heading(seg, line.strip().capitalize(), i)
+            b.named.add(path_slug((seg,)))
             mode = "body"
             last_line_open = False
             i += 1

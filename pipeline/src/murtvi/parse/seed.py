@@ -31,6 +31,8 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
+from lxml import html as lhtml
+
 from murtvi.legal.paths import parse_zone
 from murtvi.model import DvIssue
 from murtvi.parse.normalize import normalize_text
@@ -56,7 +58,10 @@ _JUNK_RE = re.compile(r"^(?:PAGE|NUMPAGES)\s+\\\*|^\s*$")
 _NOTE_HEAD = (
     r"(?:нов|нова|ново|нови|изм\.?|доп\.?|отм\.?|загл\.|предиш\w*|"
     r"в\s+сила|обявен\w*|попр\.?|изключ\w*|възстановен\w*|отменен\w*|"
-    r"текстът\s+на|ал\.\s*\d+\s+обявена)"
+    r"текстът\s+на|ал\.\s*\d+\s+обявена|"
+    # НК (mjs.bg): "(Зал. – ДВ, бр. 28 от 1982 г.)", "(Ал. 2 отм., предишна ал. 3, изм. –
+    # ДВ, бр. 89 от 1986 г.)", "(Глава седма „…“ с чл. 251 – 268 отм. – ДВ, бр. 10 от 1993 г.)"
+    r"зал\.?|ал\.\s*\d+[а-я]?\s+(?:отм|зал)\.|глава\s+\S+\s+„)"
 )
 _NOTE_RE = re.compile(
     r"\s*\(\s*" + _NOTE_HEAD + r"(?:[^()]|\([^()]*\))*?(?:ДВ|РКС|Решение)(?:[^()]|\([^()]*\))*\)",
@@ -66,8 +71,16 @@ _NOTE_RE = re.compile(
 #: бр. 59 от 1998 г., бр. 39 от 2011 г.)", "…, отм., бр. 109 от 2020 г.").
 _ISSUE_RE = re.compile(r"(?:ДВ,?\s*)?бр\.\s*(\d+)\s+от\s+(\d{4})")
 _IN_FORCE_RE = re.compile(r"в\s+сила\s+от\s+(\d{1,2})\.(\d{1,2})\.(\d{4})")
-_REPEAL_RE = re.compile(r"\bотм\.", re.I)
+#: "заличен" ("Зал.") is how the 1982 amendments of НК strike a unit: repealed
+_REPEAL_RE = re.compile(r"\b(?:отм|зал)\.", re.I)
 _RESTORE_RE = re.compile(r"възстановен", re.I)
+#: "обявен(а/о) за противоконституцион(ен/на/но)", with "в частта „…“" before or after
+_VOID_RE = re.compile(
+    r"(?P<part>в\s+частта\b[^()]*?)?обявен\w*\s+за\s+противоконституцион\w*"
+    r"(?P<part2>\s+в\s+частта)?",
+    re.I,
+)
+_REENACT_RE = re.compile(r"\b(?:нов|нова|ново|изм\.|доп\.)", re.I)
 #: A designator left alone once its note is cut ("3." of "3. (отм. - ДВ, …)").
 _BARE_RE = re.compile(
     r"^(?:(?:Чл\.\s*\d+[а-я]?\.)?\s*\(\d+[а-я]?\)|\d+[а-я]?\.|[а-я]\)|§\s*\d+[а-я]?\.|"
@@ -90,6 +103,10 @@ class SeedNote:
     issue: tuple[int, int] | None = None
     #: In-force date of the last action, if stated.
     in_force: str | None = None
+    #: The last action is a Constitutional Court ruling that voids the whole unit
+    #: ("обявена за противоконституционна с РКС № 7 от 2025 г. – ДВ, бр. 50 от 2025 г."),
+    #: not words of it ("… в частта „…“ …"); its (year, number) is :attr:`issue`.
+    voided: bool = False
 
 
 def read_note(raw: str) -> SeedNote:
@@ -111,7 +128,18 @@ def read_note(raw: str) -> SeedNote:
     if repealed and dates:
         d, mo, y = dates[0]
         in_force = f"{y}-{int(mo):02d}-{int(d):02d}"
-    return SeedNote(raw=body, repealed=repealed, issue=issue, in_force=in_force)
+    voided = False
+    if not repealed and (v := list(_VOID_RE.finditer(body))):
+        after = body[v[-1].end() :]
+        # nothing re-enacts it after the ruling ("…, нова – ДВ, бр. 32 от 2026 г.")
+        # "доп. от ДВ, бр. 50 от 1995 г. е обявено за противоконституционно" (НК чл. 201):
+        # what "е обявено" names is a change, not the unit
+        whole = not (v[-1].group("part") or v[-1].group("part2"))
+        whole = whole and not re.search(r"\bе\s+$", body[: v[-1].start()])
+        voided = whole and not _REENACT_RE.search(after)
+        if voided and (ks := _ISSUE_RE.findall(after)):
+            issue = (int(ks[0][1]), int(ks[0][0]))
+    return SeedNote(raw=body, repealed=repealed, issue=issue, in_force=in_force, voided=voided)
 
 
 def strip_notes(line: str) -> tuple[str, list[SeedNote]]:
@@ -321,6 +349,51 @@ def unwrap_apis_pdf_text(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
+#: Blocks of an APIS HTML export that carry text, by class; the rest is page furniture
+#: (the "Редакции" / "Препратки" buttons).
+_APIS_HTML_HEADS = frozenset({
+    "TitleDocument", "PreHistory", "HistoryOfDocument", "Heading", "Section",
+    "TransitionalFinalEdicts", "FinalEdicts", "AdditionalEdicts",
+})  # fmt: skip
+_APIS_HTML_UNITS = frozenset({"Article", "FinalEdictsArticle"})
+_SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def apis_html_text(raw: bytes) -> str:
+    """One provision per line from an APIS HTML export (the consolidated texts the
+    Ministry of Justice serves at mjs.bg/home/normdoc/…).
+
+    A heading block prints its designator and title as lines of one paragraph ("Глава
+    първа." / "ЗАДАЧА И ПРЕДЕЛИ …"); they are joined with a space, as in the APIS .doc
+    exports ("Глава първа. ПРЕДМЕТ И ОСНОВНИ ПРИНЦИПИ", НАП's ДОПК). Each paragraph of an
+    article is a <div> of its own and becomes a line."""
+    # the server sends UTF-8 (Content-Type); the page itself may not say so
+    body = lhtml.document_fromstring(raw.decode("utf-8")).find("body")
+    if body is None:
+        raise ValueError("seed: no <body> in the HTML export")
+    for br in body.iter("br"):
+        br.tail = " " + (br.tail or "")
+    for sup in body.iter("sup", "SUP"):
+        # "Чл. 278б<SUP>1</SUP>." → "Чл. 278б¹." (as the parser reads ДВ's superscripts)
+        sup.text = (sup.text or "").translate(_SUPERSCRIPT)
+    out: list[str] = []
+
+    def text(el: object) -> str:
+        return " ".join("".join(el.itertext()).split())  # type: ignore[attr-defined]
+
+    for el in body:
+        cls = el.get("class") or ""
+        if cls in _APIS_HTML_HEADS:
+            if line := text(el):
+                out.append(line)
+        elif cls in _APIS_HTML_UNITS:
+            divs = [d for d in el if d.tag == "div"]
+            for d in divs or [el]:
+                if line := text(d):
+                    out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -329,6 +402,7 @@ __all__ = [
     "REPEALED_MARK",
     "SeedDoc",
     "SeedNote",
+    "apis_html_text",
     "parse_history",
     "read_note",
     "read_seed",

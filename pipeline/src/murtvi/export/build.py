@@ -1392,7 +1392,8 @@ def build_findings(
             lean.unit_key(r.src.act, r.src.path),
             lean.unit_key(r.tgt.act, r.tgt.path),
             r.kind,
-            sem.Span(sem.day(r.live.from_), stop),
+            # before a seeded act's first record the citation is unknown, not a defect
+            sem.checkable(corpus, r.tgt.act, sem.Span(sem.day(r.live.from_), stop)),
             r.intended,
         )
         verdict = sem.check(corpus, sr, d)

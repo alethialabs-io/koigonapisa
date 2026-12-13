@@ -1941,9 +1941,48 @@ def finish_act(
     )  # fmt: skip
 
 
+def complete_seeded(prepared: list[Prepared]) -> None:
+    """A seed prints a repealed or voided unit as one line, without its алинеи and точки
+    ("Чл. 271. (Отм. – ДВ, бр. 99 от 1989 г.)", НК). A cited unit under such an ancestor
+    is repealed or voided with it, not "never existed" (#113): each one cited is added to
+    its act with the ancestor's repealed or voided versions."""
+    by_act = {p.c.slug: p for p in prepared}
+    for p in prepared:
+        for r in p.refs:
+            t = by_act.get(r.tgt.act)
+            if t is None or t.c.seed is None or not r.tgt.path:
+                continue
+            have = {u.slug: u for u in t.units}
+            if r.tgt.slug in have:
+                continue
+            path = list(r.tgt.path)
+            anc = next(
+                (have[s] for k in range(len(path) - 1, 0, -1)
+                 if (s := path_slug(tuple(path[:k]))) in have),
+                None,
+            )  # fmt: skip
+            if anc is None or not anc.versions:
+                continue
+            first = anc.versions[0]
+            if first.status not in ("repealed", "voided") or (
+                first.span.from_ != t.c.history.base_in_force
+            ):
+                continue  # gone after the seed: the seed printed its children
+            versions: list[Version] = []
+            for v in anc.versions:
+                if v.status not in ("repealed", "voided"):
+                    break
+                versions.append(v.model_copy(update={"text": None, "textSha256": None,
+                                                     "lineage": None}))  # fmt: skip
+            t.units.append(Unit(slug=r.tgt.slug, path=path, label=format_path(tuple(path)),
+                                parent=anc.slug, versions=versions))  # fmt: skip
+
+
 def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
     """One act judged alone (its references into other acts are not judged)."""
-    return finish_act(prepare_act(c, registry, as_of), as_of)
+    p = prepare_act(c, registry, as_of)
+    complete_seeded([p])
+    return finish_act(p, as_of)
 
 
 def build_graph(acts: list[Act], as_of: str) -> Graph:
@@ -2045,6 +2084,7 @@ def export(
             raise KeyError(f"no consolidation recipe for '{slug}' in consolidation.yaml")
         c = consolidate(slug, fetcher, registry, recipes[slug])
         prepared.append(prepare_act(c, registry, as_of))
+    complete_seeded(prepared)
     # #112: every act's references are judged against all the acts rebuilt in this run
     corpus = lean.build_corpus([p.act() for p in prepared])
     targets = {p.c.slug: (p.c, p.units) for p in prepared}

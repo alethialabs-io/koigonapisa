@@ -89,3 +89,48 @@ def test_struck_and_voided_units_in_a_seed() -> None:
     assert st.nodes["chl-3"].status == "voided"
     assert st.nodes["chl-3/al-2"].status == "voided"
     assert st.nodes["chl-1"].status == "live"
+
+
+def test_a_cited_unit_under_a_seed_repealed_ancestor_is_repealed_with_it() -> None:
+    # #113: ЗАНН ДР § 2 cites „чл. 271, ал. 1 … от действуващия Наказателен кодекс“; the
+    # seed prints „Чл. 271. (Отм. – ДВ, бр. 99 от 1989 г.)“ without its алинеи
+    from murtvi.certify import lean
+    from murtvi.export.build import (
+        Recipe, complete_seeded, consolidate_sources, finish_act, prepare_act,
+    )  # fmt: skip
+    from murtvi.refs.registry import load_registry
+    from murtvi.timeline import Source as Src
+
+    registry = load_registry()
+    doc = read_seed(apis_html_text(HTML.encode()), type_word="КОДЕКС")
+    sha = "0" * 64
+    seed_src = Src(id="seed-nk", title="seed", short="seed МП", dv=doc.last, url="u",
+                   sha256=sha, id_mat=0, seed=True)  # fmt: skip
+    nk = consolidate_sources(
+        slug="nk", short="НК", title="Наказателен кодекс", kind="kodeks",
+        base=(seed_src, doc.lines), amendments=[], seed=doc,
+        recipe=Recipe("nk", {}, [], seed={"inForce": "2026-06-20"}),
+    )  # fmt: skip
+    from murtvi.model import DvIssue
+
+    zpp_src = Src(id="zpp", title="Закон за примерните препратки", short="ЗПП",
+                  dv=DvIssue(year=2019, number=12, date="2019-02-08"), url="u", sha256=sha,
+                  id_mat=0)  # fmt: skip
+    zpp = consolidate_sources(
+        slug="zpp", short="ЗПП", title="Закон за примерните препратки", kind="zakon",
+        base=(zpp_src, ["ЗАКОН", "за примерните препратки",
+                        "Чл. 1. Прилага се чл. 2, ал. 1 от Наказателния кодекс.",
+                        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+                        "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+                        "вестник“."]),
+        amendments=[],
+    )  # fmt: skip
+    p_nk, p_zpp = prepare_act(nk, registry, "2026-12-14"), prepare_act(zpp, registry, "2026-12-14")
+    assert "chl-2/al-1" not in {u.slug for u in p_nk.units}
+    complete_seeded([p_nk, p_zpp])
+    added = next(u for u in p_nk.units if u.slug == "chl-2/al-1")
+    assert [v.status for v in added.versions] == ["repealed"]
+    corpus = lean.build_corpus([p_nk.act(), p_zpp.act()])
+    targets = {"nk": (nk, p_nk.units), "zpp": (zpp, p_zpp.units)}
+    act = finish_act(p_zpp, "2026-12-14", corpus=corpus, targets=targets)
+    assert [(f.tgt.slug, f.kind) for f in act.findings] == [("chl-2/al-1", "repealed")]

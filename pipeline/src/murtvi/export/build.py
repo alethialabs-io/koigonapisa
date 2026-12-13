@@ -1450,6 +1450,26 @@ def _by_act(v: Version | None) -> str | None:
     return v.cause.by.act if v is not None and v.cause.by is not None else None
 
 
+def _enacted(c: Consolidated, r: Reference, by_slug: dict[str, Unit]) -> str:
+    """When the citing words were enacted, as far as the data shows: the reference's own
+    start, or, in a seeded act, the act's promulgation for a unit the seed prints without
+    any change note (ДОПК ПЗР § 6, ал. 1 is the text of 2005, though the seed starts in
+    2021)."""
+    if c.seed is None or not c.promulgated:
+        return r.live.from_
+    unit = by_slug.get(r.src.slug)
+    if unit is None or any(v.cause.type != "seed" for v in unit.versions):
+        return r.live.from_
+    noted = {u.slug for u in c.base_act.units if c.seed.notes.get(u.line)}
+    chain = [
+        r.src.slug,
+        *(r.src.slug.rsplit("/", k)[0] for k in range(1, r.src.slug.count("/") + 1)),
+    ]
+    if any(s in noted for s in chain):
+        return r.live.from_
+    return c.promulgated.date or r.live.from_
+
+
 def _kept_on_purpose(
     kind: str,
     r: Reference,
@@ -1520,7 +1540,7 @@ def build_findings(
             continue  # out of the corpus, or the act as a whole ("този закон")
         tc, tunits = targets[r.tgt.act]
         prom = (tc.promulgated or tc.base.dv).date
-        if r.tgt.act != c.slug and prom and r.live.from_ < prom:
+        if r.tgt.act != c.slug and prom and _enacted(c, r, by_slug) < prom:
             # "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената стойност" in ДОПК's ПЗР of
             # 2005: words enacted before the cited act was promulgated (ЗДДС, 2006) name the
             # act of that title then in force, its predecessor; out of the corpus

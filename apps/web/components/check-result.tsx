@@ -87,6 +87,20 @@ export function CheckResultView({ result, lang, demo }: { result: CheckResult; l
       </Notice>
     );
   }
+  if (result.type === "before-seed") {
+    return (
+      <Notice title={t("beforeSeed")}>
+        <p className="mt-1 font-mono text-[12px] text-text-tertiary">{result.label}</p>
+        <p className="mt-3 text-[14px] text-text-secondary">
+          {t("beforeSeedDetail", { act: result.act.short, from: formatDate(result.knownFrom, lang) })}
+        </p>
+        <p className="mt-3 text-[14px]">
+          <Link href={result.href} className="mc-link">{t("beforeSeedLink", { from: formatDate(result.knownFrom, lang) })}</Link>
+        </p>
+        {demoNote}
+      </Notice>
+    );
+  }
 
   const r = result;
   const ok = r.verdict === "ok";

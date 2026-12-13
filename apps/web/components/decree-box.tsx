@@ -175,7 +175,9 @@ function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: R
       if (res.kernel?.agrees) line += ` [Lean: ${res.kernel.theorem}]`;
       if (res.finding) line += ` ${SITE_URL}/nahodka/${res.finding.id}`;
       for (const x of l.later) line += `; ${t("later", { date: formatDate(x.date, lang), when: t(`when.${x.when}`), verdict: verdictWord(tc, x.verdict) })}`;
+      if (!res.kernel?.agrees && !res.finding) line += ` [${tc("uncertified")}]`;
     } else if (res.type === "uncovered") line += t("uncovered");
+    else if (res.type === "before-seed") line += t("beforeSeed", { from: formatDate(res.knownFrom, lang) });
     else if (res.type === "no-act") line += t("noAct");
     else if (res.type === "ambiguous") line += t("ambiguous");
     lines.push(line);
@@ -199,7 +201,16 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
     </span>
   );
   if (r.type !== "verdict") {
-    const note = r.type === "uncovered" ? t("uncovered") : r.type === "no-act" ? t("noAct") : r.type === "ambiguous" ? t("ambiguous") : "";
+    const note =
+      r.type === "uncovered"
+        ? t("uncovered")
+        : r.type === "before-seed"
+          ? t("beforeSeed", { from: formatDate(r.knownFrom, lang) })
+          : r.type === "no-act"
+            ? t("noAct")
+            : r.type === "ambiguous"
+              ? t("ambiguous")
+              : "";
     return (
       <li className="py-4" data-verdict={r.type}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -259,6 +270,7 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
         </div>
       ) : null}
       <p className="mt-2 text-[12px] text-text-tertiary">{tb.proves}</p>
+      <p className="mt-0.5 text-[12px] text-text-tertiary">{tb.doesNotProve}</p>
     </li>
   );
 }

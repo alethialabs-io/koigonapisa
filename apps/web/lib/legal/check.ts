@@ -24,6 +24,11 @@ export interface CheckDataset {
   acts: Act[];
   /** Kernel-checked unit timelines per act, when certify produced them. */
   timelines?: (act: string) => KernelIndex | undefined;
+  /**
+   * The first day an act built from a seed (an official consolidated text) is known (#110): its
+   * seed's entry into force. Before it we have no text of the act, so nothing is checked.
+   */
+  knownFrom?: (act: string) => string | undefined;
 }
 
 /** The Lean theorem that decides this verdict, when the unit has a certified timeline. */
@@ -87,7 +92,21 @@ export type CheckResult =
   | { type: "no-act"; input: string; label: string; covered: CoveredAct[] }
   | { type: "uncovered"; input: string; actText: string; label: string; covered: CoveredAct[] }
   | { type: "ambiguous"; input: string; act: CoveredAct; candidates: { label: string; href: string }[] }
+  | BeforeSeedResult
   | CheckVerdictResult;
+
+/** A covered act built from a seed, cited on a day before the seed: not checked (#110). */
+export interface BeforeSeedResult {
+  type: "before-seed";
+  input: string;
+  date: string;
+  act: CoveredAct;
+  label: string;
+  /** The first day the act is known to us. */
+  knownFrom: string;
+  /** The provision (or the act) on the first known day. */
+  href: string;
+}
 
 const DV_BASE = "https://dv.parliament.bg/DVWeb";
 
@@ -224,6 +243,19 @@ export function checkParsed(ds: CheckDataset, text: string, parsed: ParsedCitati
     };
   }
   const path = candidates[0]!;
+  const knownFrom = ds.knownFrom?.(act.summary.slug);
+  if (knownFrom && d < knownFrom) {
+    const unit = act.units.find((u) => u.path.length > 0 && samePath(u.path, path));
+    return {
+      type: "before-seed",
+      input: text,
+      date: d,
+      act: actInfo,
+      label: pathLabel(path, short),
+      knownFrom,
+      href: `/akt/${act.summary.slug}${unit ? `/${unit.slug}` : ""}?den=${knownFrom}`,
+    };
+  }
   const zoneAssumed = path === parsed.path ? undefined : path.find((s) => s.t === "sec")?.zone;
 
   const { verdict, unit, version } = checkUnit(act, path, d);

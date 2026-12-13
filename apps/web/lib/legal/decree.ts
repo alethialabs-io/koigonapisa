@@ -73,7 +73,8 @@ export interface DecreeCheck {
   links: DecreeLink[];
   /** „чл.“ / „§“ we could not read as a provision. */
   unread: Unread[];
-  counts: { links: number; ok: number; defects: number; uncovered: number; unresolved: number };
+  /** `unchecked`: a seeded act cited before its seed (#110), neither in order nor defective. */
+  counts: { links: number; ok: number; defects: number; uncovered: number; unchecked: number; unresolved: number };
   asOf: string;
   truncated: boolean;
 }
@@ -118,16 +119,39 @@ export function normaliseDecree(text: string): string {
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Patterns that name a known act at the start of a string: its acronym or its (inflected) title. */
+/**
+ * One title word, with or without the definite article (round np-0, D2): decrees write
+ * „Закона за движение по пътищата“ for „движението“ and „за данъка върху добавената стойност“
+ * for „данък“. Short words (за, по, и, на) stay as written.
+ */
+export function withArticle(word: string): string {
+  const w = word.toLowerCase();
+  if (!/^\p{L}{4,}$/u.test(word)) return esc(word);
+  const cap = (x: string) => (word[0] === word[0]!.toUpperCase() ? x[0]!.toUpperCase() + x.slice(1) : x);
+  let m: RegExpMatchArray | null;
+  if ((m = w.match(/^(.+)(?:ът|ят)$/u))) return `${cap(esc(m[1]!))}(?:ът|ят|а|я)?`;
+  if ((m = w.match(/^(.+[оеи])(?:то|те)$/u))) return `${cap(esc(m[1]!))}(?:то|те)?`;
+  if ((m = w.match(/^(.+[ая])та$/u))) return `${cap(esc(m[1]!))}(?:та)?`;
+  if ((m = w.match(/^(.+[бвгджзклмнпрстфхцчшщ])та$/u))) return `${cap(esc(m[1]!))}(?:та)?`;
+  if (/[бвгджзклмнпрстфхцчшщ]$/u.test(w)) return `${esc(word)}(?:а|ът|я|ят)?`;
+  if (/[оеи]$/u.test(w)) return `${esc(word)}(?:то|те)?`;
+  if (/[ая]$/u.test(w)) return `${esc(word)}(?:та)?`;
+  return esc(word);
+}
+
 function actMatchers(acts: ActName[]): { slug: string; re: RegExp }[] {
   const out: { slug: string; re: RegExp }[] = [];
   for (const a of acts) {
     out.push({ slug: a.slug, re: new RegExp(`^${esc(a.short)}(?![\\p{L}\\d])`, "u") });
-    const title = esc(a.title)
-      .replace(/^Закон(?=\s)/u, "Закона?")
-      .replace(/^Кодекс(?=\s)/u, "Кодекса?")
-      .replace(/^Правилник(?=\s)/u, "Правилника?")
-      .replace(/^Наредба(?=\s)/u, "Наредба(?:та)?")
-      .replace(/\s+/g, "\\s+");
+    const [head, ...words] = a.title.split(/\s+/u);
+    const title = [
+      esc(head!)
+        .replace(/^Закон$/u, "Закона?")
+        .replace(/^Кодекс$/u, "Кодекса?")
+        .replace(/^Правилник$/u, "Правилника?")
+        .replace(/^Наредба$/u, "Наредба(?:та)?"),
+      ...words.map(withArticle),
+    ].join("\\s+");
     out.push({ slug: a.slug, re: new RegExp(`^[„"“]?${title}(?![\\p{L}\\d])[“"”]?`, "iu") });
   }
   // Longest pattern first, so a title is not cut short by an acronym that prefixes it.
@@ -339,7 +363,8 @@ const MONTHS = ["януари", "февруари", "март", "април", "�
 const NUM_DATE = /(?<!\d)(\d{1,2})\s?[./]\s?(\d{1,2})\s?[./]\s?(\d{4})(?!\d)/gu;
 const WORD_DATE = new RegExp(`(?<!\\d)(\\d{1,2})\\s+(${MONTHS.join("|")})\\s+(\\d{4})(?!\\d)`, "giu");
 const VIOLATION_CTX = /(?:извърш|наруш|на\s+дата|управлява|констатира|установ|около|час)/iu;
-const DECREE_CTX = /(?:постановление|\bнп\b)[^.]{0,40}$/iu;
+// Not `\bнп\b`: in JavaScript `\b` is ASCII-only, even with `u`, and never matches „НП“.
+const DECREE_CTX = /(?:постановление|(?<![\p{L}\d])нп(?![\p{L}\d]))[^.]{0,40}$/iu;
 const RECORD_CTX = /(?:АУАН|акт\s+(?:за|№)|съставен|връчен|получен)[^.]{0,60}$/iu;
 const TIME_AFTER = /^\s*(?:г\.?)?\s*,?\s*(?:в|около|от)\s*\d{1,2}\s*[:.,]\s*\d{2}/u;
 // The date of an act (an ordinance, an order) rather than of an event: „Наредба № Н-18/13.12.2006“.
@@ -521,13 +546,14 @@ export function checkReading(ds: CheckDataset, reading: DecreeReading, date: str
     byKey.set(k, { citation: c, count: 1, result, later });
   }
   const links = [...byKey.values()];
-  const counts = { links: links.length, ok: 0, defects: 0, uncovered: 0, unresolved: 0 };
+  const counts = { links: links.length, ok: 0, defects: 0, uncovered: 0, unchecked: 0, unresolved: 0 };
   for (const l of links) {
     if (l.result.type === "verdict") {
       if (l.result.verdict === "ok") counts.ok++;
       else counts.defects++;
     }
     else if (l.result.type === "uncovered") counts.uncovered++;
+    else if (l.result.type === "before-seed") counts.unchecked++;
     else counts.unresolved++;
   }
   return { type: "decree", date: d, dateSource, ...(decreeDate ? { decreeDate } : {}), dates, links, unread, counts, asOf: ds.index.asOf, truncated };

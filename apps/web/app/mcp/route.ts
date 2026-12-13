@@ -4,7 +4,7 @@
 import { createMcpHandler } from "mcp-handler";
 import { LIMITS, limited } from "@/lib/rate-limit";
 import { z } from "zod";
-import { getActs, getIndex, getTimelines } from "@/lib/data";
+import { getActs, getIndex, getTimelines, knownFrom } from "@/lib/data";
 import { todayInSofia } from "@/lib/legal/check";
 import {
   toolGetAct,
@@ -87,7 +87,7 @@ const handler = createMcpHandler(
         }),
         annotations: readOnly,
       },
-      async ({ text, date: d }) => result(toolCheckDecree({ ...dataset(), timelines: getTimelines }, text, d, todayInSofia())),
+      async ({ text, date: d }) => result(toolCheckDecree({ ...dataset(), timelines: getTimelines, knownFrom }, text, d, todayInSofia())),
     );
     server.registerTool(
       "validate_citations",
@@ -98,7 +98,7 @@ const handler = createMcpHandler(
         inputSchema: z.object({ text: z.string().min(1).max(20000), date }),
         annotations: readOnly,
       },
-      async ({ text, date: d }) => result(toolValidateCitations({ ...dataset(), timelines: getTimelines }, text, d)),
+      async ({ text, date: d }) => result(toolValidateCitations({ ...dataset(), timelines: getTimelines, knownFrom }, text, d)),
     );
     server.registerTool(
       "list_findings",

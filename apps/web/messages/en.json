@@ -488,6 +488,9 @@
     }
   },
   "check": {
+    "beforeSeed": "Not checked: we don't have the act's text on that day",
+    "beforeSeedDetail": "{act} is built from an official consolidated text in force from {from}. Before that day we don't know its text, so we say nothing about the citation, neither that it is fine nor that it is defective.",
+    "beforeSeedLink": "The provision on {from}",
     "title": "Check a reference",
     "lede": "Paste a citation and find out whether it leads to a provision in force on the day you choose.",
     "label": "Citation",
@@ -532,6 +535,7 @@
     "demo": "Demo data: the acts are fictional."
   },
   "decree": {
+    "beforeSeed": "Not checked: we have the act's text only from {from}. We say neither that it is fine nor that it is defective.",
     "title": "Check a penalty decree",
     "lede": "Paste the decree's text. We find every provision it relies on and check whether each was in force on the date of the violation.",
     "cta": "Check a whole penalty decree",
@@ -559,7 +563,7 @@
       "decree": "decree",
       "other": "other"
     },
-    "summary": "{links, plural, one {# provision} other {# provisions}}: {ok} in force, {defects} defective, {uncovered} outside the corpus, {unresolved} unread",
+    "summary": "{links, plural, one {# provision} other {# provisions}}: {ok} in force, {defects} defective, {uncovered} outside the corpus, {unchecked} not checked, {unresolved} unread",
     "role": {
       "violation": "violated",
       "basis": "basis for the penalty"
@@ -579,7 +583,7 @@
     "copyFailed": "Failed",
     "reportTitle": "Citations in a penalty decree: report",
     "reportFooter": "Source: koigonapisa.bg. Information, not legal advice.",
-    "disclaimer": "This is information, not legal advice. We only check whether the cited provisions exist and were in force on the date, not whether the violation is proven or the penalty correctly set. For a defence in court, see a lawyer.",
+    "disclaimer": "This is information, not legal advice. We only check whether the cited provisions exist and were in force on the date, not whether the violation is proven or the penalty correctly set. A provision “in force” can still be the wrong one for the case (another paragraph, sentence or sanction); we don't check that, and we don't check sentences and propositions (изр., пр.) separately. For a defence in court, see a lawyer.",
     "truncated": "The text is longer than 20,000 characters; only the first part was checked.",
     "unread": "Not read ({count})",
     "unreadDetail": "These look like the start of a citation, but we could not read them. Check them by hand.",

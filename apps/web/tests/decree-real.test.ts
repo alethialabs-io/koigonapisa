@@ -88,8 +88,47 @@ describe("real penalty decrees", () => {
 
 describe("real penalty decrees, checked end to end", () => {
   const acts = index.acts.map((a) => readJson(path.join(REPO, "data/export/acts", `${a.slug}.json`)) as Act);
-  const ds = { index: index as unknown as Index, acts };
+  const seeds = Object.fromEntries(
+    index.acts.map((a) => {
+      const c = readJson(path.join(REPO, "data/export/consolidation", `${a.slug}.json`)) as { seed?: unknown; baseInForce?: string };
+      return [a.slug, c.seed ? c.baseInForce : undefined];
+    }),
+  );
+  const ds = { index: index as unknown as Index, acts, knownFrom: (act: string) => seeds[act] };
   const today = (index as unknown as Index).asOf;
+
+  // Round np-0 (review/rounds/np-0, D1): ЗАНН and ДОПК cited before their seeds were reported
+  // „absent“; the courts applied them as law in force. Before the seed nothing is checked (#110).
+  it.each([
+    ["09", "zann"],
+    ["10", "zann"],
+    ["23", "dopk"],
+  ])("%s: %s cited before its seed is not checked, and never a defect", (id, act) => {
+    const r = checkDecree(ds, readFileSync(path.join(DIR, `${id}.txt`), "utf8"), undefined, today) as DecreeCheck;
+    const mine = r.links.filter((l) => l.citation.act === act);
+    expect(mine.length).toBeGreaterThan(0);
+    for (const l of mine) expect(l.result.type).toBe("before-seed");
+    expect(r.counts.defects).toBe(0);
+    expect(r.counts.unchecked).toBe(mine.length);
+  });
+
+  it("a covered act whose title is written with or without the article is still covered (D2)", () => {
+    for (const [text, act] of [
+      ["чл. 177 ал.1 т.2 от Закона за движение по пътищата", "zdvp"],
+      ["чл. 185, ал. 2 от Закона за данъка върху добавената стойност", "zdds"],
+      ["чл. 6 от Закона за движението по пътищата", "zdvp"],
+    ] as const) {
+      expect(extractCitations(normaliseDecree(text), names)[0]?.act, text).toBe(act);
+    }
+    // the expectation file maps titles through the reader itself, so these two are pinned here
+    expect(read("07").citations).toContain("чл. 177, ал. 1, т. 2 | zdvp");
+    expect(read("17").citations).toContain("чл. 185, ал. 2 | zdds");
+  });
+
+  it("a decree called „НП“ gives its date (D6)", () => {
+    const dates = findDates(normaliseDecree("С НП № 507/12.03.2021 г. на началник сектор е наложено наказание за нарушение от 01.02.2021 г."));
+    expect(dates.find((d) => d.iso === "2021-03-12")?.kind).toBe("decree");
+  });
 
   for (const id of ids) {
     it(`${id}: the browser's stripped reading gives the server's result`, () => {

@@ -21,6 +21,8 @@ export interface Dataset {
   index: Index;
   acts: Act[];
   timelines?: (act: string) => KernelIndex | undefined;
+  /** A seeded act's first known day (#110). */
+  knownFrom?: (act: string) => string | undefined;
 }
 
 const DEMO_NOTICE = "DEMO DATA: every act in this dataset is fictional. Do not present any of it as Bulgarian law.";
@@ -223,7 +225,7 @@ export function toolCheckDecree(ds: Dataset, text: string, date: string | undefi
   return envelope(ds, { result: checkDecree(ds, text, date, today) });
 }
 
-export type CitationFlag = "ok" | "invented" | "repealed" | "act-repealed" | "ks-voided" | "pending" | "absent" | "uncovered" | "no-act" | "ambiguous";
+export type CitationFlag = "ok" | "invented" | "repealed" | "act-repealed" | "ks-voided" | "pending" | "absent" | "uncovered" | "no-act" | "ambiguous" | "unchecked";
 
 /**
  * validate_citations: flag citations in model output that lead nowhere (invented), to repealed,
@@ -249,14 +251,15 @@ export function toolValidateCitations(ds: Dataset, text: string, date?: string) 
         url: `${SITE_URL}${res.href}`,
       };
     }
+    if (res.type === "before-seed") return { citation: res.label, flag: "unchecked" as const, knownFrom: res.knownFrom };
     const flag: CitationFlag = res.type === "uncovered" ? "uncovered" : res.type === "ambiguous" ? "ambiguous" : "no-act";
     return { citation: l.citation.raw, flag, ...(l.citation.actText ? { act: l.citation.actText } : {}) };
   });
   return envelope(ds, {
     date: d,
     citations,
-    problems: citations.filter((c) => c.flag !== "ok" && c.flag !== "uncovered").length,
+    problems: citations.filter((c) => c.flag !== "ok" && c.flag !== "uncovered" && c.flag !== "unchecked").length,
     ...(r.unread.length ? { unread: r.unread.map((u) => u.raw) } : {}),
-    note: "'invented': no version of the act ever had this provision. 'uncovered': the act is outside the corpus, so nothing is claimed. Only existence and force on the date are checked, not whether the provision says what the text claims.",
+    note: "'invented': no version of the act ever had this provision. 'uncovered': the act is outside the corpus, so nothing is claimed. 'unchecked': the act is covered only from `knownFrom` (built from an official consolidated text), so nothing is claimed before that day. Only existence and force on the date are checked, not whether the provision says what the text claims.",
   });
 }

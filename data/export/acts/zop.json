@@ -19,12 +19,12 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.9,
+      "score": 99.7,
       "references": 1834,
       "findings": {
         "proven": 0,
         "probable": 3,
-        "signal": 0
+        "signal": 14
       }
     }
   },
@@ -367490,6 +367490,986 @@
   ],
   "findings": [
     {
+      "id": "zop-chl-54-al-1-t-1--r115",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r115",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 221,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 221 от НК",
+        "slug": "chl-221"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1991,
+            "number": 1,
+            "date": "1991-01-04"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 221 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-54-al-1-t-1--r116",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r116",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 222,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 222 от НК",
+        "slug": "chl-222"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1991,
+            "number": 1,
+            "date": "1991-01-04"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 222 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-54-al-1-t-1--r135",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r135",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 241,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 241 от НК",
+        "slug": "chl-241"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1995,
+            "number": 50,
+            "date": "1995-06-01"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК, която е отменена с ДВ, бр. 50 от 1995 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 241 of НК, which has been repealed by State Gazette No. 50/1995 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-54-al-1-t-1--r141",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r141",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 247,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 247 от НК",
+        "slug": "chl-247"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2010,
+            "number": 26,
+            "date": "2010-04-06"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК, която е отменена с ДВ, бр. 26 от 2010 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 247 of НК, which has been repealed by State Gazette No. 26/2010 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-54-al-1-t-1--r148",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r148",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 254,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 254 от НК",
+        "slug": "chl-254"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2006,
+            "number": 75,
+            "date": "2006-09-12"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 254 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-54-al-1-t-1--r151",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r151",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 257,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 257 от НК",
+        "slug": "chl-257"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2006,
+            "number": 75,
+            "date": "2006-09-12"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 257 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-54-al-1-t-1--r157",
+      "act": "zop",
+      "reference": "zop-chl-54-al-1-t-1--r157",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 54,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 54, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-54/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 303,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 303 от НК",
+        "slug": "chl-303"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2015,
+            "number": 74,
+            "date": "2015-09-26"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс",
+          "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 54(1), item 1 of ЗОП cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r111",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r111",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 221,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 221 от НК",
+        "slug": "chl-221"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1991,
+            "number": 1,
+            "date": "1991-01-04"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 221 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r112",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r112",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 222,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 222 от НК",
+        "slug": "chl-222"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1991,
+            "number": 1,
+            "date": "1991-01-04"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 222 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r131",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r131",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 241,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 241 от НК",
+        "slug": "chl-241"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1995,
+            "number": 50,
+            "date": "1995-06-01"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК, която е отменена с ДВ, бр. 50 от 1995 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 241 of НК, which has been repealed by State Gazette No. 50/1995 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r137",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r137",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 247,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 247 от НК",
+        "slug": "chl-247"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2010,
+            "number": 26,
+            "date": "2010-04-06"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК, която е отменена с ДВ, бр. 26 от 2010 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 247 of НК, which has been repealed by State Gazette No. 26/2010 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r144",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r144",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 254,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 254 от НК",
+        "slug": "chl-254"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2006,
+            "number": 75,
+            "date": "2006-09-12"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 254 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r147",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r147",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 257,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 257 от НК",
+        "slug": "chl-257"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2006,
+            "number": 75,
+            "date": "2006-09-12"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 257 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
+      "id": "zop-chl-157-al-1-t-1--r153",
+      "act": "zop",
+      "reference": "zop-chl-157-al-1-t-1--r153",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 157,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 157, ал. 1, т. 1 от ЗОП",
+        "slug": "chl-157/al-1/t-1"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 303,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 303 от НК",
+        "slug": "chl-303"
+      },
+      "kind": "repealed",
+      "tier": "signal",
+      "asOf": "2026-12-13",
+      "brokenSince": {
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2015,
+            "number": 74,
+            "date": "2015-09-26"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "sha256": "fc457d28634998b5ba1ba54103a788aa340cf46fb00e5050e149cb6244668c3e",
+          "quote": "по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс",
+          "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК"
+        }
+      ],
+      "explanation": {
+        "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "en": "Art. 157(1), item 1 of ЗОП cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      }
+    },
+    {
       "id": "zop-pzr-par-27--r1",
       "act": "zop",
       "reference": "zop-pzr-par-27--r1",
@@ -367580,7 +368560,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T16:31:03+00:00",
+        "checked": "2026-12-13T21:46:56+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -367697,7 +368677,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T16:31:03+00:00",
+        "checked": "2026-12-13T21:46:56+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -367796,7 +368776,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T16:31:03+00:00",
+        "checked": "2026-12-13T21:46:56+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

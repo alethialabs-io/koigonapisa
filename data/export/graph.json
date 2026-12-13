@@ -84008,7 +84008,8 @@
     {
       "source": "dopk/pzr/par-6/al-1",
       "target": "zdds/chl-6a/al-1/t-1",
-      "status": "ok",
+      "status": "defect",
+      "finding": "dopk-pzr-par-6-al-1--r1",
       "live": {
         "from": "2021-05-01"
       }
@@ -107053,7 +107054,8 @@
     {
       "source": "npk/chl-35/al-2",
       "target": "nk/al-4",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-35-al-2--r765",
       "live": {
         "from": "2026-04-05"
       }
@@ -107125,7 +107127,8 @@
     {
       "source": "npk/chl-35/al-2",
       "target": "nk/al-3",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-35-al-2--r774",
       "live": {
         "from": "2026-04-05"
       }
@@ -107133,7 +107136,8 @@
     {
       "source": "npk/chl-35/al-2",
       "target": "nk/al-4",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-35-al-2--r775",
       "live": {
         "from": "2026-04-05"
       }
@@ -107277,7 +107281,8 @@
     {
       "source": "npk/chl-35/al-2",
       "target": "nk/chl-254",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-35-al-2--r793",
       "live": {
         "from": "2026-04-05"
       }
@@ -107301,7 +107306,8 @@
     {
       "source": "npk/chl-35/al-2",
       "target": "nk/chl-257",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-35-al-2--r796",
       "live": {
         "from": "2026-04-05"
       }
@@ -107413,7 +107419,8 @@
     {
       "source": "npk/chl-35/al-2",
       "target": "nk/chl-303",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-35-al-2--r810",
       "live": {
         "from": "2026-04-05"
       }
@@ -109445,7 +109452,8 @@
     {
       "source": "npk/chl-173/al-5",
       "target": "nk/chl-303",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-173-al-5--r23",
       "live": {
         "from": "2025-07-29"
       }
@@ -115663,7 +115671,8 @@
     {
       "source": "npk/chl-194/al-6",
       "target": "nk/al-2",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-194-al-6--r50",
       "live": {
         "from": "2026-06-05"
       }
@@ -115911,7 +115920,8 @@
     {
       "source": "npk/chl-194/al-7",
       "target": "nk/al-2",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-194-al-7--r51",
       "live": {
         "from": "2026-06-05"
       }
@@ -117151,7 +117161,8 @@
     {
       "source": "npk/chl-213b/al-1",
       "target": "nk/al-2",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-213b-al-1--r49",
       "live": {
         "from": "2026-06-05"
       }
@@ -117887,7 +117898,8 @@
     {
       "source": "npk/chl-243a/al-1",
       "target": "nk/al-2",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-243a-al-1--r19",
       "live": {
         "from": "2026-06-05"
       }
@@ -118159,7 +118171,8 @@
     {
       "source": "npk/chl-244a/al-1",
       "target": "nk/al-2",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-244a-al-1--r19",
       "live": {
         "from": "2026-06-05"
       }
@@ -129018,7 +129031,8 @@
     {
       "source": "zann/chl-83a/al-1",
       "target": "nk/chl-303",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-chl-83a-al-1--r162",
       "live": {
         "from": "2026-01-03"
       }
@@ -129802,7 +129816,8 @@
     {
       "source": "zann/chl-83b/al-1/t-5",
       "target": "npk/chl-25/al-1/t-5",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-chl-83b-al-1-t-5--r6",
       "live": {
         "from": "2025-10-31"
       }
@@ -130482,7 +130497,8 @@
     {
       "source": "zann/dr/par-2",
       "target": "nk/chl-271/al-1",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-2--r3",
       "live": {
         "from": "2025-10-31"
       }
@@ -130490,7 +130506,8 @@
     {
       "source": "zann/dr/par-2",
       "target": "nk/chl-271/al-3",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-2--r4",
       "live": {
         "from": "2025-10-31"
       }
@@ -130514,7 +130531,8 @@
     {
       "source": "zann/dr/par-3",
       "target": "nk/chl-271",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-3--r1",
       "live": {
         "from": "2025-10-31"
       }
@@ -130530,7 +130548,8 @@
     {
       "source": "zann/dr/par-3",
       "target": "nk/al-1",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-3--r3",
       "live": {
         "from": "2025-10-31"
       }
@@ -130538,7 +130557,8 @@
     {
       "source": "zann/dr/par-3",
       "target": "nk/al-3",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-3--r4",
       "live": {
         "from": "2025-10-31"
       }
@@ -130546,7 +130566,8 @@
     {
       "source": "zann/dr/par-3",
       "target": "nk/b-b",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-3--r5",
       "live": {
         "from": "2025-10-31"
       }
@@ -130554,7 +130575,8 @@
     {
       "source": "zann/dr/par-3",
       "target": "nk/al-2",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zann-dr-par-3--r6",
       "live": {
         "from": "2025-10-31"
       }
@@ -159494,7 +159516,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-221",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r115",
       "live": {
         "from": "2025-07-29"
       }
@@ -159502,7 +159525,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-222",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r116",
       "live": {
         "from": "2025-07-29"
       }
@@ -159654,7 +159678,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-241",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r135",
       "live": {
         "from": "2025-07-29"
       }
@@ -159702,7 +159727,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-247",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r141",
       "live": {
         "from": "2025-07-29"
       }
@@ -159758,7 +159784,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-254",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r148",
       "live": {
         "from": "2025-07-29"
       }
@@ -159782,7 +159809,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-257",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r151",
       "live": {
         "from": "2025-07-29"
       }
@@ -159830,7 +159858,8 @@
     {
       "source": "zop/chl-54/al-1/t-1",
       "target": "nk/chl-303",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-54-al-1-t-1--r157",
       "live": {
         "from": "2025-07-29"
       }
@@ -163294,7 +163323,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-221",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r111",
       "live": {
         "from": "2025-07-29"
       }
@@ -163302,7 +163332,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-222",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r112",
       "live": {
         "from": "2025-07-29"
       }
@@ -163454,7 +163485,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-241",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r131",
       "live": {
         "from": "2025-07-29"
       }
@@ -163502,7 +163534,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-247",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r137",
       "live": {
         "from": "2025-07-29"
       }
@@ -163558,7 +163591,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-254",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r144",
       "live": {
         "from": "2025-07-29"
       }
@@ -163582,7 +163616,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-257",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r147",
       "live": {
         "from": "2025-07-29"
       }
@@ -163630,7 +163665,8 @@
     {
       "source": "zop/chl-157/al-1/t-1",
       "target": "nk/chl-303",
-      "status": "ok",
+      "status": "defect",
+      "finding": "zop-chl-157-al-1-t-1--r153",
       "live": {
         "from": "2025-07-29"
       }

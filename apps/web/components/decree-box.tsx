@@ -163,6 +163,12 @@ function linkLabel(l: DecreeLink): string {
   return `${pathLabel(l.citation.path)}${act}`;
 }
 
+/** „Редакция в сила от … до …“, and a warning when we rebuilt it only in part. */
+function versionLine(v: { from: string; to?: string; partial?: boolean }, t: ReturnType<typeof useTranslations>, lang: Lang): string {
+  const span = v.to ? t("versionSpan", { from: formatDate(v.from, lang), to: formatDate(v.to, lang) }) : t("versionFrom", { from: formatDate(v.from, lang) });
+  return v.partial ? `${span}. ${t("versionPartial")}` : span;
+}
+
 /** A later day: the verdict changed, or the provision stayed in force with its text amended. */
 function laterLine(x: LaterVerdict, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang): string {
   const at = { date: formatDate(x.date, lang), when: t(`when.${x.when}`) };
@@ -178,7 +184,8 @@ function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: R
     let line = `• ${linkLabel(l)}: `;
     if (res.type === "verdict") {
       line += verdictWord(tc, res.verdict);
-      if (res.source) line += ` (${formatDv(res.source.dv, lang)}${res.source.url ? `, ${res.source.url}` : ""})`;
+      if (res.version) line += ` — ${versionLine(res.version, t, lang)}`;
+      if (res.source) line += ` (${res.source.role === "version" ? t("versionSource") : t("actSource")} ${formatDv(res.source.dv, lang)}${res.source.url ? `, ${res.source.url}` : ""})`;
       if (res.kernel?.agrees) line += ` [Lean: ${res.kernel.theorem}]`;
       if (res.finding) line += ` ${SITE_URL}/nahodka/${res.finding.id}`;
       for (const x of l.later) line += `; ${laterLine(x, t, tc, lang)}`;
@@ -248,6 +255,7 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
         {meta}
       </div>
       <p className="mt-1 text-[14px]">{verdictWord(tc, r.verdict)}</p>
+      {r.version ? <p className="mt-0.5 text-[12.5px] text-text-secondary">{versionLine(r.version, t, lang)}</p> : null}
       <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-text-secondary">
         {r.finding ? <TierMark tier={r.tier} label={tt(r.tier)} /> : null}
         {r.kernel?.agrees ? (
@@ -260,6 +268,7 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
         )}
         {r.source ? (
           <span>
+            {r.source.role === "version" ? t("versionSource") : t("actSource")}{" "}
             {r.source.url ? (
               <a href={r.source.url} className="mc-link" rel="noopener nofollow">{formatDv(r.source.dv, lang)}</a>
             ) : (

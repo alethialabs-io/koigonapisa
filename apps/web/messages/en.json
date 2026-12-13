@@ -535,6 +535,11 @@
     "demo": "Demo data: the acts are fictional."
   },
   "decree": {
+    "versionSpan": "Version applied: in force from {from} to {to}",
+    "versionFrom": "Version applied: in force from {from}",
+    "versionPartial": "Note: we rebuilt this version only in part (at least one amendment was not applied); check the text against the ДВ.",
+    "versionSource": "version from",
+    "actSource": "the act as of",
     "laterAmended": "On {date} ({when}): still in force, with its text amended by {dv}",
     "beforeSeed": "Not checked: we have the act's text only from {from}. We say neither that it is fine nor that it is defective.",
     "title": "Check a penalty decree",

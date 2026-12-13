@@ -41,6 +41,7 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
 export function CheckResultView({ result, lang, demo }: { result: CheckResult; lang: Lang; demo?: boolean }) {
   const t = useTranslations("check");
   const tt = useTranslations("tier");
+  const td = useTranslations("decree");
   if (result.type === "empty") return null;
   const demoNote = demo ? <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t("demo")}</p> : null;
 
@@ -130,6 +131,14 @@ export function CheckResultView({ result, lang, demo }: { result: CheckResult; l
         ) : null}
       </div>
       {r.text ? <p className="mc-text mt-3 line-clamp-3 border-l border-border pl-3 text-[13.5px] text-text-secondary">{r.text}</p> : null}
+      {r.version ? (
+        <p className="mt-2 text-[12.5px] text-text-secondary">
+          {r.version.to
+            ? td("versionSpan", { from: formatDate(r.version.from, lang), to: formatDate(r.version.to, lang) })
+            : td("versionFrom", { from: formatDate(r.version.from, lang) })}
+          {r.version.partial ? `. ${td("versionPartial")}` : null}
+        </p>
+      ) : null}
 
       <section className="mt-4 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-3" aria-label={t("trust")}>
         {[tb.proves, tb.doesNotProve].map((s) => {

@@ -76,6 +76,8 @@ export interface CheckVerdictResult {
   finding?: { id: string; tier: Tier; kind: DefectKind };
   /** The text in force on the day, when the provision has one. */
   text?: string;
+  /** When the version applied was in force (round np-0, W3), and whether we rebuilt it only in part (W4). */
+  version?: { from: string; to?: string; partial?: boolean };
   source?: CheckSource;
   /** Site path (no locale prefix) of the finding, the provision, or the act. */
   href: string;
@@ -282,6 +284,7 @@ export function checkParsed(ds: CheckDataset, text: string, parsed: ParsedCitati
     tier: finding?.tier ?? "signal",
     ...(finding ? { finding: { id: finding.id, tier: finding.tier, kind: finding.kind } } : {}),
     ...(shown?.text ? { text: shown.text } : {}),
+    ...(shown ? { version: { from: shown.span.from, ...(shown.span.to ? { to: shown.span.to } : {}), ...(shown.consolidation === "partial" ? { partial: true } : {}) } } : {}),
     source: sourceFor(act, verdict, version),
     href,
     ...(zoneAssumed ? { zoneAssumed } : {}),

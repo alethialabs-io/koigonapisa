@@ -5842,13 +5842,13 @@
       "id": "nk/chl-255",
       "act": "nk",
       "label": "чл. 255 от НК",
-      "inDegree": 6
+      "inDegree": 7
     },
     {
       "id": "nk/chl-255a",
       "act": "nk",
       "label": "чл. 255а от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "dopk/chl-136",
@@ -19261,9 +19261,9 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-17/al-18",
+      "id": "nk/chl-18/al-3",
       "act": "nk",
-      "label": "чл. 17, ал. 18 от НК",
+      "label": "чл. 18, ал. 3 от НК",
       "inDegree": 1
     },
     {
@@ -19426,13 +19426,13 @@
       "id": "nk/chl-42/al-2",
       "act": "nk",
       "label": "чл. 42, ал. 2 от НК",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "nk/chl-42/al-1",
       "act": "nk",
       "label": "чл. 42, ал. 1 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-42a/al-3/t-1",
@@ -19486,7 +19486,7 @@
       "id": "nk/chl-43/al-2",
       "act": "nk",
       "label": "чл. 43, ал. 2 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-42a/al-3/t-3",
@@ -19510,7 +19510,7 @@
       "id": "nk/chl-43/al-1",
       "act": "nk",
       "label": "чл. 43, ал. 1 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-43a/t-2",
@@ -19534,7 +19534,7 @@
       "id": "nk/chl-51",
       "act": "nk",
       "label": "чл. 51 от НК",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "nk/chl-37/al-1/t-10",
@@ -19636,7 +19636,7 @@
       "id": "nk/chl-55",
       "act": "nk",
       "label": "чл. 55 от НК",
-      "inDegree": 10
+      "inDegree": 9
     },
     {
       "id": "nk/chl-58/b-a",
@@ -19804,7 +19804,7 @@
       "id": "nk/chl-68/al-1",
       "act": "nk",
       "label": "чл. 68, ал. 1 от НК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "nk/chl-68/al-3",
@@ -19816,12 +19816,6 @@
       "id": "nk/chl-69/al-2",
       "act": "nk",
       "label": "чл. 69, ал. 2 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-69/al-1",
-      "act": "nk",
-      "label": "чл. 69, ал. 1 от НК",
       "inDegree": 1
     },
     {
@@ -19894,7 +19888,7 @@
       "id": "nk/chl-61",
       "act": "nk",
       "label": "чл. 61 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-78a/al-4",
@@ -21463,15 +21457,15 @@
       "inDegree": 0
     },
     {
-      "id": "nk/chl-116/al-1/t-123",
+      "id": "nk/chl-123",
       "act": "nk",
-      "label": "чл. 116, ал. 1, т. 123 от НК",
-      "inDegree": 1
+      "label": "чл. 123 от НК",
+      "inDegree": 3
     },
     {
-      "id": "nk/chl-116/al-1/t-126",
+      "id": "nk/chl-126",
       "act": "nk",
-      "label": "чл. 116, ал. 1, т. 126 от НК",
+      "label": "чл. 126 от НК",
       "inDegree": 1
     },
     {
@@ -21481,10 +21475,10 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-131/al-1/t-134",
+      "id": "nk/chl-134",
       "act": "nk",
-      "label": "чл. 131, ал. 1, т. 134 от НК",
-      "inDegree": 1
+      "label": "чл. 134 от НК",
+      "inDegree": 3
     },
     {
       "id": "nk/chl-161/al-1",
@@ -21545,12 +21539,6 @@
       "act": "nk",
       "label": "чл. 133 от НК",
       "inDegree": 3
-    },
-    {
-      "id": "nk/chl-134",
-      "act": "nk",
-      "label": "чл. 134 от НК",
-      "inDegree": 2
     },
     {
       "id": "nk/chl-161/al-2",
@@ -22132,7 +22120,7 @@
       "id": "nk/chl-195/al-4",
       "act": "nk",
       "label": "чл. 195, ал. 4 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-195/al-1/t-2",
@@ -22145,12 +22133,6 @@
       "act": "nk",
       "label": "чл. 195, ал. 1, т. 6 от НК",
       "inDegree": 4
-    },
-    {
-      "id": "nk/chl-195/al-1",
-      "act": "nk",
-      "label": "чл. 195, ал. 1 от НК",
-      "inDegree": 2
     },
     {
       "id": "nk/chl-195/al-5",
@@ -22195,6 +22177,12 @@
       "inDegree": 0
     },
     {
+      "id": "nk/chl-195/al-1",
+      "act": "nk",
+      "label": "чл. 195, ал. 1 от НК",
+      "inDegree": 1
+    },
+    {
       "id": "nk/chl-197/t-1",
       "act": "nk",
       "label": "чл. 197, т. 1 от НК",
@@ -22211,18 +22199,6 @@
       "act": "nk",
       "label": "чл. 194, ал. 3 от НК",
       "inDegree": 2
-    },
-    {
-      "id": "nk/chl-194/al-195",
-      "act": "nk",
-      "label": "чл. 194, ал. 195 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-194/al-4",
-      "act": "nk",
-      "label": "чл. 194, ал. 4 от НК",
-      "inDegree": 1
     },
     {
       "id": "nk/chl-197/t-3",
@@ -22246,7 +22222,7 @@
       "id": "nk/chl-194",
       "act": "nk",
       "label": "чл. 194 от НК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "nk/chl-197/t-5",
@@ -22324,7 +22300,7 @@
       "id": "nk/chl-201",
       "act": "nk",
       "label": "чл. 201 от НК",
-      "inDegree": 10
+      "inDegree": 11
     },
     {
       "id": "nk/chl-204/b-b",
@@ -22360,7 +22336,7 @@
       "id": "nk/chl-203",
       "act": "nk",
       "label": "чл. 203 от НК",
-      "inDegree": 5
+      "inDegree": 6
     },
     {
       "id": "nk/chl-205/al-1/t-5",
@@ -22648,19 +22624,19 @@
       "id": "nk/chl-213a",
       "act": "nk",
       "label": "чл. 213а от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-214",
       "act": "nk",
       "label": "чл. 214 от НК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "nk/chl-216/al-5",
       "act": "nk",
       "label": "чл. 216, ал. 5 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-216/al-5/t-3",
@@ -22678,13 +22654,13 @@
       "id": "nk/chl-216/al-1",
       "act": "nk",
       "label": "чл. 216, ал. 1 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-216/al-2",
       "act": "nk",
       "label": "чл. 216, ал. 2 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-216/al-3",
@@ -22744,7 +22720,7 @@
       "id": "nk/chl-216/al-4",
       "act": "nk",
       "label": "чл. 216, ал. 4 от НК",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "nk/chl-217/al-2",
@@ -22834,25 +22810,25 @@
       "id": "nk/chl-227/al-2",
       "act": "nk",
       "label": "чл. 227, ал. 2 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-227/al-1",
       "act": "nk",
       "label": "чл. 227, ал. 1 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-227/al-5",
       "act": "nk",
       "label": "чл. 227, ал. 5 от НК",
-      "inDegree": 0
+      "inDegree": 1
     },
     {
       "id": "nk/chl-227/al-4",
       "act": "nk",
       "label": "чл. 227, ал. 4 от НК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "nk/chl-227/al-6",
@@ -22864,7 +22840,7 @@
       "id": "nk/chl-227/al-3",
       "act": "nk",
       "label": "чл. 227, ал. 3 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-227b/al-2",
@@ -23188,7 +23164,7 @@
       "id": "nk/chl-242/al-1",
       "act": "nk",
       "label": "чл. 242, ал. 1 от НК",
-      "inDegree": 3
+      "inDegree": 2
     },
     {
       "id": "nk/chl-242/al-2",
@@ -23968,13 +23944,13 @@
       "id": "nk/chl-282",
       "act": "nk",
       "label": "чл. 282 от НК",
-      "inDegree": 9
+      "inDegree": 10
     },
     {
       "id": "nk/chl-283",
       "act": "nk",
       "label": "чл. 283 от НК",
-      "inDegree": 8
+      "inDegree": 9
     },
     {
       "id": "nk/chl-283a/t-1",
@@ -24244,7 +24220,7 @@
       "id": "nk/chl-308/al-2",
       "act": "nk",
       "label": "чл. 308, ал. 2 от НК",
-      "inDegree": 7
+      "inDegree": 6
     },
     {
       "id": "nk/chl-308/al-1",
@@ -24316,7 +24292,7 @@
       "id": "nk/chl-309/al-1",
       "act": "nk",
       "label": "чл. 309, ал. 1 от НК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "nk/chl-309/al-4",
@@ -24334,19 +24310,13 @@
       "id": "nk/chl-309/al-2",
       "act": "nk",
       "label": "чл. 309, ал. 2 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-310/al-1",
       "act": "nk",
       "label": "чл. 310, ал. 1 от НК",
       "inDegree": 0
-    },
-    {
-      "id": "nk/chl-308/al-309",
-      "act": "nk",
-      "label": "чл. 308, ал. 309 от НК",
-      "inDegree": 1
     },
     {
       "id": "nk/chl-311/al-1",
@@ -24574,7 +24544,7 @@
       "id": "nk/chl-342/al-3",
       "act": "nk",
       "label": "чл. 342, ал. 3 от НК",
-      "inDegree": 6
+      "inDegree": 5
     },
     {
       "id": "nk/chl-356k",
@@ -24610,13 +24580,13 @@
       "id": "nk/chl-253",
       "act": "nk",
       "label": "чл. 253 от НК",
-      "inDegree": 8
+      "inDegree": 9
     },
     {
       "id": "nk/chl-280",
       "act": "nk",
       "label": "чл. 280 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-339/al-1",
@@ -25144,19 +25114,19 @@
       "id": "nk/chl-342/al-3/b-a",
       "act": "nk",
       "label": "чл. 342, ал. 3, б. „а“ от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-342/al-3/b-b",
       "act": "nk",
       "label": "чл. 342, ал. 3, б. „б“ от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-342/al-4",
       "act": "nk",
       "label": "чл. 342, ал. 4 от НК",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "nk/chl-342/al-2",
@@ -25174,31 +25144,19 @@
       "id": "nk/chl-342/al-4/b-a",
       "act": "nk",
       "label": "чл. 342, ал. 4, б. „а“ от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-342/al-4/b-b",
       "act": "nk",
       "label": "чл. 342, ал. 4, б. „б“ от НК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "nk/chl-342/al-5",
       "act": "nk",
       "label": "чл. 342, ал. 5 от НК",
       "inDegree": 0
-    },
-    {
-      "id": "nk/chl-342/al-5/b-a",
-      "act": "nk",
-      "label": "чл. 342, ал. 5, б. „а“ от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-342/al-5/b-b",
-      "act": "nk",
-      "label": "чл. 342, ал. 5, б. „б“ от НК",
-      "inDegree": 1
     },
     {
       "id": "nk/chl-343/al-1/b-b",
@@ -25237,10 +25195,10 @@
       "inDegree": 2
     },
     {
-      "id": "nk/chl-343/al-4/b-b",
+      "id": "nk/chl-343/al-3/b-b",
       "act": "nk",
-      "label": "чл. 343, ал. 4, б. „б“ от НК",
-      "inDegree": 1
+      "label": "чл. 343, ал. 3, б. „б“ от НК",
+      "inDegree": 3
     },
     {
       "id": "nk/chl-343/al-5",
@@ -25273,9 +25231,9 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-343a/al-3/b-a",
+      "id": "nk/chl-343/al-3/b-a",
       "act": "nk",
-      "label": "чл. 343а, ал. 3, б. „а“ от НК",
+      "label": "чл. 343, ал. 3, б. „а“ от НК",
       "inDegree": 1
     },
     {
@@ -25283,12 +25241,6 @@
       "act": "nk",
       "label": "чл. 343а, ал. 1, б. „г“ от НК",
       "inDegree": 0
-    },
-    {
-      "id": "nk/chl-343a/al-3/b-b",
-      "act": "nk",
-      "label": "чл. 343а, ал. 3, б. „б“ от НК",
-      "inDegree": 1
     },
     {
       "id": "nk/chl-343a/al-2",
@@ -26053,16 +26005,16 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-381/al-1",
+      "id": "nk/chl-380/al-1",
       "act": "nk",
-      "label": "чл. 381, ал. 1 от НК",
+      "label": "чл. 380, ал. 1 от НК",
       "inDegree": 1
     },
     {
       "id": "nk/chl-387/al-3",
       "act": "nk",
       "label": "чл. 387, ал. 3 от НК",
-      "inDegree": 6
+      "inDegree": 7
     },
     {
       "id": "nk/chl-387/al-1",
@@ -26074,7 +26026,7 @@
       "id": "nk/chl-387/al-2",
       "act": "nk",
       "label": "чл. 387, ал. 2 от НК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "nk/chl-387/al-4",
@@ -26092,13 +26044,13 @@
       "id": "nk/chl-389/al-2",
       "act": "nk",
       "label": "чл. 389, ал. 2 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-389/al-3",
       "act": "nk",
       "label": "чл. 389, ал. 3 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-396/t-1",
@@ -26107,9 +26059,15 @@
       "inDegree": 0
     },
     {
-      "id": "nk/chl-396/al-391",
+      "id": "nk/chl-388/al-1",
       "act": "nk",
-      "label": "чл. 396, ал. 391 от НК",
+      "label": "чл. 388, ал. 1 от НК",
+      "inDegree": 1
+    },
+    {
+      "id": "nk/chl-391",
+      "act": "nk",
+      "label": "чл. 391 от НК",
       "inDegree": 1
     },
     {
@@ -26125,46 +26083,34 @@
       "inDegree": 2
     },
     {
-      "id": "nk/chl-372/al-373",
+      "id": "nk/chl-373",
       "act": "nk",
-      "label": "чл. 372, ал. 373 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-372/al-374",
-      "act": "nk",
-      "label": "чл. 372, ал. 374 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-372/al-375",
-      "act": "nk",
-      "label": "чл. 372, ал. 375 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-372/al-380",
-      "act": "nk",
-      "label": "чл. 372, ал. 380 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-372/al-387",
-      "act": "nk",
-      "label": "чл. 372, ал. 387 от НК",
+      "label": "чл. 373 от НК",
       "inDegree": 2
     },
     {
-      "id": "nk/chl-372/al-3",
+      "id": "nk/chl-374",
       "act": "nk",
-      "label": "чл. 372, ал. 3 от НК",
-      "inDegree": 3
+      "label": "чл. 374 от НК",
+      "inDegree": 1
     },
     {
-      "id": "nk/chl-372/al-2",
+      "id": "nk/chl-375",
       "act": "nk",
-      "label": "чл. 372, ал. 2 от НК",
-      "inDegree": 3
+      "label": "чл. 375 от НК",
+      "inDegree": 1
+    },
+    {
+      "id": "nk/chl-380",
+      "act": "nk",
+      "label": "чл. 380 от НК",
+      "inDegree": 1
+    },
+    {
+      "id": "nk/chl-388/al-2",
+      "act": "nk",
+      "label": "чл. 388, ал. 2 от НК",
+      "inDegree": 1
     },
     {
       "id": "nk/chl-396/t-3",
@@ -26185,34 +26131,22 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-386/al-387",
-      "act": "nk",
-      "label": "чл. 386, ал. 387 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-386/al-1",
-      "act": "nk",
-      "label": "чл. 386, ал. 1 от НК",
-      "inDegree": 1
-    },
-    {
       "id": "nk/chl-396/t-4",
       "act": "nk",
       "label": "чл. 396, т. 4 от НК",
       "inDegree": 0
     },
     {
-      "id": "nk/chl-373",
+      "id": "nk/chl-372/al-2",
       "act": "nk",
-      "label": "чл. 373 от НК",
-      "inDegree": 1
+      "label": "чл. 372, ал. 2 от НК",
+      "inDegree": 2
     },
     {
-      "id": "nk/chl-372/al-389",
+      "id": "nk/chl-372/al-3",
       "act": "nk",
-      "label": "чл. 372, ал. 389 от НК",
-      "inDegree": 1
+      "label": "чл. 372, ал. 3 от НК",
+      "inDegree": 2
     },
     {
       "id": "nk/chl-397/al-1",
@@ -26221,27 +26155,27 @@
       "inDegree": 0
     },
     {
-      "id": "nk/chl-372/al-376",
+      "id": "nk/chl-376",
       "act": "nk",
-      "label": "чл. 372, ал. 376 от НК",
+      "label": "чл. 376 от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-372/al-377",
+      "id": "nk/chl-377/al-2",
       "act": "nk",
-      "label": "чл. 372, ал. 377 от НК",
+      "label": "чл. 377, ал. 2 от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-372/al-382",
+      "id": "nk/chl-382",
       "act": "nk",
-      "label": "чл. 372, ал. 382 от НК",
+      "label": "чл. 382 от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-372/al-383",
+      "id": "nk/chl-383/al-3",
       "act": "nk",
-      "label": "чл. 372, ал. 383 от НК",
+      "label": "чл. 383, ал. 3 от НК",
       "inDegree": 1
     },
     {
@@ -26257,15 +26191,9 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-101/al-386",
+      "id": "nk/chl-386/al-1",
       "act": "nk",
-      "label": "чл. 101, ал. 386 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-101/al-1",
-      "act": "nk",
-      "label": "чл. 101, ал. 1 от НК",
+      "label": "чл. 386, ал. 1 от НК",
       "inDegree": 1
     },
     {
@@ -26309,36 +26237,6 @@
       "act": "nk",
       "label": "чл. 419а, ал. 3 от НК",
       "inDegree": 0
-    },
-    {
-      "id": "nk/chl-421",
-      "act": "nk",
-      "label": "чл. 421 от НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-28/t-1",
-      "act": "nk",
-      "label": "чл. 28, т. 1 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-28/t-4",
-      "act": "nk",
-      "label": "чл. 28, т. 4 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-423",
-      "act": "nk",
-      "label": "чл. 423 от НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-1/al-1/b-b",
-      "act": "nk",
-      "label": "чл. 1, ал. 1, б. „б“ от НК",
-      "inDegree": 1
     },
     {
       "id": "nk/chl-424/al-1",
@@ -26429,186 +26327,6 @@
       "act": "nk",
       "label": "чл. 426 от НК",
       "inDegree": 0
-    },
-    {
-      "id": "nk/pr/par-1",
-      "act": "nk",
-      "label": "§ 1 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-26",
-      "act": "nk",
-      "label": "чл. 26 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-2/t-1",
-      "act": "nk",
-      "label": "§ 2, т. 1 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/pr/par-2/t-2",
-      "act": "nk",
-      "label": "§ 2, т. 2 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-43",
-      "act": "nk",
-      "label": "чл. 43 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-2/t-3",
-      "act": "nk",
-      "label": "§ 2, т. 3 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-45/al-1",
-      "act": "nk",
-      "label": "чл. 45, ал. 1 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-45/al-2",
-      "act": "nk",
-      "label": "чл. 45, ал. 2 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-2/t-4",
-      "act": "nk",
-      "label": "§ 2, т. 4 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-52/al-2",
-      "act": "nk",
-      "label": "чл. 52, ал. 2 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-3",
-      "act": "nk",
-      "label": "§ 3 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-10/al-1",
-      "act": "nk",
-      "label": "чл. 10, ал. 1 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-4/t-1",
-      "act": "nk",
-      "label": "§ 4, т. 1 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-51/al-1",
-      "act": "nk",
-      "label": "чл. 51, ал. 1 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-4/t-2",
-      "act": "nk",
-      "label": "§ 4, т. 2 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/pr/par-4/al-2",
-      "act": "nk",
-      "label": "§ 4, ал. 2 от ПР на НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-4/t-3",
-      "act": "nk",
-      "label": "§ 4, т. 3 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-52",
-      "act": "nk",
-      "label": "чл. 52 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-53",
-      "act": "nk",
-      "label": "чл. 53 от НК",
-      "inDegree": 12
-    },
-    {
-      "id": "nk/chl-54",
-      "act": "nk",
-      "label": "чл. 54 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-59",
-      "act": "nk",
-      "label": "чл. 59 от НК",
-      "inDegree": 2
-    },
-    {
-      "id": "nk/pr/par-4/t-4",
-      "act": "nk",
-      "label": "§ 4, т. 4 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-57",
-      "act": "nk",
-      "label": "чл. 57 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/pr/par-5/t-1",
-      "act": "nk",
-      "label": "§ 5, т. 1 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-37",
-      "act": "nk",
-      "label": "чл. 37 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-38/al-2",
-      "act": "nk",
-      "label": "чл. 38, ал. 2 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-240",
-      "act": "nk",
-      "label": "чл. 240 от НК",
-      "inDegree": 3
-    },
-    {
-      "id": "nk/chl-250",
-      "act": "nk",
-      "label": "чл. 250 от НК",
-      "inDegree": 4
-    },
-    {
-      "id": "nk/pr/par-5/t-2",
-      "act": "nk",
-      "label": "§ 5, т. 2 от ПР на НК",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-39",
-      "act": "nk",
-      "label": "чл. 39 от НК",
-      "inDegree": 1
     },
     {
       "id": "npk/chl-1/al-2",
@@ -26779,12 +26497,6 @@
       "inDegree": 2
     },
     {
-      "id": "nk/chl-123",
-      "act": "nk",
-      "label": "чл. 123 от НК",
-      "inDegree": 2
-    },
-    {
       "id": "nk/chl-124",
       "act": "nk",
       "label": "чл. 124 от НК",
@@ -26896,7 +26608,7 @@
       "id": "nk/chl-225v",
       "act": "nk",
       "label": "чл. 225в от НК",
-      "inDegree": 7
+      "inDegree": 8
     },
     {
       "id": "nk/chl-242",
@@ -26920,13 +26632,19 @@
       "id": "nk/chl-249",
       "act": "nk",
       "label": "чл. 249 от НК",
-      "inDegree": 3
+      "inDegree": 4
+    },
+    {
+      "id": "nk/chl-250",
+      "act": "nk",
+      "label": "чл. 250 от НК",
+      "inDegree": 4
     },
     {
       "id": "nk/chl-252",
       "act": "nk",
       "label": "чл. 252 от НК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "nk/chl-254",
@@ -26938,7 +26656,7 @@
       "id": "nk/chl-256",
       "act": "nk",
       "label": "чл. 256 от НК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "nk/chl-257",
@@ -26962,13 +26680,13 @@
       "id": "nk/chl-260a",
       "act": "nk",
       "label": "чл. 260а от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-260v",
       "act": "nk",
       "label": "чл. 260в от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-277a",
@@ -26980,7 +26698,7 @@
       "id": "nk/chl-278d",
       "act": "nk",
       "label": "чл. 278д от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-280/al-2/t-5",
@@ -27004,43 +26722,43 @@
       "id": "nk/chl-301",
       "act": "nk",
       "label": "чл. 301 от НК",
-      "inDegree": 9
+      "inDegree": 10
     },
     {
       "id": "nk/chl-302",
       "act": "nk",
       "label": "чл. 302 от НК",
-      "inDegree": 9
+      "inDegree": 10
     },
     {
       "id": "nk/chl-303",
       "act": "nk",
       "label": "чл. 303 от НК",
-      "inDegree": 4
+      "inDegree": 5
     },
     {
       "id": "nk/chl-304",
       "act": "nk",
       "label": "чл. 304 от НК",
-      "inDegree": 9
+      "inDegree": 10
     },
     {
       "id": "nk/chl-305",
       "act": "nk",
       "label": "чл. 305 от НК",
-      "inDegree": 9
+      "inDegree": 10
     },
     {
       "id": "nk/chl-306",
       "act": "nk",
       "label": "чл. 306 от НК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "nk/chl-307",
       "act": "nk",
       "label": "чл. 307 от НК",
-      "inDegree": 9
+      "inDegree": 10
     },
     {
       "id": "nk/chl-319e",
@@ -27070,12 +26788,6 @@
       "id": "nk/chl-342",
       "act": "nk",
       "label": "чл. 342 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-343/al-3/b-b",
-      "act": "nk",
-      "label": "чл. 343, ал. 3, б. „б“ от НК",
       "inDegree": 1
     },
     {
@@ -27166,7 +26878,7 @@
       "id": "nk/chl-202",
       "act": "nk",
       "label": "чл. 202 от НК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "nk/chl-204",
@@ -27184,7 +26896,7 @@
       "id": "nk/chl-212a",
       "act": "nk",
       "label": "чл. 212а от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-226",
@@ -27881,6 +27593,12 @@
       "act": "npk",
       "label": "чл. 112, ал. 1 от НПК",
       "inDegree": 0
+    },
+    {
+      "id": "nk/chl-53",
+      "act": "nk",
+      "label": "чл. 53 от НК",
+      "inDegree": 11
     },
     {
       "id": "npk/chl-112/al-3",
@@ -32849,6 +32567,12 @@
       "act": "npk",
       "label": "чл. 417, ал. 1 от НПК",
       "inDegree": 0
+    },
+    {
+      "id": "nk/chl-59",
+      "act": "nk",
+      "label": "чл. 59 от НК",
+      "inDegree": 1
     },
     {
       "id": "npk/chl-213/al-8",
@@ -40441,15 +40165,9 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-151/al-2/t-152",
+      "id": "nk/chl-152/al-3/t-4",
       "act": "nk",
-      "label": "чл. 151, ал. 2, т. 152 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-151/al-3/t-4",
-      "act": "nk",
-      "label": "чл. 151, ал. 3, т. 4 от НК",
+      "label": "чл. 152, ал. 3, т. 4 от НК",
       "inDegree": 1
     },
     {
@@ -40489,76 +40207,22 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-188/al-194",
+      "id": "nk/chl-206",
       "act": "nk",
-      "label": "чл. 188, ал. 194 от НК",
-      "inDegree": 1
+      "label": "чл. 206 от НК",
+      "inDegree": 3
     },
     {
-      "id": "nk/chl-195/al-1/t-201",
+      "id": "nk/chl-209",
       "act": "nk",
-      "label": "чл. 195, ал. 1, т. 201 от НК",
-      "inDegree": 1
+      "label": "чл. 209 от НК",
+      "inDegree": 3
     },
     {
-      "id": "nk/chl-195/al-1/t-202",
+      "id": "nk/chl-215",
       "act": "nk",
-      "label": "чл. 195, ал. 1, т. 202 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-203",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 203 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-206",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 206 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-209",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 209 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-212a",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 212а от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-213a",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 213а от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-214",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 214 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-195/al-1/t-215",
-      "act": "nk",
-      "label": "чл. 195, ал. 1, т. 215 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-216/al-225v",
-      "act": "nk",
-      "label": "чл. 216, ал. 225в от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-216/al-227",
-      "act": "nk",
-      "label": "чл. 216, ал. 227 от НК",
-      "inDegree": 1
+      "label": "чл. 215 от НК",
+      "inDegree": 3
     },
     {
       "id": "nk/chl-234d",
@@ -40573,153 +40237,33 @@
       "inDegree": 1
     },
     {
-      "id": "nk/chl-246/al-248a",
+      "id": "nk/chl-248a",
       "act": "nk",
-      "label": "чл. 246, ал. 248а от НК",
+      "label": "чл. 248а от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-246/al-249",
+      "id": "nk/chl-254b",
       "act": "nk",
-      "label": "чл. 246, ал. 249 от НК",
+      "label": "чл. 254б от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-246/al-250",
+      "id": "nk/chl-255b",
       "act": "nk",
-      "label": "чл. 246, ал. 250 от НК",
+      "label": "чл. 255б от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-246/al-252",
+      "id": "nk/chl-278v",
       "act": "nk",
-      "label": "чл. 246, ал. 252 от НК",
+      "label": "чл. 278в от НК",
       "inDegree": 1
     },
     {
-      "id": "nk/chl-246/al-253",
+      "id": "nk/chl-281",
       "act": "nk",
-      "label": "чл. 246, ал. 253 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-254b",
-      "act": "nk",
-      "label": "чл. 246, ал. 254б от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-255",
-      "act": "nk",
-      "label": "чл. 246, ал. 255 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-255a",
-      "act": "nk",
-      "label": "чл. 246, ал. 255а от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-255b",
-      "act": "nk",
-      "label": "чл. 246, ал. 255б от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-256",
-      "act": "nk",
-      "label": "чл. 246, ал. 256 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-260a",
-      "act": "nk",
-      "label": "чл. 246, ал. 260а от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-260v",
-      "act": "nk",
-      "label": "чл. 246, ал. 260в от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-278v",
-      "act": "nk",
-      "label": "чл. 246, ал. 278в от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-278d",
-      "act": "nk",
-      "label": "чл. 246, ал. 278д от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-280",
-      "act": "nk",
-      "label": "чл. 246, ал. 280 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-281",
-      "act": "nk",
-      "label": "чл. 246, ал. 281 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-282",
-      "act": "nk",
-      "label": "чл. 246, ал. 282 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-283",
-      "act": "nk",
-      "label": "чл. 246, ал. 283 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-301",
-      "act": "nk",
-      "label": "чл. 246, ал. 301 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-302",
-      "act": "nk",
-      "label": "чл. 246, ал. 302 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-303",
-      "act": "nk",
-      "label": "чл. 246, ал. 303 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-304",
-      "act": "nk",
-      "label": "чл. 246, ал. 304 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-305",
-      "act": "nk",
-      "label": "чл. 246, ал. 305 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-306",
-      "act": "nk",
-      "label": "чл. 246, ал. 306 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/chl-246/al-307",
-      "act": "nk",
-      "label": "чл. 246, ал. 307 от НК",
+      "label": "чл. 281 от НК",
       "inDegree": 1
     },
     {
@@ -57685,21 +57229,9 @@
       "inDegree": 2
     },
     {
-      "id": "nk/chl-206",
-      "act": "nk",
-      "label": "чл. 206 от НК",
-      "inDegree": 2
-    },
-    {
       "id": "nk/chl-208",
       "act": "nk",
       "label": "чл. 208 от НК",
-      "inDegree": 2
-    },
-    {
-      "id": "nk/chl-209",
-      "act": "nk",
-      "label": "чл. 209 от НК",
       "inDegree": 2
     },
     {
@@ -57712,12 +57244,6 @@
       "id": "nk/chl-213",
       "act": "nk",
       "label": "чл. 213 от НК",
-      "inDegree": 2
-    },
-    {
-      "id": "nk/chl-215",
-      "act": "nk",
-      "label": "чл. 215 от НК",
       "inDegree": 2
     },
     {
@@ -57820,6 +57346,12 @@
       "id": "nk/chl-239",
       "act": "nk",
       "label": "чл. 239 от НК",
+      "inDegree": 2
+    },
+    {
+      "id": "nk/chl-240",
+      "act": "nk",
+      "label": "чл. 240 от НК",
       "inDegree": 2
     },
     {
@@ -95708,9 +95240,8 @@
     },
     {
       "source": "nk/chl-19",
-      "target": "nk/chl-17/al-18",
-      "status": "defect",
-      "finding": "nk-chl-19--r2",
+      "target": "nk/chl-18/al-3",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -96431,7 +95962,7 @@
     },
     {
       "source": "nk/chl-69/al-2",
-      "target": "nk/chl-69/al-1",
+      "target": "nk/chl-68/al-1",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -98972,18 +98503,16 @@
     },
     {
       "source": "nk/chl-160/al-1",
-      "target": "nk/chl-116/al-1/t-123",
-      "status": "defect",
-      "finding": "nk-chl-160-al-1--r2",
+      "target": "nk/chl-123",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-160/al-1",
-      "target": "nk/chl-116/al-1/t-126",
-      "status": "defect",
-      "finding": "nk-chl-160-al-1--r3",
+      "target": "nk/chl-126",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -98998,9 +98527,8 @@
     },
     {
       "source": "nk/chl-160/al-1",
-      "target": "nk/chl-131/al-1/t-134",
-      "status": "defect",
-      "finding": "nk-chl-160-al-1--r5",
+      "target": "nk/chl-134",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -99926,14 +99454,6 @@
       }
     },
     {
-      "source": "nk/chl-195/al-4",
-      "target": "nk/chl-195/al-1",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
       "source": "nk/chl-195/al-5",
       "target": "nk/chl-195/al-1/t-3",
       "status": "ok",
@@ -100007,18 +99527,8 @@
     },
     {
       "source": "nk/chl-197/t-2",
-      "target": "nk/chl-194/al-195",
-      "status": "defect",
-      "finding": "nk-chl-197-t-2--r2",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-197/t-2",
-      "target": "nk/chl-194/al-4",
-      "status": "defect",
-      "finding": "nk-chl-197-t-2--r3",
+      "target": "nk/chl-195/al-4",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -101602,14 +101112,6 @@
     {
       "source": "nk/chl-242/al-4",
       "target": "nk/chl-242/al-1/b-e",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-242/al-4",
-      "target": "nk/chl-242/al-1",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -103569,16 +103071,15 @@
     },
     {
       "source": "nk/chl-310/al-1",
-      "target": "nk/chl-308/al-309",
-      "status": "defect",
-      "finding": "nk-chl-310-al-1--r2",
+      "target": "nk/chl-309/al-1",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-310/al-1",
-      "target": "nk/chl-308/al-2",
+      "target": "nk/chl-309/al-2",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -104923,25 +104424,7 @@
     },
     {
       "source": "nk/chl-342/al-5",
-      "target": "nk/chl-342/al-5/b-a",
-      "status": "defect",
-      "finding": "nk-chl-342-al-5--r1",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-342/al-5",
-      "target": "nk/chl-342/al-5/b-b",
-      "status": "defect",
-      "finding": "nk-chl-342-al-5--r2",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-342/al-5",
-      "target": "nk/chl-342/al-3",
+      "target": "nk/chl-342/al-3/b-a",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -104949,7 +104432,23 @@
     },
     {
       "source": "nk/chl-342/al-5",
-      "target": "nk/chl-342/al-4",
+      "target": "nk/chl-342/al-4/b-a",
+      "status": "ok",
+      "live": {
+        "from": "2026-06-20"
+      }
+    },
+    {
+      "source": "nk/chl-342/al-5",
+      "target": "nk/chl-342/al-3/b-b",
+      "status": "ok",
+      "live": {
+        "from": "2026-06-20"
+      }
+    },
+    {
+      "source": "nk/chl-342/al-5",
+      "target": "nk/chl-342/al-4/b-b",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -105029,9 +104528,8 @@
     },
     {
       "source": "nk/chl-343/al-4",
-      "target": "nk/chl-343/al-4/b-b",
-      "status": "defect",
-      "finding": "nk-chl-343-al-4--r1",
+      "target": "nk/chl-343/al-3/b-b",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -105070,18 +104568,16 @@
     },
     {
       "source": "nk/chl-343a/al-1/b-v",
-      "target": "nk/chl-343a/al-3/b-a",
-      "status": "defect",
-      "finding": "nk-chl-343a-al-1-b-v--r1",
+      "target": "nk/chl-343/al-3/b-a",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-343a/al-1/b-g",
-      "target": "nk/chl-343a/al-3/b-b",
-      "status": "defect",
-      "finding": "nk-chl-343a-al-1-b-g--r1",
+      "target": "nk/chl-343/al-3/b-b",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -106344,9 +105840,8 @@
     },
     {
       "source": "nk/chl-381",
-      "target": "nk/chl-381/al-1",
-      "status": "defect",
-      "finding": "nk-chl-381--r1",
+      "target": "nk/chl-380/al-1",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -106417,7 +105912,7 @@
     },
     {
       "source": "nk/chl-396/t-1",
-      "target": "nk/chl-387/al-1",
+      "target": "nk/chl-388/al-1",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -106425,9 +105920,8 @@
     },
     {
       "source": "nk/chl-396/t-1",
-      "target": "nk/chl-396/al-391",
-      "status": "defect",
-      "finding": "nk-chl-396-t-1--r3",
+      "target": "nk/chl-391",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -106442,9 +105936,8 @@
     },
     {
       "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-373",
-      "status": "defect",
-      "finding": "nk-chl-396-t-2--r2",
+      "target": "nk/chl-373",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -106459,43 +105952,7 @@
     },
     {
       "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-374",
-      "status": "defect",
-      "finding": "nk-chl-396-t-2--r4",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-375",
-      "status": "defect",
-      "finding": "nk-chl-396-t-2--r5",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-380",
-      "status": "defect",
-      "finding": "nk-chl-396-t-2--r6",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-387",
-      "status": "defect",
-      "finding": "nk-chl-396-t-2--r7",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-3",
+      "target": "nk/chl-374",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -106503,7 +105960,31 @@
     },
     {
       "source": "nk/chl-396/t-2",
-      "target": "nk/chl-372/al-2",
+      "target": "nk/chl-375",
+      "status": "ok",
+      "live": {
+        "from": "2026-06-20"
+      }
+    },
+    {
+      "source": "nk/chl-396/t-2",
+      "target": "nk/chl-380",
+      "status": "ok",
+      "live": {
+        "from": "2026-06-20"
+      }
+    },
+    {
+      "source": "nk/chl-396/t-2",
+      "target": "nk/chl-387/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2026-06-20"
+      }
+    },
+    {
+      "source": "nk/chl-396/t-2",
+      "target": "nk/chl-388/al-2",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -106535,16 +106016,7 @@
     },
     {
       "source": "nk/chl-396/t-3",
-      "target": "nk/chl-386/al-387",
-      "status": "defect",
-      "finding": "nk-chl-396-t-3--r4",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-396/t-3",
-      "target": "nk/chl-386/al-1",
+      "target": "nk/chl-387/al-1",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -106576,18 +106048,24 @@
     },
     {
       "source": "nk/chl-396/t-4",
-      "target": "nk/chl-372/al-387",
-      "status": "defect",
-      "finding": "nk-chl-396-t-4--r4",
+      "target": "nk/chl-387/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-396/t-4",
-      "target": "nk/chl-372/al-389",
-      "status": "defect",
-      "finding": "nk-chl-396-t-4--r5",
+      "target": "nk/chl-389/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2026-06-20"
+      }
+    },
+    {
+      "source": "nk/chl-396/t-4",
+      "target": "nk/chl-389/al-3",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -106610,36 +106088,32 @@
     },
     {
       "source": "nk/chl-397/al-1",
-      "target": "nk/chl-372/al-376",
-      "status": "defect",
-      "finding": "nk-chl-397-al-1--r3",
+      "target": "nk/chl-376",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-397/al-1",
-      "target": "nk/chl-372/al-377",
-      "status": "defect",
-      "finding": "nk-chl-397-al-1--r4",
+      "target": "nk/chl-377/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-397/al-1",
-      "target": "nk/chl-372/al-382",
-      "status": "defect",
-      "finding": "nk-chl-397-al-1--r5",
+      "target": "nk/chl-382",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
     },
     {
       "source": "nk/chl-397/al-1",
-      "target": "nk/chl-372/al-383",
-      "status": "defect",
-      "finding": "nk-chl-397-al-1--r6",
+      "target": "nk/chl-383/al-3",
+      "status": "ok",
       "live": {
         "from": "2026-06-20"
       }
@@ -106654,16 +106128,7 @@
     },
     {
       "source": "nk/chl-397/al-2",
-      "target": "nk/chl-101/al-386",
-      "status": "defect",
-      "finding": "nk-chl-397-al-2--r2",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-397/al-2",
-      "target": "nk/chl-101/al-1",
+      "target": "nk/chl-386/al-1",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -106753,33 +106218,6 @@
       "source": "nk/chl-419a/al-3",
       "target": "nk/chl-419a/al-2",
       "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-421",
-      "target": "nk/chl-28/t-1",
-      "status": "defect",
-      "finding": "nk-chl-421--r1",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-421",
-      "target": "nk/chl-28/t-4",
-      "status": "defect",
-      "finding": "nk-chl-421--r2",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/chl-423",
-      "target": "nk/chl-1/al-1/b-b",
-      "status": "defect",
-      "finding": "nk-chl-423--r2",
       "live": {
         "from": "2026-06-20"
       }
@@ -106947,210 +106385,6 @@
     {
       "source": "nk/chl-426",
       "target": "nk/chl-343b",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-1",
-      "target": "nk/chl-26",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-1",
-      "target": "nk/chl-42/al-1",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-1",
-      "target": "nk/chl-42/al-2",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-2",
-      "target": "nk/chl-43",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-2",
-      "target": "nk/chl-43/al-1",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-2",
-      "target": "nk/chl-43/al-2",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-3",
-      "target": "nk/chl-45/al-1",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-3",
-      "target": "nk/chl-45/al-2",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-2/t-4",
-      "target": "nk/chl-52/al-2",
-      "status": "defect",
-      "finding": "nk-pr-par-2-t-4--r1",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-3",
-      "target": "nk/chl-10/al-1",
-      "status": "defect",
-      "finding": "nk-pr-par-3--r1",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-1",
-      "target": "nk/chl-51/al-1",
-      "status": "defect",
-      "finding": "nk-pr-par-4-t-1--r1",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-2",
-      "target": "nk/pr/par-4/al-2",
-      "status": "defect",
-      "finding": "nk-pr-par-4-t-2--r1",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-2",
-      "target": "nk/chl-51",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-3",
-      "target": "nk/chl-52",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-3",
-      "target": "nk/chl-53",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-3",
-      "target": "nk/chl-54",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-3",
-      "target": "nk/chl-59",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-3",
-      "target": "nk/chl-61",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-4",
-      "target": "nk/chl-55",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-4/t-4",
-      "target": "nk/chl-57",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-5/t-1",
-      "target": "nk/chl-37",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-5/t-1",
-      "target": "nk/chl-38/al-2",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-5/t-1",
-      "target": "nk/chl-240",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-5/t-1",
-      "target": "nk/chl-250",
-      "status": "ok",
-      "live": {
-        "from": "2026-06-20"
-      }
-    },
-    {
-      "source": "nk/pr/par-5/t-2",
-      "target": "nk/chl-39",
       "status": "ok",
       "live": {
         "from": "2026-06-20"
@@ -128975,15 +128209,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-151/al-2/t-152",
-      "status": "ok",
-      "live": {
-        "from": "2026-01-03"
-      }
-    },
-    {
-      "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-151/al-3/t-4",
+      "target": "nk/chl-152/al-3/t-4",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129135,7 +128361,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-188/al-194",
+      "target": "nk/chl-194",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129151,7 +128377,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-201",
+      "target": "nk/chl-201",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129159,7 +128385,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-202",
+      "target": "nk/chl-202",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129167,7 +128393,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-203",
+      "target": "nk/chl-203",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129175,7 +128401,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-206",
+      "target": "nk/chl-206",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129183,7 +128409,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-209",
+      "target": "nk/chl-209",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129191,7 +128417,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-212a",
+      "target": "nk/chl-212a",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129199,7 +128425,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-213a",
+      "target": "nk/chl-213a",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129207,7 +128433,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-214",
+      "target": "nk/chl-214",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129215,7 +128441,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-195/al-1/t-215",
+      "target": "nk/chl-215",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129231,7 +128457,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-216/al-225v",
+      "target": "nk/chl-225v",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129239,7 +128465,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-216/al-227",
+      "target": "nk/chl-227/al-1",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129247,7 +128473,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-216/al-1",
+      "target": "nk/chl-227/al-2",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129255,7 +128481,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-216/al-2",
+      "target": "nk/chl-227/al-3",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129263,7 +128489,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-216/al-4",
+      "target": "nk/chl-227/al-4",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129271,7 +128497,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-216/al-5",
+      "target": "nk/chl-227/al-5",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129327,7 +128553,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-248a",
+      "target": "nk/chl-248a",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129335,7 +128561,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-249",
+      "target": "nk/chl-249",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129343,7 +128569,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-250",
+      "target": "nk/chl-250",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129351,7 +128577,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-252",
+      "target": "nk/chl-252",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129359,7 +128585,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-253",
+      "target": "nk/chl-253",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129367,7 +128593,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-254b",
+      "target": "nk/chl-254b",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129375,7 +128601,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-255",
+      "target": "nk/chl-255",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129383,7 +128609,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-255a",
+      "target": "nk/chl-255a",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129391,7 +128617,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-255b",
+      "target": "nk/chl-255b",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129399,7 +128625,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-256",
+      "target": "nk/chl-256",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129407,7 +128633,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-260a",
+      "target": "nk/chl-260a",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129415,7 +128641,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-260v",
+      "target": "nk/chl-260v",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129423,7 +128649,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-278v",
+      "target": "nk/chl-278v",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129431,7 +128657,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-278d",
+      "target": "nk/chl-278d",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129439,7 +128665,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-280",
+      "target": "nk/chl-280",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129447,7 +128673,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-281",
+      "target": "nk/chl-281",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129455,7 +128681,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-282",
+      "target": "nk/chl-282",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129463,7 +128689,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-283",
+      "target": "nk/chl-283",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129471,7 +128697,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-301",
+      "target": "nk/chl-301",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129479,7 +128705,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-302",
+      "target": "nk/chl-302",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129487,7 +128713,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-303",
+      "target": "nk/chl-303",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129495,7 +128721,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-304",
+      "target": "nk/chl-304",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129503,7 +128729,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-305",
+      "target": "nk/chl-305",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129511,7 +128737,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-306",
+      "target": "nk/chl-306",
       "status": "ok",
       "live": {
         "from": "2026-01-03"
@@ -129519,7 +128745,7 @@
     },
     {
       "source": "zann/chl-83a/al-1",
-      "target": "nk/chl-246/al-307",
+      "target": "nk/chl-307",
       "status": "ok",
       "live": {
         "from": "2026-01-03"

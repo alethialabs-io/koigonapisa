@@ -528,6 +528,21 @@ class ActState:
                 i = text.find(ndl, i + len(ndl))
         return hits
 
+    @staticmethod
+    def _other_quotes(scope: list[Node], needle: str) -> str | None:
+        """The words with their „ and “ wherever the text puts them, if exactly one place
+        matches; a quote left open at its end takes the “ that follows."""
+        parts = [re.escape(x) for x in re.split(r"[„“]", needle)]
+        rx = re.compile(r"[„“]?".join(parts))
+        found: set[str] = set()
+        for n in scope:
+            for m in rx.finditer(n.text):
+                got = m.group(0)
+                if got.count("„") > got.count("“") and n.text[m.end() : m.end() + 1] == "“":
+                    got += "“"
+                found.add(got)
+        return found.pop() if len(found) == 1 else None
+
     def _other_ending(self, scope: list[Node], needle: str, op: AmendOp) -> str | None:
         """The words with one of them (of 6+ letters) ending otherwise, if the unit has
         exactly one such place; else None."""
@@ -675,6 +690,26 @@ class ActState:
             got = self._other_ending(scope, needle, op)
             if got is not None:
                 step.warnings.append(f"„{needle}“ read as „{got}“ (another word ending)")
+                hits = self._occurrences(scope, got, op)
+                needle = got
+                op = replace(op, old=got)
+        if not hits and op.kind == "insert-words" and op.anchor and not op.everywhere:
+            # "след думите „наказателно постановление“ се поставя запетая …" in "… на
+            # наказателното постановление …" (ДВ бр. 101/2016, § 38, ЗДвП чл. 190, ал. 3)
+            got = self._other_ending(scope, needle, op)
+            if got is not None:
+                step.warnings.append(f"„{needle}“ read as „{got}“ (another word ending)")
+                hits = self._occurrences(scope, got, op)
+                needle = got
+                op = replace(op, anchor=got)
+        if not hits and ("„" in needle or "“" in needle) and op.kind == "delete-words":
+            # "думите „документ за сключена задължителна застраховка „Гражданска отговорност“
+            # на автомобилистите“ се заличават" in "… „Гражданска отговорност на
+            # автомобилистите“" (ДВ бр. 51/2007, § 56, ЗДвП чл. 183, ал. 1, т. 1): the inner
+            # quote closes elsewhere in the text
+            got = self._other_quotes(scope, needle)
+            if got is not None:
+                step.warnings.append(f"„{needle}“ read as „{got}“ (quotes placed otherwise)")
                 hits = self._occurrences(scope, got, op)
                 needle = got
                 op = replace(op, old=got)

@@ -125,3 +125,20 @@ def test_unbalanced_quote_does_not_swallow_closing_formula():
     ]
     (a,) = parse_structure(lines)
     assert a.closing == ["Законът е приет от 52-рото Народно събрание."]
+
+
+def test_an_article_with_a_superscript_on_bare_digits() -> None:
+    """ДВ бр. 37/2024, § 65 on ЗДвП: „Създава се чл. 166¹“ with the text „Чл. 166¹. (1) …“."""
+    lines = [
+        "ЗАКОН",
+        "за примерите",
+        "Чл. 166. Текст.",
+        "Чл. 166¹. (1) Агенцията предоставя данни.",
+        "(2) Данните са безплатни.",
+        "Чл. 167а. Текст.",
+    ]
+    (a,) = parse_structure(lines)
+    assert [u.slug for u in a.units] == [
+        "chl-166", "chl-166_1", "chl-166_1/al-1", "chl-166_1/al-2", "chl-167a",
+    ]  # fmt: skip
+    assert format_path(a.unit("chl-166_1/al-2").path) == "чл. 166¹, ал. 2"

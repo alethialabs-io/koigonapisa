@@ -284880,7 +284880,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-13",
       "brokenSince": {
         "date": "2017-10-31",
         "cause": {
@@ -284965,7 +284965,7 @@
       },
       "kind": "misdirected",
       "tier": "probable",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-13",
       "brokenSince": {
         "date": "2024-07-09",
         "cause": {
@@ -284998,14 +284998,14 @@
       "proof": {
         "module": "Corpus.Gpk",
         "theorem": "Corpus.Gpk.f_gpk_chl_329_al_2__r3",
-        "statement": "check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9)",
-        "source": "/-- чл. 329, ал. 2 от ГПК → чл. 78а от ГПК -/\ndef r_gpk_chl_329_al_2__r3 : Reference :=\n  ⟨⟨3, [.art 329 0 0, .para 2 0 0]⟩, ⟨3, [.art 78 1 0]⟩, .explicit, ⟨(ymd 2024 7 1), none⟩, some 2884⟩\ntheorem f_gpk_chl_329_al_2__r3 : check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_gpk_chl_329_al_2__r3_blame : firstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 13) = .defect .misdirected\nfirstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9)",
+        "source": "/-- чл. 329, ал. 2 от ГПК → чл. 78а от ГПК -/\ndef r_gpk_chl_329_al_2__r3 : Reference :=\n  ⟨⟨3, [.art 329 0 0, .para 2 0 0]⟩, ⟨3, [.art 78 1 0]⟩, .explicit, ⟨(ymd 2024 7 1), none⟩, some 2884⟩\ntheorem f_gpk_chl_329_al_2__r3 : check corpus r_gpk_chl_329_al_2__r3 (ymd 2026 12 13) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_gpk_chl_329_al_2__r3_blame : firstBreak corpus r_gpk_chl_329_al_2__r3 = some (ymd 2024 7 9) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000039944, g3000039944)) (List.mem_flatten.mpr ⟨p_11, List.mem_of_getElem? (i := 11) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-13T11:31:17+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -285064,7 +285064,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-13",
       "brokenSince": {
         "date": "2008-03-01"
       },
@@ -285086,14 +285086,14 @@
       "proof": {
         "module": "Corpus.Gpk",
         "theorem": "Corpus.Gpk.f_gpk_pzr_par_2_al_5__r4",
-        "statement": "check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 11) = .defect .dangling\nfirstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1)",
-        "source": "/-- § 2, ал. 5 от ПЗР на ГПК → чл. 218а, ал. 1, б. „а“ от ГПК -/\ndef r_gpk_pzr_par_2_al_5__r4 : Reference :=\n  ⟨⟨3, [.sec .pzr 2 0 0, .para 5 0 0]⟩, ⟨3, [.art 218 1 0, .para 1 0 0, .letter 1]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, none⟩\ntheorem f_gpk_pzr_par_2_al_5__r4 : check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 11) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_gpk_pzr_par_2_al_5__r4_blame : firstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "statement": "check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1)",
+        "source": "/-- § 2, ал. 5 от ПЗР на ГПК → чл. 218а, ал. 1, б. „а“ от ГПК -/\ndef r_gpk_pzr_par_2_al_5__r4 : Reference :=\n  ⟨⟨3, [.sec .pzr 2 0 0, .para 5 0 0]⟩, ⟨3, [.art 218 1 0, .para 1 0 0, .letter 1]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, none⟩\ntheorem f_gpk_pzr_par_2_al_5__r4 : check corpus r_gpk_pzr_par_2_al_5__r4 (ymd 2026 12 13) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_gpk_pzr_par_2_al_5__r4_blame : firstBreak corpus r_gpk_pzr_par_2_al_5__r4 = some (ymd 2008 3 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T21:13:42+00:00",
+        "checked": "2026-12-13T11:31:17+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

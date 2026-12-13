@@ -104,3 +104,20 @@ describe("superscripts on stacked suffixes", () => {
     expect(parseCitation("чл. 143я от ЗПП", ACTS)?.path).toEqual([{ t: "art", n: 143, s: 30 }]);
   });
 });
+
+describe("a superscript straight on the number (#94)", () => {
+  const seg = { t: "art", n: 166, sup: 1 } as const;
+
+  it("slug and label match the pipeline", () => {
+    expect(pathSlug([seg])).toBe("chl-166_1");
+    expect(parsePathSlug("chl-166_1/al-2")).toEqual([seg, { t: "para", n: 2 }]);
+    expect(pathLabel([seg], "ЗДвП")).toBe("чл. 166¹ от ЗДвП");
+    expect(parsePathSlug("chl-166_0")).toBeNull();
+    expect(parsePathSlug("chl-166a_1")).toBeNull();
+  });
+
+  it("parses „чл. 143¹¹, ал. 1“", () => {
+    const r = parseCitation("чл. 143¹¹, ал. 1 ДОПК");
+    expect(r?.path).toEqual([{ t: "art", n: 143, sup: 11 }, { t: "para", n: 1 }]);
+  });
+});

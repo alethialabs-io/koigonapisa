@@ -129,3 +129,14 @@ def test_constcourt_act_page_excerpt():
         "ОБЯВЯВА за противоконституционна разпоредбата на чл. 113а от Закона за здравето "
         "(обн. ДВ, бр. 70 от 2004 г., посл. доп. бр. 68 от 2026 г.)."
     )
+
+
+def test_dv_keeps_a_superscript_on_bare_digits() -> None:
+    from lxml import html as lhtml
+
+    from murtvi.sources.dv import material_lines
+
+    body = lhtml.fromstring(
+        "<div><p>по чл. 143<sup>11</sup>, ал. 1 и чл. 143я<sup>8</sup></p></div>"
+    )
+    assert material_lines(body) == ["по чл. 143¹¹, ал. 1 и чл. 143я8"]

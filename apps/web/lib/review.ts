@@ -30,7 +30,7 @@ const optional = (max: number) =>
 
 export const ReviewInput = z.object({
   verdict: z.enum(VERDICTS),
-  target: trimmed(LIMITS.target).min(1).regex(/^[a-z0-9][a-z0-9\-/]*$/, "target"),
+  target: trimmed(LIMITS.target).min(1).regex(/^[a-z0-9][a-z0-9_\-/]*$/, "target"),
   reasoning: trimmed(LIMITS.reasoning).min(LIMITS.reasoningMin),
   sources: optional(LIMITS.sources),
   name: optional(LIMITS.name),

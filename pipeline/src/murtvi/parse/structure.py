@@ -125,9 +125,13 @@ _AMENDING_RE = re.compile(
     r"(?:\s+и\s+(?:допълнение|отмяна))?\s+(?:на|в)\s+(?P<target>.+)$"
 )
 
-_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*(\d+)(?:\s?([а-я])(\d+)?)?(?:\.\s*|\s+(?=\(1\)))(.*)$")
+#: "Чл. 143я1." (stacked suffix, plain digits) or "Чл. 166¹." (a superscript on bare digits)
+_ART_RE = re.compile(
+    r"^(?:Чл\.|Член)\s*(\d+)(?:\s?([а-я]))?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?"
+    r"(?:\.\s*|\s+(?=\(1\)))(.*)$"
+)
 _ART_SOLE_RE = re.compile(r"^Член\s+единствен\.\s*(.*)$")
-_SEC_RE = re.compile(r"^§\s*(\d+)(?:([а-я])(\d+)?)?\.\s*(.*)$")
+_SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 # The space after "1." / "а)" is sometimes missing in ДВ HTML ("1.пълнотата …").
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
@@ -154,8 +158,12 @@ def _suffix(ch: str | None) -> int:
     return letter_index(ch) if ch else 0
 
 
+_FROM_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
 def _sup(digits: str | None) -> int:
-    return int(digits) if digits else 0
+    """Stacked-suffix digits (чл. 143я1) or a superscript on bare digits (чл. 166¹)."""
+    return int(digits.translate(_FROM_SUP)) if digits else 0
 
 
 def _is_unit_start(line: str) -> bool:

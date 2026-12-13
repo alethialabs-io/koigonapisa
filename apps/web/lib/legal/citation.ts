@@ -26,8 +26,9 @@ export interface ParsedCitation {
 
 const L = "[а-яё]";
 const SUP = "[⁰¹²³⁴⁵⁶⁷⁸⁹]";
-// Number, optional letter suffix, optional superscript on that suffix: 12, 12а, 143я¹, 143я^1, 143я1.
-const NUM = `(\\d+)(?:(${L})(?:\\^?(\\d+)|(${SUP}+))?)?(?!${L}|\\d|${SUP})`;
+// Number, optional letter suffix, optional superscript on that suffix: 12, 12а, 143я¹, 143я^1, 143я1;
+// or a superscript straight on the number, as ДВ prints чл. 166¹ (ЗДвП) and чл. 143¹¹ (ДОПК, a typo).
+const NUM = `(\\d+)(?:(${L})(?:\\^?(\\d+)|(${SUP}+))?|(${SUP}+))?(?!${L}|\\d|${SUP})`;
 const SEGMENT_PATTERNS: { t: Seg["t"]; re: RegExp }[] = [
   { t: "art", re: new RegExp(`^(?:чл\\.?|член)\\s*${NUM}`, "iu") },
   { t: "para", re: new RegExp(`^(?:ал\\.?|алинея)\\s*${NUM}`, "iu") },
@@ -127,7 +128,8 @@ export function parseSegment(rest: string): { seg: Seg; len: number } | null {
 function numbered(t: Seg["t"], m: RegExpExecArray): Seg {
   const seg: Seg = { t, n: Number(m[1]) };
   if (m[2]) seg.s = indexOfLetter(m[2]);
-  const sup = m[3] ?? (m[4] ? [...m[4]].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("") : undefined);
+  const raised = m[4] ?? m[5];
+  const sup = m[3] ?? (raised ? [...raised].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("") : undefined);
   if (sup && Number(sup) > 0) seg.sup = Number(sup);
   return seg;
 }

@@ -22,13 +22,14 @@ from murtvi.model import Path, Segment, Zone
 from murtvi.parse.amending import AmendOp, _Ctx, classify_text
 from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance
 
-_SEC_RE = re.compile(r"^§\s*(\d+)(?:([а-я])(\d+)?)?\.\s*(.*)$")
+_SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
 #: "Параграф единствен. В чл. 13, ал. 1 …" (a one-§ law, ДВ бр. 34/2016): § 1.
+_FROM_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 _SOLE_SEC_RE = re.compile(r"^Параграф\s+единствен\.\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
-_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*)?\.")
+_ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.")
 _PARA_START_RE = re.compile(r"^\(\d+[а-я]?\)\s")
 
 
@@ -149,7 +150,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
         node: Instruction | None = None
         if m := _SEC_RE.match(line):
             seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)),
-                          sup=int(m.group(3) or 0), zone=zone)  # fmt: skip
+                          sup=int((m.group(3) or '0').translate(_FROM_SUP)), zone=zone)  # fmt: skip
             node = Instruction(path=(seg,), text=m.group(4), line=i, zone=zone)
             tops.append(node)
             stack = [node]

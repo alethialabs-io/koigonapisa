@@ -19,7 +19,7 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 98.7,
+      "score": 98.8,
       "references": 1186,
       "findings": {
         "proven": 0,
@@ -411531,7 +411531,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412358,7 +412358,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412463,7 +412463,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412562,7 +412562,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412667,7 +412667,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412772,7 +412772,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412877,7 +412877,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -412922,7 +412922,7 @@
         "label": "чл. 164, ал. 3 от ЗСВ",
         "slug": "chl-164/al-3"
       },
-      "kind": "repealed",
+      "kind": "misdirected",
       "tier": "probable",
       "asOf": "2026-12-13",
       "brokenSince": {
@@ -412969,19 +412969,19 @@
       "proof": {
         "module": "Corpus.Zsv",
         "theorem": "Corpus.Zsv.f_zsv_pzr_par_8__r2",
-        "statement": "check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4)",
-        "source": "/-- § 8 от ПЗР на ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_8__r2 : Reference :=\n  ⟨⟨13, [.sec .pzr 8 0 0]⟩, ⟨13, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 764⟩\ntheorem f_zsv_pzr_par_8__r2 : check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (13000083968, g13000083968)) (List.mem_flatten.mpr ⟨p_47, List.mem_of_getElem? (i := 47) rfl, List.mem_of_getElem? (i := 91) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_8__r2_blame : firstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000083968, g13000083968)) (List.mem_flatten.mpr ⟨p_47, List.mem_of_getElem? (i := 47) rfl, List.mem_of_getElem? (i := 91) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 13) = .defect .misdirected\nfirstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4)",
+        "source": "/-- § 8 от ПЗР на ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_8__r2 : Reference :=\n  ⟨⟨13, [.sec .pzr 8 0 0]⟩, ⟨13, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 8 11), none⟩, some 764⟩\ntheorem f_zsv_pzr_par_8__r2 : check corpus r_zsv_pzr_par_8__r2 (ymd 2026 12 13) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (13000083968, g13000083968)) (List.mem_flatten.mpr ⟨p_47, List.mem_of_getElem? (i := 47) rfl, List.mem_of_getElem? (i := 91) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_8__r2_blame : firstBreak corpus r_zsv_pzr_par_8__r2 = some (ymd 2011 1 4) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000083968, g13000083968)) (List.mem_flatten.mpr ⟨p_47, List.mem_of_getElem? (i := 47) rfl, List.mem_of_getElem? (i := 91) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 8 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 1 от 2011 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 8 of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 1/2011. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "§ 8 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 164, ал. 4 (от 04.01.2011, ДВ, бр. 1 от 2011 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "§ 8 of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ. When the reference was enacted, a different text stood there; after renumbering it is now Art. 164(4) of ЗСВ (since 2011-01-04, State Gazette No. 1/2011). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -413089,7 +413089,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413539,7 +413539,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -413650,7 +413650,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -414847,7 +414847,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -415239,7 +415239,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -415358,7 +415358,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T13:24:08+00:00",
+        "checked": "2026-12-13T13:42:33+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -701,12 +701,28 @@ class ActState:
                 step.warnings.append(f"„{needle}“ inside a citation of another unit left unchanged")
                 hits = bare
         if not op.everywhere:
+            # "В чл. 132а, ал. 1 думите „този закон“ се заменят с „чл. 100, ал. 1“" with the
+            # words three times in ал. 1 (ДВ бр. 115/2025, § 39, ЗДДС): without „навсякъде“
+            # a replacement changes the first occurrence in the cited unit; ДВ бр. 110/2026,
+            # § 48 quotes the others unchanged, and so does НАП's text
+            chosen: list[tuple[Node, int]] = []
             for t in op.targets:
-                k = sum(1 for n, _ in hits if is_prefix(t, n.path))
-                if k > 1:
+                mine = [(n, i) for n, i in hits if is_prefix(t, n.path)]
+                if len(mine) > 1:
+                    first = op.kind == "replace-words"
                     step.warnings.append(
-                        f"{k} occurrences of „{needle}“ in {path_slug(t)}; all changed"
+                        f"{len(mine)} occurrences of „{needle}“ in {path_slug(t)}; "
+                        + ("the first changed" if first else "all changed")
                     )
+                    if first:
+                        past = [
+                            (n, i) for n, i in mine
+                            if op.near and 0 <= n.text.find(op.near) <= i
+                        ]  # fmt: skip
+                        mine = (past or mine)[:1]
+                chosen += [h for h in mine if h not in chosen]
+            if op.targets:
+                hits = chosen
         by_node: dict[str, list[int]] = {}
         for n, i in hits:
             by_node.setdefault(n.slug, []).append(i)

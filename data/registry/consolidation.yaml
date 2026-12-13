@@ -1659,6 +1659,16 @@ acts:
       bytes: 457860
       through: {year: 2025, number: 115}
       comparedOn: "2026-01-05"
+      # Known differences, where our text follows the ДВ and НАП's is editorial:
+      knownDifferences:
+        - "ПЗР § 15д, ал. 1 „се прилага до за следните доставки“: ДВ бр. 106/2023, § 22
+          strikes only „31 декември 2023 г.“; НАП also drops „до“."
+        - "чл. 23, ал. 1 „краткострочно предоставяне“: so printed in ДВ бр. 95/2009; НАП
+          corrects it to „краткосрочно“."
+        - "Commas and dashes (чл. 36а/2, 63/6, 111/2/5, 117/1/4) and headings НАП prints
+          inside the text (чл. 97а/6, 159е/5): typography, not law."
+        - "ПЗР § 3: НАП prints „(В сила от 04.08.2006 г.)“ before ал. 1; ПЗР § 15а, ал. 2,
+          т. 26 is an amending point НАП leaves out."
     amendments:
       # бр. 86/2006
       - {idMat: 2725, idObj: 335, parliament: null, short: ЗДП,

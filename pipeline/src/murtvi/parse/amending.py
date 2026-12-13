@@ -29,6 +29,7 @@ and must quarantine the consolidation step (BLUEPRINT §3).
 
 from __future__ import annotations
 
+import itertools
 import re
 from dataclasses import dataclass, field, replace
 from typing import Any, Literal
@@ -84,6 +85,10 @@ class AmendOp:
     sentence: str | None = None
     #: The op edits the unit's heading ("в заглавието думата …").
     heading: bool = False
+    #: Words an earlier op of the same instruction placed itself after ("след думата
+    #: „данни“ се поставя запетая, а думата „проект“ се заменя …"): of several occurrences,
+    #: the one after them is meant.
+    near: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         def p(path: Path) -> dict[str, str]:
@@ -1154,6 +1159,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                     targets=heads + _expand(tg), in_force=iso, in_force_rule=rule)  # fmt: skip
         ops.append(o)
 
+    # "В чл. 18, ал. 8 след думата „данни“ се поставя запетая, а думата „проект“ се заменя с
+    # „идеен проект“" (ДВ бр. 86/2018, § 7, ЗОП): "конкурс за проект" stays everywhere in
+    # ЗОП; the "проект" meant is the one after "данни"
+    for prev_op, next_op in itertools.pairwise(ops):
+        if (
+            prev_op.kind == "insert-words"
+            and prev_op.anchor
+            and next_op.kind == "replace-words"
+            and next_op.old
+        ):
+            next_op.near = prev_op.anchor
+    # "В чл. 199, ал. 2, т. 2 думите „както и“ се заличават и навсякъде думите „или факс“
+    # се заменят с „както и факс“" (ДВ бр. 88/2023, § 53, ЗОП): „навсякъде“ before an op's
+    # own words, inside the instruction
+    for o in ops:
+        if o.old and regex.search(
+            r"навсякъде\s+(?:думите|думата|числото|числата)\s+„" + regex.escape(o.old) + "“",
+            text,
+        ):
+            o.everywhere = True
     # "в текста преди т. 1" = the lead-in of the unit, not т. 1 itself.
     if regex.search(r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
         # "в текста преди т. 1 и в т. 1 и 2 думите „левовата равностойност на“ се

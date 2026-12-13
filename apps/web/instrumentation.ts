@@ -4,8 +4,9 @@
 import type { Instrumentation } from "next";
 
 /**
- * Server errors as one JSON line each on stderr (#81), which Azure Container Apps keeps in its
- * log stream and Log Analytics: `ContainerAppConsoleLogs_CL | where Log_s has "request-error"`.
+ * Server errors as one JSON line each on stderr (#81), in the Container Apps log stream:
+ * `az containerapp logs show -g koigonapisa -n koigonapisa --tail 300 | grep request-error`.
+ * (The environment has no Log Analytics workspace, which would be billed; logs are not kept.)
  * Only the route and the error: no query string, headers or body, so no personal data.
  */
 export const onRequestError: Instrumentation.onRequestError = (err, request, context) => {

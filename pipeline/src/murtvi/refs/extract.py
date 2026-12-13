@@ -556,6 +556,22 @@ def extract_refs(
                     path = alt
                 if (
                     exists is not None
+                    and same_act
+                    and not exists(path)
+                    and len(path) >= 2
+                    and path[0].t == "art"
+                    and path[1].t == "item"
+                ):
+                    # "по чл. 25, т. 5" where only ал. 1 of чл. 25 has points (НПК чл. 24,
+                    # ал. 4; ДВ бр. 63/2017 made the old text ал. 1): the elided алинея
+                    alts = {
+                        c for k in range(1, 30)
+                        if exists(c := (path[0], Segment(t="para", n=k), *path[1:]))
+                    }  # fmt: skip
+                    if len(alts) == 1:
+                        path = alts.pop()
+                if (
+                    exists is not None
                     and bases
                     and same_act
                     and tail is None

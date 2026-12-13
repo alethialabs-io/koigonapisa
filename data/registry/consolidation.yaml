@@ -18,6 +18,8 @@ acts:
     amendments:
       - {idMat: 197544, idObj: 11298, parliament: 164824, short: ЗИД на ЗПФИ,
          act: "Закон за изменение и допълнение на Закона за пазарите на финансови инструменти"}
+      # § 77 „В чл. 19, ал. 1 се създава т. 6“: ал. 2 was meant (round-0 review), but the
+      # ДВ text is applied as written, so the new т. 6 is in ал. 1
       - {idMat: 199935, idObj: 11359, parliament: 164884, short: ЗПК,
          act: "Закон за противодействие на корупцията"}
       - {idMat: 200380, idObj: 11363, parliament: 165129, short: ЗИД на ЗЗЛПСПОИН,

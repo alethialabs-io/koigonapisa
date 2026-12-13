@@ -2,6 +2,51 @@
   "$comment": "Confirmed reading errors (#63). Each entry names the regression test that keeps it fixed; apps/web/tests/corrections.test.ts fails if a named test disappears. Newest first.",
   "corrections": [
     {
+      "id": "C-2026-016",
+      "date": "2026-12-13",
+      "area": "findings",
+      "act": "gpk",
+      "wrong": "ГПК чл. 329, ал. 2 → чл. 78а was shown as misdirected. After КС Решение № 11/2024 voided чл. 78а, ДВ бр. 55/2025 created a new чл. 78а on the same subject (mediation costs) in § 3 and amended чл. 329, ал. 1 in § 11: the citation names the successor.",
+      "fix": "e10a261",
+      "test": "pipeline/tests/test_timeline_export.py :: test_a_break_the_legislator_made_knowingly_is_no_finding"
+    },
+    {
+      "id": "C-2026-015",
+      "date": "2026-12-13",
+      "area": "findings",
+      "act": "zop",
+      "wrong": "ЗОП ПЗР § 29, т. 1 → чл. 39 was shown as repealed. ДВ бр. 86/2018 repealed чл. 39 (§ 22) and on the same day edited § 29, т. 1 and repealed its т. 2 and 3 (§ 127): the reference was kept on purpose. Its first anchor, idMat 116448, is right: ДВ бр. 63/2017, § 68 (a ЗИД of ДОПК) rewrote the words „член 39, който …“ that the reference quotes.",
+      "fix": "e10a261",
+      "test": "pipeline/tests/test_timeline_export.py :: test_a_break_the_legislator_made_knowingly_is_no_finding"
+    },
+    {
+      "id": "C-2026-014",
+      "date": "2026-12-13",
+      "area": "findings",
+      "act": "gpk",
+      "wrong": "ГПК ПЗР § 2, ал. 5: „по чл. 218а, ал. 1, буква „а““ was read as a unit of the ГПК of 2007 (dangling). The provision is on appeals filed before the code took effect, „по досегашния ред“: it cites the repealed ГПК of 1952, which is out of the corpus.",
+      "fix": "e10a261",
+      "test": "pipeline/tests/test_refs.py :: test_the_old_order_in_a_transitional_provision"
+    },
+    {
+      "id": "C-2026-013",
+      "date": "2026-12-13",
+      "area": "findings",
+      "act": "zsv",
+      "wrong": "ЗСВ чл. 175б, ал. 2, т. 2 and 4: „промяна в имуществото по ал. 1 …, като по т. 3 – 6 се посочват наличностите“ was read as т. 3–6 of ал. 2 (т. 5 and 6 dangling). It means ал. 1, т. 3–6.",
+      "fix": "e10a261",
+      "test": "pipeline/tests/test_refs.py :: test_points_under_the_alineya_the_sentence_named"
+    },
+    {
+      "id": "C-2026-012",
+      "date": "2026-12-13",
+      "area": "findings",
+      "act": "ppzop",
+      "wrong": "ППЗОП чл. 65, ал. 1, т. 2: „чл. 79, ал. 1, т. 7 и 8 и чл. 164, ал. 1, т. 9 и 10“ was read as units of ППЗОП (dangling). It continues т. 1's list, which ends „… от ЗОП“: these are ЗОП's.",
+      "fix": "e10a261",
+      "test": "pipeline/tests/test_refs.py :: test_points_continue_the_act_of_the_previous_point"
+    },
+    {
       "id": "C-2026-011",
       "date": "2026-12-11",
       "area": "constitutional-court",

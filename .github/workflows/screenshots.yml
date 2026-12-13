@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Press screenshots (#72): the live site at desktop and phone size, as PNG artifacts. Run by
+# hand after a visible change; the chosen images are committed to apps/web/public/press.
+name: screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Site to capture"
+        default: "https://zakon.alethialabs.io"
+permissions:
+  contents: read
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Capture
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          mkdir -p shots && cd shots
+          npm init -y >/dev/null && npm i -s playwright@1 >/dev/null && npx -y playwright install --with-deps chromium >/dev/null
+          cat > shoot.mjs <<'JS'
+          import { chromium } from "playwright";
+          const site = process.env.SITE;
+          const pages = [
+            ["home", "/"],
+            ["act", "/akt/zsv"],
+            ["finding", "/aktove"],
+            ["reader", "/akt/gpk/tekst"],
+            ["labyrinth", "/labirint"],
+            ["decree-check", "/proveri/np"],
+          ];
+          const sizes = [["desktop", { width: 1440, height: 900 }, 2], ["phone", { width: 390, height: 844 }, 3]];
+          const browser = await chromium.launch();
+          for (const [size, viewport, scale] of sizes) {
+            const ctx = await browser.newContext({ viewport, deviceScaleFactor: scale, colorScheme: "dark", locale: "bg-BG" });
+            const page = await ctx.newPage();
+            for (const [name, path] of pages) {
+              await page.goto(site + path, { waitUntil: "networkidle" });
+              await page.waitForTimeout(800);
+              await page.screenshot({ path: `koigonapisa-${name}-${size}.png` });
+              console.log("ok", name, size);
+            }
+            await ctx.close();
+          }
+          await browser.close();
+          JS
+          node shoot.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/*.png

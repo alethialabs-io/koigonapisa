@@ -2265,6 +2265,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-82/al-1/t-1",
+        "chl-82/al-1/t-2",
         "chl-82/al-1"
       ],
       "warnings": []
@@ -4469,6 +4471,9 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-59/al-8/t-1",
+        "chl-59/al-8/t-2",
+        "chl-59/al-8/t-3",
         "chl-59",
         "chl-59/al-1",
         "chl-59/al-2",
@@ -4623,6 +4628,7 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-127a/al-4",
         "chl-127a",
         "chl-127a/al-1",
         "chl-127a/al-2",

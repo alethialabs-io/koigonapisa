@@ -162,6 +162,18 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-142f/al-1",
+        "chl-142f/al-1/t-1",
+        "chl-142f/al-1/t-2",
+        "chl-142f/al-2",
+        "chl-142f/al-3",
+        "chl-142f/al-4",
+        "chl-142f/al-5",
+        "chl-142f/al-6",
+        "chl-142f/al-7",
+        "chl-142f/al-8",
+        "chl-142f/al-9",
+        "chl-142f/al-10",
         "chl-142f"
       ],
       "warnings": []

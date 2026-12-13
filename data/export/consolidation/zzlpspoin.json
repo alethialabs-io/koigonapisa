@@ -718,6 +718,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-11/al-3",
+        "chl-11/al-4",
         "chl-11",
         "chl-11/al-1",
         "chl-11/al-2"
@@ -1741,6 +1743,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-9/t-1",
+        "chl-9/t-2",
         "chl-9"
       ],
       "warnings": []

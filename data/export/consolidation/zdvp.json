@@ -1643,6 +1643,17 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-149/t-1",
+        "chl-149/t-2",
+        "chl-149/t-3",
+        "chl-149/t-4",
+        "chl-149/t-5",
+        "chl-149/t-6",
+        "chl-149/t-6/b-a",
+        "chl-149/t-6/b-b",
+        "chl-149/t-7",
+        "chl-149/t-8",
+        "chl-149/t-9",
         "chl-149",
         "chl-149/al-1",
         "chl-149/al-1/t-1",
@@ -1782,6 +1793,13 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-151/al-2/t-1",
+        "chl-151/al-2/t-1/b-a",
+        "chl-151/al-2/t-1/b-b",
+        "chl-151/al-2/t-1/b-v",
+        "chl-151/al-2/t-1/b-g",
+        "chl-151/al-2/t-2",
+        "chl-151/al-2/t-3",
         "chl-151",
         "chl-151/al-1",
         "chl-151/al-1/t-1",
@@ -1851,6 +1869,10 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-152/t-1",
+        "chl-152/t-2",
+        "chl-152/t-3",
+        "chl-152/t-4",
         "chl-152",
         "chl-152/al-1",
         "chl-152/al-1/t-1",
@@ -8882,6 +8904,13 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-102/al-1",
+        "chl-102/al-2",
+        "chl-102/al-2/t-1",
+        "chl-102/al-2/t-2",
+        "chl-102/al-2/t-4",
+        "chl-102/al-2/t-5",
+        "chl-102/al-3",
         "chl-102"
       ],
       "warnings": []
@@ -8970,6 +8999,9 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-113/t-1",
+        "chl-113/t-2",
+        "chl-113/t-3",
         "chl-113",
         "chl-113/al-1",
         "chl-113/al-1/t-1",
@@ -9138,6 +9170,9 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-135/t-1",
+        "chl-135/t-2",
+        "chl-135/t-3",
         "chl-135"
       ],
       "warnings": []
@@ -18823,6 +18858,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-70/al-3/t-1",
+        "chl-70/al-3/t-2",
         "chl-70/al-3"
       ],
       "warnings": []
@@ -20653,6 +20690,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-150a/al-2/t-6/b-a",
+        "chl-150a/al-2/t-6/b-b",
         "chl-150a/al-2",
         "chl-150a/al-2/t-1",
         "chl-150a/al-2/t-2",
@@ -25251,6 +25290,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-138v/al-1/t-1",
+        "chl-138v/al-1/t-2",
         "chl-138v/al-1"
       ],
       "warnings": []
@@ -25480,6 +25521,10 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-148/al-3/t-1",
+        "chl-148/al-3/t-2",
+        "chl-148/al-3/t-3",
+        "chl-148/al-3/t-4",
         "chl-148/al-3"
       ],
       "warnings": []
@@ -25563,6 +25608,18 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-149/al-1/t-1/b-a",
+        "chl-149/al-1/t-1/b-b",
+        "chl-149/al-1/t-1/b-v",
+        "chl-149/al-1/t-1/b-g",
+        "chl-149/al-1/t-1/b-d",
+        "chl-149/al-1/t-1/b-e",
+        "chl-149/al-1/t-1/b-zh",
+        "chl-149/al-1/t-1/b-z",
+        "chl-149/al-1/t-1/b-i",
+        "chl-149/al-1/t-1/b-k",
+        "chl-149/al-1/t-1/b-l",
+        "chl-149/al-1/t-1/b-m",
         "chl-149/al-1/t-1"
       ],
       "warnings": []
@@ -25830,6 +25887,9 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-152/al-4/t-1",
+        "chl-152/al-4/t-2",
+        "chl-152/al-4/t-3",
         "chl-152/al-4"
       ],
       "warnings": []
@@ -30431,6 +30491,18 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-101/al-3/t-1",
+        "chl-101/al-3/t-2",
+        "chl-101/al-3/t-3",
+        "chl-101/al-3/t-4",
+        "chl-101/al-3/t-4/b-a",
+        "chl-101/al-3/t-4/b-b",
+        "chl-101/al-3/t-4/b-v",
+        "chl-101/al-3/t-5",
+        "chl-101/al-3/t-6",
+        "chl-101/al-3/t-7",
+        "chl-101/al-3/t-8",
+        "chl-101/al-3/t-9",
         "chl-101/al-3"
       ],
       "warnings": []
@@ -31733,13 +31805,10 @@
         ],
         "raw": "Досегашният текст става ал. 1 и в нея т. 2 се отменя."
       },
-      "ok": true,
-      "reason": null,
+      "ok": false,
+      "reason": "chl-102 already has paragraphs",
       "touched": [
-        "chl-102",
-        "chl-102/al-1",
-        "chl-102/al-1/t-1",
-        "chl-102/al-1/t-2"
+        "chl-102/al-1"
       ],
       "warnings": []
     },
@@ -33044,6 +33113,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-172/al-1a/t-1",
+        "chl-172/al-1a/t-2",
         "chl-172/al-1a"
       ],
       "warnings": []
@@ -33183,6 +33254,10 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-179/al-3/t-1",
+        "chl-179/al-3/t-2",
+        "chl-179/al-3/t-3",
+        "chl-179/al-3/t-4",
         "chl-179/al-3"
       ],
       "warnings": []
@@ -34962,6 +35037,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "dr/par-1/al-2/t-6",
+        "dr/par-1/al-2/t-7",
         "dr/par-1/al-2",
         "dr/par-1/al-2/t-1",
         "dr/par-1/al-2/t-2",
@@ -37800,6 +37877,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-80a/al-3/t-1",
+        "chl-80a/al-3/t-2",
         "chl-80a",
         "chl-80a/al-1",
         "chl-80a/al-1/t-1",
@@ -43541,6 +43620,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-180/al-2/t-1",
+        "chl-180/al-2/t-2",
         "chl-180/al-2"
       ],
       "warnings": []
@@ -43966,6 +44047,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-183/al-2/t-8",
+        "chl-183/al-2/t-11",
         "chl-183/al-2",
         "chl-183/al-2/t-1",
         "chl-183/al-2/t-2",

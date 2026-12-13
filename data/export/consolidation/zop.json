@@ -1725,6 +1725,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-92/al-4/t-1",
+        "chl-92/al-4/t-2",
         "chl-92/al-4"
       ],
       "warnings": []
@@ -3744,6 +3746,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-54/al-5/t-1",
+        "chl-54/al-5/t-2",
         "chl-54/al-5"
       ],
       "warnings": []
@@ -5083,6 +5087,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-67/al-8/t-1",
+        "chl-67/al-8/t-2",
         "chl-67/al-8"
       ],
       "warnings": []
@@ -5265,6 +5271,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-80/al-1/t-1",
+        "chl-80/al-1/t-2",
         "chl-80/al-1",
         "chl-80/al-2",
         "chl-80/al-3"
@@ -6377,6 +6385,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-116/al-1/t-4/b-a",
+        "chl-116/al-1/t-4/b-b",
         "chl-116/al-1/t-4"
       ],
       "warnings": []
@@ -8518,6 +8528,8 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-232/al-6/t-1",
+        "chl-232/al-6/t-2",
         "chl-232",
         "chl-232/al-1",
         "chl-232/al-2",
@@ -8661,6 +8673,10 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-233/al-2/t-1",
+        "chl-233/al-2/t-1/b-a",
+        "chl-233/al-2/t-1/b-b",
+        "chl-233/al-2/t-2",
         "chl-233/al-2",
         "chl-233/al-3"
       ],
@@ -12918,6 +12934,14 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-36a/al-1/t-4",
+        "chl-36a/al-1/t-5",
+        "chl-36a/al-1/t-6",
+        "chl-36a/al-1/t-7",
+        "chl-36a/al-1/t-8",
+        "chl-36a/al-1/t-9",
+        "chl-36a/al-1/t-10",
+        "chl-36a/al-1/t-11",
         "chl-36a/al-1",
         "chl-36a/al-1/t-1",
         "chl-36a/al-1/t-2",
@@ -18464,6 +18488,10 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-246/al-6",
+        "chl-246/al-7",
+        "chl-246/al-8",
+        "chl-246/al-9",
         "chl-246",
         "chl-246/al-1",
         "chl-246/al-2",
@@ -19352,6 +19380,9 @@
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-47/al-5/t-1",
+        "chl-47/al-5/t-2",
+        "chl-47/al-5/t-3",
         "chl-47/al-5"
       ],
       "warnings": []

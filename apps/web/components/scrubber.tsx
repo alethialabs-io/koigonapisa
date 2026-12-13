@@ -68,6 +68,8 @@ export function Scrubber({ stops, lang, labels }: { stops: Stop[]; lang: Lang; l
   };
 
   const years = yearTicks(stops.map((s) => s.day));
+  // On a phone the track is a quarter as wide: only labels four times as far apart show.
+  const coarse = new Set(yearTicks(stops.map((s) => s.day), 0.2).map((t) => t.i));
 
   return (
     <>
@@ -112,7 +114,7 @@ export function Scrubber({ stops, lang, labels }: { stops: Stop[]; lang: Lang; l
                 {years.map(({ i, y }) => (
                   <span
                     key={`${y}-${i}`}
-                    className="absolute top-0 -translate-x-1/2 font-mono text-[10px] text-text-tertiary"
+                    className={`absolute top-0 -translate-x-1/2 font-mono text-[10px] text-text-tertiary${coarse.has(i) ? "" : " hidden sm:block"}`}
                     style={{ left: `${stops.length > 1 ? (i / (stops.length - 1)) * 100 : 0}%` }}
                   >
                     {y}

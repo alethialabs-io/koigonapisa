@@ -101,7 +101,7 @@ export default async function Reader({ params, searchParams }: { params: Params;
           </>
         ) : null}
       </p>
-      <form method="get" action={localePath(lang, `/akt/${slug}/tekst`)} className="mt-4 flex items-end gap-3 print:hidden">
+      <form method="get" action={localePath(lang, `/akt/${slug}/tekst`)} className="mt-4 flex flex-wrap items-end gap-3 print:hidden">
         <label>
           <span className="vx-eyebrow">{t("dateLabel")}</span>
           <input

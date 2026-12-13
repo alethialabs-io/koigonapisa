@@ -43,6 +43,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const slim = slimAct(act);
   const lang = locale as Lang;
   const t = await getTranslations("act");
+  const tacts = await getTranslations("acts");
   const tt = await getTranslations("tier");
   const tkind = await getTranslations("actKind");
   const ts = await getTranslations("scrubber");
@@ -107,7 +108,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
           </div>
           <div>
             <dt className="vx-eyebrow">{t("consolidation")}</dt>
-            <dd className="mt-1">{s.consolidation}</dd>
+            <dd className="mt-1">{tacts(s.consolidation)}</dd>
           </div>
         </dl>
         <p className="mt-5 flex flex-wrap gap-4 text-[13px] text-text-secondary">

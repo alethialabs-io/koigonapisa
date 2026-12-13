@@ -59301,11 +59301,19 @@
         "label": "чл. 271, ал. 1 от НК",
         "slug": "chl-271/al-1"
       },
-      "kind": "dangling",
+      "kind": "repealed",
       "tier": "probable",
       "asOf": "2026-12-13",
       "brokenSince": {
-        "date": "2026-06-20"
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1989,
+            "number": 99,
+            "date": "1989-12-22"
+          }
+        }
       },
       "anchors": [
         {
@@ -59314,30 +59322,24 @@
           "sha256": "67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0",
           "quote": "чл. 271, ал. 1 и чл. 271, ал. 3 от действуващия Наказателен кодекс",
           "fact": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 1 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "чл. 271, ал. 1 от НК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
       "proof": {
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r3",
-        "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T23:11:54+00:00",
+        "checked": "2026-12-13T23:43:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 1 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 2 of the Additional Provisions of ЗАНН cites Art. 271(1) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 1 от НК, която е отменена с ДВ, бр. 99 от 1989 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "§ 2 of the Additional Provisions of ЗАНН cites Art. 271(1) of НК, which has been repealed by State Gazette No. 99/1989 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -59377,11 +59379,19 @@
         "label": "чл. 271, ал. 3 от НК",
         "slug": "chl-271/al-3"
       },
-      "kind": "dangling",
+      "kind": "repealed",
       "tier": "probable",
       "asOf": "2026-12-13",
       "brokenSince": {
-        "date": "2026-06-20"
+        "date": "2026-06-20",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 1989,
+            "number": 99,
+            "date": "1989-12-22"
+          }
+        }
       },
       "anchors": [
         {
@@ -59390,30 +59400,24 @@
           "sha256": "67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0",
           "quote": "чл. 271, ал. 1 и чл. 271, ал. 3 от действуващия Наказателен кодекс",
           "fact": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 3 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "чл. 271, ал. 3 от НК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
       "proof": {
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r4",
-        "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T23:11:54+00:00",
+        "checked": "2026-12-13T23:43:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 3 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 2 of the Additional Provisions of ЗАНН cites Art. 271(3) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 3 от НК, която е отменена с ДВ, бр. 99 от 1989 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "§ 2 of the Additional Provisions of ЗАНН cites Art. 271(3) of НК, which has been repealed by State Gazette No. 99/1989 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     }
   ]

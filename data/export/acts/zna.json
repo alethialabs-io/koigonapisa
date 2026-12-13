@@ -6634,6 +6634,43 @@
           "lineage": 176
         }
       ]
+    },
+    {
+      "slug": "chl-29/al-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 29,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 29, ал. 2",
+      "parent": "chl-29",
+      "versions": [
+        {
+          "span": {
+            "from": "2026-03-31"
+          },
+          "published": "2026-03-27",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2007,
+              "number": 46,
+              "date": "2007-06-12"
+            }
+          },
+          "consolidation": "derived"
+        }
+      ]
     }
   ],
   "references": [
@@ -9186,11 +9223,19 @@
         "label": "чл. 29, ал. 2 от ЗНА",
         "slug": "chl-29/al-2"
       },
-      "kind": "dangling",
+      "kind": "repealed",
       "tier": "probable",
       "asOf": "2026-12-13",
       "brokenSince": {
-        "date": "2026-03-31"
+        "date": "2026-03-31",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2007,
+            "number": 46,
+            "date": "2007-06-12"
+          }
+        }
       },
       "anchors": [
         {
@@ -9199,30 +9244,24 @@
           "sha256": "e0ccfb6308ff55265737726d39e87ef8fce9c92b5075fc7b65163ec968dc2960",
           "quote": "чл. 29, ал. 2 и чл. 30",
           "fact": "§ 2, ал. 1 от ПЗР на ЗНА препраща към чл. 29, ал. 2 от ЗНА"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/2127837184",
-          "sha256": "e0ccfb6308ff55265737726d39e87ef8fce9c92b5075fc7b65163ec968dc2960",
-          "fact": "чл. 29, ал. 2 от ЗНА не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
       "proof": {
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r2",
-        "statement": "check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T23:11:54+00:00",
+        "checked": "2026-12-13T23:43:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 2, ал. 1 от ПЗР на ЗНА препраща към чл. 29, ал. 2 от ЗНА, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 31.03.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 2(1) of the Transitional and Final Provisions of ЗНА cites Art. 29(2) of ЗНА, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-03-31 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "§ 2, ал. 1 от ПЗР на ЗНА препраща към чл. 29, ал. 2 от ЗНА, която е отменена с ДВ, бр. 46 от 2007 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 31.03.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "§ 2(1) of the Transitional and Final Provisions of ЗНА cites Art. 29(2) of ЗНА, which has been repealed by State Gazette No. 46/2007 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-03-31 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -9295,7 +9334,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T23:11:54+00:00",
+        "checked": "2026-12-13T23:43:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9373,7 +9412,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T23:11:54+00:00",
+        "checked": "2026-12-13T23:43:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

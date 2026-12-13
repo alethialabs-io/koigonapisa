@@ -114777,6 +114777,80 @@
           "lineage": 2885
         }
       ]
+    },
+    {
+      "slug": "chl-271/al-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 271,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 271, ал. 1",
+      "parent": "chl-271",
+      "versions": [
+        {
+          "span": {
+            "from": "2026-06-20"
+          },
+          "published": "2026-06-16",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 1989,
+              "number": 99,
+              "date": "1989-12-22"
+            }
+          },
+          "consolidation": "derived"
+        }
+      ]
+    },
+    {
+      "slug": "chl-271/al-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 271,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 271, ал. 3",
+      "parent": "chl-271",
+      "versions": [
+        {
+          "span": {
+            "from": "2026-06-20"
+          },
+          "published": "2026-06-16",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 1989,
+              "number": 99,
+              "date": "1989-12-22"
+            }
+          },
+          "consolidation": "derived"
+        }
+      ]
     }
   ],
   "references": [

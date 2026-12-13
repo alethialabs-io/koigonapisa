@@ -419384,13 +419384,13 @@
         "module": "Corpus.Npk",
         "theorem": "Corpus.Npk.f_npk_chl_239_al_6__r1",
         "statement": "check corpus r_npk_chl_239_al_6__r1 (ymd 2026 12 13) = .defect .misdirected\nfirstBreak corpus r_npk_chl_239_al_6__r1 = some (ymd 2020 11 21)",
-        "source": "/-- чл. 239, ал. 6 от НПК → чл. 239, ал. 3 от НПК -/\ndef r_npk_chl_239_al_6__r1 : Reference :=\n  ⟨⟨4, [.art 239 0 0, .para 6 0 0]⟩, ⟨4, [.art 239 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2020 11 21), none⟩, some 1028⟩\ntheorem f_npk_chl_239_al_6__r1 : check corpus r_npk_chl_239_al_6__r1 (ymd 2026 12 13) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (4000122368, g4000122368)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 93) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_239_al_6__r1_blame : firstBreak corpus r_npk_chl_239_al_6__r1 = some (ymd 2020 11 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000122368, g4000122368)) (List.mem_flatten.mpr ⟨p_20, List.mem_of_getElem? (i := 20) rfl, List.mem_of_getElem? (i := 93) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 239, ал. 6 от НПК → чл. 239, ал. 3 от НПК -/\ndef r_npk_chl_239_al_6__r1 : Reference :=\n  ⟨⟨5, [.art 239 0 0, .para 6 0 0]⟩, ⟨5, [.art 239 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2020 11 21), none⟩, some 1028⟩\ntheorem f_npk_chl_239_al_6__r1 : check corpus r_npk_chl_239_al_6__r1 (ymd 2026 12 13) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000122368, g5000122368)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 31) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_239_al_6__r1_blame : firstBreak corpus r_npk_chl_239_al_6__r1 = some (ymd 2020 11 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000122368, g5000122368)) (List.mem_flatten.mpr ⟨p_27, List.mem_of_getElem? (i := 27) rfl, List.mem_of_getElem? (i := 31) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T11:31:17+00:00",
+        "checked": "2026-12-13T12:24:20+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

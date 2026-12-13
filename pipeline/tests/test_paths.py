@@ -177,6 +177,7 @@ def test_ordinals_and_roman():
 
 suffixes = st.integers(min_value=0, max_value=30)
 nums = st.integers(min_value=1, max_value=999)
+sub = st.integers(min_value=1, max_value=40)
 zones = st.sampled_from(["dr", "pr", "zr", "pzr", "pdr"])
 
 
@@ -236,7 +237,10 @@ def sibling_targets(draw: st.DrawFn) -> list[Target]:
         if child_t == "letter":
             return S(t="letter", n=draw(st.integers(min_value=1, max_value=30)))
         z = draw(st.one_of(st.none(), zones)) if child_t == "sec" and not parent else None
-        return S(t=child_t, n=draw(nums), s=draw(suffixes), zone=z if zone is None else None)
+        # an article's алинеи and точки stop well before 40; "чл. 372, ал. 1, 373" lists
+        # articles (paths._is_article_in_list)
+        n = draw(sub if child_t in ("para", "item") and parent and parent[0].t == "art" else nums)
+        return S(t=child_t, n=n, s=draw(suffixes), zone=z if zone is None else None)
 
     first = seg()
     z = first.zone

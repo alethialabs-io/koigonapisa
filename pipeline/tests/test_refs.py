@@ -226,3 +226,58 @@ def test_a_crime_named_through_a_paragraph_of_this_act_stays_in_it(registry):
     refs = extract_refs(text, act="npk", src=parse_slug("chl-177/al-2"), registry=registry,
                         names_crimes=names)  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in refs] == [("npk", "chl-172/al-2")]
+
+
+def test_older_drafting_lists_go_back_to_articles(registry):
+    def got(text, src="chl-1"):
+        refs = extract_refs(text, act="nk", src=parse_slug(src), registry=registry)
+        return [path_slug(r.path) for r in refs]
+
+    # a bare number with an алинея of its own, higher than the article (НК чл. 19)
+    assert got("В случаите на чл. 17, ал. 3 и 18, ал. 3, ако") == ["chl-17/al-3", "chl-18/al-3"]
+    # after a high article, a higher bare number (НК чл. 396, т. 2; чл. 160, ал. 1)
+    assert got("по чл. 372, ал. 1, 373 във връзка") == ["chl-372/al-1", "chl-373"]
+    assert got("по чл. 116, ал. 1, точка 2, 123, 126, чл. 131") == [
+        "chl-116/al-1/t-2", "chl-123", "chl-126", "chl-131"]  # fmt: skip
+    assert got("по чл. 246, ал. 3, 248а, 249") == ["chl-246/al-3", "chl-248a", "chl-249"]
+    # after "предложение първо" (НК чл. 396, т. 1)
+    assert got("по чл. 387, ал. 3, предложение първо, 388, ал. 1 и 391 – лишаване") == [
+        "chl-387/al-3", "chl-388/al-1", "chl-391"]  # fmt: skip
+    # lower, or a low article: still алинеи (ЗДДС § 15б; "чл. 5, ал. 2 и 3, т. 1")
+    assert got("по чл. 118, ал. 7, 8, ал. 9, т. 1 и ал. 10 привеждат") == [
+        "chl-118/al-7", "chl-118/al-8", "chl-118/al-9/t-1", "chl-118/al-10"]  # fmt: skip
+    assert got("по чл. 5, ал. 2 и 3, т. 1") == ["chl-5/al-2", "chl-5/al-3/t-1"]
+
+
+def test_units_named_relative_to_another(registry):
+    units = {"chl-380", "chl-380/al-1", "chl-381", "chl-342/al-3/b-a", "chl-342/al-4/b-b"}
+
+    def got(text, src):
+        refs = extract_refs(text, act="nk", src=parse_slug(src), registry=registry,
+                            exists=lambda p: path_slug(p) in units)  # fmt: skip
+        return [path_slug(r.path) for r in refs]
+
+    assert got("по букви „а“ и „б“ на алинеи 3 и 4 съдът", "chl-342/al-5") == [
+        "chl-342/al-3/b-a", "chl-342/al-4/b-a", "chl-342/al-3/b-b", "chl-342/al-4/b-b"]  # fmt: skip
+    assert got("Наказанието по буква „б“ на предходната алинея", "chl-343/al-4") == [
+        "chl-343/al-3/b-b"
+    ]
+    assert got("ако деянието по ал. 1 на предходния член е извършвано", "chl-381") == [
+        "chl-380/al-1"
+    ]
+
+
+def test_units_of_another_act_named_in_the_sentence(registry):
+    def got(text, src):
+        refs = extract_refs(text, act="nk", src=parse_slug(src), registry=registry,
+                            exists=lambda p: False)  # fmt: skip
+        return [(r.act, path_slug(r.path)) for r in refs if r.path]
+
+    # "от Наказателния закон от 1951 г." (НК чл. 421)
+    assert got("(чл. 28, точки 1 и 4 от Наказателния закон от 1951 г.) се", "chl-421") == [
+        (UNRESOLVED, "chl-28/t-1"), (UNRESOLVED, "chl-28/t-4")]  # fmt: skip
+    # the Указ the sentence names, for a unit this act never had (НК чл. 423)
+    text = ("Мерките по Указа за засилване на борбата против лицата се изпълняват по "
+            "установения от него ред, като срокът на мерките по чл. 1, ал. 1, буква „б“ се "
+            "намалява.")  # fmt: skip
+    assert got(text, "chl-423") == [(UNRESOLVED, "chl-1/al-1/b-b")]

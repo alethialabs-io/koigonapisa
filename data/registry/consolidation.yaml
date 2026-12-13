@@ -1671,6 +1671,9 @@ acts:
           т. 26 is an amending point НАП leaves out."
         - "чл. 62, ал. 5, т. 4 „VНES-декларацията“: ДВ бр. 63/2006 prints a Cyrillic „Н“
           inside the Latin „VIES“ (the HTML itself); НАП corrects it."
+        - "§ 1, т. 2, б. „а“ and „б“ ДР: subletters are not modelled; ДВ бр. 105/2014, § 27
+          (подбуква „гг“ се изменя) and бр. 107/2020, § 4 (подбукви „жж“ and „бб“ се
+          отменят) are left unapplied and the letters marked partial."
     amendments:
       # бр. 86/2006
       - {idMat: 2725, idObj: 335, parliament: null, short: ЗДП,

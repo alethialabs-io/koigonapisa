@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DayScope } from "@/components/day";
 import { Inspector } from "@/components/inspector";
@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { getAct, getIndex } from "@/lib/data";
 import { SITE_URL, localePath } from "@/lib/format";
 import { versionAt } from "@/lib/legal/timeline";
+import { slugAlias } from "@/lib/slug-alias";
 import type { Lang } from "@/lib/trust";
 import { actTitle, findingsUnder, refsUnder, relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
 
@@ -49,6 +50,10 @@ export default async function ProvisionPage({ params }: { params: Params }) {
   const unitSlug = path.join("/");
   const units = act ? unitsUnder(act, unitSlug) : [];
   const unit = units[0];
+  if (act && !unit) {
+    const alias = slugAlias(new Set(act.units.map((u) => u.slug)), unitSlug);
+    if (alias) permanentRedirect(localePath(locale as Lang, `/akt/${slug}/${alias}`));
+  }
   if (!act || !unit) notFound();
   const lang = locale as Lang;
   const index = getIndex();

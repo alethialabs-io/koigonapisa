@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:11:03Z",
+  "generatedAt": "2026-12-13T11:41:09Z",
   "asOf": "2026-12-13",
   "demo": false,
   "acts": [
@@ -84,6 +84,33 @@
           "proven": 0,
           "probable": 2,
           "signal": 1
+        }
+      }
+    },
+    {
+      "slug": "nk",
+      "kind": "kodeks",
+      "title": "Наказателен кодекс",
+      "short": "НК",
+      "promulgated": {
+        "year": 1968,
+        "number": 26,
+        "date": "1968-04-02"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 55,
+        "date": "2026-06-16"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 98.3,
+        "references": 1478,
+        "findings": {
+          "proven": 0,
+          "probable": 34,
+          "signal": 8
         }
       }
     },
@@ -349,10 +376,10 @@
     }
   ],
   "totals": {
-    "acts": 12,
-    "references": 14152,
+    "acts": 13,
+    "references": 15630,
     "proven": 0,
-    "probable": 41,
-    "signal": 44
+    "probable": 75,
+    "signal": 52
   }
 }

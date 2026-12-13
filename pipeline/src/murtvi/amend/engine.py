@@ -976,9 +976,18 @@ class ActState:
         for t in op.targets:
             old = {n.slug: n for n in self.subtree(t)}
             root = old[path_slug(t)]
-            for slug in old:
-                if slug != root.slug:
+            again = {path_slug(p.path) for p in pnodes if is_prefix(t, p.path)}
+            for slug, n in old.items():
+                if slug == root.slug:
+                    continue
+                if slug in again:
                     del self.nodes[slug]
+                elif n.status == "live":
+                    # "Алинея 1 се изменя така: „(1) Пълно осиновяване се допуска, когато
+                    # …“" (СК чл. 82, ДВ бр. 106/2023, § 6): the points the new text leaves
+                    # out are repealed by the replacement (#115)
+                    n.status = "repealed"
+                    self._touch(n, change, step, "repealed")
             for p in pnodes:
                 if not is_prefix(t, p.path):
                     continue

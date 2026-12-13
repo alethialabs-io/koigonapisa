@@ -483,3 +483,26 @@ def test_a_break_the_legislator_made_knowingly_is_no_finding() -> None:
           "src_unit": al2, "units": [a78, al1, al2]}  # fmt: skip
     assert _kept_on_purpose("misdirected", r, **kw)
     assert not _kept_on_purpose("misdirected", r, **{**kw, "units": [a78, al2]})
+
+
+def test_points_a_replacement_leaves_out_are_repealed_by_it(registry: Registry) -> None:
+    # СК чл. 82, ДВ бр. 106/2023, § 6: "Алинея 1 се изменя така: „(1) Пълно осиновяване се
+    # допуска, когато …“" — т. 1 and 2 of the old ал. 1 go with that op (#115)
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Допуска се, когато:", "1. едно, и", "2. друго.", "(2) Втора.",
+            "Чл. 2. Срокът по чл. 1, ал. 1, т. 1 е 7 дни.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = [*ZID[:3], "§ 1. В чл. 1 ал. 1 се изменя така:", "„(1) Допуска се винаги.“",
+           *ZID[-3:]]  # fmt: skip
+    t = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", t), zid)],
+    )  # fmt: skip
+    for slug in ("chl-1/al-1/t-1", "chl-1/al-1/t-2"):
+        last = c.history.versions[slug][-1]
+        assert (last.start, last.stop, last.status) == ("2023-07-01", None, "repealed")
+    assert c.history.versions["chl-1/al-2"][-1].status == "live"

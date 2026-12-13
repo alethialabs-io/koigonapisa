@@ -5,7 +5,7 @@
     "through": "2026-12-11",
     "evidence": "History note of НПК in ДВ бр. 51/2026 (idMat=243769, ЗПКСЛЗПД, § 17): 70 issues that amend it from бр. 46/2007 to бр. 32/2026, and the КС rulings Решение № 10/2011 (бр. 93/2011), № 14/2018 (бр. 87/2018), № 7/2021 (бр. 41/2021) and № 13/2021 (бр. 85/2021). `murtvi discover` resolved 59 materials. Every Народно събрание law of every issue of the note was then read for the code's name followed by \"(обн.\" / \"(ДВ\", in any spelling: бр. 46/2007 ЗИД на ЗОВСРБ (§ 67), бр. 109/2007 ЗДАНС (§ 28, \"Наказателнопроцесуалния\"), бр. 69/2008 ЗИД на ЗМВР (§ 145), бр. 109/2008 ЗИД на НПК, бр. 12/2009 ЗИД на ДОПК (§ 39), бр. 27/2009 ЗИД на НК (§ 64, \"Наказателнопроцесуалния\"), бр. 33/2009 ЗИД на ЗСВ (§ 122) and бр. 20/2021 ЗИД на ЗЕС (§ 345, \"Наказателно-процесуалня\") were found so, and the second laws of бр. 21/2014 (ЗИД на ЗЗЛЗВНП, § 22) and бр. 65/2025 (ЗД на НК, § 2). бр. 32/2009 has no law that names НПК: its ЗД на ДОПК adds to § 68 of the ЗИД на ДОПК of бр. 12/2009 \"§ … 37 - 51 …, които влизат в сила от 1 януари 2010 г.\", so § 39 of that law, on НПК чл. 416, ал. 3, takes effect on 1.01.2010 (applied as a postponement). After the note: бр. 51/2026 (the ЗПКСЛЗПД itself) and бр. 59/2026 (ЗИД на НПК); every law of ДВ бр. 33–111/2026 was read, and no other amends НПК. The base (бр. 86/2005, idObj 229) is the ДВ material \"Наказателно-процесуален кодекс\" in the issue's TOC. КС (constcourt.bg index; every решение since 2005-10, 253, read by its диспозитив or its page): the four rulings of the note void provisions of НПК, and no other does."
   },
-  "baseInForce": "2006-04-30",
+  "baseInForce": "2006-04-29",
   "steps": [
     {
       "source": "zid-zovsrb-2007-46",
@@ -2521,7 +2521,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 1",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -2549,7 +2549,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 1",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -2574,7 +2574,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 2",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -2608,7 +2608,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 3",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -2635,7 +2635,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 4",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -2663,7 +2663,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 5",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -2691,7 +2691,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 6",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -2718,7 +2718,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 7",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -2746,7 +2746,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 7",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -2777,7 +2777,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 7",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -2805,7 +2805,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 7",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -2833,7 +2833,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 8",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -2858,7 +2858,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 8",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -2886,7 +2886,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 8",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -2920,7 +2920,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 9",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -2947,7 +2947,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 10",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -2974,7 +2974,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 10",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3001,7 +3001,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 11",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3037,7 +3037,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 12",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3066,7 +3066,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 13",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -3092,7 +3092,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 14",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3119,7 +3119,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 14",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -3145,7 +3145,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 14",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3179,7 +3179,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 15",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -3205,7 +3205,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 15",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3233,7 +3233,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 15",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3261,7 +3261,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 16",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3295,7 +3295,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 17",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3322,7 +3322,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 17",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3349,7 +3349,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 18",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -3375,7 +3375,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 18",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3403,7 +3403,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 19",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3431,7 +3431,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 20",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3459,7 +3459,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 21",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -3485,7 +3485,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 21",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3512,7 +3512,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 21",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3540,7 +3540,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 22",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -3568,7 +3568,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 22",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3596,7 +3596,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 23",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -3622,7 +3622,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 23",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -3648,7 +3648,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 24",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3676,7 +3676,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 24",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -3704,7 +3704,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 25",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -3731,7 +3731,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 26",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3759,7 +3759,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 27",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -3785,7 +3785,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 28",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3813,7 +3813,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 29",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3840,7 +3840,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 30",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -3866,7 +3866,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 31",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3893,7 +3893,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 31",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -3927,7 +3927,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 31",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -3958,7 +3958,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 31",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -3985,7 +3985,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 31",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4013,7 +4013,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 32",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4059,7 +4059,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 32",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -4084,7 +4084,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 32",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -4110,7 +4110,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 32",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -4135,7 +4135,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 33",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -4162,7 +4162,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 34",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -4203,7 +4203,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 35",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4237,7 +4237,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 35",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4265,7 +4265,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 35",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -4292,7 +4292,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 35",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -4317,7 +4317,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 36",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4346,7 +4346,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 37",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -4373,7 +4373,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 38",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4401,7 +4401,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 39",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4429,7 +4429,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 39",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -4454,7 +4454,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 40",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -4480,7 +4480,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 41",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -4506,7 +4506,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 41",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4534,7 +4534,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 42",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4566,7 +4566,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 42",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4594,7 +4594,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 42",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -4625,7 +4625,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 42",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4653,7 +4653,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 43",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -4687,7 +4687,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 43",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4715,7 +4715,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 44",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -4742,7 +4742,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 45",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4776,7 +4776,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 45",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -4807,7 +4807,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 45",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4835,7 +4835,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 46",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -4867,7 +4867,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 46",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -4895,7 +4895,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 47",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4955,7 +4955,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 48",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -4983,7 +4983,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 49",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -5010,7 +5010,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 50",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -5036,7 +5036,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 51",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -5064,7 +5064,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 52",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -5092,7 +5092,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 53",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -5120,7 +5120,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 54",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -5163,7 +5163,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 55",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -5188,7 +5188,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 56",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -5213,7 +5213,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 57",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -5238,7 +5238,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 58",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -5266,7 +5266,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 58",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -5294,7 +5294,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 59",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -5322,7 +5322,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 60",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -5349,7 +5349,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 61",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -5377,7 +5377,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 61",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -5404,7 +5404,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 61",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -5432,7 +5432,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 62",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -5459,7 +5459,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 62",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -5485,7 +5485,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 62",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -5513,7 +5513,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 63",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -5541,7 +5541,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 64",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -5569,7 +5569,7 @@
       "dv": "бр. 32/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=32347",
       "instruction": "§ 64",
-      "inForce": "2010-05-29",
+      "inForce": "2010-05-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -5621,7 +5621,7 @@
       "dv": "бр. 33/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=48730",
       "instruction": "§ 39",
-      "inForce": "2011-05-28",
+      "inForce": "2011-05-27",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -5649,7 +5649,7 @@
       "dv": "бр. 33/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=48730",
       "instruction": "§ 39",
-      "inForce": "2011-05-28",
+      "inForce": "2011-05-27",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -5677,7 +5677,7 @@
       "dv": "бр. 33/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=48730",
       "instruction": "§ 39",
-      "inForce": "2011-05-28",
+      "inForce": "2011-05-27",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -7293,7 +7293,7 @@
       "dv": "бр. 25/2012",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=62805",
       "instruction": "§ 4",
-      "inForce": "2012-04-29",
+      "inForce": "2012-04-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -7320,7 +7320,7 @@
       "dv": "бр. 25/2012",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=62805",
       "instruction": "§ 4",
-      "inForce": "2012-04-29",
+      "inForce": "2012-04-28",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -7350,7 +7350,7 @@
       "dv": "бр. 20/2012",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=62077",
       "instruction": "§ 10",
-      "inForce": "2012-06-11",
+      "inForce": "2012-06-10",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -7379,7 +7379,7 @@
       "dv": "бр. 60/2012",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=67080",
       "instruction": "§ 2",
-      "inForce": "2012-09-09",
+      "inForce": "2012-09-08",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -7409,7 +7409,7 @@
       "dv": "бр. 60/2012",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=67080",
       "instruction": "§ 2",
-      "inForce": "2012-09-09",
+      "inForce": "2012-09-08",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -8329,7 +8329,7 @@
       "dv": "бр. 21/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83184",
       "instruction": "§ 22",
-      "inForce": "2014-04-10",
+      "inForce": "2014-04-09",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -8379,7 +8379,7 @@
       "dv": "бр. 21/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83184",
       "instruction": "§ 22",
-      "inForce": "2014-04-10",
+      "inForce": "2014-04-09",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -8412,7 +8412,7 @@
       "dv": "бр. 21/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83184",
       "instruction": "§ 22",
-      "inForce": "2014-04-10",
+      "inForce": "2014-04-09",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -8440,7 +8440,7 @@
       "dv": "бр. 21/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83184",
       "instruction": "§ 22",
-      "inForce": "2014-04-10",
+      "inForce": "2014-04-09",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -11007,7 +11007,7 @@
       "dv": "бр. 41/2015",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=94792",
       "instruction": "§ 5",
-      "inForce": "2015-07-07",
+      "inForce": "2015-07-06",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -11034,7 +11034,7 @@
       "dv": "бр. 41/2015",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=94792",
       "instruction": "§ 5",
-      "inForce": "2015-07-07",
+      "inForce": "2015-07-06",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -11069,7 +11069,7 @@
       "dv": "бр. 41/2015",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=94792",
       "instruction": "§ 5",
-      "inForce": "2015-07-07",
+      "inForce": "2015-07-06",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -11119,7 +11119,7 @@
       "dv": "бр. 41/2015",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=94792",
       "instruction": "§ 5",
-      "inForce": "2015-07-07",
+      "inForce": "2015-07-06",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -11149,7 +11149,7 @@
       "dv": "бр. 41/2015",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=94792",
       "instruction": "§ 5",
-      "inForce": "2015-07-07",
+      "inForce": "2015-07-06",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -11178,7 +11178,7 @@
       "dv": "бр. 41/2015",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=94792",
       "instruction": "§ 5",
-      "inForce": "2015-07-07",
+      "inForce": "2015-07-06",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12397,7 +12397,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 1",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12425,7 +12425,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 1",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -12461,7 +12461,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 1",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12489,7 +12489,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 2",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -12518,7 +12518,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 2",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12554,7 +12554,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 2",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12582,7 +12582,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 3",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -12607,7 +12607,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 4",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -12635,7 +12635,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 5",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12662,7 +12662,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 6",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12689,7 +12689,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 6",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12716,7 +12716,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 7",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12743,7 +12743,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 8",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12771,7 +12771,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 9",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12799,7 +12799,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 10",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -12827,7 +12827,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 10",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12855,7 +12855,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 10",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -12883,7 +12883,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 11",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -12911,7 +12911,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 12",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -12937,7 +12937,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 13",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -12964,7 +12964,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 14",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -12992,7 +12992,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 15",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -13019,7 +13019,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 16",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13046,7 +13046,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 17",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13080,7 +13080,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 18",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -13106,7 +13106,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 18",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -13132,7 +13132,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 18",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13160,7 +13160,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 19",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13194,7 +13194,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 20",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13222,7 +13222,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 21",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -13250,7 +13250,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 22",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13278,7 +13278,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 23",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -13309,7 +13309,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 23",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -13335,7 +13335,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 23",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13369,7 +13369,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 24",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -13397,7 +13397,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 24",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -13426,7 +13426,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 24",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -13452,7 +13452,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 24",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -13480,7 +13480,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 24",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -13509,7 +13509,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 24",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -13535,7 +13535,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 25",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13569,7 +13569,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 26",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -13595,7 +13595,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 27",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -13626,7 +13626,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 27",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13654,7 +13654,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 28",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13682,7 +13682,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 29",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13711,7 +13711,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 30",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -13738,7 +13738,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 31",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -13766,7 +13766,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 31",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -13793,7 +13793,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 31",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -13818,7 +13818,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 32",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -13845,7 +13845,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 33",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -13873,7 +13873,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 33",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -13901,7 +13901,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -13959,7 +13959,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -13990,7 +13990,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -14024,7 +14024,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -14055,7 +14055,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -14086,7 +14086,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -14114,7 +14114,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14141,7 +14141,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 34",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14168,7 +14168,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 35",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14195,7 +14195,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 36",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14221,7 +14221,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 37",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -14247,7 +14247,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 38",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -14273,7 +14273,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 38",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -14298,7 +14298,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 39",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -14366,7 +14366,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 40",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14430,7 +14430,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 41",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -14464,7 +14464,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 42",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14506,7 +14506,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 43",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14546,7 +14546,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 44",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14584,7 +14584,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 45",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14620,7 +14620,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 46",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -14680,7 +14680,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 47",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14708,7 +14708,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 47",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14735,7 +14735,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 47",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14762,7 +14762,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 47",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14789,7 +14789,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 48",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -14816,7 +14816,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 49",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14843,7 +14843,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 50",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -14871,7 +14871,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 51",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14898,7 +14898,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 51",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -14923,7 +14923,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 51",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -14950,7 +14950,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 52",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -14977,7 +14977,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 53",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15007,7 +15007,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 54",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15035,7 +15035,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 54",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15062,7 +15062,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 55",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15090,7 +15090,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 56",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -15118,7 +15118,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 56",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -15143,7 +15143,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 57",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15170,7 +15170,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 58",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15198,7 +15198,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 59",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -15229,7 +15229,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 59",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15257,7 +15257,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 60",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15284,7 +15284,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 61",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15312,7 +15312,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 61",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15339,7 +15339,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 62",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -15397,7 +15397,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 62",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15425,7 +15425,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 63",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15452,7 +15452,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 63",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15479,7 +15479,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 64",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -15505,7 +15505,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 65",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15532,7 +15532,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 65",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15560,7 +15560,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 66",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15587,7 +15587,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 67",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -15615,7 +15615,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 67",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -15643,7 +15643,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 68",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15671,7 +15671,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 68",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15699,7 +15699,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 69",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15727,7 +15727,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 70",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15755,7 +15755,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 71",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15782,7 +15782,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 72",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -15813,7 +15813,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 72",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -15841,7 +15841,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 72",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -15875,7 +15875,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 72",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -15915,7 +15915,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 72",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -15943,7 +15943,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 72",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -15970,7 +15970,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 73",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -16010,7 +16010,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 73",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -16037,7 +16037,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 73",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16071,7 +16071,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 73",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16099,7 +16099,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 74",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -16127,7 +16127,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 74",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -16153,7 +16153,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 74",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -16180,7 +16180,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 74",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16214,7 +16214,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 75",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -16242,7 +16242,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 76",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -16268,7 +16268,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 76",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -16294,7 +16294,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 76",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -16334,7 +16334,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 76",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16362,7 +16362,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 77",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -16390,7 +16390,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 77",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -16430,7 +16430,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 77",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16458,7 +16458,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 78",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -16484,7 +16484,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 78",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16512,7 +16512,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 79",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -16584,7 +16584,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 80",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -16610,7 +16610,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 81",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -16644,7 +16644,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 82",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16682,7 +16682,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 83",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -16716,7 +16716,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 84",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -16742,7 +16742,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 85",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -16782,7 +16782,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 85",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16810,7 +16810,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 86",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16844,7 +16844,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 87",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16892,7 +16892,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 88",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -16920,7 +16920,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 89",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -16948,7 +16948,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 89",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -16976,7 +16976,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 90",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -17003,7 +17003,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 90",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -17028,7 +17028,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 91",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -17055,7 +17055,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 92",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -17086,7 +17086,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 92",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -17114,7 +17114,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 93",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -17141,7 +17141,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 94",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -17169,7 +17169,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 95",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -17196,7 +17196,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 96",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -17224,7 +17224,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 97",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -17250,7 +17250,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 97",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -17277,7 +17277,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 98",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -17303,7 +17303,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 99",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -17332,7 +17332,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 99",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -17361,7 +17361,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 100",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -17388,7 +17388,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 101",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -17469,7 +17469,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 102",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -17580,7 +17580,7 @@
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
       "instruction": "§ 103",
-      "inForce": "2017-11-06",
+      "inForce": "2017-11-05",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -19490,7 +19490,7 @@
       "dv": "бр. 7/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=134075",
       "instruction": "§ 7",
-      "inForce": "2019-07-24",
+      "inForce": "2019-07-23",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -22466,7 +22466,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -22495,7 +22495,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -22524,7 +22524,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -22556,7 +22556,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -22585,7 +22585,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -22614,7 +22614,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -22640,7 +22640,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -22668,7 +22668,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -22695,7 +22695,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -22722,7 +22722,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -22755,7 +22755,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -22781,7 +22781,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -22814,7 +22814,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -22847,7 +22847,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -22876,7 +22876,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -22905,7 +22905,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -22932,7 +22932,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -22996,7 +22996,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -23023,7 +23023,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -23055,7 +23055,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -23100,7 +23100,7 @@
       "dv": "бр. 32/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=172209",
       "instruction": "§ 60",
-      "inForce": "2022-07-28",
+      "inForce": "2022-07-27",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -25675,7 +25675,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -25712,7 +25712,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -25739,7 +25739,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -25767,7 +25767,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -25796,7 +25796,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -25846,7 +25846,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -25873,7 +25873,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -25902,7 +25902,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -25931,7 +25931,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -25958,7 +25958,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -25987,7 +25987,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26016,7 +26016,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26050,7 +26050,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "append-words",
@@ -26077,7 +26077,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26106,7 +26106,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26135,7 +26135,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -26163,7 +26163,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -26190,7 +26190,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26219,7 +26219,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26248,7 +26248,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26276,7 +26276,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26304,7 +26304,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -26331,7 +26331,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26360,7 +26360,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26401,7 +26401,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26429,7 +26429,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "delete-words",
@@ -26458,7 +26458,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26487,7 +26487,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -26528,7 +26528,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26557,7 +26557,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26586,7 +26586,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26616,7 +26616,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26645,7 +26645,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26673,7 +26673,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -26705,7 +26705,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26744,7 +26744,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26773,7 +26773,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26836,7 +26836,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26877,7 +26877,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -26905,7 +26905,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -26934,7 +26934,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26964,7 +26964,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -26998,7 +26998,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -27026,7 +27026,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -27053,7 +27053,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27082,7 +27082,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27111,7 +27111,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -27140,7 +27140,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -27169,7 +27169,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27197,7 +27197,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27225,7 +27225,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27254,7 +27254,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -27286,7 +27286,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27315,7 +27315,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2025-10-31",
+      "inForce": "2025-10-30",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27344,7 +27344,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27393,7 +27393,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "repeal",
@@ -27419,7 +27419,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27448,7 +27448,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -27480,7 +27480,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -27509,7 +27509,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27538,7 +27538,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27565,7 +27565,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27594,7 +27594,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -27623,7 +27623,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27650,7 +27650,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27679,7 +27679,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "replace",
@@ -27706,7 +27706,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -27738,7 +27738,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27767,7 +27767,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "renumber",
@@ -27799,7 +27799,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -27828,7 +27828,7 @@
       "dv": "бр. 65/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236503",
       "instruction": "§ 2",
-      "inForce": "2025-11-10",
+      "inForce": "2025-11-09",
       "inForceRule": "3 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -28413,7 +28413,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2026-01-31",
+      "inForce": "2026-01-30",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -28442,7 +28442,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2026-01-31",
+      "inForce": "2026-01-30",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "insert",
@@ -28471,7 +28471,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2026-01-31",
+      "inForce": "2026-01-30",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "replace-words",
@@ -28499,7 +28499,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2026-01-31",
+      "inForce": "2026-01-30",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -28528,7 +28528,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2026-01-31",
+      "inForce": "2026-01-30",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -28557,7 +28557,7 @@
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
       "instruction": "§ 45",
-      "inForce": "2026-01-31",
+      "inForce": "2026-01-30",
       "inForceRule": "6 месеца след обнародването",
       "op": {
         "kind": "insert-words",
@@ -31690,7 +31690,7 @@
       "dv": "бр. 59/2026",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=244229",
       "instruction": "§ 2",
-      "inForce": "2026-08-02",
+      "inForce": "2026-07-31",
       "inForceRule": "1 месеца след обнародването",
       "op": {
         "kind": "insert",

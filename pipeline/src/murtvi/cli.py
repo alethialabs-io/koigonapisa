@@ -13,7 +13,7 @@ import json
 import re
 import sys
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -33,6 +33,7 @@ from murtvi.refs.registry import load_registry
 from murtvi.sources import constcourt, dv, parliament
 from murtvi.sources.fetcher import Fetched, Fetcher
 from murtvi.store import RawStore
+from murtvi.timeline import in_force_date
 
 app = typer.Typer(no_args_is_help=True, help="koigonapisa.bg ingestion pipeline.")
 fetch_app = typer.Typer(no_args_is_help=True, help="Fetch official sources (cache-first).")
@@ -168,7 +169,7 @@ def _act_json(a: ParsedAct, mat: dv.Material) -> dict[str, Any]:
         out["operations"] = [o.to_json() for o in classify_act(a)]
     if mat.issue_date:
         published = mat.issue_date
-        default = (date.fromisoformat(published) + timedelta(days=3)).isoformat()
+        default, _ = in_force_date(published, None, None)  # ЗНА чл. 40, ал. 1, as the timeline
         issue = DvIssue(year=int(published[:4]), number=mat.issue_number or 0, date=published)
         out["schemaUnits"] = [
             dump(u) for u in to_schema_units(a, published=published, in_force=default, dv=issue)
@@ -185,7 +186,8 @@ def parse_dv_material(
 ) -> None:
     """Structure (units with paths), ЗИД operations and in-force clauses of a material.
 
-    ``schemaUnits`` use the ЗНА чл. 40, ал. 1 default (ДВ date + 3 days) as the
+    ``schemaUnits`` use the ЗНА чл. 40, ал. 1 default (three days counted from the day
+    after the ДВ date, in force the next day: ДВ date + 4) as the
     in-force date; per-provision overrides are listed under ``inForce``.
     """
     if file is not None:

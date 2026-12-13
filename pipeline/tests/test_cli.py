@@ -81,7 +81,8 @@ def test_parse_dv_material_json(data_dir):
     assert out["issue"] == {"number": 92, "date": "2026-10-06",
                             "section": "Официален раздел / НАРОДНО СЪБРАНИЕ"}  # fmt: skip
     assert act["kind"] == "zid" and len(act["operations"]) == 14
-    assert act["schemaUnits"][0]["versions"][0]["span"] == {"from": "2026-10-09"}
+    # ДВ 06.10.2026: three days 07–09.10, in force 10.10 (ЗНА чл. 40, ал. 1; #31)
+    assert act["schemaUnits"][0]["versions"][0]["span"] == {"from": "2026-10-10"}
 
 
 def test_refs_on_material_and_text(data_dir, tmp_path):

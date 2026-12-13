@@ -42358,7 +42358,7 @@
       "id": "zdds/chl-163a",
       "act": "zdds",
       "label": "чл. 163а от ЗДДС",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "zdds/chl-82/al-6/t-1",
@@ -45568,7 +45568,7 @@
       "id": "zdds/chl-163a/al-2",
       "act": "zdds",
       "label": "чл. 163а, ал. 2 от ЗДДС",
-      "inDegree": 4
+      "inDegree": 5
     },
     {
       "id": "zdds/chl-117/al-1/t-4",
@@ -137475,15 +137475,15 @@
       "target": "zdds/chl-161",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2023-01-01"
       }
     },
     {
       "source": "zdds/chl-117/al-1/t-4",
-      "target": "zdds/chl-163a",
+      "target": "zdds/chl-163a/al-2",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2023-01-01"
       }
     },
     {

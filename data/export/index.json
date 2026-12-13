@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:12:14Z",
+  "generatedAt": "2026-12-13T15:39:19Z",
   "asOf": "2026-12-13",
   "demo": false,
   "acts": [
@@ -250,7 +250,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2758,
+        "references": 2760,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -404,7 +404,7 @@
   ],
   "totals": {
     "acts": 14,
-    "references": 15665,
+    "references": 15667,
     "proven": 0,
     "probable": 35,
     "signal": 50

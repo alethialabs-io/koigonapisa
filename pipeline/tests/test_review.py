@@ -72,6 +72,10 @@ def test_sample_is_stratified_and_reproducible() -> None:
     assert kinds.count("in-order") == 50
     assert kinds.count("misdirected") == 40
     assert kinds.count("repealed") == 200 - 50 - 5 - 40
+    # an act with no findings is judged on the same day as the rest
+    quiet = _act("q", {}, clean=5)
+    both = sample([_act("x", {"dangling": 1}, clean=0), quiet], size=10, in_order=5, seed=1)
+    assert {i.as_of for i in both} == {"2026-12-13"}
     # budget no kind can use goes to more in-order references
     b = sample([_act("y", {"dangling": 3}, clean=500)], size=100, in_order=10, seed=1)
     assert len(b) == 100 and [i.kind for i in b].count("in-order") == 97

@@ -75,8 +75,13 @@ def _live_on(span: Mapping[str, Any] | None, day: str) -> bool:
     return str(span.get("from", "")) <= day and (not span.get("to") or day < str(span["to"]))
 
 
-def candidates(acts: Sequence[Mapping[str, Any]]) -> tuple[list[Item], list[Item]]:
-    """(findings, references judged in order) of an export's acts."""
+def candidates(
+    acts: Sequence[Mapping[str, Any]], as_of: str | None = None
+) -> tuple[list[Item], list[Item]]:
+    """(findings, references judged in order) of an export's acts, on ``as_of`` (the export's
+    day; by default the day its findings were judged on)."""
+    if as_of is None:
+        as_of = next((str(a["findings"][0]["asOf"]) for a in acts if a["findings"]), "")
     corpus = {str(a["summary"]["slug"]) for a in acts}
     findings: list[Item] = []
     in_order: list[Item] = []
@@ -88,7 +93,8 @@ def candidates(acts: Sequence[Mapping[str, Any]]) -> tuple[list[Item], list[Item
             findings.append(
                 Item(f"f:{f['id']}", slug, str(f["kind"]), f"{slug}/{src}", str(f["asOf"]))
             )
-        day = str(a["findings"][0]["asOf"]) if a["findings"] else ""
+        # every act on the same day: an act with no findings still has one
+        day = as_of
         for r in a["references"]:
             if r["kind"] != "explicit" or r["id"] in flagged or r["tgt"].get("act") not in corpus:
                 continue
@@ -106,6 +112,7 @@ def sample(
     size: int = 400,
     in_order: int = 100,
     seed: int = 0,
+    as_of: str | None = None,
 ) -> list[Item]:
     """The round's items, deterministic for a given export and seed.
 
@@ -116,7 +123,7 @@ def sample(
     allows it.
     """
     rng = random.Random(seed)
-    found, clean = candidates(acts)
+    found, clean = candidates(acts, as_of)
     by_kind: dict[str, list[Item]] = defaultdict(list)
     for it in found:
         by_kind[it.kind].append(it)
@@ -138,6 +145,12 @@ def sample(
 
 def load_acts(export_dir: Path) -> list[dict[str, Any]]:
     return [json.loads(p.read_text()) for p in sorted((export_dir / "acts").glob("*.json"))]
+
+
+def export_day(export_dir: Path) -> str | None:
+    """The day an export judges on (index.json ``asOf``)."""
+    index = export_dir / "index.json"
+    return str(json.loads(index.read_text())["asOf"]) if index.exists() else None
 
 
 @dataclass(frozen=True)

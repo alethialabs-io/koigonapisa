@@ -503,7 +503,10 @@ def review_sample(
     seed: Annotated[int, typer.Option(help="Seed of the draw; publish it with the round.")] = 0,
 ) -> None:
     """Draw a round's blind sample: findings stratified by kind, plus in-order references."""
-    items = review.sample(review.load_acts(export), size=size, in_order=in_order, seed=seed)
+    acts = review.load_acts(export)
+    items = review.sample(
+        acts, size=size, in_order=in_order, seed=seed, as_of=review.export_day(export)
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w") as f:
         for it in items:

@@ -579,3 +579,33 @@ def test_an_article_of_another_act_amended_by_this_one_is_spent(registry: Regist
     from murtvi.export.build import _OTHER_ACT_LEAD_RE
 
     assert _OTHER_ACT_LEAD_RE.match("Член 271 от Наказателния кодекс се изменя, както следва:")
+
+
+def test_a_seeded_acts_unchanged_words_date_from_its_promulgation() -> None:
+    # ДОПК ПЗР § 6, ал. 1: printed by the seed (2021) without a change note: text of 2005
+    from types import SimpleNamespace
+
+    from murtvi.export.build import _enacted
+    from murtvi.model import Reference, Unit
+
+    def unit(slug: str) -> Unit:
+        return Unit.model_validate({
+            "slug": slug, "path": [s.model_dump() for s in parse_slug(slug)], "label": slug,
+            "versions": [{"span": {"from": "2021-05-01"}, "status": "live",
+                          "cause": {"type": "seed"}}],
+        })  # fmt: skip
+
+    ref = Reference.model_validate({
+        "id": "r", "kind": "explicit", "quote": "q", "live": {"from": "2021-05-01"},
+        "src": {"act": "dopk", "path": [s.model_dump() for s in parse_slug("pzr/par-6/al-1")],
+                "label": "x", "slug": "pzr/par-6/al-1"},
+        "tgt": {"act": "zdds", "path": [s.model_dump() for s in parse_slug("chl-6a")],
+                "label": "y", "slug": "chl-6a"},
+    })  # fmt: skip
+    parsed = SimpleNamespace(units=[SimpleNamespace(slug="pzr/par-6/al-1", line=7)])
+    c = SimpleNamespace(seed=SimpleNamespace(notes={}), promulgated=DvIssue(
+        year=2005, number=105, date="2005-12-29"), base_act=parsed)  # fmt: skip
+    by_slug = {"pzr/par-6/al-1": unit("pzr/par-6/al-1")}
+    assert _enacted(c, ref, by_slug) == "2005-12-29"  # type: ignore[arg-type]
+    c.seed.notes = {7: ["(Изм. – ДВ, бр. 1 от 2020 г.)"]}
+    assert _enacted(c, ref, by_slug) == "2021-05-01"  # type: ignore[arg-type]

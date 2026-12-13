@@ -13,8 +13,10 @@ import { targetHrefs, targetsFor } from "@/lib/view";
  * React hydrates a single element. The markup and classes are the ones the JSX produced.
  */
 
-const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ESC[c]!);
+// Attributes are single-quoted: a `"` in the payload is escaped twice over (JSON inside a JS
+// string), a `'` not at all.
+const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;" };
+export const esc = (s: string) => s.replace(/[&<>']/g, (c) => ESC[c]!);
 
 const STRUCTURE = new Set(["part", "division", "chapter", "section"]);
 const key = (r: { act: string; slug: string }) => `${r.act}/${r.slug}`;
@@ -52,17 +54,17 @@ export function readerHtml(
     const id = esc(u.slug);
     if (STRUCTURE.has(kind)) {
       if (!v && !u.heading) continue;
-      out.push(`<h2 id="${id}" class="rd-h"><span>${esc(u.label)}</span>${esc(u.heading ?? "")}</h2>`);
+      out.push(`<h2 id='${id}' class='rd-h'><span>${esc(u.label)}</span>${esc(u.heading ?? "")}</h2>`);
       continue;
     }
     if (!v || v.status === "pending") continue;
     const depth = Math.min(4, Math.max(0, depthOf(u)));
     const isArticle = kind === "art" || kind === "sec";
     const cls = `rd-u${isArticle ? " rd-a" : ""}${depth ? ` rd-${depth}` : ""}`;
-    const label = `<a href="${esc(`${base}/${u.slug}${dayQuery}`)}">${esc(u.label.split(", ").at(-1)!)}</a>`;
+    const label = `<a href='${esc(`${base}/${u.slug}${dayQuery}`)}'>${esc(u.label.split(", ").at(-1)!)}</a>`;
     if (v.status === "repealed" || v.status === "voided") {
       const word = v.status === "repealed" ? labels.repealed : labels.voided;
-      out.push(`<p id="${id}" class="${cls} rd-x">${label} (${esc(word)})</p>`);
+      out.push(`<p id='${id}' class='${cls} rd-x'>${label} (${esc(word)})</p>`);
       continue;
     }
     const refs = refsBySrc.get(u.slug) ?? [];
@@ -85,10 +87,10 @@ export function readerHtml(
       const { ref, state, finding } = run.mark;
       const target = hrefs[key(ref.tgt)];
       const href = finding ? `${prefix}/nahodka/${finding.id}` : target ? `${prefix}${target}${dayQuery}` : undefined;
-      const attrs = `class="mc-ref mc-ref--${state}" title="${esc(`${ref.tgt.label} — ${labels.state(state)}`)}"`;
-      body += href ? `<a href="${esc(href)}" ${attrs}>${esc(run.text)}</a>` : `<span ${attrs}>${esc(run.text)}</span>`;
+      const attrs = `class='mc-ref mc-ref--${state}' title='${esc(`${ref.tgt.label} — ${labels.state(state)}`)}'`;
+      body += href ? `<a href='${esc(href)}' ${attrs}>${esc(run.text)}</a>` : `<span ${attrs}>${esc(run.text)}</span>`;
     }
-    out.push(`<p id="${id}" class="${cls}">${body}</p>`);
+    out.push(`<p id='${id}' class='${cls}'>${body}</p>`);
   }
   return out.join("");
 }

@@ -12,7 +12,7 @@ const labels = { repealed: "отм.", voided: "обявен за противо�
 
 describe("reader html", () => {
   it("escapes text and attributes", () => {
-    expect(esc(`a<b>&"c"`)).toBe("a&lt;b&gt;&amp;&quot;c&quot;");
+    expect(esc(`a<b>&'c'"`)).toBe(`a&lt;b&gt;&amp;&#39;c&#39;"`);
   });
 
   for (const act of getActs()) {
@@ -26,7 +26,7 @@ describe("reader html", () => {
         if (["part", "division", "chapter", "section"].includes(u.path.at(-1)!.t)) return Boolean(v || u.heading);
         return Boolean(v && v.status !== "pending");
       });
-      const ids = [...html.matchAll(/<(?:p|h2) id="([^"]+)"/g)].map((m) => m[1]);
+      const ids = [...html.matchAll(/<(?:p|h2) id='([^']+)'/g)].map((m) => m[1]);
       expect(ids).toEqual(shown.map((u) => u.slug));
       // no raw markup characters leak out of text
       expect(html.replace(/<\/?(?:p|h2|span|a|b)(?: [^>]*)?>/g, "")).not.toMatch(/[<>]/);
@@ -35,7 +35,7 @@ describe("reader html", () => {
         const open = html.match(new RegExp(`<${tag}[ >]`, "g"))?.length ?? 0;
         expect(html.match(new RegExp(`</${tag}>`, "g"))?.length ?? 0, tag).toBe(open);
       }
-      if (act.references.length) expect(html).toMatch(/class="mc-ref mc-ref--[a-z-]+" title="[^"]+ — S:/);
+      if (act.references.length) expect(html).toMatch(/class='mc-ref mc-ref--[a-z-]+' title='[^']+ — S:/);
     });
   }
 
@@ -44,6 +44,6 @@ describe("reader html", () => {
     const asOf = getIndex().asOf;
     expect(readerHtml(act, { day: asOf, prefix: "/en", slug: "gpk", labels }, asOf)).not.toContain("?den=");
     const past = readerHtml(act, { day: "2010-01-01", prefix: "/en", slug: "gpk", labels }, asOf);
-    expect(past).toContain(`href="/en/akt/gpk/chl-1?den=2010-01-01"`);
+    expect(past).toContain(`href='/en/akt/gpk/chl-1?den=2010-01-01'`);
   });
 });

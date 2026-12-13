@@ -51,5 +51,5 @@ function isPassThrough(pathname: string): boolean {
 
 export const config = {
   // Everything but API/MCP handlers and Next internals; the function sorts out the rest.
-  matcher: ["/((?!api|mcp|_next|_vercel).*)"],
+  matcher: ["/((?!api|mcp|_next).*)"],
 };

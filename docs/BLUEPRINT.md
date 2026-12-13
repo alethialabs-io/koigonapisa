@@ -290,7 +290,7 @@ The design language is Alethia Labs': grayscale OKLCH ink, hairline borders, tig
 | `/pregled` | Legal review form (see §4.1) |
 | `/za-ai` | How to use the data from AI assistants: MCP endpoint, llms.txt, API (see §4.2) |
 
-**Rendering.** All pages are statically generated from `data/` at build time, with ISR on re-ingest. Search runs client-side with a prebuilt index (Pagefind; it supports Cyrillic stemming poorly, so we add an Orama index with a Bulgarian stemmer if needed). There is no runtime DB for the slice. Deployment is on Vercel under the Alethia Labs team, at the `murtvichlenove.bg` domain (to confirm).
+**Rendering.** All pages are statically generated from `data/` at build time, with ISR on re-ingest. Search runs client-side with a prebuilt index (Pagefind; it supports Cyrillic stemming poorly, so we add an Orama index with a Bulgarian stemmer if needed). There is no runtime DB for the slice. Deployment is a container on Azure Container Apps (resource group `koigonapisa`, Germany West Central), built and smoke-tested by `deploy-azure.yml` on every push to main, at zakon.alethialabs.io until koigonapisa.bg is bought (#79, #102).
 
 ### 4.1 Legal review channel ("Провери като юрист")
 
@@ -304,7 +304,7 @@ Lean checks the reasoning. Law-trained readers check the reading. The two togeth
   - name and professional role (optional; e.g. адвокат, съдия, юрисконсулт, академик)
   - email (optional, never published)
 - **Transport.** A server action files a **public GitHub issue** in `alethialabs-io/murtvichlenove`, labeled `legal-review` plus `confirm`, `dispute` or `unclear`. The issue includes the finding JSON, so the review trail is public and auditable. The email, when given, goes privately to the team through Amazon SES (the existing Alethia Labs mail stack). It is never written to the issue.
-- **Abuse.** A honeypot field, a per-IP rate limit and a length cap. Vercel BotID can be added once traffic justifies it.
+- **Abuse.** A honeypot field, a per-IP rate limit and a length cap. A bot check (e.g. Cloudflare Turnstile, which is invisible to most visitors) can be added once traffic justifies it.
 - **Feedback into the methodology.** Adjudicated reviews feed `review/`. Each class's precision and κ, and therefore which findings may be shown as Доказано, are computed from these reviews and published on `/metodologia`.
 
 ### 4.2 AI-readiness: built for readers who are machines

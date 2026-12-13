@@ -26,5 +26,5 @@ certify-remote:    ## Lean-certify data/export on Actions and push it back to th
 web-remote:        ## Production build and Lighthouse on Actions
 	gh workflow run heavy.yml -f ref=$$(git branch --show-current) -f job=web
 
-deploy:            ## Deploy committed HEAD to Vercel production (built on Vercel)
-	scripts/deploy.sh
+deploy:            ## Deploy main to Azure Container Apps (also runs on every push to main that touches the web)
+	gh workflow run deploy-azure.yml --ref main

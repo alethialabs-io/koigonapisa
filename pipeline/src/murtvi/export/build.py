@@ -80,7 +80,7 @@ from murtvi.parse.ks import ks_ops
 from murtvi.parse.normalize import normalize_inline
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
-from murtvi.refs.extract import extract_refs
+from murtvi.refs.extract import PREVIOUS_ARTICLE_RE, extract_refs, previous_article
 from murtvi.refs.registry import Registry, load_registry
 from murtvi.sources.dv import Material, fetch_material, issue_pdf_url, material_url
 from murtvi.sources.fetcher import Fetcher
@@ -1198,7 +1198,16 @@ def build_references(
         if v is None or not v.text or not v.text.rstrip().endswith(":"):
             return ()
         found = extract_refs(v.text, act=c.slug, src=path[:-1], registry=registry)
-        return tuple(m.path for m in found if m.act == c.slug and m.path)
+        out = tuple(m.path for m in found if m.act == c.slug and m.path)
+        # "Ако деецът след деянието по предходния член …, наказанието е: … в) по ал. 3,
+        # буква „а“ …" (НК чл. 343а, ал. 1): the lead-in cites the article before
+        if (
+            path[0].t == "art"
+            and PREVIOUS_ARTICLE_RE.search(v.text)
+            and (prev := previous_article(path[0], exists)) is not None
+        ):
+            out = (*out, prev)
+        return out
 
     for slug, recs in c.history.versions.items():
         if slug in spent:
@@ -1300,6 +1309,13 @@ _COMMENCEMENT_RE = re.compile(
 )
 
 
+#: "§ 2. В Закона за горите:" / "§ 3. В Закона за защита на растенията от болести и
+#: неприятели: В чл. 10, ал. 1 …" (НК, ПР of 1968): an act named without "(обн., …)"
+_OTHER_ACT_LEAD_RE = re.compile(
+    r"^(?:Във|В)\s+(?:Закона|Кодекса|Указа|Наредбата|Правилника)\s+за\s+[^:;.()]{3,200}:"
+)
+
+
 def _amending_units(c: Consolidated) -> set[str]:
     """§§ of the act that amend *other* acts ("В Закона за … (обн., …) се правят …")
     and everything under them. Their citations point into the amended act and they
@@ -1307,7 +1323,11 @@ def _amending_units(c: Consolidated) -> set[str]:
     out: set[str] = set()
     for slug, recs in c.history.versions.items():
         n = recs[-1].node
-        if len(n.path) == 1 and n.path[0].t == "sec" and _CTX_ACT_RE.match(n.text):
+        if (
+            len(n.path) == 1
+            and n.path[0].t == "sec"
+            and (_CTX_ACT_RE.match(n.text) or _OTHER_ACT_LEAD_RE.match(n.text))
+        ):
             out.add(slug)
     return {s for s in c.history.versions if any(s == o or s.startswith(o + "/") for o in out)}
 

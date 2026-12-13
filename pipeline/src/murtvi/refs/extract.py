@@ -27,6 +27,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 
+from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import RANK, Target, format_path, parse_citation, path_slug
 from murtvi.model import Interval, Path, Reference, ReferenceKind, Segment, UnitRef
 from murtvi.refs.registry import Registry
@@ -53,7 +54,9 @@ _DEFINITION_RE = re.compile(r"по\s+смисъла\s+на\s+$", re.IGNORECASE)
 #: Act-like names outside the registry: capture up to punctuation.
 _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
-    r"Директивата|Договора|Конвенцията|Устава|Постановление)"
+    r"Директивата|Договора|Конвенцията|Устава|Постановление|Указа|"
+    # "чл. 28, точки 1 и 4 от Наказателния закон от 1951 г." (НК чл. 421)
+    r"[А-Я][а-я]+ия\s+закон(?:\s+от\s+\d{4}\s*г\.)?)"
     r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?"
     # "Директива 2006/112/ЕО" (ЗДДС, § 1а, т. 5 от ДР)
     r"|\s+\d+/\d+/(?:ЕС|ЕО|ЕИО|Евратом)\b)?"
@@ -65,6 +68,10 @@ _UNKNOWN_ACT_RE = re.compile(
     # "на FATCA споразумението", "от Многостранното споразумение", "от спогодбата"
     r"|(?:[A-ZА-Я][\w-]*\s+){0,2}(?:споразумени|спогодба|спогодбата|конвенция|договора|"
     r"регламента|директивата|протокола)\w*)"
+)
+#: An act named by its title earlier in the sentence ("по Указа за засилване на …")
+_ACT_NAMED_BEFORE_RE = re.compile(
+    r"\b(?:по|на|от|в|съгласно)\s+(?P<name>(?:Указа|Закона|Наредбата|Правилника)\s+за\s+[^,;.()]+)"
 )
 #: "от същия закон" names the act cited just before.
 _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
@@ -102,6 +109,9 @@ _THIS_OTHER_RE = re.compile(
 _ANAPHOR_RE = re.compile(r"\s*,?\s*от\s+(?:него|нея|тях)\b")
 _EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
+#: "по чл. 387, ал. 3, предложение първо, 388, ал. 1 и 391" (НК чл. 396): after a
+#: "предложение" or "изречение" the list of articles goes on without "чл."
+_BARE_ART_AFTER_RE = re.compile(r"(?:предложение|изречение)\s+\w+,\s*(\d+[а-я]?),\s*$")
 #: A designator our paths cannot hold: a double letter ("буква „гг“"). The citation is
 #: kept, as unresolved, not misread.
 _DOUBLE_LETTER_RE = re.compile(r",?\s*(?:буква|б\.)\s*„[а-я]{2}“")
@@ -212,6 +222,45 @@ def _next_act(
     return None
 
 
+#: A unit named relative to another after the citation: "по буква „б“ на предходната
+#: алинея", "по ал. 1 на предходния член", "по букви „а“ и „б“ на алинеи 3 и 4" (НК)
+_REL_AFTER_RE = re.compile(
+    r"\s+(?:на|от)\s+(?:(?:предходн(?:ия|ата))\s+(?P<unit>член|алинея)\b|"
+    r"(?:алинеи|алинея|ал\.)\s*(?P<paras>\d+[а-я]?(?:\s*(?:,|и)\s*\d+[а-я]?)*)\b)"
+)
+#: "Ако деецът след деянието по предходния член …, наказанието е:" (НК чл. 343а, ал. 1)
+PREVIOUS_ARTICLE_RE = re.compile(r"\b(?:по|на)\s+предходния\s+член\b")
+
+
+def previous_article(art: Segment, exists: Callable[[Path], bool]) -> Path | None:
+    """The article before ``art`` among those that ever existed (чл. 343 before 343а)."""
+    for s in range(art.s - 1, -1, -1):
+        if exists(p := (Segment(t="art", n=art.n, s=s),)):
+            return p
+    for n in range(art.n - 1, max(art.n - 50, 0), -1):
+        for s in range(30, -1, -1):
+            if exists(p := (Segment(t="art", n=n, s=s),)):
+                return p
+    return None
+
+
+def _relative_bases(
+    m: re.Match[str], src: Path, exists: Callable[[Path], bool] | None
+) -> list[Path]:
+    if not src or src[0].t != "art":
+        return []
+    art = src[0]
+    if m.group("paras"):
+        nums = re.findall(r"(\d+)([а-я]?)", m.group("paras"))
+        return [(art, Segment(t="para", n=int(n), s=letter_index(x) if x else 0)) for n, x in nums]
+    if m.group("unit") == "член":
+        prev = previous_article(art, exists) if exists is not None else None
+        return [prev] if prev is not None else []
+    if len(src) > 1 and src[1].t == "para" and src[1].n > 1:
+        return [(art, Segment(t="para", n=src[1].n - 1))]
+    return []
+
+
 def extract_refs(
     text: str,
     *,
@@ -250,7 +299,17 @@ def extract_refs(
         if cm is None:
             pos = k.end()
             continue
-        if (mb := _BARE_ART_RE.search(text[: k.start()])) and cm.targets[0].start[0].t == "para":
+        if (ma := _BARE_ART_AFTER_RE.search(text[: k.start()])) and cm.targets[0].start[
+            0
+        ].t == "para":
+            synth = "чл. " + text[ma.start(1) :]
+            shift = ma.start(1) - len("чл. ")
+            if (cs := parse_citation(synth, 0)) is not None and (
+                kd := re.compile(r"\d").search(text, ma.start(1))
+            ) is not None:
+                cm = replace(cs, end=cs.end + shift)
+                k = kd
+        elif (mb := _BARE_ART_RE.search(text[: k.start()])) and cm.targets[0].start[0].t == "para":
             # "съгласно 143я10, ал. 9 и 10": an article number without "чл." (a drafting
             # slip); read it as the article rather than completing from the citing unit
             art = parse_citation("чл. " + mb.group(1), 0)
@@ -367,6 +426,21 @@ def extract_refs(
             # that amends another act cites that act's units, which this act never had
             target_act, act_text = last_other
             tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+            and (
+                mn := _ACT_NAMED_BEFORE_RE.search(text, _sentence_start(text, k.start()), k.start())
+            )
+            and registry.resolve(mn.group("name")) in (None, act)
+            and mn.group("name").split()[0] in ("Указа", "Закона", "Наредбата", "Правилника")
+        ):
+            # "Мерките, наложени … по Указа за засилване на борбата …, се изпълняват по
+            # установения от него ред, като … мерки по чл. 1, ал. 1, буква „б“ …" (НК чл.
+            # 423): a unit this act never had, of the act the sentence named before
+            target_act, act_text = UNRESOLVED, mn.group("name")
+            tail = (target_act, act_text, end, False)
         if target_act != act:
             last_other = (target_act, act_text)
             if cm.targets[0].start and cm.targets[0].start[0].t == "art":
@@ -385,8 +459,18 @@ def extract_refs(
         else:
             kind = "explicit"
         same_act = target_act == act
+        rel: list[Path] = []
+        if same_act and tail is None and (mr := _REL_AFTER_RE.match(text, end)) is not None:
+            rel = _relative_bases(mr, src, exists)
+            if rel:
+                end = mr.end()
         for t in cm.targets:
             for p in t.expand():
+                if rel:
+                    for b in rel:
+                        out.append(RefMatch(start, end, text[start:end], kind, act, None, (*b, *p)))
+                    prev_same = (*rel[-1], *p)
+                    continue
                 path = _complete(src, p) if same_act and tail is None else p
                 if (
                     exists is not None

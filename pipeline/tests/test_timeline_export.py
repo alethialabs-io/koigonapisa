@@ -402,3 +402,32 @@ def test_paragraphs_a_clause_leaves_out_of_a_range_stay(registry: Registry) -> N
     assert not _live_on(c, "chl-1/al-3a", "2023-07-01")
     for s in ("chl-1/al-3a", "chl-1/al-3b", "chl-1/al-3v", "chl-1/al-3g"):
         assert _live_on(c, s, "2025-01-01"), s
+
+
+def test_lead_in_on_the_previous_article_and_sections_amending_other_acts(
+    registry: Registry,
+) -> None:
+    # НК чл. 343а, ал. 1: "Ако деецът след деянието по предходния член …, наказанието е:
+    # … в) по ал. 3, буква „а“" — чл. 343, ал. 3 (ДВ бр. 39/2024, § 14 moved "по ал. 2" to
+    # "по ал. 3" when чл. 343's ал. 2 had become ал. 3). ПР of 1968, § 2: "В Закона за
+    # горите:" — its points amend that act; they are not references of НК.
+    from murtvi.export.build import build_references, build_units
+
+    base = [
+        "ЗАКОН", "за примерните препратки",
+        "Чл. 1. (1) Първа.", "(2) Втора.", "(3) Трета:", "а) едно;", "б) две.",
+        "Чл. 1а. (1) Ако деецът след деянието по предходния член е помогнал, наказанието е:",
+        "а) по ал. 3, буква „а“ – глоба;", "б) по ал. 3, буква „б“ – пробация.",
+        "ПРЕХОДНИ РАЗПОРЕДБИ", "§ 1. В Закона за горите:",
+        "1. В чл. 52, ал. 2 думите „а“ се заличават.",
+        "§ 2. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+    ]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base), amendments=[],
+    )  # fmt: skip
+    refs, _ = build_references(c, build_units(c), registry)
+    got = {(r.src.slug, r.tgt.slug) for r in refs if r.tgt.act == "zpp" and r.tgt.slug}
+    assert ("chl-1a/al-1/b-a", "chl-1/al-3/b-a") in got
+    assert ("chl-1a/al-1/b-b", "chl-1/al-3/b-b") in got
+    assert not any(s.startswith("pr/") for s, _ in got)

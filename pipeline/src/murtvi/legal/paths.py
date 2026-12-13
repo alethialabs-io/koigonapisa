@@ -318,6 +318,29 @@ def _match_designator(t: SegType, text: str, pos: int) -> tuple[Segment, int] | 
     return Segment(t=t, n=int(m.group(1)), s=s, sup=sup), m.end()
 
 
+#: The highest алинея or точка of an article a list can name (ЗДДС чл. 168 has 18 ал.;
+#: no article has 40): a higher bare number in such a list is an article.
+_MAX_SUBUNIT = 40
+_THEN_PARA_RE = re.compile(r"\s*,?\s*(?:ал\.|алинея|алинеи)\s*\d")
+
+
+def _is_article_in_list(
+    level: SegType, prefix: tuple[Segment, ...], d: tuple[Segment, int], text: str
+) -> bool:
+    """A bare number in a list of алинеи or точки that is an article: followed by an
+    алинея of its own ("чл. 17, ал. 3 и 18, ал. 3"), or, after a high article, higher
+    than it ("чл. 372, ал. 1, 373"; "чл. 116, ал. 1, точка 2, 123, 126")."""
+    if level not in ("para", "item") or not prefix or prefix[0].t != "art":
+        return False
+    art = prefix[0].n
+    if d[0].n <= art:
+        return False  # "чл. 118, ал. 7, 8, ал. 9, т. 1" (ЗДДС, § 15б): ал. 8
+    if level == "para" and _THEN_PARA_RE.match(text, d[1]):
+        return True
+    # no алинея or точка of an article runs past 40; articles do
+    return art >= 30 and d[0].n > _MAX_SUBUNIT
+
+
 def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
     """Parse a citation starting exactly at ``text[pos]`` (a level keyword).
 
@@ -363,7 +386,14 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
                 d2 = _match_designator(level, text, m_enum.end())
                 if d2 is not None:
                     targets.append(last)
-                    last = Target((*group_prefix, d2[0]))
+                    if _is_article_in_list(level, group_prefix, d2, text):
+                        # "чл. 17, ал. 3 и 18, ал. 3"; "чл. 372, ал. 1, 373, 374" (НК):
+                        # the list goes back to articles
+                        level, group_prefix = "art", ()
+                        seg2 = Segment(t="art", n=d2[0].n, s=d2[0].s)
+                        last = Target((seg2,))
+                    else:
+                        last = Target((*group_prefix, d2[0]))
                     cur = end = d2[1]
                     continue
             break

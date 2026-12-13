@@ -4,8 +4,8 @@
 /**
  * Rate limits for the free public tier (#58): the API and /mcp are open and unauthenticated, so
  * each client (by IP) gets a budget per minute per endpoint. Sliding window over the current and
- * previous minute, kept in memory per server instance: on Vercel Fluid Compute instances are
- * reused, so this bounds bursts from one client; the platform firewall is the outer layer.
+ * previous minute, kept in memory per server instance: an Azure Container Apps replica is
+ * long-lived, so this bounds bursts from one client; Cloudflare and ACA ingress are the outer layer.
  * Responses carry the IETF `RateLimit-*` headers; a refusal is 429 with `Retry-After`.
  */
 

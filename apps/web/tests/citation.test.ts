@@ -82,8 +82,9 @@ describe("superscripts on stacked suffixes", () => {
   const seg = { t: "art", n: 143, s: 30, sup: 1 } as const;
 
   it("slug and label", () => {
-    expect(pathSlug([seg])).toBe("chl-143ya-1");
-    expect(parsePathSlug("chl-143ya-1")).toEqual([seg]);
+    expect(pathSlug([seg])).toBe("chl-143ya1");
+    expect(parsePathSlug("chl-143ya1")).toEqual([seg]);
+    expect(parsePathSlug("chl-143ya-1")).toEqual([seg]); // older form
     expect(pathLabel([seg], "ЗЗД")).toBe("чл. 143я¹ от ЗЗД");
     expect(pathLabel([{ t: "art", n: 2, s: 1, sup: 12 }])).toBe("чл. 2а¹²");
   });
@@ -91,6 +92,7 @@ describe("superscripts on stacked suffixes", () => {
   it("rejects a superscript without a suffix, or a zero", () => {
     expect(parsePathSlug("chl-143-1")).toBeNull();
     expect(parsePathSlug("chl-143ya-0")).toBeNull();
+    expect(parsePathSlug("chl-143ya0")).toBeNull();
   });
 
   it("keeps zones working next to superscripts", () => {
@@ -119,5 +121,17 @@ describe("a superscript straight on the number (#94)", () => {
   it("parses „чл. 143¹¹, ал. 1“", () => {
     const r = parseCitation("чл. 143¹¹, ал. 1 ДОПК");
     expect(r?.path).toEqual([{ t: "art", n: 143, sup: 11 }, { t: "para", n: 1 }]);
+  });
+});
+
+describe("slugs match the pages the site serves", () => {
+  it("writes a §'s zone as a step before it, as the export does", () => {
+    const p = [{ t: "sec", n: 1, zone: "dr" }, { t: "item", n: 3 }] as const;
+    expect(pathSlug([...p])).toBe("dr/par-1/t-3");
+    expect(parsePathSlug("dr/par-1/t-3")).toEqual([...p]);
+    expect(parsePathSlug("par-1-dr/t-3")).toEqual([...p]); // older form
+    expect(parsePathSlug("dr/chl-1")).toBeNull();
+    expect(parsePathSlug("dr")).toBeNull();
+    expect(parsePathSlug("dr/par-1-pzr")).toBeNull();
   });
 });

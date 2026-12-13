@@ -12,14 +12,15 @@ import datetime as dt
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Any
 
 import typer
 
-from murtvi import blast, config, watch
+from murtvi import blast, config, review, watch
 from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
@@ -33,12 +34,15 @@ from murtvi.refs.registry import load_registry
 from murtvi.sources import constcourt, dv, parliament
 from murtvi.sources.fetcher import Fetched, Fetcher
 from murtvi.store import RawStore
+from murtvi.timeline import in_force_date
 
 app = typer.Typer(no_args_is_help=True, help="koigonapisa.bg ingestion pipeline.")
 fetch_app = typer.Typer(no_args_is_help=True, help="Fetch official sources (cache-first).")
 parse_app = typer.Typer(no_args_is_help=True, help="Parse fetched material.")
 app.add_typer(fetch_app, name="fetch")
 app.add_typer(parse_app, name="parse")
+review_app = typer.Typer(no_args_is_help=True, help="Human review rounds (review/README.md).")
+app.add_typer(review_app, name="review")
 
 Refresh = Annotated[bool, typer.Option("--refresh", help="Fetch again even if in the manifest.")]
 
@@ -168,7 +172,7 @@ def _act_json(a: ParsedAct, mat: dv.Material) -> dict[str, Any]:
         out["operations"] = [o.to_json() for o in classify_act(a)]
     if mat.issue_date:
         published = mat.issue_date
-        default = (date.fromisoformat(published) + timedelta(days=3)).isoformat()
+        default, _ = in_force_date(published, None, None)  # ЗНА чл. 40, ал. 1, as the timeline
         issue = DvIssue(year=int(published[:4]), number=mat.issue_number or 0, date=published)
         out["schemaUnits"] = [
             dump(u) for u in to_schema_units(a, published=published, in_force=default, dv=issue)
@@ -185,7 +189,8 @@ def parse_dv_material(
 ) -> None:
     """Structure (units with paths), ЗИД operations and in-force clauses of a material.
 
-    ``schemaUnits`` use the ЗНА чл. 40, ал. 1 default (ДВ date + 3 days) as the
+    ``schemaUnits`` use the ЗНА чл. 40, ал. 1 default (three days counted from the day
+    after the ДВ date, in force the next day: ДВ date + 4) as the
     in-force date; per-provision overrides are listed under ``inForce``.
     """
     if file is not None:
@@ -484,6 +489,40 @@ def certify_cmd(
     n = len(em.proofs)
     typer.echo(f"certify: {n} findings {'kernel-checked' if build else 'emitted'}"
                f" across {len(em.files) - 1} act modules")  # fmt: skip
+
+
+# --------------------------------------------------------------------------- review
+
+
+@review_app.command("sample")
+def review_sample(
+    export: Annotated[Path, typer.Argument(help="Export dir with acts/*.json.")],
+    out: Annotated[Path, typer.Option(help="Write the sample here (JSON Lines).")],
+    size: Annotated[int, typer.Option(help="Items in the round.")] = 400,
+    in_order: Annotated[int, typer.Option(help="References without a finding.")] = 100,
+    seed: Annotated[int, typer.Option(help="Seed of the draw; publish it with the round.")] = 0,
+) -> None:
+    """Draw a round's blind sample: findings stratified by kind, plus in-order references."""
+    items = review.sample(review.load_acts(export), size=size, in_order=in_order, seed=seed)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w") as f:
+        for it in items:
+            f.write(json.dumps(it.__dict__, ensure_ascii=False) + "\n")
+    kinds = Counter(it.kind for it in items)
+    typer.echo(f"sample: {len(items)} items (seed {seed}): {dict(sorted(kinds.items()))}", err=True)
+
+
+@review_app.command("score")
+def review_score(
+    sample_file: Annotated[Path, typer.Argument(help="The round's sample (JSON Lines).")],
+    answers: Annotated[
+        Path, typer.Argument(help="Answers, JSON Lines: item, reviewer, verdict, role, conflict.")
+    ],
+) -> None:
+    """Precision per kind (Wilson 95%), misses, Cohen's κ and the Доказано bar for a round."""
+    items = [review.Item(**json.loads(x)) for x in sample_file.read_text().splitlines() if x]
+    ans = [review.Answer(**json.loads(x)) for x in answers.read_text().splitlines() if x]
+    _emit(review.score(items, ans))
 
 
 if __name__ == "__main__":  # pragma: no cover

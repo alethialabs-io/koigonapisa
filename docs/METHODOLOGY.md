@@ -77,8 +77,13 @@ are named in the text and keep their tier.
 - **Държавен вестник** (dv.parliament.bg): canonical text of every promulgated act and amendment.
 - **Народно събрание** (parliament.bg JSON API): adopted laws and the ДВ issue that published them.
 - **Конституционен съд** (constcourt.bg): rulings and their диспозитив.
+- **Seed texts**, only for acts older than the ДВ HTML archive (it begins in 2005): the consolidated text published by the public authority responsible for the act, on its own site. ДОПК comes from НАП; НК and ЗНА come from the Ministry of Justice (mjs.bg). ЗАНН's seed is the one exception approved by a maintainer (#6). Each seed is pinned by sha256 with its publisher and fetch date, and checked against every amendment in the ДВ archive. An act built from a seed is **unknown before the seed's date**: citations of it from earlier days are not checked (#110). Some ministry texts are laid out as APIS exports; their manifests say so.
 
-Commercial consolidations (lex.bg, APIS, Ciela) are **not used**: their robots.txt and database rights forbid it, and we need an independent reconstruction anyway. Normative texts are free of copyright under ЗАПСП чл. 4, т. 1. Our data is CC0.
+Commercial consolidations (lex.bg, APIS, Ciela) are **not fetched from their own services**: their robots.txt and database rights forbid it, and we need an independent reconstruction anyway. Normative texts are free of copyright under ЗАПСП чл. 4, т. 1. Our data is CC0.
+
+### Entry into force
+
+Unless the act says otherwise, it takes effect **three days after promulgation** (ЗНА чл. 40, ал. 1). The three days are counted from the day after the issue date, as terms in days are counted (ЗЗД чл. 60, ал. 1). The act is in force from the following day, so the date is ДВ date + 4: ДВ бр. 27/27.03.2018 → 31.03.2018. A term in months ends on the same day of the final month (ЗЗД чл. 60, ал. 2): ДВ 02.02.2023 + 3 месеца → 04.05.2023. Clauses in the amending act override the default, for the whole act or per §: „от деня на обнародването“, „от 1 януари 2027 г.“, „§ 5 … от …“. This reading follows long-standing official practice. A lawyer's confirmation is tracked in #31.
 
 ## 6. Act health
 

@@ -83,31 +83,43 @@ function indexOfLatin(token: string): number {
   return LATIN.indexOf(token as (typeof LATIN)[number]) + 1;
 }
 
-/** One segment as a slug step, e.g. `chl-12a`, `b-v`, `par-1-dr`. */
+/**
+ * One segment as a slug step, exactly as the pipeline writes unit slugs (legal/paths.py):
+ * `chl-12a`, `b-v`, `chl-143ya1` (чл. 143я¹), `chl-166_1` (чл. 166¹). A §'s zone is a step of
+ * its own before it (`dr/par-1`), added by {@link pathSlug}.
+ */
 export function segmentSlug(seg: Seg): string {
   const prefix = SLUG_PREFIX[seg.t];
   if (seg.t === "letter") return `${prefix}-${latinOf(seg.n)}`;
-  const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? `-${seg.sup}` : "") : seg.sup ? `_${seg.sup}` : "";
-  const base = `${prefix}-${seg.n}${suffix}`;
-  return seg.t === "sec" && seg.zone ? `${base}-${seg.zone}` : base;
+  const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? String(seg.sup) : "") : seg.sup ? `_${seg.sup}` : "";
+  return `${prefix}-${seg.n}${suffix}`;
 }
 
+/** Path → the slug the site serves it at (`/akt/{act}/{slug}`). */
 export function pathSlug(path: Seg[]): string {
-  return path.map(segmentSlug).join("/");
+  return path.map((seg) => (seg.t === "sec" && seg.zone ? `${seg.zone}/${segmentSlug(seg)}` : segmentSlug(seg))).join("/");
 }
 
-const STEP_RE = /^([a-z]+)-(\d+)([a-z]*)(?:-(\d+)|_(\d+))?(?:-([a-z]+))?$/;
+// chl-143ya1 (canonical) and chl-143ya-1 (older form) both read as чл. 143я¹; par-1-dr (older form)
+// as dr/par-1.
+const STEP_RE = /^([a-z]+)-(\d+)([a-z]*)(\d*)(?:-(\d+)|_(\d+))?(?:-([a-z]+))?$/;
 const LETTER_STEP_RE = /^b-([a-z]+)$/;
 
 /** Parse a slug back into segments. Returns null for anything that is not a valid path slug. */
 export function parsePathSlug(slug: string): Seg[] | null {
   if (slug === "") return [];
   const out: Seg[] = [];
+  let zone: Zone | undefined;
   for (const step of slug.split("/")) {
+    if (ZONES.includes(step as Zone)) {
+      if (zone) return null;
+      zone = step as Zone;
+      continue;
+    }
     const letter = LETTER_STEP_RE.exec(step);
     if (letter) {
       const n = indexOfLatin(letter[1]!);
-      if (!n) return null;
+      if (!n || zone) return null;
       out.push({ t: "letter", n });
       continue;
     }
@@ -121,23 +133,26 @@ export function parsePathSlug(slug: string): Seg[] | null {
       if (!s) return null;
       seg.s = s;
     }
-    if (m[4]) {
-      // `-N` is a superscript on a letter suffix (чл. 143я¹); `-0` is not canonical.
-      if (!seg.s || Number(m[4]) === 0) return null;
-      seg.sup = Number(m[4]);
-    }
-    if (m[5]) {
-      // `_N` is a superscript straight on the number (чл. 166¹), as the pipeline slugs it.
-      if (seg.s || Number(m[5]) === 0) return null;
-      seg.sup = Number(m[5]);
+    const stacked = m[4] || m[5];
+    if (m[4] && m[5]) return null;
+    if (stacked) {
+      // a superscript on a letter suffix (чл. 143я¹); `0` is not canonical
+      if (!seg.s || Number(stacked) === 0) return null;
+      seg.sup = Number(stacked);
     }
     if (m[6]) {
-      if (type !== "sec" || !ZONES.includes(m[6] as Zone)) return null;
-      seg.zone = m[6] as Zone;
+      // `_N` is a superscript straight on the number (чл. 166¹)
+      if (seg.s || Number(m[6]) === 0) return null;
+      seg.sup = Number(m[6]);
     }
+    const tail = m[7] as Zone | undefined;
+    if (tail && (type !== "sec" || !ZONES.includes(tail) || zone)) return null;
+    if (zone && type !== "sec") return null;
+    if (type === "sec" && (zone ?? tail)) seg.zone = (zone ?? tail)!;
+    zone = undefined;
     out.push(seg);
   }
-  return out;
+  return zone ? null : out;
 }
 
 const SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";

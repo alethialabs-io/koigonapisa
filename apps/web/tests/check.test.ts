@@ -172,7 +172,7 @@ describe("checkCitation edge cases", () => {
     expect(one.label).toBe("§ 2 от ЗР на ЗХ");
     const two = c("§ 1 от ЗХ");
     expect(two.type).toBe("ambiguous");
-    if (two.type === "ambiguous") expect(two.candidates.map((x) => x.href).sort()).toEqual(["/akt/zx/par-1-pr", "/akt/zx/par-1-zr"]);
+    if (two.type === "ambiguous") expect(two.candidates.map((x) => x.href).sort()).toEqual(["/akt/zx/pr/par-1", "/akt/zx/zr/par-1"]);
     expect(verdict(c("§ 1 от ПР на ЗХ")).zoneAssumed).toBeUndefined();
   });
 

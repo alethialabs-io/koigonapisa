@@ -47,4 +47,12 @@ describe("contribute page data", () => {
       anonymous: 1,
     });
   });
+
+  it("leaves out reviews closed as not planned (tests, spam)", () => {
+    const body = "**Рецензент / Reviewer:** Тест (поддръжка)\n";
+    const test = issue(111, "[Confirm] x", ["legal-review"], { body, state: "closed", state_reason: "not_planned" });
+    const real = issue(112, "[Confirm] x", ["legal-review"], { body, state: "closed", state_reason: "completed" });
+    expect(reviewers([test]).named).toEqual([]);
+    expect(reviewers([real]).named).toEqual([{ name: "Тест (поддръжка)", reviews: 1 }]);
+  });
 });

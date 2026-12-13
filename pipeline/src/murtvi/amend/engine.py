@@ -1126,7 +1126,12 @@ class ActState:
         # inline payload: only the first quote is the sentence ("…“, а в изречение второ …")
         new = q.group(0)[1:-1].strip()
         rest = payload[0].strip()[q.end() :]
-        if re.match(r"\s+[а-я]", rest) and (end := rest.rfind("“")) > 0:
+        if (
+            not re.search(r"[.;!?]\s*“$", q.group(0))  # a quoted term, not a whole sentence
+            and re.match(r"\s+[а-я]", rest)
+            and not re.search(r"\bсе\s+(?:създава|изменя|заменя|добавя|заличава|отменя)", rest)
+            and (end := rest.rfind("“")) > 0
+        ):
             # "изречение първо се изменя така: „Лице, установено на територията на
             # страната“ е лице, което …“;" (ДВ бр. 115/2025, § 61, ЗДДС § 1, т. 11 ДР): the
             # sentence opens with a quoted term, and the ДВ dropped the outer quote
@@ -1176,7 +1181,13 @@ class ActState:
         n = self.live(op.targets[0])
         if n is None:
             raise StepError(f"target {path_slug(op.targets[0])} does not exist")
-        m = re.search(r"изречени[ея]\s+[\w\s,]+?:\s*(„(?:[^„“]|„[^„“]*“)*“)", op.raw)
+        # "изречение второ се изменя така: „…“ и се създава изречение трето: „…“" (ДВ бр.
+        # 62/2016, § 148, ЗСВ чл. 258, ал. 1): the quote after "се създава", not the first
+        m = re.search(
+            r"създава(?:т)?\s+(?:ново\s+|нови\s+)?изречени[ея]\s+[\w\s,]+?:\s*"
+            r"(„(?:[^„“]|„[^„“]*“)*“)",
+            op.raw,
+        ) or re.search(r"изречени[ея]\s+[\w\s,]+?:\s*(„(?:[^„“]|„[^„“]*“)*“)", op.raw)
         if m is not None:
             new = m.group(1)[1:-1].strip()
         elif len(op.payload) == 1 and re.match(r"„.*“\W*$", op.payload[0].strip()):

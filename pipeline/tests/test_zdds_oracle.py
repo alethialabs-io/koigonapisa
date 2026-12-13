@@ -33,6 +33,28 @@ def test_the_remaining_texts_of_the_law_is_everywhere() -> None:
     assert got and all(everywhere for _, _, everywhere, _ in got)
 
 
+def test_the_remaining_texts_in_the_amending_acts_own_supplementary_provision() -> None:
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+
+    # ДВ бр. 94/2010: "Допълнителна разпоредба / § 29. В останалите текстове от закона
+    # думата „Общността“ се заменя с „Европейския съюз“"
+    lines = ["ЗАКОН", "за изменение и допълнение на Закона за проба",
+             "§ 1. В чл. 1 думата „а“ се заменя с „б“.", "Допълнителна разпоредба",
+             "§ 2. В останалите текстове от закона думата „Общността“ се заменя с "
+             "„Европейския съюз“, а думите „в рамките на Общността или извън нея“ се заменят "
+             "с „в рамките на Европейския съюз или извън него“.",
+             "Преходни и заключителни разпоредби",
+             "§ 3. Законът влиза в сила от 1 януари 2011 г."]  # fmt: skip
+    located, _ = ops_for_act(split_instructions(lines), own=True, target_title="Закон за "
+                             "проба", target_genitive="Закона за проба")  # fmt: skip
+    got = [(x.op.old, x.op.everywhere) for x in located]
+    assert got == [
+        ("а", False),
+        ("в рамките на Общността или извън нея", True),
+        ("Общността", True),
+    ]
+
+
 def test_everywhere_inside_a_list_of_units() -> None:
     # ДВ бр. 105/2014, § 26: "В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1, …"
     got = ops("В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1 и чл. 168, ал. 5, "
@@ -177,3 +199,24 @@ def test_a_recipe_override_reads_an_ambiguous_op_everywhere() -> None:
 
     assert run(None).count("10 дни") == 1
     assert run(recipe).count("10 дни") == 3
+
+
+def test_a_whole_quoted_sentence_then_another_instruction_is_not_a_term() -> None:
+    # ДВ бр. 62/2016, § 148 (ЗСВ чл. 258, ал. 1): "изречение второ се изменя така: „През
+    # време на обучението … правосъдието.“ и се създава изречение трето: „…“"
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Първо. Второ.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1, ал. 1 изречение второ се изменя така: „Ново второ.“ и се създава "
+           "изречение трето: „Трето.“",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert c.history.versions["chl-1/al-1"][-1].node.text == "Първо. Ново второ. Трето."

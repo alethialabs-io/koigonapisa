@@ -1170,6 +1170,17 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             and next_op.old
         ):
             next_op.near = prev_op.anchor
+    # "думата „Общността“ се заменя с „Европейския съюз“, а думите „в рамките на Общността
+    # или извън нея“ се заменят с „в рамките на Европейския съюз или извън него“" (ДВ бр.
+    # 94/2010, § 29, ЗДДС): the words that contain the others go first, or they are gone
+    for i in range(len(ops)):
+        for j in range(i + 1, len(ops)):
+            a_, b_ = ops[i], ops[j]
+            if (
+                a_.kind == b_.kind == "replace-words"
+                and a_.old and b_.old and a_.old != b_.old and a_.old in b_.old
+            ):  # fmt: skip
+                ops[i], ops[j] = b_, a_
     # "В чл. 199, ал. 2, т. 2 думите „както и“ се заличават и навсякъде думите „или факс“
     # се заменят с „както и факс“" (ДВ бр. 88/2023, § 53, ЗОП): „навсякъде“ before an op's
     # own words, inside the instruction

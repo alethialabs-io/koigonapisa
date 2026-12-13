@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { getAct, getActs, getIndex } from "@/lib/data";
 import { versionAt } from "@/lib/legal/timeline";
-import { esc, readerHtml } from "@/lib/reader-html";
+import { esc, PAGE_UNITS, readerHtml, readerPages, shownUnits } from "@/lib/reader-html";
 
 const labels = { repealed: "отм.", voided: "обявен за противоконституционен", state: (s: string) => `S:${s}` };
 
@@ -45,5 +45,28 @@ describe("reader html", () => {
     expect(readerHtml(act, { day: asOf, prefix: "/en", slug: "gpk", labels }, asOf)).not.toContain("?den=");
     const past = readerHtml(act, { day: "2010-01-01", prefix: "/en", slug: "gpk", labels }, asOf);
     expect(past).toContain(`href='/en/akt/gpk/chl-1?den=2010-01-01'`);
+  });
+
+  for (const act of getActs()) {
+    it(`${act.summary.slug}: pages cover the text in order, each starting at a heading or a new zone`, () => {
+      const shown = shownUnits(act, getIndex().asOf);
+      const pages = readerPages(shown);
+      expect(pages[0]!.start).toBe(0);
+      expect(pages.at(-1)!.end).toBe(shown.length);
+      for (let i = 1; i < pages.length; i++) {
+        expect(pages[i]!.start).toBe(pages[i - 1]!.end);
+        const at = shown[pages[i]!.start]!;
+        const prev = shown[pages[i]!.start - 1]!;
+        expect(at.structure || at.unit.path[0]!.t !== prev.unit.path[0]!.t, at.unit.slug).toBe(true);
+      }
+      if (shown.length <= PAGE_UNITS * 1.5) expect(pages).toHaveLength(1);
+      else for (const p of pages) expect(p.end - p.start, `${p.first}`).toBeLessThan(PAGE_UNITS * 3);
+    });
+  }
+
+  it("ГПК reads in several pages", () => {
+    const pages = readerPages(shownUnits(getAct("gpk")!, getIndex().asOf));
+    expect(pages.length).toBeGreaterThan(2);
+    expect(pages[0]!.first).toBe("чл. 1");
   });
 });

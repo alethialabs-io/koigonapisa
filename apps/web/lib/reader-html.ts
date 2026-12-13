@@ -28,9 +28,75 @@ export interface ReaderLabels {
   state: (state: string) => string;
 }
 
+/** A unit the reader shows on `day`, in document order. */
+export interface Shown {
+  unit: Unit;
+  structure: boolean;
+}
+
+export function shownUnits(act: Act, day: string): Shown[] {
+  const out: Shown[] = [];
+  for (const u of act.units) {
+    if (u.path.length === 0) continue;
+    const v = versionAt(u, day);
+    const structure = STRUCTURE.has(u.path.at(-1)!.t);
+    if (structure ? !v && !u.heading : !v || v.status === "pending") continue;
+    out.push({ unit: u, structure });
+  }
+  return out;
+}
+
+/** One page of a long act: shown units [start, end), named by its first heading and articles. */
+export interface ReaderPage {
+  start: number;
+  end: number;
+  heading?: string;
+  first?: string;
+  last?: string;
+}
+
+/** Provisions per page; an act at most 1.5 times this is one page. */
+export const PAGE_UNITS = 600;
+
+const zoneOf = (u: Unit) => (u.path[0] && ZONES.has(u.path[0].t) ? u.path[0].t : "");
+const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr"]);
+const articleLabel = (u: Unit) => u.path.find((s) => s.t === "art" || s.t === "sec") && u.label.split(", ")[0];
+
+/**
+ * Split a long act into pages of about `limit` shown units, breaking only before a heading
+ * (част, раздел, глава) or where the supplementary provisions begin, so a page never starts
+ * inside an article. A short act is one page.
+ */
+export function readerPages(shown: Shown[], limit = PAGE_UNITS): ReaderPage[] {
+  const cuts = [0];
+  if (shown.length > limit * 1.5) {
+    let since = 0;
+    for (let i = 1; i < shown.length; i++) {
+      const u = shown[i]!.unit;
+      const breakable = shown[i]!.structure || zoneOf(u) !== zoneOf(shown[i - 1]!.unit);
+      if (breakable && i - since >= limit && shown.length - i >= limit / 3) {
+        cuts.push(i);
+        since = i;
+      }
+    }
+  }
+  return cuts.map((start, k) => {
+    const end = cuts[k + 1] ?? shown.length;
+    const slice = shown.slice(start, end);
+    const h = slice.find((x) => x.structure)?.unit;
+    const arts = slice.map((x) => articleLabel(x.unit)).filter((x): x is string => Boolean(x));
+    return {
+      start,
+      end,
+      ...(h ? { heading: [h.label, h.heading].filter(Boolean).join(" ") } : {}),
+      ...(arts.length ? { first: arts[0], last: arts.at(-1) } : {}),
+    };
+  });
+}
+
 export function readerHtml(
   act: Act,
-  { day, prefix, slug, labels }: { day: string; prefix: string; slug: string; labels: ReaderLabels },
+  { day, prefix, slug, labels, units }: { day: string; prefix: string; slug: string; labels: ReaderLabels; units?: Shown[] },
   asOf: string,
 ): string {
   const dayQuery = day === asOf ? "" : `?den=${day}`;
@@ -47,17 +113,15 @@ export function readerHtml(
   const depthOf = (u: Unit) => u.path.filter((s) => !STRUCTURE.has(s.t)).length - 1;
 
   const out: string[] = [];
-  for (const u of act.units) {
-    if (u.path.length === 0) continue;
+  for (const { unit: u, structure } of units ?? shownUnits(act, day)) {
     const v = versionAt(u, day);
     const kind = u.path.at(-1)!.t;
     const id = esc(u.slug);
-    if (STRUCTURE.has(kind)) {
-      if (!v && !u.heading) continue;
+    if (structure) {
       out.push(`<h2 id='${id}' class='rd-h'><span>${esc(u.label)}</span>${esc(u.heading ?? "")}</h2>`);
       continue;
     }
-    if (!v || v.status === "pending") continue;
+    if (!v) continue;
     const depth = Math.min(4, Math.max(0, depthOf(u)));
     const isArticle = kind === "art" || kind === "sec";
     const cls = `rd-u${isArticle ? " rd-a" : ""}${depth ? ` rd-${depth}` : ""}`;

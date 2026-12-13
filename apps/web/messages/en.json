@@ -671,7 +671,10 @@
     "print": "Print / PDF",
     "permalink": "Permalink",
     "printedData": "Consolidated from the official ДВ issues, data as of {asOf}. Not an official text.",
-    "sources": "ДВ issues this text is built from, up to this date"
+    "sources": "ДВ issues this text is built from, up to this date",
+    "pages": "Parts of the text",
+    "all": "Whole text",
+    "next": "Next: {name}"
   },
   "corrections": {
     "eyebrow": "Corrections",

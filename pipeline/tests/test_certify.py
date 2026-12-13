@@ -148,3 +148,27 @@ def test_a_seeded_act_is_unknown_before_its_seed() -> None:
     # a citation that ended before the seed checks nothing
     old = sem.checkable(corpus, "nk", sem.Span(sem.day("2016-04-15"), sem.day("2020-01-01")))
     assert old.start == old.stop
+
+
+def test_the_repeal_of_a_unit_that_took_the_cited_number_is_a_misdirection() -> None:
+    # ЗСВ ПЗР § 8 "по чл. 164, ал. 2, 3 и 4" (2007): ДВ бр. 1/2011 § 44 inserts a new ал. 3
+    # and makes the old ал. 3 and 4 into ал. 4 and 5; бр. 32/2022 § 26 repeals the new ал. 3
+    from murtvi.certify import semantics as sem
+
+    al3 = ("zsv", (("art", 164, 0, 0, None), ("para", 3, 0, 0, None)))
+    al4 = ("zsv", (("art", 164, 0, 0, None), ("para", 4, 0, 0, None)))
+    y2011, y2022 = sem.day("2011-01-04"), sem.day("2022-07-28")
+    recs = (
+        sem.Rec(al3, sem.Span(sem.day("2007-08-11"), y2011), "live", 1),
+        sem.Rec(al3, sem.Span(y2011, y2022), "live", 2),  # the new ал. 3
+        sem.Rec(al3, sem.Span(y2022, None), "repealed", 2),
+        sem.Rec(al4, sem.Span(y2011, None), "live", 1),  # the old ал. 3, moved
+    )
+    acts = (sem.ActRec("zsv", sem.Span(sem.day("2007-08-11"), None), "inForce"),)
+    c = sem.Corpus(acts, recs)
+    ref = sem.Ref("r", ("zsv", ()), al3, "explicit", sem.Span(sem.day("2007-08-11"), None), 1)
+    assert sem.check(c, ref, sem.day("2026-12-13")) == ("defect", "misdirected")
+    assert sem.first_break(c, ref) == y2011
+    # without an intended lineage, the repeal of whatever holds the number still counts
+    plain = sem.Ref("r", ("zsv", ()), al3, "explicit", sem.Span(sem.day("2007-08-11"), None), None)
+    assert sem.check(c, plain, sem.day("2026-12-13")) == ("defect", "repealed")

@@ -20,6 +20,19 @@ instance (c : Corpus) : Decidable c.WF := by
 
 open Check
 
+theorem lineageOk_spec {r : Reference} {v : Record} (h : lineageOk r v = true) :
+    ∀ l, r.intended = some l → v.lineage = l := by
+  intro l hin
+  simp only [lineageOk, hin, decide_eq_true_eq] at h
+  exact h
+
+theorem lineageOk_of {r : Reference} {v : Record} (h : ∀ l, r.intended = some l → v.lineage = l) :
+    lineageOk r v = true := by
+  unfold lineageOk
+  split
+  · rfl
+  · next l hin => simpa using h l hin
+
 /-- **Soundness.** Every defect `check` reports satisfies the specification. -/
 theorem check_sound {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
     (h : check c r d = .defect k) : Defect c r d k := by
@@ -50,20 +63,20 @@ theorem check_sound {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
   next hR =>
     injection h with h; subst h
     simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hR
-    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hR
-    exact .repealed v hl hv h1 h2 h3
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3, h4⟩ := hR
+    exact .repealed v hl hv h1 h2 h3 (lineageOk_spec h4)
   split at h
   next hV =>
     injection h with h; subst h
     simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hV
-    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hV
-    exact .voided v hl hv h1 h2 h3
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3, h4⟩ := hV
+    exact .voided v hl hv h1 h2 h3 (lineageOk_spec h4)
   split at h
   next hP =>
     injection h with h; subst h
     simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hP
-    obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hP
-    exact .pending v hl hv h1 h2 h3
+    obtain ⟨v, hv, ⟨h1, h2⟩, h3, h4⟩ := hP
+    exact .pending v hl hv h1 h2 h3 (lineageOk_spec h4)
   split at h
   next hE =>
     injection h with h; subst h
@@ -117,18 +130,40 @@ theorem check_ok {c : Corpus} {r : Reference} {d : Nat} (h : check c r d = .ok) 
   next hE =>
   split at h; · cases h
   next hI =>
+  -- a record in force on `d` of the intended lineage (any record, without one)
+  have hpick : ∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true ∧
+      lineageOk r v = true := by
+    cases hin : r.intended with
+    | none =>
+      simp only [exists_, Bool.not_eq_false, List.any_eq_true, Bool.and_eq_true,
+        decide_eq_true_eq] at hE
+      obtain ⟨v, hv, h1, h2⟩ := hE
+      exact ⟨v, hv, h1, h2, by simp [lineageOk, hin]⟩
+    | some l =>
+      simp only [intendedOk, hin, Bool.not_eq_false, meant, List.any_eq_true,
+        Bool.and_eq_true, decide_eq_true_eq] at hI
+      obtain ⟨v, hv, ⟨h1, h2⟩, h3⟩ := hI
+      exact ⟨v, hv, h1, h2, by simp [lineageOk, hin, h3]⟩
   refine ⟨?_, ?_⟩
-  · simp only [exists_, Bool.not_eq_false, List.any_eq_true, Bool.and_eq_true,
-      decide_eq_true_eq] at hE
-    obtain ⟨v, hv, h1, h2⟩ := hE
+  · obtain ⟨v, hv, h1, h2, h4⟩ := hpick
     refine ⟨v, hv, h1, h2, ?_⟩
-    simp only [unitHas, Bool.not_eq_true, List.any_eq_false, Bool.and_eq_true,
-      decide_eq_true_eq, not_and] at hR hV hP
+    have nR : ¬ (v.status = .repealed ∧ lineageOk r v = true) := fun hc =>
+      hR (by
+        simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨v, hv, ⟨h1, h2⟩, hc⟩)
+    have nV : ¬ (v.status = .voided ∧ lineageOk r v = true) := fun hc =>
+      hV (by
+        simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨v, hv, ⟨h1, h2⟩, hc⟩)
+    have nP : ¬ (v.status = .pending ∧ lineageOk r v = true) := fun hc =>
+      hP (by
+        simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨v, hv, ⟨h1, h2⟩, hc⟩)
     cases hs : v.status
     · rfl
-    · exact absurd hs (hR v hv ⟨h1, h2⟩)
-    · exact absurd hs (hV v hv ⟨h1, h2⟩)
-    · exact absurd hs (hP v hv ⟨h1, h2⟩)
+    · exact absurd ⟨hs, h4⟩ nR
+    · exact absurd ⟨hs, h4⟩ nV
+    · exact absurd ⟨hs, h4⟩ nP
   · intro l hin
     simp only [intendedOk, hin, Bool.not_eq_false, meant, List.any_eq_true,
       Bool.and_eq_true, decide_eq_true_eq] at hI
@@ -174,25 +209,25 @@ theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
         exact ⟨a, ha, ⟨ha1, ha2⟩, ha3⟩
       simp [hlive, this] at hc
     | dangling _ _ hnone => exact hnone v hv h1
-    | repealed w _ hw hw1 hw2 hw3 =>
+    | repealed w _ hw hw1 hw2 hw3 hw4 =>
       unfold check at hc
       have : unitHas c r d .repealed = true := by
         simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
-        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3⟩
+        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3, lineageOk_of hw4⟩
       simp [hlive, this] at hc
       repeat (first | split at hc | skip) <;> simp_all
-    | voided w _ hw hw1 hw2 hw3 =>
+    | voided w _ hw hw1 hw2 hw3 hw4 =>
       unfold check at hc
       have : unitHas c r d .voided = true := by
         simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
-        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3⟩
+        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3, lineageOk_of hw4⟩
       simp [hlive, this] at hc
       repeat (first | split at hc | skip) <;> simp_all
-    | pending w _ hw hw1 hw2 hw3 =>
+    | pending w _ hw hw1 hw2 hw3 hw4 =>
       unfold check at hc
       have : unitHas c r d .pending = true := by
         simp only [unitHas, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
-        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3⟩
+        exact ⟨w, hw, ⟨hw1, hw2⟩, hw3, lineageOk_of hw4⟩
       simp [hlive, this] at hc
       repeat (first | split at hc | skip) <;> simp_all
     | absent _ _ hall => simp [hall v hv h1] at h2

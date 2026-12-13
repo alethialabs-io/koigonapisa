@@ -90,8 +90,10 @@ def check(c: Corpus, r: Ref, d: int) -> Verdict:
     if not mine:
         return ("defect", "dangling")
     now = [v for v in mine if v.span.contains(d)]
+    # only records of the unit the words meant count as its repeal (Check.lineageOk, #114)
+    meant = [v for v in now if r.intended is None or v.lineage == r.intended]
     for status in ("repealed", "voided", "pending"):
-        if any(v.status == status for v in now):
+        if any(v.status == status for v in meant):
             return ("defect", status)
     if not now:
         return ("defect", "absent")

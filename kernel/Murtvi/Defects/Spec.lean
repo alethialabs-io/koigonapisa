@@ -28,7 +28,10 @@ def Corpus.Covers (c : Corpus) (a : ActId) : Prop :=
   ∃ ar ∈ c.acts, ar.act = a
 
 /-- `Defect c r d k`: on day `d`, reference `r` is defective in way `k`.
-Every constructor requires that the citing text is in force on `d`. -/
+Every constructor requires that the citing text is in force on `d`. A repealed, voided or
+pending record counts only if it is of the unit the words meant (its intended lineage,
+when the reference has one): a different unit that took the cited number makes the
+reference misdirected instead (#114). -/
 inductive Defect (c : Corpus) (r : Reference) (d : Nat) : DefectKind → Prop where
   | actRepealed (a : ActRecord) :
       r.live.contains d = true → a ∈ c.acts → a.act = r.tgt.act →
@@ -41,14 +44,17 @@ inductive Defect (c : Corpus) (r : Reference) (d : Nat) : DefectKind → Prop wh
   | repealed (v : Record) :
       r.live.contains d = true → v ∈ c.records → v.unit = r.tgt →
       v.span.contains d = true → v.status = .repealed →
+      (∀ l, r.intended = some l → v.lineage = l) →
       Defect c r d .repealed
   | voided (v : Record) :
       r.live.contains d = true → v ∈ c.records → v.unit = r.tgt →
       v.span.contains d = true → v.status = .voided →
+      (∀ l, r.intended = some l → v.lineage = l) →
       Defect c r d .voided
   | pending (v : Record) :
       r.live.contains d = true → v ∈ c.records → v.unit = r.tgt →
       v.span.contains d = true → v.status = .pending →
+      (∀ l, r.intended = some l → v.lineage = l) →
       Defect c r d .pending
   | absent :
       r.live.contains d = true →

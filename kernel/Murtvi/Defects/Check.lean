@@ -27,8 +27,19 @@ def covers (c : Corpus) (r : Reference) : Bool :=
 def known (c : Corpus) (r : Reference) : Bool :=
   c.records.any fun v => decide (v.unit = r.tgt)
 
+/-- The record is of the unit the citing words meant: of the intended lineage, when the
+reference has one (#114). -/
+def lineageOk (r : Reference) (v : Record) : Bool :=
+  match r.intended with
+  | none => true
+  | some l => decide (v.lineage = l)
+
+/-- The cited unit has a record of status `s` on day `d`. Only records of the intended
+lineage count: a repealed unit that took the cited unit's number is not the cited unit
+(ЗСВ ПЗР § 8 → чл. 164, ал. 3, #114). -/
 def unitHas (c : Corpus) (r : Reference) (d : Nat) (s : UStatus) : Bool :=
-  c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d && decide (v.status = s)
+  c.records.any fun v =>
+    decide (v.unit = r.tgt) && v.span.contains d && (decide (v.status = s) && lineageOk r v)
 
 def exists_ (c : Corpus) (r : Reference) (d : Nat) : Bool :=
   c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d

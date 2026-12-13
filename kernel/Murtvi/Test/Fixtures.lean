@@ -36,7 +36,9 @@ def corpus : Corpus where
     ⟨ppChl1,     ⟨ymd 2002 1 1,  none⟩,                 .live,    900⟩,
     -- 2023: „Създава се нова ал. 3. Досегашната ал. 3 става ал. 4.“ (fictional ДВ)
     ⟨chl9_al3,   ⟨ymd 2001 1 1,  some (ymd 2023 7 1)⟩,  .live,     93⟩,
-    ⟨chl9_al3,   ⟨ymd 2023 7 1,  none⟩,                 .live,     94⟩,   -- new content
+    ⟨chl9_al3,   ⟨ymd 2023 7 1,  some (ymd 2025 1 1)⟩,  .live,     94⟩,   -- new content
+    -- 2025: „Алинея 3 се отменя.“: the new ал. 3 goes, not the one the 2010 words meant
+    ⟨chl9_al3,   ⟨ymd 2025 1 1,  none⟩,                 .repealed, 94⟩,
     ⟨chl9_al4,   ⟨ymd 2023 7 1,  none⟩,                 .live,     93⟩ ]  -- old ал. 3 moved here
 
 theorem corpus_wf : corpus.WF := by decide
@@ -65,6 +67,7 @@ theorem pending_2028  : check corpus toPending (ymd 2028 1 1) = .ok := by decide
 theorem phantom_today : check corpus toPhantom today = .defect .dangling := by decide
 theorem outside_today : check corpus toOutside today = .outOfScope := by decide
 theorem renum_2022    : check corpus toRenumbered (ymd 2022 1 1) = .ok := by decide
+-- the repeal of the unit that took the cited number is not the cited unit's (#114)
 theorem renum_today   : check corpus toRenumbered today = .defect .misdirected := by decide
 theorem renum_blame   : firstBreak corpus toRenumbered = some (ymd 2023 7 1) := by decide
 

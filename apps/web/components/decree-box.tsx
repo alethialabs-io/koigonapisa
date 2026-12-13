@@ -23,7 +23,8 @@ import { StateMark, TierMark } from "./marks";
  * provisions and the dates go to /api/v1/check-decree, never the text (it carries names and
  * addresses). Nothing is stored, on either side.
  */
-export function DecreeBox({ lang, demo, acts }: { lang: Lang; demo: boolean; acts: ActName[] }) {
+/** `seeds`: a seeded act's first known day, by slug (#110), for the coverage line. */
+export function DecreeBox({ lang, demo, acts, seeds = {} }: { lang: Lang; demo: boolean; acts: ActName[]; seeds?: Record<string, string> }) {
   const t = useTranslations("decree");
   const [text, setText] = useState("");
   const [date, setDate] = useState("");
@@ -128,7 +129,7 @@ export function DecreeBox({ lang, demo, acts }: { lang: Lang; demo: boolean; act
         {result ? (
           <div className={pending ? "opacity-60 transition-opacity" : undefined}>
             {fromLink ? <p className="mb-3 text-[13px] text-text-secondary print:hidden">{t("fromLink")}</p> : null}
-            <DecreeResultView result={result} lang={lang} demo={demo} onDate={fromLink ? undefined : pickDate} acts={acts} />
+            <DecreeResultView result={result} lang={lang} demo={demo} onDate={fromLink ? undefined : pickDate} acts={acts} seeds={seeds} />
           </div>
         ) : null}
       </div>
@@ -170,6 +171,11 @@ function versionLine(v: { from: string; to?: string; partial?: boolean }, t: Ret
   return v.partial ? `${span}. ${t("versionPartial")}` : span;
 }
 
+/** „ГПК, ЗАНН (от 31.10.2025), …“: a seeded act is checked only from its seed (round np-0, W7). */
+function coverageActs(acts: ActName[], seeds: Record<string, string>, t: ReturnType<typeof useTranslations>, lang: Lang): string {
+  return acts.map((a) => (seeds[a.slug] ? `${a.short} (${t("seedFrom", { date: formatDate(seeds[a.slug]!, lang) })})` : a.short)).join(", ");
+}
+
 /** A later day: the verdict changed, or the provision stayed in force with its text amended. */
 function laterLine(x: LaterVerdict, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang): string {
   const at = { date: formatDate(x.date, lang), when: t(`when.${x.when}`) };
@@ -178,7 +184,7 @@ function laterLine(x: LaterVerdict, t: ReturnType<typeof useTranslations>, tc: R
 }
 
 /** The plain-text report, for pasting into an objection or a letter to a lawyer. */
-function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang, acts: ActName[]): string {
+function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang, acts: ActName[], seeds: Record<string, string> = {}): string {
   const lines = [t("reportTitle"), t("checkedOn", { date: formatDate(r.date, lang) }), ""];
   for (const l of r.links) {
     const res = l.result;
@@ -198,7 +204,7 @@ function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: R
     lines.push(line);
   }
   if (r.unread.length) lines.push("", `${t("unread", { count: r.unread.length })}: ${r.unread.map((u) => `${u.raw}…`).join("; ")}`);
-  if (acts.length) lines.push("", t("coverage", { acts: acts.map((a) => a.short).join(", ") }), t("dataAsOf", { date: formatDate(r.asOf, lang) }));
+  if (acts.length) lines.push("", t("coverage", { acts: coverageActs(acts, seeds, t, lang) }), t("dataAsOf", { date: formatDate(r.asOf, lang) }));
   lines.push("", t("disclaimer"), t("reportFooter"));
   return lines.join("\n");
 }
@@ -293,7 +299,7 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
   );
 }
 
-export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { result: DecreeResult; lang: Lang; demo?: boolean; onDate?: (d: string) => void; acts?: ActName[] }) {
+export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds = {} }: { result: DecreeResult; lang: Lang; demo?: boolean; onDate?: (d: string) => void; acts?: ActName[]; seeds?: Record<string, string> }) {
   const t = useTranslations("decree");
   const tc = useTranslations("check");
   if (result.type === "empty") return <p className="text-[13px] text-text-secondary">{t("empty")}</p>;
@@ -358,12 +364,13 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { re
       <p className="mt-4 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-3 text-[13px]">{t("disclaimer")}</p>
       {acts.length ? (
         <p className="mt-3 text-[12.5px] text-text-tertiary">
-          {t("coverage", { acts: acts.map((a) => a.short).join(", ") })}{" "}
+          {t("coverage", { acts: coverageActs(acts, seeds, t, lang) })}{" "}
           <Link href="/pokritie" className="mc-link print:hidden">{t("coverageLink")}</Link>
+          <span className="hidden print:inline">{SITE_URL}{localePath(lang, "/pokritie")}</span>
         </p>
       ) : null}
       <div className="mt-4 flex flex-wrap gap-3 print:hidden">
-        <CopyButton text={reportText(r, t, tc, lang, acts)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
+        <CopyButton text={reportText(r, t, tc, lang, acts, seeds)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
         <CopyButton text={`${SITE_URL}${localePath(lang, "/proveri/np")}#${decreeFragment(r)}`} label={t("copyLink")} done={t("copied")} failed={t("copyFailed")} />
         <button
           type="button"

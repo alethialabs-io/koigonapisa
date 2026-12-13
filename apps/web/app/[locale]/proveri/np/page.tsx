@@ -5,17 +5,25 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DecreeBox } from "@/components/decree-box";
 import { Container } from "@/components/marks";
-import { getActs, getIndex } from "@/lib/data";
+import { getActs, getIndex, knownFrom } from "@/lib/data";
 import { actNames } from "@/lib/legal/check";
 import { localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 
 type Params = Promise<{ locale: string }>;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "decree" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/proveri/np") } };
+  return {
+    title: t("title"),
+    description: t("lede"),
+    alternates: { canonical: localePath(locale as Lang, "/proveri/np") },
+  };
 }
 
 /** „Провери наказателно постановление“: paste a decree, check every provision it cites. */
@@ -25,10 +33,27 @@ export default async function DecreePage({ params }: { params: Params }) {
   const t = await getTranslations("decree");
   return (
     <Container className="py-14 print:py-0">
-      <h1 id="decree-h" className="text-[length:var(--text-display-sm)] print:hidden">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary print:hidden">{t("lede")}</p>
+      <h1
+        id="decree-h"
+        className="text-[length:var(--text-display-sm)] print:hidden"
+      >
+        {t("title")}
+      </h1>
+      <p className="mt-3 max-w-2xl text-text-secondary print:hidden">
+        {t("lede")}
+      </p>
       <div className="mt-8 max-w-3xl">
-        <DecreeBox lang={locale as Lang} demo={getIndex().demo} acts={actNames({ index: getIndex(), acts: getActs() })} />
+        <DecreeBox
+          lang={locale as Lang}
+          demo={getIndex().demo}
+          acts={actNames({ index: getIndex(), acts: getActs() })}
+          seeds={Object.fromEntries(
+            getActs().flatMap((a) => {
+              const k = knownFrom(a.summary.slug);
+              return k ? [[a.summary.slug, k]] : [];
+            }),
+          )}
+        />
       </div>
     </Container>
   );

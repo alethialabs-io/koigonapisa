@@ -1910,8 +1910,22 @@ acts:
       - {idMat: 245041, idObj: 12606, parliament: 167157, short: ЗДБРБГ,
          act: "Закон за държавния бюджет на Република България за 2026 г."}
       # бр. 110/2026
-      - {idMat: 248036, idObj: 12761, parliament: null, short: ЗИД на ЗДДС,
-         act: "Закон за изменение и допълнение на Закона за данък върху добавената стойност"}
+      - idMat: 248036
+        idObj: 12761
+        parliament: null
+        short: ЗИД на ЗДДС
+        act: "Закон за изменение и допълнение на Закона за данък върху добавената стойност"
+        overrides:
+          # § 32, т. 1 „В ал. 4 думите „5 дни“ се заменят с „10 дни““ without „навсякъде“,
+          # in an алинея with three „5 дни“
+          - instruction: "§ 32, т. 1"
+            everywhere: true
+            ambiguous: true
+            reason: >-
+              The three „5 дни“ of чл. 113, ал. 4 are one invoicing deadline (from the tax
+              event, from an advance payment, from the registration act) that the
+              e-invoicing reform extends; a 10/5/5 split has no sense. Re-check against the
+              first consolidated text published after ДВ бр. 110/2026.
     complete:
       through: "2026-12-11"
       evidence: >-

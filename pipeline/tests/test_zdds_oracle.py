@@ -144,3 +144,36 @@ def test_without_everywhere_the_first_occurrence_or_the_one_after_the_anchor() -
     assert "или факс" not in text["chl-3"]
     warnings = [w for _, s in c.history.steps for w in s.warnings]
     assert any("the first changed" in w for w in warnings)
+
+
+def test_a_recipe_override_reads_an_ambiguous_op_everywhere() -> None:
+    from dataclasses import replace as dc_replace
+
+    from murtvi.export.build import Recipe
+
+    # ДВ бр. 110/2026, § 32, т. 1 (ЗДДС чл. 113, ал. 4): one deadline written three times
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Първа.", "(2) До 5 дни от събитието, до 5 дни от плащането и до 5 дни "
+            "от акта.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 се правят следните изменения:",
+           "1. В ал. 2 думите „5 дни“ се заменят с „10 дни“.",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    am = dc_replace(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), id_mat=777)
+    override = {"instruction": "§ 1, т. 1", "everywhere": True, "ambiguous": True, "reason": "r"}
+    recipe = Recipe("zpp", {}, [{"idMat": 777, "overrides": [override]}])
+
+    def run(r: Recipe | None) -> str:
+        c = consolidate_sources(
+            slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+            base=(src("zpp", 12, "2019-02-08"), base), amendments=[(am, zid)], recipe=r,
+        )  # fmt: skip
+        return c.history.versions["chl-1/al-2"][-1].node.text
+
+    assert run(None).count("10 дни") == 1
+    assert run(recipe).count("10 дни") == 3

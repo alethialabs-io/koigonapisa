@@ -936,6 +936,7 @@ def consolidate_sources(
                     ops[k] = replace(
                         o, in_force=new_date, in_force_rule="date", raw=f"{o.raw} [{by}]"
                     )
+        located = [_override(loc, src, recipe) for loc in located]
         located = split_by_clauses(located, ops, src.promulgated)
         seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
@@ -953,6 +954,30 @@ def consolidate_sources(
         promulgated=promulgated,
         seed=seed,
     )
+
+
+def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
+    """An op the recipe reads otherwise than its words, with the reason recorded there:
+
+        - {idMat: 248036, …, overrides: [{instruction: "§ 32, т. 1", everywhere: true,
+           ambiguous: true, reason: "…"}]}
+
+    ("В ал. 4 думите „5 дни“ се заменят с „10 дни“", ДВ бр. 110/2026, § 32, ЗДДС чл. 113:
+    one deadline written three times)."""
+    if recipe is None:
+        return loc
+    for spec in recipe.amendments:
+        if spec.get("idMat") != src.id_mat:
+            continue
+        for ov in spec.get("overrides") or []:
+            if ov.get("instruction") != loc.instruction.label:
+                continue
+            note = "; ".join(x for x in (loc.op.note, "ambiguous" if ov.get("ambiguous")
+                                         else None) if x) or None  # fmt: skip
+            return replace(loc, op=replace(
+                loc.op, everywhere=bool(ov.get("everywhere", loc.op.everywhere)), note=note
+            ))  # fmt: skip
+    return loc
 
 
 #: "§ 45, т. 3 от Закона за изменение и допълнение на … (ДВ, бр. 64 от 2025 г.)"

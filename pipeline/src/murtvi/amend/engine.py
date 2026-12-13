@@ -700,6 +700,11 @@ class ActState:
             if bare and len(bare) < len(hits):
                 step.warnings.append(f"„{needle}“ inside a citation of another unit left unchanged")
                 hits = bare
+        if op.note and "ambiguous" in op.note:
+            step.warnings.append(
+                f"двусмислена разпоредба в ДВ; „{needle}“ приложена към всички срещания – "
+                "виж бележката в рецептата"
+            )
         if not op.everywhere:
             # "В чл. 132а, ал. 1 думите „този закон“ се заменят с „чл. 100, ал. 1“" with the
             # words three times in ал. 1 (ДВ бр. 115/2025, § 39, ЗДДС): without „навсякъде“

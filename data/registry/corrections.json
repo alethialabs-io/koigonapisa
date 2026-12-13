@@ -2,6 +2,15 @@
   "$comment": "Confirmed reading errors (#63). Each entry names the regression test that keeps it fixed; apps/web/tests/corrections.test.ts fails if a named test disappears. Newest first.",
   "corrections": [
     {
+      "id": "C-2026-017",
+      "date": "2026-12-13",
+      "area": "findings",
+      "act": "zsv",
+      "wrong": "ЗСВ ПЗР § 8 → чл. 164, ал. 3 was shown as repealed. ДВ бр. 1/2011 § 44 inserted a new чл. 164, ал. 3 and renumbered the old ал. 3 and 4 as ал. 4 and 5; бр. 32/2022 repealed the new ал. 3. The words of 2007 meant the old ал. 3, now ал. 4: the reference has been misdirected since 04.01.2011. The renumbering was applied; the kernel let the repeal of a unit of another lineage at the cited path win (#114).",
+      "fix": "57e492e",
+      "test": "pipeline/tests/test_certify.py :: test_the_repeal_of_a_unit_that_took_the_cited_number_is_a_misdirection"
+    },
+    {
       "id": "C-2026-016",
       "date": "2026-12-13",
       "area": "findings",

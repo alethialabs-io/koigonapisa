@@ -26389,10 +26389,10 @@
       "inDegree": 4
     },
     {
-      "id": "npk/chl-25/t-5",
+      "id": "npk/chl-25/al-1/t-5",
       "act": "npk",
-      "label": "чл. 25, т. 5 от НПК",
-      "inDegree": 1
+      "label": "чл. 25, ал. 1, т. 5 от НПК",
+      "inDegree": 2
     },
     {
       "id": "npk/chl-28/al-4",
@@ -40421,12 +40421,6 @@
       "act": "zann",
       "label": "чл. 83б, ал. 1, т. 5 от ЗАНН",
       "inDegree": 0
-    },
-    {
-      "id": "npk/chl-25/al-1/t-5",
-      "act": "npk",
-      "label": "чл. 25, ал. 1, т. 5 от НПК",
-      "inDegree": 1
     },
     {
       "id": "zann/chl-83b/al-1/t-6",
@@ -106740,9 +106734,8 @@
     },
     {
       "source": "npk/chl-24/al-4",
-      "target": "npk/chl-25/t-5",
-      "status": "defect",
-      "finding": "npk-chl-24-al-4--r3",
+      "target": "npk/chl-25/al-1/t-5",
+      "status": "ok",
       "live": {
         "from": "2017-11-05"
       }

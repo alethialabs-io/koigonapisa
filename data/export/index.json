@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:20:53Z",
+  "generatedAt": "2026-12-13T22:49:47Z",
   "asOf": "2026-12-13",
   "demo": false,
   "acts": [
@@ -138,7 +138,7 @@
         "references": 1673,
         "findings": {
           "proven": 0,
-          "probable": 2,
+          "probable": 1,
           "signal": 5
         }
       }
@@ -406,7 +406,7 @@
     "acts": 14,
     "references": 15661,
     "proven": 0,
-    "probable": 38,
+    "probable": 37,
     "signal": 69
   }
 }

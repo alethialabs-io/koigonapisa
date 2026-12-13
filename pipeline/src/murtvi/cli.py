@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
@@ -19,7 +20,7 @@ from typing import Annotated, Any
 
 import typer
 
-from murtvi import blast, config, watch
+from murtvi import blast, config, review, watch
 from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
@@ -40,6 +41,8 @@ fetch_app = typer.Typer(no_args_is_help=True, help="Fetch official sources (cach
 parse_app = typer.Typer(no_args_is_help=True, help="Parse fetched material.")
 app.add_typer(fetch_app, name="fetch")
 app.add_typer(parse_app, name="parse")
+review_app = typer.Typer(no_args_is_help=True, help="Human review rounds (review/README.md).")
+app.add_typer(review_app, name="review")
 
 Refresh = Annotated[bool, typer.Option("--refresh", help="Fetch again even if in the manifest.")]
 
@@ -486,6 +489,40 @@ def certify_cmd(
     n = len(em.proofs)
     typer.echo(f"certify: {n} findings {'kernel-checked' if build else 'emitted'}"
                f" across {len(em.files) - 1} act modules")  # fmt: skip
+
+
+# --------------------------------------------------------------------------- review
+
+
+@review_app.command("sample")
+def review_sample(
+    export: Annotated[Path, typer.Argument(help="Export dir with acts/*.json.")],
+    out: Annotated[Path, typer.Option(help="Write the sample here (JSON Lines).")],
+    size: Annotated[int, typer.Option(help="Items in the round.")] = 400,
+    in_order: Annotated[int, typer.Option(help="References without a finding.")] = 100,
+    seed: Annotated[int, typer.Option(help="Seed of the draw; publish it with the round.")] = 0,
+) -> None:
+    """Draw a round's blind sample: findings stratified by kind, plus in-order references."""
+    items = review.sample(review.load_acts(export), size=size, in_order=in_order, seed=seed)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w") as f:
+        for it in items:
+            f.write(json.dumps(it.__dict__, ensure_ascii=False) + "\n")
+    kinds = Counter(it.kind for it in items)
+    typer.echo(f"sample: {len(items)} items (seed {seed}): {dict(sorted(kinds.items()))}", err=True)
+
+
+@review_app.command("score")
+def review_score(
+    sample_file: Annotated[Path, typer.Argument(help="The round's sample (JSON Lines).")],
+    answers: Annotated[
+        Path, typer.Argument(help="Answers, JSON Lines: item, reviewer, verdict, role, conflict.")
+    ],
+) -> None:
+    """Precision per kind (Wilson 95%), misses, Cohen's κ and the Доказано bar for a round."""
+    items = [review.Item(**json.loads(x)) for x in sample_file.read_text().splitlines() if x]
+    ans = [review.Answer(**json.loads(x)) for x in answers.read_text().splitlines() if x]
+    _emit(review.score(items, ans))
 
 
 if __name__ == "__main__":  # pragma: no cover

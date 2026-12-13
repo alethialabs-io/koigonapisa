@@ -23,7 +23,7 @@
       "references": 1673,
       "findings": {
         "proven": 0,
-        "probable": 2,
+        "probable": 1,
         "signal": 5
       }
     }
@@ -247447,14 +247447,20 @@
             "sup": 0
           },
           {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "item",
             "n": 5,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "чл. 25, т. 5 от НПК",
-        "slug": "chl-25/t-5"
+        "label": "чл. 25, ал. 1, т. 5 от НПК",
+        "slug": "chl-25/al-1/t-5"
       },
       "kind": "explicit",
       "quote": "по чл. 25, т. 5",
@@ -247462,7 +247468,8 @@
       "end": 98,
       "live": {
         "from": "2017-11-05"
-      }
+      },
+      "intended": 2395
     },
     {
       "id": "npk-chl-24-al-4-t-2--r1",
@@ -419661,87 +419668,6 @@
   ],
   "findings": [
     {
-      "id": "npk-chl-24-al-4--r3",
-      "act": "npk",
-      "reference": "npk-chl-24-al-4--r3",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 24,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 24, ал. 4 от НПК",
-        "slug": "chl-24/al-4"
-      },
-      "tgt": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 25,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 25, т. 5 от НПК",
-        "slug": "chl-25/t-5"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2017-11-05"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
-          "sha256": "c1e5ce96d57b5757f8c8e708b0481e1730eb6c02ba052bcc054b95d68d495fbb",
-          "quote": "по чл. 25, т. 5",
-          "fact": "чл. 24, ал. 4 от НПК препраща към чл. 25, т. 5 от НПК"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=973",
-          "sha256": "8433456fc6a6771e50490e63831ee44d86844a1d69e7b7f43abfd9ba3cc73a18",
-          "fact": "чл. 25, т. 5 от НПК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_24_al_4__r3",
-        "statement": "check corpus r_npk_chl_24_al_4__r3 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_24_al_4__r3 = some (ymd 2017 11 5)",
-        "source": "/-- чл. 24, ал. 4 от НПК → чл. 25, т. 5 от НПК -/\ndef r_npk_chl_24_al_4__r3 : Reference :=\n  ⟨⟨5, [.art 24 0 0, .para 4 0 0]⟩, ⟨5, [.art 25 0 0, .item 5 0 0]⟩, .explicit, ⟨(ymd 2017 11 5), none⟩, none⟩\ntheorem f_npk_chl_24_al_4__r3 : check corpus r_npk_chl_24_al_4__r3 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000012800, g5000012800)) (List.mem_flatten.mpr ⟨p_24, List.mem_of_getElem? (i := 24) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_24_al_4__r3_blame : firstBreak corpus r_npk_chl_24_al_4__r3 = some (ymd 2017 11 5) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000012800, g5000012800)) (List.mem_flatten.mpr ⟨p_24, List.mem_of_getElem? (i := 24) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T22:42:16+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 24, ал. 4 от НПК препраща към чл. 25, т. 5 от НПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 24(4) of НПК cites Art. 25, item 5 of НПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
       "id": "npk-chl-35-al-2--r793",
       "act": "npk",
       "reference": "npk-chl-35-al-2--r793",
@@ -420200,7 +420126,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T22:42:16+00:00",
+        "checked": "2026-12-13T23:11:54+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

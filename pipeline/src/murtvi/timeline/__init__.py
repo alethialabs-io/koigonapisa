@@ -61,9 +61,11 @@ def add_months(d: dt.date, months: int) -> dt.date:
 def in_force_date(promulgated: str, rule: str | None, iso: str | None) -> tuple[str, str]:
     """(ISO date, rule label) for one in-force clause.
 
-    "N дни/месеца след обнародването": the term runs from the day after the issue
-    date and the act takes effect the day after the term ends. ДВ бр. 27/27.03.2018
-    (+3 дни) → 31.03.2018; ДВ бр. 11/02.02.2023 (+3 месеца) → 04.05.2023.
+    "N дни/месеца след обнародването": the act takes effect the day after the term ends.
+    A term in days runs from the day after the issue date (ЗЗД чл. 60, ал. 1): ДВ бр.
+    27/27.03.2018 (+3 дни) → 31.03.2018. A term in months ends on the date of the last month
+    that corresponds to the issue date (ЗЗД чл. 60, ал. 2): ДВ бр. 32/26.04.2022 (+3 месеца)
+    ends 26.07.2022, in force 27.07.2022; ДВ бр. 11/02.02.2023 → 03.05.2023.
     """
     p = dt.date.fromisoformat(promulgated)
     start = p + dt.timedelta(days=1)
@@ -78,7 +80,7 @@ def in_force_date(promulgated: str, rule: str | None, iso: str | None) -> tuple[
             end = start + dt.timedelta(days=n - 1)
             word = "дни"
         else:
-            end = add_months(start, n if unit == "m" else 12 * n)  # ЗЗД чл. 60, ал. 2
+            end = add_months(p, n if unit == "m" else 12 * n)  # ЗЗД чл. 60, ал. 2
             word = "месеца" if unit == "m" else "години"
         return (end + dt.timedelta(days=1)).isoformat(), f"{n} {word} след обнародването"
     end = start + dt.timedelta(days=DEFAULT_DAYS - 1)

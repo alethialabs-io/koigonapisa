@@ -83,7 +83,7 @@ Commercial consolidations (lex.bg, APIS, Ciela) are **not fetched from their own
 
 ### Entry into force
 
-Unless the act says otherwise, it takes effect **three days after promulgation** (ЗНА чл. 40, ал. 1). The three days are counted from the day after the issue date, as terms in days are counted (ЗЗД чл. 60, ал. 1). The act is in force from the following day, so the date is ДВ date + 4: ДВ бр. 27/27.03.2018 → 31.03.2018. A term in months ends on the same day of the final month (ЗЗД чл. 60, ал. 2): ДВ 02.02.2023 + 3 месеца → 04.05.2023. Clauses in the amending act override the default, for the whole act or per §: „от деня на обнародването“, „от 1 януари 2027 г.“, „§ 5 … от …“. This reading follows long-standing official practice. A lawyer's confirmation is tracked in #31.
+Unless the act says otherwise, it takes effect **three days after promulgation** (ЗНА чл. 40, ал. 1). The three days are counted from the day after the issue date, as terms in days are counted (ЗЗД чл. 60, ал. 1). The act is in force from the following day, so the date is ДВ date + 4: ДВ бр. 27/27.03.2018 → 31.03.2018. A term in months ends on the date of the final month that corresponds to the issue date (ЗЗД чл. 60, ал. 2), and the act is in force the next day: ДВ 26.04.2022 + 3 месеца ends 26.07.2022, in force 27.07.2022. Clauses in the amending act override the default, for the whole act or per §: „от деня на обнародването“, „от 1 януари 2027 г.“, „§ 5 … от …“. This reading follows long-standing official practice. A lawyer's confirmation is tracked in #31.
 
 ## 6. Act health
 

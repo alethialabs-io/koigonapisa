@@ -569,7 +569,7 @@ def test_in_force_clause_on_some_articles_a_section_creates() -> None:
     got = split_by_clauses(located, [c.op for c in clauses], "2026-01-02")
     dates = {tuple(path_slug(t) for t in x.op.targets): x.in_force[0] for x in got if x.in_force}
     assert dates[("glava-2a", "chl-5a")] == "2026-01-02"
-    assert dates[("chl-5b",)] == dates[("chl-5v",)] == "2026-07-04"
+    assert dates[("chl-5b",)] == dates[("chl-5v",)] == "2026-07-03"
     assert dates[("chl-5a/al-2",)] == "2030-01-01"
     rest = next(x for x in got if path_slug(x.op.targets[0]) == "glava-2a")
     assert "(2) Втора." not in rest.op.payload and "Чл. 5б. Трета." not in rest.op.payload
@@ -1260,7 +1260,7 @@ def test_in_force_clause_on_a_point_about_articles_then_more_points() -> None:
     dates = {path_slug(t): x.in_force[0] for x in got if x.in_force for t in x.op.targets}
     assert dates == {
         "glava-2a": "2023-08-05",
-        "chl-10a": "2024-05-03",
+        "chl-10a": "2024-05-02",
         "chl-10b": "2023-08-05",
     }
 

@@ -48,8 +48,12 @@ def src(sid: str, number: int, date: str, title: str = TITLE) -> Source:
 def test_in_force_rules() -> None:
     # ЗНА чл. 40, ал. 1: ДВ бр. 27/27.03.2018 → 31.03.2018
     assert in_force_date("2018-03-27", None, None)[0] == "2018-03-31"
-    # "три месеца след обнародването": ДВ бр. 11/02.02.2023 → 04.05.2023
-    assert in_force_date("2023-02-02", "promulgation+3m", None)[0] == "2023-05-04"
+    # "три месеца след обнародването": the term ends on the corresponding date (ЗЗД чл. 60,
+    # ал. 2), in force the next day. ДВ бр. 11/02.02.2023 → 03.05.2023; ДВ бр. 32/26.04.2022
+    # (ЗИД на ЗСВ) → 27.07.2022, as found by the round-0 reviewers.
+    assert in_force_date("2023-02-02", "promulgation+3m", None)[0] == "2023-05-03"
+    assert in_force_date("2022-04-26", "promulgation+3m", None)[0] == "2022-07-27"
+    assert in_force_date("2024-01-31", "promulgation+1m", None)[0] == "2024-03-01"  # Feb 29 + 1
     assert in_force_date("2023-10-06", "promulgation", None)[0] == "2023-10-06"
     assert in_force_date("2023-10-06", "date", "2024-03-01")[0] == "2024-03-01"
     assert add_months(dt_date("2024-01-31"), 1).isoformat() == "2024-02-29"

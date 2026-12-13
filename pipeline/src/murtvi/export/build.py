@@ -1209,6 +1209,26 @@ def build_references(
             out = (*out, prev)
         return out
 
+    def sibling_act(path: Path, date: str) -> tuple[str, str | None] | None:
+        """The other act the previous sibling point names on ``date``: "1. чл. 79, ал. 1,
+        т. 3 и 4, … и чл. 182, ал. 1, т. 1 от ЗОП …; 2. чл. 79, ал. 1, т. 7 и 8 …"
+        (ППЗОП чл. 65, ал. 1): a list the act name closed in the point before."""
+        if not path or path[-1].t not in ("item", "letter") or path[-1].n < 2:
+            return None
+        prev = by_slug.get(path_slug((*path[:-1], Segment(t=path[-1].t, n=path[-1].n - 1))))
+        if prev is None:
+            return None
+        v = next(
+            (x for x in prev.versions
+             if x.span.from_ <= date and (x.span.to is None or date < x.span.to)),
+            None,
+        )  # fmt: skip
+        if v is None or not v.text:
+            return None
+        found = extract_refs(v.text, act=c.slug, src=tuple(prev.path), registry=registry)
+        named = [(m.act, m.act_text) for m in found if m.path and m.act != c.slug]
+        return named[-1] if named else None
+
     for slug, recs in c.history.versions.items():
         if slug in spent:
             continue
@@ -1224,6 +1244,7 @@ def build_references(
                 registry=registry,
                 exists=exists,
                 bases=lead_bases(rec.node.path, rec.start),
+                sibling=sibling_act(rec.node.path, rec.start),
                 names_crimes=names_crimes,
             ):
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
@@ -1389,6 +1410,52 @@ def _version_at(u: Unit | None, date: str) -> Version | None:
     return None
 
 
+def _by_act(v: Version | None) -> str | None:
+    return v.cause.by.act if v is not None and v.cause.by is not None else None
+
+
+def _kept_on_purpose(
+    kind: str,
+    r: Reference,
+    *,
+    broken: str | None,
+    as_of: str,
+    tgt_unit: Unit | None,
+    tgt_v: Version | None,
+    src_unit: Unit | None,
+    units: list[Unit],
+) -> bool:
+    """The legislator saw the citation when it broke it, so it is not a defect.
+
+    - Repealed: the act that repeals the cited unit amends the citing unit, effective the
+      same day ("§ 29. … с изключение на: 1. член 39 …": ДВ бр. 86/2018 repeals чл. 39 in
+      § 22 and, in § 127, strikes words of § 29, т. 1 and repeals its т. 2 and 3, ЗОП).
+    - Misdirected: the cited unit, voided or repealed, was re-created under its number by
+      an act that also amends the citing article (КС Решение № 11/2024 voids ГПК чл. 78а;
+      ДВ бр. 55/2025 creates a new чл. 78а on the same costs in § 3 and amends чл. 329,
+      ал. 1 in § 11, so чл. 329, ал. 2 cites the successor)."""
+    if kind == "repealed" and broken and src_unit is not None:
+        by = _by_act(tgt_v)
+        return by is not None and any(
+            v.span.from_ == broken and _by_act(v) == by for v in src_unit.versions
+        )
+    if kind == "misdirected" and tgt_unit is not None:
+        now = _version_at(tgt_unit, as_of)
+        by = _by_act(now)
+        if by is None or now is None or now.cause.type not in ("inserted", "enacted"):
+            return False
+        if not any(v.status in ("voided", "repealed") for v in tgt_unit.versions):
+            return False  # a re-creation of a unit that was gone, not a new unit at its place
+        return any(
+            _by_act(v) == by
+            for u in units
+            if u.path[:1] == r.src.path[:1] and u.slug != r.tgt.slug
+            and not u.slug.startswith(r.tgt.slug + "/")
+            for v in u.versions
+        )  # fmt: skip
+    return False
+
+
 def build_findings(
     c: Consolidated,
     *,
@@ -1428,6 +1495,11 @@ def build_findings(
         tgt_unit = by_slug.get(r.tgt.slug)
         tgt_v = _version_at(tgt_unit, broken) if broken else None
         src_unit = by_slug.get(r.src.slug)
+        if _kept_on_purpose(
+            kind, r, broken=broken, as_of=as_of, tgt_unit=tgt_unit, tgt_v=tgt_v,
+            src_unit=src_unit, units=units,
+        ):  # fmt: skip
+            continue
         facts: list[str | None] = [src_rec.node.consolidation]
         if src_unit is not None:  # every version of the citing text up to asOf
             facts += [

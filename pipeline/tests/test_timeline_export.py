@@ -431,3 +431,51 @@ def test_lead_in_on_the_previous_article_and_sections_amending_other_acts(
     assert ("chl-1a/al-1/b-a", "chl-1/al-3/b-a") in got
     assert ("chl-1a/al-1/b-b", "chl-1/al-3/b-b") in got
     assert not any(s.startswith("pr/") for s, _ in got)
+
+
+def test_a_break_the_legislator_made_knowingly_is_no_finding() -> None:
+    from murtvi.export.build import _kept_on_purpose
+    from murtvi.model import Reference, Unit
+
+    def unit(slug: str, versions: list[tuple[str, str | None, str, str, str | None]]) -> Unit:
+        return Unit.model_validate({
+            "slug": slug, "path": [s.model_dump() for s in parse_slug(slug)], "label": slug,
+            "versions": [{"span": {"from": a, "to": b}, "status": st,
+                          "cause": {"type": ty, **({"by": {"act": by, "path": [],
+                                    "label": by, "slug": ""}} if by else {})}}
+                         for a, b, st, ty, by in versions],
+        })  # fmt: skip
+
+    def ref(src: str, tgt: str) -> Reference:
+        return Reference.model_validate({
+            "id": "r", "kind": "explicit", "quote": "q", "live": {"from": "2016-04-15"},
+            "src": {"act": "zop", "path": [s.model_dump() for s in parse_slug(src)],
+                    "label": src, "slug": src},
+            "tgt": {"act": "zop", "path": [s.model_dump() for s in parse_slug(tgt)],
+                    "label": tgt, "slug": tgt},
+        })  # fmt: skip
+
+    # ЗОП: ДВ бр. 86/2018 repeals чл. 39 (§ 22) and edits § 29, т. 1 (§ 127) the same day
+    zop86 = "zid-zop-2018-86"
+    art = unit("chl-39", [("2016-04-15", "2018-10-18", "live", "enacted", None),
+                          ("2018-10-18", None, "repealed", "repealed", zop86)])  # fmt: skip
+    cit = unit("pzr/par-29/t-1", [("2016-04-15", "2018-10-18", "live", "enacted", None),
+                                  ("2018-10-18", None, "live", "amended", zop86)])  # fmt: skip
+    r = ref("pzr/par-29/t-1", "chl-39")
+    kw = {"broken": "2018-10-18", "as_of": "2026-12-13", "tgt_unit": art,
+          "tgt_v": art.versions[1], "src_unit": cit, "units": [art, cit]}  # fmt: skip
+    assert _kept_on_purpose("repealed", r, **kw)
+    other = unit("pzr/par-29/t-1", [("2016-04-15", None, "live", "enacted", None)])
+    assert not _kept_on_purpose("repealed", r, **{**kw, "src_unit": other, "units": [art, other]})
+    # ГПК: КС voids чл. 78а; ДВ бр. 55/2025 re-creates it (§ 3) and amends чл. 329, ал. 1
+    med, gpk55 = "zid-zmed-2023-11", "zid-gpk-2025-55"
+    a78 = unit("chl-78a", [("2024-07-01", "2024-07-09", "live", "inserted", med),
+                           ("2024-07-09", "2025-07-12", "voided", "ks-voided", None),
+                           ("2025-07-12", None, "live", "inserted", gpk55)])  # fmt: skip
+    al1 = unit("chl-329/al-1", [("2025-07-12", None, "live", "amended", gpk55)])
+    al2 = unit("chl-329/al-2", [("2024-07-01", None, "live", "amended", "zid-zmed-2023-11")])
+    r = ref("chl-329/al-2", "chl-78a")
+    kw = {"broken": "2024-07-09", "as_of": "2026-12-13", "tgt_unit": a78, "tgt_v": None,
+          "src_unit": al2, "units": [a78, al1, al2]}  # fmt: skip
+    assert _kept_on_purpose("misdirected", r, **kw)
+    assert not _kept_on_purpose("misdirected", r, **{**kw, "units": [a78, al2]})

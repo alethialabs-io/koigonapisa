@@ -281,3 +281,42 @@ def test_units_of_another_act_named_in_the_sentence(registry):
             "установения от него ред, като срокът на мерките по чл. 1, ал. 1, буква „б“ се "
             "намалява.")  # fmt: skip
     assert got(text, "chl-423") == [(UNRESOLVED, "chl-1/al-1/b-b")]
+
+
+def test_points_continue_the_act_of_the_previous_point(registry):
+    # ППЗОП чл. 65, ал. 1: "1. чл. 79, ал. 1, т. 3 и 4, … и чл. 182, ал. 1, т. 1 от ЗОП …;
+    # 2. чл. 79, ал. 1, т. 7 и 8 и чл. 164, ал. 1, т. 9 и 10."
+    text = "чл. 79, ал. 1, т. 7 и 8 и чл. 164, ал. 1, т. 9 и 10."
+    src = parse_slug("chl-65/al-1/t-2")
+    refs = extract_refs(text, act="ppzop", src=src, registry=registry, exists=lambda p: False,
+                        sibling=("zop", None))  # fmt: skip
+    assert {r.act for r in refs} == {"zop"}
+    # a unit this act has stays its own
+    refs = extract_refs(text, act="ppzop", src=src, registry=registry, exists=lambda p: True,
+                        sibling=("zop", None))  # fmt: skip
+    assert {r.act for r in refs} == {"ppzop"}
+
+
+def test_points_under_the_alineya_the_sentence_named(registry):
+    # ЗСВ чл. 175б, ал. 2, т. 2: "… промяна в имуществото по ал. 1, …, като по т. 3 – 6 се
+    # посочват наличностите" — ал. 2 has т. 1 – 4, ал. 1 has т. 1 – 13
+    units = {f"chl-175b/al-2/t-{n}" for n in range(1, 5)} | {
+        f"chl-175b/al-1/t-{n}" for n in range(1, 14)
+    } | {"chl-175b/al-1", "chl-175b/al-2"}  # fmt: skip
+    text = "промяна в имуществото по ал. 1, настъпила през годината, като по т. 3 – 6 се посочват"
+    refs = extract_refs(text, act="zsv", src=parse_slug("chl-175b/al-2/t-2"), registry=registry,
+                        exists=lambda p: path_slug(p) in units)  # fmt: skip
+    assert [path_slug(r.path) for r in refs] == [
+        "chl-175b/al-1", *(f"chl-175b/al-1/t-{n}" for n in range(3, 7))]  # fmt: skip
+
+
+def test_the_old_order_in_a_transitional_provision(registry):
+    # ГПК ПЗР § 2, ал. 5: "… над размера по чл. 218а, ал. 1, буква „а“, подадени до
+    # влизането в сила на този кодекс, се разглеждат … по досегашния ред …"
+    text = ("Касационните жалби с цена на иска над размера по чл. 218а, ал. 1, буква „а“, "
+            "подадени до влизането в сила на този кодекс, се разглеждат по досегашния "
+            "ред.")  # fmt: skip
+    refs = extract_refs(text, act="gpk", src=parse_slug("pzr/par-2/al-5"), registry=registry,
+                        exists=lambda p: False)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in refs if r.path] == [
+        (UNRESOLVED, "chl-218a/al-1/b-a")]  # fmt: skip

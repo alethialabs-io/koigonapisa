@@ -175,6 +175,8 @@ def _act_tail(
 
 
 _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
+#: "по досегашния ред": a transitional provision on the order before this act
+_OLD_ORDER_RE = re.compile(r"\bпо\s+досегашния\s+ред\b", re.IGNORECASE)
 #: "делата за престъпления от общ характер по чл. 201 – 205, чл. 212, ал. 1 – 4, чл.
 #: 212а, 226, …" (НПК чл. 35, ал. 3): crimes are defined only in the Наказателния кодекс,
 #: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
@@ -270,6 +272,7 @@ def extract_refs(
     exists: Callable[[Path], bool] | None = None,
     bases: tuple[Path, ...] = (),
     names_crimes: Callable[[Path], bool] | None = None,
+    sibling: tuple[str, str | None] | None = None,
 ) -> list[RefMatch]:
     """All references in one unit's normalized text, in order of appearance.
 
@@ -282,6 +285,9 @@ def extract_refs(
     ("престъпление по чл. 114а – 114с, …"): a crime cited by a paragraph of such a unit
     is cited through this act, not as a crime of the Наказателния кодекс.
 
+    ``sibling`` (optional) is the other act the previous sibling point names: a citation
+    naming no act whose units this act never had is that act's.
+
     ``exists`` (optional) tells whether a unit of this act ever existed. It settles
     elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
     the bare "т. 3" continues "ал. 1" rather than the citing unit, when only that
@@ -289,6 +295,7 @@ def extract_refs(
     """
     out: list[RefMatch] = []
     prev_same: Path | None = None
+    prev_same_at = 0
     last_other: tuple[str, str | None] | None = None
     #: the article last cited from another act, with that act
     last_other_art: tuple[Segment, str, str | None] | None = None
@@ -394,7 +401,17 @@ def extract_refs(
         if (
             tail is None
             and exists is not None
-            and _REPEAL_CTX_RE.search(text[_sentence_start(text, k.start()) : k.start()])
+            and (
+                _REPEAL_CTX_RE.search(text[_sentence_start(text, k.start()) : k.start()])
+                # "… с цена на иска над размера по чл. 218а, ал. 1, буква „а“, подадени до
+                # влизането в сила на този кодекс, се разглеждат … по досегашния ред" (ГПК,
+                # ПЗР § 2, ал. 5): the order of the act this one replaced
+                or (
+                    bool(src)
+                    and src[0].zone in ("pzr", "pr")
+                    and _OLD_ORDER_RE.search(text, _sentence_start(text, k.start()))
+                )
+            )
             and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
         ):
             # "параграф 3 относно отмяната на глава тридесет и втора „а“ … с чл. 307а -
@@ -441,6 +458,17 @@ def extract_refs(
             # 423): a unit this act never had, of the act the sentence named before
             target_act, act_text = UNRESOLVED, mn.group("name")
             tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and sibling is not None
+            and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+        ):
+            # "1. … чл. 182, ал. 1, т. 1 от ЗОП …; 2. чл. 79, ал. 1, т. 7 и 8 …" (ППЗОП чл.
+            # 65, ал. 1): units this act never had, after a point whose citations named
+            # another act, are that act's
+            target_act, act_text = sibling
+            tail = (target_act, act_text, end, False)
         if target_act != act:
             last_other = (target_act, act_text)
             if cm.targets[0].start and cm.targets[0].start[0].t == "art":
@@ -464,8 +492,33 @@ def extract_refs(
             rel = _relative_bases(mr, src, exists)
             if rel:
                 end = mr.end()
+        # "промяна в имуществото по ал. 1 …, като по т. 3 – 6 се посочват наличностите" (ЗСВ
+        # чл. 175б, ал. 2, т. 2): points the citing алинея lacks, after "ал. N" of the same
+        # article earlier in the sentence, are that алинея's — all of them, as one citation
+        under: Path | None = None
+        expanded = [p for t in cm.targets for p in t.expand()]
+        if (
+            same_act
+            and tail is None
+            and exists is not None
+            and prev_same is not None
+            and len(prev_same) == 2
+            and prev_same[1].t == "para"
+            and src
+            and prev_same[0] == src[0]
+            and prev_same_at >= _sentence_start(text, k.start())
+            and all(p[0].t == "item" for p in expanded)
+            and not all(exists(_complete(src, p)) for p in expanded)
+            and all(exists(_complete(prev_same, p)) for p in expanded)
+        ):
+            under = prev_same
         for t in cm.targets:
             for p in t.expand():
+                if under is not None:
+                    out.append(
+                        RefMatch(start, end, text[start:end], kind, act, None, _complete(under, p))
+                    )
+                    continue
                 if rel:
                     for b in rel:
                         out.append(RefMatch(start, end, text[start:end], kind, act, None, (*b, *p)))
@@ -515,7 +568,7 @@ def extract_refs(
                         path = alts.pop()
                 out.append(RefMatch(start, end, text[start:end], kind, target_act, act_text, path))
                 if same_act:
-                    prev_same = path
+                    prev_same, prev_same_at = path, start
         covered.append((start, end))
         pos = end
 

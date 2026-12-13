@@ -83984,8 +83984,7 @@
     {
       "source": "dopk/pzr/par-6/al-1",
       "target": "zdds/chl-6a/al-1/t-1",
-      "status": "defect",
-      "finding": "dopk-pzr-par-6-al-1--r1",
+      "status": "ok",
       "live": {
         "from": "2021-05-01"
       }

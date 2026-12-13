@@ -574,8 +574,8 @@
     },
     "summary": "{links, plural, one {# provision} other {# provisions}}: {ok} in force, {defects} defective, {uncovered} outside the corpus, {unchecked} not checked, {unresolved} unread",
     "role": {
-      "violation": "violated",
-      "basis": "basis for the penalty"
+      "violation": "probably violated",
+      "basis": "probably the basis for the penalty"
     },
     "times": "cited {count} times",
     "later": "On {date} ({when}): {verdict}",

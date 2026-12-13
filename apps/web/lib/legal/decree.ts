@@ -354,7 +354,9 @@ export function extractCitations(t: string, acts: ActName[], unread?: Unread[]):
       }
     }
     consumed = end;
-    const role = roleBefore(t, start);
+    // ЗАНН's procedure (the act, the decree, its delivery) is never the violated rule or the
+    // sanction, whatever words precede it (round np-0, W9).
+    const role = act?.act === "zann" ? undefined : roleBefore(t, start);
     const raw = t.slice(start, end).trim();
     for (const path of chain.paths) {
       if (zone) for (const seg of path) if (seg.t === "sec") seg.zone = zone.zone;

@@ -574,8 +574,8 @@
     },
     "summary": "{links, plural, one {# разпоредба} other {# разпоредби}}: {ok} в сила, {defects} с дефект, {uncovered} извън корпуса, {unchecked} непроверени, {unresolved} неразчетени",
     "role": {
-      "violation": "нарушена",
-      "basis": "основание за наказанието"
+      "violation": "вероятно нарушена",
+      "basis": "вероятно основание за наказанието"
     },
     "times": "цитирана {count} пъти",
     "later": "На {date} ({when}): {verdict}",

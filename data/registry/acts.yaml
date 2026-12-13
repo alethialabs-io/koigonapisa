@@ -73,7 +73,11 @@ acts:
     title: Наказателен кодекс
     short: НК
     forms: [Наказателния кодекс, Наказателният кодекс]
-    promulgated: {year: 1968, number: 26, verified: false}
+    promulgated:
+      year: 1968
+      number: 26
+      verified: true
+      evidence: "ДВ бр. 115/2025, idMat=240236 — history note of the ЗИД на НК"
 
   - slug: npk
     kind: kodeks

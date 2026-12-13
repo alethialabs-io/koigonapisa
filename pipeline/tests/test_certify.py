@@ -124,3 +124,27 @@ def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
     assert proof["theorem"] == "Corpus.Zpp.f_zpp_renum"
     assert set(proof["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
     assert out["findings"][0]["brokenSince"]["date"] == "2023-07-01"
+
+
+def test_a_seeded_act_is_unknown_before_its_seed() -> None:
+    # НК starts from the Ministry of Justice's text in force on 2026-06-20: a citation of
+    # it from 2016 is unchecked before that day, so it breaks no earlier than the seed
+    from murtvi.certify import semantics as sem
+
+    seed, repeal = sem.day("2026-06-20"), sem.day("2026-09-01")
+    unit = ("nk", (("art", 159, 0, 0, None),))
+    rec = sem.Rec(unit, sem.Span(seed, repeal), "live", 1)
+    gone = sem.Rec(unit, sem.Span(repeal, None), "repealed", 1)
+    acts = (sem.ActRec("nk", sem.Span(sem.day("1968-05-01"), None), "inForce"),)
+    corpus = sem.Corpus(acts, (rec, gone), frozenset({"nk"}))
+    live = sem.Span(sem.day("2016-04-15"), None)
+    ref = sem.Ref("r", ("zop", ()), unit, "explicit", sem.checkable(corpus, "nk", live), 1)
+    assert sem.check(corpus, ref, sem.day("2020-01-01")) == "inactive"
+    assert sem.first_break(corpus, ref) == repeal
+    # not seeded: the act's own history is all there, "absent" before the unit is a defect
+    plain = sem.Corpus(acts, (rec, gone))
+    raw = sem.Ref("r", ("zop", ()), unit, "explicit", sem.checkable(plain, "nk", live), 1)
+    assert sem.first_break(plain, raw) == sem.day("2016-04-15")
+    # a citation that ended before the seed checks nothing
+    old = sem.checkable(corpus, "nk", sem.Span(sem.day("2016-04-15"), sem.day("2020-01-01")))
+    assert old.start == old.stop

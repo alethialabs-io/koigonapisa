@@ -72,6 +72,8 @@ class Ref:
 class Corpus:
     acts: tuple[ActRec, ...]
     records: tuple[Rec, ...]
+    #: Acts built from a seed: their records start at the seed's date, not at the act's.
+    seeded: frozenset[str] = frozenset()
 
 
 Verdict = Literal["inactive", "outOfScope", "ok"] | tuple[Literal["defect"], DefectKind]
@@ -96,6 +98,22 @@ def check(c: Corpus, r: Ref, d: int) -> Verdict:
     if r.intended is not None and not any(v.lineage == r.intended for v in now):
         return ("defect", "misdirected")
     return "ok"
+
+
+def checkable(c: Corpus, act: str, live: Span) -> Span:
+    """The part of a reference's span that the corpus can check: from the first day the
+    cited act has any record. An act built from a seed (a consolidated text, НК or ЗАНН)
+    has records only from the seed's date; before it the citation is unknown, not
+    dangling or absent. An empty span (start == stop) checks nothing."""
+    if act not in c.seeded:
+        return live
+    starts = [v.span.start for v in c.records if v.unit[0] == act]
+    if not starts or live.start >= min(starts):
+        return live
+    start = min(starts)
+    if live.stop is not None and live.stop <= start:
+        return Span(live.stop, live.stop)
+    return Span(start, live.stop)
 
 
 def breakpoints(c: Corpus, r: Ref) -> list[int]:

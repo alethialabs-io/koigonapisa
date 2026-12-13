@@ -104,8 +104,11 @@ class Emitted:
 def build_corpus(acts: list[Act]) -> sem.Corpus:
     act_recs: list[sem.ActRec] = []
     recs: list[sem.Rec] = []
+    seeded: set[str] = set()
     for a in acts:
         slug = a.summary.slug
+        if any(v.cause.type == "seed" for u in a.units for v in u.versions[:1]):
+            seeded.add(slug)
         root = [u for u in a.units if not u.path]
         if root:
             for v in root[0].versions:
@@ -131,7 +134,7 @@ def build_corpus(acts: list[Act]) -> sem.Corpus:
                         v.lineage if v.lineage is not None else _fallback_lineage(slug, u.slug),
                     )
                 )
-    return sem.Corpus(tuple(act_recs), tuple(recs))
+    return sem.Corpus(tuple(act_recs), tuple(recs), frozenset(seeded))
 
 
 def _opt(d: str | None) -> int | None:
@@ -268,7 +271,7 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
                 unit_key(r.src.act, r.src.path),
                 unit_key(r.tgt.act, r.tgt.path),
                 r.kind,
-                sem.Span(sem.day(r.live.from_), _opt(r.live.to)),
+                sem.checkable(corpus, r.tgt.act, sem.Span(sem.day(r.live.from_), _opt(r.live.to))),
                 r.intended,
             )
             verdict = sem.check(corpus, sr, sem.day(f.asOf))

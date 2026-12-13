@@ -15184,12 +15184,18 @@
       "id": "gpk/chl-419/al-3",
       "act": "gpk",
       "label": "чл. 419, ал. 3 от ГПК",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "gpk/chl-418/al-2",
       "act": "gpk",
       "label": "чл. 418, ал. 2 от ГПК",
+      "inDegree": 1
+    },
+    {
+      "id": "gpk/chl-418/al-3",
+      "act": "gpk",
+      "label": "чл. 418, ал. 3 от ГПК",
       "inDegree": 1
     },
     {
@@ -22570,13 +22576,13 @@
       "id": "nk/chl-213a/al-3",
       "act": "nk",
       "label": "чл. 213а, ал. 3 от НК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "nk/chl-213a/al-4",
       "act": "nk",
       "label": "чл. 213а, ал. 4 от НК",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "nk/chl-214/al-2/t-1",
@@ -26230,7 +26236,7 @@
       "id": "nk/chl-424/al-1",
       "act": "nk",
       "label": "чл. 424, ал. 1 от НК",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "nk/chl-135/al-5",
@@ -26557,16 +26563,10 @@
       "inDegree": 2
     },
     {
-      "id": "nk/al-4",
+      "id": "nk/chl-162/al-4",
       "act": "nk",
-      "label": "ал. 4 от НК",
-      "inDegree": 2
-    },
-    {
-      "id": "nk/al-3",
-      "act": "nk",
-      "label": "ал. 3 от НК",
-      "inDegree": 2
+      "label": "чл. 162, ал. 4 от НК",
+      "inDegree": 1
     },
     {
       "id": "nk/chl-219",
@@ -32197,10 +32197,10 @@
       "inDegree": 5
     },
     {
-      "id": "nk/al-2",
+      "id": "nk/chl-294/al-2",
       "act": "nk",
-      "label": "ал. 2 от НК",
-      "inDegree": 6
+      "label": "чл. 294, ал. 2 от НК",
+      "inDegree": 5
     },
     {
       "id": "nk/chl-304a",
@@ -40792,30 +40792,6 @@
       "id": "nk/chl-271/al-3",
       "act": "nk",
       "label": "чл. 271, ал. 3 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "zann/dr/par-3",
-      "act": "zann",
-      "label": "§ 3 от ДР на ЗАНН",
-      "inDegree": 0
-    },
-    {
-      "id": "nk/chl-271",
-      "act": "nk",
-      "label": "чл. 271 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/al-1",
-      "act": "nk",
-      "label": "ал. 1 от НК",
-      "inDegree": 1
-    },
-    {
-      "id": "nk/b-b",
-      "act": "nk",
-      "label": "б. „б“ от НК",
       "inDegree": 1
     },
     {
@@ -90381,7 +90357,7 @@
     },
     {
       "source": "gpk/chl-419/al-3",
-      "target": "gpk/chl-419/al-3",
+      "target": "gpk/chl-418/al-3",
       "status": "ok",
       "live": {
         "from": "2019-12-24"
@@ -106766,7 +106742,8 @@
     {
       "source": "npk/chl-24/al-4",
       "target": "npk/chl-25/t-5",
-      "status": "ok",
+      "status": "defect",
+      "finding": "npk-chl-24-al-4--r3",
       "live": {
         "from": "2017-11-05"
       }
@@ -107053,9 +107030,8 @@
     },
     {
       "source": "npk/chl-35/al-2",
-      "target": "nk/al-4",
-      "status": "defect",
-      "finding": "npk-chl-35-al-2--r765",
+      "target": "nk/chl-162/al-4",
+      "status": "ok",
       "live": {
         "from": "2026-04-05"
       }
@@ -107126,18 +107102,16 @@
     },
     {
       "source": "npk/chl-35/al-2",
-      "target": "nk/al-3",
-      "status": "defect",
-      "finding": "npk-chl-35-al-2--r774",
+      "target": "nk/chl-213a/al-3",
+      "status": "ok",
       "live": {
         "from": "2026-04-05"
       }
     },
     {
       "source": "npk/chl-35/al-2",
-      "target": "nk/al-4",
-      "status": "defect",
-      "finding": "npk-chl-35-al-2--r775",
+      "target": "nk/chl-213a/al-4",
+      "status": "ok",
       "live": {
         "from": "2026-04-05"
       }
@@ -115670,9 +115644,8 @@
     },
     {
       "source": "npk/chl-194/al-6",
-      "target": "nk/al-2",
-      "status": "defect",
-      "finding": "npk-chl-194-al-6--r50",
+      "target": "nk/chl-294/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-05"
       }
@@ -115919,9 +115892,8 @@
     },
     {
       "source": "npk/chl-194/al-7",
-      "target": "nk/al-2",
-      "status": "defect",
-      "finding": "npk-chl-194-al-7--r51",
+      "target": "nk/chl-294/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-05"
       }
@@ -117160,9 +117132,8 @@
     },
     {
       "source": "npk/chl-213b/al-1",
-      "target": "nk/al-2",
-      "status": "defect",
-      "finding": "npk-chl-213b-al-1--r49",
+      "target": "nk/chl-294/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-05"
       }
@@ -117897,9 +117868,8 @@
     },
     {
       "source": "npk/chl-243a/al-1",
-      "target": "nk/al-2",
-      "status": "defect",
-      "finding": "npk-chl-243a-al-1--r19",
+      "target": "nk/chl-294/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-05"
       }
@@ -118170,9 +118140,8 @@
     },
     {
       "source": "npk/chl-244a/al-1",
-      "target": "nk/al-2",
-      "status": "defect",
-      "finding": "npk-chl-244a-al-1--r19",
+      "target": "nk/chl-294/al-2",
+      "status": "ok",
       "live": {
         "from": "2026-06-05"
       }
@@ -129816,8 +129785,7 @@
     {
       "source": "zann/chl-83b/al-1/t-5",
       "target": "npk/chl-25/al-1/t-5",
-      "status": "defect",
-      "finding": "zann-chl-83b-al-1-t-5--r6",
+      "status": "ok",
       "live": {
         "from": "2025-10-31"
       }
@@ -130524,59 +130492,6 @@
       "source": "zann/dr/par-2",
       "target": "zann/chl-32",
       "status": "ok",
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "source": "zann/dr/par-3",
-      "target": "nk/chl-271",
-      "status": "defect",
-      "finding": "zann-dr-par-3--r1",
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "source": "zann/dr/par-3",
-      "target": "nk/chl-424/al-1",
-      "status": "ok",
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "source": "zann/dr/par-3",
-      "target": "nk/al-1",
-      "status": "defect",
-      "finding": "zann-dr-par-3--r3",
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "source": "zann/dr/par-3",
-      "target": "nk/al-3",
-      "status": "defect",
-      "finding": "zann-dr-par-3--r4",
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "source": "zann/dr/par-3",
-      "target": "nk/b-b",
-      "status": "defect",
-      "finding": "zann-dr-par-3--r5",
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "source": "zann/dr/par-3",
-      "target": "nk/al-2",
-      "status": "defect",
-      "finding": "zann-dr-par-3--r6",
       "live": {
         "from": "2025-10-31"
       }

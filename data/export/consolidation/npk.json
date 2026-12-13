@@ -12528,12 +12528,12 @@
         "unit": "§ 2, т. 1",
         "targets": [
           {
-            "slug": "chl-25/t-4",
-            "label": "чл. 25, т. 4"
+            "slug": "chl-25/al-1/t-4",
+            "label": "чл. 25, ал. 1, т. 4"
           },
           {
-            "slug": "chl-25/t-5",
-            "label": "чл. 25, т. 5"
+            "slug": "chl-25/al-1/t-5",
+            "label": "чл. 25, ал. 1, т. 5"
           }
         ],
         "payload": [
@@ -12545,12 +12545,10 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-25/t-4",
-        "chl-25/t-5"
+        "chl-25/al-1/t-4",
+        "chl-25/al-1/t-5"
       ],
-      "warnings": [
-        "chl-25/t-4 created, but chl-25/t-3 does not exist"
-      ]
+      "warnings": []
     },
     {
       "source": "zid-npk-2017-63",
@@ -18572,9 +18570,7 @@
       "touched": [
         "chl-25/al-1/t-6"
       ],
-      "warnings": [
-        "chl-25/al-1/t-6 created, but chl-25/al-1/t-5 does not exist"
-      ]
+      "warnings": []
     },
     {
       "source": "zid-nk-2019-7",

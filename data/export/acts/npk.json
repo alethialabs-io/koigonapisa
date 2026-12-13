@@ -19,11 +19,11 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.6,
+      "score": 99.9,
       "references": 1673,
       "findings": {
         "proven": 0,
-        "probable": 9,
+        "probable": 2,
         "signal": 5
       }
     }
@@ -1092,8 +1092,8 @@
         "chl-25/al-1/t-1",
         "chl-25/al-1/t-2",
         "chl-25/al-1/t-3",
-        "chl-25/t-4",
-        "chl-25/t-5",
+        "chl-25/al-1/t-4",
+        "chl-25/al-1/t-5",
         "chl-25/al-2",
         "chl-29/al-1/t-1/b-g",
         "chl-39/al-3",
@@ -9209,6 +9209,194 @@
       ]
     },
     {
+      "slug": "chl-25/al-1/t-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 25,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 25, ал. 1, т. 4",
+      "parent": "chl-25/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2017-08-04",
+            "to": "2017-11-05"
+          },
+          "published": "2017-08-04",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2017,
+              "number": 63,
+              "date": "2017-08-04",
+              "idObj": 7107
+            },
+            "by": {
+              "act": "zid-npk-2017-63",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
+              "slug": "par-2"
+            }
+          },
+          "text": "съдът отправи преюдициално запитване до Съда на Европейския съюз;",
+          "textSha256": "bd0aa5fabd27fa6c08dbb43ad8420f550af4cc11d83cea919f20e837dcef710d",
+          "consolidation": "derived",
+          "lineage": 2394
+        },
+        {
+          "span": {
+            "from": "2017-11-05"
+          },
+          "published": "2017-08-04",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2017,
+              "number": 63,
+              "date": "2017-08-04",
+              "idObj": 7107
+            },
+            "by": {
+              "act": "zid-npk-2017-63",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
+              "slug": "par-2"
+            }
+          },
+          "text": "съдът отправи преюдициално запитване до Съда на Европейския съюз;",
+          "textSha256": "bd0aa5fabd27fa6c08dbb43ad8420f550af4cc11d83cea919f20e837dcef710d",
+          "consolidation": "derived",
+          "lineage": 2394
+        }
+      ]
+    },
+    {
+      "slug": "chl-25/al-1/t-5",
+      "path": [
+        {
+          "t": "art",
+          "n": 25,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 25, ал. 1, т. 5",
+      "parent": "chl-25/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2017-08-04",
+            "to": "2017-11-05"
+          },
+          "published": "2017-08-04",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2017,
+              "number": 63,
+              "date": "2017-08-04",
+              "idObj": 7107
+            },
+            "by": {
+              "act": "zid-npk-2017-63",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
+              "slug": "par-2"
+            }
+          },
+          "text": "за същото деяние, което е престъпление, е приключило административнонаказателно производство.",
+          "textSha256": "962c6fd656dc9935a6ad248859ea645c4d531cd002e3b097206376b0bfe24ce6",
+          "consolidation": "derived",
+          "lineage": 2395
+        },
+        {
+          "span": {
+            "from": "2017-11-05"
+          },
+          "published": "2017-08-04",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2017,
+              "number": 63,
+              "date": "2017-08-04",
+              "idObj": 7107
+            },
+            "by": {
+              "act": "zid-npk-2017-63",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 2,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
+              "slug": "par-2"
+            }
+          },
+          "text": "за същото деяние, което е престъпление, е приключило административнонаказателно производство.",
+          "textSha256": "962c6fd656dc9935a6ad248859ea645c4d531cd002e3b097206376b0bfe24ce6",
+          "consolidation": "derived",
+          "lineage": 2395
+        }
+      ]
+    },
+    {
       "slug": "chl-25/al-1/t-6",
       "path": [
         {
@@ -9389,182 +9577,6 @@
           "textSha256": "552e3cd694e6e302e90dbdc589d6748d61236cd061778b6dde1ee7e406fe0002",
           "consolidation": "derived",
           "lineage": 2396
-        }
-      ]
-    },
-    {
-      "slug": "chl-25/t-4",
-      "path": [
-        {
-          "t": "art",
-          "n": 25,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 25, т. 4",
-      "parent": "chl-25",
-      "versions": [
-        {
-          "span": {
-            "from": "2017-08-04",
-            "to": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-2"
-            }
-          },
-          "text": "съдът отправи преюдициално запитване до Съда на Европейския съюз;",
-          "textSha256": "bd0aa5fabd27fa6c08dbb43ad8420f550af4cc11d83cea919f20e837dcef710d",
-          "consolidation": "derived",
-          "lineage": 2394
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-2"
-            }
-          },
-          "text": "съдът отправи преюдициално запитване до Съда на Европейския съюз;",
-          "textSha256": "bd0aa5fabd27fa6c08dbb43ad8420f550af4cc11d83cea919f20e837dcef710d",
-          "consolidation": "derived",
-          "lineage": 2394
-        }
-      ]
-    },
-    {
-      "slug": "chl-25/t-5",
-      "path": [
-        {
-          "t": "art",
-          "n": 25,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 25, т. 5",
-      "parent": "chl-25",
-      "versions": [
-        {
-          "span": {
-            "from": "2017-08-04",
-            "to": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-2"
-            }
-          },
-          "text": "за същото деяние, което е престъпление, е приключило административнонаказателно производство.",
-          "textSha256": "962c6fd656dc9935a6ad248859ea645c4d531cd002e3b097206376b0bfe24ce6",
-          "consolidation": "derived",
-          "lineage": 2395
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 2,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-2"
-            }
-          },
-          "text": "за същото деяние, което е престъпление, е приключило административнонаказателно производство.",
-          "textSha256": "962c6fd656dc9935a6ad248859ea645c4d531cd002e3b097206376b0bfe24ce6",
-          "consolidation": "derived",
-          "lineage": 2395
         }
       ]
     },
@@ -247450,8 +247462,7 @@
       "end": 98,
       "live": {
         "from": "2017-11-05"
-      },
-      "intended": 2395
+      }
     },
     {
       "id": "npk-chl-24-al-4-t-2--r1",
@@ -277575,14 +277586,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 162,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 162, ал. 4 от НК",
+        "slug": "chl-162/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 4, чл. 195, ал. 1, т. 9",
@@ -278004,14 +278021,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 213,
+            "s": 1,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 3,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 3 от НК",
-        "slug": "al-3"
+        "label": "чл. 213а, ал. 3 от НК",
+        "slug": "chl-213a/al-3"
       },
       "kind": "explicit",
       "quote": "ал. 3 и 4, чл. 214, ал. 2, чл. 219, 220, 224, 225б, 225в, чл. 235, ал. 4",
@@ -278047,14 +278070,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 213,
+            "s": 1,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 213а, ал. 4 от НК",
+        "slug": "chl-213a/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 3 и 4, чл. 214, ал. 2, чл. 219, 220, 224, 225б, 225в, чл. 235, ал. 4",
@@ -282447,14 +282476,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 162,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 162, ал. 4 от НК",
+        "slug": "chl-162/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 4, чл. 195, ал. 1, т. 9",
@@ -282867,14 +282902,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 213,
+            "s": 1,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 3,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 3 от НК",
-        "slug": "al-3"
+        "label": "чл. 213а, ал. 3 от НК",
+        "slug": "chl-213a/al-3"
       },
       "kind": "explicit",
       "quote": "ал. 3 и 4, чл. 214, ал. 2, чл. 219, 220, 224, 225б, 225в, чл. 235, ал. 4",
@@ -282909,14 +282950,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 213,
+            "s": 1,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 213а, ал. 4 от НК",
+        "slug": "chl-213a/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 3 и 4, чл. 214, ал. 2, чл. 219, 220, 224, 225б, 225в, чл. 235, ал. 4",
@@ -321645,14 +321692,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -322989,14 +323042,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -324934,14 +324993,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -326378,14 +326443,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -364579,14 +364650,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 162,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 162, ал. 4 от НК",
+        "slug": "chl-162/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 4, чл. 195, ал. 1, т. 9, чл. 199, ал. 1, т. 5, чл. 208, ал. 5",
@@ -371939,14 +372016,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 162,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 162, ал. 4 от НК",
+        "slug": "chl-162/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 4, чл. 195, ал. 1, т. 9",
@@ -372226,6 +372309,12 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 213,
+            "s": 1,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 3,
             "s": 0,
@@ -372238,8 +372327,8 @@
             "sup": 0
           }
         ],
-        "label": "ал. 3, т. 3 от НК",
-        "slug": "al-3/t-3"
+        "label": "чл. 213а, ал. 3, т. 3 от НК",
+        "slug": "chl-213a/al-3/t-3"
       },
       "kind": "explicit",
       "quote": "ал. 3, т. 3, чл. 214, ал. 2, т. 1 и 2, чл. 235, ал. 4",
@@ -373945,14 +374034,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 162,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 4,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 162, ал. 4 от НК",
+        "slug": "chl-162/al-4"
       },
       "kind": "explicit",
       "quote": "ал. 4, чл. 195, ал. 1, т. 9",
@@ -374232,6 +374327,12 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 213,
+            "s": 1,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 3,
             "s": 0,
@@ -374244,8 +374345,8 @@
             "sup": 0
           }
         ],
-        "label": "ал. 3, т. 3 от НК",
-        "slug": "al-3/t-3"
+        "label": "чл. 213а, ал. 3, т. 3 от НК",
+        "slug": "chl-213a/al-3/t-3"
       },
       "kind": "explicit",
       "quote": "ал. 3, т. 3, чл. 214, ал. 2, т. 1 и 2, чл. 235, ал. 4",
@@ -386056,14 +386157,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -389950,14 +390057,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -391332,14 +391445,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -392769,14 +392888,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -394144,14 +394269,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -405024,14 +405155,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -406350,14 +406487,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -411009,14 +411152,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -412568,14 +412717,20 @@
         "act": "nk",
         "path": [
           {
+            "t": "art",
+            "n": 294,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "para",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
+        "label": "чл. 294, ал. 2 от НК",
+        "slug": "chl-294/al-2"
       },
       "kind": "explicit",
       "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
@@ -419506,31 +419661,18 @@
   ],
   "findings": [
     {
-      "id": "npk-chl-35-al-2--r765",
+      "id": "npk-chl-24-al-4--r3",
       "act": "npk",
-      "reference": "npk-chl-35-al-2--r765",
+      "reference": "npk-chl-24-al-4--r3",
       "src": {
         "act": "npk",
         "path": [
           {
             "t": "art",
-            "n": 35,
+            "n": 24,
             "s": 0,
             "sup": 0
           },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 35, ал. 2 от НПК",
-        "slug": "chl-35/al-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
           {
             "t": "para",
             "n": 4,
@@ -419538,196 +419680,65 @@
             "sup": 0
           }
         ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
+        "label": "чл. 24, ал. 4 от НПК",
+        "slug": "chl-24/al-4"
       },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=242222",
-          "sha256": "9acb31d99d2fba370ef2967388d23ba0618d47d19463de82b9332f2f91a22359",
-          "quote": "ал. 4, чл. 195, ал. 1, т. 9",
-          "fact": "чл. 35, ал. 2 от НПК препраща към ал. 4 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 4 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_35_al_2__r765",
-        "statement": "check corpus r_npk_chl_35_al_2__r765 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_35_al_2__r765 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 35, ал. 2 от НПК → ал. 4 от НК -/\ndef r_npk_chl_35_al_2__r765 : Reference :=\n  ⟨⟨5, [.art 35 0 0, .para 2 0 0]⟩, ⟨4, [.para 4 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_35_al_2__r765 : check corpus r_npk_chl_35_al_2__r765 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_35_al_2__r765_blame : firstBreak corpus r_npk_chl_35_al_2__r765 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 35, ал. 2 от НПК препраща към ал. 4 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 35(2) of НПК cites (4) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-35-al-2--r774",
-      "act": "npk",
-      "reference": "npk-chl-35-al-2--r774",
-      "src": {
+      "tgt": {
         "act": "npk",
         "path": [
           {
             "t": "art",
-            "n": 35,
+            "n": 25,
             "s": 0,
             "sup": 0
           },
           {
-            "t": "para",
-            "n": 2,
+            "t": "item",
+            "n": 5,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "чл. 35, ал. 2 от НПК",
-        "slug": "chl-35/al-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 3 от НК",
-        "slug": "al-3"
+        "label": "чл. 25, т. 5 от НПК",
+        "slug": "chl-25/t-5"
       },
       "kind": "dangling",
       "tier": "probable",
       "asOf": "2026-12-13",
       "brokenSince": {
-        "date": "2026-06-20"
+        "date": "2017-11-05"
       },
       "anchors": [
         {
           "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=242222",
-          "sha256": "9acb31d99d2fba370ef2967388d23ba0618d47d19463de82b9332f2f91a22359",
-          "quote": "ал. 3 и 4, чл. 214, ал. 2, чл. 219, 220, 224, 225б, 225в, чл. 235, ал. 4",
-          "fact": "чл. 35, ал. 2 от НПК препраща към ал. 3 от НК"
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
+          "sha256": "c1e5ce96d57b5757f8c8e708b0481e1730eb6c02ba052bcc054b95d68d495fbb",
+          "quote": "по чл. 25, т. 5",
+          "fact": "чл. 24, ал. 4 от НПК препраща към чл. 25, т. 5 от НПК"
         },
         {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 3 от НК не е създадена нито в обнародвания текст, нито с изменение"
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=973",
+          "sha256": "8433456fc6a6771e50490e63831ee44d86844a1d69e7b7f43abfd9ba3cc73a18",
+          "fact": "чл. 25, т. 5 от НПК не е създадена нито в обнародвания текст, нито с изменение"
         }
       ],
       "proof": {
         "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_35_al_2__r774",
-        "statement": "check corpus r_npk_chl_35_al_2__r774 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_35_al_2__r774 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 35, ал. 2 от НПК → ал. 3 от НК -/\ndef r_npk_chl_35_al_2__r774 : Reference :=\n  ⟨⟨5, [.art 35 0 0, .para 2 0 0]⟩, ⟨4, [.para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_35_al_2__r774 : check corpus r_npk_chl_35_al_2__r774 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_35_al_2__r774_blame : firstBreak corpus r_npk_chl_35_al_2__r774 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
+        "theorem": "Corpus.Npk.f_npk_chl_24_al_4__r3",
+        "statement": "check corpus r_npk_chl_24_al_4__r3 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_24_al_4__r3 = some (ymd 2017 11 5)",
+        "source": "/-- чл. 24, ал. 4 от НПК → чл. 25, т. 5 от НПК -/\ndef r_npk_chl_24_al_4__r3 : Reference :=\n  ⟨⟨5, [.art 24 0 0, .para 4 0 0]⟩, ⟨5, [.art 25 0 0, .item 5 0 0]⟩, .explicit, ⟨(ymd 2017 11 5), none⟩, none⟩\ntheorem f_npk_chl_24_al_4__r3 : check corpus r_npk_chl_24_al_4__r3 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000012800, g5000012800)) (List.mem_flatten.mpr ⟨p_24, List.mem_of_getElem? (i := 24) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_24_al_4__r3_blame : firstBreak corpus r_npk_chl_24_al_4__r3 = some (ymd 2017 11 5) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000012800, g5000012800)) (List.mem_flatten.mpr ⟨p_24, List.mem_of_getElem? (i := 24) rfl, List.mem_of_getElem? (i := 92) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T21:46:56+00:00",
+        "checked": "2026-12-13T22:12:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 35, ал. 2 от НПК препраща към ал. 3 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 35(2) of НПК cites (3) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-35-al-2--r775",
-      "act": "npk",
-      "reference": "npk-chl-35-al-2--r775",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 35,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 35, ал. 2 от НПК",
-        "slug": "chl-35/al-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 4 от НК",
-        "slug": "al-4"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=242222",
-          "sha256": "9acb31d99d2fba370ef2967388d23ba0618d47d19463de82b9332f2f91a22359",
-          "quote": "ал. 3 и 4, чл. 214, ал. 2, чл. 219, 220, 224, 225б, 225в, чл. 235, ал. 4",
-          "fact": "чл. 35, ал. 2 от НПК препраща към ал. 4 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 4 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_35_al_2__r775",
-        "statement": "check corpus r_npk_chl_35_al_2__r775 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_35_al_2__r775 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 35, ал. 2 от НПК → ал. 4 от НК -/\ndef r_npk_chl_35_al_2__r775 : Reference :=\n  ⟨⟨5, [.art 35 0 0, .para 2 0 0]⟩, ⟨4, [.para 4 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_35_al_2__r775 : check corpus r_npk_chl_35_al_2__r775 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_35_al_2__r775_blame : firstBreak corpus r_npk_chl_35_al_2__r775 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 35, ал. 2 от НПК препраща към ал. 4 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 35(2) of НПК cites (4) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 24, ал. 4 от НПК препраща към чл. 25, т. 5 от НПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 24(4) of НПК cites Art. 25, item 5 of НПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -420189,387 +420200,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-13T21:46:56+00:00",
+        "checked": "2026-12-13T22:12:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 239, ал. 6 от НПК препраща към чл. 239, ал. 3 от НПК. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 239, ал. 4 (от 21.11.2020, ДВ, бр. 98 от 2020 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 239(6) of НПК cites Art. 239(3) of НПК. When the reference was enacted, a different text stood there; after renumbering it is now Art. 239(4) of НПК (since 2020-11-21, State Gazette No. 98/2020). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-194-al-6--r50",
-      "act": "npk",
-      "reference": "npk-chl-194-al-6--r50",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 194,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 194, ал. 6 от НПК",
-        "slug": "chl-194/al-6"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",
-          "sha256": "36a460fbaeb5a7778d40945e7600de0f1a7aaa339223e76aa6abfee9c8f8bb76",
-          "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
-          "fact": "чл. 194, ал. 6 от НПК препраща към ал. 2 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 2 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_194_al_6__r50",
-        "statement": "check corpus r_npk_chl_194_al_6__r50 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_194_al_6__r50 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 194, ал. 6 от НПК → ал. 2 от НК -/\ndef r_npk_chl_194_al_6__r50 : Reference :=\n  ⟨⟨5, [.art 194 0 0, .para 6 0 0]⟩, ⟨4, [.para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_194_al_6__r50 : check corpus r_npk_chl_194_al_6__r50 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_194_al_6__r50_blame : firstBreak corpus r_npk_chl_194_al_6__r50 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 194, ал. 6 от НПК препраща към ал. 2 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 194(6) of НПК cites (2) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-194-al-7--r51",
-      "act": "npk",
-      "reference": "npk-chl-194-al-7--r51",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 194,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 194, ал. 7 от НПК",
-        "slug": "chl-194/al-7"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",
-          "sha256": "36a460fbaeb5a7778d40945e7600de0f1a7aaa339223e76aa6abfee9c8f8bb76",
-          "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
-          "fact": "чл. 194, ал. 7 от НПК препраща към ал. 2 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 2 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_194_al_7__r51",
-        "statement": "check corpus r_npk_chl_194_al_7__r51 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_194_al_7__r51 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 194, ал. 7 от НПК → ал. 2 от НК -/\ndef r_npk_chl_194_al_7__r51 : Reference :=\n  ⟨⟨5, [.art 194 0 0, .para 7 0 0]⟩, ⟨4, [.para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_194_al_7__r51 : check corpus r_npk_chl_194_al_7__r51 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_194_al_7__r51_blame : firstBreak corpus r_npk_chl_194_al_7__r51 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 194, ал. 7 от НПК препраща към ал. 2 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 194(7) of НПК cites (2) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-213b-al-1--r49",
-      "act": "npk",
-      "reference": "npk-chl-213b-al-1--r49",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 213,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 213б, ал. 1 от НПК",
-        "slug": "chl-213b/al-1"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",
-          "sha256": "36a460fbaeb5a7778d40945e7600de0f1a7aaa339223e76aa6abfee9c8f8bb76",
-          "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
-          "fact": "чл. 213б, ал. 1 от НПК препраща към ал. 2 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 2 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_213b_al_1__r49",
-        "statement": "check corpus r_npk_chl_213b_al_1__r49 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_213b_al_1__r49 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 213б, ал. 1 от НПК → ал. 2 от НК -/\ndef r_npk_chl_213b_al_1__r49 : Reference :=\n  ⟨⟨5, [.art 213 2 0, .para 1 0 0]⟩, ⟨4, [.para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_213b_al_1__r49 : check corpus r_npk_chl_213b_al_1__r49 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_213b_al_1__r49_blame : firstBreak corpus r_npk_chl_213b_al_1__r49 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 213б, ал. 1 от НПК препраща към ал. 2 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 213б(1) of НПК cites (2) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-243a-al-1--r19",
-      "act": "npk",
-      "reference": "npk-chl-243a-al-1--r19",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 243,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 243а, ал. 1 от НПК",
-        "slug": "chl-243a/al-1"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",
-          "sha256": "36a460fbaeb5a7778d40945e7600de0f1a7aaa339223e76aa6abfee9c8f8bb76",
-          "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
-          "fact": "чл. 243а, ал. 1 от НПК препраща към ал. 2 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 2 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_243a_al_1__r19",
-        "statement": "check corpus r_npk_chl_243a_al_1__r19 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_243a_al_1__r19 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 243а, ал. 1 от НПК → ал. 2 от НК -/\ndef r_npk_chl_243a_al_1__r19 : Reference :=\n  ⟨⟨5, [.art 243 1 0, .para 1 0 0]⟩, ⟨4, [.para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_243a_al_1__r19 : check corpus r_npk_chl_243a_al_1__r19 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_243a_al_1__r19_blame : firstBreak corpus r_npk_chl_243a_al_1__r19 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 243а, ал. 1 от НПК препраща към ал. 2 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 243а(1) of НПК cites (2) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "npk-chl-244a-al-1--r19",
-      "act": "npk",
-      "reference": "npk-chl-244a-al-1--r19",
-      "src": {
-        "act": "npk",
-        "path": [
-          {
-            "t": "art",
-            "n": 244,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 244а, ал. 1 от НПК",
-        "slug": "chl-244a/al-1"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "ал. 2 от НК",
-        "slug": "al-2"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-13",
-      "brokenSince": {
-        "date": "2026-06-20"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",
-          "sha256": "36a460fbaeb5a7778d40945e7600de0f1a7aaa339223e76aa6abfee9c8f8bb76",
-          "quote": "ал. 2, чл. 301, 302, 302а, 304, 304а, 304б, 305, 305а, 307 и чл. 387, ал. 3 от Наказателния кодекс",
-          "fact": "чл. 244а, ал. 1 от НПК препраща към ал. 2 от НК"
-        },
-        {
-          "source": "derived",
-          "url": "https://mjs.bg/home/normdoc/1589654529",
-          "sha256": "ab82432ee255a165fb33996598470488ee1ad266b705e0872f9a0f5ba5a017a9",
-          "fact": "ал. 2 от НК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Npk",
-        "theorem": "Corpus.Npk.f_npk_chl_244a_al_1__r19",
-        "statement": "check corpus r_npk_chl_244a_al_1__r19 (ymd 2026 12 13) = .defect .dangling\nfirstBreak corpus r_npk_chl_244a_al_1__r19 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 244а, ал. 1 от НПК → ал. 2 от НК -/\ndef r_npk_chl_244a_al_1__r19 : Reference :=\n  ⟨⟨5, [.art 244 1 0, .para 1 0 0]⟩, ⟨4, [.para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_244a_al_1__r19 : check corpus r_npk_chl_244a_al_1__r19 (ymd 2026 12 13) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_npk_chl_244a_al_1__r19_blame : firstBreak corpus r_npk_chl_244a_al_1__r19 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000000000, g4000000000)) (List.mem_flatten.mpr ⟨p_18, List.mem_of_getElem? (i := 18) rfl, List.mem_of_getElem? (i := 29) rfl⟩) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-13T21:46:56+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 244а, ал. 1 от НПК препраща към ал. 2 от НК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 244а(1) of НПК cites (2) of НК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     }
   ]

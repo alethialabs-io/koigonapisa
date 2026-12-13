@@ -12,6 +12,6 @@ export function markdownRewrite(pathname: string): string | null {
   const m = /^(?:\/(en|bg))?\/(akt|nahodka)\/(.+)\.md$/.exec(pathname);
   if (!m) return null;
   const rest = m[3]!;
-  if (!/^[a-z0-9][a-z0-9\-/]*$/.test(rest) || rest.includes("//")) return null;
+  if (!/^[a-z0-9][a-z0-9_\-/]*$/.test(rest) || rest.includes("//")) return null;
   return `/md/${m[1] ?? "bg"}/${m[2]}/${rest}`;
 }

@@ -87,7 +87,7 @@ function indexOfLatin(token: string): number {
 export function segmentSlug(seg: Seg): string {
   const prefix = SLUG_PREFIX[seg.t];
   if (seg.t === "letter") return `${prefix}-${latinOf(seg.n)}`;
-  const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? `-${seg.sup}` : "") : "";
+  const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? `-${seg.sup}` : "") : seg.sup ? `_${seg.sup}` : "";
   const base = `${prefix}-${seg.n}${suffix}`;
   return seg.t === "sec" && seg.zone ? `${base}-${seg.zone}` : base;
 }
@@ -96,7 +96,7 @@ export function pathSlug(path: Seg[]): string {
   return path.map(segmentSlug).join("/");
 }
 
-const STEP_RE = /^([a-z]+)-(\d+)([a-z]*)(?:-(\d+))?(?:-([a-z]+))?$/;
+const STEP_RE = /^([a-z]+)-(\d+)([a-z]*)(?:-(\d+)|_(\d+))?(?:-([a-z]+))?$/;
 const LETTER_STEP_RE = /^b-([a-z]+)$/;
 
 /** Parse a slug back into segments. Returns null for anything that is not a valid path slug. */
@@ -122,13 +122,18 @@ export function parsePathSlug(slug: string): Seg[] | null {
       seg.s = s;
     }
     if (m[4]) {
-      // A superscript only ever sits on a letter suffix (чл. 143я¹); `-0` is not canonical.
+      // `-N` is a superscript on a letter suffix (чл. 143я¹); `-0` is not canonical.
       if (!seg.s || Number(m[4]) === 0) return null;
       seg.sup = Number(m[4]);
     }
     if (m[5]) {
-      if (type !== "sec" || !ZONES.includes(m[5] as Zone)) return null;
-      seg.zone = m[5] as Zone;
+      // `_N` is a superscript straight on the number (чл. 166¹), as the pipeline slugs it.
+      if (seg.s || Number(m[5]) === 0) return null;
+      seg.sup = Number(m[5]);
+    }
+    if (m[6]) {
+      if (type !== "sec" || !ZONES.includes(m[6] as Zone)) return null;
+      seg.zone = m[6] as Zone;
     }
     out.push(seg);
   }
@@ -145,7 +150,7 @@ export function superscript(n: number): string {
 /** One segment in Bulgarian citation form: `чл. 12а`, `б. „в“`, `§ 1`. */
 export function segmentLabel(seg: Seg): string {
   if (seg.t === "letter") return `б. „${letterOf(seg.n)}“`;
-  const suffix = seg.s ? letterOf(seg.s) + (seg.sup ? superscript(seg.sup) : "") : "";
+  const suffix = (seg.s ? letterOf(seg.s) : "") + (seg.sup ? superscript(seg.sup) : "");
   return `${LABEL_PREFIX[seg.t]} ${seg.n}${suffix}`;
 }
 

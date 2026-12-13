@@ -306,7 +306,7 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [] }: { re
     );
   }
   const r = result;
-  const source = r.dateSource === "given" ? t("dateGiven") : r.dateSource === "found" ? t("dateFound") : t("dateToday");
+  const source = r.dateSource === "given" ? t("dateGiven") : r.dateSource === "found" ? t("dateFound") : r.dateSource === "guessed" ? t("dateGuessed") : t("dateToday");
   const lean = r.links.map((l) => (l.result.type === "verdict" ? l.result.kernel?.lean : undefined)).find(Boolean);
   return (
     <article className="mc-panel p-5 print:border-0 print:p-0" aria-labelledby="decree-result-h">

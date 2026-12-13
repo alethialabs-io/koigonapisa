@@ -117,7 +117,7 @@ export function openApi(siteUrl: string, demo: boolean) {
                     properties: {
                       type: { enum: ["empty", "bad-date", "no-citations", "decree"] },
                       date: { type: "string", format: "date" },
-                      dateSource: { enum: ["given", "found", "today"] },
+                      dateSource: { enum: ["given", "found", "guessed", "today"] },
                       links: { type: "array", items: { type: "object", properties: { citation: { type: "object" }, count: { type: "integer" }, result: { type: "object" }, later: { type: "array" } } } },
                     },
                   },

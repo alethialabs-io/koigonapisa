@@ -73,7 +73,8 @@ export interface DecreeCheck {
   type: "decree";
   /** The day every link is checked on. */
   date: string;
-  dateSource: "given" | "found" | "today";
+  /** "guessed": no date was marked as the violation's; the earliest one before the decree was taken (round np-0, D5). */
+  dateSource: "given" | "found" | "guessed" | "today";
   decreeDate?: string;
   dates: FoundDate[];
   links: DecreeLink[];
@@ -372,6 +373,8 @@ const VIOLATION_CTX = /(?:извърш|наруш|на\s+дата|управля
 // Not `\bнп\b`: in JavaScript `\b` is ASCII-only, even with `u`, and never matches „НП“.
 const DECREE_CTX = /(?:постановление|(?<![\p{L}\d])нп(?![\p{L}\d]))[^.]{0,40}$/iu;
 const RECORD_CTX = /(?:АУАН|акт\s+(?:за|№)|съставен|връчен|получен)[^.]{0,60}$/iu;
+// „На 10.01.2021 г. е нарушил …“, „… г. управлявал …“: the event follows the date.
+const VIOLATION_AFTER = /^\s*(?:г\.?)?\s*,?[^.]{0,30}?(?:е\s+)?(?:нарушил|извършил|управлявал|допуснал)[аио]?(?![\p{L}])/iu;
 const TIME_AFTER = /^\s*(?:г\.?)?\s*,?\s*(?:в|около|от)\s*\d{1,2}\s*[:.,]\s*\d{2}/u;
 // The date of an act (an ordinance, an order) rather than of an event: „Наредба № Н-18/13.12.2006“.
 const ACT_DATE_CTX = /(?:наредба|заповед|решение|закон|регламент|тарифа)[^.,;]{0,30}(?:\/|от)\s*$/iu;
@@ -411,7 +414,7 @@ export function findDates(t: string): FoundDate[] {
           ? "violation"
           : RECORD_AFTER.test(longAfter)
             ? "other"
-            : TIME_AFTER.test(after) || VIOLATION_CTX.test(before)
+            : TIME_AFTER.test(after) || VIOLATION_CTX.test(before) || VIOLATION_AFTER.test(after)
               ? "violation"
               : "other";
     const context = t.slice(Math.max(0, h.at - 50), Math.min(t.length, h.at + h.len + 25)).trim();
@@ -574,7 +577,8 @@ export function checkReading(ds: CheckDataset, reading: DecreeReading, date: str
   if (given && !isIsoDate(given)) return { type: "bad-date", date: given };
   const found = violationDate(dates);
   const d = given || found || today;
-  const dateSource = given ? "given" : found ? "found" : "today";
+  const marked = dates.some((x) => x.kind === "violation" && (!dates.find((y) => y.kind === "decree") || x.iso <= dates.find((y) => y.kind === "decree")!.iso));
+  const dateSource = given ? "given" : found ? (marked ? "found" : "guessed") : "today";
   const decreeDate = dates.find((x) => x.kind === "decree")?.iso;
 
   if (citations.length === 0) return { type: "no-citations", dates, unread };

@@ -535,6 +535,7 @@
     "demo": "Demo data: the acts are fictional."
   },
   "decree": {
+    "dateGuessed": "a guess: no date in the text is marked as the violation's, so we took the earliest one before the decree; check it, and set it if needed",
     "versionSpan": "Version applied: in force from {from} to {to}",
     "versionFrom": "Version applied: in force from {from}",
     "versionPartial": "Note: we rebuilt this version only in part (at least one amendment was not applied); check the text against the ДВ.",

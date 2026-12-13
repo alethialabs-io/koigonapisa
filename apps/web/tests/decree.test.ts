@@ -81,6 +81,12 @@ describe("checkDecree on the demo dataset", () => {
   const asOf = ds.index.asOf;
   const decree = (s: string, date?: string) => checkDecree(ds, s, date, asOf) as DecreeCheck;
 
+  it("says when the violation date is only a guess (round np-0, D5)", () => {
+    const r = decree("Постановление № 1 от 01.02.2023. Дата 10.01.2021. Чл. 7 от ЗПП.");
+    expect(r.date).toBe("2021-01-10");
+    expect(r.dateSource).toBe("guessed");
+  });
+
   it("checks each link on the violation date, not today", () => {
     const r = decree("Постановление № 1 от 01.02.2023. На 10.01.2021 г. е нарушил чл. 7 от ЗПП.");
     expect(r.type).toBe("decree");

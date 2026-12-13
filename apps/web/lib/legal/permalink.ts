@@ -29,7 +29,7 @@ const unb64url = (s: string) =>
 export function decreeFragment(r: DecreeCheck): string {
   const p: Packed = {
     v: 1,
-    ...(r.dateSource !== "found" ? { d: r.date } : {}),
+    ...(r.dateSource !== "found" && r.dateSource !== "guessed" ? { d: r.date } : {}),
     t: r.dates.map((x) => (x.strong ? [x.iso, x.kind, 1] : [x.iso, x.kind])),
     c: r.links.map(({ citation: c, count }) => ({
       p: c.path,

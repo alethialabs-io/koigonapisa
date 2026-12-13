@@ -8,6 +8,8 @@ import { CopyButton } from "@/components/copy-button";
 import { Container } from "@/components/marks";
 import { REPO_URL } from "@/lib/format";
 
+/** Screenshots of the live site, taken by .github/workflows/screenshots.yml (#72). */
+const SHOTS = ["home", "act", "ranking", "reader", "labyrinth", "decree-check"] as const;
 const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -63,6 +65,20 @@ export default async function About({ params }: { params: Promise<{ locale: stri
           <li>
             <a className="mc-link" href={`/${locale}/akt/gpk/opengraph-image`}>{t("pressCardAct")}</a>
           </li>
+        </ul>
+        <h3 className="mt-6 text-[14px] font-medium">{t("pressShots")}</h3>
+        <ul className="mt-2 grid grid-cols-1 gap-y-1 text-[14px] sm:grid-cols-2">
+          {SHOTS.map((name) => (
+            <li key={name}>
+              {t(`shot.${name}`)}:{" "}
+              {(["desktop", "phone"] as const).map((size, i) => (
+                <span key={size}>
+                  {i ? " · " : ""}
+                  <a className="mc-link" href={`/press/koigonapisa-${name}-${size}.png`} download>{t(`shotSize.${size}`)}</a>
+                </span>
+              ))}
+            </li>
+          ))}
         </ul>
         <h3 className="mt-6 text-[14px] font-medium">{t("pressOneLiner")}</h3>
         {(["oneLinerBg", "oneLinerEn"] as const).map((k) => (

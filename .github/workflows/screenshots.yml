@@ -29,7 +29,7 @@ jobs:
           const pages = [
             ["home", "/"],
             ["act", "/akt/zsv"],
-            ["finding", "/aktove"],
+            ["ranking", "/aktove"],
             ["reader", "/akt/gpk/tekst"],
             ["labyrinth", "/labirint"],
             ["decree-check", "/proveri/np"],

@@ -439,6 +439,20 @@ export function violationDate(dates: FoundDate[]): string | undefined {
  * title („Закона за защита на потребителите (ЗЗП)“ = „ЗЗП“); otherwise case, quotes, the article,
  * „и за“/„и“ and spacing around „/“ do not matter.
  */
+/**
+ * Sentence and proposition qualifiers the decree wrote („изр. 2“, „пр. 2“, „предл. 1“): not units,
+ * so not checked, but kept in the label so the report says what the decree cited (round np-0, D7).
+ */
+export function qualifiersOf(raw: string): string[] {
+  const out: string[] = [];
+  for (const m of raw.matchAll(/(?<![\p{L}])(изр|пр|предл)\.?\s*(\d+)/giu)) {
+    const kind = m[1]!.toLowerCase() === "изр" ? "изр." : "пр.";
+    const q = `${kind} ${m[2]}`;
+    if (!out.includes(q)) out.push(q);
+  }
+  return out;
+}
+
 export function actKey(actText: string, aliases: Map<string, string> = new Map()): string {
   const acr = actText.match(/\(([А-ЯЁ][А-ЯЁа-яё]{1,9})\)\s*$/u)?.[1];
   if (acr) return acr.toLowerCase();

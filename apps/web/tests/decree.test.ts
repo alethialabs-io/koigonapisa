@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { pathLabel } from "@/lib/legal/path";
-import { checkDecree, checkReading, extractCitations, findDates, normaliseDecree, parseReading, readDecree, strippedReading, violationDate, type DecreeCheck, type DecreeReading } from "@/lib/legal/decree";
+import { qualifiersOf, checkDecree, checkReading, extractCitations, findDates, normaliseDecree, parseReading, readDecree, strippedReading, violationDate, type DecreeCheck, type DecreeReading } from "@/lib/legal/decree";
 import { demoDataset } from "./helpers";
 
 const ds = demoDataset();
@@ -74,6 +74,15 @@ describe("findDates", () => {
   });
   it("falls back to the earliest date before the decree", () => {
     expect(violationDate(findDates("постановление № 1 от 10.05.2023. Дата 03.03.2023, 01.04.2023"))).toBe("2023-03-03");
+  });
+});
+
+describe("qualifiersOf", () => {
+  it("keeps sentence and proposition qualifiers, once each", () => {
+    expect(qualifiersOf("чл.185, ал.2 изр.2 във вр. с ал.1")).toEqual(["изр. 2"]);
+    expect(qualifiersOf("чл. 27 пар 2 изр 1 пр.2 от РЕГЛАМЕНТ")).toEqual(["изр. 1", "пр. 2"]);
+    expect(qualifiersOf("чл. 6, т. 1, предл. 2")).toEqual(["пр. 2"]);
+    expect(qualifiersOf("чл. 140, ал. 1 от ЗДвП")).toEqual([]);
   });
 });
 

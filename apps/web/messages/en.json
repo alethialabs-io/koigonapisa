@@ -535,6 +535,7 @@
     "demo": "Demo data: the acts are fictional."
   },
   "decree": {
+    "qualifierNote": "Sentences and propositions are not separate provisions in our data: we checked the whole provision, not the sentence itself.",
     "dateGuessed": "a guess: no date in the text is marked as the violation's, so we took the earliest one before the decree; check it, and set it if needed",
     "versionSpan": "Version applied: in force from {from} to {to}",
     "versionFrom": "Version applied: in force from {from}",

@@ -9,7 +9,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatDv, localePath, SITE_URL } from "@/lib/format";
 import type { CheckResult, CheckVerdict } from "@/lib/legal/check";
-import { readDecree, strippedReading, type DecreeCheck, type DecreeLink, type DecreeReading, type DecreeResult } from "@/lib/legal/decree";
+import { qualifiersOf, readDecree, strippedReading, type DecreeCheck, type DecreeLink, type DecreeReading, type DecreeResult } from "@/lib/legal/decree";
 import { decreeFragment, readDecreeFragment } from "@/lib/legal/permalink";
 import type { ActName } from "@/lib/legal/citation";
 import { pathLabel } from "@/lib/legal/path";
@@ -158,7 +158,8 @@ function verdictWord(t: ReturnType<typeof useTranslations>, v: CheckVerdict) {
 
 function linkLabel(l: DecreeLink): string {
   const r = l.result;
-  if (r.type === "verdict") return r.label;
+  const q = qualifiersOf(l.citation.raw);
+  if (r.type === "verdict") return q.length ? `${r.label} (${q.join(", ")})` : r.label;
   const act = l.citation.actText ? ` от ${l.citation.actText}` : "";
   return `${pathLabel(l.citation.path)}${act}`;
 }
@@ -251,11 +252,12 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
     <li className="py-4" data-verdict={r.verdict}>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <StateMark state={ok ? "ok" : r.finding && r.tier !== "signal" ? "defect" : "signal"} label="" />
-        <Link href={r.href} className="mc-link font-medium">{r.label}</Link>
+        <Link href={r.href} className="mc-link font-medium">{linkLabel(link)}</Link>
         {meta}
       </div>
       <p className="mt-1 text-[14px]">{verdictWord(tc, r.verdict)}</p>
       {r.version ? <p className="mt-0.5 text-[12.5px] text-text-secondary">{versionLine(r.version, t, lang)}</p> : null}
+      {qualifiersOf(link.citation.raw).length ? <p className="mt-0.5 text-[12.5px] text-text-tertiary">{t("qualifierNote")}</p> : null}
       <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-text-secondary">
         {r.finding ? <TierMark tier={r.tier} label={tt(r.tier)} /> : null}
         {r.kernel?.agrees ? (

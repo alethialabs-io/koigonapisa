@@ -35,7 +35,9 @@ export type Parsed = { ok: true; plan: Plan; cents: number } | { ok: false; erro
 export function parseCheckout(input: unknown): Parsed {
   const o = (input ?? {}) as Record<string, unknown>;
   const plan = o.plan;
-  if (plan === "supporter" || plan === "sponsor" || plan === "principal") return { ok: true, plan, cents: TIERS[plan].eur * 100 };
+  // Organisation tiers are services (logo, priority, reports): sold by contract and a ЗДДС
+  // invoice, not through Checkout (#104). Checkout takes only voluntary support.
+  if (plan === "supporter" || plan === "sponsor" || plan === "principal") return { ok: false, error: "plan" };
   if (plan !== "once" && plan !== "monthly") return { ok: false, error: "plan" };
   const raw = typeof o.amount === "string" ? Number(o.amount.replace(",", ".")) : o.amount;
   if (typeof raw !== "number" || !Number.isFinite(raw)) return { ok: false, error: "amount" };
@@ -67,7 +69,8 @@ export function checkoutParams(p: { plan: Plan; cents: number }, site: string): 
   f.set("line_items[0][price_data][currency]", "eur");
   f.set("line_items[0][price_data][unit_amount]", String(p.cents));
   f.set("line_items[0][price_data][product_data][name]", PRODUCT[p.plan]);
-  f.set("line_items[0][price_data][product_data][description]", "Доброволна подкрепа за koigonapisa.bg, проект с отворен код на Alethia Labs.");
+  // A gift: nothing is supplied in return, so it is not a supply under ЗДДС чл. 2 (#104).
+  f.set("line_items[0][price_data][product_data][description]", "Доброволна подкрепа без насрещна услуга за koigonapisa.bg, проект с отворен код на Alethia Labs.");
   if (every) f.set("line_items[0][price_data][recurring][interval]", every);
   f.set("metadata[project]", "koigonapisa");
   f.set("metadata[plan]", p.plan);
@@ -75,10 +78,9 @@ export function checkoutParams(p: { plan: Plan; cents: number }, site: string): 
     f.set("subscription_data[metadata][project]", "koigonapisa");
     f.set("subscription_data[metadata][plan]", p.plan);
   } else {
-    f.set("invoice_creation[enabled]", "true");
+    // A receipt, not an invoice: a gift is not invoiced (#104).
     f.set("submit_type", "pay");
   }
-  if (p.plan === "supporter" || p.plan === "sponsor" || p.plan === "principal") f.set("tax_id_collection[enabled]", "true");
   // The name to thank, and the consent to show it. Both optional; default is not shown.
   f.set("custom_fields[0][key]", "public_name");
   f.set("custom_fields[0][type]", "text");

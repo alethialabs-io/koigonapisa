@@ -4,7 +4,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
-import { SupportForm, TierButton } from "@/components/support-form";
+import { SupportForm } from "@/components/support-form";
 import { loadSupporters, stripeReady, TIERS } from "@/lib/support";
 
 /** Rendered per request so "payments open" follows the key; Stripe reads are still cached hourly. */
@@ -98,7 +98,13 @@ export default async function Support({ params }: { params: Promise<{ locale: st
                 ))}
               </ul>
               <div className="mt-6">
-                <TierButton plan={k} open={open} label={t("tierPay")} busyLabel={t("busy")} errorLabel={t("errorStripe")} />
+                <a
+                  href={`https://github.com/alethialabs-io/koigonapisa/issues/new?title=${encodeURIComponent(`Организация: ${t(`${k}Name`)}`)}`}
+                  className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted"
+                  rel="noopener"
+                >
+                  {t("tierPay")}
+                </a>
               </div>
             </article>
           ))}

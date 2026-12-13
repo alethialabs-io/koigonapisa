@@ -116,26 +116,3 @@ export function SupportForm({ labels, open }: { labels: SupportLabels; open: boo
     </form>
   );
 }
-
-/** One organisation tier's button. */
-export function TierButton({ plan, label, busyLabel, errorLabel, open }: { plan: Plan; label: string; busyLabel: string; errorLabel: string; open: boolean }) {
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  return (
-    <div>
-      <button
-        type="button"
-        disabled={busy || !open}
-        onClick={async () => {
-          setBusy(true);
-          setFailed((await startCheckout(plan)) !== null);
-          setBusy(false);
-        }}
-        className="vx-clamp inline-flex h-10 items-center border border-[var(--ink)] px-4 text-[13px] font-medium hover:bg-surface-muted disabled:opacity-50"
-      >
-        {busy ? busyLabel : label}
-      </button>
-      {failed ? <p role="alert" className="mt-2 text-[12px]">{errorLabel}</p> : null}
-    </div>
-  );
-}

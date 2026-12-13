@@ -39,7 +39,11 @@ acts:
     title: Закон за нормативните актове
     short: ЗНА
     forms: [Закона за нормативните актове]
-    promulgated: {year: 1973, number: 27, verified: false}
+    promulgated:
+      year: 1973
+      number: 27
+      verified: true
+      evidence: "ДВ бр. 30/2026, idMat=242221 — history note in § 6 of the ЗПНИ"
 
   - slug: zzd
     kind: zakon

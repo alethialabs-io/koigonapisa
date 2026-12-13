@@ -132,7 +132,7 @@ def test_a_seeded_act_is_unknown_before_its_seed() -> None:
     from murtvi.certify import semantics as sem
 
     seed, repeal = sem.day("2026-06-20"), sem.day("2026-09-01")
-    unit = ("nk", (("art", 159, 0, 0, None),))
+    unit = ("nk", (("art", 159, 0, 0, ""),))
     rec = sem.Rec(unit, sem.Span(seed, repeal), "live", 1)
     gone = sem.Rec(unit, sem.Span(repeal, None), "repealed", 1)
     acts = (sem.ActRec("nk", sem.Span(sem.day("1968-05-01"), None), "inForce"),)
@@ -155,8 +155,8 @@ def test_the_repeal_of_a_unit_that_took_the_cited_number_is_a_misdirection() -> 
     # and makes the old ал. 3 and 4 into ал. 4 and 5; бр. 32/2022 § 26 repeals the new ал. 3
     from murtvi.certify import semantics as sem
 
-    al3 = ("zsv", (("art", 164, 0, 0, None), ("para", 3, 0, 0, None)))
-    al4 = ("zsv", (("art", 164, 0, 0, None), ("para", 4, 0, 0, None)))
+    al3 = ("zsv", (("art", 164, 0, 0, ""), ("para", 3, 0, 0, "")))
+    al4 = ("zsv", (("art", 164, 0, 0, ""), ("para", 4, 0, 0, "")))
     y2011, y2022 = sem.day("2011-01-04"), sem.day("2022-07-28")
     recs = (
         sem.Rec(al3, sem.Span(sem.day("2007-08-11"), y2011), "live", 1),

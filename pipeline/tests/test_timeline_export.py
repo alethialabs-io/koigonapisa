@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -466,7 +467,7 @@ def test_a_break_the_legislator_made_knowingly_is_no_finding() -> None:
     cit = unit("pzr/par-29/t-1", [("2016-04-15", "2018-10-18", "live", "enacted", None),
                                   ("2018-10-18", None, "live", "amended", zop86)])  # fmt: skip
     r = ref("pzr/par-29/t-1", "chl-39")
-    kw = {"broken": "2018-10-18", "as_of": "2026-12-13", "tgt_unit": art,
+    kw: dict[str, Any] = {"broken": "2018-10-18", "as_of": "2026-12-13", "tgt_unit": art,
           "tgt_v": art.versions[1], "src_unit": cit, "units": [art, cit]}  # fmt: skip
     assert _kept_on_purpose("repealed", r, **kw)
     other = unit("pzr/par-29/t-1", [("2016-04-15", None, "live", "enacted", None)])

@@ -11,7 +11,7 @@ from murtvi.amend.engine import ActState, Change, Step, apply_group, parse_paylo
 from murtvi.amend.instructions import ops_for_act, split_instructions
 from murtvi.legal.paths import parse_slug, path_slug
 from murtvi.model import Segment
-from murtvi.parse.amending import AmendOp
+from murtvi.parse.amending import AmendOp, OpKind
 from murtvi.parse.structure import parse_structure
 
 TITLE = "Закон за примерните препратки"
@@ -470,7 +470,7 @@ def _one_unit(text: str) -> ActState:
 
 
 def _insert(st_: ActState, raw: str, anchor: str, new: str | None = None) -> Step:
-    kind = "delete-words" if new is None else "insert-words"
+    kind: OpKind = "delete-words" if new is None else "insert-words"
     note = "to end" if new is None else "след"
     return st_.apply(AmendOp(kind, "§ 1", raw, targets=[P("chl-1")], anchor=anchor, new=new,
                              note=note), ch())  # fmt: skip

@@ -812,7 +812,8 @@ def test_unit_voided_by_ks_enacted_anew() -> None:
     st = _state("Чл. 351. (1) Първа.", "(2) Втора.")
     st.nodes["chl-351/al-2"].status = "voided"
     _apply(st, "В чл. 351 ал. 2 се изменя така:", payload=["„(2) Нова втора.“"])
-    assert st.nodes["chl-351/al-2"].status == "live" and _text(st, "chl-351/al-2") == "Нова втора."
+    status: str = st.nodes["chl-351/al-2"].status  # widened: mypy keeps the "voided" set above
+    assert status == "live" and _text(st, "chl-351/al-2") == "Нова втора."
 
 
 def test_ks_voids_a_whole_sentence() -> None:

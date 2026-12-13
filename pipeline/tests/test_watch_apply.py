@@ -24,7 +24,7 @@ recipes:
 """
 
 
-def _report(slug: str, id_mat: int | None, title: str = "Закон за „X“") -> list[dict]:
+def _report(slug: str, id_mat: int | None, title: str = "Закон за „X“") -> list[dict[str, object]]:
     hit = {
         "slug": slug,
         "id_obj": 99,

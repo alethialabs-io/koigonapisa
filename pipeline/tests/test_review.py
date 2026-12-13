@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from murtvi.review import (
@@ -36,11 +38,11 @@ def test_items_for_precision() -> None:
     assert (hi - lo) / 2 <= 0.05 and n < 100
 
 
-def _ref(rid: str, act: str, src: str, live: dict) -> dict:
+def _ref(rid: str, act: str, src: str, live: dict[str, Any]) -> dict[str, Any]:
     return {"id": rid, "kind": "explicit", "tgt": {"act": act}, "src": {"slug": src}, "live": live}
 
 
-def _act(slug: str, kinds: dict[str, int], clean: int) -> dict:
+def _act(slug: str, kinds: dict[str, int], clean: int) -> dict[str, Any]:
     always = {"from": "2000-01-01"}
     findings, refs = [], []
     for kind, k in kinds.items():

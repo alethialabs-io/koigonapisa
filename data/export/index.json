@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T22:16:49Z",
-  "asOf": "2026-12-11",
+  "generatedAt": "2026-12-13T11:11:03Z",
+  "asOf": "2026-12-13",
   "demo": false,
   "acts": [
     {
@@ -252,7 +252,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1163,
+        "references": 1171,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -350,7 +350,7 @@
   ],
   "totals": {
     "acts": 12,
-    "references": 14144,
+    "references": 14152,
     "proven": 0,
     "probable": 41,
     "signal": 44

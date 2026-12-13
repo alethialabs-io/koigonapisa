@@ -151438,7 +151438,7 @@
       },
       "kind": "misdirected",
       "tier": "probable",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-13",
       "brokenSince": {
         "date": "2021-02-23",
         "cause": {
@@ -151483,14 +151483,14 @@
       "proof": {
         "module": "Corpus.Apk",
         "theorem": "Corpus.Apk.f_apk_chl_137_al_5__r5",
-        "statement": "check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 11) = .defect .misdirected\nfirstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23)",
-        "source": "/-- чл. 137, ал. 5 от АПК → чл. 137, ал. 3 от АПК -/\ndef r_apk_chl_137_al_5__r5 : Reference :=\n  ⟨⟨1, [.art 137 0 0, .para 5 0 0]⟩, ⟨1, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2021 2 23), none⟩, some 575⟩\ntheorem f_apk_chl_137_al_5__r5 : check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 11) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_apk_chl_137_al_5__r5_blame : firstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 13) = .defect .misdirected\nfirstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23)",
+        "source": "/-- чл. 137, ал. 5 от АПК → чл. 137, ал. 3 от АПК -/\ndef r_apk_chl_137_al_5__r5 : Reference :=\n  ⟨⟨1, [.art 137 0 0, .para 5 0 0]⟩, ⟨1, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2021 2 23), none⟩, some 575⟩\ntheorem f_apk_chl_137_al_5__r5 : check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 13) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_apk_chl_137_al_5__r5_blame : firstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000070144, g1000070144)) (List.mem_flatten.mpr ⟨p_1, List.mem_of_getElem? (i := 1) rfl, List.mem_of_getElem? (i := 50) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T22:29:50+00:00",
+        "checked": "2026-12-13T11:31:17+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -151537,7 +151537,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-13",
       "brokenSince": {
         "date": "2007-08-11",
         "cause": {
@@ -151582,14 +151582,14 @@
       "proof": {
         "module": "Corpus.Apk",
         "theorem": "Corpus.Apk.f_apk_pzr_par_5__r1",
-        "statement": "check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 11) = .defect .repealed\nfirstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11)",
-        "source": "/-- § 5 от ПЗР на АПК → чл. 260, ал. 1 от АПК -/\ndef r_apk_pzr_par_5__r1 : Reference :=\n  ⟨⟨1, [.sec .pzr 5 0 0]⟩, ⟨1, [.art 260 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2006 7 13), none⟩, some 989⟩\ntheorem f_apk_pzr_par_5__r1 : check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 11) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl (ymd 2026 12 11)).trans (by decide +kernel)\ntheorem f_apk_pzr_par_5__r1_blame : firstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11)",
+        "source": "/-- § 5 от ПЗР на АПК → чл. 260, ал. 1 от АПК -/\ndef r_apk_pzr_par_5__r1 : Reference :=\n  ⟨⟨1, [.sec .pzr 5 0 0]⟩, ⟨1, [.art 260 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2006 7 13), none⟩, some 989⟩\ntheorem f_apk_pzr_par_5__r1 : check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_apk_pzr_par_5__r1_blame : firstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000133120, g1000133120)) (List.mem_flatten.mpr ⟨p_2, List.mem_of_getElem? (i := 2) rfl, List.mem_of_getElem? (i := 90) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-11T22:29:50+00:00",
+        "checked": "2026-12-13T11:31:17+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

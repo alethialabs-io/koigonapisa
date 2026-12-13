@@ -13,6 +13,7 @@
 import type { Act } from "@murtvi/schema";
 import { parseCitation, type ActName } from "./legal/citation";
 import { pathLabel, pathSlug, samePath } from "./legal/path";
+import { latinLookalikes } from "./legal/homoglyph";
 import { versionAt } from "./legal/timeline";
 
 /** Light Bulgarian stemmer: strips the definite article, plural endings and a final vowel. */
@@ -84,9 +85,10 @@ export function searchIndex(acts: Act[], asOf: string): SearchIndex {
   for (const a of acts) {
     for (const u of a.units) {
       if (u.path.length === 0) continue;
-      const texts = [...new Set(u.versions.map((v) => v.text).filter((t): t is string => !!t))];
+      const texts = [...new Set(u.versions.map((v) => v.text).filter((t): t is string => !!t).map(latinLookalikes))];
       const id = docs.length;
-      const current = versionAt(u, asOf)?.text;
+      const now = versionAt(u, asOf)?.text;
+      const current = now ? latinLookalikes(now) : undefined;
       docs.push({ act: a.summary.slug, short: a.summary.short, slug: u.slug, label: u.label, ...(u.heading ? { heading: u.heading } : {}), ...(current ? { current } : {}), texts });
       const weights = new Map<string, number>();
       for (const t of terms(texts.join(" "))) weights.set(t, (weights.get(t) ?? 0) + 1);

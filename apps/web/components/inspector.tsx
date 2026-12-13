@@ -6,6 +6,7 @@
 import type { Finding, Reference, Unit, Version } from "@murtvi/schema";
 import { useTranslations } from "next-intl";
 import { formatCause, formatDate } from "@/lib/format";
+import { latinLookalikes } from "@/lib/legal/homoglyph";
 import { splitRuns } from "@/lib/legal/highlight";
 import { findingActiveAt, referenceStateAt, versionAt, type RefState } from "@/lib/legal/timeline";
 import { trustBoundary, type Lang } from "@/lib/trust";
@@ -262,7 +263,7 @@ export function Inspector(props: InspectorProps) {
                   <p className="mt-1 text-text-secondary">
                     {t("cause")}: {formatCause(v.cause, lang)}
                   </p>
-                  {v.text ? <p className="mt-1 text-text-tertiary">{v.text}</p> : null}
+                  {v.text ? <p className="mt-1 text-text-tertiary">{latinLookalikes(v.text)}</p> : null}
                 </li>
               );
             })}

@@ -9,6 +9,7 @@
 
 import type { Act, DvIssue, Unit, Version } from "@murtvi/schema";
 import { wordDiff, type DiffRun } from "./diff";
+import { latinLookalikes } from "./homoglyph";
 import { isIsoDate, versionAt } from "./timeline";
 
 export type ChangeKind = "inserted" | "amended" | "repealed" | "voided" | "other";
@@ -61,8 +62,8 @@ export function changesInIssue(act: Act, dv: { year: number; number: number }): 
     // A change that starts "pending" shows the text that later applies.
     const v = mine.find((x) => x.status !== "pending") ?? first;
     const kind = kindOf(v, before);
-    const beforeText = before?.status === "repealed" ? undefined : before?.text;
-    const afterText = v.status === "live" || v.status === "pending" ? v.text : undefined;
+    const beforeText = display(before?.status === "repealed" ? undefined : before?.text);
+    const afterText = display(v.status === "live" || v.status === "pending" ? v.text : undefined);
     // A heading-only container (an article whose text is in its paragraphs) changes through them.
     if (!beforeText && !afterText && (v.status === "live" || v.status === "pending")) continue;
     changes.push({
@@ -95,7 +96,12 @@ export interface RangeChange extends Omit<UnitChange, "by" | "from"> {
 }
 
 /** The text a version gives the reader on its day: nothing once repealed or voided. */
-const shown = (v: Version | undefined) => (v && (v.status === "live" || v.status === "pending") ? v.text : undefined);
+const shown = (v: Version | undefined) => display(v && (v.status === "live" || v.status === "pending") ? v.text : undefined);
+
+/** Latin words un-mixed for display (#117). */
+function display(t: string | undefined): string | undefined {
+  return t === undefined ? t : latinLookalikes(t);
+}
 
 /**
  * Every provision whose text or status differs between two days (#44), with a word-level diff of

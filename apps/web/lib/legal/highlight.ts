@@ -12,6 +12,8 @@ export interface Span {
   end: number;
 }
 
+import { latinLookalikes } from "./homoglyph";
+
 export type Run<T> = { text: string; mark?: T };
 
 export function locate(text: string, quote: string, hint?: Span): Span | null {
@@ -22,9 +24,11 @@ export function locate(text: string, quote: string, hint?: Span): Span | null {
 }
 
 /** Non-overlapping runs, first-come wins on overlap; marks keep their payload. */
-export function splitRuns<T>(text: string, marks: { quote: string; hint?: Span; mark: T }[]): Run<T>[] {
+export function splitRuns<T>(raw: string, marks: { quote: string; hint?: Span; mark: T }[]): Run<T>[] {
+  // Shown with Latin words un-mixed (#117); one letter for one, so offsets hold.
+  const text = latinLookalikes(raw);
   const spans = marks
-    .map((m) => ({ span: locate(text, m.quote, m.hint), mark: m.mark }))
+    .map((m) => ({ span: locate(text, latinLookalikes(m.quote), m.hint), mark: m.mark }))
     .filter((x): x is { span: Span; mark: T } => x.span !== null)
     .sort((a, b) => a.span.start - b.span.start);
   const runs: Run<T>[] = [];

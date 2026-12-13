@@ -587,7 +587,9 @@ class ActState:
             self._delete_sentence(op, change, step)
             return
         assert needle is not None
-        hits = self._occurrences(scope, needle, op)
+        # one occurrence once, though two targets reach it (ЗВЕРБ § 37, т. 16 named ЗДДС чл.
+        # 152, ал. 5, т. 1 twice: its lead-in and the point)
+        hits = list({(n.slug, i): (n, i) for n, i in self._occurrences(scope, needle, op)}.values())
         if not hits and needle[:1].islower() and (op.kind in ("insert-words", "replace-words")
                                                   or to_end):  # fmt: skip
             # "В ал. 5 след думата „разрешението“ се добавя „по ал. 3“" in "Разрешението се
@@ -738,6 +740,26 @@ class ActState:
     @staticmethod
     def _edit(text: str, i: int, needle: str, op: AmendOp) -> str:
         j = i + len(needle)
+        quoted = text[i - 1 : i] == "„" and text[j : j + 1] == "“"
+        if quoted and (
+            (op.kind == "delete-words" and op.note != "to end")
+            or (
+                op.kind == "replace-words"
+                and op.new
+                and re.search("„" + re.escape(op.new) + r"“(?:,\s*|\s+и\s+)$", text[: i - 1])
+            )
+        ):
+            # "думите „свободен склад“ и „режим с отложено плащане“ се заличават" in
+            # "„Свободна зона“, „свободен склад“, …" (ДВ бр. 58/2016, § 97, ЗДДС § 1, т. 36
+            # ДР): a term of a quoted list goes with its quotes and its comma; "думите
+            # „Турист“, „хотелиер“, „туроператор“ се заменят с „Туроператор“" (ДВ бр.
+            # 99/2011, § 21, т. 37): the list becomes one term, not three
+            before = re.search(r"(?:,\s*|\s+и\s+)$", text[: i - 1])
+            after = re.match(r"\s*,\s*", text[j + 1 :])
+            if before is not None:
+                return text[: before.start()] + text[j + 1 :]
+            if after is not None:
+                return text[: i - 1] + text[j + 1 + after.end() :]
         if op.kind == "replace-words":
             new = _balance_quotes(op.new or "")
             if _comma_to_conj(text, i, needle, op):
@@ -933,6 +955,21 @@ class ActState:
         n.enactment = self._enact()
         self._touch(n, change, step)
 
+    def _next_sibling(self, t: Path) -> bool:
+        """``t`` would be the next unit of its kind in a parent that exists: ал. 5 of an
+        article whose last алинея is ал. 4, which never had an ал. 5."""
+        if not t or self.get(t) is not None or (len(t) > 1 and self.live(t[:-1]) is None):
+            return False
+        last = t[-1]
+        if last.t not in ("para", "item", "letter") or last.s or last.n < 2:
+            return False
+        sibs = [
+            n.path[-1]
+            for n in self.nodes.values()
+            if len(n.path) == len(t) and n.path[:-1] == t[:-1] and n.path[-1].t == last.t
+        ]
+        return bool(sibs) and max((p.n, p.s) for p in sibs) == (last.n - 1, 0)
+
     def _replace(self, op: AmendOp, change: Change, step: Step) -> None:
         if not op.targets:
             raise StepError("no target unit")
@@ -946,6 +983,18 @@ class ActState:
                 # Решение № 14/2018 voided it: the legislator enacts it anew
                 step.warnings.append(f"{n.slug} enacted anew after the КС voided it")
             elif self.live(t) is None:
+                if (
+                    len(op.targets) == 1
+                    and self._next_sibling(t)
+                    and not (op.heading or op.sentence or op.note)
+                ):
+                    # "В чл. 17 ал. 5 се изменя така: „(5) …“" where чл. 17 ends with ал. 4
+                    # (ДВ бр. 104/2020, § 5, ЗДДС; also § 35 on чл. 135, ал. 4): a slip for
+                    # "се създава", which НАП's consolidated text applies as "Нова"
+                    step.warnings.append(f"{path_slug(t)} created: „се изменя“ of a unit "
+                                         "that does not exist yet")  # fmt: skip
+                    self._insert(replace(op, kind="insert"), change, step)
+                    return
                 raise StepError(f"target {path_slug(t)} does not exist")
         payload = self._payload(op)
         if not payload:
@@ -1055,6 +1104,12 @@ class ActState:
             raise StepError("new sentence is not quoted")
         # inline payload: only the first quote is the sentence ("…“, а в изречение второ …")
         new = q.group(0)[1:-1].strip()
+        rest = payload[0].strip()[q.end() :]
+        if re.match(r"\s+[а-я]", rest) and (end := rest.rfind("“")) > 0:
+            # "изречение първо се изменя така: „Лице, установено на територията на
+            # страната“ е лице, което …“;" (ДВ бр. 115/2025, § 61, ЗДДС § 1, т. 11 ДР): the
+            # sentence opens with a quoted term, and the ДВ dropped the outer quote
+            new = (q.group(0) + rest[:end]).strip()
         lo, hi = span
         n.text = _tidy(n.text[:lo] + new + " " + n.text[hi:])
         # "Досегашната ал. 3 става ал. 4 и в нея изречение първо се изменя така: „… по ал. 2

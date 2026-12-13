@@ -1648,6 +1648,17 @@ acts:
     # amending material in the history note of бр. 110/2026, the laws found beside them, the
     # acts that move their dates, and the КС ruling.
     base: {idMat: 2310, idObj: 312, parliament: null}
+    # Oracle (#107): НАП's consolidated text, compared unit by unit, never used as input.
+    oracle:
+      publisher: НАП
+      file: "ЗДДС_2026.docx"
+      original: "https://nra.bg (Нормативни актове → ЗДДС), listed as updated 05.01.2026"
+      fetched: "2026-12-13"
+      fetchedBy: "the maintainer's browser (the site serves our client a CAPTCHA)"
+      sha256: e1d0900028cb484bec586c80e19eb5d5b8e6ce8d4b1720ad777652b9cc2ac3bd
+      bytes: 457860
+      through: {year: 2025, number: 115}
+      comparedOn: "2026-01-05"
     amendments:
       # бр. 86/2006
       - {idMat: 2725, idObj: 335, parliament: null, short: ЗДП,

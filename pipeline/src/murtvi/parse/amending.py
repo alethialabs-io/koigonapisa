@@ -45,7 +45,7 @@ from murtvi.legal.paths import (
     path_slug,
     zone_from_match,
 )
-from murtvi.model import Path, Zone
+from murtvi.model import Path, Segment, Zone
 from murtvi.parse.structure import ParsedAct, ParsedUnit
 
 OpKind = Literal[
@@ -262,7 +262,7 @@ RE_REPEAL = _rx(r"(?P<subject>.*?)\s*се\s+отменя(?:т)?\b")
 #: "В останалите текстове на закона думите …" (ДВ бр. 93/2009) acts everywhere too: the
 #: units the same act amends by name no longer hold the old words.
 RE_EVERYWHERE = _rx(
-    r"^(?:навсякъде\b|в\s+останалите\s+(?:текстове|разпоредби)\s+на\s+(?:закона|кодекса)\b)"
+    r"^(?:навсякъде\b|в\s+останалите\s+(?:текстове|разпоредби)\s+(?:на|от)\s+(?:закона|кодекса)\b)"
 )
 _MONTHS = {
     "януари": 1, "февруари": 2, "март": 3, "април": 4, "май": 5, "юни": 6, "юли": 7,
@@ -747,6 +747,12 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # 18/2020, § 63, т. 2): never a unit of the act; so the points under it
         ctx = replace(ctx, annex=True)
         return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
+    # "В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1, … думите „републиканския
+    # бюджет“ се заменят с „държавния бюджет“" (ДВ бр. 105/2014, § 26, ЗДДС): "навсякъде"
+    # inside the list does not end it; the words go wherever they are in each unit
+    mid = regex.search(r"(?<=\d[а-я]?)\s+навсякъде\s*,\s*(?=(?:чл|ал|т)\.\s*\d)", text)
+    if mid is not None:
+        text = f"{text[: mid.start()]}, {text[mid.end() :]}"
     ctx, rest = _read_context(text, ctx)
     rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
     rest = _close_nested(rest)
@@ -761,7 +767,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         rest,
     )
     ops: list[AmendOp] = []
-    everywhere = bool(RE_EVERYWHERE.search(rest))
+    everywhere = bool(RE_EVERYWHERE.search(rest)) or mid is not None
     here = list(ctx.many) if ctx.many else ([ctx.path] if ctx.path else [])
 
     def op(kind: OpKind, **kw: Any) -> AmendOp:
@@ -1150,7 +1156,35 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
 
     # "в текста преди т. 1" = the lead-in of the unit, not т. 1 itself.
     if regex.search(r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
+        # "в текста преди т. 1 и в т. 1 и 2 думите „левовата равностойност на“ се
+        # заличават" (ЗВЕРБ, ДВ бр. 70/2024, § 37, т. 16 on ЗДДС чл. 152, ал. 5): the lead-in
+        # and the points, one op each
+        both = regex.search(
+            r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)\s*\S+\s+и\s+в\s+",
+            text, regex.I,
+        )  # fmt: skip
+        points: set[int] = set()
+        if both:
+            split: list[AmendOp] = []
+            for o in ops:
+                split.append(o)
+                if o.kind != "set-in-force" and len(o.targets) > 1:
+                    rest_op = replace(o, targets=o.targets[1:])
+                    o.targets = o.targets[:1]
+                    split.append(rest_op)
+                    points.add(id(rest_op))
+            ops[:] = split
+        # "1. В т. 1: а) в текста преди т. 1 думите „спази реда или начина за“ се заличават"
+        # (ДВ бр. 104/2020, § 60, ЗДДС чл. 186, ал. 1): inside т. 1, "преди т. 1" is a slip
+        # for "преди буква „а“": the lead-in of т. 1 itself
+        own = regex.search(r"в\s+текста\s+преди\s+т\.\s*(\d+)\b", text, regex.I)
+        if own and ctx.path and ctx.path[-1].t == "item" and ctx.path[-1].n == int(own.group(1)):
+            for o in ops:
+                if o.targets == [ctx.path]:
+                    o.targets = [(*ctx.path, Segment(t="letter", n=1))]
         for o in ops:
+            if id(o) in points:
+                continue
             # "в текста преди т. 1 изречение второ се изменя така" (ДВ бр. 29/2019, § 17):
             # a sentence of the lead-in
             if o.kind in ("replace-words", "delete-words", "insert-words", "append-words") or (

@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""ЗДДС against НАП's consolidated text (#107): each difference settled by its ДВ op."""
+
+from __future__ import annotations
+
+from murtvi.amend.engine import ActState
+from murtvi.export.build import consolidate_sources
+from murtvi.legal.paths import parse_slug, path_slug
+from murtvi.parse.amending import AmendOp, _Ctx, classify_text
+from murtvi.timeline import Source
+
+TITLE = "Закон за примерните препратки"
+ZID = "Закон за изменение и допълнение на Закона за примерните препратки"
+
+
+def src(sid: str, number: int, date: str, title: str = TITLE) -> Source:
+    from murtvi.model import DvIssue
+
+    return Source(id=sid, title=title, short="ЗПП", dv=DvIssue(year=int(date[:4]),
+                  number=number, date=date), url="u", sha256="", id_mat=0)  # fmt: skip
+
+
+def ops(text: str, ctx: str = "") -> list[tuple[str, list[str], bool, str | None]]:
+    got, _ = classify_text(text, _Ctx(None, parse_slug(ctx) if ctx else (), None))
+    return [(o.kind, [path_slug(t) for t in o.targets], o.everywhere, o.note) for o in got]
+
+
+def test_the_remaining_texts_of_the_law_is_everywhere() -> None:
+    # ДВ бр. 94/2010, § 29: "В останалите текстове от закона думата „Общността“ се заменя с
+    # „Европейския съюз“"
+    got = ops("В останалите текстове от закона думата „Общността“ се заменя с „Европейския съюз“.")
+    assert got and all(everywhere for _, _, everywhere, _ in got)
+
+
+def test_everywhere_inside_a_list_of_units() -> None:
+    # ДВ бр. 105/2014, § 26: "В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1, …"
+    got = ops("В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1 и чл. 168, ал. 5, "
+              "т. 2 думите „републиканския бюджет“ се заменят с „държавния бюджет“.")  # fmt: skip
+    assert got == [("replace-words", ["chl-60/al-1", "chl-60/al-3", "chl-88/al-4",
+                    "chl-89/al-1", "chl-168/al-5/t-2"], True, None)]  # fmt: skip
+
+
+def test_the_lead_in_and_the_points_are_one_op_each() -> None:
+    # ЗВЕРБ (ДВ бр. 70/2024), § 37, т. 16: "В чл. 152, ал. 5 в текста преди т. 1 и в т. 1 и
+    # 2 думите „левовата равностойност на“ се заличават"
+    got = ops("В чл. 152, ал. 5 в текста преди т. 1 и в т. 1 и 2 думите „левовата "
+              "равностойност на“ се заличават.")  # fmt: skip
+    assert got == [
+        ("delete-words", ["chl-152/al-5/t-1"], False, "lead text"),
+        ("delete-words", ["chl-152/al-5/t-1", "chl-152/al-5/t-2"], False, None),
+    ]
+
+
+def test_before_point_one_inside_point_one_is_its_own_lead_in() -> None:
+    # ДВ бр. 104/2020, § 60: "1. В т. 1: а) в текста преди т. 1 думите „спази реда или
+    # начина за“ се заличават" (ЗДДС чл. 186, ал. 1, т. 1)
+    got = ops("в текста преди т. 1 думите „спази реда или начина за“ се заличават;",
+              "chl-186/al-1/t-1")  # fmt: skip
+    assert got == [("delete-words", ["chl-186/al-1/t-1/b-a"], False, "lead text")]
+
+
+def test_quoted_terms_of_a_list() -> None:
+    edit = ActState._edit
+    # ДВ бр. 58/2016, § 97 (ЗДДС § 1, т. 36 ДР)
+    t = "„Свободна зона“, „свободен склад“, „митнически режим“ са понятията"
+    i = t.index("свободен склад")
+    op = AmendOp(kind="delete-words", unit="", raw="", old="свободен склад")
+    assert edit(t, i, "свободен склад", op) == "„Свободна зона“, „митнически режим“ са понятията"
+    # ДВ бр. 99/2011, § 21 (т. 37): "думите „Турист“, „хотелиер“, „туроператор“ се заменят с
+    # „Туроператор“"
+    u = "„Турист“, „хотелиер“, „туроператор“, „туристически агент“ са"
+    for w in ("Турист", "хотелиер", "туроператор"):
+        op = AmendOp(kind="replace-words", unit="", raw="", old=w, new="Туроператор")
+        u = edit(u, u.index(f"„{w}“") + 1, w, op)
+    assert u == "„Туроператор“, „туристически агент“ са"
+
+
+def test_a_change_of_the_next_unit_creates_it_and_a_sentence_opening_with_a_term() -> None:
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Първа.", "(2) Втора. Друго второ.",
+            "Чл. 2. (1) Ако:", "1. не спази реда за:", "а) едно;", "б) друго.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           # ДВ бр. 104/2020, § 5: "В чл. 17 ал. 5 се изменя така:" (чл. 17 had ал. 1 – 4)
+           "§ 1. В чл. 1 ал. 3 се изменя така:", "„(3) Трета.“",
+           # ДВ бр. 115/2025, § 61 (§ 1, т. 11 ДР): the outer quote dropped
+           "§ 2. В чл. 1, ал. 2 изречение първо се изменя така: „Лице“ е лице, което живее.“",
+           "§ 3. В чл. 2, ал. 1:", "1. В т. 1:",
+           "а) в текста преди т. 1 думите „спази реда за“ се заличават;",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 4. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-1/al-3"] == "Трета."
+    assert text["chl-1/al-2"] == "„Лице“ е лице, което живее. Друго второ."
+    assert text["chl-2/al-1/t-1"] == "не:"
+    assert all(s.ok for _, s in c.history.steps)

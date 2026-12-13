@@ -29,10 +29,9 @@ def test_interior_of_a_range() -> None:
 
 
 def test_real_findings() -> None:
-    zdvp, gpk, sk, zsv = _tiers("zdvp"), _tiers("gpk"), _tiers("sk"), _tiers("zsv")
+    zdvp, sk, nk = _tiers("zdvp"), _tiers("sk"), _tiers("nk")
     assert zdvp["zdvp-chl-171-t-1-b-z--r5"] == "signal"  # б. „д“ inside „а“ – „ж“
     assert zdvp["zdvp-chl-189e-al-13--r4"] == "probable"  # ал. 13 begins „ал. 13 – 16“
-    assert gpk["gpk-chl-329-al-2--r3"] == "probable"  # „чл. 78 и 78а“: enumerated
     assert sk["sk-chl-106-al-1-t-1--r7"] == "probable"  # named in an enumeration
-    assert zsv["zsv-chl-175b-al-2-t-2--r5"] == "signal"  # т. 5 inside „т. 3 – 6“
-    assert zsv["zsv-chl-175b-al-2-t-2--r6"] == "probable"  # т. 6 is the endpoint
+    # ГПК чл. 329, ал. 2 and ЗСВ чл. 175б, ал. 2 were corrected in round 0 (C-2026-013, 016)
+    assert nk["nk-chl-78a-al-7--r2"] == "signal"  # ал. 2 inside „Алинеи 1 – 6“

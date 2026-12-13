@@ -535,6 +535,7 @@
     "demo": "Demo data: the acts are fictional."
   },
   "decree": {
+    "laterAmended": "On {date} ({when}): still in force, with its text amended by {dv}",
     "beforeSeed": "Not checked: we have the act's text only from {from}. We say neither that it is fine nor that it is defective.",
     "title": "Check a penalty decree",
     "lede": "Paste the decree's text. We find every provision it relies on and check whether each was in force on the date of the violation.",
@@ -574,7 +575,7 @@
       "decree": "the decree date",
       "today": "today"
     },
-    "laterNote": "The provision changed after the violation. If the new law is milder, that can matter (чл. 3, ал. 2 ЗАНН).",
+    "laterNote": "The provision changed after the violation. If the new wording is milder for the person fined, that can matter (чл. 3, ал. 2 ЗАНН). Compare the texts in the ДВ.",
     "uncovered": "Outside the corpus: we cannot say whether it is in order",
     "noAct": "No act named",
     "ambiguous": "Several paragraphs with this number",

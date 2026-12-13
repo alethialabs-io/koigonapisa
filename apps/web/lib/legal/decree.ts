@@ -16,6 +16,7 @@
  * tests/decree.test.ts.
  */
 
+import type { DvIssue } from "@murtvi/schema";
 import { parseBare, parseSegment, parseZone, type ActName } from "./citation";
 import { actNames, checkParsed, checkUnit, type CheckDataset, type CheckResult, type CheckVerdict } from "./check";
 import type { Seg, SegmentType } from "./path";
@@ -52,6 +53,11 @@ export interface LaterVerdict {
   when: "decree" | "today";
   date: string;
   verdict: CheckVerdict;
+  /**
+   * The provision stayed in force but its text was amended in between (round np-0, W6): the
+   * issue that made the version in force on `date`. A milder new law can matter (чл. 3, ал. 2 ЗАНН).
+   */
+  amended?: DvIssue;
 }
 
 export interface DecreeLink {
@@ -425,7 +431,60 @@ export function violationDate(dates: FoundDate[]): string | undefined {
 
 // ── Check ─────────────────────────────────────────────────────────────────────
 
-const key = (c: DecreeCitation) => `${c.act ?? c.actText ?? ""}|${JSON.stringify(c.path)}`;
+/**
+ * One act written two ways is one act (round np-0, D3): an acronym in brackets stands for the
+ * title („Закона за защита на потребителите (ЗЗП)“ = „ЗЗП“); otherwise case, quotes, the article,
+ * „и за“/„и“ and spacing around „/“ do not matter.
+ */
+export function actKey(actText: string, aliases: Map<string, string> = new Map()): string {
+  const acr = actText.match(/\(([А-ЯЁ][А-ЯЁа-яё]{1,9})\)\s*$/u)?.[1];
+  if (acr) return acr.toLowerCase();
+  const norm = actText
+    .toLowerCase()
+    .replace(/[„“"”]/gu, "")
+    .replace(/\s*\/\s*/gu, "/")
+    .replace(/\s+и\s+за\s+/gu, " и ")
+    .replace(/^(закон|кодекс|правилник)а\b/u, "$1")
+    .replace(/^наредбата\b/u, "наредба")
+    .replace(/\s+/gu, " ")
+    .trim();
+  return aliases.get(norm) ?? norm;
+}
+
+const key = (c: DecreeCitation, aliases?: Map<string, string>) =>
+  `${c.act ?? (c.actText ? actKey(c.actText, aliases) : "")}|${JSON.stringify(c.path)}`;
+
+const MINOR = new Set(["за", "на", "и", "в", "по", "от", "с", "със", "към", "върху"]);
+/** „Закона за защита на потребителите“ → „ЗЗП“: the first letters of its words, small ones left out. */
+const initials = (title: string) =>
+  title
+    .split(/\s+/u)
+    .filter((w) => w && !MINOR.has(w.toLowerCase()))
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+
+/**
+ * Titles that stand for an acronym the same decree uses: written with it in brackets, or with
+ * initials that spell it („Закона за здравето“ and „ЗЗ“, „Закона за автомобилните превози“ and
+ * „ЗАвПр“).
+ */
+function acronymAliases(citations: DecreeCitation[]): Map<string, string> {
+  const out = new Map<string, string>();
+  const acronyms = new Set<string>();
+  for (const c of citations) {
+    if (c.act || !c.actText) continue;
+    const m = c.actText.match(/^(.*?)\s*\(([А-ЯЁ][А-ЯЁа-яё]{1,9})\)\s*$/u);
+    if (m) out.set(actKey(m[1]!), m[2]!.toLowerCase());
+    else if (/^[А-ЯЁ][А-ЯЁа-яё]{1,9}$/u.test(c.actText)) acronyms.add(c.actText);
+  }
+  for (const c of citations) {
+    if (c.act || !c.actText || acronyms.has(c.actText) || !/^(?:Закона?|Кодекса?)\s/u.test(c.actText)) continue;
+    const ini = initials(c.actText);
+    const hit = [...acronyms].filter((a) => a.replace(/[а-яё]/gu, "") === ini);
+    if (hit.length === 1) out.set(actKey(c.actText), hit[0]!.toLowerCase());
+  }
+  return out;
+}
 
 /** What the extractor read from a decree. Built in the browser, so the text itself never leaves it. */
 export interface DecreeReading {
@@ -521,8 +580,9 @@ export function checkReading(ds: CheckDataset, reading: DecreeReading, date: str
   if (citations.length === 0) return { type: "no-citations", dates, unread };
 
   const byKey = new Map<string, DecreeLink>();
+  const aliases = acronymAliases(citations);
   for (const c of citations) {
-    const k = key(c);
+    const k = key(c, aliases);
     const seen = byKey.get(k);
     if (seen) {
       seen.count++;
@@ -539,8 +599,13 @@ export function checkReading(ds: CheckDataset, reading: DecreeReading, date: str
       const covered = ds.acts.find((a) => a.summary.slug === result.act.slug)!;
       for (const [when, day] of [["decree", decreeDate], ["today", today]] as const) {
         if (!day || day <= d || later.some((l) => l.date === day)) continue;
-        const v = checkUnit(covered, result.path, day).verdict;
-        if (v !== (later[later.length - 1]?.verdict ?? result.verdict)) later.push({ when, date: day, verdict: v });
+        const then = checkUnit(covered, result.path, day);
+        const prev = later[later.length - 1];
+        const prevVersion = prev ? checkUnit(covered, result.path, prev.date).version : checkUnit(covered, result.path, d).version;
+        if (then.verdict !== (prev?.verdict ?? result.verdict)) later.push({ when, date: day, verdict: then.verdict });
+        else if (then.verdict === "ok" && then.version && prevVersion && then.version !== prevVersion && then.version.text !== prevVersion.text) {
+          later.push({ when, date: day, verdict: then.verdict, ...(then.version.cause.dv ? { amended: then.version.cause.dv } : {}) });
+        }
       }
     }
     byKey.set(k, { citation: c, count: 1, result, later });

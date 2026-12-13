@@ -14,7 +14,7 @@ import { decreeFragment, readDecreeFragment } from "@/lib/legal/permalink";
 import type { ActName } from "@/lib/legal/citation";
 import { pathLabel } from "@/lib/legal/path";
 import { checkTrustBoundary, type Lang } from "@/lib/trust";
-import type { Unread } from "@/lib/legal/decree";
+import type { LaterVerdict, Unread } from "@/lib/legal/decree";
 import { CopyButton } from "./copy-button";
 import { StateMark, TierMark } from "./marks";
 
@@ -163,6 +163,13 @@ function linkLabel(l: DecreeLink): string {
   return `${pathLabel(l.citation.path)}${act}`;
 }
 
+/** A later day: the verdict changed, or the provision stayed in force with its text amended. */
+function laterLine(x: LaterVerdict, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang): string {
+  const at = { date: formatDate(x.date, lang), when: t(`when.${x.when}`) };
+  if (x.amended) return t("laterAmended", { ...at, dv: formatDv(x.amended, lang) });
+  return t("later", { ...at, verdict: verdictWord(tc, x.verdict) });
+}
+
 /** The plain-text report, for pasting into an objection or a letter to a lawyer. */
 function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang, acts: ActName[]): string {
   const lines = [t("reportTitle"), t("checkedOn", { date: formatDate(r.date, lang) }), ""];
@@ -174,7 +181,7 @@ function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: R
       if (res.source) line += ` (${formatDv(res.source.dv, lang)}${res.source.url ? `, ${res.source.url}` : ""})`;
       if (res.kernel?.agrees) line += ` [Lean: ${res.kernel.theorem}]`;
       if (res.finding) line += ` ${SITE_URL}/nahodka/${res.finding.id}`;
-      for (const x of l.later) line += `; ${t("later", { date: formatDate(x.date, lang), when: t(`when.${x.when}`), verdict: verdictWord(tc, x.verdict) })}`;
+      for (const x of l.later) line += `; ${laterLine(x, t, tc, lang)}`;
       if (!res.kernel?.agrees && !res.finding) line += ` [${tc("uncertified")}]`;
     } else if (res.type === "uncovered") line += t("uncovered");
     else if (res.type === "before-seed") line += t("beforeSeed", { from: formatDate(res.knownFrom, lang) });
@@ -264,7 +271,7 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
       {link.later.length ? (
         <div className="mt-2 border-l border-border-strong pl-3 text-[13px]">
           {link.later.map((x) => (
-            <p key={x.when}>{t("later", { date: formatDate(x.date, lang), when: t(`when.${x.when}`), verdict: verdictWord(tc, x.verdict) })}</p>
+            <p key={x.when}>{laterLine(x, t, tc, lang)}</p>
           ))}
           <p className="mt-1 text-[12.5px] text-text-tertiary">{t("laterNote")}</p>
         </div>

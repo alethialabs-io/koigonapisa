@@ -125,6 +125,22 @@ describe("real penalty decrees, checked end to end", () => {
     expect(read("17").citations).toContain("чл. 185, ал. 2 | zdds");
   });
 
+  it("a text amended after the violation shows, though the provision stays in force (W6)", () => {
+    // 09: чл. 175, ал. 3 ЗДвП was amended by ДВ бр. 64/2025, in force 2025-09-06
+    const r = checkDecree(ds, readFileSync(path.join(DIR, "09.txt"), "utf8"), undefined, today) as DecreeCheck;
+    const l = r.links.find((x) => x.result.type === "verdict" && x.result.label.startsWith("чл. 175, ал. 3"));
+    expect(l?.later.some((x) => x.amended?.year === 2025 && x.amended.number === 64)).toBe(true);
+  });
+
+  it.each([
+    ["06", 2],
+    ["08", 3],
+    ["15", 2],
+  ])("%s: one act written as title and as acronym is one row (D3)", (id, rows) => {
+    const r = checkDecree(ds, readFileSync(path.join(DIR, `${id}.txt`), "utf8"), undefined, today) as DecreeCheck;
+    expect(r.links).toHaveLength(rows);
+  });
+
   it("a decree called „НП“ gives its date (D6)", () => {
     const dates = findDates(normaliseDecree("С НП № 507/12.03.2021 г. на началник сектор е наложено наказание за нарушение от 01.02.2021 г."));
     expect(dates.find((d) => d.iso === "2021-03-12")?.kind).toBe("decree");

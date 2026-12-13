@@ -3967,11 +3967,10 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-183/al-2",
-        "chl-183/al-2/t-7"
+        "chl-183/al-2"
       ],
       "warnings": [
-        "2 occurrences of „10“ in chl-183/al-2; all changed"
+        "2 occurrences of „10“ in chl-183/al-2; the first changed"
       ]
     },
     {
@@ -33600,7 +33599,7 @@
         "chl-79/t-3"
       ],
       "warnings": [
-        "2 occurrences of „устройство“ in chl-79/t-3; all changed"
+        "2 occurrences of „устройство“ in chl-79/t-3; the first changed"
       ]
     },
     {

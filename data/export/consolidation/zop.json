@@ -2531,7 +2531,7 @@
         "chl-18/al-8"
       ],
       "warnings": [
-        "3 occurrences of „проект“ in chl-18/al-8; all changed"
+        "3 occurrences of „проект“ in chl-18/al-8; the first changed"
       ]
     },
     {
@@ -20157,6 +20157,7 @@
         ],
         "old": "или факс",
         "new": "както и факс",
+        "everywhere": true,
         "raw": "В чл. 199, ал. 2, т. 2 думите „както и“ се заличават и навсякъде думите „или факс“ се заменят с „както и факс“ и пред тях се поставя запетая."
       },
       "ok": true,
@@ -20164,9 +20165,7 @@
       "touched": [
         "chl-199/al-2/t-2"
       ],
-      "warnings": [
-        "2 occurrences of „или факс“ in chl-199/al-2/t-2; all changed"
-      ]
+      "warnings": []
     },
     {
       "source": "zid-zop-2023-88",

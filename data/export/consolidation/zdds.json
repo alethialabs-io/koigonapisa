@@ -15828,6 +15828,18 @@
         "unit": "§ 26",
         "targets": [
           {
+            "slug": "chl-60/al-1",
+            "label": "чл. 60, ал. 1"
+          },
+          {
+            "slug": "chl-60/al-3",
+            "label": "чл. 60, ал. 3"
+          },
+          {
+            "slug": "chl-88/al-4",
+            "label": "чл. 88, ал. 4"
+          },
+          {
             "slug": "chl-89/al-1",
             "label": "чл. 89, ал. 1"
           },
@@ -15847,11 +15859,14 @@
         "old": "републиканския бюджет",
         "new": "държавния бюджет",
         "everywhere": true,
-        "raw": "В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1, чл. 90, ал. 1, чл. 91, ал. 4 и чл. 168, ал. 5, т. 2 думите „републиканския бюджет“ се заменят с „държавния бюджет“."
+        "raw": "В чл. 60, ал. 1 и 3, чл. 88, ал. 4, чл. 89, ал. 1, чл. 90, ал. 1, чл. 91, ал. 4 и чл. 168, ал. 5, т. 2 думите „републиканския бюджет“ се заменят с „държавния бюджет“."
       },
       "ok": true,
       "reason": null,
       "touched": [
+        "chl-60/al-1",
+        "chl-60/al-3",
+        "chl-88/al-4",
         "chl-89/al-1",
         "chl-90/al-1",
         "chl-91/al-4",
@@ -27483,16 +27498,16 @@
         "unit": "§ 60, т. 1, б. „а“",
         "targets": [
           {
-            "slug": "chl-186/al-1/t-1",
-            "label": "чл. 186, ал. 1, т. 1"
+            "slug": "chl-186/al-1/t-1/b-a",
+            "label": "чл. 186, ал. 1, т. 1, б. „а“"
           }
         ],
         "old": "спази реда или начина за",
         "note": "lead text",
         "raw": "В текста преди т. 1 думите „спази реда или начина за“ се заличават;"
       },
-      "ok": false,
-      "reason": "text not found: „спази реда или начина за“",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-186/al-1/t-1"
       ],
@@ -28299,12 +28314,14 @@
         ],
         "raw": "В чл. 17 ал. 5 се изменя така:"
       },
-      "ok": false,
-      "reason": "target chl-17/al-5 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-17"
+        "chl-17/al-5"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-17/al-5 created: „се изменя“ of a unit that does not exist yet"
+      ]
     },
     {
       "source": "zid-zdds-2020-104",
@@ -29536,12 +29553,14 @@
         ],
         "raw": "Алинея 4 се изменя така:"
       },
-      "ok": false,
-      "reason": "target chl-135/al-4 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-135"
+        "chl-135/al-4"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-135/al-4 created: „се изменя“ of a unit that does not exist yet"
+      ]
     },
     {
       "source": "zid-zdds-2020-104",
@@ -31903,10 +31922,10 @@
         ],
         "raw": "В чл. 135 ал. 4 се изменя така:"
       },
-      "ok": false,
-      "reason": "target chl-135/al-4 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-135"
+        "chl-135/al-4"
       ],
       "warnings": []
     },
@@ -37992,14 +38011,6 @@
           {
             "slug": "chl-152/al-5/t-1",
             "label": "чл. 152, ал. 5, т. 1"
-          },
-          {
-            "slug": "chl-152/al-5/t-1",
-            "label": "чл. 152, ал. 5, т. 1"
-          },
-          {
-            "slug": "chl-152/al-5/t-2",
-            "label": "чл. 152, ал. 5, т. 2"
           }
         ],
         "old": "левовата равностойност на",
@@ -38011,11 +38022,39 @@
       "touched": [
         "chl-152/al-5"
       ],
-      "warnings": [
-        "3 occurrences of „левовата равностойност на“ in chl-152/al-5; all changed",
-        "3 occurrences of „левовата равностойност на“ in chl-152/al-5; all changed",
-        "3 occurrences of „левовата равностойност на“ in chl-152/al-5; all changed"
-      ]
+      "warnings": []
+    },
+    {
+      "source": "zverb-2024-70",
+      "dv": "бр. 70/2024",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=224950",
+      "instruction": "§ 37",
+      "inForce": "2026-01-01",
+      "inForceRule": "от 2026-01-01",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 37, т. 16",
+        "act": "Закона за данък върху добавената стойност",
+        "targets": [
+          {
+            "slug": "chl-152/al-5/t-1",
+            "label": "чл. 152, ал. 5, т. 1"
+          },
+          {
+            "slug": "chl-152/al-5/t-2",
+            "label": "чл. 152, ал. 5, т. 2"
+          }
+        ],
+        "old": "левовата равностойност на",
+        "raw": "В чл. 152, ал. 5 в текста преди т. 1 и в т. 1 и 2 думите „левовата равностойност на“ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-152/al-5/t-1",
+        "chl-152/al-5/t-2"
+      ],
+      "warnings": []
     },
     {
       "source": "zverb-2024-70",
@@ -40396,7 +40435,7 @@
         "chl-132a/al-1"
       ],
       "warnings": [
-        "3 occurrences of „този закон“ in chl-132a/al-1; all changed"
+        "3 occurrences of „този закон“ in chl-132a/al-1; the first changed"
       ]
     },
     {
@@ -43301,9 +43340,7 @@
       "touched": [
         "chl-132a/al-1"
       ],
-      "warnings": [
-        "2 occurrences of „регистрирано по чл. 100, ал. 1“ in chl-132a/al-1; all changed"
-      ]
+      "warnings": []
     },
     {
       "source": "zid-zdds-2026-110",
@@ -43325,8 +43362,8 @@
         "new": "лицето има право да се регистрира по чл. 100, ал. 1",
         "raw": "В чл. 132а, ал. 1 думите „регистрирано по чл. 100, ал. 1“ се заменят с „регистрирано по чл. 96, ал. 1 или чл. 100, ал. 1“ и думите „лицето има право да се регистрира по този закон“ се заменят с „лицето има право да се регистрира по чл. 100, ал. 1“."
       },
-      "ok": false,
-      "reason": "text not found: „лицето има право да се регистрира по този закон“",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-132a/al-1"
       ],
@@ -47816,6 +47853,8 @@
         ],
         "old": "5 дни",
         "new": "10 дни",
+        "note": "ambiguous",
+        "everywhere": true,
         "raw": "В ал. 4 думите „5 дни“ се заменят с „10 дни“."
       },
       "ok": true,
@@ -47824,7 +47863,7 @@
         "chl-113/al-4"
       ],
       "warnings": [
-        "3 occurrences of „5 дни“ in chl-113/al-4; all changed"
+        "двусмислена разпоредба в ДВ; „5 дни“ приложена към всички срещания – виж бележката в рецептата"
       ]
     },
     {

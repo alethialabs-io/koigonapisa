@@ -49141,6 +49141,24 @@
       "inDegree": 0
     },
     {
+      "id": "zdds/chl-135/al-4",
+      "act": "zdds",
+      "label": "чл. 135, ал. 4 от ЗДДС",
+      "inDegree": 0
+    },
+    {
+      "id": "zdds/chl-157a/al-2",
+      "act": "zdds",
+      "label": "чл. 157а, ал. 2 от ЗДДС",
+      "inDegree": 15
+    },
+    {
+      "id": "zdds/chl-157a/al-3",
+      "act": "zdds",
+      "label": "чл. 157а, ал. 3 от ЗДДС",
+      "inDegree": 7
+    },
+    {
       "id": "zdds/chl-152/al-7/t-3/b-b",
       "act": "zdds",
       "label": "чл. 152, ал. 7, т. 3, б. „б“ от ЗДДС",
@@ -49207,12 +49225,6 @@
       "inDegree": 3
     },
     {
-      "id": "zdds/chl-157a/al-2",
-      "act": "zdds",
-      "label": "чл. 157а, ал. 2 от ЗДДС",
-      "inDegree": 14
-    },
-    {
       "id": "zdds/chl-157a/al-2/t-1",
       "act": "zdds",
       "label": "чл. 157а, ал. 2, т. 1 от ЗДДС",
@@ -49229,12 +49241,6 @@
       "act": "zdds",
       "label": "чл. 157а, ал. 20 от ЗДДС",
       "inDegree": 1
-    },
-    {
-      "id": "zdds/chl-157a/al-3",
-      "act": "zdds",
-      "label": "чл. 157а, ал. 3 от ЗДДС",
-      "inDegree": 6
     },
     {
       "id": "zdds/chl-157a/al-1/t-1",
@@ -144625,6 +144631,22 @@
       }
     },
     {
+      "source": "zdds/chl-135/al-4",
+      "target": "zdds/chl-157a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2022-02-18"
+      }
+    },
+    {
+      "source": "zdds/chl-135/al-4",
+      "target": "zdds/chl-157a/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2022-02-18"
+      }
+    },
+    {
       "source": "zdds/chl-152/al-7/t-3/b-b",
       "target": "zdds/chl-14a/al-5/t-1",
       "status": "ok",
@@ -149226,7 +149248,8 @@
       "target": "zdds/chl-168z/al-1/t-1",
       "status": "ok",
       "live": {
-        "from": "2026-01-01"
+        "from": "2026-01-01",
+        "to": "2027-01-01"
       }
     },
     {

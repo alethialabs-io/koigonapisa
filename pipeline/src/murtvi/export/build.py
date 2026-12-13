@@ -1498,15 +1498,25 @@ def build_findings(
     origin: dict[str, VersionRec],
     summary: ActSummary,
     as_of: str,
+    corpus: sem.Corpus | None = None,
+    targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
 ) -> list[Finding]:
-    act = Act(summary=summary, timeline=[], units=units, references=refs, findings=[])
-    corpus = lean.build_corpus([act])
+    """Judge the act's references against ``corpus``: every act of the export (#112), or
+    the act alone. A reference into another act of the corpus is judged like one into
+    the act itself; its target is looked up in ``targets``, that act's own units."""
+    if corpus is None:
+        act = Act(summary=summary, timeline=[], units=units, references=refs, findings=[])
+        corpus = lean.build_corpus([act])
+    targets = targets or {c.slug: (c, units)}
+    targets.setdefault(c.slug, (c, units))
     d = sem.day(as_of)
     by_slug = {u.slug: u for u in units}
+    target_slugs = {a: {u.slug: u for u in us} for a, (_, us) in targets.items()}
     out: list[Finding] = []
     for r in refs:
-        if r.tgt.act != c.slug or not r.tgt.path:
-            continue  # out of scope, or the act as a whole ("този закон")
+        if r.tgt.act not in targets or not r.tgt.path:
+            continue  # out of the corpus, or the act as a whole ("този закон")
+        tc, tunits = targets[r.tgt.act]
         stop = None if r.live.to is None else sem.day(r.live.to)
         sr = sem.Ref(
             r.id,
@@ -1526,7 +1536,7 @@ def build_findings(
         fb = sem.first_break(corpus, sr)
         broken = None if fb is None else (sem.EPOCH + dt.timedelta(days=fb)).isoformat()
         src_rec = origin[r.id]
-        tgt_unit = by_slug.get(r.tgt.slug)
+        tgt_unit = target_slugs[r.tgt.act].get(r.tgt.slug)
         tgt_v = _version_at(tgt_unit, broken) if broken else None
         src_unit = by_slug.get(r.src.slug)
         if _kept_on_purpose(
@@ -1548,11 +1558,13 @@ def build_findings(
         elif kind == "dangling":
             # "never existed" rests on the whole history of the enclosing unit
             facts += [
-                v.consolidation for u in units if u.path[:1] == r.tgt.path[:1] for v in u.versions
+                v.consolidation for u in tunits if u.path[:1] == r.tgt.path[:1] for v in u.versions
             ]
         out.append(
             _finding(
                 c,
+                tc=tc,
+                tunits=tunits,
                 r=r,
                 kind=kind,
                 as_of=as_of,
@@ -1629,6 +1641,8 @@ def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) ->
 def _finding(
     c: Consolidated,
     *,
+    tc: Consolidated | None = None,
+    tunits: list[Unit] | None = None,
     r: Reference,
     kind: str,
     as_of: str,
@@ -1638,7 +1652,10 @@ def _finding(
     units: list[Unit],
     facts: list[str | None],
 ) -> Finding:
-    srcs = c.history.sources
+    # facts about the target come from the cited act (itself, or another act, #112)
+    tc = tc or c
+    units = tunits if tunits is not None else units
+    srcs = tc.history.sources
     cause_src = None
     if tgt_v is not None and tgt_v.cause.dv is not None:
         cause_src = next(
@@ -1650,7 +1667,7 @@ def _finding(
             None,
         )
     src_l, tgt_l = r.src.label, r.tgt.label
-    src_e, tgt_e = en_label(tuple(r.src.path), c.short), en_label(tuple(r.tgt.path), c.short)
+    src_e, tgt_e = en_label(tuple(r.src.path), c.short), en_label(tuple(r.tgt.path), tc.short)
     bg = en = ""
     if kind == "dangling":
         bg = (
@@ -1671,7 +1688,9 @@ def _finding(
             en += f" It ceased on {broken} through {e}."
         if now is not None and now.slug != r.tgt.slug:
             bg += f" Текстът, към който препратката е сочела, сега е {now.label}."
-            en += f" The text it originally pointed to is now {en_label(tuple(now.path), c.short)}."
+            en += (
+                f" The text it originally pointed to is now {en_label(tuple(now.path), tc.short)}."
+            )
     elif kind == "repealed":
         bg = f"{src_l} препраща към {tgt_l}, която е отменена"
         en = f"{src_e} cites {tgt_e}, which has been repealed"
@@ -1703,7 +1722,7 @@ def _finding(
         en = f"{src_e} cites {tgt_e}. When the reference was enacted, a different text stood there"
         if now is not None:
             bg += f"; след преномериране той е {now.label}"
-            en += f"; after renumbering it is now {en_label(tuple(now.path), c.short)}"
+            en += f"; after renumbering it is now {en_label(tuple(now.path), tc.short)}"
         if broken and cause_src:
             b, e = _dv(cause_src)
             bg += f" (от {_fmt_date(broken)}, {b})"
@@ -1713,26 +1732,28 @@ def _finding(
     else:
         bg = f"{src_l} → {tgt_l}: {KIND_BG.get(kind, kind)}."
         en = f"{src_e} → {tgt_e}: {kind}."
-    if c.seed is not None:
+    # the cited act's seed first: "never existed" and the cited text rest on it
+    sc = tc if tc.seed is not None else (c if c.seed is not None else None)
+    if sc is not None:
         # Every fact of a seeded act rests on the seed: the citing or cited text, or, for
         # "never existed", the completeness of the seed's history (METHODOLOGY §4).
-        when = _fmt_date(c.history.base_in_force)
+        when = _fmt_date(sc.history.base_in_force)
         bg += (
-            f" Текстът към {when} е взет от официален консолидиран текст ({c.base.short[5:]},"
+            f" Текстът към {when} е взет от официален консолидиран текст ({sc.base.short[5:]},"
             " seed), не от ДВ; измененията след това са приложени от ДВ."
         )
         en += (
-            f" The text as of {c.history.base_in_force} comes from an official consolidated"
-            f" text ({c.base.short[5:]}, seed), not from ДВ; later amendments were applied"
+            f" The text as of {sc.history.base_in_force} comes from an official consolidated"
+            f" text ({sc.base.short[5:]}, seed), not from ДВ; later amendments were applied"
             " from ДВ."
         )
     if "partial" in facts:
         bg += " Част от фактите са непълни: стъпка от консолидацията не е приложена."
         en += " Some facts are partial: a consolidation step could not be applied."
-    elif "derived" in facts and c.seed is None:
+    elif "derived" in facts and sc is None:
         bg += " Фактите са получени чрез прилагане на измененията от ДВ."
         en += " The facts were derived by applying the ДВ amendments."
-    elif c.seed is None:
+    elif sc is None:
         bg += " Фактите са прочетени дословно от ДВ."
         en += " The facts were read verbatim from ДВ."
     bg += " " + _UNREVIEWED_BG
@@ -1748,7 +1769,7 @@ def _finding(
         )
     ]
     if cause_src is not None and tgt_v is not None and tgt_v.cause.type not in ("enacted", "seed"):
-        raw = _raw_for(c, cause_src, r.tgt.slug)
+        raw = _raw_for(tc, cause_src, r.tgt.slug)
         anchors.append(
             Anchor(
                 source="derived" if cause_src.seed else "dv",
@@ -1761,9 +1782,9 @@ def _finding(
     elif kind == "dangling":
         anchors.append(
             Anchor(
-                source="derived" if c.base.seed else "dv",
-                url=c.base.url,
-                sha256=c.base.sha256,
+                source="derived" if tc.base.seed else "dv",
+                url=tc.base.url,
+                sha256=tc.base.sha256,
                 fact=f"{tgt_l} не е създадена нито в обнародвания текст, нито с изменение",
             )
         )
@@ -1840,7 +1861,22 @@ def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probabl
     return "probable"
 
 
-def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
+@dataclass
+class Prepared:
+    """An act's units and references, before its findings (#112: judged on the corpus)."""
+
+    c: Consolidated
+    units: list[Unit]
+    refs: list[Reference]
+    origin: dict[str, VersionRec]
+    summary: ActSummary
+
+    def act(self) -> Act:
+        return Act(summary=self.summary, timeline=[], units=self.units,
+                   references=self.refs, findings=[])  # fmt: skip
+
+
+def prepare_act(c: Consolidated, registry: Registry, as_of: str) -> Prepared:
     units = build_units(c)
     refs, origin = build_references(c, units, registry)
     last = max((s.dv for s in c.history.sources.values()), key=lambda d: d.date)
@@ -1856,13 +1892,30 @@ def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
         consolidation="partial" if c.failed else "complete",
         health=health(0, []),
     )
+    return Prepared(c, units, refs, origin, summary)
+
+
+def finish_act(
+    p: Prepared,
+    as_of: str,
+    *,
+    corpus: sem.Corpus | None = None,
+    targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
+) -> Act:
     findings = build_findings(
-        c, units=units, refs=refs, origin=origin, summary=summary, as_of=as_of
-    )
-    summary.health = health(sum(1 for r in refs if _live_at(r, as_of)), findings)
+        p.c, units=p.units, refs=p.refs, origin=p.origin, summary=p.summary, as_of=as_of,
+        corpus=corpus, targets=targets,
+    )  # fmt: skip
+    p.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), findings)
     return Act(
-        summary=summary, timeline=timeline(c), units=units, references=refs, findings=findings
-    )
+        summary=p.summary, timeline=timeline(p.c), units=p.units, references=p.refs,
+        findings=findings,
+    )  # fmt: skip
+
+
+def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
+    """One act judged alone (its references into other acts are not judged)."""
+    return finish_act(prepare_act(c, registry, as_of), as_of)
 
 
 def build_graph(acts: list[Act], as_of: str) -> Graph:
@@ -1958,11 +2011,19 @@ def export(
     recipes = load_recipes()
     acts: list[Act] = []
     cons: list[Consolidated] = []
+    prepared: list[Prepared] = []
     for slug in slugs:
         if slug not in recipes:
             raise KeyError(f"no consolidation recipe for '{slug}' in consolidation.yaml")
         c = consolidate(slug, fetcher, registry, recipes[slug])
-        a = build_act(c, registry, as_of)
+        prepared.append(prepare_act(c, registry, as_of))
+    # #112: every act's references are judged against all the acts rebuilt in this run
+    corpus = lean.build_corpus([p.act() for p in prepared])
+    targets = {p.c.slug: (p.c, p.units) for p in prepared}
+    for p in prepared:
+        c = p.c
+        slug = c.slug
+        a = finish_act(p, as_of, corpus=corpus, targets=targets)
         doc = dump(a)
         validate(doc, "Act")
         write_json(out / "acts" / f"{slug}.json", doc)
@@ -1996,7 +2057,9 @@ __all__ = [
     "build_act",
     "consolidate",
     "export",
+    "finish_act",
     "health",
     "load_recipes",
+    "prepare_act",
     "validate",
 ]

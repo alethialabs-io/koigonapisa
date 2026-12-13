@@ -276,3 +276,10 @@ def test_a_recipe_override_restates_the_words_of_a_quote_slip() -> None:
     )  # fmt: skip
     text = c.history.versions["chl-1/al-1"][-1].node.text
     assert text == "В случаите по чл. 161 и 163а, ал. 2 – от лицето."
+
+
+def test_words_of_a_subletter_still_apply_to_its_letter() -> None:
+    # ЗВЕРБ (ДВ бр. 70/2024), § 34 (ДОПК чл. 142н, ал. 3, т. 1, б. „в“)
+    got = ops("В чл. 142н, ал. 3, т. 1, буква „в“, подбуква „аа“ думите „левовата "
+              "равностойност“ се заменят с „равностойността в евро“.")  # fmt: skip
+    assert [kind for kind, _, _, _ in got] == ["replace-words"]

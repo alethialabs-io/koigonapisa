@@ -96,7 +96,11 @@ def test_a_cited_unit_under_a_seed_repealed_ancestor_is_repealed_with_it() -> No
     # seed prints „Чл. 271. (Отм. – ДВ, бр. 99 от 1989 г.)“ without its алинеи
     from murtvi.certify import lean
     from murtvi.export.build import (
-        Recipe, complete_seeded, consolidate_sources, finish_act, prepare_act,
+        Recipe,
+        complete_seeded,
+        consolidate_sources,
+        finish_act,
+        prepare_act,
     )  # fmt: skip
     from murtvi.refs.registry import load_registry
     from murtvi.timeline import Source as Src

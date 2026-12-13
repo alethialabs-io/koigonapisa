@@ -32,6 +32,8 @@ When several hold at once, the most fundamental is reported, in the order shown.
 
 **Never a defect:** a citation of an act outside the corpus. It is reported as *out of scope*, not as broken.
 
+**Citations between acts of the corpus** (a provision of ЗОП citing an article of НК) are judged like citations within one act: against the cited act's own history, rebuilt the same way. The finding belongs to the citing act and links to the cited provision. When the cited act starts from a seed (an official consolidated text, §4), days before the seed's date are not judged: there the citation is unknown, not broken, so a reported breaking day is never earlier than that act's seed.
+
 **Not yet modelled** (planned): phrase-level Constitutional Court invalidation (`ks-partial`), expired deadlines, and blanket-referral cycles.
 
 ## 3. What is proved, and what is not

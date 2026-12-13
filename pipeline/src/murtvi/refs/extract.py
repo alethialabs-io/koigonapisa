@@ -69,6 +69,10 @@ _UNKNOWN_ACT_RE = re.compile(
     r"|(?:[A-ZА-Я][\w-]*\s+){0,2}(?:споразумени|спогодба|спогодбата|конвенция|договора|"
     r"регламента|директивата|протокола)\w*)"
 )
+#: After "предложение първо" or "във връзка с", an алинея is of the article just cited
+_SAME_ART_AFTER_RE = re.compile(
+    r"(?:(?:предложение|изречение)\s+\w+\s*(?:,|и)|във\s+връзка\s+с)\s*$"
+)
 #: An act named by its title earlier in the sentence ("по Указа за засилване на …")
 _ACT_NAMED_BEFORE_RE = re.compile(
     r"\b(?:по|на|от|в|съгласно)\s+(?P<name>(?:Указа|Закона|Наредбата|Правилника)\s+за\s+[^,;.()]+)"
@@ -296,6 +300,7 @@ def extract_refs(
     out: list[RefMatch] = []
     prev_same: Path | None = None
     prev_same_at = 0
+    last_art: Segment | None = None  # the article of the last citation, of any act
     last_other: tuple[str, str | None] | None = None
     #: the article last cited from another act, with that act
     last_other_art: tuple[Segment, str, str | None] | None = None
@@ -316,6 +321,18 @@ def extract_refs(
             ) is not None:
                 cm = replace(cs, end=cs.end + shift)
                 k = kd
+        elif (
+            last_art is not None
+            and cm.targets[0].start[0].t == "para"
+            and _SAME_ART_AFTER_RE.search(text[: k.start()])
+        ):
+            # "чл. 162, ал. 3, предложение първо и ал. 4"; "чл. 294, ал. 4 във връзка с ал. 2"
+            # (НПК чл. 35, ал. 2; чл. 194, ал. 6): an алинея of the article just cited
+            cm = replace(cm, targets=tuple(
+                Target((last_art, *t.start), (last_art, *t.end) if t.end else None)
+                if t.start and t.start[0].t == "para" else t
+                for t in cm.targets
+            ))  # fmt: skip
         elif (mb := _BARE_ART_RE.search(text[: k.start()])) and cm.targets[0].start[0].t == "para":
             # "съгласно 143я10, ал. 9 и 10": an article number without "чл." (a drafting
             # slip); read it as the article rather than completing from the citing unit
@@ -469,6 +486,8 @@ def extract_refs(
             # another act, are that act's
             target_act, act_text = sibling
             tail = (target_act, act_text, end, False)
+        if cm.targets[-1].start and cm.targets[-1].start[0].t == "art":
+            last_art = cm.targets[-1].start[0]
         if target_act != act:
             last_other = (target_act, act_text)
             if cm.targets[0].start and cm.targets[0].start[0].t == "art":

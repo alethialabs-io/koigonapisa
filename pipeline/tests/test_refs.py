@@ -320,3 +320,16 @@ def test_the_old_order_in_a_transitional_provision(registry):
                         exists=lambda p: False)  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in refs if r.path] == [
         (UNRESOLVED, "chl-218a/al-1/b-a")]  # fmt: skip
+
+
+def test_an_alineya_after_a_proposal_or_in_connection_is_of_the_last_article(registry):
+    # НПК чл. 35, ал. 2; чл. 194, ал. 6
+    def got(text):
+        refs = extract_refs(text, act="npk", src=parse_slug("chl-35/al-2"), registry=registry)
+        return [(r.act, path_slug(r.path)) for r in refs]
+
+    assert got("за престъпления по чл. 162, ал. 3, предложение първо и ал. 4, чл. 195, ал. 1, "
+               "т. 9 от Наказателния кодекс") == [("nk", "chl-162/al-3"), ("nk", "chl-162/al-4"),
+                                          ("nk", "chl-195/al-1/t-9")]  # fmt: skip
+    assert got("по чл. 294, ал. 4 във връзка с ал. 2, чл. 301 от Наказателния кодекс")[1:] == [
+        ("nk", "chl-294/al-2"), ("nk", "chl-301")]  # fmt: skip

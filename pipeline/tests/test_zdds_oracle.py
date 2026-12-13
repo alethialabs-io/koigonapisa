@@ -283,3 +283,13 @@ def test_words_of_a_subletter_still_apply_to_its_letter() -> None:
     got = ops("В чл. 142н, ал. 3, т. 1, буква „в“, подбуква „аа“ думите „левовата "
               "равностойност“ се заменят с „равностойността в евро“.")  # fmt: skip
     assert [kind for kind, _, _, _ in got] == ["replace-words"]
+
+
+def test_points_created_in_the_new_alineya() -> None:
+    # ДВ бр. 63/2017, § 2 (НПК чл. 25): "Досегашният текст става ал. 1 и в нея се създават
+    # т. 4 и 5:"
+    ctx = _Ctx(None, parse_slug("chl-25"), None)
+    text = "Досегашният текст става ал. 1 и в нея се създават т. 4 и 5:"
+    got, _ = classify_text(text, ctx, payload=["„4. а;", "5. б.“"])
+    assert [path_slug(t) for o in got if o.kind == "insert" for t in o.targets] == [
+        "chl-25/al-1/t-4", "chl-25/al-1/t-5"]  # fmt: skip

@@ -1182,6 +1182,22 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             if o.kind in ("repeal", "replace", "insert", "renumber") else o
             for o in ops
         ]  # fmt: skip
+    # "Досегашният текст става ал. 1 и в нея се създават т. 4 и 5:" (ДВ бр. 63/2017, § 2,
+    # НПК чл. 25): "в нея" is the new ал. 1, so the points are its own
+    for prev_op, next_op in itertools.pairwise(ops):
+        if (
+            prev_op.kind == "renumber"
+            and not prev_op.targets
+            and len(prev_op.to) == 1
+            and prev_op.to[0][-1].t == "para"
+            and regex.search(r"\bв\s+н(?:ея|его)\b", text)
+        ):
+            al = prev_op.to[0]
+            next_op.targets = [
+                (*al, *t[len(al) - 1 :]) if t[: len(al) - 1] == al[:-1] and t[len(al) - 1].t
+                in ("item", "letter") else t
+                for t in next_op.targets
+            ]  # fmt: skip
     # "думата „Общността“ се заменя с „Европейския съюз“, а думите „в рамките на Общността
     # или извън нея“ се заменят с „в рамките на Европейския съюз или извън него“" (ДВ бр.
     # 94/2010, § 29, ЗДДС): the words that contain the others go first, or they are gone

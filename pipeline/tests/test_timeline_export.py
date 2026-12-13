@@ -547,3 +547,35 @@ def test_a_reference_into_another_act_of_the_corpus_is_judged(registry: Registry
     # judged alone, the act does not judge references into other acts
     alone = build_act(zpp, registry, "2026-12-10")
     assert not [f for f in alone.findings if f.tgt.act == "sk"]
+
+
+def test_a_citation_older_than_the_cited_act_names_its_predecessor(registry: Registry) -> None:
+    # ДОПК ПЗР § 6, ал. 1 (2005): "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената
+    # стойност": the ЗДДС of 1999, not the ЗДДС of 2006 in the corpus
+    from murtvi.certify import lean
+    from murtvi.export.build import finish_act, prepare_act
+
+    sk_base = ["КОДЕКС", "Семеен кодекс", "Чл. 1. Първа.", "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+               "§ 1. Кодексът влиза в сила от деня на обнародването му в „Държавен "
+               "вестник“."]  # fmt: skip
+    sk = consolidate_sources(
+        slug="sk", short="СК", title="Семеен кодекс", kind="kodeks", genitive="Семейния кодекс",
+        base=(src("sk", 47, "2009-06-23", "Семеен кодекс"), sk_base), amendments=[],
+    )  # fmt: skip
+    base = [*BASE[:4], "Чл. 1а. Прилага се чл. 9 от Семейния кодекс.", *BASE[4:]]
+    old = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2005-02-08"), base), amendments=[],
+    )  # fmt: skip
+    p_sk, p_old = prepare_act(sk, registry, "2026-12-10"), prepare_act(old, registry, "2026-12-10")
+    corpus = lean.build_corpus([p_sk.act(), p_old.act()])
+    targets = {"sk": (sk, p_sk.units), "zpp": (old, p_old.units)}
+    act = finish_act(p_old, "2026-12-10", corpus=corpus, targets=targets)
+    assert not [f for f in act.findings if f.tgt.act == "sk"]
+
+
+def test_an_article_of_another_act_amended_by_this_one_is_spent(registry: Registry) -> None:
+    # ЗАНН of 1969, § 3: "Член 271 от Наказателния кодекс се изменя, както следва: …"
+    from murtvi.export.build import _OTHER_ACT_LEAD_RE
+
+    assert _OTHER_ACT_LEAD_RE.match("Член 271 от Наказателния кодекс се изменя, както следва:")

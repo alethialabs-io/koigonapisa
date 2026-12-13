@@ -1368,6 +1368,8 @@ _COMMENCEMENT_RE = re.compile(
 #: неприятели: В чл. 10, ал. 1 …" (НК, ПР of 1968): an act named without "(обн., …)"
 _OTHER_ACT_LEAD_RE = re.compile(
     r"^(?:Във|В)\s+(?:Закона|Кодекса|Указа|Наредбата|Правилника)\s+за\s+[^:;.()]{3,200}:"
+    # "§ 3. Член 271 от Наказателния кодекс се изменя, както следва: …" (ЗАНН of 1969)
+    r"|^(?:Член|Чл\.)\s+\d+[а-я]?\s+от\s+[А-Я][^():;]{3,120}?\s+се\s+(?:изменя|допълва)"
 )
 
 
@@ -1517,6 +1519,12 @@ def build_findings(
         if r.tgt.act not in targets or not r.tgt.path:
             continue  # out of the corpus, or the act as a whole ("този закон")
         tc, tunits = targets[r.tgt.act]
+        prom = (tc.promulgated or tc.base.dv).date
+        if r.tgt.act != c.slug and prom and r.live.from_ < prom:
+            # "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената стойност" in ДОПК's ПЗР of
+            # 2005: words enacted before the cited act was promulgated (ЗДДС, 2006) name the
+            # act of that title then in force, its predecessor; out of the corpus
+            continue
         stop = None if r.live.to is None else sem.day(r.live.to)
         sr = sem.Ref(
             r.id,

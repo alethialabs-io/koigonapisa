@@ -1170,6 +1170,16 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             and next_op.old
         ):
             next_op.near = prev_op.anchor
+    # "В § 1, т. 2 в буква „а“ подбуква „жж“ и в буква „б“ подбуква „бб“ се отменят" (ДВ бр.
+    # 107/2020, § 4, ЗДДС); "буква „а“ подбуква „гг“ се изменя така" (бр. 105/2014, § 27):
+    # our paths stop at the letter, so the op is not applied to the whole letter
+    if regex.search(r"подбукв[аи]\s+„[а-я]{2,3}“", text):
+        ops[:] = [
+            AmendOp(kind="unparsed", unit=o.unit, raw=o.raw, act=o.act, targets=o.targets,
+                    note="subletter (not modelled)")
+            if o.kind != "set-in-force" else o
+            for o in ops
+        ]  # fmt: skip
     # "думата „Общността“ се заменя с „Европейския съюз“, а думите „в рамките на Общността
     # или извън нея“ се заменят с „в рамките на Европейския съюз или извън него“" (ДВ бр.
     # 94/2010, § 29, ЗДДС): the words that contain the others go first, or they are gone

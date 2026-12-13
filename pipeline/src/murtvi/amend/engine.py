@@ -144,6 +144,12 @@ def strip_outer_quotes(lines: list[str]) -> list[str]:
     m = re.search(r"“\s*[.;,]?\s*$", last)
     if m:
         out[-1] = last[: m.start()]
+        if out[-1].count("„") > out[-1].count("“"):
+            # "„(1) … се вписва „режим на облагане на маржа – туристически услуги.“" (ДВ бр.
+            # 94/2012, § 34, ЗДДС чл. 142, ал. 1): one “ closed the inner and the outer quote
+            mp = re.search(r"[.;,]?$", out[-1])
+            k = mp.start() if mp else len(out[-1])
+            out[-1] = out[-1][:k] + "“" + out[-1][k:]
     return [x.strip() for x in out if x.strip()]
 
 
@@ -701,9 +707,9 @@ class ActState:
                 step.warnings.append(f"„{needle}“ inside a citation of another unit left unchanged")
                 hits = bare
         if op.note and "ambiguous" in op.note:
+            how = "приложена към всички срещания" if op.everywhere else "приложена както е посочено"
             step.warnings.append(
-                f"двусмислена разпоредба в ДВ; „{needle}“ приложена към всички срещания – "
-                "виж бележката в рецептата"
+                f"двусмислена разпоредба в ДВ; „{needle}“ {how} – виж бележката в рецептата"
             )
         if not op.everywhere:
             # "В чл. 132а, ал. 1 думите „този закон“ се заменят с „чл. 100, ал. 1“" with the

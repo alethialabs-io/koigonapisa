@@ -972,10 +972,19 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
         for ov in spec.get("overrides") or []:
             if ov.get("instruction") != loc.instruction.label:
                 continue
+            if "kind" in ov and ov["kind"] != loc.op.kind:
+                continue
             note = "; ".join(x for x in (loc.op.note, "ambiguous" if ov.get("ambiguous")
                                          else None) if x) or None  # fmt: skip
+            # "след думите „чл. 163а“ се добавя „ал. 2“" where the text reads „чл. 161 и
+            # 163а“ (ДВ бр. 102/2022, § 17, ЗДДС чл. 117, ал. 1, т. 4): the words as meant
             return replace(loc, op=replace(
-                loc.op, everywhere=bool(ov.get("everywhere", loc.op.everywhere)), note=note
+                loc.op,
+                everywhere=bool(ov.get("everywhere", loc.op.everywhere)),
+                anchor=ov.get("anchor", loc.op.anchor),
+                old=ov.get("old", loc.op.old),
+                new=ov.get("new", loc.op.new),
+                note=note,
             ))  # fmt: skip
     return loc
 

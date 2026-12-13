@@ -220,3 +220,59 @@ def test_a_whole_quoted_sentence_then_another_instruction_is_not_a_term() -> Non
         amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
     )  # fmt: skip
     assert c.history.versions["chl-1/al-1"][-1].node.text == "Първо. Ново второ. Трето."
+
+
+def test_normalisers_leave_latin_words_alone() -> None:
+    # ЗДДС чл. 62, ал. 5, т. 4: „VНES“ is the ДВ's own Cyrillic Н (ДВ бр. 63/2006), not ours
+    from murtvi.parse.normalize import normalize_text
+    from murtvi.parse.structure import cyrillic_letter
+
+    for t in ("във VIES-декларацията", "(OB, L 347)", "(ОВ, L 347)", "раздел IIIа"):
+        assert normalize_text(t) == t
+        assert cyrillic_letter(t) == t
+
+
+def test_an_inner_quote_the_outer_one_closed() -> None:
+    # ДВ бр. 94/2012, § 34 (ЗДДС чл. 142, ал. 1): "„(1) … се вписва „режим на облагане на
+    # маржа – туристически услуги.“"
+    from murtvi.amend.engine import strip_outer_quotes
+
+    got = strip_outer_quotes(["„(1) Се вписва „режим на облагане на маржа – услуги.“"])
+    assert got == ["(1) Се вписва „режим на облагане на маржа – услуги“."]
+    assert strip_outer_quotes(["„(1) Текст „термин“ още.“"]) == ["(1) Текст „термин“ още."]
+
+
+def test_subletters_are_not_applied_to_their_letter() -> None:
+    # ДВ бр. 107/2020, § 4 and бр. 105/2014, § 27 (ЗДДС § 1, т. 2 ДР): "в буква „а“ подбуква
+    # „жж“ … се отменят", "буква „а“ подбуква „гг“ се изменя така"
+    got = ops("В § 1, т. 2 в буква „а“ подбуква „жж“ и в буква „б“ подбуква „бб“ се отменят.")
+    assert got and all(kind == "unparsed" for kind, _, _, _ in got)
+
+
+def test_a_recipe_override_restates_the_words_of_a_quote_slip() -> None:
+    from dataclasses import replace as dc_replace
+
+    from murtvi.export.build import Recipe
+
+    # ДВ бр. 102/2022, § 17 (ЗДДС чл. 117, ал. 1, т. 4): "след думите „чл. 163а“ се добавя
+    # „ал. 2“" where the text reads "чл. 161 и 163а"
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) В случаите по чл. 161 и 163а – от лицето.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1, ал. 1 след думите „чл. 163а“ се добавя „ал. 2“.",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    am = dc_replace(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), id_mat=778)
+    override = {"instruction": "§ 1", "kind": "insert-words", "anchor": "163а",
+                "new": ", ал. 2", "ambiguous": True, "reason": "r"}  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base), amendments=[(am, zid)],
+        recipe=Recipe("zpp", {}, [{"idMat": 778, "overrides": [override]}]),
+    )  # fmt: skip
+    text = c.history.versions["chl-1/al-1"][-1].node.text
+    assert text == "В случаите по чл. 161 и 163а, ал. 2 – от лицето."

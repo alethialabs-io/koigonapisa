@@ -11,6 +11,7 @@ export interface Correction {
   id: string;
   date: string;
   area: CorrectionArea;
+  /** The act whose finding or text was wrong; null for a reading fixed across acts. */
   act: string | null;
   wrong: string;
   /** Commit(s) with the fix. */

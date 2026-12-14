@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 name: web
 on:
+  # every branch: corpus branches change data/export without a PR, and the web parses it
   push:
-    branches: [main]
     paths: ["apps/**", "packages/**", "data/demo/**", "data/export/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
   pull_request:
     paths: ["apps/**", "packages/**", "data/demo/**", "data/export/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]

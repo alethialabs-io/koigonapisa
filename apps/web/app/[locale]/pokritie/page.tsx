@@ -5,8 +5,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
-import { coveredRow, FINE_QUEUE } from "@/lib/coverage";
-import { getConsolidation, getIndex } from "@/lib/data";
+import { DELIBERATE_RULE, allDeliberate, indexHeadline } from "@/lib/buckets";
+import { DCOLS, coveredRow, denominatorRow, FINE_QUEUE } from "@/lib/coverage";
+import { getActs, getConsolidation, getIndex } from "@/lib/data";
 import { formatDate, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 
@@ -29,6 +30,12 @@ export default async function CoveragePage({ params }: { params: Params }) {
   const covered = new Set(rows.map((r) => r.short));
   const queue = FINE_QUEUE.filter((q) => !covered.has(q.short));
   const dv = (i?: { year: number; number: number }) => (i ? t("dvIssue", { number: i.number, year: i.year }) : "—");
+  const tk = await getTranslations("kind");
+  const dens = index.acts.map(denominatorRow).sort((x, y) => x.short.localeCompare(y.short, "bg"));
+  const tot = index.totals;
+  const head = indexHeadline(index);
+  const deliberate = allDeliberate(getActs());
+  const n = (v?: number) => (v === undefined ? "—" : v.toLocaleString("bg-BG"));
   return (
     <Container className="py-14">
       <p className="vx-eyebrow">{t("eyebrow")}</p>
@@ -83,6 +90,71 @@ export default async function CoveragePage({ params }: { params: Params }) {
         </table>
       </div>
       <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("completeNote")}</p>
+
+      <h2 id="denominators" className="mt-14 text-xl tracking-tight">{t("denominators")}</h2>
+      <p className="mt-2 max-w-3xl text-[14px] text-text-secondary">{t("denominatorsText")}</p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[880px] border-collapse text-left text-[13px]" data-denominators>
+          <thead>
+            <tr className="border-b border-border-strong">
+              {DCOLS.map((h) => (
+                <th key={h} scope="col" className={`vx-eyebrow py-2 pr-3 font-normal ${h === "act" ? "" : "text-right"}`}>{t(`dcol.${h}`)}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {dens.map((d) => (
+              <tr key={d.slug} className="border-b border-border font-mono tabular">
+                <td className="py-2 pr-3 font-sans"><Link href={`/akt/${d.slug}`} className="mc-link">{d.short}</Link></td>
+                <td className="py-2 pr-3 text-right">{n(d.extracted)}</td>
+                <td className="py-2 pr-3 text-right">{n(d.inScope)}</td>
+                <td className="py-2 pr-3 text-right">{n(d.checked)}</td>
+                <td className="py-2 pr-3 text-right">{n(d.outside)}</td>
+                <td className="py-2 pr-3 text-right">{n(d.wholeAct)}</td>
+                <td className="py-2 pr-3 text-right">{d.steps === undefined ? "—" : t("failedOf", { failed: n(d.failedSteps), steps: n(d.steps) })}</td>
+                <td className="py-2 pr-3 text-right">{d.defects}</td>
+                <td className="py-2 pr-3 text-right">{d.signals}</td>
+                <td className="py-2 pr-3 text-right">{d.deliberate ? <a href="#deliberate" className="mc-link">{d.deliberate}</a> : 0}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-t border-border-strong font-mono tabular">
+              <th scope="row" className="py-2 pr-3 text-left font-sans font-medium">{t("total", { count: dens.length })}</th>
+              <td className="py-2 pr-3 text-right">{n(tot.extracted)}</td>
+              <td className="py-2 pr-3 text-right">{n(tot.inScope)}</td>
+              <td className="py-2 pr-3 text-right">{n(tot.checked)}</td>
+              <td className="py-2 pr-3 text-right">{n(tot.outside)}</td>
+              <td className="py-2 pr-3 text-right">{n(tot.wholeAct)}</td>
+              <td className="py-2 pr-3 text-right">{tot.steps === undefined ? "—" : t("failedOf", { failed: n(tot.failedSteps), steps: n(tot.steps) })}</td>
+              <td className="py-2 pr-3 text-right">{head.defects}</td>
+              <td className="py-2 pr-3 text-right">{head.signals}</td>
+              <td className="py-2 pr-3 text-right">{head.deliberate}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <h2 id="deliberate" className="mt-14 scroll-mt-20 text-xl tracking-tight">{t("deliberateTitle")}</h2>
+      <p className="mt-2 max-w-3xl text-[14px] text-text-secondary">{t("deliberateText")}</p>
+      {deliberate.length ? (
+        <ol className="mt-4 max-w-4xl divide-y divide-border border-y border-border" data-deliberate={deliberate.length}>
+          {deliberate.map((d) => (
+            <li key={d.reference} className="py-2.5 text-[13.5px]">
+              <p>
+                <span className="mr-2 font-medium">{d.short}</span>
+                <Link href={`/akt/${d.src.act}/${d.src.slug}`} className="mc-link">{d.src.label}</Link>
+                <span className="text-text-tertiary"> → </span>
+                {d.tgt.label}
+                <span className="ml-2 text-text-tertiary">„{d.quote}“</span>
+              </p>
+              <p className="mt-0.5 text-[12.5px] text-text-secondary">{tk(d.kind)} · {DELIBERATE_RULE[d.rule][lang]}. {d.reason[lang]}</p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="mt-3 text-[13px] text-text-tertiary">{t("deliberateNone")}</p>
+      )}
 
       <h2 className="mt-14 text-xl tracking-tight">{t("outside")}</h2>
       <p className="mt-2 max-w-2xl text-[14px] text-text-secondary">{t("outsideText")}</p>

@@ -4,6 +4,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, TierMark } from "@/components/marks";
+import { Link } from "@/i18n/navigation";
+import { getIndex } from "@/lib/data";
 import { TIER_DEFINITION, trustBoundary, type Lang } from "@/lib/trust";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -19,6 +21,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const t = await getTranslations("pages.method");
   const tt = await getTranslations("tier");
   const tb = trustBoundary("repealed", "proven", lang);
+  const deliberate = getIndex().totals.deliberate;
   return (
     <Container className="py-14">
       <p className="vx-eyebrow">{t("eyebrow")}</p>
@@ -52,6 +55,16 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         <p>{t("p5")}</p>
         <h2>{t("s6")}</h2>
         <p>{t("p6")}</p>
+        <h2>{t("s8")}</h2>
+        <p>{t("p8")}</p>
+        <h2>{t("s9")}</h2>
+        <p>{t("p9")}</p>
+        <h2 id="deliberate">{t("s7")}</h2>
+        <p>
+          {t("p7")}{" "}
+          <Link href="/pokritie#deliberate">{t("deliberateLink")}</Link>
+          {deliberate !== undefined ? ` (${deliberate}).` : "."}
+        </p>
       </div>
     </Container>
   );

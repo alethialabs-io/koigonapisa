@@ -86,7 +86,7 @@
     "figure": "{count, plural, one {# dead reference} other {# dead references}}",
     "figureActs": "in {count, plural, one {# act} other {# acts}}",
     "lede": "We check every cross-reference in Bulgarian law: does it lead to a provision in force on the day you ask about? Every finding has a Lean 4 theorem and a link to the State Gazette.",
-    "secondary": "Checked by the Lean 4 kernel · {proven} confirmed by lawyers (review pending) · {signal} signals · {references} references checked · data as of {date}",
+    "secondary": "Checked by the Lean 4 kernel · {proven} confirmed by lawyers (review pending) · {signal} signals (each range once, apart) · {deliberate} deliberate references, not counted · {references} references checked · data as of {date}",
     "ctaActs": "See the leaderboard",
     "ctaMethod": "How we check",
     "leaderboard": "Most affected acts",
@@ -142,7 +142,12 @@
     "labyrinth": "Labyrinth: median {median} · p90 {p90} · max depth {max}",
     "unitsChanged": "Touched: {units}",
     "json": "JSON",
-    "annexesNotModelled": "This act's annexes (forms, tables, file layouts) are not consolidated. Their text here is as promulgated and does not reflect later amendments; do not rely on it as current."
+    "annexesNotModelled": "This act's annexes (forms, tables, file layouts) are not consolidated. Their text here is as promulgated and does not reflect later amendments; do not rely on it as current.",
+    "signalRanges": "{count, plural, one {# range} other {# ranges}} with a signal, each once ({members} provisions inside a working range)",
+    "deliberate": "Deliberate references to repealed text",
+    "deliberateLede": "The rule judges them defective and the Lean kernel has recorded their verdict, but the legislator wrote or left them on purpose. They are not findings: they count neither among the findings nor in the act's health.",
+    "deliberateCount": "{count, plural, one {# deliberate reference} other {# deliberate references}}, outside the findings count",
+    "verdict": "kernel verdict"
   },
   "inspector": {
     "eyebrow": "Proof inspector",
@@ -238,7 +243,14 @@
     "whatWrong": "What is wrong",
     "details": "Details",
     "downloadCard": "Download card",
-    "cardAlt": "Share card for finding {id} on koigonapisa.bg"
+    "cardAlt": "Share card for finding {id} on koigonapisa.bg",
+    "timing": "When it broke",
+    "basis": "Basis",
+    "basisValue": {
+      "proved": "Proved by the Lean kernel",
+      "mechanical": "Found by a program, not proved",
+      "reading": "Found by reading, confirmed by a second independent reading"
+    }
   },
   "review": {
     "action": "Dispute / confirm",
@@ -325,7 +337,14 @@
       "s5": "Health and labyrinth",
       "p5": "Act health is H = 100 · (1 − Σ w(kind) · t(tier) / references). In the demo, w = 1 for every kind, t = 1 for Proven, 0.6 for Probable and 0.2 for Signal. Labyrinth depth is the longest of the shortest paths from a provision to any reachable provision.",
       "s6": "Human review",
-      "p6": "Two lawyers annotate each sample independently and a third adjudicates. We publish Cohen's κ per class. Agreement with a language model is never presented as validation. Reviews also arrive through the Dispute / confirm form."
+      "p6": "Two lawyers annotate each sample independently and a third adjudicates. We publish Cohen's κ per class. Agreement with a language model is never presented as validation. Reviews also arrive through the Dispute / confirm form.",
+      "s7": "Deliberate references to repealed text",
+      "p7": "Some references cite repealed text on purpose. The rule judges them defective and the kernel records their verdict, but they are not findings and count neither in the totals nor in the health. We count and list them apart.",
+      "deliberateLink": "The list is on the coverage page",
+      "s8": "When the reference broke",
+      "p8": "Every finding says when its target broke against the day the citing provision's current text was enacted: after it (ended after the source), on or before that day (born broken: the words were written or restated when the target was already gone; often a drafting slip, still a defect), before the history we rebuild begins (before coverage), or undetermined.",
+      "s9": "Basis and kind",
+      "p9": "Every finding has a basis (proved by the Lean kernel; mechanical and reading are reserved for future classes) and a kind in Lexifina's shared classification: danglingRef (a target that never existed or is missing), refToInactive (repealed, unconstitutional, act repealed, not yet in force) and wrongReference (misdirected)."
     },
     "data": {
       "eyebrow": "Data",
@@ -692,7 +711,25 @@
     "nextText": "Ordered by how often they appear in penalty decrees (our estimate, not a measurement). Corrections welcome.",
     "toChecker": "Check a penalty decree",
     "total": "Total, {count} acts",
-    "annexesNotModelled": "Annexes (forms, tables, file layouts) are not consolidated: their text is shown as promulgated, without later amendments."
+    "annexesNotModelled": "Annexes (forms, tables, file layouts) are not consolidated: their text is shown as promulgated, without later amendments.",
+    "denominators": "Denominators",
+    "denominatorsText": "How many references we extracted from each act and where each went: in scope (citing a provision of an act in the corpus) and checked by the Lean kernel, or out of scope (citing an act outside the corpus, or an act as a whole). Also how many amendment steps we could not apply, the findings by tier, and the deliberate references we do not count.",
+    "dcol": {
+      "act": "Act",
+      "extracted": "Extracted",
+      "inScope": "In scope",
+      "checked": "Checked by Lean",
+      "outside": "Other act",
+      "wholeAct": "Whole act",
+      "failed": "Steps not applied",
+      "probable": "Findings",
+      "signals": "Signals (ranges)",
+      "deliberate": "Deliberate"
+    },
+    "failedOf": "{failed} of {steps}",
+    "deliberateTitle": "Deliberate references to repealed text",
+    "deliberateText": "References the rule judges defective that the legislator wrote or left on purpose: „по отменения чл. …“ (naming the repealed provision), a transitional provision enacted after the repeal, a repeal by the same act that amends the citing text, a provision re-created by the same act, words older than the cited act (naming its predecessor), and a text that ends before its target starts. We count and list them here, never in the findings count or the health. Each keeps its kernel verdict.",
+    "deliberateNone": "None."
   },
   "changes": {
     "eyebrow": "Amendments",
@@ -780,7 +817,7 @@
     "copyFailed": "Failed",
     "digest": "What changed (Markdown)",
     "none": "No broken references found.",
-    "signals": "{count, plural, one {and # signal not yet checked} other {and # signals not yet checked}}",
+    "signals": "{count, plural, one {and # range with a signal (a provision inside a working range), apart from the count} other {and # ranges with a signal (provisions inside working ranges), apart from the count}}",
     "footer": "Information, not legal advice. A „probable“ finding was found automatically and has not been checked by a lawyer; nothing becomes „Proven“ without legal review. What each tier means: /metodologia."
   }
 }

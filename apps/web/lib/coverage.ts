@@ -7,6 +7,7 @@
  */
 
 import type { ActSummary } from "@murtvi/schema";
+import { actHeadline } from "./buckets";
 
 /** The parts of `consolidation/<act>.json` the coverage page shows. */
 export interface ConsolidationFile {
@@ -48,6 +49,41 @@ export function coveredRow(s: ActSummary, c: ConsolidationFile | undefined): Cov
     ...(c?.annexes === "not-modelled" ? { annexesNotModelled: true } : {}),
     steps: c?.steps?.length ?? 0,
     findings: f ? f.proven + f.probable + f.signal : 0,
+  };
+}
+
+/** The denominators of one act (docs/PEERS.md F): undefined where the export has none. */
+export interface DenominatorRow {
+  slug: string;
+  short: string;
+  extracted?: number;
+  inScope?: number;
+  /** Kernel-checked on the data date (the act's kernel summary). */
+  checked?: number;
+  outside?: number;
+  wholeAct?: number;
+  steps?: number;
+  failedSteps?: number;
+  /** Findings that are not signals. */
+  defects: number;
+  /** Ranges with a signal, each once. */
+  signals: number;
+  deliberate: number;
+}
+
+export const DCOLS = ["act", "extracted", "inScope", "checked", "outside", "wholeAct", "failed", "probable", "signals", "deliberate"] as const;
+
+export function denominatorRow(s: ActSummary): DenominatorRow {
+  const c = s.coverage;
+  const h = actHeadline(s);
+  return {
+    slug: s.slug,
+    short: s.short,
+    ...(c ? { extracted: c.extracted, inScope: c.inScope, outside: c.outside, wholeAct: c.wholeAct, steps: c.steps, failedSteps: c.failedSteps } : {}),
+    ...(s.kernel ? { checked: s.kernel.checked } : {}),
+    defects: h.defects,
+    signals: h.signals,
+    deliberate: h.deliberate,
   };
 }
 

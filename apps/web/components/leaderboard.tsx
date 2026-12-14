@@ -8,6 +8,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { actHeadline } from "@/lib/buckets";
 import { formatDv } from "@/lib/format";
 import { actColumns, filterActs, sortActs, totals, type ActCol } from "@/lib/leaderboard";
 import type { Lang } from "@/lib/trust";
@@ -117,6 +118,7 @@ export function Leaderboard({ rows, lang }: { rows: ActSummary[]; lang: Lang }) 
                     : c === "references" ? a.health.references
                     : c === "median" ? a.health.labyrinth?.median
                     : c === "p90" ? a.health.labyrinth?.p90
+                    : c === "signal" ? actHeadline(a).signals
                     : a.health.findings[c];
                   const findings = c === "proven" || c === "probable" || c === "signal";
                   return (

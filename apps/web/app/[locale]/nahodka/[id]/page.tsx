@@ -12,6 +12,7 @@ import { FindingPanel } from "@/components/inspector";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
+import { timingText } from "@/lib/buckets";
 import { prerenderedFindings } from "@/lib/render-budget";
 import { findReference, getAct, getAllFindings, getFinding, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
@@ -149,6 +150,25 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
               <dt className="vx-eyebrow">{t("asOf")}</dt>
               <dd className="mt-1 font-mono tabular">{formatDate(f.asOf, lang)}</dd>
             </div>
+            {f.timing ? (
+              <div>
+                <dt className="vx-eyebrow">{t("timing")}</dt>
+                <dd className="mt-1 text-[13.5px]" data-timing={f.timing.case}>{timingText(f, lang)}</dd>
+              </div>
+            ) : null}
+            {f.basis || f.lexifinaKind ? (
+              <div>
+                <dt className="vx-eyebrow">{t("basis")}</dt>
+                <dd className="mt-1 text-[13px] text-text-secondary">
+                  {f.basis ? t(`basisValue.${f.basis}`) : null}
+                  {f.lexifinaKind ? (
+                    <span className="ml-2 font-mono text-[11.5px] text-text-tertiary">
+                      {f.basis ?? "—"} · <code>{f.lexifinaKind}</code>
+                    </span>
+                  ) : null}
+                </dd>
+              </div>
+            ) : null}
             {ref?.kernel?.theorem ? (
               <div>
                 <dt className="vx-eyebrow">{t("verdictList")}</dt>

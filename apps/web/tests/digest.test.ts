@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
+import { signalRanges } from "@/lib/buckets";
 import { atomFeed, digestEntries, digestMarkdown } from "@/lib/digest";
 import { demoDataset } from "./helpers";
 
@@ -10,11 +11,13 @@ const ds = demoDataset();
 describe("digest", () => {
   const all = digestEntries(ds.acts, "bg", { limit: 1000 });
 
-  it("lists every ДВ issue and every finding, newest first", () => {
+  it("lists every ДВ issue and every finding, each range of signals once, newest first", () => {
     const issues = ds.acts.reduce((n, a) => n + a.timeline.length, 0);
-    const findings = ds.acts.reduce((n, a) => n + a.findings.length, 0);
+    const findings = ds.acts.reduce((n, a) => n + a.findings.filter((f) => f.tier !== "signal").length, 0);
+    const ranges = ds.acts.reduce((n, a) => n + signalRanges(a.findings), 0);
     expect(all.filter((e) => e.kind === "issue")).toHaveLength(issues);
     expect(all.filter((e) => e.kind === "finding")).toHaveLength(findings);
+    expect(all.filter((e) => e.kind === "signal")).toHaveLength(ranges);
     const dates = all.map((e) => e.date);
     expect([...dates].sort().reverse()).toEqual(dates);
     expect(new Set(all.map((e) => e.id)).size).toBe(all.length);

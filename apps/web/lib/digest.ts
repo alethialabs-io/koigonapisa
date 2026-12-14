@@ -11,10 +11,12 @@
 import type { Act, Finding } from "@murtvi/schema";
 import { SITE_URL, formatDate, formatDv, localePath } from "./format";
 import { issueKey } from "./legal/changes";
+import { onePerRange } from "./buckets";
 import { TIER_LABEL, VERDICT, trustBoundary, type Lang } from "./trust";
 
 export interface DigestEntry {
-  kind: "issue" | "finding";
+  /** A ДВ issue; a finding that is not a signal; a range with a signal, once per range. */
+  kind: "issue" | "finding" | "signal";
   id: string;
   /** The day it happened: the ДВ issue's date, or the day the reference broke. */
   date: string;
@@ -43,7 +45,8 @@ export function digestEntries(acts: Act[], lang: Lang, opts: { since?: string; l
         url: `${SITE_URL}${localePath(lang, `/akt/${act.summary.slug}/izmenenia/${issueKey(e.dv)}`)}`,
       });
     }
-    for (const f of act.findings) out.push(findingEntry(f, lang));
+    for (const f of act.findings) if (f.tier !== "signal") out.push(findingEntry(f, lang));
+    for (const f of onePerRange(act.findings)) out.push({ ...findingEntry(f, lang), kind: "signal", id: `signal:${f.range ?? f.id}` });
   }
   return out
     .filter((e) => !opts.since || e.date >= opts.since)
@@ -102,6 +105,7 @@ export function digestMarkdown(entries: DigestEntry[], lang: Lang, since: string
   const L = lang === "bg";
   const issues = entries.filter((e) => e.kind === "issue");
   const findings = entries.filter((e) => e.kind === "finding");
+  const signals = entries.filter((e) => e.kind === "signal");
   const out = [`# ${L ? "Какво счупи ДВ" : "What the ДВ broke"}${since ? (L ? ` от ${formatDate(since, lang)}` : ` since ${formatDate(since, lang)}`) : ""}`, ""];
   if (audience) {
     out.push(
@@ -114,6 +118,11 @@ export function digestMarkdown(entries: DigestEntry[], lang: Lang, since: string
   out.push(`## ${L ? "Счупени препратки" : "Broken references"} (${findings.length})`, "");
   if (findings.length === 0) out.push(L ? "Няма нови." : "None new.", "");
   for (const e of findings) out.push(`- **${e.title}** — ${e.summary} ${e.url}`);
+  if (signals.length) {
+    out.push("", `## ${L ? "Сигнали, всеки диапазон веднъж" : "Signals, each range once"} (${signals.length})`, "");
+    out.push(L ? "Разпоредба вътре в диапазон, чиито други разпоредби действат: читателят има къде да отиде. Не се броят към счупените препратки." : "A provision inside a range whose other members work: a reader still has somewhere to go. Not counted among the broken references.", "");
+    for (const e of signals) out.push(`- ${e.title} — ${e.url}`);
+  }
   out.push("", `## ${L ? "Изменения" : "Amendments"} (${issues.length})`, "");
   if (issues.length === 0) out.push(L ? "Няма." : "None.", "");
   for (const e of issues) out.push(`- [${e.title}](${e.url})${e.summary ? ` — ${e.summary}` : ""}`);

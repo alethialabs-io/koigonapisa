@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ActSummary } from "@murtvi/schema";
+import { actHeadline } from "./buckets";
 import type { Lang } from "./trust";
 
 export type ActCol =
@@ -35,8 +36,9 @@ export function sortKey(a: ActSummary, c: ActCol): number | string | null {
       return a.health.references;
     case "proven":
     case "probable":
-    case "signal":
       return a.health.findings[c];
+    case "signal":
+      return actHeadline(a).signals; // each range once
     case "median":
       return a.health.labyrinth?.median ?? null;
     case "p90":
@@ -75,7 +77,7 @@ export function totals(rows: ActSummary[]) {
       references: t.references + a.health.references,
       proven: t.proven + a.health.findings.proven,
       probable: t.probable + a.health.findings.probable,
-      signal: t.signal + a.health.findings.signal,
+      signal: t.signal + actHeadline(a).signals,
     }),
     { references: 0, proven: 0, probable: 0, signal: 0 },
   );

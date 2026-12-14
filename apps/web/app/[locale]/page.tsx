@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckBox } from "@/components/check-box";
 import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
+import { actHeadline, indexHeadline } from "@/lib/buckets";
 import { getIndex, latestBreaks } from "@/lib/data";
 import { formatDate, formatDv } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
@@ -23,6 +24,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const index = getIndex();
   const top = [...index.acts].sort((a, b) => a.health.score - b.health.score).slice(0, 5);
   const breaks = latestBreaks(5);
+  const head = indexHeadline(index);
 
   return (
     <>
@@ -31,14 +33,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Container className="relative py-20 md:py-28">
           <p className="vx-eyebrow">{t("eyebrow")}</p>
           <h1 className="mt-5 max-w-4xl text-[length:var(--text-display-md)] leading-[1.05] md:text-[length:var(--text-display-lg)]">
-            <span className="tabular">{t("figure", { count: index.totals.proven + index.totals.probable })}</span>{" "}
+            <span className="tabular">{t("figure", { count: head.defects })}</span>{" "}
             <span className="text-text-tertiary">{t("figureActs", { count: index.totals.acts })}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
           <p className="mt-4 font-mono text-[12px] tabular text-text-tertiary">
             {t("secondary", {
               proven: index.totals.proven,
-              signal: index.totals.signal,
+              signal: head.signals,
+              deliberate: head.deliberate,
               references: index.totals.references,
               date: formatDate(index.asOf, lang),
             })}
@@ -113,7 +116,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     {a.health.findings.probable > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.probable}</Link> : <span className="text-text-tertiary">0</span>}
                   </td>
                   <td className="py-2.5 pl-4 text-right font-mono tabular">
-                    {a.health.findings.signal > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.signal}</Link> : <span className="text-text-tertiary">0</span>}
+                    {actHeadline(a).signals > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{actHeadline(a).signals}</Link> : <span className="text-text-tertiary">0</span>}
                   </td>
                 </tr>
               ))}

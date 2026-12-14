@@ -7,6 +7,7 @@
  */
 
 import type { Act, Finding } from "@murtvi/schema";
+import { signalRanges } from "./buckets";
 import { COMMITTEES, actsOfCommittee } from "./committees";
 import { SITE_URL, formatDate, formatDv, localePath } from "./format";
 import { TIER_LABEL, type Lang } from "./trust";
@@ -22,7 +23,7 @@ export interface CommitteeList {
 const byBroken = (a: Finding, b: Finding) =>
   (a.brokenSince?.date ?? "9999").localeCompare(b.brokenSince?.date ?? "9999") || a.id.localeCompare(b.id);
 
-/** One list per committee, in the registry's order; signals are counted, not listed. */
+/** One list per committee, in the registry's order; signals are counted (each range once), not listed. */
 export function committeeLists(acts: Act[]): CommitteeList[] {
   return Object.entries(COMMITTEES.committees).map(([id, c]) => {
     const mine = actsOfCommittee(id);
@@ -33,7 +34,7 @@ export function committeeLists(acts: Act[]): CommitteeList[] {
         short: a.summary.short,
         title: a.summary.title,
         breaks: a.findings.filter((f) => f.tier !== "signal").sort(byBroken),
-        signals: a.findings.filter((f) => f.tier === "signal").length,
+        signals: signalRanges(a.findings), // each range once
       }))
       .sort((x, y) => y.breaks.length - x.breaks.length || x.short.localeCompare(y.short, "bg"));
     return { id, name: c.name, url: c.url, acts: rows, total: rows.reduce((n, r) => n + r.breaks.length, 0) };

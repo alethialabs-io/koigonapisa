@@ -36,6 +36,21 @@ When several hold at once, the most fundamental is reported, in the order shown.
 
 **Not yet modelled** (planned): phrase-level Constitutional Court invalidation (`ks-partial`), expired deadlines, and blanket-referral cycles.
 
+**Lexifina kinds.** For comparison with peer projects (docs/PEERS.md), each finding also records its kind in Lexifina's shared classification ([STANDARDS.md](https://github.com/lexifina/awesome-formal-law/blob/main/STANDARDS.md) §2) as `lexifinaKind`: `dangling` and `absent` are `danglingRef`; `repealed`, `ks-voided`, `act-repealed` and `pending` are `refToInactive`; `misdirected` is `wrongReference`. An orphaned regulation takes the kind of the defect beneath it.
+
+### 2a. Timing
+
+Each finding records *when* its target broke (`brokenSince`) against the day the citing words were enacted, following the timing cases of VLRS (docs/PEERS.md). The day the words were enacted is the start of the citing unit's current text version: a later restatement of the provision counts as enacting its words again. For a text taken from a seed (§5), it is the in-force day of the latest „Нов/Изм./Доп. – ДВ, бр. …“ note on the provision, or a „Нов“ note on a unit that holds it; with no such note, the act's promulgation.
+
+| `timing.case` | bg | Meaning |
+|---|---|---|
+| `ended-after-source` | счупена след приемането | The target broke after the citing words were enacted |
+| `born-broken` | родена счупена | The target broke on or before that day: the words were written or restated when the target was already gone |
+| `before-coverage` | преди покритието | The cited act starts from a seed that already shows the target gone, and the citing words are older than the seed: the break lies before the history we rebuild |
+| `undetermined` | неопределено | One of the two days is unknown |
+
+A born-broken finding is often a drafting slip: the drafter copied or restated a citation without checking it. It is still a defect and keeps its tier. `timing.enacted` gives the day used.
+
 ## 3. What is proved, and what is not
 
 **Proved by the Lean 4 kernel, once, for all inputs:**
@@ -45,9 +60,38 @@ When several hold at once, the most fundamental is reported, in the order shown.
 
 **Proved by the kernel, per finding:** for the extracted facts, the checker returns this defect on this day, and the reference first broke on this day. Each finding links to its theorem, and the `#print axioms` audit lists only Lean's three standard axioms.
 
-**Proved by the kernel, for every reference in scope:** its verdict on the data date. References are proved in *verdict lists*, up to 60 at a time: `refs.map (fun r => check corpus r asOf) = [.ok, .ok, .inactive, …]`, and each reference records its theorem and its place in the list (`kernel` in the export). An `ok` entry means, through `ok_of_map`, that on that day no defect of the definitions above holds for the reference and the cited provision has a version in force. Only such a reference is shown as „в ред“ with Lean behind it. References with findings are in the lists too, with their defect, proved a second time. A few references the rule judges defective have no finding, because the pipeline keeps them on purpose (the legislator repealed the citation together with its target, or the words name an act the corpus does not hold): their kernel verdict is recorded as it is, and they are not shown as in order by Lean.
+**Proved by the kernel, for every reference in scope:** its verdict on the data date. References are proved in *verdict lists*, up to 60 at a time: `refs.map (fun r => check corpus r asOf) = [.ok, .ok, .inactive, …]`, and each reference records its theorem and its place in the list (`kernel` in the export). An `ok` entry means, through `ok_of_map`, that on that day no defect of the definitions above holds for the reference and the cited provision has a version in force. Only such a reference is shown as „в ред“ with Lean behind it. References with findings are in the lists too, with their defect, proved a second time. A few references the rule judges defective are *deliberate* (§3a): they are not findings, their kernel verdict is recorded as it is, and they are not shown as in order by Lean. `murtvi certify` refuses an export in which a reference judged defective is neither a finding nor listed as deliberate.
 
 **Out of scope, judged by nothing:** a reference to an act outside the corpus, or to an act as a whole („този закон“). It is neither checked nor counted as in order; the site and the export say „извън обхвата“.
+
+### 3a. Deliberate references to repealed text
+
+Some references cite text that is repealed, voided or not yet in force, and the legislator meant it that way. The rule judges them defective, and the kernel proves that verdict in the verdict lists, but they are **not findings**. Each act lists them under `deliberate` in the export, each with its reference, its defect kind, the rule that keeps it and a reason in Bulgarian and English. The site shows them on the act page and on `/pokritie` as „Умишлени препратки към отменен текст“. They are counted (`coverage.deliberate`, `totals.deliberate`), but never in the findings counts or in the health score.
+
+| `rule` | When |
+|---|---|
+| `named-repealed` | The text itself calls the cited unit repealed: „по отменения чл. 91“, „на отменената ал. 3“ |
+| `transitional-after-break` | A transitional provision (ПР, ПЗР, ПДР) enacted after the cited unit was repealed or voided, to settle the consequences (КСО ПЗР § 4б, ДВ бр. 60/2011, on § 4а, voided by КС Решение № 7/2011) |
+| `repealed-together` | The act that repeals the cited unit (or rewrites the unit that held it) amends the citing unit from the same day: the legislator saw the citation and left it |
+| `recreated-together` | A voided or repealed unit is created again under its number by an act that also amends the citing article (ГПК чл. 329, ал. 2 → чл. 78а) |
+| `predecessor-act` | Citing words older than the cited act name the act of that title then in force, its predecessor, which is not in the corpus (ДОПК ПЗР § 6 → ЗДДС of 1999) |
+| `no-overlap` | The citing text ends before the cited unit ever enters into force (КСО чл. 193, ал. 11 → чл. 177б) |
+
+A redirect rule addressed to other acts („Препращането във всички нормативни актове към … се смята за препращане към …“, ЗАНН § 2 ДР) is not a reference of the act at all: the extractor reads no reference in it, so it is in neither list.
+
+### 3b. Denominators
+
+Every act's summary (`coverage` in `index.json` and in the act file) publishes the numbers its findings should be read against, and `totals` sums them:
+
+- `extracted`: references extracted, on any day; `extracted = inScope + outside + wholeAct`;
+- `inScope`: citing a unit of an act in the corpus; these are judged by the rule and put in the verdict lists;
+- `kernel.checked` (and `totals.checked`): references whose verdict on the data date the kernel has checked;
+- `outside`: citing an act outside the corpus; `wholeAct`: citing an act as a whole;
+- `steps` and `failedSteps` (`failedAnnexSteps` of them on annexes): amendment steps, and those not applied because they could not be parsed or did not fit the text;
+- the findings by tier (`health.findings`), with `signalRanges`: the ranges with a Сигнал member, each range once (§4);
+- `deliberate`: the deliberate references (§3a).
+
+`/pokritie` shows them per act and in total.
 
 **Not proved by Lean:** that the facts were read correctly from Държавен вестник. That covers:
 - that the parser found the right reference;
@@ -72,11 +116,26 @@ That is the **reading**, and it is checked by:
 
 Until the first human review round is complete, **no finding is shown as Доказано**, however strong the kernel proof.
 
+**Tier × basis.** The tier says how far the *reading* is confirmed; the basis says how the *verdict* is known, following Lexifina's STANDARDS §3. They are recorded apart (`tier`, `basis`):
+
+| `basis` | Meaning | Tiers it can have |
+|---|---|---|
+| `proved` | The kernel proof is attached (`proof`); set by `murtvi certify` | Доказано, Вероятно, Сигнал (a range member) |
+| `mechanical` | Found by a program, not proved (reserved) | Вероятно, Сигнал |
+| `reading` | Found by reading, kept only when a second independent reading agrees (reserved) | Вероятно, Сигнал |
+
+Every finding published today is `proved`. A reading is never marked proved.
+
 **Ranges.** A range („чл. 164, ал. 1 – 7“, „букви „а“ – „ж““) is read as every unit between its
 endpoints. When a unit strictly inside the range is repealed, voided or missing but another unit
 of the same range still works, the defect is a **Сигнал**: the text never names that unit, and a
 reader still has somewhere to go. The endpoints, and units listed one by one („чл. 78 и 78а“),
 are named in the text and keep their tier.
+
+A range-member signal carries `range`, the key of its range, shared by its members. The headline
+counts (home page, act cards, `/komisii`, the digest) count the findings that are not signals, and
+state the signals separately, **each range once** (`coverage.signalRanges`), however many of its
+members are gone.
 
 ## 5. Sources
 

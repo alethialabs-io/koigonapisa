@@ -9,6 +9,7 @@
 
 import type { Act, Finding, Index, Reference, Unit } from "@murtvi/schema";
 import { SITE_URL, formatCause, formatDate, formatDv, localePath } from "./format";
+import { actHeadline, indexHeadline, timingText } from "./buckets";
 import { refKernel } from "./legal/ref-kernel";
 import { versionAt } from "./legal/timeline";
 import { TIER_DEFINITION, TIER_LABEL, VERDICT, kernelVerdictWord, trustBoundary, type Lang } from "./trust";
@@ -41,6 +42,9 @@ export function findingMarkdown(f: Finding, lang: Lang, opts: { demo?: boolean; 
     const cause = f.brokenSince.cause ? ` (${formatCause(f.brokenSince.cause, lang)})` : "";
     lines.push(`- ${L ? "Счупено от" : "Broken since"}: ${f.brokenSince.date}${cause}`);
   }
+  const when = timingText(f, lang);
+  if (when) lines.push(`- ${L ? "Кога" : "Timing"} (${f.timing!.case}): ${when}`);
+  if (f.basis || f.lexifinaKind) lines.push(`- ${L ? "Основание / вид (Lexifina)" : "Basis / kind (Lexifina)"}: ${f.basis ?? "—"} / ${f.lexifinaKind ?? "—"}`);
   lines.push(`- ${L ? "Постоянен адрес" : "Permalink"}: ${findingUrl(lang, f.id)}`);
   lines.push("");
   lines.push(`**${L ? "Граница на доверие" : "Trust boundary"}.** ${tb.proves} ${tb.doesNotProve}`);
@@ -83,7 +87,7 @@ export function actMarkdown(act: Act, lang: Lang, opts: { demo: boolean; asOf: s
   out.push(`- ${L ? "Състояние към" : "State as of"}: ${opts.asOf}`);
   out.push(`- ${L ? "Здраве" : "Health"}: ${s.health.score}/100 · ${s.health.references} ${L ? "препратки" : "references"}`);
   out.push(
-    `- ${L ? "Находки" : "Findings"}: ${s.health.findings.proven} ${TIER_LABEL.proven[lang]} · ${s.health.findings.probable} ${TIER_LABEL.probable[lang]} · ${s.health.findings.signal} ${TIER_LABEL.signal[lang]}`,
+    `- ${L ? "Находки" : "Findings"}: ${s.health.findings.proven} ${TIER_LABEL.proven[lang]} · ${s.health.findings.probable} ${TIER_LABEL.probable[lang]} · ${actHeadline(s).signals} ${TIER_LABEL.signal[lang]} (${L ? "диапазони, всеки веднъж" : "ranges, each once"}) · ${actHeadline(s).deliberate} ${L ? "умишлени препратки, извън броя" : "deliberate references, not counted"}`,
   );
   if (s.promulgated) out.push(`- ${L ? "Обнародван" : "Promulgated"}: ${formatDv(s.promulgated, lang)}`);
   out.push(`- ${L ? "Последно изменение" : "Last amended"}: ${formatDv(s.lastAmended, lang)}`);
@@ -104,6 +108,10 @@ export function actMarkdown(act: Act, lang: Lang, opts: { demo: boolean; asOf: s
     for (const f of act.findings) {
       out.push(`- [${f.src.label} → ${f.tgt.label}](${findingUrl(lang, f.id)}.md) — ${TIER_LABEL[f.tier][lang]}, ${VERDICT[f.kind][lang]}`);
     }
+  }
+  if (act.deliberate?.length) {
+    out.push("", `## ${L ? "Умишлени препратки към отменен текст (не са находки)" : "Deliberate references to repealed text (not findings)"}`, "");
+    for (const d of act.deliberate) out.push(`- ${d.src.label} → ${d.tgt.label} („${d.quote}“) — ${VERDICT[d.kind][lang]}; ${d.reason[lang]}`);
   }
   return out.join("\n") + "\n";
 }
@@ -144,7 +152,7 @@ export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}
     "",
   );
   if (index.demo) out.push("**This deployment serves synthetic demo data: every act below is fictional. Do not cite it as Bulgarian law.**", "");
-  out.push(`Data as of ${index.asOf}. ${index.totals.acts} acts, ${index.totals.references} references, ${index.totals.proven} proven, ${index.totals.probable} probable, ${index.totals.signal} signal findings.`, "");
+  out.push(`Data as of ${index.asOf}. ${index.totals.acts} acts, ${index.totals.references} references, ${index.totals.proven} proven, ${index.totals.probable} probable findings, ${indexHeadline(index).signals} ranges with a signal (each range once), ${indexHeadline(index).deliberate} deliberate references to repealed text (listed apart, never counted).`, "");
   out.push("## Trust boundary", "");
   out.push("Lean proves: given these facts, the rule returns the verdict. Lean does not prove: that the facts were read correctly. That is checked against the sources (link to ДВ) and by human review. Always quote the tier and this boundary with a finding.", "");
   out.push("## Tiers", "");
@@ -160,7 +168,7 @@ export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}
   out.push("", "## Acts", "");
   for (const a of acts) {
     const s = a.summary;
-    out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — health ${s.health.score}/100, ${s.health.findings.proven + s.health.findings.probable + s.health.findings.signal} findings`);
+    out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — health ${s.health.score}/100, ${actHeadline(s).defects} findings, ${actHeadline(s).signals} signals`);
   }
   out.push("", "## Docs", "");
   out.push(`- [Methodology](${SITE_URL}/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/za-ai)`, `- [Downloads](${SITE_URL}/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);

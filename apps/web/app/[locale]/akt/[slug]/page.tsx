@@ -9,6 +9,7 @@ import { DayLink, DayScope } from "@/components/day";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
+import { DELIBERATE_RULE, actHeadline } from "@/lib/buckets";
 import { getAct, getActs, getConsolidation, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
@@ -54,6 +55,9 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const h = s.health;
   const k = s.kernel;
   const targets = targetsFor(act.findings);
+  const head = actHeadline(s);
+  const deliberate = act.deliberate ?? [];
+  const tk = await getTranslations("kind");
   const stops = stopsForActs(relatedActs(act));
   const statusLabel = s.status === "repealed" ? t("repealed") : s.status === "pending" ? t("pendingAct") : t("inForce");
 
@@ -149,10 +153,18 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
                 {(["proven", "probable", "signal"] as const).map((tier) => (
                   <li key={tier} className="flex items-center justify-between">
                     <TierMark tier={tier} label={tt(tier)} />
-                    <span className="font-mono tabular">{h.findings[tier]}</span>
+                    <span className="font-mono tabular">{tier === "signal" ? head.signals : h.findings[tier]}</span>
                   </li>
                 ))}
               </ul>
+              {h.findings.signal ? (
+                <p className="mt-2 text-[12px] text-text-tertiary">{t("signalRanges", { count: head.signals, members: h.findings.signal })}</p>
+              ) : null}
+              {deliberate.length ? (
+                <p className="mt-2 text-[12px] text-text-tertiary">
+                  <a href="#deliberate" className="mc-link">{t("deliberateCount", { count: deliberate.length })}</a>
+                </p>
+              ) : null}
               {h.labyrinth ? (
                 <p className="mt-4 font-mono text-[11.5px] text-text-tertiary">
                   {t("labyrinth", { median: h.labyrinth.median ?? 0, p90: h.labyrinth.p90 ?? 0, max: h.labyrinth.maxDepth ?? 0 })}
@@ -160,6 +172,32 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
               ) : null}
             </section>
             <ActFindings act={slim} targets={targets} lang={lang} />
+            {deliberate.length ? (
+              <section id="deliberate" aria-labelledby="deliberate-h" className="scroll-mt-20">
+                <h2 id="deliberate-h" className="text-xl tracking-tight">{t("deliberate")}</h2>
+                <p className="mt-2 text-[13px] text-text-secondary">{t("deliberateLede")}</p>
+                <ol className="mt-4 divide-y divide-border border-y border-border">
+                  {deliberate.map((d) => {
+                    const verdict = act.references.find((r) => r.id === d.reference)?.kernel?.verdict;
+                    return (
+                      <li key={d.reference} className="py-3 text-[13.5px]" data-rule={d.rule}>
+                        <p>
+                          <DayLink href={`/akt/${d.src.act}/${d.src.slug}`} className="mc-link">{d.src.label}</DayLink>
+                          <span className="text-text-tertiary"> → </span>
+                          {d.tgt.label}
+                          <span className="ml-2 text-text-tertiary">„{d.quote}“</span>
+                        </p>
+                        <p className="mt-1 text-[12.5px] text-text-secondary">
+                          {tk(d.kind)} · {DELIBERATE_RULE[d.rule][lang]}
+                          {verdict ? <span className="ml-2 font-mono text-[11px] text-text-tertiary">{t("verdict")}: {verdict}</span> : null}
+                        </p>
+                        <p className="mt-1 text-[12.5px] text-text-secondary">{d.reason[lang]}</p>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            ) : null}
           </div>
         </div>
 

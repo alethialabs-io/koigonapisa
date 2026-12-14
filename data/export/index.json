@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:17:46Z",
+  "generatedAt": "2026-12-14T18:26:14Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -133,12 +133,12 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.5,
-        "references": 3829,
+        "score": 99.8,
+        "references": 3807,
         "findings": {
           "proven": 0,
-          "probable": 25,
-          "signal": 17
+          "probable": 9,
+          "signal": 2
         }
       }
     },
@@ -245,11 +245,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.2,
-        "references": 1973,
+        "score": 99.4,
+        "references": 1963,
         "findings": {
           "proven": 0,
-          "probable": 24,
+          "probable": 20,
           "signal": 1
         }
       }
@@ -303,7 +303,7 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.4,
+        "score": 99.6,
         "references": 380,
         "findings": {
           "proven": 0,
@@ -358,11 +358,11 @@
       "status": "in-force",
       "consolidation": "complete",
       "health": {
-        "score": 99.7,
-        "references": 547,
+        "score": 100.0,
+        "references": 543,
         "findings": {
           "proven": 0,
-          "probable": 2,
+          "probable": 0,
           "signal": 1
         }
       }
@@ -449,7 +449,7 @@
         "references": 1188,
         "findings": {
           "proven": 0,
-          "probable": 2,
+          "probable": 1,
           "signal": 1
         }
       }
@@ -474,12 +474,12 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.8,
-        "references": 2132,
+        "score": 99.9,
+        "references": 1940,
         "findings": {
           "proven": 0,
-          "probable": 5,
-          "signal": 9
+          "probable": 3,
+          "signal": 4
         }
       }
     },
@@ -654,9 +654,9 @@
   ],
   "totals": {
     "acts": 23,
-    "references": 28646,
+    "references": 28418,
     "proven": 0,
-    "probable": 97,
-    "signal": 108
+    "probable": 72,
+    "signal": 88
   }
 }

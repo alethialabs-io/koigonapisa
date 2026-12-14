@@ -42672,1014 +42672,6 @@
       ]
     },
     {
-      "slug": "chl-36a/al-1/t-4",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 4",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "разясненията, предоставени от възложителите във връзка с обществените поръчки;",
-          "textSha256": "4bd392222eaa023429878f2ef9e32fa4e2aae1c946a3e2b8cb7facdd421e07ba",
-          "consolidation": "derived",
-          "lineage": 2562
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "разясненията, предоставени от възложителите във връзка с обществените поръчки;",
-          "textSha256": "4bd392222eaa023429878f2ef9e32fa4e2aae1c946a3e2b8cb7facdd421e07ba",
-          "consolidation": "derived",
-          "lineage": 2562
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2562
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-5",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 5",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "протоколите и окончателните доклади на комисиите за провеждане на процедурите;",
-          "textSha256": "aab0f5ba06998cc2d5101fff2e7d19730ef2d85ad07c053469fc0564010fadb3",
-          "consolidation": "derived",
-          "lineage": 2563
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "протоколите и окончателните доклади на комисиите за провеждане на процедурите;",
-          "textSha256": "aab0f5ba06998cc2d5101fff2e7d19730ef2d85ad07c053469fc0564010fadb3",
-          "consolidation": "derived",
-          "lineage": 2563
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2563
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-6",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 6,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 6",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "договорите за обществени поръчки и рамковите споразумения, включително приложенията към тях;",
-          "textSha256": "6f2d3f65399e849e2d7d8c306196d62b59b10368769a83bb59b6222219691fac",
-          "consolidation": "derived",
-          "lineage": 2564
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "договорите за обществени поръчки и рамковите споразумения, включително приложенията към тях;",
-          "textSha256": "6f2d3f65399e849e2d7d8c306196d62b59b10368769a83bb59b6222219691fac",
-          "consolidation": "derived",
-          "lineage": 2564
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2564
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-7",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 7,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 7",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "договорите за подизпълнение;",
-          "textSha256": "f23b8f80d2778a470d7025c5555ac55bb7e4c3584f1b73a2d21dd4e1aafa6693",
-          "consolidation": "derived",
-          "lineage": 2565
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "договорите за подизпълнение;",
-          "textSha256": "f23b8f80d2778a470d7025c5555ac55bb7e4c3584f1b73a2d21dd4e1aafa6693",
-          "consolidation": "derived",
-          "lineage": 2565
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2565
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-8",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 8",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "допълнителните споразумения за изменения на договорите за обществени поръчки и рамковите споразумения;",
-          "textSha256": "5fe8e031bbc7a819e1167bb022a65facefe4b7b64e249a2496ff09db27da6308",
-          "consolidation": "derived",
-          "lineage": 2566
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "допълнителните споразумения за изменения на договорите за обществени поръчки и рамковите споразумения;",
-          "textSha256": "5fe8e031bbc7a819e1167bb022a65facefe4b7b64e249a2496ff09db27da6308",
-          "consolidation": "derived",
-          "lineage": 2566
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2566
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-9",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 9,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 9",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "обявите за събиране на оферти и поканите до определени лица, както и информация за възлагането по този ред;",
-          "textSha256": "649765bffa31138a021149111292a4023ea6fd9cf64f4fc8d240b2291273c6e9",
-          "consolidation": "derived",
-          "lineage": 2567
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "обявите за събиране на оферти и поканите до определени лица, както и информация за възлагането по този ред;",
-          "textSha256": "649765bffa31138a021149111292a4023ea6fd9cf64f4fc8d240b2291273c6e9",
-          "consolidation": "derived",
-          "lineage": 2567
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2567
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-10",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 10,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 10",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "информация при производство по обжалване;",
-          "textSha256": "2b68cdc43b691da7efaf726ef0b9f4a2bff7bec1bbcd49f1469fd32464b8448b",
-          "consolidation": "derived",
-          "lineage": 2568
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "информация при производство по обжалване;",
-          "textSha256": "2b68cdc43b691da7efaf726ef0b9f4a2bff7bec1bbcd49f1469fd32464b8448b",
-          "consolidation": "derived",
-          "lineage": 2568
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2568
-        }
-      ]
-    },
-    {
-      "slug": "chl-36a/al-1/t-11",
-      "path": [
-        {
-          "t": "art",
-          "n": 36,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 11,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 36а, ал. 1, т. 11",
-      "parent": "chl-36a/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "становищата на Агенцията по обществени поръчки във връзка с осъществявания от нея предварителен контрол.",
-          "textSha256": "9e4fe53fe87349c229dd0db5a8550f59224fef5c6cdd435f8a803f0d6633cb65",
-          "consolidation": "derived",
-          "lineage": 2569
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2020-01-01"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-19"
-            }
-          },
-          "text": "становищата на Агенцията по обществени поръчки във връзка с осъществявания от нея предварителен контрол.",
-          "textSha256": "9e4fe53fe87349c229dd0db5a8550f59224fef5c6cdd435f8a803f0d6633cb65",
-          "consolidation": "derived",
-          "lineage": 2569
-        },
-        {
-          "span": {
-            "from": "2020-01-01"
-          },
-          "published": "2019-12-31",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2019,
-              "number": 102,
-              "date": "2019-12-31",
-              "idObj": 9958
-            },
-            "by": {
-              "act": "zid-zop-2019-102",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 13,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 13 от ЗИД на ЗОП (ДВ, бр. 102 от 2019 г.)",
-              "slug": "par-13"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2569
-        }
-      ]
-    },
-    {
       "slug": "chl-36a/al-2",
       "path": [
         {
@@ -58361,384 +57353,6 @@
       ]
     },
     {
-      "slug": "chl-47/al-5/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 47,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 47, ал. 5, т. 1",
-      "parent": "chl-47/al-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-26"
-            }
-          },
-          "text": "потребление на енергия, и",
-          "textSha256": "8a541d7a3e3ff1b950d64a08c43023a0b407db5650cb9f9becf390c8ac4c8418",
-          "consolidation": "derived",
-          "lineage": 2574
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-12-21"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-26"
-            }
-          },
-          "text": "потребление на енергия, и",
-          "textSha256": "8a541d7a3e3ff1b950d64a08c43023a0b407db5650cb9f9becf390c8ac4c8418",
-          "consolidation": "derived",
-          "lineage": 2574
-        },
-        {
-          "span": {
-            "from": "2023-12-21"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-19"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2574
-        }
-      ]
-    },
-    {
-      "slug": "chl-47/al-5/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 47,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 47, ал. 5, т. 2",
-      "parent": "chl-47/al-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-26"
-            }
-          },
-          "text": "емисии на въглероден диоксид (CO2), и",
-          "textSha256": "4b21b68e6c61e21f7e3ab3818f6ad158198adb1ccf66b9f286ff833cfae411aa",
-          "consolidation": "derived",
-          "lineage": 2575
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-12-21"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-26"
-            }
-          },
-          "text": "емисии на въглероден диоксид (CO2), и",
-          "textSha256": "4b21b68e6c61e21f7e3ab3818f6ad158198adb1ccf66b9f286ff833cfae411aa",
-          "consolidation": "derived",
-          "lineage": 2575
-        },
-        {
-          "span": {
-            "from": "2023-12-21"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-19"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2575
-        }
-      ]
-    },
-    {
-      "slug": "chl-47/al-5/t-3",
-      "path": [
-        {
-          "t": "art",
-          "n": 47,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 3,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 47, ал. 5, т. 3",
-      "parent": "chl-47/al-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-26"
-            }
-          },
-          "text": "емисии на азотни оксиди (Nox), неметанови въглеводороди (NMHC) и прахови частици.",
-          "textSha256": "d131e6578cd46e247dc13276589c933dcb5b8ead4334cd17b47fedb545713259",
-          "consolidation": "derived",
-          "lineage": 2576
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-12-21"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 26,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-26"
-            }
-          },
-          "text": "емисии на азотни оксиди (Nox), неметанови въглеводороди (NMHC) и прахови частици.",
-          "textSha256": "d131e6578cd46e247dc13276589c933dcb5b8ead4334cd17b47fedb545713259",
-          "consolidation": "derived",
-          "lineage": 2576
-        },
-        {
-          "span": {
-            "from": "2023-12-21"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 19,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-19"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2576
-        }
-      ]
-    },
-    {
       "slug": "chl-47/al-6",
       "path": [
         {
@@ -64976,190 +63590,6 @@
           "textSha256": "8e4159d48fa367501cdf9df726945c7cee65795bc272cb17d3b24c4fdd11077e",
           "consolidation": "derived",
           "lineage": 598
-        }
-      ]
-    },
-    {
-      "slug": "chl-54/al-5/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 54,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 54, ал. 5, т. 1",
-      "parent": "chl-54/al-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 28,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 28 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-28"
-            }
-          },
-          "text": "се налага да се защитят особено важни държавни или обществени интереси;",
-          "textSha256": "74c20979d88833f5af1c93d117d80cf878ad45e89eb9837866eac707637aa76a",
-          "consolidation": "derived",
-          "lineage": 599
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 28,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 28 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-28"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 599
-        }
-      ]
-    },
-    {
-      "slug": "chl-54/al-5/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 54,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 54, ал. 5, т. 2",
-      "parent": "chl-54/al-5",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-10-18",
-            "to": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "pending",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 28,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 28 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-28"
-            }
-          },
-          "text": "размерът на неплатените дължими данъци или социалноосигурителни вноски е не повече от 1 на сто от сумата на годишния общ оборот за последната приключена финансова година.",
-          "textSha256": "8ea06733a8c7b3d3378863dbf2b6f645abbcfaa828c3ff41fdcdb15154c0a868",
-          "consolidation": "derived",
-          "lineage": 600
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 28,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 28 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-28"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 600
         }
       ]
     },
@@ -77278,206 +75708,6 @@
           "textSha256": "6f1406442777ac350f3e9d4e13e74bf69503f9dcc5f0dc51369d00944a474ddf",
           "consolidation": "derived",
           "lineage": 746
-        }
-      ]
-    },
-    {
-      "slug": "chl-67/al-8/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 67,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 67, ал. 8, т. 1",
-      "parent": "chl-67/al-8",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "вече са му били предоставени или са му служебно известни, или",
-          "textSha256": "14f427799eaf4d9f849e7515e2dea0382aa70a019eae686345bdd028a70d0f4a",
-          "consolidation": "verbatim",
-          "lineage": 747
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "вече са му били предоставени или са му служебно известни, или",
-          "textSha256": "14f427799eaf4d9f849e7515e2dea0382aa70a019eae686345bdd028a70d0f4a",
-          "consolidation": "verbatim",
-          "lineage": 747
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 39,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 39 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-39"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 747
-        }
-      ]
-    },
-    {
-      "slug": "chl-67/al-8/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 67,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 67, ал. 8, т. 2",
-      "parent": "chl-67/al-8",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "могат да бъдат осигурени чрез пряк и безплатен достъп до националните бази данни на държавите членки.",
-          "textSha256": "9d2253f878b7332bfa188c73d29d2972259d062befde671f8b361ad896474256",
-          "consolidation": "verbatim",
-          "lineage": 748
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "могат да бъдат осигурени чрез пряк и безплатен достъп до националните бази данни на държавите членки.",
-          "textSha256": "9d2253f878b7332bfa188c73d29d2972259d062befde671f8b361ad896474256",
-          "consolidation": "verbatim",
-          "lineage": 748
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 39,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 39 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-39"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 748
         }
       ]
     },
@@ -90679,206 +88909,6 @@
       ]
     },
     {
-      "slug": "chl-80/al-1/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 80,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 80, ал. 1, т. 1",
-      "parent": "chl-80/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "като част от процедура за възлагане на обществена поръчка за услуга, или",
-          "textSha256": "1e96431c33053f400e9c39a555bd7fb09a7561836883e88e6afe39ec65070217",
-          "consolidation": "verbatim",
-          "lineage": 932
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "като част от процедура за възлагане на обществена поръчка за услуга, или",
-          "textSha256": "1e96431c33053f400e9c39a555bd7fb09a7561836883e88e6afe39ec65070217",
-          "consolidation": "verbatim",
-          "lineage": 932
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 45,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 45 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-45"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 932
-        }
-      ]
-    },
-    {
-      "slug": "chl-80/al-1/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 80,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 80, ал. 1, т. 2",
-      "parent": "chl-80/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "с присъждане на награди или плащания за участниците.",
-          "textSha256": "9eca8354d0af900f253755c944de181777f7a1442c0656131ca339ca165999e2",
-          "consolidation": "verbatim",
-          "lineage": 933
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "с присъждане на награди или плащания за участниците.",
-          "textSha256": "9eca8354d0af900f253755c944de181777f7a1442c0656131ca339ca165999e2",
-          "consolidation": "verbatim",
-          "lineage": 933
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 45,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 45 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-45"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 933
-        }
-      ]
-    },
-    {
       "slug": "chl-80/al-2",
       "path": [
         {
@@ -99422,206 +97452,6 @@
           "textSha256": "5d1955819a7a9d6a9c21accb502cc8575da5ac1a4976546338f06dea422a0f6c",
           "consolidation": "derived",
           "lineage": 1050
-        }
-      ]
-    },
-    {
-      "slug": "chl-92/al-4/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 92,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 92, ал. 4, т. 1",
-      "parent": "chl-92/al-4",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "установените от възложителя технически спецификации и електронен формат;",
-          "textSha256": "c4c8e704115d5119000df6e559089c9859347a86266a6359026239382edad019",
-          "consolidation": "verbatim",
-          "lineage": 1051
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2018-10-18"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "установените от възложителя технически спецификации и електронен формат;",
-          "textSha256": "c4c8e704115d5119000df6e559089c9859347a86266a6359026239382edad019",
-          "consolidation": "verbatim",
-          "lineage": 1051
-        },
-        {
-          "span": {
-            "from": "2018-10-18"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 51,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 51 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-51"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1051
-        }
-      ]
-    },
-    {
-      "slug": "chl-92/al-4/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 92,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 92, ал. 4, т. 2",
-      "parent": "chl-92/al-4",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "изискванията за електронните средства за комуникация и на допълнителни изисквания, установени от възложителя в съответствие с чл. 39.",
-          "textSha256": "6c27e5ea1c72b25c32eeab964e2b6671f26a4f5e666552f84424e8f1387c9bcd",
-          "consolidation": "verbatim",
-          "lineage": 1052
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2018-10-18"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "изискванията за електронните средства за комуникация и на допълнителни изисквания, установени от възложителя в съответствие с чл. 39.",
-          "textSha256": "6c27e5ea1c72b25c32eeab964e2b6671f26a4f5e666552f84424e8f1387c9bcd",
-          "consolidation": "verbatim",
-          "lineage": 1052
-        },
-        {
-          "span": {
-            "from": "2018-10-18"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 51,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 51 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-51"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1052
         }
       ]
     },
@@ -116558,442 +114388,6 @@
           "textSha256": "64db7789537828009a6f2a2c9e7bf5119c1df1c1a3235472e812fa84fb8c3ec5",
           "consolidation": "derived",
           "lineage": 1251
-        }
-      ]
-    },
-    {
-      "slug": "chl-116/al-1/t-4/b-a",
-      "path": [
-        {
-          "t": "art",
-          "n": 116,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 116, ал. 1, т. 4, б. „а“",
-      "parent": "chl-116/al-1/t-4",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "първоначалният изпълнител не е в състояние да продължи изпълнението на договора или рамковото споразумение и възможността за замяна е предвидена в документацията за обществената поръчка и в договора чрез ясни, точни и недвусмислени клаузи, касаещи възникването на конкретни условия;",
-          "textSha256": "9fe529b4f0dddffade97d53bfeea024c3b5f5d650f08beaddfeae00850c7d084",
-          "consolidation": "verbatim",
-          "lineage": 1252
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "първоначалният изпълнител не е в състояние да продължи изпълнението на договора или рамковото споразумение и възможността за замяна е предвидена в документацията за обществената поръчка и в договора чрез ясни, точни и недвусмислени клаузи, касаещи възникването на конкретни условия;",
-          "textSha256": "9fe529b4f0dddffade97d53bfeea024c3b5f5d650f08beaddfeae00850c7d084",
-          "consolidation": "verbatim",
-          "lineage": 1252
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 66,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 66 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-66"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1252
-        }
-      ]
-    },
-    {
-      "slug": "chl-116/al-1/t-4/b-b",
-      "path": [
-        {
-          "t": "art",
-          "n": 116,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 116, ал. 1, т. 4, б. „б“",
-      "parent": "chl-116/al-1/t-4",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "налице е универсално или частично правоприемство в резултат от преобразуване на първоначалния изпълнител, чрез вливане, сливане, разделяне или отделяне, или чрез промяна на правната му форма, включително в случаите, когато той е в ликвидация или в открито производство по несъстоятелност и са изпълнени едновременно следните условия:",
-          "textSha256": "0c9df5664cbd5779b121302d27376c062e3b7ae36a743b4726b0343c6ce1f7c6",
-          "consolidation": "verbatim",
-          "lineage": 1253
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "налице е универсално или частично правоприемство в резултат от преобразуване на първоначалния изпълнител, чрез вливане, сливане, разделяне или отделяне, или чрез промяна на правната му форма, включително в случаите, когато той е в ликвидация или в открито производство по несъстоятелност и са изпълнени едновременно следните условия:",
-          "textSha256": "0c9df5664cbd5779b121302d27376c062e3b7ae36a743b4726b0343c6ce1f7c6",
-          "consolidation": "verbatim",
-          "lineage": 1253
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 66,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 66 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-66"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1253
-        }
-      ]
-    },
-    {
-      "slug": "chl-116/al-1/t-4/b-b/b-aa",
-      "path": [
-        {
-          "t": "art",
-          "n": 116,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 1,
-          "s": 1,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 116, ал. 1, т. 4, б. „б“, б. „аа“",
-      "parent": "chl-116/al-1/t-4/b-b",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "за новия изпълнител не са налице основанията за отстраняване от процедурата и той отговаря на първоначално установените критерии за подбор;",
-          "textSha256": "6f23fb3abc447e7fdd3aa8e2a3cf1bb662c5164b38a3b2a34e59f07038179707",
-          "consolidation": "verbatim",
-          "lineage": 1254
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "за новия изпълнител не са налице основанията за отстраняване от процедурата и той отговаря на първоначално установените критерии за подбор;",
-          "textSha256": "6f23fb3abc447e7fdd3aa8e2a3cf1bb662c5164b38a3b2a34e59f07038179707",
-          "consolidation": "verbatim",
-          "lineage": 1254
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 66,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 66 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-66"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1254
-        }
-      ]
-    },
-    {
-      "slug": "chl-116/al-1/t-4/b-b/b-bb",
-      "path": [
-        {
-          "t": "art",
-          "n": 116,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 2,
-          "s": 2,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 116, ал. 1, т. 4, б. „б“, б. „бб“",
-      "parent": "chl-116/al-1/t-4/b-b",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "промяната на изпълнителя не води до други съществени изменения на договора за обществена поръчка или рамковото споразумение и не цели заобикаляне на закона;",
-          "textSha256": "137e2d6215f72273517fb6510544c253399f35b6e89810e7b421a033617c0a43",
-          "consolidation": "verbatim",
-          "lineage": 1255
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "промяната на изпълнителя не води до други съществени изменения на договора за обществена поръчка или рамковото споразумение и не цели заобикаляне на закона;",
-          "textSha256": "137e2d6215f72273517fb6510544c253399f35b6e89810e7b421a033617c0a43",
-          "consolidation": "verbatim",
-          "lineage": 1255
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 66,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 66 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-66"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1255
         }
       ]
     },
@@ -189479,206 +186873,6 @@
       ]
     },
     {
-      "slug": "chl-232/al-6/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 232,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 6,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 232, ал. 6, т. 1",
-      "parent": "chl-232/al-6",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "по чл. 74, ал. 2 или чл. 133, ал. 2;",
-          "textSha256": "62a19750a3b4391882cb614e0a7fbbdec60244a60fc97fb3315a7727854e4232",
-          "consolidation": "verbatim",
-          "lineage": 2100
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "по чл. 74, ал. 2 или чл. 133, ал. 2;",
-          "textSha256": "62a19750a3b4391882cb614e0a7fbbdec60244a60fc97fb3315a7727854e4232",
-          "consolidation": "verbatim",
-          "lineage": 2100
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 107,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 107 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-107"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2100
-        }
-      ]
-    },
-    {
-      "slug": "chl-232/al-6/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 232,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 6,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 232, ал. 6, т. 2",
-      "parent": "chl-232/al-6",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "поради необходимост от спешно възлагане по чл. 74, ал. 4, чл. 75, ал. 7, чл. 76, ал. 6, чл. 133, ал. 4, чл. 134, ал. 3, чл. 135, ал. 3, чл. 136, ал. 3, чл. 137, ал. 4 и чл. 178, ал. 3.",
-          "textSha256": "96dd65ce3c9554ab33d8f4b142f3ba129ff57ce65a03c9a8d4ae907e098735e9",
-          "consolidation": "verbatim",
-          "lineage": 2101
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "поради необходимост от спешно възлагане по чл. 74, ал. 4, чл. 75, ал. 7, чл. 76, ал. 6, чл. 133, ал. 4, чл. 134, ал. 3, чл. 135, ал. 3, чл. 136, ал. 3, чл. 137, ал. 4 и чл. 178, ал. 3.",
-          "textSha256": "96dd65ce3c9554ab33d8f4b142f3ba129ff57ce65a03c9a8d4ae907e098735e9",
-          "consolidation": "verbatim",
-          "lineage": 2101
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 107,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 107 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-107"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2101
-        }
-      ]
-    },
-    {
       "slug": "chl-232/al-7",
       "path": [
         {
@@ -191681,418 +188875,6 @@
           "textSha256": "f14319b897be4e7b427fb79e9643ca9502505eb8970a5e58373622af2518e756",
           "consolidation": "derived",
           "lineage": 2109
-        }
-      ]
-    },
-    {
-      "slug": "chl-233/al-2/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 233,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 233, ал. 2, т. 1",
-      "parent": "chl-233/al-2",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "процедурите за възлагане на поръчки, чиито стойности са равни или по-големи от:",
-          "textSha256": "fbf2be00aca6074fcf8021a2e4a248ab7ac671ea16c669d5d3490c78787c07ad",
-          "consolidation": "verbatim",
-          "lineage": 2110
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "процедурите за възлагане на поръчки, чиито стойности са равни или по-големи от:",
-          "textSha256": "fbf2be00aca6074fcf8021a2e4a248ab7ac671ea16c669d5d3490c78787c07ad",
-          "consolidation": "verbatim",
-          "lineage": 2110
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 109,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 109 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-109"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2110
-        }
-      ]
-    },
-    {
-      "slug": "chl-233/al-2/t-1/b-a",
-      "path": [
-        {
-          "t": "art",
-          "n": 233,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 233, ал. 2, т. 1, б. „а“",
-      "parent": "chl-233/al-2/t-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "5 000 000 лв. – за строителство;",
-          "textSha256": "2ade7ab6e8fbb339eb4c3cbf25faf764cd99e5a689a3489b6948bd5ba9887a0d",
-          "consolidation": "verbatim",
-          "lineage": 2111
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "5 000 000 лв. – за строителство;",
-          "textSha256": "2ade7ab6e8fbb339eb4c3cbf25faf764cd99e5a689a3489b6948bd5ba9887a0d",
-          "consolidation": "verbatim",
-          "lineage": 2111
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 109,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 109 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-109"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2111
-        }
-      ]
-    },
-    {
-      "slug": "chl-233/al-2/t-1/b-b",
-      "path": [
-        {
-          "t": "art",
-          "n": 233,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "letter",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 233, ал. 2, т. 1, б. „б“",
-      "parent": "chl-233/al-2/t-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "стойностния праг по чл. 20, ал. 1, т. 1, букви „б“ и „в“, т. 2, букви „б“ и „в“ и т. 3, букви „б“ и „в“;",
-          "textSha256": "ca90f6d93124f3000f26e4db5bd8ee150f773237396e9d06806510032c0c62a8",
-          "consolidation": "verbatim",
-          "lineage": 2112
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "стойностния праг по чл. 20, ал. 1, т. 1, букви „б“ и „в“, т. 2, букви „б“ и „в“ и т. 3, букви „б“ и „в“;",
-          "textSha256": "ca90f6d93124f3000f26e4db5bd8ee150f773237396e9d06806510032c0c62a8",
-          "consolidation": "verbatim",
-          "lineage": 2112
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 109,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 109 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-109"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2112
-        }
-      ]
-    },
-    {
-      "slug": "chl-233/al-2/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 233,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 233, ал. 2, т. 2",
-      "parent": "chl-233/al-2",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "процедури за възлагане на поръчки, чиито стойности са под праговете по т. 1, определени чрез случаен избор съгласно методиката по чл. 232, ал. 2.",
-          "textSha256": "c70db3da14d26ccd00054ac108d14d813a312e51fe29c6fb35289bbbf28d2c86",
-          "consolidation": "verbatim",
-          "lineage": 2113
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "процедури за възлагане на поръчки, чиито стойности са под праговете по т. 1, определени чрез случаен избор съгласно методиката по чл. 232, ал. 2.",
-          "textSha256": "c70db3da14d26ccd00054ac108d14d813a312e51fe29c6fb35289bbbf28d2c86",
-          "consolidation": "verbatim",
-          "lineage": 2113
-        },
-        {
-          "span": {
-            "from": "2019-03-01"
-          },
-          "published": "2018-10-18",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 109,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 109 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-109"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2113
         }
       ]
     },
@@ -199294,518 +196076,6 @@
           "textSha256": "3ca680399edcfb83d394b9e49826ef078e187e29d7969df40fe126ce4c98785f",
           "consolidation": "derived",
           "lineage": 2180
-        }
-      ]
-    },
-    {
-      "slug": "chl-246/al-6",
-      "path": [
-        {
-          "t": "art",
-          "n": 246,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 6,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 246, ал. 6",
-      "parent": "chl-246",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "Насоките се одобряват от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция, след което стават задължителни за прилагане при осъществяването на контролните правомощия на институциите, както и от звената за вътрешен контрол в организациите на възложителите.",
-          "textSha256": "dc31ebadeaa6011237e04545538696cc70c934e6977829d53a29c425c1863646",
-          "consolidation": "verbatim",
-          "lineage": 2181
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "Насоките се одобряват от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция, след което стават задължителни за прилагане при осъществяването на контролните правомощия на институциите, както и от звената за вътрешен контрол в организациите на възложителите.",
-          "textSha256": "dc31ebadeaa6011237e04545538696cc70c934e6977829d53a29c425c1863646",
-          "consolidation": "verbatim",
-          "lineage": 2181
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-10-20"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "amended",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 115,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-115"
-            }
-          },
-          "text": "Изготвянето на насоките, тяхното актуализиране или отменяне се извършва по искане на ръководителите на институциите по ал. 1.",
-          "textSha256": "faa001d8479d10d117600d89a4ab8cbd3f0e45b40a82e7f3f5e16a9a3bc606c9",
-          "consolidation": "derived",
-          "lineage": 2181
-        },
-        {
-          "span": {
-            "from": "2023-10-20"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 68,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 68 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-68"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2181
-        }
-      ]
-    },
-    {
-      "slug": "chl-246/al-7",
-      "path": [
-        {
-          "t": "art",
-          "n": 246,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 7,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 246, ал. 7",
-      "parent": "chl-246",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "Насоките се публикуват на интернет страниците на Агенцията по обществени поръчки, на Сметната палата и на Агенцията за държавна финансова инспекция.",
-          "textSha256": "58fad508b767c7022deacfe9f115e1791cdd0e49c44ed1349d3acd9446ed3a9a",
-          "consolidation": "verbatim",
-          "lineage": 2182
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "Насоките се публикуват на интернет страниците на Агенцията по обществени поръчки, на Сметната палата и на Агенцията за държавна финансова инспекция.",
-          "textSha256": "58fad508b767c7022deacfe9f115e1791cdd0e49c44ed1349d3acd9446ed3a9a",
-          "consolidation": "verbatim",
-          "lineage": 2182
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-10-20"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "amended",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 115,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-115"
-            }
-          },
-          "text": "Насоките се публикуват на интернет страниците на институциите по ал. 1.",
-          "textSha256": "be31c4bd10483e6ca77d10af17e7731918b29890ad9b95f3ceef0e379032796e",
-          "consolidation": "derived",
-          "lineage": 2182
-        },
-        {
-          "span": {
-            "from": "2023-10-20"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 68,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 68 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-68"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2182
-        }
-      ]
-    },
-    {
-      "slug": "chl-246/al-8",
-      "path": [
-        {
-          "t": "art",
-          "n": 246,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 246, ал. 8",
-      "parent": "chl-246",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "В работата на съвета по ал. 1 могат да се привличат представители на други институции с правомощия в областта на контрола върху обществените поръчки по тяхно искане или по предложение на членове на методическия съвет.",
-          "textSha256": "3afc13b57453b5b9d2b7a656ec7dd73ea642d62d684e280334211b1fa6c85b3f",
-          "consolidation": "verbatim",
-          "lineage": 2183
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "В работата на съвета по ал. 1 могат да се привличат представители на други институции с правомощия в областта на контрола върху обществените поръчки по тяхно искане или по предложение на членове на методическия съвет.",
-          "textSha256": "3afc13b57453b5b9d2b7a656ec7dd73ea642d62d684e280334211b1fa6c85b3f",
-          "consolidation": "verbatim",
-          "lineage": 2183
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-10-20"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "amended",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 115,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-115"
-            }
-          },
-          "text": "При необходимост в работата на съвета по ал. 1 могат да се привличат и представители на други институции.",
-          "textSha256": "db208f33e1896902c5e90a6c1b2ce2eb91180cd23471468121c1a5922576e7f5",
-          "consolidation": "derived",
-          "lineage": 2183
-        },
-        {
-          "span": {
-            "from": "2023-10-20"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 68,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 68 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-68"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2183
-        }
-      ]
-    },
-    {
-      "slug": "chl-246/al-9",
-      "path": [
-        {
-          "t": "art",
-          "n": 246,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 9,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 246, ал. 9",
-      "parent": "chl-246",
-      "versions": [
-        {
-          "span": {
-            "from": "2016-02-16",
-            "to": "2016-04-15"
-          },
-          "published": "2016-02-16",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "Работата на съвета по ал. 1 се осъществява по правила, утвърдени от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция.",
-          "textSha256": "682be5c9be1885f418c9d3977024771fe231d15c4bdea03671af20200e435749",
-          "consolidation": "verbatim",
-          "lineage": 2184
-        },
-        {
-          "span": {
-            "from": "2016-04-15",
-            "to": "2019-03-01"
-          },
-          "published": "2016-02-16",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2016,
-              "number": 13,
-              "date": "2016-02-16",
-              "idObj": 5684
-            }
-          },
-          "text": "Работата на съвета по ал. 1 се осъществява по правила, утвърдени от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция.",
-          "textSha256": "682be5c9be1885f418c9d3977024771fe231d15c4bdea03671af20200e435749",
-          "consolidation": "verbatim",
-          "lineage": 2184
-        },
-        {
-          "span": {
-            "from": "2019-03-01",
-            "to": "2023-10-20"
-          },
-          "published": "2018-10-18",
-          "status": "live",
-          "cause": {
-            "type": "amended",
-            "dv": {
-              "year": 2018,
-              "number": 86,
-              "date": "2018-10-18",
-              "idObj": 8358
-            },
-            "by": {
-              "act": "zid-zop-2018-86",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 115,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
-              "slug": "par-115"
-            }
-          },
-          "text": "Дейността на съвета се осъществява по правила, утвърдени от ръководителите на институциите по ал. 1.",
-          "textSha256": "10ca85f4db4ace522f94e8126c5b44185f5f31775ba6ced314b3cba5f76f2ff7",
-          "consolidation": "derived",
-          "lineage": 2184
-        },
-        {
-          "span": {
-            "from": "2023-10-20"
-          },
-          "published": "2023-10-20",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 88,
-              "date": "2023-10-20",
-              "idObj": 11363
-            },
-            "by": {
-              "act": "zid-zop-2023-88",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 68,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 68 от ЗИД на ЗОП (ДВ, бр. 88 от 2023 г.)",
-              "slug": "par-68"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2184
         }
       ]
     },
@@ -225692,6 +221962,766 @@
       ]
     },
     {
+      "slug": "chl-36a/al-1/t-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 4",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "разясненията, предоставени от възложителите във връзка с обществените поръчки;",
+          "textSha256": "4bd392222eaa023429878f2ef9e32fa4e2aae1c946a3e2b8cb7facdd421e07ba",
+          "consolidation": "derived",
+          "lineage": 2562
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "разясненията, предоставени от възложителите във връзка с обществените поръчки;",
+          "textSha256": "4bd392222eaa023429878f2ef9e32fa4e2aae1c946a3e2b8cb7facdd421e07ba",
+          "consolidation": "derived",
+          "lineage": 2562
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-5",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 5",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "протоколите и окончателните доклади на комисиите за провеждане на процедурите;",
+          "textSha256": "aab0f5ba06998cc2d5101fff2e7d19730ef2d85ad07c053469fc0564010fadb3",
+          "consolidation": "derived",
+          "lineage": 2563
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "протоколите и окончателните доклади на комисиите за провеждане на процедурите;",
+          "textSha256": "aab0f5ba06998cc2d5101fff2e7d19730ef2d85ad07c053469fc0564010fadb3",
+          "consolidation": "derived",
+          "lineage": 2563
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-6",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 6,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 6",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "договорите за обществени поръчки и рамковите споразумения, включително приложенията към тях;",
+          "textSha256": "6f2d3f65399e849e2d7d8c306196d62b59b10368769a83bb59b6222219691fac",
+          "consolidation": "derived",
+          "lineage": 2564
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "договорите за обществени поръчки и рамковите споразумения, включително приложенията към тях;",
+          "textSha256": "6f2d3f65399e849e2d7d8c306196d62b59b10368769a83bb59b6222219691fac",
+          "consolidation": "derived",
+          "lineage": 2564
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-7",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 7,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 7",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "договорите за подизпълнение;",
+          "textSha256": "f23b8f80d2778a470d7025c5555ac55bb7e4c3584f1b73a2d21dd4e1aafa6693",
+          "consolidation": "derived",
+          "lineage": 2565
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "договорите за подизпълнение;",
+          "textSha256": "f23b8f80d2778a470d7025c5555ac55bb7e4c3584f1b73a2d21dd4e1aafa6693",
+          "consolidation": "derived",
+          "lineage": 2565
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-8",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 8",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "допълнителните споразумения за изменения на договорите за обществени поръчки и рамковите споразумения;",
+          "textSha256": "5fe8e031bbc7a819e1167bb022a65facefe4b7b64e249a2496ff09db27da6308",
+          "consolidation": "derived",
+          "lineage": 2566
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "допълнителните споразумения за изменения на договорите за обществени поръчки и рамковите споразумения;",
+          "textSha256": "5fe8e031bbc7a819e1167bb022a65facefe4b7b64e249a2496ff09db27da6308",
+          "consolidation": "derived",
+          "lineage": 2566
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-9",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 9,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 9",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "обявите за събиране на оферти и поканите до определени лица, както и информация за възлагането по този ред;",
+          "textSha256": "649765bffa31138a021149111292a4023ea6fd9cf64f4fc8d240b2291273c6e9",
+          "consolidation": "derived",
+          "lineage": 2567
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "обявите за събиране на оферти и поканите до определени лица, както и информация за възлагането по този ред;",
+          "textSha256": "649765bffa31138a021149111292a4023ea6fd9cf64f4fc8d240b2291273c6e9",
+          "consolidation": "derived",
+          "lineage": 2567
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-10",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 10,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 10",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "информация при производство по обжалване;",
+          "textSha256": "2b68cdc43b691da7efaf726ef0b9f4a2bff7bec1bbcd49f1469fd32464b8448b",
+          "consolidation": "derived",
+          "lineage": 2568
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "информация при производство по обжалване;",
+          "textSha256": "2b68cdc43b691da7efaf726ef0b9f4a2bff7bec1bbcd49f1469fd32464b8448b",
+          "consolidation": "derived",
+          "lineage": 2568
+        }
+      ]
+    },
+    {
+      "slug": "chl-36a/al-1/t-11",
+      "path": [
+        {
+          "t": "art",
+          "n": 36,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 11,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 36а, ал. 1, т. 11",
+      "parent": "chl-36a/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "становищата на Агенцията по обществени поръчки във връзка с осъществявания от нея предварителен контрол.",
+          "textSha256": "9e4fe53fe87349c229dd0db5a8550f59224fef5c6cdd435f8a803f0d6633cb65",
+          "consolidation": "derived",
+          "lineage": 2569
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2020-01-01"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 19,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 19 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-19"
+            }
+          },
+          "text": "становищата на Агенцията по обществени поръчки във връзка с осъществявания от нея предварителен контрол.",
+          "textSha256": "9e4fe53fe87349c229dd0db5a8550f59224fef5c6cdd435f8a803f0d6633cb65",
+          "consolidation": "derived",
+          "lineage": 2569
+        }
+      ]
+    },
+    {
       "slug": "chl-39a/al-10/t-1",
       "path": [
         {
@@ -225878,6 +222908,291 @@
           "textSha256": "ea76b093fedc901483beecd7b1880e8abc241d340c52b205ed5ad966eade3c6b",
           "consolidation": "derived",
           "lineage": 2695
+        }
+      ]
+    },
+    {
+      "slug": "chl-47/al-5/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 47,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 47, ал. 5, т. 1",
+      "parent": "chl-47/al-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-26"
+            }
+          },
+          "text": "потребление на енергия, и",
+          "textSha256": "8a541d7a3e3ff1b950d64a08c43023a0b407db5650cb9f9becf390c8ac4c8418",
+          "consolidation": "derived",
+          "lineage": 2574
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-12-21"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-26"
+            }
+          },
+          "text": "потребление на енергия, и",
+          "textSha256": "8a541d7a3e3ff1b950d64a08c43023a0b407db5650cb9f9becf390c8ac4c8418",
+          "consolidation": "derived",
+          "lineage": 2574
+        }
+      ]
+    },
+    {
+      "slug": "chl-47/al-5/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 47,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 47, ал. 5, т. 2",
+      "parent": "chl-47/al-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-26"
+            }
+          },
+          "text": "емисии на въглероден диоксид (CO2), и",
+          "textSha256": "4b21b68e6c61e21f7e3ab3818f6ad158198adb1ccf66b9f286ff833cfae411aa",
+          "consolidation": "derived",
+          "lineage": 2575
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-12-21"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-26"
+            }
+          },
+          "text": "емисии на въглероден диоксид (CO2), и",
+          "textSha256": "4b21b68e6c61e21f7e3ab3818f6ad158198adb1ccf66b9f286ff833cfae411aa",
+          "consolidation": "derived",
+          "lineage": 2575
+        }
+      ]
+    },
+    {
+      "slug": "chl-47/al-5/t-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 47,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 47, ал. 5, т. 3",
+      "parent": "chl-47/al-5",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-10-18",
+            "to": "2019-03-01"
+          },
+          "published": "2018-10-18",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-26"
+            }
+          },
+          "text": "емисии на азотни оксиди (Nox), неметанови въглеводороди (NMHC) и прахови частици.",
+          "textSha256": "d131e6578cd46e247dc13276589c933dcb5b8ead4334cd17b47fedb545713259",
+          "consolidation": "derived",
+          "lineage": 2576
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-12-21"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 26,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 26 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-26"
+            }
+          },
+          "text": "емисии на азотни оксиди (Nox), неметанови въглеводороди (NMHC) и прахови частици.",
+          "textSha256": "d131e6578cd46e247dc13276589c933dcb5b8ead4334cd17b47fedb545713259",
+          "consolidation": "derived",
+          "lineage": 2576
         }
       ]
     },
@@ -226154,6 +223469,732 @@
           "textSha256": "3aca67910065c95f6fb60591dd09d7fde8e6e5941e1fe516587a19eb2c63617a",
           "consolidation": "verbatim",
           "lineage": 735
+        }
+      ]
+    },
+    {
+      "slug": "chl-67/al-8/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 67,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 67, ал. 8, т. 1",
+      "parent": "chl-67/al-8",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "вече са му били предоставени или са му служебно известни, или",
+          "textSha256": "14f427799eaf4d9f849e7515e2dea0382aa70a019eae686345bdd028a70d0f4a",
+          "consolidation": "verbatim",
+          "lineage": 747
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "вече са му били предоставени или са му служебно известни, или",
+          "textSha256": "14f427799eaf4d9f849e7515e2dea0382aa70a019eae686345bdd028a70d0f4a",
+          "consolidation": "verbatim",
+          "lineage": 747
+        }
+      ]
+    },
+    {
+      "slug": "chl-67/al-8/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 67,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 67, ал. 8, т. 2",
+      "parent": "chl-67/al-8",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "могат да бъдат осигурени чрез пряк и безплатен достъп до националните бази данни на държавите членки.",
+          "textSha256": "9d2253f878b7332bfa188c73d29d2972259d062befde671f8b361ad896474256",
+          "consolidation": "verbatim",
+          "lineage": 748
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "могат да бъдат осигурени чрез пряк и безплатен достъп до националните бази данни на държавите членки.",
+          "textSha256": "9d2253f878b7332bfa188c73d29d2972259d062befde671f8b361ad896474256",
+          "consolidation": "verbatim",
+          "lineage": 748
+        }
+      ]
+    },
+    {
+      "slug": "chl-80/al-1/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 80,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 80, ал. 1, т. 1",
+      "parent": "chl-80/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "като част от процедура за възлагане на обществена поръчка за услуга, или",
+          "textSha256": "1e96431c33053f400e9c39a555bd7fb09a7561836883e88e6afe39ec65070217",
+          "consolidation": "verbatim",
+          "lineage": 932
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "като част от процедура за възлагане на обществена поръчка за услуга, или",
+          "textSha256": "1e96431c33053f400e9c39a555bd7fb09a7561836883e88e6afe39ec65070217",
+          "consolidation": "verbatim",
+          "lineage": 932
+        }
+      ]
+    },
+    {
+      "slug": "chl-80/al-1/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 80,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 80, ал. 1, т. 2",
+      "parent": "chl-80/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "с присъждане на награди или плащания за участниците.",
+          "textSha256": "9eca8354d0af900f253755c944de181777f7a1442c0656131ca339ca165999e2",
+          "consolidation": "verbatim",
+          "lineage": 933
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "с присъждане на награди или плащания за участниците.",
+          "textSha256": "9eca8354d0af900f253755c944de181777f7a1442c0656131ca339ca165999e2",
+          "consolidation": "verbatim",
+          "lineage": 933
+        }
+      ]
+    },
+    {
+      "slug": "chl-92/al-4/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 92,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 92, ал. 4, т. 1",
+      "parent": "chl-92/al-4",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "установените от възложителя технически спецификации и електронен формат;",
+          "textSha256": "c4c8e704115d5119000df6e559089c9859347a86266a6359026239382edad019",
+          "consolidation": "verbatim",
+          "lineage": 1051
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2018-10-18"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "установените от възложителя технически спецификации и електронен формат;",
+          "textSha256": "c4c8e704115d5119000df6e559089c9859347a86266a6359026239382edad019",
+          "consolidation": "verbatim",
+          "lineage": 1051
+        }
+      ]
+    },
+    {
+      "slug": "chl-92/al-4/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 92,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 92, ал. 4, т. 2",
+      "parent": "chl-92/al-4",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "изискванията за електронните средства за комуникация и на допълнителни изисквания, установени от възложителя в съответствие с чл. 39.",
+          "textSha256": "6c27e5ea1c72b25c32eeab964e2b6671f26a4f5e666552f84424e8f1387c9bcd",
+          "consolidation": "verbatim",
+          "lineage": 1052
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2018-10-18"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "изискванията за електронните средства за комуникация и на допълнителни изисквания, установени от възложителя в съответствие с чл. 39.",
+          "textSha256": "6c27e5ea1c72b25c32eeab964e2b6671f26a4f5e666552f84424e8f1387c9bcd",
+          "consolidation": "verbatim",
+          "lineage": 1052
+        }
+      ]
+    },
+    {
+      "slug": "chl-116/al-1/t-4/b-a",
+      "path": [
+        {
+          "t": "art",
+          "n": 116,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 116, ал. 1, т. 4, б. „а“",
+      "parent": "chl-116/al-1/t-4",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "първоначалният изпълнител не е в състояние да продължи изпълнението на договора или рамковото споразумение и възможността за замяна е предвидена в документацията за обществената поръчка и в договора чрез ясни, точни и недвусмислени клаузи, касаещи възникването на конкретни условия;",
+          "textSha256": "9fe529b4f0dddffade97d53bfeea024c3b5f5d650f08beaddfeae00850c7d084",
+          "consolidation": "verbatim",
+          "lineage": 1252
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "първоначалният изпълнител не е в състояние да продължи изпълнението на договора или рамковото споразумение и възможността за замяна е предвидена в документацията за обществената поръчка и в договора чрез ясни, точни и недвусмислени клаузи, касаещи възникването на конкретни условия;",
+          "textSha256": "9fe529b4f0dddffade97d53bfeea024c3b5f5d650f08beaddfeae00850c7d084",
+          "consolidation": "verbatim",
+          "lineage": 1252
+        }
+      ]
+    },
+    {
+      "slug": "chl-116/al-1/t-4/b-b",
+      "path": [
+        {
+          "t": "art",
+          "n": 116,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 116, ал. 1, т. 4, б. „б“",
+      "parent": "chl-116/al-1/t-4",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "налице е универсално или частично правоприемство в резултат от преобразуване на първоначалния изпълнител, чрез вливане, сливане, разделяне или отделяне, или чрез промяна на правната му форма, включително в случаите, когато той е в ликвидация или в открито производство по несъстоятелност и са изпълнени едновременно следните условия:",
+          "textSha256": "0c9df5664cbd5779b121302d27376c062e3b7ae36a743b4726b0343c6ce1f7c6",
+          "consolidation": "verbatim",
+          "lineage": 1253
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "налице е универсално или частично правоприемство в резултат от преобразуване на първоначалния изпълнител, чрез вливане, сливане, разделяне или отделяне, или чрез промяна на правната му форма, включително в случаите, когато той е в ликвидация или в открито производство по несъстоятелност и са изпълнени едновременно следните условия:",
+          "textSha256": "0c9df5664cbd5779b121302d27376c062e3b7ae36a743b4726b0343c6ce1f7c6",
+          "consolidation": "verbatim",
+          "lineage": 1253
+        }
+      ]
+    },
+    {
+      "slug": "chl-116/al-1/t-4/b-b/b-aa",
+      "path": [
+        {
+          "t": "art",
+          "n": 116,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 1,
+          "s": 1,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 116, ал. 1, т. 4, б. „б“, б. „аа“",
+      "parent": "chl-116/al-1/t-4/b-b",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "за новия изпълнител не са налице основанията за отстраняване от процедурата и той отговаря на първоначално установените критерии за подбор;",
+          "textSha256": "6f23fb3abc447e7fdd3aa8e2a3cf1bb662c5164b38a3b2a34e59f07038179707",
+          "consolidation": "verbatim",
+          "lineage": 1254
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "за новия изпълнител не са налице основанията за отстраняване от процедурата и той отговаря на първоначално установените критерии за подбор;",
+          "textSha256": "6f23fb3abc447e7fdd3aa8e2a3cf1bb662c5164b38a3b2a34e59f07038179707",
+          "consolidation": "verbatim",
+          "lineage": 1254
+        }
+      ]
+    },
+    {
+      "slug": "chl-116/al-1/t-4/b-b/b-bb",
+      "path": [
+        {
+          "t": "art",
+          "n": 116,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 2,
+          "s": 2,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 116, ал. 1, т. 4, б. „б“, б. „бб“",
+      "parent": "chl-116/al-1/t-4/b-b",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "промяната на изпълнителя не води до други съществени изменения на договора за обществена поръчка или рамковото споразумение и не цели заобикаляне на закона;",
+          "textSha256": "137e2d6215f72273517fb6510544c253399f35b6e89810e7b421a033617c0a43",
+          "consolidation": "verbatim",
+          "lineage": 1255
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "промяната на изпълнителя не води до други съществени изменения на договора за обществена поръчка или рамковото споразумение и не цели заобикаляне на закона;",
+          "textSha256": "137e2d6215f72273517fb6510544c253399f35b6e89810e7b421a033617c0a43",
+          "consolidation": "verbatim",
+          "lineage": 1255
         }
       ]
     },
@@ -226706,6 +224747,820 @@
           "textSha256": "124b66456601810720d41e8e940ccb66ff286ea5ddbaf7c3f5ca4e1c64aa1e03",
           "consolidation": "verbatim",
           "lineage": 2071
+        }
+      ]
+    },
+    {
+      "slug": "chl-232/al-6/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 232,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 6,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 232, ал. 6, т. 1",
+      "parent": "chl-232/al-6",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "по чл. 74, ал. 2 или чл. 133, ал. 2;",
+          "textSha256": "62a19750a3b4391882cb614e0a7fbbdec60244a60fc97fb3315a7727854e4232",
+          "consolidation": "verbatim",
+          "lineage": 2100
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "по чл. 74, ал. 2 или чл. 133, ал. 2;",
+          "textSha256": "62a19750a3b4391882cb614e0a7fbbdec60244a60fc97fb3315a7727854e4232",
+          "consolidation": "verbatim",
+          "lineage": 2100
+        }
+      ]
+    },
+    {
+      "slug": "chl-232/al-6/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 232,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 6,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 232, ал. 6, т. 2",
+      "parent": "chl-232/al-6",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "поради необходимост от спешно възлагане по чл. 74, ал. 4, чл. 75, ал. 7, чл. 76, ал. 6, чл. 133, ал. 4, чл. 134, ал. 3, чл. 135, ал. 3, чл. 136, ал. 3, чл. 137, ал. 4 и чл. 178, ал. 3.",
+          "textSha256": "96dd65ce3c9554ab33d8f4b142f3ba129ff57ce65a03c9a8d4ae907e098735e9",
+          "consolidation": "verbatim",
+          "lineage": 2101
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "поради необходимост от спешно възлагане по чл. 74, ал. 4, чл. 75, ал. 7, чл. 76, ал. 6, чл. 133, ал. 4, чл. 134, ал. 3, чл. 135, ал. 3, чл. 136, ал. 3, чл. 137, ал. 4 и чл. 178, ал. 3.",
+          "textSha256": "96dd65ce3c9554ab33d8f4b142f3ba129ff57ce65a03c9a8d4ae907e098735e9",
+          "consolidation": "verbatim",
+          "lineage": 2101
+        }
+      ]
+    },
+    {
+      "slug": "chl-233/al-2/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 233,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 233, ал. 2, т. 1",
+      "parent": "chl-233/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "процедурите за възлагане на поръчки, чиито стойности са равни или по-големи от:",
+          "textSha256": "fbf2be00aca6074fcf8021a2e4a248ab7ac671ea16c669d5d3490c78787c07ad",
+          "consolidation": "verbatim",
+          "lineage": 2110
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "процедурите за възлагане на поръчки, чиито стойности са равни или по-големи от:",
+          "textSha256": "fbf2be00aca6074fcf8021a2e4a248ab7ac671ea16c669d5d3490c78787c07ad",
+          "consolidation": "verbatim",
+          "lineage": 2110
+        }
+      ]
+    },
+    {
+      "slug": "chl-233/al-2/t-1/b-a",
+      "path": [
+        {
+          "t": "art",
+          "n": 233,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 233, ал. 2, т. 1, б. „а“",
+      "parent": "chl-233/al-2/t-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "5 000 000 лв. – за строителство;",
+          "textSha256": "2ade7ab6e8fbb339eb4c3cbf25faf764cd99e5a689a3489b6948bd5ba9887a0d",
+          "consolidation": "verbatim",
+          "lineage": 2111
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "5 000 000 лв. – за строителство;",
+          "textSha256": "2ade7ab6e8fbb339eb4c3cbf25faf764cd99e5a689a3489b6948bd5ba9887a0d",
+          "consolidation": "verbatim",
+          "lineage": 2111
+        }
+      ]
+    },
+    {
+      "slug": "chl-233/al-2/t-1/b-b",
+      "path": [
+        {
+          "t": "art",
+          "n": 233,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "letter",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 233, ал. 2, т. 1, б. „б“",
+      "parent": "chl-233/al-2/t-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "стойностния праг по чл. 20, ал. 1, т. 1, букви „б“ и „в“, т. 2, букви „б“ и „в“ и т. 3, букви „б“ и „в“;",
+          "textSha256": "ca90f6d93124f3000f26e4db5bd8ee150f773237396e9d06806510032c0c62a8",
+          "consolidation": "verbatim",
+          "lineage": 2112
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "стойностния праг по чл. 20, ал. 1, т. 1, букви „б“ и „в“, т. 2, букви „б“ и „в“ и т. 3, букви „б“ и „в“;",
+          "textSha256": "ca90f6d93124f3000f26e4db5bd8ee150f773237396e9d06806510032c0c62a8",
+          "consolidation": "verbatim",
+          "lineage": 2112
+        }
+      ]
+    },
+    {
+      "slug": "chl-233/al-2/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 233,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 233, ал. 2, т. 2",
+      "parent": "chl-233/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "процедури за възлагане на поръчки, чиито стойности са под праговете по т. 1, определени чрез случаен избор съгласно методиката по чл. 232, ал. 2.",
+          "textSha256": "c70db3da14d26ccd00054ac108d14d813a312e51fe29c6fb35289bbbf28d2c86",
+          "consolidation": "verbatim",
+          "lineage": 2113
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "процедури за възлагане на поръчки, чиито стойности са под праговете по т. 1, определени чрез случаен избор съгласно методиката по чл. 232, ал. 2.",
+          "textSha256": "c70db3da14d26ccd00054ac108d14d813a312e51fe29c6fb35289bbbf28d2c86",
+          "consolidation": "verbatim",
+          "lineage": 2113
+        }
+      ]
+    },
+    {
+      "slug": "chl-246/al-6",
+      "path": [
+        {
+          "t": "art",
+          "n": 246,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 6,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 246, ал. 6",
+      "parent": "chl-246",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "Насоките се одобряват от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция, след което стават задължителни за прилагане при осъществяването на контролните правомощия на институциите, както и от звената за вътрешен контрол в организациите на възложителите.",
+          "textSha256": "dc31ebadeaa6011237e04545538696cc70c934e6977829d53a29c425c1863646",
+          "consolidation": "verbatim",
+          "lineage": 2181
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "Насоките се одобряват от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция, след което стават задължителни за прилагане при осъществяването на контролните правомощия на институциите, както и от звената за вътрешен контрол в организациите на възложителите.",
+          "textSha256": "dc31ebadeaa6011237e04545538696cc70c934e6977829d53a29c425c1863646",
+          "consolidation": "verbatim",
+          "lineage": 2181
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-10-20"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 115,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-115"
+            }
+          },
+          "text": "Изготвянето на насоките, тяхното актуализиране или отменяне се извършва по искане на ръководителите на институциите по ал. 1.",
+          "textSha256": "faa001d8479d10d117600d89a4ab8cbd3f0e45b40a82e7f3f5e16a9a3bc606c9",
+          "consolidation": "derived",
+          "lineage": 2181
+        }
+      ]
+    },
+    {
+      "slug": "chl-246/al-7",
+      "path": [
+        {
+          "t": "art",
+          "n": 246,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 7,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 246, ал. 7",
+      "parent": "chl-246",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "Насоките се публикуват на интернет страниците на Агенцията по обществени поръчки, на Сметната палата и на Агенцията за държавна финансова инспекция.",
+          "textSha256": "58fad508b767c7022deacfe9f115e1791cdd0e49c44ed1349d3acd9446ed3a9a",
+          "consolidation": "verbatim",
+          "lineage": 2182
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "Насоките се публикуват на интернет страниците на Агенцията по обществени поръчки, на Сметната палата и на Агенцията за държавна финансова инспекция.",
+          "textSha256": "58fad508b767c7022deacfe9f115e1791cdd0e49c44ed1349d3acd9446ed3a9a",
+          "consolidation": "verbatim",
+          "lineage": 2182
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-10-20"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 115,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-115"
+            }
+          },
+          "text": "Насоките се публикуват на интернет страниците на институциите по ал. 1.",
+          "textSha256": "be31c4bd10483e6ca77d10af17e7731918b29890ad9b95f3ceef0e379032796e",
+          "consolidation": "derived",
+          "lineage": 2182
+        }
+      ]
+    },
+    {
+      "slug": "chl-246/al-8",
+      "path": [
+        {
+          "t": "art",
+          "n": 246,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 246, ал. 8",
+      "parent": "chl-246",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "В работата на съвета по ал. 1 могат да се привличат представители на други институции с правомощия в областта на контрола върху обществените поръчки по тяхно искане или по предложение на членове на методическия съвет.",
+          "textSha256": "3afc13b57453b5b9d2b7a656ec7dd73ea642d62d684e280334211b1fa6c85b3f",
+          "consolidation": "verbatim",
+          "lineage": 2183
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "В работата на съвета по ал. 1 могат да се привличат представители на други институции с правомощия в областта на контрола върху обществените поръчки по тяхно искане или по предложение на членове на методическия съвет.",
+          "textSha256": "3afc13b57453b5b9d2b7a656ec7dd73ea642d62d684e280334211b1fa6c85b3f",
+          "consolidation": "verbatim",
+          "lineage": 2183
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-10-20"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 115,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-115"
+            }
+          },
+          "text": "При необходимост в работата на съвета по ал. 1 могат да се привличат и представители на други институции.",
+          "textSha256": "db208f33e1896902c5e90a6c1b2ce2eb91180cd23471468121c1a5922576e7f5",
+          "consolidation": "derived",
+          "lineage": 2183
+        }
+      ]
+    },
+    {
+      "slug": "chl-246/al-9",
+      "path": [
+        {
+          "t": "art",
+          "n": 246,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 9,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 246, ал. 9",
+      "parent": "chl-246",
+      "versions": [
+        {
+          "span": {
+            "from": "2016-02-16",
+            "to": "2016-04-15"
+          },
+          "published": "2016-02-16",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "Работата на съвета по ал. 1 се осъществява по правила, утвърдени от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция.",
+          "textSha256": "682be5c9be1885f418c9d3977024771fe231d15c4bdea03671af20200e435749",
+          "consolidation": "verbatim",
+          "lineage": 2184
+        },
+        {
+          "span": {
+            "from": "2016-04-15",
+            "to": "2019-03-01"
+          },
+          "published": "2016-02-16",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2016,
+              "number": 13,
+              "date": "2016-02-16",
+              "idObj": 5684
+            }
+          },
+          "text": "Работата на съвета по ал. 1 се осъществява по правила, утвърдени от Сметната палата, от изпълнителния директор на Агенцията по обществени поръчки и от директора на Агенцията за държавна финансова инспекция.",
+          "textSha256": "682be5c9be1885f418c9d3977024771fe231d15c4bdea03671af20200e435749",
+          "consolidation": "verbatim",
+          "lineage": 2184
+        },
+        {
+          "span": {
+            "from": "2019-03-01",
+            "to": "2023-10-20"
+          },
+          "published": "2018-10-18",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2018,
+              "number": 86,
+              "date": "2018-10-18",
+              "idObj": 8358
+            },
+            "by": {
+              "act": "zid-zop-2018-86",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 115,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 115 от ЗИД на ЗОП (ДВ, бр. 86 от 2018 г.)",
+              "slug": "par-115"
+            }
+          },
+          "text": "Дейността на съвета се осъществява по правила, утвърдени от ръководителите на институциите по ал. 1.",
+          "textSha256": "10ca85f4db4ace522f94e8126c5b44185f5f31775ba6ced314b3cba5f76f2ff7",
+          "consolidation": "derived",
+          "lineage": 2184
         }
       ]
     }
@@ -377352,7 +376207,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377435,7 +376290,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377518,7 +376373,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377601,7 +376456,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377684,7 +376539,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377767,7 +376622,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377850,7 +376705,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -377933,7 +376788,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378016,7 +376871,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378099,7 +376954,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378182,7 +377037,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378265,7 +377120,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378348,7 +377203,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378431,7 +377286,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378530,7 +377385,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378593,13 +377448,13 @@
         "label": "чл. 67, ал. 8, т. 2 от ЗОП",
         "slug": "chl-67/al-8/t-2"
       },
-      "kind": "repealed",
+      "kind": "absent",
       "tier": "probable",
       "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2019-03-01",
         "cause": {
-          "type": "repealed",
+          "type": "amended",
           "dv": {
             "year": 2018,
             "number": 86,
@@ -378634,25 +377489,25 @@
           "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
           "sha256": "4c26803a438d0e9b8a09855f9e2eef709fb243955e1146f4872711935122f2d2",
           "quote": "Алинея 8 се изменя така:",
-          "fact": "чл. 67, ал. 8, т. 2 от ЗОП: repealed, ДВ, бр. 86 от 2018 г."
+          "fact": "чл. 67, ал. 8, т. 2 от ЗОП: отпада с новия текст на чл. 67, ал. 8, ДВ, бр. 86 от 2018 г."
         }
       ],
       "proof": {
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_5_b_b__r1",
-        "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
-        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨19, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨19, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (19000034304, g19000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000034304, g19000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
+        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨19, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨19, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (19000034304, g19000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000034304, g19000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 29, т. 5, б. „б“ от ПЗР на ЗОП препраща към чл. 67, ал. 8, т. 2 от ЗОП, която е отменена с ДВ, бр. 86 от 2018 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 29, item 5, letter „б“ of the Transitional and Final Provisions of ЗОП cites Art. 67(8), item 2 of ЗОП, which has been repealed by State Gazette No. 86/2018. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "§ 29, т. 5, б. „б“ от ПЗР на ЗОП препраща към чл. 67, ал. 8, т. 2 от ЗОП, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.03.2019, когато ДВ, бр. 86 от 2018 г. дава нов текст на чл. 67, ал. 8, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "§ 29, item 5, letter „б“ of the Transitional and Final Provisions of ЗОП cites Art. 67(8), item 2 of ЗОП, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2019-03-01, when State Gazette No. 86/2018 gave Art. 67(8) of ЗОП a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -378746,7 +377601,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378827,7 +377682,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

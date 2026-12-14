@@ -21,7 +21,13 @@
       "year": 2024,
       "number": 66
     },
-    "inForce": "2024-08-10"
+    "inForce": "2024-08-10",
+    "voidedBefore": [
+      {
+        "amending": 202060,
+        "ruling": 223760
+      }
+    ]
   },
   "baseInForce": "2024-08-10",
   "steps": []

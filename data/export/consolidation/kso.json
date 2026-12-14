@@ -1955,9 +1955,9 @@
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
       "instruction": "§ 170",
       "inForce": "2026-03-21",
-      "inForceRule": "3 дни след обнародването",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
       "op": {
-        "kind": "replace",
+        "kind": "replace-words",
         "unit": "§ 170, т. 1, б. „а“",
         "targets": [
           {
@@ -1965,15 +1965,658 @@
             "label": "чл. 351, ал. 1, т. 1"
           }
         ],
-        "payload": [
-          "„1. на чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3, се наказва с глоба в размер от 350 до 5000 евро;“"
-        ],
-        "raw": "Точка 1 се изменя така:"
+        "new": "350 до 5000 евро",
+        "note": "amount",
+        "raw": "Точка 1 се изменя така: [по отношение на промяната на размера на глобата от лева в евро]"
       },
       "ok": true,
       "reason": null,
       "touched": [
         "chl-351/al-1/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 1, б. „б“",
+        "targets": [
+          {
+            "slug": "chl-351/al-1/t-2",
+            "label": "чл. 351, ал. 1, т. 2"
+          }
+        ],
+        "new": "750 до 10 000 евро",
+        "note": "amount",
+        "raw": "Точка 2 се изменя така: [по отношение на промяната на размера на глобата от лева в евро]"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-1/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 1, б. „в“",
+        "targets": [
+          {
+            "slug": "chl-351/al-1/t-3",
+            "label": "чл. 351, ал. 1, т. 3"
+          }
+        ],
+        "new": "1500 до 20 000 евро",
+        "note": "amount",
+        "raw": "Точка 3 се изменя така: [по отношение на промяната на размера на глобата от лева в евро]"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-1/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 1, б. „г“",
+        "targets": [
+          {
+            "slug": "chl-351/al-1/t-4",
+            "label": "чл. 351, ал. 1, т. 4"
+          }
+        ],
+        "old": "700 до 10 000 лв.",
+        "new": "350 до 5000 евро",
+        "raw": "В т. 4 думите „700 до 10 000 лв.“ се заменят с „350 до 5000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-1/t-4"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 2",
+        "targets": [
+          {
+            "slug": "chl-351/al-2",
+            "label": "чл. 351, ал. 2"
+          }
+        ],
+        "old": "1500 до 20 000 лв.",
+        "new": "750 до 10 000 евро",
+        "raw": "В ал. 2 думите „1500 до 20 000 лв.“ се заменят със „750 до 10 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 3, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-351/al-3/t-1",
+            "label": "чл. 351, ал. 3, т. 1"
+          }
+        ],
+        "old": "2000 до 20 000 лв.",
+        "new": "1000 до 10 000 евро",
+        "raw": "В т. 1 думите „2000 до 20 000 лв.“ се заменят с „1000 до 10 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-3/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 3, б. „б“",
+        "targets": [
+          {
+            "slug": "chl-351/al-3/t-2",
+            "label": "чл. 351, ал. 3, т. 2"
+          }
+        ],
+        "old": "4000 до 40 000 лв.",
+        "new": "2000 до 20 000 евро",
+        "raw": "В т. 2 думите „4000 до 40 000 лв.“ се заменят с „2000 до 20 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-3/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 3, б. „в“",
+        "targets": [
+          {
+            "slug": "chl-351/al-3/t-3",
+            "label": "чл. 351, ал. 3, т. 3"
+          }
+        ],
+        "old": "8000 до 80 000 лв.",
+        "new": "4000 до 40 000 евро",
+        "raw": "В т. 3 думите „8000 до 80 000 лв.“ се заменят с „4000 до 40 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-3/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 3, б. „г“",
+        "targets": [
+          {
+            "slug": "chl-351/al-3/t-4",
+            "label": "чл. 351, ал. 3, т. 4"
+          }
+        ],
+        "old": "1000 до 20 000 лв.",
+        "new": "500 до 10 000 евро",
+        "raw": "В т. 4 думите „1000 до 20 000 лв.“ се заменят с „500 до 10 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-3/t-4"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-1",
+            "label": "чл. 351, ал. 4, т. 1"
+          }
+        ],
+        "old": "10 000 до 50 000 лв.",
+        "new": "5000 до 25 000 евро",
+        "raw": "В т. 1 думите „10 000 до 50 000 лв.“ се заменят с „5000 до 25 000 евро“ и думите „30 000 до 100 000 лв.“ се заменят с „15 000 до 50 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-1",
+            "label": "чл. 351, ал. 4, т. 1"
+          }
+        ],
+        "old": "30 000 до 100 000 лв.",
+        "new": "15 000 до 50 000 евро",
+        "raw": "В т. 1 думите „10 000 до 50 000 лв.“ се заменят с „5000 до 25 000 евро“ и думите „30 000 до 100 000 лв.“ се заменят с „15 000 до 50 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „б“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-2",
+            "label": "чл. 351, ал. 4, т. 2"
+          }
+        ],
+        "old": "20 000 до 100 000 лв.",
+        "new": "10 000 до 50 000 евро",
+        "raw": "В т. 2 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „б“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-2",
+            "label": "чл. 351, ал. 4, т. 2"
+          }
+        ],
+        "old": "40 000 до 200 000 лв.",
+        "new": "20 000 до 100 000 евро",
+        "raw": "В т. 2 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „в“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-3",
+            "label": "чл. 351, ал. 4, т. 3"
+          }
+        ],
+        "old": "40 000 до 200 000 лв.",
+        "new": "20 000 до 100 000 евро",
+        "raw": "В т. 3 думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“ и думите „80 000 до 400 000 лв.“ се заменят с „40 000 до 200 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „в“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-3",
+            "label": "чл. 351, ал. 4, т. 3"
+          }
+        ],
+        "old": "80 000 до 400 000 лв.",
+        "new": "40 000 до 200 000 евро",
+        "raw": "В т. 3 думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“ и думите „80 000 до 400 000 лв.“ се заменят с „40 000 до 200 000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „г“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-4",
+            "label": "чл. 351, ал. 4, т. 4"
+          }
+        ],
+        "old": "5000 до 50 000 лв.",
+        "new": "2500 до 25 000 евро",
+        "raw": "В т. 4 думите „5000 до 50 000 лв.“ се заменят с „2500 до 25 000 евро“ и думите „15 000 до 100 000 лв.“ се заменят със „7500 до 50 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-4"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 4, б. „г“",
+        "targets": [
+          {
+            "slug": "chl-351/al-4/t-4",
+            "label": "чл. 351, ал. 4, т. 4"
+          }
+        ],
+        "old": "15 000 до 100 000 лв.",
+        "new": "7500 до 50 000 евро",
+        "raw": "В т. 4 думите „5000 до 50 000 лв.“ се заменят с „2500 до 25 000 евро“ и думите „15 000 до 100 000 лв.“ се заменят със „7500 до 50 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-4/t-4"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 5",
+        "targets": [
+          {
+            "slug": "chl-351/al-5",
+            "label": "чл. 351, ал. 5"
+          }
+        ],
+        "old": "20 000 до 100 000 лв.",
+        "new": "10 000 до 50 000 евро",
+        "raw": "В ал. 5 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 5",
+        "targets": [
+          {
+            "slug": "chl-351/al-5",
+            "label": "чл. 351, ал. 5"
+          }
+        ],
+        "old": "40 000 до 200 000 лв.",
+        "new": "20 000 до 100 000 евро",
+        "raw": "В ал. 5 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-5"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 6",
+        "targets": [
+          {
+            "slug": "chl-351/al-6",
+            "label": "чл. 351, ал. 6"
+          }
+        ],
+        "old": "10 000 до 50 000 лв.",
+        "new": "5000 до 25 000 евро",
+        "raw": "В ал. 6 думите „10 000 до 50 000 лв.“ се заменят с „5000 до 25 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-6"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 7",
+        "targets": [
+          {
+            "slug": "chl-351/al-7",
+            "label": "чл. 351, ал. 7"
+          }
+        ],
+        "old": "ал. 4",
+        "new": "ал. 6",
+        "raw": "В ал. 7 думите „ал. 4“ се заменят с „ал. 6“ и думите „20 000 до 150 000 лв.“ се заменят с „10 000 до 75 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 7",
+        "targets": [
+          {
+            "slug": "chl-351/al-7",
+            "label": "чл. 351, ал. 7"
+          }
+        ],
+        "old": "20 000 до 150 000 лв.",
+        "new": "10 000 до 75 000 евро",
+        "raw": "В ал. 7 думите „ал. 4“ се заменят с „ал. 6“ и думите „20 000 до 150 000 лв.“ се заменят с „10 000 до 75 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-7"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 8, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-351/al-8/t-1",
+            "label": "чл. 351, ал. 8, т. 1"
+          }
+        ],
+        "old": "1500 до 10 000 лв.",
+        "new": "750 до 5000 евро",
+        "raw": "В т. 1 думите „1500 до 10 000 лв.“ се заменят със „750 до 5000 евро“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-8/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2026-03-21",
+      "inForceRule": "3 дни след обнародването (по отношение на промяната на размера на глобата от лева в евро)",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 170, т. 8, б. „б“",
+        "targets": [
+          {
+            "slug": "chl-351/al-8/t-2",
+            "label": "чл. 351, ал. 8, т. 2"
+          }
+        ],
+        "old": "4000 до 50 000 лв.",
+        "new": "2000 до 25 000 евро",
+        "raw": "В т. 2 думите „4000 до 50 000 лв.“ се заменят с „2000 до 25 000 евро“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-8/t-2"
       ],
       "warnings": []
     },
@@ -19141,6 +19784,35 @@
       "inForceRule": "от 2027-01-01",
       "op": {
         "kind": "replace",
+        "unit": "§ 170, т. 1, б. „а“",
+        "targets": [
+          {
+            "slug": "chl-351/al-1/t-1",
+            "label": "чл. 351, ал. 1, т. 1"
+          }
+        ],
+        "payload": [
+          "„1. на чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3, се наказва с глоба в размер от 350 до 5000 евро;“"
+        ],
+        "raw": "Точка 1 се изменя така:"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-351/al-1/t-1"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-kso-2026-27",
+      "dv": "бр. 27/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
+      "instruction": "§ 170",
+      "inForce": "2027-01-01",
+      "inForceRule": "от 2027-01-01",
+      "op": {
+        "kind": "replace",
         "unit": "§ 170, т. 1, б. „б“",
         "targets": [
           {
@@ -19186,594 +19858,6 @@
       "reason": null,
       "touched": [
         "chl-351/al-1/t-3"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 1, б. „г“",
-        "targets": [
-          {
-            "slug": "chl-351/al-1/t-4",
-            "label": "чл. 351, ал. 1, т. 4"
-          }
-        ],
-        "old": "700 до 10 000 лв.",
-        "new": "350 до 5000 евро",
-        "raw": "В т. 4 думите „700 до 10 000 лв.“ се заменят с „350 до 5000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-1/t-4"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 2",
-        "targets": [
-          {
-            "slug": "chl-351/al-2",
-            "label": "чл. 351, ал. 2"
-          }
-        ],
-        "old": "1500 до 20 000 лв.",
-        "new": "750 до 10 000 евро",
-        "raw": "В ал. 2 думите „1500 до 20 000 лв.“ се заменят със „750 до 10 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-2"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 3, б. „а“",
-        "targets": [
-          {
-            "slug": "chl-351/al-3/t-1",
-            "label": "чл. 351, ал. 3, т. 1"
-          }
-        ],
-        "old": "2000 до 20 000 лв.",
-        "new": "1000 до 10 000 евро",
-        "raw": "В т. 1 думите „2000 до 20 000 лв.“ се заменят с „1000 до 10 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-3/t-1"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 3, б. „б“",
-        "targets": [
-          {
-            "slug": "chl-351/al-3/t-2",
-            "label": "чл. 351, ал. 3, т. 2"
-          }
-        ],
-        "old": "4000 до 40 000 лв.",
-        "new": "2000 до 20 000 евро",
-        "raw": "В т. 2 думите „4000 до 40 000 лв.“ се заменят с „2000 до 20 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-3/t-2"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 3, б. „в“",
-        "targets": [
-          {
-            "slug": "chl-351/al-3/t-3",
-            "label": "чл. 351, ал. 3, т. 3"
-          }
-        ],
-        "old": "8000 до 80 000 лв.",
-        "new": "4000 до 40 000 евро",
-        "raw": "В т. 3 думите „8000 до 80 000 лв.“ се заменят с „4000 до 40 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-3/t-3"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 3, б. „г“",
-        "targets": [
-          {
-            "slug": "chl-351/al-3/t-4",
-            "label": "чл. 351, ал. 3, т. 4"
-          }
-        ],
-        "old": "1000 до 20 000 лв.",
-        "new": "500 до 10 000 евро",
-        "raw": "В т. 4 думите „1000 до 20 000 лв.“ се заменят с „500 до 10 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-3/t-4"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „а“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-1",
-            "label": "чл. 351, ал. 4, т. 1"
-          }
-        ],
-        "old": "10 000 до 50 000 лв.",
-        "new": "5000 до 25 000 евро",
-        "raw": "В т. 1 думите „10 000 до 50 000 лв.“ се заменят с „5000 до 25 000 евро“ и думите „30 000 до 100 000 лв.“ се заменят с „15 000 до 50 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-1"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „а“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-1",
-            "label": "чл. 351, ал. 4, т. 1"
-          }
-        ],
-        "old": "30 000 до 100 000 лв.",
-        "new": "15 000 до 50 000 евро",
-        "raw": "В т. 1 думите „10 000 до 50 000 лв.“ се заменят с „5000 до 25 000 евро“ и думите „30 000 до 100 000 лв.“ се заменят с „15 000 до 50 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-1"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „б“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-2",
-            "label": "чл. 351, ал. 4, т. 2"
-          }
-        ],
-        "old": "20 000 до 100 000 лв.",
-        "new": "10 000 до 50 000 евро",
-        "raw": "В т. 2 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-2"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „б“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-2",
-            "label": "чл. 351, ал. 4, т. 2"
-          }
-        ],
-        "old": "40 000 до 200 000 лв.",
-        "new": "20 000 до 100 000 евро",
-        "raw": "В т. 2 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-2"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „в“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-3",
-            "label": "чл. 351, ал. 4, т. 3"
-          }
-        ],
-        "old": "40 000 до 200 000 лв.",
-        "new": "20 000 до 100 000 евро",
-        "raw": "В т. 3 думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“ и думите „80 000 до 400 000 лв.“ се заменят с „40 000 до 200 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-3"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „в“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-3",
-            "label": "чл. 351, ал. 4, т. 3"
-          }
-        ],
-        "old": "80 000 до 400 000 лв.",
-        "new": "40 000 до 200 000 евро",
-        "raw": "В т. 3 думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“ и думите „80 000 до 400 000 лв.“ се заменят с „40 000 до 200 000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-3"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „г“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-4",
-            "label": "чл. 351, ал. 4, т. 4"
-          }
-        ],
-        "old": "5000 до 50 000 лв.",
-        "new": "2500 до 25 000 евро",
-        "raw": "В т. 4 думите „5000 до 50 000 лв.“ се заменят с „2500 до 25 000 евро“ и думите „15 000 до 100 000 лв.“ се заменят със „7500 до 50 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-4"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 4, б. „г“",
-        "targets": [
-          {
-            "slug": "chl-351/al-4/t-4",
-            "label": "чл. 351, ал. 4, т. 4"
-          }
-        ],
-        "old": "15 000 до 100 000 лв.",
-        "new": "7500 до 50 000 евро",
-        "raw": "В т. 4 думите „5000 до 50 000 лв.“ се заменят с „2500 до 25 000 евро“ и думите „15 000 до 100 000 лв.“ се заменят със „7500 до 50 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-4/t-4"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 5",
-        "targets": [
-          {
-            "slug": "chl-351/al-5",
-            "label": "чл. 351, ал. 5"
-          }
-        ],
-        "old": "20 000 до 100 000 лв.",
-        "new": "10 000 до 50 000 евро",
-        "raw": "В ал. 5 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-5"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 5",
-        "targets": [
-          {
-            "slug": "chl-351/al-5",
-            "label": "чл. 351, ал. 5"
-          }
-        ],
-        "old": "40 000 до 200 000 лв.",
-        "new": "20 000 до 100 000 евро",
-        "raw": "В ал. 5 думите „20 000 до 100 000 лв.“ се заменят с „10 000 до 50 000 евро“ и думите „40 000 до 200 000 лв.“ се заменят с „20 000 до 100 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-5"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 6",
-        "targets": [
-          {
-            "slug": "chl-351/al-6",
-            "label": "чл. 351, ал. 6"
-          }
-        ],
-        "old": "10 000 до 50 000 лв.",
-        "new": "5000 до 25 000 евро",
-        "raw": "В ал. 6 думите „10 000 до 50 000 лв.“ се заменят с „5000 до 25 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-6"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 7",
-        "targets": [
-          {
-            "slug": "chl-351/al-7",
-            "label": "чл. 351, ал. 7"
-          }
-        ],
-        "old": "ал. 4",
-        "new": "ал. 6",
-        "raw": "В ал. 7 думите „ал. 4“ се заменят с „ал. 6“ и думите „20 000 до 150 000 лв.“ се заменят с „10 000 до 75 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-7"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 7",
-        "targets": [
-          {
-            "slug": "chl-351/al-7",
-            "label": "чл. 351, ал. 7"
-          }
-        ],
-        "old": "20 000 до 150 000 лв.",
-        "new": "10 000 до 75 000 евро",
-        "raw": "В ал. 7 думите „ал. 4“ се заменят с „ал. 6“ и думите „20 000 до 150 000 лв.“ се заменят с „10 000 до 75 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-7"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 8, б. „а“",
-        "targets": [
-          {
-            "slug": "chl-351/al-8/t-1",
-            "label": "чл. 351, ал. 8, т. 1"
-          }
-        ],
-        "old": "1500 до 10 000 лв.",
-        "new": "750 до 5000 евро",
-        "raw": "В т. 1 думите „1500 до 10 000 лв.“ се заменят със „750 до 5000 евро“;"
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-8/t-1"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-kso-2026-27",
-      "dv": "бр. 27/2026",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241886",
-      "instruction": "§ 170",
-      "inForce": "2027-01-01",
-      "inForceRule": "от 2027-01-01",
-      "op": {
-        "kind": "replace-words",
-        "unit": "§ 170, т. 8, б. „б“",
-        "targets": [
-          {
-            "slug": "chl-351/al-8/t-2",
-            "label": "чл. 351, ал. 8, т. 2"
-          }
-        ],
-        "old": "4000 до 50 000 лв.",
-        "new": "2000 до 25 000 евро",
-        "raw": "В т. 2 думите „4000 до 50 000 лв.“ се заменят с „2000 до 25 000 евро“."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-351/al-8/t-2"
       ],
       "warnings": []
     },

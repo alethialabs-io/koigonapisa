@@ -21384,35 +21384,52 @@
         },
         {
           "span": {
-            "from": "2008-12-27",
+            "from": "2009-04-30",
             "to": "2009-05-04"
           },
-          "published": "2008-12-23",
-          "status": "repealed",
+          "published": "2009-04-30",
+          "status": "pending",
           "cause": {
-            "type": "repealed",
+            "type": "renumbered",
             "dv": {
-              "year": 2008,
-              "number": 109,
-              "date": "2008-12-23",
-              "idObj": 883
+              "year": 2009,
+              "number": 33,
+              "date": "2009-04-30",
+              "idObj": 1029
             },
             "by": {
-              "act": "zid-npk-2008-109",
+              "act": "zid-zsv-2009-33",
               "path": [
                 {
                   "t": "sec",
-                  "n": 2,
+                  "n": 122,
                   "s": 0,
-                  "sup": 0
+                  "sup": 0,
+                  "zone": "pzr"
                 }
               ],
-              "label": "§ 2 от ЗИД на НПК (ДВ, бр. 109 от 2008 г.)",
-              "slug": "par-2"
-            }
+              "label": "§ 122 от ЗИД на ЗСВ (ДВ, бр. 33 от 2009 г.)",
+              "slug": "pzr/par-122"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 52,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "para",
+                "n": 2,
+                "s": 0,
+                "sup": 0
+              }
+            ]
           },
+          "text": "Разследващите органи действат под ръководството и надзора на прокурор.",
+          "textSha256": "0de252b4f18d54858e10d13290d09ac2a6d3c3e3ff7fbb4d72d7d8323f4aa6c8",
           "consolidation": "derived",
-          "lineage": 208
+          "lineage": 207
         },
         {
           "span": {
@@ -62207,35 +62224,38 @@
         },
         {
           "span": {
-            "from": "2014-03-12",
+            "from": "2020-11-17",
             "to": "2020-11-21"
           },
-          "published": "2014-03-08",
-          "status": "repealed",
+          "published": "2020-11-17",
+          "status": "pending",
           "cause": {
-            "type": "repealed",
+            "type": "inserted",
             "dv": {
-              "year": 2014,
-              "number": 21,
-              "date": "2014-03-08",
-              "idObj": 4050
+              "year": 2020,
+              "number": 98,
+              "date": "2020-11-17",
+              "idObj": 10262
             },
             "by": {
-              "act": "zid-npk-2014-21",
+              "act": "zid-gpk-2020-98",
               "path": [
                 {
                   "t": "sec",
-                  "n": 3,
+                  "n": 14,
                   "s": 0,
-                  "sup": 0
+                  "sup": 0,
+                  "zone": "zr"
                 }
               ],
-              "label": "§ 3 от ЗИД на НПК (ДВ, бр. 21 от 2014 г.)",
-              "slug": "par-3"
+              "label": "§ 14 от ЗИД на ГПК (ДВ, бр. 98 от 2020 г.)",
+              "slug": "zr/par-14"
             }
           },
+          "text": "Разпитът може да бъде извършен и чрез видеоконференция.",
+          "textSha256": "8fead0aa6c2c5677277d3dead3def2efc78b6ee3f5ead7cc2989f6a667c8d60f",
           "consolidation": "derived",
-          "lineage": 603
+          "lineage": 2578
         },
         {
           "span": {
@@ -62270,100 +62290,6 @@
           "textSha256": "8fead0aa6c2c5677277d3dead3def2efc78b6ee3f5ead7cc2989f6a667c8d60f",
           "consolidation": "derived",
           "lineage": 2578
-        }
-      ]
-    },
-    {
-      "slug": "chl-142/al-5",
-      "path": [
-        {
-          "t": "art",
-          "n": 142,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 142, ал. 5",
-      "parent": "chl-142",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "Разпоредбите на ал. 2 и 3 се прилагат и за тълковниците.",
-          "textSha256": "0565b81dc603cc8e549ccd0075852154f02f2d5b4f9722c1f0778c29c99655d9",
-          "consolidation": "verbatim",
-          "lineage": 604
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2014-03-12"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "Разпоредбите на ал. 2 и 3 се прилагат и за тълковниците.",
-          "textSha256": "0565b81dc603cc8e549ccd0075852154f02f2d5b4f9722c1f0778c29c99655d9",
-          "consolidation": "verbatim",
-          "lineage": 604
-        },
-        {
-          "span": {
-            "from": "2014-03-12"
-          },
-          "published": "2014-03-08",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2014,
-              "number": 21,
-              "date": "2014-03-08",
-              "idObj": 4050
-            },
-            "by": {
-              "act": "zid-npk-2014-21",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 3,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 3 от ЗИД на НПК (ДВ, бр. 21 от 2014 г.)",
-              "slug": "par-3"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 604
         }
       ]
     },
@@ -128535,406 +128461,6 @@
       ]
     },
     {
-      "slug": "chl-248/al-2/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 248,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 248, ал. 2, т. 1",
-      "parent": "chl-248/al-2",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "подсъдно ли е делото на съда;",
-          "textSha256": "85c7d05092ceac621dff2e873a10f2d0fe3897e6f24fce0aca5f5ad62d3b3390",
-          "consolidation": "verbatim",
-          "lineage": 1085
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2017-11-05"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "подсъдно ли е делото на съда;",
-          "textSha256": "85c7d05092ceac621dff2e873a10f2d0fe3897e6f24fce0aca5f5ad62d3b3390",
-          "consolidation": "verbatim",
-          "lineage": 1085
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 40,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 40 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-40"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1085
-        }
-      ]
-    },
-    {
-      "slug": "chl-248/al-2/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 248,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 248, ал. 2, т. 2",
-      "parent": "chl-248/al-2",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "има ли основание за прекратяване или спиране на наказателното производство;",
-          "textSha256": "cd26ca56407ca924540abcd130b38abdc1a59ddeb71689473bbfc4b15c4153e2",
-          "consolidation": "verbatim",
-          "lineage": 1086
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2017-11-05"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "има ли основание за прекратяване или спиране на наказателното производство;",
-          "textSha256": "cd26ca56407ca924540abcd130b38abdc1a59ddeb71689473bbfc4b15c4153e2",
-          "consolidation": "verbatim",
-          "lineage": 1086
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 40,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 40 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-40"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1086
-        }
-      ]
-    },
-    {
-      "slug": "chl-248/al-2/t-3",
-      "path": [
-        {
-          "t": "art",
-          "n": 248,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 3,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 248, ал. 2, т. 3",
-      "parent": "chl-248/al-2",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "допуснато ли е на досъдебното производство отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник, на пострадалия или на неговите наследници;",
-          "textSha256": "64790ac948b4c8f83070f99c3f69a510966b018032e0384c80378baa2e4d6d25",
-          "consolidation": "verbatim",
-          "lineage": 1087
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2017-11-05"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "допуснато ли е на досъдебното производство отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник, на пострадалия или на неговите наследници;",
-          "textSha256": "64790ac948b4c8f83070f99c3f69a510966b018032e0384c80378baa2e4d6d25",
-          "consolidation": "verbatim",
-          "lineage": 1087
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 40,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 40 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-40"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1087
-        }
-      ]
-    },
-    {
-      "slug": "chl-248/al-2/t-4",
-      "path": [
-        {
-          "t": "art",
-          "n": 248,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 248, ал. 2, т. 4",
-      "parent": "chl-248/al-2",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "налице ли са основания за разглеждане на делото по реда на глава двадесет и четвърта, двадесет и пета, двадесет и седма, двадесет и осма и глава двадесет и девета.",
-          "textSha256": "dddf7989302992b80933ebd82b84efd0c4fe533b42afe9e92062ba2a3d7e45ba",
-          "consolidation": "verbatim",
-          "lineage": 1088
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2017-11-05"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "налице ли са основания за разглеждане на делото по реда на глава двадесет и четвърта, двадесет и пета, двадесет и седма, двадесет и осма и глава двадесет и девета.",
-          "textSha256": "dddf7989302992b80933ebd82b84efd0c4fe533b42afe9e92062ba2a3d7e45ba",
-          "consolidation": "verbatim",
-          "lineage": 1088
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 40,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 40 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-40"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1088
-        }
-      ]
-    },
-    {
       "slug": "chl-248/al-3",
       "path": [
         {
@@ -132540,35 +132066,52 @@
         },
         {
           "span": {
-            "from": "2017-11-05",
+            "from": "2025-07-29",
             "to": "2025-10-30"
           },
-          "published": "2017-08-04",
-          "status": "repealed",
+          "published": "2025-07-29",
+          "status": "pending",
           "cause": {
-            "type": "repealed",
+            "type": "renumbered",
             "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
+              "year": 2025,
+              "number": 61,
+              "date": "2025-07-29",
+              "idObj": 12046
             },
             "by": {
-              "act": "zid-npk-2017-63",
+              "act": "zid-nk-2025-61",
               "path": [
                 {
                   "t": "sec",
-                  "n": 43,
+                  "n": 45,
                   "s": 0,
-                  "sup": 0
+                  "sup": 0,
+                  "zone": "pzr"
                 }
               ],
-              "label": "§ 43 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-43"
-            }
+              "label": "§ 45 от ЗИД на НК (ДВ, бр. 61 от 2025 г.)",
+              "slug": "pzr/par-45"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 250,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "para",
+                "n": 4,
+                "s": 0,
+                "sup": 0
+              }
+            ]
           },
+          "text": "Определението за прекратяване на наказателното производство подлежи на обжалване и протестиране по реда на глава двадесет и първа. Разпореждането за прекратяване на наказателното производство за престъпление, което се преследва по тъжба на пострадалия, подлежи на обжалване по реда на глава двадесет и втора.",
+          "textSha256": "3a7e26ad7385fa1aad3fcb5e23b0f6d7866ed8e5daa358f5724a6b3fed063505",
           "consolidation": "derived",
-          "lineage": 1098
+          "lineage": 2222
         },
         {
           "span": {
@@ -147416,314 +146959,6 @@
           "textSha256": "642097886f1cc0ea12ec78a8260a153b43bcc29c6874a42c8f390a60b1a292d7",
           "consolidation": "derived",
           "lineage": 2352
-        }
-      ]
-    },
-    {
-      "slug": "chl-288/al-1/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 288,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 288, ал. 1, т. 1",
-      "parent": "chl-288/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2015-06-09",
-            "to": "2015-06-13"
-          },
-          "published": "2015-06-09",
-          "status": "pending",
-          "cause": {
-            "type": "renumbered",
-            "dv": {
-              "year": 2015,
-              "number": 42,
-              "date": "2015-06-09",
-              "idObj": 4742
-            },
-            "by": {
-              "act": "zid-npk-2015-42",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 17,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
-              "slug": "par-17"
-            },
-            "from": [
-              {
-                "t": "art",
-                "n": 288,
-                "s": 0,
-                "sup": 0
-              },
-              {
-                "t": "item",
-                "n": 1,
-                "s": 0,
-                "sup": 0
-              }
-            ]
-          },
-          "text": "е допуснато отстранимо съществено нарушение на процесуалните правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник;",
-          "textSha256": "6a47fc01d19c088021ebdd87ba438cd3e592037fcd16252a1035028c72fb6b63",
-          "consolidation": "derived",
-          "lineage": 1266
-        },
-        {
-          "span": {
-            "from": "2015-06-13",
-            "to": "2017-11-05"
-          },
-          "published": "2015-06-09",
-          "status": "live",
-          "cause": {
-            "type": "renumbered",
-            "dv": {
-              "year": 2015,
-              "number": 42,
-              "date": "2015-06-09",
-              "idObj": 4742
-            },
-            "by": {
-              "act": "zid-npk-2015-42",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 17,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
-              "slug": "par-17"
-            },
-            "from": [
-              {
-                "t": "art",
-                "n": 288,
-                "s": 0,
-                "sup": 0
-              },
-              {
-                "t": "item",
-                "n": 1,
-                "s": 0,
-                "sup": 0
-              }
-            ]
-          },
-          "text": "е допуснато отстранимо съществено нарушение на процесуалните правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник;",
-          "textSha256": "6a47fc01d19c088021ebdd87ba438cd3e592037fcd16252a1035028c72fb6b63",
-          "consolidation": "derived",
-          "lineage": 1266
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 56,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 56 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-56"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1266
-        }
-      ]
-    },
-    {
-      "slug": "chl-288/al-1/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 288,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 288, ал. 1, т. 2",
-      "parent": "chl-288/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2015-06-09",
-            "to": "2015-06-13"
-          },
-          "published": "2015-06-09",
-          "status": "pending",
-          "cause": {
-            "type": "renumbered",
-            "dv": {
-              "year": 2015,
-              "number": 42,
-              "date": "2015-06-09",
-              "idObj": 4742
-            },
-            "by": {
-              "act": "zid-npk-2015-42",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 17,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
-              "slug": "par-17"
-            },
-            "from": [
-              {
-                "t": "art",
-                "n": 288,
-                "s": 0,
-                "sup": 0
-              },
-              {
-                "t": "item",
-                "n": 2,
-                "s": 0,
-                "sup": 0
-              }
-            ]
-          },
-          "text": "на съдебното следствие се установи, че престъплението подлежи на разглеждане от по-горен съд, от специализирания наказателен съд или от военен съд.",
-          "textSha256": "26cac741816e7096d08812614f164a2eee83c4294b78b5fb236311adb1a14175",
-          "consolidation": "derived",
-          "lineage": 1267
-        },
-        {
-          "span": {
-            "from": "2015-06-13",
-            "to": "2017-11-05"
-          },
-          "published": "2015-06-09",
-          "status": "live",
-          "cause": {
-            "type": "renumbered",
-            "dv": {
-              "year": 2015,
-              "number": 42,
-              "date": "2015-06-09",
-              "idObj": 4742
-            },
-            "by": {
-              "act": "zid-npk-2015-42",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 17,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
-              "slug": "par-17"
-            },
-            "from": [
-              {
-                "t": "art",
-                "n": 288,
-                "s": 0,
-                "sup": 0
-              },
-              {
-                "t": "item",
-                "n": 2,
-                "s": 0,
-                "sup": 0
-              }
-            ]
-          },
-          "text": "на съдебното следствие се установи, че престъплението подлежи на разглеждане от по-горен съд, от специализирания наказателен съд или от военен съд.",
-          "textSha256": "26cac741816e7096d08812614f164a2eee83c4294b78b5fb236311adb1a14175",
-          "consolidation": "derived",
-          "lineage": 1267
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 56,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 56 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-56"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1267
         }
       ]
     },
@@ -163160,206 +162395,6 @@
           "textSha256": "5f1140bb7eabec1d4f050a7f6ee23ff005901ab12d6899fb4beff085d2b3940a",
           "consolidation": "derived",
           "lineage": 1434
-        }
-      ]
-    },
-    {
-      "slug": "chl-335/al-1/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 335,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 335, ал. 1, т. 1",
-      "parent": "chl-335/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "на досъдебното производство е допуснато отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия и неговия защитник;",
-          "textSha256": "24609471fe59ea2ddc6aaad3f3dd1b639ab57bd5f3a8db8d71cb540447384edd",
-          "consolidation": "verbatim",
-          "lineage": 1435
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2017-11-05"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "на досъдебното производство е допуснато отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия и неговия защитник;",
-          "textSha256": "24609471fe59ea2ddc6aaad3f3dd1b639ab57bd5f3a8db8d71cb540447384edd",
-          "consolidation": "verbatim",
-          "lineage": 1435
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 67,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 67 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-67"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1435
-        }
-      ]
-    },
-    {
-      "slug": "chl-335/al-1/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 335,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 335, ал. 1, т. 2",
-      "parent": "chl-335/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "се установи, че престъплението, за което е образувано производството по тъжба на частния тъжител, е от общ характер.",
-          "textSha256": "89d3919425080519ab0ab81add2c65da1a063345cc102ad6f360de393e102a99",
-          "consolidation": "verbatim",
-          "lineage": 1436
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2017-11-05"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "се установи, че престъплението, за което е образувано производството по тъжба на частния тъжител, е от общ характер.",
-          "textSha256": "89d3919425080519ab0ab81add2c65da1a063345cc102ad6f360de393e102a99",
-          "consolidation": "verbatim",
-          "lineage": 1436
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 67,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 67 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-67"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1436
         }
       ]
     },
@@ -180860,360 +179895,6 @@
           "textSha256": "53b5d74a7ba5a5f8d3804ee6c77d4846418146c54ade0d26e3e138905af8f50b",
           "consolidation": "derived",
           "lineage": 2272
-        }
-      ]
-    },
-    {
-      "slug": "chl-369/al-4",
-      "path": [
-        {
-          "t": "art",
-          "n": 369,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 369, ал. 4",
-      "parent": "chl-369",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство с определение.",
-          "textSha256": "d1d1821763f11cd2926fcb37e4136f396b5f77e85437e5582a3e49daad6fcd29",
-          "consolidation": "verbatim",
-          "lineage": 1620
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2008-12-27"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство с определение.",
-          "textSha256": "d1d1821763f11cd2926fcb37e4136f396b5f77e85437e5582a3e49daad6fcd29",
-          "consolidation": "verbatim",
-          "lineage": 1620
-        },
-        {
-          "span": {
-            "from": "2008-12-27",
-            "to": "2010-05-28"
-          },
-          "published": "2008-12-23",
-          "status": "live",
-          "cause": {
-            "type": "amended",
-            "dv": {
-              "year": 2008,
-              "number": 109,
-              "date": "2008-12-23",
-              "idObj": 883
-            },
-            "by": {
-              "act": "zid-npk-2008-109",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 27,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 27 от ЗИД на НПК (ДВ, бр. 109 от 2008 г.)",
-              "slug": "par-27"
-            }
-          },
-          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство срещу обвиняемия с определение.",
-          "textSha256": "8b22d3dccd23d36321be383c9920038ce62f71e2fbc11ade842bb68d20e10f8a",
-          "consolidation": "derived",
-          "lineage": 1620
-        },
-        {
-          "span": {
-            "from": "2010-05-28",
-            "to": "2013-08-17"
-          },
-          "published": "2010-04-27",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2010,
-              "number": 32,
-              "date": "2010-04-27",
-              "idObj": 2067
-            },
-            "by": {
-              "act": "zid-npk-2010-32",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 54,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 54 от ЗИД на НПК (ДВ, бр. 32 от 2010 г.)",
-              "slug": "par-54"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1620
-        },
-        {
-          "span": {
-            "from": "2013-08-17",
-            "to": "2017-11-05"
-          },
-          "published": "2013-08-13",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2013,
-              "number": 71,
-              "date": "2013-08-13",
-              "idObj": 3634
-            },
-            "by": {
-              "act": "zid-npk-2013-71",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 5,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 5 от ЗИД на НПК (ДВ, бр. 71 от 2013 г.)",
-              "slug": "par-5"
-            }
-          },
-          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство срещу обвиняемия с определение.",
-          "textSha256": "8b22d3dccd23d36321be383c9920038ce62f71e2fbc11ade842bb68d20e10f8a",
-          "consolidation": "derived",
-          "lineage": 2273
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 83,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 83 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-83"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2273
-        }
-      ]
-    },
-    {
-      "slug": "chl-369/al-5",
-      "path": [
-        {
-          "t": "art",
-          "n": 369,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 5,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 369, ал. 5",
-      "parent": "chl-369",
-      "versions": [
-        {
-          "span": {
-            "from": "2005-10-28",
-            "to": "2006-04-29"
-          },
-          "published": "2005-10-28",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "Актовете на съда по ал. 2 и 4 са окончателни.",
-          "textSha256": "2a86958640ed3bb797859c237cc23c25e485a0af84a24b4687333a2cfc9e7471",
-          "consolidation": "verbatim",
-          "lineage": 1621
-        },
-        {
-          "span": {
-            "from": "2006-04-29",
-            "to": "2010-05-28"
-          },
-          "published": "2005-10-28",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2005,
-              "number": 86,
-              "date": "2005-10-28",
-              "idObj": 229
-            }
-          },
-          "text": "Актовете на съда по ал. 2 и 4 са окончателни.",
-          "textSha256": "2a86958640ed3bb797859c237cc23c25e485a0af84a24b4687333a2cfc9e7471",
-          "consolidation": "verbatim",
-          "lineage": 1621
-        },
-        {
-          "span": {
-            "from": "2010-05-28",
-            "to": "2013-08-17"
-          },
-          "published": "2010-04-27",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2010,
-              "number": 32,
-              "date": "2010-04-27",
-              "idObj": 2067
-            },
-            "by": {
-              "act": "zid-npk-2010-32",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 54,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 54 от ЗИД на НПК (ДВ, бр. 32 от 2010 г.)",
-              "slug": "par-54"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 1621
-        },
-        {
-          "span": {
-            "from": "2013-08-17",
-            "to": "2017-11-05"
-          },
-          "published": "2013-08-13",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2013,
-              "number": 71,
-              "date": "2013-08-13",
-              "idObj": 3634
-            },
-            "by": {
-              "act": "zid-npk-2013-71",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 5,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 5 от ЗИД на НПК (ДВ, бр. 71 от 2013 г.)",
-              "slug": "par-5"
-            }
-          },
-          "text": "Актовете на съда по ал. 2 и 4 са окончателни.",
-          "textSha256": "2a86958640ed3bb797859c237cc23c25e485a0af84a24b4687333a2cfc9e7471",
-          "consolidation": "derived",
-          "lineage": 2274
-        },
-        {
-          "span": {
-            "from": "2017-11-05"
-          },
-          "published": "2017-08-04",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2017,
-              "number": 63,
-              "date": "2017-08-04",
-              "idObj": 7107
-            },
-            "by": {
-              "act": "zid-npk-2017-63",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 83,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 83 от ЗИД на НПК (ДВ, бр. 63 от 2017 г.)",
-              "slug": "par-83"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 2274
         }
       ]
     },
@@ -244435,6 +243116,69 @@
       ]
     },
     {
+      "slug": "chl-142/al-5",
+      "path": [
+        {
+          "t": "art",
+          "n": 142,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 142, ал. 5",
+      "parent": "chl-142",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "Разпоредбите на ал. 2 и 3 се прилагат и за тълковниците.",
+          "textSha256": "0565b81dc603cc8e549ccd0075852154f02f2d5b4f9722c1f0778c29c99655d9",
+          "consolidation": "verbatim",
+          "lineage": 604
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2014-03-12"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "Разпоредбите на ал. 2 и 3 се прилагат и за тълковниците.",
+          "textSha256": "0565b81dc603cc8e549ccd0075852154f02f2d5b4f9722c1f0778c29c99655d9",
+          "consolidation": "verbatim",
+          "lineage": 604
+        }
+      ]
+    },
+    {
       "slug": "chl-175/al-5/t-1",
       "path": [
         {
@@ -245808,6 +244552,282 @@
       ]
     },
     {
+      "slug": "chl-248/al-2/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 248,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 248, ал. 2, т. 1",
+      "parent": "chl-248/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "подсъдно ли е делото на съда;",
+          "textSha256": "85c7d05092ceac621dff2e873a10f2d0fe3897e6f24fce0aca5f5ad62d3b3390",
+          "consolidation": "verbatim",
+          "lineage": 1085
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2017-11-05"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "подсъдно ли е делото на съда;",
+          "textSha256": "85c7d05092ceac621dff2e873a10f2d0fe3897e6f24fce0aca5f5ad62d3b3390",
+          "consolidation": "verbatim",
+          "lineage": 1085
+        }
+      ]
+    },
+    {
+      "slug": "chl-248/al-2/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 248,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 248, ал. 2, т. 2",
+      "parent": "chl-248/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "има ли основание за прекратяване или спиране на наказателното производство;",
+          "textSha256": "cd26ca56407ca924540abcd130b38abdc1a59ddeb71689473bbfc4b15c4153e2",
+          "consolidation": "verbatim",
+          "lineage": 1086
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2017-11-05"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "има ли основание за прекратяване или спиране на наказателното производство;",
+          "textSha256": "cd26ca56407ca924540abcd130b38abdc1a59ddeb71689473bbfc4b15c4153e2",
+          "consolidation": "verbatim",
+          "lineage": 1086
+        }
+      ]
+    },
+    {
+      "slug": "chl-248/al-2/t-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 248,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 248, ал. 2, т. 3",
+      "parent": "chl-248/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "допуснато ли е на досъдебното производство отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник, на пострадалия или на неговите наследници;",
+          "textSha256": "64790ac948b4c8f83070f99c3f69a510966b018032e0384c80378baa2e4d6d25",
+          "consolidation": "verbatim",
+          "lineage": 1087
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2017-11-05"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "допуснато ли е на досъдебното производство отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник, на пострадалия или на неговите наследници;",
+          "textSha256": "64790ac948b4c8f83070f99c3f69a510966b018032e0384c80378baa2e4d6d25",
+          "consolidation": "verbatim",
+          "lineage": 1087
+        }
+      ]
+    },
+    {
+      "slug": "chl-248/al-2/t-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 248,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 248, ал. 2, т. 4",
+      "parent": "chl-248/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "налице ли са основания за разглеждане на делото по реда на глава двадесет и четвърта, двадесет и пета, двадесет и седма, двадесет и осма и глава двадесет и девета.",
+          "textSha256": "dddf7989302992b80933ebd82b84efd0c4fe533b42afe9e92062ba2a3d7e45ba",
+          "consolidation": "verbatim",
+          "lineage": 1088
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2017-11-05"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "налице ли са основания за разглеждане на делото по реда на глава двадесет и четвърта, двадесет и пета, двадесет и седма, двадесет и осма и глава двадесет и девета.",
+          "textSha256": "dddf7989302992b80933ebd82b84efd0c4fe533b42afe9e92062ba2a3d7e45ba",
+          "consolidation": "verbatim",
+          "lineage": 1088
+        }
+      ]
+    },
+    {
       "slug": "chl-269/al-3/t-3/b-a",
       "path": [
         {
@@ -246033,6 +245053,252 @@
       ]
     },
     {
+      "slug": "chl-288/al-1/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 288,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 288, ал. 1, т. 1",
+      "parent": "chl-288/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2015-06-09",
+            "to": "2015-06-13"
+          },
+          "published": "2015-06-09",
+          "status": "pending",
+          "cause": {
+            "type": "renumbered",
+            "dv": {
+              "year": 2015,
+              "number": 42,
+              "date": "2015-06-09",
+              "idObj": 4742
+            },
+            "by": {
+              "act": "zid-npk-2015-42",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 17,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
+              "slug": "par-17"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 288,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "item",
+                "n": 1,
+                "s": 0,
+                "sup": 0
+              }
+            ]
+          },
+          "text": "е допуснато отстранимо съществено нарушение на процесуалните правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник;",
+          "textSha256": "6a47fc01d19c088021ebdd87ba438cd3e592037fcd16252a1035028c72fb6b63",
+          "consolidation": "derived",
+          "lineage": 1266
+        },
+        {
+          "span": {
+            "from": "2015-06-13",
+            "to": "2017-11-05"
+          },
+          "published": "2015-06-09",
+          "status": "live",
+          "cause": {
+            "type": "renumbered",
+            "dv": {
+              "year": 2015,
+              "number": 42,
+              "date": "2015-06-09",
+              "idObj": 4742
+            },
+            "by": {
+              "act": "zid-npk-2015-42",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 17,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
+              "slug": "par-17"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 288,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "item",
+                "n": 1,
+                "s": 0,
+                "sup": 0
+              }
+            ]
+          },
+          "text": "е допуснато отстранимо съществено нарушение на процесуалните правила, довело до ограничаване на процесуалните права на обвиняемия или на неговия защитник;",
+          "textSha256": "6a47fc01d19c088021ebdd87ba438cd3e592037fcd16252a1035028c72fb6b63",
+          "consolidation": "derived",
+          "lineage": 1266
+        }
+      ]
+    },
+    {
+      "slug": "chl-288/al-1/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 288,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 288, ал. 1, т. 2",
+      "parent": "chl-288/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2015-06-09",
+            "to": "2015-06-13"
+          },
+          "published": "2015-06-09",
+          "status": "pending",
+          "cause": {
+            "type": "renumbered",
+            "dv": {
+              "year": 2015,
+              "number": 42,
+              "date": "2015-06-09",
+              "idObj": 4742
+            },
+            "by": {
+              "act": "zid-npk-2015-42",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 17,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
+              "slug": "par-17"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 288,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "item",
+                "n": 2,
+                "s": 0,
+                "sup": 0
+              }
+            ]
+          },
+          "text": "на съдебното следствие се установи, че престъплението подлежи на разглеждане от по-горен съд, от специализирания наказателен съд или от военен съд.",
+          "textSha256": "26cac741816e7096d08812614f164a2eee83c4294b78b5fb236311adb1a14175",
+          "consolidation": "derived",
+          "lineage": 1267
+        },
+        {
+          "span": {
+            "from": "2015-06-13",
+            "to": "2017-11-05"
+          },
+          "published": "2015-06-09",
+          "status": "live",
+          "cause": {
+            "type": "renumbered",
+            "dv": {
+              "year": 2015,
+              "number": 42,
+              "date": "2015-06-09",
+              "idObj": 4742
+            },
+            "by": {
+              "act": "zid-npk-2015-42",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 17,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 17 от ЗИД на НПК (ДВ, бр. 42 от 2015 г.)",
+              "slug": "par-17"
+            },
+            "from": [
+              {
+                "t": "art",
+                "n": 288,
+                "s": 0,
+                "sup": 0
+              },
+              {
+                "t": "item",
+                "n": 2,
+                "s": 0,
+                "sup": 0
+              }
+            ]
+          },
+          "text": "на съдебното следствие се установи, че престъплението подлежи на разглеждане от по-горен съд, от специализирания наказателен съд или от военен съд.",
+          "textSha256": "26cac741816e7096d08812614f164a2eee83c4294b78b5fb236311adb1a14175",
+          "consolidation": "derived",
+          "lineage": 1267
+        }
+      ]
+    },
+    {
       "slug": "chl-288/t-1",
       "path": [
         {
@@ -246189,6 +245455,144 @@
           "textSha256": "26cac741816e7096d08812614f164a2eee83c4294b78b5fb236311adb1a14175",
           "consolidation": "derived",
           "lineage": 1267
+        }
+      ]
+    },
+    {
+      "slug": "chl-335/al-1/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 335,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 335, ал. 1, т. 1",
+      "parent": "chl-335/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "на досъдебното производство е допуснато отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия и неговия защитник;",
+          "textSha256": "24609471fe59ea2ddc6aaad3f3dd1b639ab57bd5f3a8db8d71cb540447384edd",
+          "consolidation": "verbatim",
+          "lineage": 1435
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2017-11-05"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "на досъдебното производство е допуснато отстранимо съществено нарушение на процесуални правила, довело до ограничаване на процесуалните права на обвиняемия и неговия защитник;",
+          "textSha256": "24609471fe59ea2ddc6aaad3f3dd1b639ab57bd5f3a8db8d71cb540447384edd",
+          "consolidation": "verbatim",
+          "lineage": 1435
+        }
+      ]
+    },
+    {
+      "slug": "chl-335/al-1/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 335,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 335, ал. 1, т. 2",
+      "parent": "chl-335/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "се установи, че престъплението, за което е образувано производството по тъжба на частния тъжител, е от общ характер.",
+          "textSha256": "89d3919425080519ab0ab81add2c65da1a063345cc102ad6f360de393e102a99",
+          "consolidation": "verbatim",
+          "lineage": 1436
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2017-11-05"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "се установи, че престъплението, за което е образувано производството по тъжба на частния тъжител, е от общ характер.",
+          "textSha256": "89d3919425080519ab0ab81add2c65da1a063345cc102ad6f360de393e102a99",
+          "consolidation": "verbatim",
+          "lineage": 1436
         }
       ]
     },
@@ -246396,6 +245800,298 @@
           "textSha256": "76cadda36a93d8dc94e5ecdbcfe4bf31d9e3d7f653f68a94e5c9a53706576874",
           "consolidation": "verbatim",
           "lineage": 1517
+        }
+      ]
+    },
+    {
+      "slug": "chl-369/al-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 369,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 369, ал. 4",
+      "parent": "chl-369",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство с определение.",
+          "textSha256": "d1d1821763f11cd2926fcb37e4136f396b5f77e85437e5582a3e49daad6fcd29",
+          "consolidation": "verbatim",
+          "lineage": 1620
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2008-12-27"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство с определение.",
+          "textSha256": "d1d1821763f11cd2926fcb37e4136f396b5f77e85437e5582a3e49daad6fcd29",
+          "consolidation": "verbatim",
+          "lineage": 1620
+        },
+        {
+          "span": {
+            "from": "2008-12-27",
+            "to": "2010-05-28"
+          },
+          "published": "2008-12-23",
+          "status": "live",
+          "cause": {
+            "type": "amended",
+            "dv": {
+              "year": 2008,
+              "number": 109,
+              "date": "2008-12-23",
+              "idObj": 883
+            },
+            "by": {
+              "act": "zid-npk-2008-109",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 27,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 27 от ЗИД на НПК (ДВ, бр. 109 от 2008 г.)",
+              "slug": "par-27"
+            }
+          },
+          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство срещу обвиняемия с определение.",
+          "textSha256": "8b22d3dccd23d36321be383c9920038ce62f71e2fbc11ade842bb68d20e10f8a",
+          "consolidation": "derived",
+          "lineage": 1620
+        },
+        {
+          "span": {
+            "from": "2010-05-28",
+            "to": "2013-08-17"
+          },
+          "published": "2010-04-27",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2010,
+              "number": 32,
+              "date": "2010-04-27",
+              "idObj": 2067
+            },
+            "by": {
+              "act": "zid-npk-2010-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 54,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 54 от ЗИД на НПК (ДВ, бр. 32 от 2010 г.)",
+              "slug": "par-54"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1620
+        },
+        {
+          "span": {
+            "from": "2013-08-17",
+            "to": "2017-11-05"
+          },
+          "published": "2013-08-13",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2013,
+              "number": 71,
+              "date": "2013-08-13",
+              "idObj": 3634
+            },
+            "by": {
+              "act": "zid-npk-2013-71",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 5,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 5 от ЗИД на НПК (ДВ, бр. 71 от 2013 г.)",
+              "slug": "par-5"
+            }
+          },
+          "text": "Ако в срока по ал. 3 прокурорът не внесе делото за разглеждане в съда или съществените нарушения на процесуалните правила не са отстранени, или са допуснати нови, съдът еднолично в закрито заседание прекратява наказателното производство срещу обвиняемия с определение.",
+          "textSha256": "8b22d3dccd23d36321be383c9920038ce62f71e2fbc11ade842bb68d20e10f8a",
+          "consolidation": "derived",
+          "lineage": 2273
+        }
+      ]
+    },
+    {
+      "slug": "chl-369/al-5",
+      "path": [
+        {
+          "t": "art",
+          "n": 369,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 5,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 369, ал. 5",
+      "parent": "chl-369",
+      "versions": [
+        {
+          "span": {
+            "from": "2005-10-28",
+            "to": "2006-04-29"
+          },
+          "published": "2005-10-28",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "Актовете на съда по ал. 2 и 4 са окончателни.",
+          "textSha256": "2a86958640ed3bb797859c237cc23c25e485a0af84a24b4687333a2cfc9e7471",
+          "consolidation": "verbatim",
+          "lineage": 1621
+        },
+        {
+          "span": {
+            "from": "2006-04-29",
+            "to": "2010-05-28"
+          },
+          "published": "2005-10-28",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2005,
+              "number": 86,
+              "date": "2005-10-28",
+              "idObj": 229
+            }
+          },
+          "text": "Актовете на съда по ал. 2 и 4 са окончателни.",
+          "textSha256": "2a86958640ed3bb797859c237cc23c25e485a0af84a24b4687333a2cfc9e7471",
+          "consolidation": "verbatim",
+          "lineage": 1621
+        },
+        {
+          "span": {
+            "from": "2010-05-28",
+            "to": "2013-08-17"
+          },
+          "published": "2010-04-27",
+          "status": "repealed",
+          "cause": {
+            "type": "repealed",
+            "dv": {
+              "year": 2010,
+              "number": 32,
+              "date": "2010-04-27",
+              "idObj": 2067
+            },
+            "by": {
+              "act": "zid-npk-2010-32",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 54,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 54 от ЗИД на НПК (ДВ, бр. 32 от 2010 г.)",
+              "slug": "par-54"
+            }
+          },
+          "consolidation": "derived",
+          "lineage": 1621
+        },
+        {
+          "span": {
+            "from": "2013-08-17",
+            "to": "2017-11-05"
+          },
+          "published": "2013-08-13",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2013,
+              "number": 71,
+              "date": "2013-08-13",
+              "idObj": 3634
+            },
+            "by": {
+              "act": "zid-npk-2013-71",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 5,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 5 от ЗИД на НПК (ДВ, бр. 71 от 2013 г.)",
+              "slug": "par-5"
+            }
+          },
+          "text": "Актовете на съда по ал. 2 и 4 са окончателни.",
+          "textSha256": "2a86958640ed3bb797859c237cc23c25e485a0af84a24b4687333a2cfc9e7471",
+          "consolidation": "derived",
+          "lineage": 2274
         }
       ]
     }
@@ -420451,7 +420147,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420528,7 +420224,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420605,7 +420301,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420682,7 +420378,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420787,7 +420483,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420906,7 +420602,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

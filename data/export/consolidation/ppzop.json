@@ -1420,6 +1420,35 @@
       "inForce": "2019-03-01",
       "inForceRule": "от 2019-03-01",
       "op": {
+        "kind": "repeal",
+        "unit": "§ 2, т. 29",
+        "act": "Правилника за прилагане на Закона за обществените поръчки, приет с Постановление на Министерския съвет № 73 от 2016г.",
+        "targets": [
+          {
+            "slug": "chl-44",
+            "label": "чл. 44"
+          }
+        ],
+        "raw": "Член 44 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-44",
+        "chl-44/al-1",
+        "chl-44/al-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "pms-30-2019-2019-17",
+      "dv": "бр. 17/2019",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135053",
+      "instruction": "§ 2",
+      "inForce": "2019-03-01",
+      "inForceRule": "от 2019-03-01",
+      "op": {
         "kind": "replace",
         "unit": "§ 2, т. 30",
         "act": "Правилника за прилагане на Закона за обществените поръчки, приет с Постановление на Министерския съвет № 73 от 2016г.",
@@ -6508,35 +6537,6 @@
     },
     {
       "scope": "body",
-      "source": "pms-30-2019-2019-17",
-      "dv": "бр. 17/2019",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135053",
-      "instruction": "§ 2",
-      "inForce": "2019-11-01",
-      "inForceRule": "от 2019-11-01",
-      "op": {
-        "kind": "repeal",
-        "unit": "§ 2, т. 29",
-        "act": "Правилника за прилагане на Закона за обществените поръчки, приет с Постановление на Министерския съвет № 73 от 2016г.",
-        "targets": [
-          {
-            "slug": "chl-44",
-            "label": "чл. 44"
-          }
-        ],
-        "raw": "Член 44 се отменя."
-      },
-      "ok": true,
-      "reason": null,
-      "touched": [
-        "chl-44",
-        "chl-44/al-1",
-        "chl-44/al-2"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
       "source": "pms-49-2020-2020-29",
       "dv": "бр. 29/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=147144",
@@ -11325,11 +11325,7 @@
       "reason": null,
       "touched": [
         "chl-47/al-9",
-        "chl-47/al-10",
-        "chl-47/al-10/t-1",
-        "chl-47/al-10/t-2",
-        "chl-47/al-10/t-3",
-        "chl-47/al-10/t-4"
+        "chl-47/al-10"
       ],
       "warnings": []
     },

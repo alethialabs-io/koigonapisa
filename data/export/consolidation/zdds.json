@@ -21834,9 +21834,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-79/al-8",
-        "chl-79/al-8/t-1",
-        "chl-79/al-8/t-2"
+        "chl-79/al-8"
       ],
       "warnings": []
     },
@@ -21896,9 +21894,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-79/al-7",
-        "chl-79/al-7/t-1",
-        "chl-79/al-7/t-2"
+        "chl-79/al-7"
       ],
       "warnings": []
     },

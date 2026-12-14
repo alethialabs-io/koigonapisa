@@ -26085,6 +26085,94 @@
           "lineage": 676
         }
       ]
+    },
+    {
+      "slug": "chl-130b/al-2/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 130,
+          "s": 2,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 130б, ал. 2, т. 2",
+      "parent": "chl-130b/al-2",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-08-10"
+          },
+          "published": "2024-08-06",
+          "status": "voided",
+          "cause": {
+            "type": "ks-voided",
+            "dv": {
+              "year": 2024,
+              "number": 66,
+              "date": "2024-08-06"
+            },
+            "ruling": "Решение № 13 от 26 юли 2024 г. по конституционно дело № 1 от 2024 г."
+          },
+          "consolidation": "derived"
+        }
+      ]
+    },
+    {
+      "slug": "chl-130b/al-3/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 130,
+          "s": 2,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 130б, ал. 3, т. 2",
+      "parent": "chl-130b/al-3",
+      "versions": [
+        {
+          "span": {
+            "from": "2024-08-10"
+          },
+          "published": "2024-08-06",
+          "status": "voided",
+          "cause": {
+            "type": "ks-voided",
+            "dv": {
+              "year": 2024,
+              "number": 66,
+              "date": "2024-08-06"
+            },
+            "ruling": "Решение № 13 от 26 юли 2024 г. по конституционно дело № 1 от 2024 г."
+          },
+          "consolidation": "derived"
+        }
+      ]
     }
   ],
   "references": [

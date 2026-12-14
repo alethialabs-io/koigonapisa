@@ -19,7 +19,7 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.4,
+      "score": 99.6,
       "references": 380,
       "findings": {
         "proven": 0,
@@ -14980,306 +14980,6 @@
       ]
     },
     {
-      "slug": "chl-59/al-8/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 59,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 59, ал. 8, т. 1",
-      "parent": "chl-59/al-8",
-      "versions": [
-        {
-          "span": {
-            "from": "2009-06-23",
-            "to": "2009-10-01"
-          },
-          "published": "2009-06-23",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осъществяване на личните отношения в присъствието на определено лице;",
-          "textSha256": "fb628a59f4c5613af2a614a9ecd6bb85310230319ffae1c99950eac70b5efae5",
-          "consolidation": "verbatim",
-          "lineage": 229
-        },
-        {
-          "span": {
-            "from": "2009-10-01",
-            "to": "2025-12-30"
-          },
-          "published": "2009-06-23",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осъществяване на личните отношения в присъствието на определено лице;",
-          "textSha256": "fb628a59f4c5613af2a614a9ecd6bb85310230319ffae1c99950eac70b5efae5",
-          "consolidation": "verbatim",
-          "lineage": 229
-        },
-        {
-          "span": {
-            "from": "2025-12-30"
-          },
-          "published": "2025-12-30",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2025,
-              "number": 115,
-              "date": "2025-12-30",
-              "idObj": 12225
-            },
-            "by": {
-              "act": "zid-sk-2025-115",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 3,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 3 от ЗИД на СК (ДВ, бр. 115 от 2025 г.)",
-              "slug": "par-3"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 229
-        }
-      ]
-    },
-    {
-      "slug": "chl-59/al-8/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 59,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 59, ал. 8, т. 2",
-      "parent": "chl-59/al-8",
-      "versions": [
-        {
-          "span": {
-            "from": "2009-06-23",
-            "to": "2009-10-01"
-          },
-          "published": "2009-06-23",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осъществяване на личните отношения на определено място;",
-          "textSha256": "44f611c7048f98644f1091c0e6789a3ba20845853129883c7e22814b0d7f86e6",
-          "consolidation": "verbatim",
-          "lineage": 230
-        },
-        {
-          "span": {
-            "from": "2009-10-01",
-            "to": "2025-12-30"
-          },
-          "published": "2009-06-23",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осъществяване на личните отношения на определено място;",
-          "textSha256": "44f611c7048f98644f1091c0e6789a3ba20845853129883c7e22814b0d7f86e6",
-          "consolidation": "verbatim",
-          "lineage": 230
-        },
-        {
-          "span": {
-            "from": "2025-12-30"
-          },
-          "published": "2025-12-30",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2025,
-              "number": 115,
-              "date": "2025-12-30",
-              "idObj": 12225
-            },
-            "by": {
-              "act": "zid-sk-2025-115",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 3,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 3 от ЗИД на СК (ДВ, бр. 115 от 2025 г.)",
-              "slug": "par-3"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 230
-        }
-      ]
-    },
-    {
-      "slug": "chl-59/al-8/t-3",
-      "path": [
-        {
-          "t": "art",
-          "n": 59,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 8,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 3,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 59, ал. 8, т. 3",
-      "parent": "chl-59/al-8",
-      "versions": [
-        {
-          "span": {
-            "from": "2009-06-23",
-            "to": "2009-10-01"
-          },
-          "published": "2009-06-23",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "поемане на разходите за пътуване на детето, а ако е необходимо - и на лицето, което го придружава.",
-          "textSha256": "3cb1033353aa6f76b5eb849d6bb5a4b63c729e2de2b4129c243e424a3443c10c",
-          "consolidation": "verbatim",
-          "lineage": 231
-        },
-        {
-          "span": {
-            "from": "2009-10-01",
-            "to": "2025-12-30"
-          },
-          "published": "2009-06-23",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "поемане на разходите за пътуване на детето, а ако е необходимо - и на лицето, което го придружава.",
-          "textSha256": "3cb1033353aa6f76b5eb849d6bb5a4b63c729e2de2b4129c243e424a3443c10c",
-          "consolidation": "verbatim",
-          "lineage": 231
-        },
-        {
-          "span": {
-            "from": "2025-12-30"
-          },
-          "published": "2025-12-30",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2025,
-              "number": 115,
-              "date": "2025-12-30",
-              "idObj": 12225
-            },
-            "by": {
-              "act": "zid-sk-2025-115",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 3,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 3 от ЗИД на СК (ДВ, бр. 115 от 2025 г.)",
-              "slug": "par-3"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 231
-        }
-      ]
-    },
-    {
       "slug": "chl-59/al-9",
       "path": [
         {
@@ -20838,206 +20538,6 @@
           "textSha256": "c1c9546f94eb955b888502c8a28dd8c54e26dce0e096d04e8311c4b2e8ec75ef",
           "consolidation": "derived",
           "lineage": 304
-        }
-      ]
-    },
-    {
-      "slug": "chl-82/al-1/t-1",
-      "path": [
-        {
-          "t": "art",
-          "n": 82,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 82, ал. 1, т. 1",
-      "parent": "chl-82/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2009-06-23",
-            "to": "2009-10-01"
-          },
-          "published": "2009-06-23",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осиновяваният е вписан в регистъра по чл. 83, и",
-          "textSha256": "a46e6f82d542ce686c934c4f423bd6396f2c4e3479ccc4c3a206cb64e0741262",
-          "consolidation": "verbatim",
-          "lineage": 305
-        },
-        {
-          "span": {
-            "from": "2009-10-01",
-            "to": "2023-12-22"
-          },
-          "published": "2009-06-23",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осиновяваният е вписан в регистъра по чл. 83, и",
-          "textSha256": "a46e6f82d542ce686c934c4f423bd6396f2c4e3479ccc4c3a206cb64e0741262",
-          "consolidation": "verbatim",
-          "lineage": 305
-        },
-        {
-          "span": {
-            "from": "2023-12-22"
-          },
-          "published": "2023-12-22",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 106,
-              "date": "2023-12-22",
-              "idObj": 11404
-            },
-            "by": {
-              "act": "zid-sk-2023-106",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 6,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 6 от ЗИД на СК (ДВ, бр. 106 от 2023 г.)",
-              "slug": "par-6"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 305
-        }
-      ]
-    },
-    {
-      "slug": "chl-82/al-1/t-2",
-      "path": [
-        {
-          "t": "art",
-          "n": 82,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 1,
-          "s": 0,
-          "sup": 0
-        },
-        {
-          "t": "item",
-          "n": 2,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 82, ал. 1, т. 2",
-      "parent": "chl-82/al-1",
-      "versions": [
-        {
-          "span": {
-            "from": "2009-06-23",
-            "to": "2009-10-01"
-          },
-          "published": "2009-06-23",
-          "status": "pending",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осиновяващият е вписан в регистъра по чл. 85.",
-          "textSha256": "7728c840877cc031e99ad8d3d6c606fe3b290a1c667e08d94d1a0d4485f84579",
-          "consolidation": "verbatim",
-          "lineage": 306
-        },
-        {
-          "span": {
-            "from": "2009-10-01",
-            "to": "2023-12-22"
-          },
-          "published": "2009-06-23",
-          "status": "live",
-          "cause": {
-            "type": "enacted",
-            "dv": {
-              "year": 2009,
-              "number": 47,
-              "date": "2009-06-23",
-              "idObj": 1544
-            }
-          },
-          "text": "осиновяващият е вписан в регистъра по чл. 85.",
-          "textSha256": "7728c840877cc031e99ad8d3d6c606fe3b290a1c667e08d94d1a0d4485f84579",
-          "consolidation": "verbatim",
-          "lineage": 306
-        },
-        {
-          "span": {
-            "from": "2023-12-22"
-          },
-          "published": "2023-12-22",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2023,
-              "number": 106,
-              "date": "2023-12-22",
-              "idObj": 11404
-            },
-            "by": {
-              "act": "zid-sk-2023-106",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 6,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 6 от ЗИД на СК (ДВ, бр. 106 от 2023 г.)",
-              "slug": "par-6"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 306
         }
       ]
     },
@@ -39092,93 +38592,6 @@
       ]
     },
     {
-      "slug": "chl-127a/al-4",
-      "path": [
-        {
-          "t": "art",
-          "n": 127,
-          "s": 1,
-          "sup": 0
-        },
-        {
-          "t": "para",
-          "n": 4,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "чл. 127а, ал. 4",
-      "parent": "chl-127a",
-      "versions": [
-        {
-          "span": {
-            "from": "2010-12-21",
-            "to": "2025-12-30"
-          },
-          "published": "2010-12-21",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2010,
-              "number": 100,
-              "date": "2010-12-21",
-              "idObj": 2384
-            },
-            "by": {
-              "act": "zid-gpk-2010-100",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 23,
-                  "s": 0,
-                  "sup": 0,
-                  "zone": "pzr"
-                }
-              ],
-              "label": "§ 23 от ЗИД на ГПК (ДВ, бр. 100 от 2010 г.)",
-              "slug": "pzr/par-23"
-            }
-          },
-          "text": "Съдът може да допусне предварително изпълнение на постановеното решение.",
-          "textSha256": "a7107f024bd7d7ea25cfc7153f5e2357e1c647d168517b38b613f9346e0d0ef3",
-          "consolidation": "derived",
-          "lineage": 746
-        },
-        {
-          "span": {
-            "from": "2025-12-30"
-          },
-          "published": "2025-12-30",
-          "status": "repealed",
-          "cause": {
-            "type": "repealed",
-            "dv": {
-              "year": 2025,
-              "number": 115,
-              "date": "2025-12-30",
-              "idObj": 12225
-            },
-            "by": {
-              "act": "zid-sk-2025-115",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 6,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 6 от ЗИД на СК (ДВ, бр. 115 от 2025 г.)",
-              "slug": "par-6"
-            }
-          },
-          "consolidation": "derived",
-          "lineage": 746
-        }
-      ]
-    },
-    {
       "slug": "chl-127b",
       "path": [
         {
@@ -55228,6 +54641,407 @@
           "textSha256": "e3a301cf9c4022be442e0bb6a2f3c3131aad9cc17c16e9d5debb9760490f63a4",
           "consolidation": "verbatim",
           "lineage": 734
+        }
+      ]
+    },
+    {
+      "slug": "chl-59/al-8/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 59,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 59, ал. 8, т. 1",
+      "parent": "chl-59/al-8",
+      "versions": [
+        {
+          "span": {
+            "from": "2009-06-23",
+            "to": "2009-10-01"
+          },
+          "published": "2009-06-23",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осъществяване на личните отношения в присъствието на определено лице;",
+          "textSha256": "fb628a59f4c5613af2a614a9ecd6bb85310230319ffae1c99950eac70b5efae5",
+          "consolidation": "verbatim",
+          "lineage": 229
+        },
+        {
+          "span": {
+            "from": "2009-10-01",
+            "to": "2025-12-30"
+          },
+          "published": "2009-06-23",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осъществяване на личните отношения в присъствието на определено лице;",
+          "textSha256": "fb628a59f4c5613af2a614a9ecd6bb85310230319ffae1c99950eac70b5efae5",
+          "consolidation": "verbatim",
+          "lineage": 229
+        }
+      ]
+    },
+    {
+      "slug": "chl-59/al-8/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 59,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 59, ал. 8, т. 2",
+      "parent": "chl-59/al-8",
+      "versions": [
+        {
+          "span": {
+            "from": "2009-06-23",
+            "to": "2009-10-01"
+          },
+          "published": "2009-06-23",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осъществяване на личните отношения на определено място;",
+          "textSha256": "44f611c7048f98644f1091c0e6789a3ba20845853129883c7e22814b0d7f86e6",
+          "consolidation": "verbatim",
+          "lineage": 230
+        },
+        {
+          "span": {
+            "from": "2009-10-01",
+            "to": "2025-12-30"
+          },
+          "published": "2009-06-23",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осъществяване на личните отношения на определено място;",
+          "textSha256": "44f611c7048f98644f1091c0e6789a3ba20845853129883c7e22814b0d7f86e6",
+          "consolidation": "verbatim",
+          "lineage": 230
+        }
+      ]
+    },
+    {
+      "slug": "chl-59/al-8/t-3",
+      "path": [
+        {
+          "t": "art",
+          "n": 59,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 8,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 3,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 59, ал. 8, т. 3",
+      "parent": "chl-59/al-8",
+      "versions": [
+        {
+          "span": {
+            "from": "2009-06-23",
+            "to": "2009-10-01"
+          },
+          "published": "2009-06-23",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "поемане на разходите за пътуване на детето, а ако е необходимо - и на лицето, което го придружава.",
+          "textSha256": "3cb1033353aa6f76b5eb849d6bb5a4b63c729e2de2b4129c243e424a3443c10c",
+          "consolidation": "verbatim",
+          "lineage": 231
+        },
+        {
+          "span": {
+            "from": "2009-10-01",
+            "to": "2025-12-30"
+          },
+          "published": "2009-06-23",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "поемане на разходите за пътуване на детето, а ако е необходимо - и на лицето, което го придружава.",
+          "textSha256": "3cb1033353aa6f76b5eb849d6bb5a4b63c729e2de2b4129c243e424a3443c10c",
+          "consolidation": "verbatim",
+          "lineage": 231
+        }
+      ]
+    },
+    {
+      "slug": "chl-82/al-1/t-1",
+      "path": [
+        {
+          "t": "art",
+          "n": 82,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 82, ал. 1, т. 1",
+      "parent": "chl-82/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2009-06-23",
+            "to": "2009-10-01"
+          },
+          "published": "2009-06-23",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осиновяваният е вписан в регистъра по чл. 83, и",
+          "textSha256": "a46e6f82d542ce686c934c4f423bd6396f2c4e3479ccc4c3a206cb64e0741262",
+          "consolidation": "verbatim",
+          "lineage": 305
+        },
+        {
+          "span": {
+            "from": "2009-10-01",
+            "to": "2023-12-22"
+          },
+          "published": "2009-06-23",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осиновяваният е вписан в регистъра по чл. 83, и",
+          "textSha256": "a46e6f82d542ce686c934c4f423bd6396f2c4e3479ccc4c3a206cb64e0741262",
+          "consolidation": "verbatim",
+          "lineage": 305
+        }
+      ]
+    },
+    {
+      "slug": "chl-82/al-1/t-2",
+      "path": [
+        {
+          "t": "art",
+          "n": 82,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 2,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 82, ал. 1, т. 2",
+      "parent": "chl-82/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2009-06-23",
+            "to": "2009-10-01"
+          },
+          "published": "2009-06-23",
+          "status": "pending",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осиновяващият е вписан в регистъра по чл. 85.",
+          "textSha256": "7728c840877cc031e99ad8d3d6c606fe3b290a1c667e08d94d1a0d4485f84579",
+          "consolidation": "verbatim",
+          "lineage": 306
+        },
+        {
+          "span": {
+            "from": "2009-10-01",
+            "to": "2023-12-22"
+          },
+          "published": "2009-06-23",
+          "status": "live",
+          "cause": {
+            "type": "enacted",
+            "dv": {
+              "year": 2009,
+              "number": 47,
+              "date": "2009-06-23",
+              "idObj": 1544
+            }
+          },
+          "text": "осиновяващият е вписан в регистъра по чл. 85.",
+          "textSha256": "7728c840877cc031e99ad8d3d6c606fe3b290a1c667e08d94d1a0d4485f84579",
+          "consolidation": "verbatim",
+          "lineage": 306
+        }
+      ]
+    },
+    {
+      "slug": "chl-127a/al-4",
+      "path": [
+        {
+          "t": "art",
+          "n": 127,
+          "s": 1,
+          "sup": 0
+        },
+        {
+          "t": "para",
+          "n": 4,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "чл. 127а, ал. 4",
+      "parent": "chl-127a",
+      "versions": [
+        {
+          "span": {
+            "from": "2010-12-21",
+            "to": "2025-12-30"
+          },
+          "published": "2010-12-21",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2010,
+              "number": 100,
+              "date": "2010-12-21",
+              "idObj": 2384
+            },
+            "by": {
+              "act": "zid-gpk-2010-100",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 23,
+                  "s": 0,
+                  "sup": 0,
+                  "zone": "pzr"
+                }
+              ],
+              "label": "§ 23 от ЗИД на ГПК (ДВ, бр. 100 от 2010 г.)",
+              "slug": "pzr/par-23"
+            }
+          },
+          "text": "Съдът може да допусне предварително изпълнение на постановеното решение.",
+          "textSha256": "a7107f024bd7d7ea25cfc7153f5e2357e1c647d168517b38b613f9346e0d0ef3",
+          "consolidation": "derived",
+          "lineage": 746
         }
       ]
     }
@@ -76857,13 +76671,13 @@
         "label": "чл. 82, ал. 1, т. 1 от СК",
         "slug": "chl-82/al-1/t-1"
       },
-      "kind": "repealed",
+      "kind": "absent",
       "tier": "probable",
       "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2023-12-22",
         "cause": {
-          "type": "repealed",
+          "type": "amended",
           "dv": {
             "year": 2023,
             "number": 106,
@@ -76898,25 +76712,25 @@
           "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
           "sha256": "399418e18024c2704e5ca90616bead14053c99cbe386d6619a819f9b0e585c6b",
           "quote": "Алинея 1 се изменя така:",
-          "fact": "чл. 82, ал. 1, т. 1 от СК: repealed, ДВ, бр. 106 от 2023 г."
+          "fact": "чл. 82, ал. 1, т. 1 от СК: отпада с новия текст на чл. 82, ал. 1, ДВ, бр. 106 от 2023 г."
         }
       ],
       "proof": {
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_106_al_1_t_1__r7",
-        "statement": "check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22)",
+        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която е отменена с ДВ, бр. 106 от 2023 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 106(1), item 1 of СК cites Art. 82(1), item 1 of СК, which has been repealed by State Gazette No. 106/2023. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 106(1), item 1 of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -76967,13 +76781,13 @@
         "label": "чл. 82, ал. 1, т. 1 от СК",
         "slug": "chl-82/al-1/t-1"
       },
-      "kind": "repealed",
+      "kind": "absent",
       "tier": "probable",
       "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2023-12-22",
         "cause": {
-          "type": "repealed",
+          "type": "amended",
           "dv": {
             "year": 2023,
             "number": 106,
@@ -77008,25 +76822,25 @@
           "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201987",
           "sha256": "399418e18024c2704e5ca90616bead14053c99cbe386d6619a819f9b0e585c6b",
           "quote": "Алинея 1 се изменя така:",
-          "fact": "чл. 82, ал. 1, т. 1 от СК: repealed, ДВ, бр. 106 от 2023 г."
+          "fact": "чл. 82, ал. 1, т. 1 от СК: отпада с новия текст на чл. 82, ал. 1, ДВ, бр. 106 от 2023 г."
         }
       ],
       "proof": {
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_106_al_3__r1",
-        "statement": "check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 3 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22)",
+        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 3 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която е отменена с ДВ, бр. 106 от 2023 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 106(3) of СК cites Art. 82(1), item 1 of СК, which has been repealed by State Gazette No. 106/2023. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 106(3) of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -77125,7 +76939,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

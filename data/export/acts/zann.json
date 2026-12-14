@@ -18,11 +18,11 @@
     "status": "in-force",
     "consolidation": "complete",
     "health": {
-      "score": 99.7,
-      "references": 547,
+      "score": 100.0,
+      "references": 543,
       "findings": {
         "proven": 0,
-        "probable": 2,
+        "probable": 0,
         "signal": 1
       }
     }
@@ -58897,178 +58897,6 @@
         "slug": "dr/par-2"
       },
       "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "art",
-            "n": 207,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 207, ал. 1 от отменения Наказателен кодекс",
-        "slug": "chl-207/al-1"
-      },
-      "kind": "explicit",
-      "quote": "чл. 207, ал. 1 и чл. 207, ал. 3 от отменения Наказателен кодекс",
-      "start": 46,
-      "end": 109,
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "id": "zann-dr-par-2--r2",
-      "src": {
-        "act": "zann",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          }
-        ],
-        "label": "§ 2 от ДР на ЗАНН",
-        "slug": "dr/par-2"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "art",
-            "n": 207,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 207, ал. 3 от отменения Наказателен кодекс",
-        "slug": "chl-207/al-3"
-      },
-      "kind": "explicit",
-      "quote": "чл. 207, ал. 1 и чл. 207, ал. 3 от отменения Наказателен кодекс",
-      "start": 46,
-      "end": 109,
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "id": "zann-dr-par-2--r3",
-      "src": {
-        "act": "zann",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          }
-        ],
-        "label": "§ 2 от ДР на ЗАНН",
-        "slug": "dr/par-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 271,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 271, ал. 1 от НК",
-        "slug": "chl-271/al-1"
-      },
-      "kind": "explicit",
-      "quote": "чл. 271, ал. 1 и чл. 271, ал. 3 от действуващия Наказателен кодекс",
-      "start": 125,
-      "end": 191,
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "id": "zann-dr-par-2--r4",
-      "src": {
-        "act": "zann",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          }
-        ],
-        "label": "§ 2 от ДР на ЗАНН",
-        "slug": "dr/par-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 271,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 271, ал. 3 от НК",
-        "slug": "chl-271/al-3"
-      },
-      "kind": "explicit",
-      "quote": "чл. 271, ал. 1 и чл. 271, ал. 3 от действуващия Наказателен кодекс",
-      "start": 125,
-      "end": 191,
-      "live": {
-        "from": "2025-10-31"
-      }
-    },
-    {
-      "id": "zann-dr-par-2--r5",
-      "src": {
-        "act": "zann",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          }
-        ],
-        "label": "§ 2 от ДР на ЗАНН",
-        "slug": "dr/par-2"
-      },
-      "tgt": {
         "act": "zann",
         "path": [
           {
@@ -59091,7 +58919,7 @@
       "intended": 94
     },
     {
-      "id": "zann-dr-par-2--r6",
+      "id": "zann-dr-par-2--r2",
       "src": {
         "act": "zann",
         "path": [
@@ -59347,168 +59175,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T17:18:35+00:00",
+        "checked": "2026-12-14T18:43:34+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 83а, ал. 1 от ЗАНН препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114с, 142 – 143а, чл. 149, ал. 2, т. 5, чл. 151, ал. 2, т. 2, 152, ал. 3, т. 4, чл. 153, 154а, 155, 155а, 155б, 155в, 156, 158а, 159 – 159г, чл. 162, ал. 1 и 2, чл. 164, ал. 1, чл. 171, ал. 3, чл. 172а – 174, чл. 188, ал. 2 и 4, 194, чл. 195, ал. 1, т. 11, 201 – 203, 206, 209 – 212а, 213а, 214, 215, чл. 216, ал. 3, 225в, 227, ал. 1 – 5, чл. 234д, 242, 243, 244, 244а, 246, ал. 3, 248а, 249, 250, 252, 253, 254б, 255, 255а, 255б, 256, 260а – 260в, 278в – 278д, 280, 281, 282, 283, 301 – 307, чл. 307б, 307в, 307г, чл. 308, ал. 3, чл. 319а – 319е, 320 – 321а, чл. 325а, 325б, 327, 352, 352а, 353б – 353е, 354а – 354в, 356к и 419а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 83а(1) of ЗАНН cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114с, 142 – 143а, чл. 149, ал. 2, т. 5, чл. 151, ал. 2, т. 2, 152, ал. 3, т. 4, чл. 153, 154а, 155, 155а, 155б, 155в, 156, 158а, 159 – 159г, чл. 162, ал. 1 и 2, чл. 164, ал. 1, чл. 171, ал. 3, чл. 172а – 174, чл. 188, ал. 2 и 4, 194, чл. 195, ал. 1, т. 11, 201 – 203, 206, 209 – 212а, 213а, 214, 215, чл. 216, ал. 3, 225в, 227, ал. 1 – 5, чл. 234д, 242, 243, 244, 244а, 246, ал. 3, 248а, 249, 250, 252, 253, 254б, 255, 255а, 255б, 256, 260а – 260в, 278в – 278д, 280, 281, 282, 283, 301 – 307, чл. 307б, 307в, 307г, чл. 308, ал. 3, чл. 319а – 319е, 320 – 321а, чл. 325а, 325б, 327, 352, 352а, 353б – 353е, 354а – 354в, 356к и 419а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
-    },
-    {
-      "id": "zann-dr-par-2--r3",
-      "act": "zann",
-      "reference": "zann-dr-par-2--r3",
-      "src": {
-        "act": "zann",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          }
-        ],
-        "label": "§ 2 от ДР на ЗАНН",
-        "slug": "dr/par-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 271,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 271, ал. 1 от НК",
-        "slug": "chl-271/al-1"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2026-06-20",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 1989,
-            "number": 99,
-            "date": "1989-12-22"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.rta.government.bg/upload/15543/zann.pdf",
-          "sha256": "67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0",
-          "quote": "чл. 271, ал. 1 и чл. 271, ал. 3 от действуващия Наказателен кодекс",
-          "fact": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 1 от НК"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zann",
-        "theorem": "Corpus.Zann.f_zann_dr_par_2__r3",
-        "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨13, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T17:18:35+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 1 от НК, която е отменена с ДВ, бр. 99 от 1989 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 2 of the Additional Provisions of ЗАНН cites Art. 271(1) of НК, which has been repealed by State Gazette No. 99/1989 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "zann-dr-par-2--r4",
-      "act": "zann",
-      "reference": "zann-dr-par-2--r4",
-      "src": {
-        "act": "zann",
-        "path": [
-          {
-            "t": "sec",
-            "n": 2,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          }
-        ],
-        "label": "§ 2 от ДР на ЗАНН",
-        "slug": "dr/par-2"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 271,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 271, ал. 3 от НК",
-        "slug": "chl-271/al-3"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2026-06-20",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 1989,
-            "number": 99,
-            "date": "1989-12-22"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.rta.government.bg/upload/15543/zann.pdf",
-          "sha256": "67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0",
-          "quote": "чл. 271, ал. 1 и чл. 271, ал. 3 от действуващия Наказателен кодекс",
-          "fact": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 3 от НК"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zann",
-        "theorem": "Corpus.Zann.f_zann_dr_par_2__r4",
-        "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨13, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T17:18:35+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 2 от ДР на ЗАНН препраща към чл. 271, ал. 3 от НК, която е отменена с ДВ, бр. 99 от 1989 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 2 of the Additional Provisions of ЗАНН cites Art. 271(3) of НК, which has been repealed by State Gazette No. 99/1989 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     }
   ]

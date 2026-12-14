@@ -2802,10 +2802,16 @@
       "op": {
         "kind": "repeal",
         "unit": "§ 47",
+        "targets": [
+          {
+            "slug": "pril",
+            "label": "Приложение"
+          }
+        ],
         "raw": "Приложението към глава седма се отменя."
       },
       "ok": false,
-      "reason": "no target unit",
+      "reason": "pril does not exist",
       "touched": [],
       "warnings": []
     },

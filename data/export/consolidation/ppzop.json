@@ -15250,31 +15250,21 @@
       "inForce": "2024-07-23",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
-        "unit": "§ 47",
-        "note": "annex",
-        "raw": "В приложение № 3 към чл. 114, ал. 2 се правят следните изменения:"
-      },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
-      "warnings": []
-    },
-    {
-      "source": "pms-257-2024-2024-62",
-      "dv": "бр. 62/2024",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=222562",
-      "instruction": "§ 47",
-      "inForce": "2024-07-23",
-      "inForceRule": "от деня на обнародването",
-      "op": {
-        "kind": "unparsed",
+        "kind": "replace-words",
         "unit": "§ 47, т. 1",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-3",
+            "label": "Приложение № 3"
+          }
+        ],
+        "old": "Закона за управление на средствата от европейските структурни и инвестиционни фондове",
+        "new": "Закона за управление на средствата от европейските фондове при споделено управление",
+        "heading": true,
         "raw": "В заглавието на част Г думите „Закона за управление на средствата от европейските структурни и инвестиционни фондове“ се заменят със „Закона за управление на средствата от европейските фондове при споделено управление“."
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "target pril-3 does not exist",
       "touched": [],
       "warnings": []
     },
@@ -15286,13 +15276,20 @@
       "inForce": "2024-07-23",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "delete-words",
         "unit": "§ 47, т. 2",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-3",
+            "label": "Приложение № 3"
+          }
+        ],
+        "old": "и за отнемане на незаконно придобитото имущество",
+        "heading": true,
         "raw": "В заглавието на част Д думите „и за отнемане на незаконно придобитото имущество“ се заличават."
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "target pril-3 does not exist",
       "touched": [],
       "warnings": []
     }

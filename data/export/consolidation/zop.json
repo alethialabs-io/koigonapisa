@@ -9768,15 +9768,26 @@
       "inForce": "2019-03-01",
       "inForceRule": "от 2019-03-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "replace-words",
         "unit": "§ 128",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-10",
+            "label": "Приложение № 10"
+          }
+        ],
+        "old": "чл. 115",
+        "new": "чл. 72, ал. 4",
         "raw": "В приложение № 10 думите „чл. 115“ се заменят с „чл. 72, ал. 4“."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
-      "warnings": []
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril-10"
+      ],
+      "warnings": [
+        "„чл. 115“ is in the title of the annex"
+      ]
     },
     {
       "source": "zid-zop-2018-86",
@@ -9786,14 +9797,21 @@
       "inForce": "2019-03-01",
       "inForceRule": "от 2019-03-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "repeal",
         "unit": "§ 129",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-11",
+            "label": "Приложение № 11"
+          }
+        ],
         "raw": "Приложение № 11 към чл. 71, ал. 5 се отменя."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril-11"
+      ],
       "warnings": []
     },
     {
@@ -11548,14 +11566,24 @@
       "inForce": "2019-11-01",
       "inForceRule": "от 2019-11-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "replace",
         "unit": "§ 130",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-20/t-3",
+            "label": "Приложение № 20, т. 3"
+          }
+        ],
+        "payload": [
+          "„3. Критерии за подбор, когато е приложимо.“"
+        ],
         "raw": "В приложение № 20 към чл. 187, ал. 1 т. 3 се изменя така:"
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril-20/t-3"
+      ],
       "warnings": []
     },
     {
@@ -15161,15 +15189,26 @@
       "inForce": "2020-01-01",
       "inForceRule": "от 2020-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "replace-words",
         "unit": "§ 57",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-13",
+            "label": "Приложение № 13"
+          }
+        ],
+        "old": "чл. 141, ал. 1",
+        "new": "чл. 35, ал. 2, т. 2",
         "raw": "В приложение № 13 думите „чл. 141, ал. 1“ се заменят с „чл. 35, ал. 2, т. 2“."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
-      "warnings": []
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril-13"
+      ],
+      "warnings": [
+        "„чл. 141, ал. 1“ is in the title of the annex"
+      ]
     },
     {
       "source": "zid-zz-2020-23",

@@ -15,15 +15,25 @@
       "inForce": "2007-01-01",
       "inForceRule": "от 2007-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert",
         "unit": "§ 35, т. 1",
         "act": "Закона за корпоративното подоходно облагане",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-1/b-yu",
+            "label": "Приложение № 1, б. „ю“"
+          }
+        ],
+        "payload": [
+          "„(ю) дружества съгласно румънското законодателство, известни като „sosietati pe actiuni“, „sosietati în comandita pe actiuni“, „sosietati cu raspundere limitata“."
+        ],
         "raw": "В приложение № 1 към чл. 100, т. 1 се създава буква „ю“:"
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "reason": "new text has no designator",
+      "touched": [
+        "pril-1"
+      ],
       "warnings": []
     },
     {
@@ -37,12 +47,19 @@
         "kind": "unparsed",
         "unit": "§ 35, т. 2",
         "act": "Закона за корпоративното подоходно облагане",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-2",
+            "label": "Приложение № 2"
+          }
+        ],
         "raw": "В приложение № 2 към чл. 100, т. 3 и чл. 108, ал. 2, т. 1 накрая се добавя нов ред:"
       },
       "ok": false,
       "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "touched": [
+        "pril-2"
+      ],
       "warnings": []
     },
     {
@@ -53,15 +70,25 @@
       "inForce": "2007-01-01",
       "inForceRule": "от 2007-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert",
         "unit": "§ 35, т. 3",
         "act": "Закона за корпоративното подоходно облагане",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-3/b-yu",
+            "label": "Приложение № 3, б. „ю“"
+          }
+        ],
+        "payload": [
+          "„(ю) дружества съгласно румънското законодателство, известни като „sosietati pe actiuni“, „sosietati în comandita pe actiuni“, „sosietati cu raspundere limitata“."
+        ],
         "raw": "В приложение № 3 към чл. 137, т. 1 се създава буква „ю“:"
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "reason": "new text has no designator",
+      "touched": [
+        "pril-3"
+      ],
       "warnings": []
     },
     {
@@ -75,12 +102,19 @@
         "kind": "unparsed",
         "unit": "§ 35, т. 4",
         "act": "Закона за корпоративното подоходно облагане",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-4",
+            "label": "Приложение № 4"
+          }
+        ],
         "raw": "В приложение № 4 към чл. 137, т. 3 накрая се добавя нов ред:"
       },
       "ok": false,
       "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "touched": [
+        "pril-4"
+      ],
       "warnings": []
     },
     {
@@ -3392,15 +3426,27 @@
       "inForce": "2009-01-01",
       "inForceRule": "от 2009-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "repeal",
         "unit": "§ 6, т. 5",
         "act": "Закона за корпоративното подоходно облагане",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-1",
+            "label": "Приложение № 1"
+          },
+          {
+            "slug": "pril-2",
+            "label": "Приложение № 2"
+          }
+        ],
         "raw": "Приложение № 1 към чл. 100, т. 1 и приложение № 2 към чл. 100, т. 3 и чл. 108, ал. 2, т. 1 се отменят."
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril-1",
+        "pril-2"
+      ],
       "warnings": []
     },
     {
@@ -10318,13 +10364,16 @@
       "inForce": "2013-10-22",
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert",
         "unit": "§ 2",
-        "note": "annex",
+        "note": "буква „(я)“",
+        "payload": [
+          "„(я) дружества съгласно хърватското право, наречени „dionicko društvo“, „društvo s ogranicenom odgovornošcu“, и други дружества, учредени съгласно хърватското право и подлежащи на облагане с данък върху печалбата в Република Хърватия.“"
+        ],
         "raw": "В приложение № 3 към чл. 137, т. 1 се създава буква „(я)“:"
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "insertion point not understood: буква „(я)“",
       "touched": [],
       "warnings": []
     },
@@ -10338,12 +10387,19 @@
       "op": {
         "kind": "unparsed",
         "unit": "§ 3",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-4",
+            "label": "Приложение № 4"
+          }
+        ],
         "raw": "В приложение № 4 към чл. 137, т. 3 след ред „– impôt sur les sociétés във Франция,“ се добавя:"
       },
       "ok": false,
       "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [],
+      "touched": [
+        "pril-4"
+      ],
       "warnings": []
     },
     {
@@ -10354,13 +10410,21 @@
       "inForce": "2013-10-22",
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert",
         "unit": "§ 4",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-5/b-yu",
+            "label": "Приложение № 5, б. „ю“"
+          }
+        ],
+        "payload": [
+          "„ю) дружества по хърватското право, известни като „dionicko društvo“, „društvo s ogranicenom odgovornošcu“, и други дружества, учредени съгласно хърватското право и подлежащи на облагане с данък върху печалбата в Република Хърватия.“"
+        ],
         "raw": "В приложение № 5 към чл. 200а, ал. 4, т. 1, буква „а“ се създава буква „ю“:"
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "parent pril-5 does not exist",
       "touched": [],
       "warnings": []
     },
@@ -10374,7 +10438,12 @@
       "op": {
         "kind": "unparsed",
         "unit": "§ 5",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-6",
+            "label": "Приложение № 6"
+          }
+        ],
         "raw": "В приложение № 6 към чл. 200а, ал. 4, т. 1, буква „в“ и т. 4, буква „б“ след ред „– impôt sur les sociétés във Франция,“ се добавя:"
       },
       "ok": false,
@@ -11354,13 +11423,21 @@
       "inForce": "2014-01-01",
       "inForceRule": "от 2014-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "replace-words",
         "unit": "§ 10",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-5",
+            "label": "Приложение № 5"
+          }
+        ],
+        "old": "ал. 4",
+        "new": "ал. 6",
+        "everywhere": true,
         "raw": "В приложение № 5 навсякъде думите „ал. 4“ се заменят с „ал. 6“."
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "target pril-5 does not exist",
       "touched": [],
       "warnings": []
     },
@@ -11372,13 +11449,21 @@
       "inForce": "2014-01-01",
       "inForceRule": "от 2014-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "replace-words",
         "unit": "§ 11",
-        "note": "annex",
+        "targets": [
+          {
+            "slug": "pril-6",
+            "label": "Приложение № 6"
+          }
+        ],
+        "old": "ал. 4",
+        "new": "ал. 6",
+        "everywhere": true,
         "raw": "В приложение № 6 навсякъде думите „ал. 4“ се заменят с „ал. 6“."
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "target pril-6 does not exist",
       "touched": [],
       "warnings": []
     },

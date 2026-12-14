@@ -1593,8 +1593,8 @@
         "unit": "§ 30, т. 1",
         "targets": [
           {
-            "slug": "b-ts",
-            "label": "б. „ц“"
+            "slug": "pril/chast-1/razdel-b/b-ts",
+            "label": "Приложение, част първа, раздел „Б“, б. „ц“"
           }
         ],
         "payload": [
@@ -1602,9 +1602,11 @@
         ],
         "raw": "В раздел „Б“ се създава буква „ц“:"
       },
-      "ok": false,
-      "reason": "no parent unit for b-ts (annex or unresolved context)",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril/chast-1/razdel-b/b-ts"
+      ],
       "warnings": []
     },
     {
@@ -1617,15 +1619,22 @@
       "op": {
         "kind": "insert",
         "unit": "§ 30, т. 2",
-        "note": "бувка „г“",
+        "targets": [
+          {
+            "slug": "pril/chast-1/razdel-k/b-g",
+            "label": "Приложение, част първа, раздел „К“, б. „г“"
+          }
+        ],
         "payload": [
           "„г) Регламент (ЕС) 2022/1925 на Европейския парламент и на Съвета от 14 септември 2022 г. относно достъпни и справедливи пазари в цифровия сектор и за изменение на директиви (ЕС) 2019/1937 и (ЕС) 2020/1828 (Акт за цифровите пазари) (ОВ, L 265/1 от 12 октомври 2022 г.)“."
         ],
         "raw": "В раздел „К“ се създава бувка „г“:"
       },
-      "ok": false,
-      "reason": "insertion point not understood: бувка „г“",
-      "touched": [],
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "pril/chast-1/razdel-k/b-g"
+      ],
       "warnings": []
     },
     {

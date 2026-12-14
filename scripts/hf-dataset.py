@@ -5,7 +5,7 @@
     python scripts/hf-dataset.py <koigonapisa-TAG.sqlite.gz> <DATASET.md> <tag> <out dir>
 
 Writes <out>/README.md (the dataset card with Hub metadata), <out>/data/<table>.parquet for the
-Dataset Viewer, while the workflow puts the release files under <out>/releases/<tag>/. Needs pyarrow.
+Dataset Viewer; the workflow puts the release files under <out>/releases/<tag>/. Needs pyarrow.
 """
 
 import gzip
@@ -31,7 +31,7 @@ def main(sqlite_gz: str, card: str, tag: str, out: str) -> None:
         con = sqlite3.connect(db)
         meta = dict(con.execute("SELECT key, value FROM meta"))
         for t in TABLES:
-            cur = con.execute(f"SELECT * FROM {t}")  # noqa: S608 (fixed table names)
+            cur = con.execute(f"SELECT * FROM {t}")  # fixed table names
             cols = [d[0] for d in cur.description]
             rows = cur.fetchall()
             table = pa.table({c: [r[i] for r in rows] for i, c in enumerate(cols)})
@@ -39,7 +39,8 @@ def main(sqlite_gz: str, card: str, tag: str, out: str) -> None:
             print(t, len(rows))
         con.close()
     configs = "\n".join(
-        f"- config_name: {t}\n  data_files: data/{t}.parquet" + ("\n  default: true" if t == "findings" else "")
+        f"- config_name: {t}\n  data_files: data/{t}.parquet"
+        + ("\n  default: true" if t == "findings" else "")
         for t in TABLES
     )
     front = f"""---

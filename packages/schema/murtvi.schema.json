@@ -41,7 +41,7 @@
       ]
     },
     "Segment": {
-      "description": "One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the Bulgarian alphabet (а=1, б=2, …), so чл. 12а = {t:'art', n:12, s:1}. For 'letter' (буква), n is the letter's index.",
+      "description": "One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the Bulgarian alphabet (а=1, б=2, …), so чл. 12а = {t:'art', n:12, s:1}. For 'letter' (буква), n is the letter's index. A подбуква (\"аа)\") is a 'letter' segment under its буква with s set to its second letter: подбуква „гг“ = {t:'letter', n:4, s:4}, slug b-gg.",
       "type": "object",
       "required": [
         "t",

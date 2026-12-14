@@ -21,7 +21,9 @@ inductive Zone where
 /-- One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the
 Bulgarian alphabet (а = 1, б = 2, …), `0` for none: чл. 12а = `.art 12 1`. `sup` is a
 superscript on a stacked suffix: чл. 143я¹ = `.art 143 30 1`.
-For `.letter c` (буква), `c` is the letter's index: б. „в“ = `.letter 3`. -/
+For `.letter c` (буква), `c` is the letter's index: б. „в“ = `.letter 3`. A подбуква sits
+under its letter as `.letter c s`, `c` and `s` the indices of its two letters: подбуква
+„бб“ = `.letter 2 2`, so б. „а“, подб. „бб“ = `[.letter 1, .letter 2 2]`. -/
 inductive Seg where
   | part     (n : Nat) (s : Nat := 0)                     -- Част (част четвърта „а“ = `.part 4 1`)
   | division (n : Nat) (s : Nat := 0)                     -- Дял
@@ -30,7 +32,7 @@ inductive Seg where
   | art      (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Член
   | para     (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Алинея
   | item     (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Точка
-  | letter   (c : Nat)                                    -- Буква
+  | letter   (c : Nat) (s : Nat := 0)                     -- Буква (подбуква „бб“ = `.letter 2 2`)
   | sec      (z : Zone) (n : Nat) (s : Nat := 0) (sup : Nat := 0)  -- § in a supplementary zone
   deriving DecidableEq, Repr
 

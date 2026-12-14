@@ -38,7 +38,7 @@ from murtvi.amend.instructions import (
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
-from murtvi.legal.paths import format_path, parse_citation, parse_slug, path_slug
+from murtvi.legal.paths import format_path, letter_text, parse_citation, parse_slug, path_slug
 from murtvi.model import (
     Act,
     ActSummary,
@@ -1132,7 +1132,7 @@ def en_label(path: Path, short: str) -> str:
         elif seg.t == "item":
             out += f", item {seg.n}{sfx}"
         elif seg.t == "letter":
-            out += f", letter „{index_letter(seg.n)}“"
+            out += f", letter „{letter_text(seg)}“"
         else:
             out += f"{seg.t} {seg.n}{sfx} "
     out = out.strip()
@@ -1328,7 +1328,10 @@ def build_references(
         (ППЗОП чл. 65, ал. 1): a list the act name closed in the point before."""
         if not path or path[-1].t not in ("item", "letter") or path[-1].n < 2:
             return None
-        prev = by_slug.get(path_slug((*path[:-1], Segment(t=path[-1].t, n=path[-1].n - 1))))
+        last = path[-1]
+        # the подбуква before „вв“ is „бб“
+        k = last.n - 1
+        prev = by_slug.get(path_slug((*path[:-1], Segment(t=last.t, n=k, s=k if last.s else 0))))
         if prev is None:
             return None
         v = next(

@@ -97,7 +97,7 @@ def _payload_has(payload: list[str], seg: dict[str, Any]) -> bool:
     """Whether a unit's new text still has the part ``seg`` (an ал., т. or буква)."""
     t, n = seg["t"], seg["n"]
     if t == "letter":
-        n = index_letter(n)
+        n = index_letter(n) + (index_letter(seg["s"]) if seg.get("s") else "")  # подбуква „гг“
     elif seg.get("s"):
         n = f"{n}{index_letter(seg['s'])}"
     pat = _DESIGNATOR.get(t)

@@ -28,14 +28,22 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from murtvi.legal.alphabet import letter_index
-from murtvi.legal.paths import RANK, Target, format_path, parse_citation, path_slug
+from murtvi.legal.paths import (
+    Target,
+    format_path,
+    is_subletter,
+    parse_citation,
+    path_slug,
+    seg_rank,
+)
 from murtvi.model import Interval, Path, Reference, ReferenceKind, Segment, UnitRef
 from murtvi.refs.registry import Registry
 
 UNRESOLVED = "unresolved"
 
 _KW_START = re.compile(
-    r"(?<![\w.])(?:чл\.|член|ал\.|алинея|алинеи|т\.|точка|точки|б\.|буква|букви|§|параграф)",
+    r"(?<![\w.])(?:чл\.|член|ал\.|алинея|алинеи|т\.|точка|точки|б\.|буква|букви|подб\.|подбуква"
+    r"|подбукви|§|параграф)",
     re.IGNORECASE,
 )
 _SELF_RE = re.compile(
@@ -129,7 +137,8 @@ _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+
 #: "по чл. 387, ал. 3, предложение първо, 388, ал. 1 и 391" (НК чл. 396): after a
 #: "предложение" or "изречение" the list of articles goes on without "чл."
 _BARE_ART_AFTER_RE = re.compile(r"(?:предложение|изречение)\s+\w+,\s*(\d+[а-я]?),\s*$")
-#: A designator our paths cannot hold: a double letter ("буква „гг“"). The citation is
+#: A double letter ("буква „гг“") after a citation that names no буква: no подбуква of a
+#: unit we know ("чл. 1, ал. 1, буква „гг“ на FATCA споразумението"). The citation is
 #: kept, as unresolved, not misread.
 _DOUBLE_LETTER_RE = re.compile(r",?\s*(?:буква|б\.)\s*„[а-я]{2}“")
 
@@ -149,13 +158,13 @@ def _complete(src: Path, cited: Path) -> Path:
     """Complete a same-act relative citation from the citing unit's path."""
     if not cited or not src:
         return cited
-    r = RANK[cited[0].t]
+    r = seg_rank(cited[0])
     if cited[0].t == "sec" and cited[0].zone is None and src[0].t == "sec" and src[0].zone:
         # a bare "§ 2, т. 1" inside the ПЗР is that zone's § 2 (each zone numbers its own §§)
         return (cited[0].model_copy(update={"zone": src[0].zone}), *cited[1:])
     if r <= 0:
         return cited
-    prefix = [s for s in src if 0 <= RANK[s.t] < r]
+    prefix = [s for s in src if 0 <= seg_rank(s) < r]
     if not prefix:
         return cited
     return (*prefix, *cited)
@@ -346,7 +355,12 @@ def extract_refs(
     pos = 0
     while (k := _KW_START.search(text, pos)) is not None:
         cm = parse_citation(text, k.start())
-        if cm is None:
+        if cm is None or (
+            is_subletter(cm.targets[0].start[0])
+            and not any(s.t == "letter" and not is_subletter(s) for s in src)
+        ):
+            # "по букви „аа“ и „бб“" (ДОПК, § 1, т. 3, б. „н“ ДР) names подбукви of the буква
+            # that cites them; outside a буква, whose they are is not known
             pos = k.end()
             continue
         if (ma := _BARE_ART_AFTER_RE.search(text[: k.start()])) and cm.targets[0].start[

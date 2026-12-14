@@ -11,7 +11,7 @@ recognizes:
 * headings Част / Дял / Глава / Раздел with ordinal words, Roman or Arabic
   numerals and letter suffixes ("Глава тридесет и трета „б“");
 * "Чл. N[а]." articles (with an optional preceding article heading line),
-  "(N)" алинеи, "N." точки, "а)" букви;
+  "(N)" алинеи, "N." точки, "а)" букви, "аа)" подбукви (under their буква);
 * supplementary zones (ДР / ПР / ЗР / ПЗР / ПДР headings) with "§ N[а]." units;
 * quoted blocks („…“ spanning lines after a line that ends with ":"), which in
   an amending act are the *new text* and must not become units of the ЗИД;
@@ -138,6 +138,8 @@ _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 # The space after "1." / "а)" is sometimes missing in ДВ HTML ("1.пълнотата …").
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
+#: A подбуква of a буква: "аа) за Федерална република Германия: …" (ЗДДС, § 1, т. 2 ДР)
+SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
 # "a) непреодолима сила;" with a Latin "a" (ДВ бр. 106/2023, § 5, чл. 80, ал. 2, т. 1 and 3)
 _LATIN_LOOKALIKE = str.maketrans("aeopcxyk", "аеорсхук")
 
@@ -177,6 +179,7 @@ def _is_unit_start(line: str) -> bool:
         or _PARA_RE.match(line)
         or _ITEM_RE.match(line)
         or _LETTER_RE.match(cyrillic_letter(line))
+        or SUBLETTER_RE.match(line)
         or parse_heading(line)
         or _NAMED_PART_RE.match(line)
         or parse_zone(line)
@@ -227,13 +230,14 @@ class _ActBuilder:
         self.para: ParsedUnit | None = None
         self.item: ParsedUnit | None = None
         self.letter: ParsedUnit | None = None
+        self.subletter: ParsedUnit | None = None
         self.pending_heading: str | None = None
         self.named: set[str] = set()  # parts named by a word ("Обща част"), not numbered
 
     # -- helpers -------------------------------------------------------------------
 
     def deepest(self) -> ParsedUnit | None:
-        return self.letter or self.item or self.para or self.top
+        return self.subletter or self.letter or self.item or self.para or self.top
 
     def heading_parent(self) -> ParsedUnit | None:
         for k in ("section", "chapter", "division", "part"):
@@ -275,7 +279,7 @@ class _ActBuilder:
         u.heading = bare_title(title) or None
         self.heads[t] = u
         self.zone = None
-        self.top = self.para = self.item = self.letter = None
+        self.top = self.para = self.item = self.letter = self.subletter = None
 
     def top_unit(self, seg: Segment, rest: str, line: int) -> None:
         parent = None if seg.t == "sec" else self.heading_parent()
@@ -283,7 +287,7 @@ class _ActBuilder:
         if self.pending_heading and seg.t == "art":
             u.heading = self.pending_heading
         self.pending_heading = None
-        self.top, self.para, self.item, self.letter = u, None, None, None
+        self.top, self.para, self.item, self.letter, self.subletter = u, None, None, None, None
         m = _PARA_RE.match(rest)
         if m:
             self.para_unit(m, line)
@@ -294,20 +298,28 @@ class _ActBuilder:
         assert self.top is not None
         seg = Segment(t="para", n=int(m.group(1)), s=_suffix(m.group(2)))
         self.para = self.add((*self.top.path, seg), m.group(3), self.top, line)
-        self.item = self.letter = None
+        self.item = self.letter = self.subletter = None
 
     def item_unit(self, m: re.Match[str], line: int) -> None:
         parent = self.para or self.top
         assert parent is not None
         seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
         self.item = self.add((*parent.path, seg), m.group(3), parent, line)
-        self.letter = None
+        self.letter = self.subletter = None
 
     def letter_unit(self, m: re.Match[str], line: int) -> None:
         parent = self.item or self.para or self.top
         assert parent is not None
         seg = Segment(t="letter", n=letter_index(m.group(1)))
         self.letter = self.add((*parent.path, seg), m.group(2), parent, line)
+        self.subletter = None
+
+    def subletter_unit(self, m: re.Match[str], line: int) -> None:
+        """ "аа) …" under the буква before it; the буква keeps its lead-in text."""
+        assert self.letter is not None
+        k = letter_index(m.group(1))
+        seg = Segment(t="letter", n=k, s=k)
+        self.subletter = self.add((*self.letter.path, seg), m.group(2), self.letter, line)
 
 
 def _act_from_title(word: str, rest: str, cont: str | None, pre: str = "") -> ParsedAct:
@@ -413,7 +425,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
         zone = parse_zone(line)
         if zone is not None:
             b.zone = zone
-            b.top = b.para = b.item = b.letter = None
+            b.top = b.para = b.item = b.letter = b.subletter = None
             mode = "body"
             last_line_open = False
             i += 1
@@ -471,6 +483,8 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             b.item_unit(m, i)
         elif b.top is not None and (m := _LETTER_RE.match(cyrillic_letter(line))):
             b.letter_unit(m, i)
+        elif b.letter is not None and (m := SUBLETTER_RE.match(line)):
+            b.subletter_unit(m, i)
         elif (
             i + 1 < n
             and _ART_RE.match(lines[i + 1])

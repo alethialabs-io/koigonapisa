@@ -37,13 +37,13 @@ from typing import Any, Literal
 import regex
 
 from murtvi.legal.paths import (
-    RANK,
     ZONE_PHRASE,
     Target,
     format_path,
     parse_citation,
     parse_heading,
     path_slug,
+    seg_rank,
     zone_from_match,
 )
 from murtvi.model import Path, Segment, Zone
@@ -328,7 +328,8 @@ _SENT_MENTION_RE = regex.compile(
     r"изречени[ея]\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)", regex.IGNORECASE
 )
 _KW_START = regex.compile(
-    r"(?<![\w.])(?:чл\.|член|ал\.|алинея|алинеи|т\.|точка|точки|б\.|буква|букви|§|параграф)",
+    r"(?<![\w.])(?:чл\.|член|ал\.|алинея|алинеи|т\.|точка|точки|б\.|буква|букви|подб\.|подбуква"
+    r"|подбукви|§|параграф)",
     regex.IGNORECASE,
 )
 
@@ -431,7 +432,9 @@ def _skip_parens(text: str, start: int) -> int:
 
 #: Quoted letter designators ("буква „а“", "букви „а“ и „б“") are citations, not wording.
 _LETTER_DESIG_RE = regex.compile(
-    r"(?:буква|букви|б\.)\s*„[а-я]“(?:\s*(?:,|и|или|–|-)\s*„[а-я]“)*", regex.IGNORECASE
+    r"(?:буква|букви|б\.|подбуква|подбукви|подб\.)\s*„(?:[а-я]|([а-я])\1)“"
+    r"(?:\s*(?:,|и|или|–|-)\s*„(?:[а-я]|([а-я])\2)“)*",
+    regex.IGNORECASE,
 )
 
 
@@ -494,11 +497,11 @@ def _merge(ctx: Path, local: Path) -> Path:
     """Attach a relative path under a context path ("В чл. 121" + "ал. 2")."""
     if not local:
         return ctx
-    r = RANK[local[0].t]
-    if r >= 0:  # noqa: SIM108 - articles and § are numbered act-wide: drop heading context
-        keep = [s for s in ctx if 0 <= RANK[s.t] < r]
+    r = seg_rank(local[0])
+    if r >= 0:
+        keep = [s for s in ctx if 0 <= seg_rank(s) < r]
     else:
-        keep = [s for s in ctx if RANK[s.t] < r]
+        keep = [s for s in ctx if seg_rank(s) < r]
     return (*keep, *local)
 
 
@@ -1242,18 +1245,6 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             and next_op.old
         ):
             next_op.near = prev_op.anchor
-    # "В § 1, т. 2 в буква „а“ подбуква „жж“ и в буква „б“ подбуква „бб“ се отменят" (ДВ бр.
-    # 107/2020, § 4, ЗДДС); "буква „а“ подбуква „гг“ се изменя така" (бр. 105/2014, § 27):
-    # our paths stop at the letter, so the op is not applied to the whole letter
-    # Words ops still apply: a subletter's words are words of its letter ("буква „в“,
-    # подбуква „аа“ думите „левовата равностойност“ се заменят …", ЗВЕРБ § 34, ДОПК)
-    if regex.search(r"подбукв[аи]\s+„[а-я]{2,3}“", text):
-        ops[:] = [
-            AmendOp(kind="unparsed", unit=o.unit, raw=o.raw, act=o.act, targets=o.targets,
-                    note="subletter (not modelled)")
-            if o.kind in ("repeal", "replace", "insert", "renumber") else o
-            for o in ops
-        ]  # fmt: skip
     # "Досегашният текст става ал. 1 и в нея се създават т. 4 и 5:" (ДВ бр. 63/2017, § 2,
     # НПК чл. 25): "в нея" is the new ал. 1, so the points are its own
     for prev_op, next_op in itertools.pairwise(ops):
@@ -1291,12 +1282,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         ):
             o.everywhere = True
     # "в текста преди т. 1" = the lead-in of the unit, not т. 1 itself.
-    if regex.search(r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
+    if regex.search(
+        r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква|подб\.|подбуква)", text, regex.I
+    ):
         # "в текста преди т. 1 и в т. 1 и 2 думите „левовата равностойност на“ се
         # заличават" (ЗВЕРБ, ДВ бр. 70/2024, § 37, т. 16 on ЗДДС чл. 152, ал. 5): the lead-in
         # and the points, one op each
         both = regex.search(
-            r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)\s*\S+\s+и\s+в\s+",
+            r"в\s+текста\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква|подб\.|подбуква)\s*\S+\s+и\s+в\s+",
             text, regex.I,
         )  # fmt: skip
         points: set[int] = set()
@@ -1330,7 +1323,9 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     # "текстът преди т. 1 се изменя така: „…“" replaces the lead-in alone (ДВ бр. 86/2018)
     # "основният текст се изменя така: „Последният ден от срока по ал. 1 изтича:“" (ДВ бр.
     # 62/2024, § 11): the same, in the wording of the Council of Ministers' decrees
-    if regex.search(r"текстът\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква)", text, regex.I):
+    if regex.search(
+        r"текстът\s+преди\s+(?:т\.|точка|ал\.|алинея|б\.|буква|подб\.|подбуква)", text, regex.I
+    ):
         for o in ops:
             if o.kind == "replace":
                 o.note = "; ".join(x for x in (o.note, "lead text") if x)

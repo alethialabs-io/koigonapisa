@@ -276,11 +276,11 @@ def test_an_inner_quote_the_outer_one_closed() -> None:
     assert strip_outer_quotes(["„(1) Текст „термин“ още.“"]) == ["(1) Текст „термин“ още."]
 
 
-def test_subletters_are_not_applied_to_their_letter() -> None:
-    # ДВ бр. 107/2020, § 4 and бр. 105/2014, § 27 (ЗДДС § 1, т. 2 ДР): "в буква „а“ подбуква
-    # „жж“ … се отменят", "буква „а“ подбуква „гг“ се изменя така"
+def test_subletters_are_their_own_targets() -> None:
+    # ДВ бр. 107/2020, § 4 (ЗДДС § 1, т. 2 ДР): "в буква „а“ подбуква „жж“ и в буква „б“
+    # подбуква „бб“ се отменят" repeals the two подбукви, not their букви (#116)
     got = ops("В § 1, т. 2 в буква „а“ подбуква „жж“ и в буква „б“ подбуква „бб“ се отменят.")
-    assert got and all(kind == "unparsed" for kind, _, _, _ in got)
+    assert got == [("repeal", ["par-1/t-2/b-a/b-zhzh", "par-1/t-2/b-b/b-bb"], False, None)]
 
 
 def test_a_recipe_override_restates_the_words_of_a_quote_slip() -> None:
@@ -312,11 +312,11 @@ def test_a_recipe_override_restates_the_words_of_a_quote_slip() -> None:
     assert text == "В случаите по чл. 161 и 163а, ал. 2 – от лицето."
 
 
-def test_words_of_a_subletter_still_apply_to_its_letter() -> None:
+def test_words_of_a_subletter_apply_to_the_subletter() -> None:
     # ЗВЕРБ (ДВ бр. 70/2024), § 34 (ДОПК чл. 142н, ал. 3, т. 1, б. „в“)
     got = ops("В чл. 142н, ал. 3, т. 1, буква „в“, подбуква „аа“ думите „левовата "
               "равностойност“ се заменят с „равностойността в евро“.")  # fmt: skip
-    assert [kind for kind, _, _, _ in got] == ["replace-words"]
+    assert got == [("replace-words", ["chl-142n/al-3/t-1/b-v/b-aa"], False, None)]
 
 
 def test_points_created_in_the_new_alineya() -> None:

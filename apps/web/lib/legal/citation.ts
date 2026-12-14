@@ -33,7 +33,8 @@ const SEGMENT_PATTERNS: { t: Seg["t"]; re: RegExp }[] = [
   { t: "art", re: new RegExp(`^(?:чл\\.?|член)\\s*${NUM}`, "iu") },
   { t: "para", re: new RegExp(`^(?:ал\\.?|алинея)\\s*${NUM}`, "iu") },
   { t: "item", re: new RegExp(`^(?:т\\.|точка)\\s*${NUM}`, "iu") },
-  { t: "letter", re: new RegExp(`^(?:б\\.|буква)\\s*[„"“'«]?(${L})[“"”'»]?(?!${L})`, "iu") },
+  // a подбуква doubles its letter: „подбуква „гг““, or „б. „гг““ as pathLabel writes it
+  { t: "letter", re: new RegExp(`^(?:подб\\.|подбуква|б\\.|буква)\\s*[„"“'«]?(${L})(\\1)?[“"”'»]?(?!${L})`, "iu") },
   { t: "sec", re: new RegExp(`^§\\s*${NUM}`, "iu") },
 ];
 
@@ -118,7 +119,8 @@ export function parseSegment(rest: string): { seg: Seg; len: number } | null {
     if (!m) continue;
     if (t === "letter") {
       const n = indexOfLetter(m[1]!);
-      return n ? { seg: { t, n }, len: m[0].length } : null;
+      if (!n) return null;
+      return { seg: m[2] ? { t, n, s: n } : { t, n }, len: m[0].length };
     }
     return { seg: numbered(t, m), len: m[0].length };
   }

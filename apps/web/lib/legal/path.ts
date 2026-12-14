@@ -4,7 +4,8 @@
 /**
  * Structural paths of Bulgarian legal provisions: the segment model from the schema,
  * the URL slug grammar (`chl-12a/al-3/t-2/b-v`) and the Bulgarian citation form
- * (`чл. 12а, ал. 3, т. 2, б. „в“`). Pure and dependency-free so the demo-data
+ * (`чл. 12а, ал. 3, т. 2, б. „в“`). A подбуква („гг“) is a letter segment under its буква with
+ * both its letters, `{ t: "letter", n: 4, s: 4 }`: slug `b-gg`, label `б. „гг“`. Pure and dependency-free so the demo-data
  * generator can run it under plain Node type stripping.
  */
 
@@ -26,10 +27,13 @@ export const BG_ALPHABET = [
   "р", "с", "т", "у", "ф", "х", "ц", "ч", "ш", "щ", "ъ", "ь", "ю", "я",
 ] as const;
 
-/** Slug transliteration, one distinct Latin token per letter so slugs stay reversible. */
+/**
+ * Slug transliteration, one distinct Latin token per letter so slugs stay reversible: the
+ * pipeline's table (legal/alphabet.py), ъ → `ax` and ь → `yx`, so that `aa` is the подбуква „аа“.
+ */
 const LATIN = [
   "a", "b", "v", "g", "d", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p",
-  "r", "s", "t", "u", "f", "h", "ts", "ch", "sh", "sht", "aa", "yy", "yu", "ya",
+  "r", "s", "t", "u", "f", "h", "ts", "ch", "sh", "sht", "ax", "yx", "yu", "ya",
 ] as const;
 
 const SLUG_PREFIX: Record<SegmentType, string> = {
@@ -83,6 +87,19 @@ function indexOfLatin(token: string): number {
   return LATIN.indexOf(token as (typeof LATIN)[number]) + 1;
 }
 
+/** `v` → б. „в“; `gg` → подбуква „гг“ (its two letters); null when it is neither. */
+function letterStep(token: string): Seg | null {
+  const n = indexOfLatin(token);
+  if (n) return { t: "letter", n };
+  const splits: Seg[] = [];
+  for (let k = 1; k < token.length; k++) {
+    const a = indexOfLatin(token.slice(0, k));
+    const b = indexOfLatin(token.slice(k));
+    if (a && b) splits.push({ t: "letter", n: a, s: b });
+  }
+  return splits.length === 1 ? splits[0]! : null;
+}
+
 /**
  * One segment as a slug step, exactly as the pipeline writes unit slugs (legal/paths.py):
  * `chl-12a`, `b-v`, `chl-143ya1` (чл. 143я¹), `chl-166_1` (чл. 166¹). A §'s zone is a step of
@@ -90,7 +107,7 @@ function indexOfLatin(token: string): number {
  */
 export function segmentSlug(seg: Seg): string {
   const prefix = SLUG_PREFIX[seg.t];
-  if (seg.t === "letter") return `${prefix}-${latinOf(seg.n)}`;
+  if (seg.t === "letter") return `${prefix}-${latinOf(seg.n)}${seg.s ? latinOf(seg.s) : ""}`;
   const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? String(seg.sup) : "") : seg.sup ? `_${seg.sup}` : "";
   return `${prefix}-${seg.n}${suffix}`;
 }
@@ -118,9 +135,9 @@ export function parsePathSlug(slug: string): Seg[] | null {
     }
     const letter = LETTER_STEP_RE.exec(step);
     if (letter) {
-      const n = indexOfLatin(letter[1]!);
-      if (!n || zone) return null;
-      out.push({ t: "letter", n });
+      const seg = letterStep(letter[1]!);
+      if (!seg || zone) return null;
+      out.push(seg);
       continue;
     }
     const m = STEP_RE.exec(step);
@@ -162,9 +179,9 @@ export function superscript(n: number): string {
   return String(n).replace(/\d/g, (d) => SUPERSCRIPT_DIGITS[Number(d)]!);
 }
 
-/** One segment in Bulgarian citation form: `чл. 12а`, `б. „в“`, `§ 1`. */
+/** One segment in Bulgarian citation form: `чл. 12а`, `б. „в“`, `б. „гг“` (a подбуква), `§ 1`. */
 export function segmentLabel(seg: Seg): string {
-  if (seg.t === "letter") return `б. „${letterOf(seg.n)}“`;
+  if (seg.t === "letter") return `б. „${letterOf(seg.n)}${seg.s ? letterOf(seg.s) : ""}“`;
   const suffix = (seg.s ? letterOf(seg.s) : "") + (seg.sup ? superscript(seg.sup) : "");
   return `${LABEL_PREFIX[seg.t]} ${seg.n}${suffix}`;
 }

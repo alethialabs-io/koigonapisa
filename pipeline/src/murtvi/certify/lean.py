@@ -69,7 +69,8 @@ def lean_seg(k: sem.SegKey) -> str:
         # "част четвърта „а“" (ЗДДС, ДВ бр. 96/2019): a part may carry a suffix too
         return f".{t} {n} {s}"
     if t == "letter":
-        return f".letter {n}"
+        # a подбуква („бб“) is `.letter 2 2`; a plain буква keeps the short form
+        return f".letter {n} {s}" if s else f".letter {n}"
     if t == "sec":
         if zone not in ZONES:
             raise ValueError(f"§ segment without a valid zone: {k}")

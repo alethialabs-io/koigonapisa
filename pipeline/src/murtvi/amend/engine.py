@@ -26,7 +26,7 @@ from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import RANK, ZONES, parse_heading, parse_slug, parse_zone, path_slug
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
-from murtvi.parse.structure import ParsedAct, bare_title, cyrillic_letter
+from murtvi.parse.structure import SUBLETTER_RE, ParsedAct, bare_title, cyrillic_letter
 
 Status = Literal["live", "repealed", "voided"]
 Consolidation = Literal["verbatim", "derived", "partial"]
@@ -165,6 +165,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     art: Path | None = None
     para: Path | None = None
     item: Path | None = None
+    letter: Path | None = None
     pending: str | None = None
     chap: Path = ()
     #: the last number of a list nested in a т. ("64. „Юрисдикции …“ са: / 1. … / 2. …",
@@ -174,7 +175,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
         nxt = body[i + 1] if i + 1 < len(body) else ""
         if m := _ART_RE.match(line):
             art = (Segment(t="art", n=int(m.group(1)), s=_sfx(m.group(2)), sup=_sup(m.group(3))),)
-            para = item = None
+            para = item = letter = None
             rest = m.group(4)
             nodes.append(PNode(art, "", pending))
             pending = None
@@ -188,7 +189,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
                 Segment(t="sec", n=int(m.group(1)), s=_sfx(m.group(2)), sup=_sup(m.group(3)),
                         zone=zone),
             )  # fmt: skip
-            para = item = None
+            para = item = letter = None
             rest = m.group(4)
             nodes.append(PNode(art, rest))
             if mp := _PARA_RE.match(rest):
@@ -199,7 +200,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
         elif m := _PARA_RE.match(line):
             parent = art if art is not None else anchor
             para = (*parent, Segment(t="para", n=int(m.group(1)), s=_sfx(m.group(2))))
-            item = None
+            item = letter = None
             nodes.append(PNode(para, m.group(3)))
         elif (m := _ITEM_RE.match(line)) and item is not None and nodes and (
             int(m.group(1)) == nested + 1
@@ -211,13 +212,21 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
         elif m := _ITEM_RE.match(line):
             nested = 0
             parent = para or art or anchor
+            letter = None
             item = (*parent, Segment(t="item", n=int(m.group(1)), s=_sfx(m.group(2))))
             nodes.append(PNode(item, m.group(3)))
         elif m := _LETTER_RE.match(cyrillic_letter(line)):
             parent = item or para or art or anchor
-            nodes.append(
-                PNode((*parent, Segment(t="letter", n=letter_index(m.group(1)))), m.group(2))
-            )
+            letter = (*parent, Segment(t="letter", n=letter_index(m.group(1))))
+            nodes.append(PNode(letter, m.group(2)))
+        elif (m := SUBLETTER_RE.match(line)) and (
+            letter is not None or (anchor and anchor[-1].t == "letter" and not anchor[-1].s)
+        ):
+            # "„жж) за Обединеното кралство …: Англо-нормандски острови;“" (ДВ бр. 108/2007,
+            # § 30, т. 1, б. „б“ on ЗДДС, § 1, т. 2, б. „а“ ДР): a подбуква of the буква
+            # before it, or of the буква the new text goes into
+            k = letter_index(m.group(1))
+            nodes.append(PNode((*(letter or anchor), Segment(t="letter", n=k, s=k)), m.group(2)))
         elif (h := parse_heading(line)) is not None and RANK[h[0].t] < 0:
             # a раздел sits inside its глава (base slugs "glava-56/razdel-1"): nest it
             # under the глава this payload opened, or under the anchor's глава

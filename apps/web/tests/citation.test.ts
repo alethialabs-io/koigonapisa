@@ -76,6 +76,19 @@ describe("path slugs and labels round-trip", () => {
     expect(pathLabel([...cases[0]], "ЗЗД")).toBe("чл. 12а, ал. 3, т. 2, б. „в“ от ЗЗД");
     expect(pathLabel([...cases[1]], "ЗПП")).toBe("§ 1 от ДР на ЗПП");
   });
+
+  // ЗДДС, § 1, т. 2, б. „а“, подбуква „гг“ ДР (ДВ бр. 105/2014, § 27): a подбуква sits under its
+  // буква with both its letters, as the pipeline writes it (#116)
+  const sub = [{ t: "sec", n: 1, zone: "dr" }, { t: "item", n: 2 }, { t: "letter", n: 1 }, { t: "letter", n: 4, s: 4 }] as const;
+
+  it("a подбуква: slug, label and citation", () => {
+    expect(pathSlug([...sub])).toBe("dr/par-1/t-2/b-a/b-gg");
+    expect(parsePathSlug("dr/par-1/t-2/b-a/b-gg")).toEqual([...sub]);
+    expect(parsePathSlug("b-aa")).toEqual([{ t: "letter", n: 1, s: 1 }]);
+    expect(parsePathSlug("b-zhzh")).toEqual([{ t: "letter", n: 7, s: 7 }]);
+    expect(pathLabel([...sub], "ЗДДС")).toBe("§ 1, т. 2, б. „а“, б. „гг“ от ДР на ЗДДС");
+    expect(parseCitation("§ 1, т. 2, б. „а“, подбуква „гг“ от ДР на ЗПП", ACTS)?.path).toEqual([...sub]);
+  });
 });
 
 describe("superscripts on stacked suffixes", () => {

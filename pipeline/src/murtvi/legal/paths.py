@@ -5,6 +5,7 @@
 Label forms (``format_path`` output, all accepted by ``parse_path``)::
 
     чл. 12а, ал. 3, т. 2, б. „в“       art 12/1 → para 3 → item 2 → letter 3
+    § 1, т. 2, б. „а“, б. „гг“ от ДР   … → letter 1 → subletter „гг“ (letter 4/4)
     § 5а от ПЗР                         sec 5/1 in zone pzr
     § 1, т. 5 от ДР
     глава тридесет и трета „б“, раздел II
@@ -13,8 +14,8 @@ Citation forms (``parse_citation``): enumerations "ал. 1 и 3", "т. 1, 2 и 5
 ranges "чл. 5–8", several branches "чл. 388т, ал. 3 и чл. 388х, ал. 2".
 
 Slug form (``path_slug``): ``chl-12a/al-3/t-2/b-v``, ``pzr/par-5a``,
-``glava-33b/razdel-2``. Suffix letters use the official transliteration with the
-reversible escape documented in :mod:`murtvi.legal.alphabet`.
+``glava-33b/razdel-2``, ``dr/par-1/t-2/b-a/b-gg``. Suffix letters use the official
+transliteration with the reversible escape documented in :mod:`murtvi.legal.alphabet`.
 """
 
 from __future__ import annotations
@@ -114,6 +115,23 @@ RANK: dict[SegType, int] = {
     "item": 2,
     "letter": 3,
 }
+#: A подбуква ("аа)") nests under its буква.
+SUBLETTER_RANK = 4
+
+
+def is_subletter(seg: Segment) -> bool:
+    """A подбуква: a letter segment with a second letter (подбуква „бб“ = letter 2/2)."""
+    return seg.t == "letter" and seg.s > 0
+
+
+def seg_rank(seg: Segment) -> int:
+    """Nesting rank of a segment: :data:`RANK` of its type, a подбуква one below its буква."""
+    return SUBLETTER_RANK if is_subletter(seg) else RANK[seg.t]
+
+
+def letter_text(seg: Segment) -> str:
+    """The designator of a буква or подбуква as written: "в", "гг"."""
+    return index_letter(seg.n) + (index_letter(seg.s) if seg.s else "")
 
 
 def format_segment(seg: Segment) -> str:
@@ -124,7 +142,7 @@ def format_segment(seg: Segment) -> str:
     if seg.t in _UNIT_KW:
         return f"{_UNIT_KW[seg.t]} {seg.n}{suf}"
     if seg.t == "letter":
-        return f"б. „{index_letter(seg.n)}“"
+        return f"б. „{letter_text(seg)}“"
     if seg.t == "chapter":
         return f"глава {ordinal_word(seg.n, 'f')}" + (f" „{suf}“" if suf else "")
     if seg.t == "part":
@@ -154,7 +172,7 @@ def format_path(path: Sequence[Segment], *, zone_style: str = "short") -> str:
 
 def segment_slug(seg: Segment) -> str:
     if seg.t == "letter":
-        return f"b-{suffix_slug(seg.n)}"
+        return f"b-{suffix_slug(seg.n)}{suffix_slug(seg.s)}"  # подбуква „гг“: b-gg
     if seg.sup and not seg.s:
         return f"{_SLUG_KW[seg.t]}-{seg.n}_{seg.sup}"  # чл. 143¹¹ (no letter): chl-143_11
     return f"{_SLUG_KW[seg.t]}-{seg.n}{suffix_slug(seg.s)}{seg.sup or ''}"
@@ -193,9 +211,10 @@ def parse_slug(slug: str) -> Path:
             raise ValueError(f"bad slug token {token!r} in {slug!r}")
         t = _KW_SLUG[m.group(1)]
         if t == "letter":
-            if m.group(2) is not None:
+            if m.group(2) is not None or m.group(4):
                 raise ValueError(f"bad letter token {token!r}")
-            out.append(Segment(t="letter", n=parse_suffix_slug(m.group(3))))
+            n, s = _letter_slug(m.group(3))
+            out.append(Segment(t="letter", n=n, s=s))
             continue
         if m.group(2) is None:
             raise ValueError(f"missing number in {token!r}")
@@ -211,6 +230,23 @@ def parse_slug(slug: str) -> Path:
     if zone is not None:
         raise ValueError(f"dangling zone token in {slug!r}")
     return tuple(out)
+
+
+def _letter_slug(fragment: str) -> tuple[int, int]:
+    """'v' → (3, 0); 'gg' → (4, 4), a подбуква; 'shsh' → (25, 25)."""
+    try:
+        return parse_suffix_slug(fragment), 0
+    except ValueError:
+        pass
+    splits = []
+    for k in range(1, len(fragment)):
+        try:
+            splits.append((parse_suffix_slug(fragment[:k]), parse_suffix_slug(fragment[k:])))
+        except ValueError:
+            continue
+    if len(splits) != 1:
+        raise ValueError(f"not a letter slug: {fragment!r}")
+    return splits[0]
 
 
 # --------------------------------------------------------------------------- citations
@@ -236,9 +272,16 @@ class Target:
         if self.end is None:
             return [self.start]
         a, b = self.start[-1], self.end[-1]
+        prefix = self.start[:-1]
+        if (
+            is_subletter(a) and is_subletter(b) and a.n == a.s and b.n == b.s and a.n <= b.n
+            and prefix == self.end[:-1]
+        ):  # fmt: skip
+            # подбукви „аа“ – „гг“: doubled letters, none with й, ъ or ь
+            ks = [k for k in range(a.n, b.n + 1) if k not in _NO_POINT_LETTERS or k in (a.n, b.n)]
+            return [(*prefix, Segment(t="letter", n=k, s=k)) for k in ks]
         if a.t != b.t or a.s or b.s or a.n > b.n or self.start[:-1] != self.end[:-1]:
             return [self.start, self.end]
-        prefix = self.start[:-1]
         ks = [
             k
             for k in range(a.n, b.n + 1)
@@ -260,7 +303,12 @@ class CitationMatch:
     zone: Zone | None
 
 
-_KW_RE: list[tuple[SegType, re.Pattern[str]]] = [
+#: A citation level: a segment type, or "subletter" after the keyword "подбуква".
+Level = str
+_LEVEL_RANK: dict[Level, int] = {**dict(RANK.items()), "subletter": SUBLETTER_RANK}
+
+_KW_RE: list[tuple[Level, re.Pattern[str]]] = [
+    ("subletter", re.compile(r"(?:подб\.|подбуква\b|подбукви\b)\s*", re.IGNORECASE)),
     ("art", re.compile(r"(?:чл\.|член(?:ове|а)?\b)\s*", re.IGNORECASE)),
     ("para", re.compile(r"(?:ал\.|алинея\b|алинеи\b)\s*", re.IGNORECASE)),
     ("item", re.compile(r"(?:т\.|точка\b|точки\b)\s*", re.IGNORECASE)),
@@ -272,8 +320,11 @@ _KW_RE: list[tuple[SegType, re.Pattern[str]]] = [
 #: letter) keeps its superscript digits (sources/dv.py).
 _SUP_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 _NUM_RE = re.compile(r"(\d+)(?:([а-я])(\d+)?)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+)?(?![а-яА-Я\d])")
-# An unquoted letter followed by ". 3" is the keyword "т. 3", not a буква ("„а“ и т. 3").
-_LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s*\d)")
+# An unquoted letter followed by ". 3" is the keyword "т. 3", not a буква ("„а“ и т. 3");
+# one followed by ". „" is the keyword "б." ("б. „а“, б. „гг“").
+_LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s*\d)(?!\.\s*„)")
+#: A подбуква is a doubled letter, always quoted: "подбуква „гг“", "букви „аа“ и „бб“".
+_SUBLETTER_RE = re.compile(r"[„\"“]([а-я])\1[“\"”]")
 _BARE_LETTER_END_RE = re.compile(r"\s*(?:[,;.:)\]–—-]|$|(?:и|или)\s+[„\"]?[а-я][“\"]?(?![а-я]))")
 _ENUM_SEP_RE = re.compile(r"\s*,\s*|\s+(?:и|или)\s+")
 _RANGE_SEP_RE = re.compile(r"\s*[–—‒-]\s*")
@@ -281,7 +332,7 @@ _WS_RE = re.compile(r"\s+")
 _ZONE_TAIL_RE = re.compile(r"\s+от\s+" + ZONE_PHRASE, re.IGNORECASE)
 
 
-def _match_kw(text: str, pos: int) -> tuple[SegType, int] | None:
+def _match_kw(text: str, pos: int) -> tuple[Level, int] | None:
     for t, rx in _KW_RE:
         m = rx.match(text, pos)
         if m:
@@ -289,7 +340,12 @@ def _match_kw(text: str, pos: int) -> tuple[SegType, int] | None:
     return None
 
 
-def _match_designator(t: SegType, text: str, pos: int) -> tuple[Segment, int] | None:
+def _match_designator(t: Level, text: str, pos: int) -> tuple[Segment, int] | None:
+    if t in ("letter", "subletter") and (ms := _SUBLETTER_RE.match(text, pos)) is not None:
+        k = letter_index(ms.group(1))
+        return Segment(t="letter", n=k, s=k), ms.end()
+    if t == "subletter":
+        return None
     if t == "letter":
         m = _LETTER_RE.match(text, pos)
         if not m:
@@ -325,7 +381,7 @@ _THEN_PARA_RE = re.compile(r"\s*,?\s*(?:ал\.|алинея|алинеи)\s*\d")
 
 
 def _is_article_in_list(
-    level: SegType, prefix: tuple[Segment, ...], d: tuple[Segment, int], text: str
+    level: Level, prefix: tuple[Segment, ...], d: tuple[Segment, int], text: str
 ) -> bool:
     """A bare number in a list of алинеи or точки that is an article: followed by an
     алинея of its own ("чл. 17, ал. 3 и 18, ал. 3"), or, after a high article, higher
@@ -361,12 +417,18 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
         d = _match_designator(level, text, cur)
         if d is None:
             break
-        rank = RANK[level]
+        rank = seg_rank(d[0])
+        if is_subletter(d[0]):
+            above = [p for p in prefix if seg_rank(p) < rank]
+            if above and not (above[-1].t == "letter" and not is_subletter(above[-1])):
+                # "чл. 1, ал. 1, буква „гг“ на FATCA споразумението" (ДОПК чл. 142в, ал. 4):
+                # a double letter that follows no буква is no подбуква of ours
+                break
         # A new group at the same or a shallower level closes the pending path.
-        if pending is not None and prefix and RANK[prefix[-1].t] >= rank:
+        if pending is not None and prefix and seg_rank(prefix[-1]) >= rank:
             targets.append(pending)
             pending = None
-        while prefix and RANK[prefix[-1].t] >= rank:
+        while prefix and seg_rank(prefix[-1]) >= rank:
             prefix.pop()
         seg, cur = d
         group_prefix = tuple(prefix)
@@ -377,6 +439,8 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
             m_range = _RANGE_SEP_RE.match(text, cur)
             if m_range:
                 d2 = _match_designator(level, text, m_range.end())
+                if d2 is not None and is_subletter(d2[0]) != is_subletter(seg):
+                    d2 = None  # „а“ – „вв“: no range
                 if d2 is not None and last.end is None:
                     last = Target(last.start, (*group_prefix, d2[0]))
                     cur = end = d2[1]
@@ -384,6 +448,8 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
             m_enum = _ENUM_SEP_RE.match(text, cur)
             if m_enum:
                 d2 = _match_designator(level, text, m_enum.end())
+                if d2 is not None and is_subletter(d2[0]) != is_subletter(seg):
+                    d2 = None
                 if d2 is not None:
                     targets.append(last)
                     if _is_article_in_list(level, group_prefix, d2, text):
@@ -406,7 +472,7 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
             # without its comma still continues the path
             m_ws = _WS_RE.match(text, cur)
             deeper = _match_kw(text, m_ws.end()) if m_ws else None
-            if deeper is None or RANK[deeper[0]] <= RANK[level]:
+            if deeper is None or _LEVEL_RANK[deeper[0]] <= seg_rank(last.start[-1]):
                 break
             level, cur = deeper
             continue
@@ -492,7 +558,7 @@ def format_targets(targets: Iterable[Target]) -> str:
 
     def desig(seg: Segment) -> str:
         if seg.t == "letter":
-            return f"„{index_letter(seg.n)}“"
+            return f"„{letter_text(seg)}“"
         return f"{seg.n}{suffix_text(seg.s)}"
 
     def one(t: Target, first: bool) -> str:
@@ -612,6 +678,7 @@ def parse_path(label: str) -> Path:
 
 __all__ = [
     "RANK",
+    "SUBLETTER_RANK",
     "ZONES",
     "ZONE_PHRASE",
     "ZONE_SHORT",
@@ -621,12 +688,15 @@ __all__ = [
     "format_path",
     "format_segment",
     "format_targets",
+    "is_subletter",
+    "letter_text",
     "parse_citation",
     "parse_heading",
     "parse_path",
     "parse_slug",
     "parse_zone",
     "path_slug",
+    "seg_rank",
     "segment_slug",
     "zone_from_match",
 ]

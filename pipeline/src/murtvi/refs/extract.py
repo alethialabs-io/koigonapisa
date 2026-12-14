@@ -139,10 +139,13 @@ _LATER_ANNEX_RE = re.compile(
     r"(?:(?!чл\.|член|;|\.\s)(?:[^;„“()]|„[^“]{0,60}“)){0,90}?\s(?:от|на|към)\s+"
     r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*)"
 )
+_LATER_BASIS_RE = re.compile(
+    r"(?:(?!чл\.|ал\.|т\.|;|\.\s|\bот\s|\bпо\s)[^;]){1,40}?\sот\s+закона(?![\w-])"
+)
 _LATER_FORMER_RE = re.compile(
     r"(?:(?!чл\.|член|;|\.\s|\bот\s+(?!отмен))[^;]){0,90}?\sот\s+"
     r"(?P<former>(?:отменения|отменената|отмененото|досегашния|предишния)\s+"
-    r"(?:правилник|закон|кодекс|наредба|указ)\b[^,;.()]*)"
+    r"(?:[Пп]равилник|[Зз]акон|[Кк]одекс|[Нн]аредба|[Уу]каз)\b[^,;.()]*)"
 )
 _THIS_OTHER_RE = re.compile(
     r"\s*,?\s*(?:от|на)\s+(?:този|тази|това|настоящия|настоящата|настоящото)\s+"
@@ -462,6 +465,15 @@ def extract_refs(
         if tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
             tail = (target_act, act_text, mx.end(), False)
+        elif (
+            tail is None
+            and _LATER_BASIS_RE.match(text, end) is not None
+            and (basis := next((a.basis for a in registry.acts if a.slug == act), None))
+        ):
+            # "Количествените прагове по чл. 58, ал. 7 за непенливо вино и бира от закона са:"
+            # (ППЗДДС чл. 51а, ал. 8): "от закона" a few words on
+            target_act, act_text = basis, "закона"
+            tail = (target_act, act_text, end, False)
         elif tail is None and (mf := _LATER_FORMER_RE.match(text, end)) is not None:
             # "в чл. 91 и 92 и в приложение № 10 от отменения правилник" (ППЗДДС ПЗР § 4,
             # ал. 3): the units of the repealed act named at the end of the list

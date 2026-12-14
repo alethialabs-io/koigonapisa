@@ -518,7 +518,16 @@ def test_implementing_regulation_cites_its_law_and_the_repealed_regulation(regis
                       exists=ex)  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-141")]
     # ППЗДДС ПЗР § 4, ал. 3: the articles of the repealed правилник, not this one's
-    rs = extract_refs("регламентирани в чл. 91 и 92 и в приложение № 10 от отменения правилник",
+    rs = extract_refs("регламентирани в чл. 91 и 92 и в приложение № 10 от отменения Правилник за "
+                      "прилагане на Закона за данък върху добавената стойност.",
                       act="ppzdds", src=parse_path("§ 4, ал. 3 от ПЗР"), registry=registry,
                       exists=ex)  # fmt: skip
     assert all(r.act != "ppzdds" for r in rs)
+
+
+def test_the_law_named_a_few_words_on(registry):
+    text = "Количествените прагове по чл. 58, ал. 7 за непенливо вино и бира от закона са:"
+    rs = extract_refs(text,
+                      act="ppzdds", src=parse_path("чл. 51а, ал. 8"), registry=registry,
+                      exists=lambda p: False)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-58/al-7")]

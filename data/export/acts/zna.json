@@ -17,8 +17,8 @@
     "status": "in-force",
     "consolidation": "complete",
     "health": {
-      "score": 96.7,
-      "references": 63,
+      "score": 96.6,
+      "references": 62,
       "findings": {
         "proven": 0,
         "probable": 3,
@@ -8178,43 +8178,6 @@
       }
     },
     {
-      "id": "zna-pzr-par-4--r1",
-      "src": {
-        "act": "zna",
-        "path": [
-          {
-            "t": "sec",
-            "n": 4,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          }
-        ],
-        "label": "§ 4 от ПЗР на ЗНА",
-        "slug": "pzr/par-4"
-      },
-      "tgt": {
-        "act": "zzd",
-        "path": [
-          {
-            "t": "art",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 2 от ЗЗД",
-        "slug": "chl-2"
-      },
-      "kind": "explicit",
-      "quote": "Член 2 от Закона за задълженията и договорите",
-      "start": 0,
-      "end": 45,
-      "live": {
-        "from": "2026-03-31"
-      }
-    },
-    {
       "id": "zna-pzr-par-5--r1",
       "src": {
         "act": "zna",
@@ -9256,7 +9219,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T04:07:53+00:00",
+        "checked": "2026-12-14T04:48:22+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9334,7 +9297,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T04:07:53+00:00",
+        "checked": "2026-12-14T04:48:22+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9412,7 +9375,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T04:07:53+00:00",
+        "checked": "2026-12-14T04:48:22+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

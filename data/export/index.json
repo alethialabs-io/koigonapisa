@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T04:07:33Z",
+  "generatedAt": "2026-12-14T04:36:05Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -133,7 +133,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.9,
-        "references": 1449,
+        "references": 1446,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -332,8 +332,8 @@
       "status": "in-force",
       "consolidation": "complete",
       "health": {
-        "score": 96.7,
-        "references": 63,
+        "score": 96.6,
+        "references": 62,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -400,6 +400,33 @@
       }
     },
     {
+      "slug": "zzd",
+      "kind": "zakon",
+      "title": "Закон за задълженията и договорите",
+      "short": "ЗЗД",
+      "promulgated": {
+        "year": 1950,
+        "number": 2,
+        "date": "1950-12-05"
+      },
+      "lastAmended": {
+        "year": 2021,
+        "number": 35,
+        "date": "2021-04-27"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 100.0,
+        "references": 37,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
+          "signal": 0
+        }
+      }
+    },
+    {
       "slug": "zzlpspoin",
       "kind": "zakon",
       "title": "Закон за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения",
@@ -430,8 +457,8 @@
     }
   ],
   "totals": {
-    "acts": 15,
-    "references": 15768,
+    "acts": 16,
+    "references": 15801,
     "proven": 0,
     "probable": 39,
     "signal": 69

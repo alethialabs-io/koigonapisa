@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 1449,
+      "references": 1446,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -116299,7 +116299,7 @@
         "path": [
           {
             "t": "art",
-            "n": 41,
+            "n": 40,
             "s": 0,
             "sup": 0
           },
@@ -116310,60 +116310,17 @@
             "sup": 0
           }
         ],
-        "label": "чл. 41, ал. 3 от НК",
-        "slug": "chl-41/al-3"
+        "label": "чл. 40, ал. 3 от НК",
+        "slug": "chl-40/al-3"
       },
       "kind": "explicit",
-      "quote": "по ал. 3",
+      "quote": "по ал. 3 на чл. 40",
       "start": 96,
-      "end": 104,
-      "live": {
-        "from": "2026-06-20"
-      },
-      "intended": 182
-    },
-    {
-      "id": "nk-chl-41-al-5--r2",
-      "src": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 41,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 41, ал. 5 от НК",
-        "slug": "chl-41/al-5"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 40,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 40 от НК",
-        "slug": "chl-40"
-      },
-      "kind": "explicit",
-      "quote": "чл. 40",
-      "start": 108,
       "end": 114,
       "live": {
         "from": "2026-06-20"
       },
-      "intended": 174
+      "intended": 177
     },
     {
       "id": "nk-chl-41-al-6--r1",
@@ -131764,7 +131721,7 @@
         "path": [
           {
             "t": "art",
-            "n": 148,
+            "n": 146,
             "s": 0,
             "sup": 0
           },
@@ -131775,60 +131732,17 @@
             "sup": 0
           }
         ],
-        "label": "чл. 148, ал. 2 от НК",
-        "slug": "chl-148/al-2"
+        "label": "чл. 146, ал. 2 от НК",
+        "slug": "chl-146/al-2"
       },
       "kind": "explicit",
-      "quote": "ал. 2",
+      "quote": "ал. 2 на чл. 146",
       "start": 55,
-      "end": 60,
-      "live": {
-        "from": "2026-06-20"
-      },
-      "intended": 952
-    },
-    {
-      "id": "nk-chl-148-al-3--r3",
-      "src": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 148,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 148, ал. 3 от НК",
-        "slug": "chl-148/al-3"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 146,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 146 от НК",
-        "slug": "chl-146"
-      },
-      "kind": "explicit",
-      "quote": "чл. 146",
-      "start": 64,
       "end": 71,
       "live": {
         "from": "2026-06-20"
       },
-      "intended": 939
+      "intended": 941
     },
     {
       "id": "nk-chl-150-al-2--r1",
@@ -150548,74 +150462,31 @@
         "path": [
           {
             "t": "art",
-            "n": 231,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 231, ал. 1 от НК",
-        "slug": "chl-231/al-1"
-      },
-      "kind": "explicit",
-      "quote": "ал. 1",
-      "start": 154,
-      "end": 159,
-      "live": {
-        "from": "2026-06-20"
-      },
-      "intended": 1632
-    },
-    {
-      "id": "nk-chl-231-al-1--r2",
-      "src": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
-            "n": 231,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 231, ал. 1 от НК",
-        "slug": "chl-231/al-1"
-      },
-      "tgt": {
-        "act": "nk",
-        "path": [
-          {
-            "t": "art",
             "n": 228,
             "s": 0,
             "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
           }
         ],
-        "label": "чл. 228 от НК",
-        "slug": "chl-228"
+        "label": "чл. 228, ал. 1 от НК",
+        "slug": "chl-228/al-1"
       },
       "kind": "explicit",
-      "quote": "чл. 228",
-      "start": 163,
+      "quote": "ал. 1 на чл. 228",
+      "start": 154,
       "end": 170,
       "live": {
         "from": "2026-06-20"
       },
-      "intended": 1621
+      "intended": 1622
     },
     {
-      "id": "nk-chl-231-al-1--r3",
+      "id": "nk-chl-231-al-1--r2",
       "src": {
         "act": "nk",
         "path": [

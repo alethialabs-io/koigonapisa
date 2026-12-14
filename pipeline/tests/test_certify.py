@@ -121,14 +121,6 @@ def test_mirror_predicts_and_mismatch_is_rejected(tmp_path: Path) -> None:
         certify(exp, tmp_path / "kernel", build=False)
 
 
-@pytest.mark.skipif(
-    shutil.which("lake") is None and not (Path.home() / ".elan/bin/lake").exists(),
-    reason="Lean toolchain not installed",
-)
-@pytest.mark.skipif(
-    not (os.environ.get("CI") or os.environ.get("MURTVI_LEAN")),
-    reason="builds Lean: on CI, or locally with MURTVI_LEAN=1 (no Lean builds on dev machines)",
-)
 def test_every_reference_gets_a_verdict_list(tmp_path: Path) -> None:
     exp = fictional_export(tmp_path / "export")
     em = certify(exp, tmp_path / "kernel", build=False)
@@ -173,6 +165,14 @@ def test_failed_modules_are_read_from_lakes_log() -> None:
     assert any(t.startswith("verdict lists, local: 1 built, 2 s") for t in times)
 
 
+@pytest.mark.skipif(
+    shutil.which("lake") is None and not (Path.home() / ".elan/bin/lake").exists(),
+    reason="Lean toolchain not installed",
+)
+@pytest.mark.skipif(
+    not (os.environ.get("CI") or os.environ.get("MURTVI_LEAN")),
+    reason="builds Lean: on CI, or locally with MURTVI_LEAN=1 (no Lean builds on dev machines)",
+)
 def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
     exp = fictional_export(tmp_path / "export")
     kernel = tmp_path / "kernel"

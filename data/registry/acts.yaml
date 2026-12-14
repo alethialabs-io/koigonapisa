@@ -315,3 +315,17 @@ acts:
       number: 26
       verified: true
       evidence: "ДВ бр. 26/2000 (29.03.2000, извънреден), idObj=4144 — the issue PDF (idFileAtt=148822); history note in ДВ бр. 63/2025, idMat=236330"
+
+  - slug: zmvr
+    kind: zakon
+    title: Закон за Министерството на вътрешните работи
+    short: ЗМВР
+    # "Закона за Министерството на вът-решните работи": so printed in ДВ бр. 7/2018 (ЗПКОНПИ, § 20)
+    forms: [Закона за Министерството на вътрешните работи, Закона за Министерството на вът-решните работи]
+    predecessors:
+      - {title: Закон за Министерството на вътрешните работи (2006), note: "обн. ДВ бр. 17/2006; отм. със ЗМВР от 2014 г.; same title and acronym"}
+    promulgated:
+      year: 2014
+      number: 53
+      verified: true
+      evidence: "ДВ бр. 53/2014 (27.06.2014), idMat=86030 — the promulgated text; history note in ДВ бр. 108/2026, idMat=247729, § 36"

@@ -264,3 +264,15 @@ def test_conjunction_deleted_and_a_comma_put():
         "информационната система по ал. 4 и",
         "информационната система по ал. 4,",
     )
+
+
+def test_a_decree_named_as_the_amended_act() -> None:
+    """ЗМВР, ПЗР § 71: "В Указ № 904 от 1963 г. за борба с дребното хулиганство (обн., …) в
+    чл. 1 ал. 5 се изменя така:" amends the decree, so its "чл. 1, ал. 5" is the decree's."""
+    from murtvi.parse.amending import _CTX_ACT_RE
+
+    m = _CTX_ACT_RE.match(
+        "В Указ № 904 от 1963 г. за борба с дребното хулиганство (обн., ДВ, бр. 102 от 1963 "
+        "г.; изм., бр. 36 от 1979 г.) в чл. 1 ал. 5 се изменя така:"
+    )
+    assert m is not None and m["act"].startswith("Указ № 904")

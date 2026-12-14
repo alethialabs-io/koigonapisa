@@ -20,7 +20,7 @@ SLICE = {
 def test_registry_covers_the_slice(registry):
     # the benchmark slice plus the first end-to-end consolidation target (M3), ЗДвП, ЗАНН,
     # and the acts the corpus cites most (ЗП)
-    assert {a.slug for a in registry.acts} == SLICE | {"zzlpspoin", "zdvp", "zann", "zp"}
+    assert {a.slug for a in registry.acts} == SLICE | {"zzlpspoin", "zdvp", "zann", "zp", "zmvr"}
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
     assert registry.resolve("Конституцията") == "konstitutsiya"
@@ -42,6 +42,7 @@ def test_registry_covers_the_slice(registry):
         "zkpo",
         "zop",
         "zp",
+        "zmvr",
         "zna",
         "zsv",
         "tz",

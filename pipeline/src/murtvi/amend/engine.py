@@ -1087,7 +1087,10 @@ class ActState:
         if (
             text[j : j + 1] == "“"
             and (text[i - 1 : i] == "„" or text.rfind("„", 0, i) > text.rfind("“", 0, i))
-            and (comma or re.match(r"(?:или|и|както|а|но)\s", new))
+            # a name of its own in quotes is never a continuation of the name: "след думите
+            # „Вътрешна сигурност“ се добавя „дирекция „Международно оперативно
+            # сътрудничество“" (ДВ бр. 56/2015, § 30, ЗМВР чл. 57, ал. 1)
+            and (comma or re.match(r"(?:или|и|както|а|но)\s", new) or "„" in new)
         ):
             # "след думите „Електронен подател“ се поставя запетая" in "услугата „Електронен
             # подател“ при …" (ДВ бр. 29/2020, § 16): the comma follows the quoted name; so
@@ -1845,6 +1848,10 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     dashed = re.sub(r"(?<=[а-я])-(?=[а-я])", " – ", needle)
     if dashed != needle and needle.count("-") == 1:
         out.append((dashed, op.new, "a dash"))
+    # "„… оперативно интересни лица …“" in "оперативно-интересни лица" (ДВ бр. 60/2020, §
+    # 32, ЗМВР чл. 142, ал. 3, т. 3): a compound the text writes with a hyphen
+    for m in re.finditer(r"(?<=[а-я]{4}) (?=[а-я]{4})", needle):
+        out.append((needle[: m.start()] + "-" + needle[m.end() :], op.new, "a hyphen"))
     return out
 
 

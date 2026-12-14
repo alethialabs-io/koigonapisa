@@ -26,6 +26,20 @@
         "probable": 1,
         "signal": 0
       }
+    },
+    "kernel": {
+      "asOf": "2026-12-14",
+      "checked": 180,
+      "ok": 154,
+      "inactive": 25,
+      "defect": 1,
+      "outOfScope": 66,
+      "unchecked": 0,
+      "modules": [
+        "Corpus.ZzlpspoinRefs0"
+      ],
+      "lemma": "Murtvi.ok_of_map",
+      "leanVersion": "4.36.0"
     }
   },
   "timeline": [
@@ -40058,6 +40072,9 @@
       "end": 12,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40093,6 +40110,9 @@
       "end": 10,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40128,6 +40148,9 @@
       "end": 10,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40163,6 +40186,9 @@
       "end": 10,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40212,6 +40238,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40260,6 +40289,9 @@
       "end": 191,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40308,6 +40340,9 @@
       "end": 125,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40356,6 +40391,9 @@
       "end": 125,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40405,7 +40443,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-3-al-2--r1",
@@ -40440,6 +40483,9 @@
       "end": 10,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40475,6 +40521,9 @@
       "end": 279,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40511,6 +40560,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40546,6 +40598,9 @@
       "end": 10,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40601,6 +40656,11 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v6000003584_23_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -40655,6 +40715,11 @@
       "end": 183,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v6000003584_23_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -40684,6 +40749,9 @@
       "end": 10,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40726,6 +40794,9 @@
       "end": 187,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40774,6 +40845,9 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40816,6 +40890,9 @@
       "end": 85,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40851,6 +40928,9 @@
       "end": 20,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40886,6 +40966,9 @@
       "end": 43,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40934,6 +41017,9 @@
       "end": 93,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -40982,6 +41068,9 @@
       "end": 93,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41030,6 +41119,9 @@
       "end": 116,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41091,7 +41183,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 43
+      "intended": 43,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-5-al-2-t-7--r2",
@@ -41152,7 +41249,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 44
+      "intended": 44,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-5-al-2-t-7--r3",
@@ -41213,7 +41315,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 45
+      "intended": 45,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-5-al-2-t-7--r4",
@@ -41274,7 +41381,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-5-al-2-t-7--r5",
@@ -41335,7 +41447,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 47
+      "intended": 47,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-5-al-3--r1",
@@ -41371,6 +41488,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41406,6 +41526,9 @@
       "end": 20,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41441,6 +41564,9 @@
       "end": 90,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41490,7 +41616,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 7
+      "intended": 7,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-6-al-1-t-2--r1",
@@ -41531,6 +41662,9 @@
       "end": 66,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41580,7 +41714,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 56
+      "intended": 56,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000003072_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-6-al-2--r2",
@@ -41623,7 +41762,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 7
+      "intended": 7,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-7--r1",
@@ -41652,6 +41796,9 @@
       "end": 90,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41689,7 +41836,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 7
+      "intended": 7,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-7-t-1--r1",
@@ -41724,6 +41876,9 @@
       "end": 60,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41753,6 +41908,9 @@
       "end": 45,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41782,6 +41940,9 @@
       "end": 64,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41825,7 +41986,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 56
+      "intended": 56,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000003072_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-10--r3",
@@ -41862,7 +42028,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 60
+      "intended": 60,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000003584_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-11-al-3--r1",
@@ -41898,6 +42069,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41934,6 +42108,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41969,6 +42146,9 @@
       "end": 31,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -42024,7 +42204,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 82
+      "intended": 82,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-12-al-1-t-3--r1",
@@ -42079,7 +42264,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 8
+      "intended": 8,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-12-al-1-t-3--r2",
@@ -42134,7 +42324,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 29
+      "intended": 29,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-12-al-3--r1",
@@ -42190,7 +42385,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 80
+      "intended": 80,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-12-al-3--r2",
@@ -42234,7 +42434,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 90
+      "intended": 90,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007168_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-12-al-3--r3",
@@ -42289,7 +42494,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 80
+      "intended": 80,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-12-al-3--r4",
@@ -42324,6 +42534,9 @@
       "end": 223,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -42373,7 +42586,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-13-al-2--r1",
@@ -42408,6 +42626,9 @@
       "end": 211,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -42457,7 +42678,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-14-al-2--r1",
@@ -42506,7 +42732,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-14-al-2--r2",
@@ -42548,6 +42779,9 @@
       "end": 300,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -42603,7 +42837,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 80
+      "intended": 80,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-14-al-5--r2",
@@ -42658,7 +42897,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 81
+      "intended": 81,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-14-al-5--r3",
@@ -42693,6 +42937,9 @@
       "end": 230,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -42736,7 +42983,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 77
+      "intended": 77,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-15-al-3--r1",
@@ -42786,7 +43038,12 @@
         "from": "2023-05-03",
         "to": "2025-05-13"
       },
-      "intended": 98
+      "intended": 98,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007680_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-15-al-3--r2",
@@ -42835,7 +43092,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 98
+      "intended": 98,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007680_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-15-al-5--r1",
@@ -42884,7 +43146,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 97
+      "intended": 97,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007680_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-15-al-6--r1",
@@ -42919,6 +43186,9 @@
       "end": 131,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -42968,7 +43238,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 109
+      "intended": 109,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008192_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-16-t-11-b-b--r1",
@@ -43023,7 +43298,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-17-al-1--r1",
@@ -43072,7 +43352,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-17-al-1-t-1--r1",
@@ -43133,7 +43418,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 121
+      "intended": 121,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008192_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-17-al-1-t-3-b-a--r1",
@@ -43181,6 +43471,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2025-05-13"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -43228,6 +43521,9 @@
       "end": 277,
       "live": {
         "from": "2025-05-13"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -43289,7 +43585,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 129
+      "intended": 129,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-17-al-2--r2",
@@ -43350,7 +43651,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 130
+      "intended": 130,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-18-al-1--r1",
@@ -43399,7 +43705,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-18-al-4--r1",
@@ -43448,7 +43759,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-19-al-1--r1",
@@ -43483,6 +43799,9 @@
       "end": 130,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -43518,6 +43837,9 @@
       "end": 26,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -43567,7 +43889,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-19-al-2-t-3--r1",
@@ -43622,7 +43949,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-19-al-2-t-3--r2",
@@ -43663,6 +43995,9 @@
       "end": 157,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -43718,7 +44053,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 147
+      "intended": 147,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000009216_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-19-al-2-t-5--r1",
@@ -43759,6 +44099,9 @@
       "end": 74,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -43826,7 +44169,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 10
+      "intended": 10,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-1--r2",
@@ -43887,7 +44235,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 22
+      "intended": 22,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-2--r1",
@@ -43955,7 +44308,12 @@
         "from": "2023-05-03",
         "to": "2023-08-01"
       },
-      "intended": 11
+      "intended": 11,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 14,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-2--r2",
@@ -44022,7 +44380,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 11
+      "intended": 11,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-3--r1",
@@ -44089,7 +44452,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 12
+      "intended": 12,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-4--r1",
@@ -44156,7 +44524,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 13
+      "intended": 13,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-5--r1",
@@ -44223,7 +44596,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 14
+      "intended": 14,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-6--r1",
@@ -44290,7 +44668,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 15
+      "intended": 15,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-7--r1",
@@ -44357,7 +44740,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 16
+      "intended": 16,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-8--r1",
@@ -44424,7 +44812,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 17
+      "intended": 17,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-9--r1",
@@ -44491,7 +44884,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 18
+      "intended": 18,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-10--r1",
@@ -44558,7 +44956,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 20
+      "intended": 20,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-11--r1",
@@ -44620,7 +45023,12 @@
         "from": "2023-05-03",
         "to": "2023-08-01"
       },
-      "intended": 21
+      "intended": 21,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-11--r2",
@@ -44682,7 +45090,12 @@
         "from": "2023-05-03",
         "to": "2023-08-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-11--r3",
@@ -44743,7 +45156,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 21
+      "intended": 21,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-12--r1",
@@ -44805,7 +45223,12 @@
         "from": "2023-05-03",
         "to": "2023-08-01"
       },
-      "intended": 23
+      "intended": 23,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-12--r2",
@@ -44866,7 +45289,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 23
+      "intended": 23,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-12--r3",
@@ -44927,7 +45355,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-13--r1",
@@ -44988,7 +45421,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 27
+      "intended": 27,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-13--r2",
@@ -45049,7 +45487,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 28
+      "intended": 28,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-2--r1",
@@ -45098,7 +45541,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-2--r2",
@@ -45133,6 +45581,9 @@
       "end": 545,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -45188,7 +45639,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 194
+      "intended": 194,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000011776_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-2--r4",
@@ -45237,7 +45693,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-3--r1",
@@ -45286,7 +45747,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 175
+      "intended": 175,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-4--r1",
@@ -45335,7 +45801,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-21-t-1--r1",
@@ -45370,6 +45841,9 @@
       "end": 66,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -45414,7 +45888,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 239
+      "intended": 239,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-21-t-7--r2",
@@ -45463,7 +45942,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 279
+      "intended": 279,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000018432_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-22-al-1--r1",
@@ -45506,7 +45990,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 85
+      "intended": 85,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006656_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-22-al-4--r1",
@@ -45555,7 +46044,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 187
+      "intended": 187,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000011264_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-23-al-1--r1",
@@ -45598,7 +46092,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 96
+      "intended": 96,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007680_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-23-al-1-t-2--r1",
@@ -45639,6 +46138,9 @@
       "end": 21,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -45682,7 +46184,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 108
+      "intended": 108,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008192_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-24--r1",
@@ -45719,7 +46226,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 186
+      "intended": 186,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000011264_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-24-t-1--r1",
@@ -45762,7 +46274,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-24-t-3--r1",
@@ -45806,7 +46323,12 @@
         "from": "2023-05-03",
         "to": "2023-08-01"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-24-t-3--r2",
@@ -45849,7 +46371,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-24-t-3--r3",
@@ -45904,7 +46431,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 162
+      "intended": 162,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-1-t-5-b-a--r1",
@@ -45952,6 +46484,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -45999,6 +46534,9 @@
       "end": 279,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -46066,7 +46604,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 204
+      "intended": 204,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-1-t-5-b-v--r2",
@@ -46133,7 +46676,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 205
+      "intended": 205,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-1-t-5-b-v--r3",
@@ -46200,7 +46748,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 206
+      "intended": 206,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-1-t-5-b-v--r4",
@@ -46267,7 +46820,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 207
+      "intended": 207,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-2--r1",
@@ -46316,7 +46874,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 203
+      "intended": 203,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-2--r2",
@@ -46351,6 +46914,9 @@
       "end": 202,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -46400,7 +46966,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 214
+      "intended": 214,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000013312_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-26-al-2--r2",
@@ -46449,7 +47020,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 203
+      "intended": 203,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-26-al-3--r1",
@@ -46492,7 +47068,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 186
+      "intended": 186,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000011264_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-26-al-3--r2",
@@ -46547,7 +47128,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 194
+      "intended": 194,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000011776_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-27-al-1--r1",
@@ -46582,6 +47168,9 @@
       "end": 171,
       "live": {
         "from": "2023-10-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -46626,7 +47215,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 9,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-28-al-1--r2",
@@ -46669,7 +47263,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-28-al-1--r3",
@@ -46712,7 +47311,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 7
+      "intended": 7,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-28-al-3--r1",
@@ -46747,6 +47351,9 @@
       "end": 234,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -46796,7 +47403,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 136
+      "intended": 136,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000009216_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-29-al-1--r2",
@@ -46845,7 +47457,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 146
+      "intended": 146,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000009216_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-29-al-1--r3",
@@ -46888,7 +47505,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-29-al-3--r1",
@@ -46931,7 +47553,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-29-al-3--r2",
@@ -46980,7 +47607,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 226
+      "intended": 226,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000014848_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-29-al-4--r1",
@@ -47029,7 +47661,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 226
+      "intended": 226,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000014848_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-29-al-5--r1",
@@ -47064,6 +47701,9 @@
       "end": 200,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -47099,6 +47739,9 @@
       "end": 88,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -47142,7 +47785,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 159
+      "intended": 159,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-30-al-2--r2",
@@ -47185,7 +47833,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 186
+      "intended": 186,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000011264_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-30-al-4--r1",
@@ -47220,6 +47873,9 @@
       "end": 139,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -47270,7 +47926,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 14,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-1--r2",
@@ -47319,7 +47980,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-1--r3",
@@ -47362,7 +48028,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-2--r1",
@@ -47411,7 +48082,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-3--r1",
@@ -47460,7 +48136,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 240
+      "intended": 240,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-3--r2",
@@ -47509,7 +48190,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 241
+      "intended": 241,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-4--r1",
@@ -47558,7 +48244,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 240
+      "intended": 240,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-5--r1",
@@ -47607,7 +48298,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 240
+      "intended": 240,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-6--r1",
@@ -47656,7 +48352,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 244
+      "intended": 244,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-6--r2",
@@ -47705,7 +48406,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 240
+      "intended": 240,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-31-al-6--r3",
@@ -47754,7 +48460,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-32-al-1--r1",
@@ -47789,6 +48500,9 @@
       "end": 67,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -47832,7 +48546,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-2--r1",
@@ -47882,7 +48601,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 14,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-2--r2",
@@ -47932,7 +48656,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 252
+      "intended": 252,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-2--r3",
@@ -47981,7 +48710,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-2--r4",
@@ -48024,7 +48758,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-34--r1",
@@ -48062,7 +48801,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 251
+      "intended": 251,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-34--r2",
@@ -48099,7 +48843,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 251
+      "intended": 251,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-34--r3",
@@ -48136,7 +48885,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1--r1",
@@ -48179,7 +48933,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r1",
@@ -48229,7 +48988,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 277
+      "intended": 277,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000018432_23_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r2",
@@ -48279,7 +49043,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 281
+      "intended": 281,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000018944_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r3",
@@ -48329,7 +49098,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 282
+      "intended": 282,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000019456_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r4",
@@ -48379,7 +49153,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 283
+      "intended": 283,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000019968_23_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r5",
@@ -48428,7 +49207,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 531
+      "intended": 531,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000017416_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r6",
@@ -48477,7 +49261,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 277
+      "intended": 277,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000018432_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r7",
@@ -48526,7 +49315,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 281
+      "intended": 281,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000018944_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r8",
@@ -48575,7 +49369,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 282
+      "intended": 282,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000019456_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-1--r9",
@@ -48624,7 +49423,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 283
+      "intended": 283,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000019968_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-1-t-2--r1",
@@ -48665,6 +49469,9 @@
       "end": 172,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -48720,7 +49527,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 272
+      "intended": 272,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000017920_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-2--r2",
@@ -48775,7 +49587,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 273
+      "intended": 273,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000017920_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-2--r3",
@@ -48830,7 +49647,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 274
+      "intended": 274,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000017920_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-35-al-2--r4",
@@ -48885,7 +49707,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 275
+      "intended": 275,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000017920_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-36-al-3--r1",
@@ -48920,6 +49747,9 @@
       "end": 107,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -48968,6 +49798,9 @@
       "end": 347,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -49011,7 +49844,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-40-al-2--r1",
@@ -49055,7 +49893,12 @@
         "from": "2023-05-03",
         "to": "2023-10-24"
       },
-      "intended": 251
+      "intended": 251,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-40-al-2--r2",
@@ -49098,7 +49941,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-40-al-2--r3",
@@ -49141,7 +49989,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 251
+      "intended": 251,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-41-al-1--r1",
@@ -49190,7 +50043,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 86
+      "intended": 86,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006656_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-41-al-1--r2",
@@ -49239,7 +50097,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 89
+      "intended": 89,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006656_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-41-al-2--r1",
@@ -49288,7 +50151,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 291
+      "intended": 291,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000020992_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-41-al-3--r1",
@@ -49337,7 +50205,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 291
+      "intended": 291,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000020992_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-41-al-3--r2",
@@ -49386,7 +50259,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 292
+      "intended": 292,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000020992_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-t-1--r1",
@@ -49422,6 +50300,9 @@
       "live": {
         "from": "2023-05-03",
         "to": "2025-05-13"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -49478,7 +50359,12 @@
         "from": "2023-05-03",
         "to": "2025-05-13"
       },
-      "intended": 126
+      "intended": 126,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-t-2--r2",
@@ -49534,7 +50420,12 @@
         "from": "2023-05-03",
         "to": "2025-05-13"
       },
-      "intended": 127
+      "intended": 127,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-t-2--r3",
@@ -49590,7 +50481,12 @@
         "from": "2023-05-03",
         "to": "2025-05-13"
       },
-      "intended": 128
+      "intended": 128,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-t-3--r1",
@@ -49640,7 +50536,12 @@
         "from": "2023-05-03",
         "to": "2025-05-13"
       },
-      "intended": 112
+      "intended": 112,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008192_23_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-43-t-1--r1",
@@ -49683,7 +50584,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 251
+      "intended": 251,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-44--r1",
@@ -49721,7 +50627,12 @@
         "from": "2023-05-03",
         "to": "2025-05-13"
       },
-      "intended": 239
+      "intended": 239,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "zzlpspoin-chl-46-al-2--r1",
@@ -49756,6 +50667,9 @@
       "end": 168,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -49786,6 +50700,9 @@
       "end": 24,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -49836,7 +50753,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 7
+      "intended": 7,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 28,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-dr-par-1-t-1-b-b--r1",
@@ -49886,7 +50808,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 7
+      "intended": 7,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-dr-par-1-t-11--r1",
@@ -49930,7 +50857,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-dr-par-1-t-13--r1",
@@ -49966,6 +50898,9 @@
       "end": 151,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -50016,7 +50951,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-zr-par-8--r1",
@@ -50046,6 +50986,9 @@
       "end": 48,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -50076,6 +51019,9 @@
       "end": 47,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -50125,6 +51071,11 @@
       "end": 145,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000009728_23_0",
+        "index": 0,
+        "verdict": "defect:dangling"
       }
     },
     {
@@ -50169,7 +51120,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 78
+      "intended": 78,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-zr-par-10--r1",
@@ -50206,6 +51162,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006144_23_0",
+        "index": 19,
+        "verdict": "ok"
       }
     },
     {
@@ -50243,6 +51204,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000006656_23_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -50280,6 +51246,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007168_23_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -50317,6 +51288,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000007680_23_0",
+        "index": 4,
+        "verdict": "ok"
       }
     },
     {
@@ -50354,6 +51330,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008192_23_0",
+        "index": 5,
+        "verdict": "ok"
       }
     },
     {
@@ -50391,6 +51372,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 8,
+        "verdict": "ok"
       }
     },
     {
@@ -50428,6 +51414,11 @@
       "end": 116,
       "live": {
         "from": "2023-05-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000009216_23_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -50477,7 +51468,12 @@
       "live": {
         "from": "2023-05-03"
       },
-      "intended": 29
+      "intended": 29,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-20-al-1-t-2-b-v--r1",
@@ -50531,6 +51527,9 @@
       "end": 220,
       "live": {
         "from": "2023-08-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -50592,7 +51591,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-28-al-4--r1",
@@ -50641,7 +51645,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 223
+      "intended": 223,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000014336_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-28-al-4--r2",
@@ -50702,7 +51711,12 @@
       "live": {
         "from": "2023-08-01"
       },
-      "intended": 11
+      "intended": 11,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000001536_23_0",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-3--r1",
@@ -50763,7 +51777,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 209
+      "intended": 209,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-25-al-3--r2",
@@ -50824,7 +51843,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 210
+      "intended": 210,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000012800_23_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-3--r1",
@@ -50873,7 +51897,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 252
+      "intended": 252,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-3--r2",
@@ -50922,7 +51951,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-4--r1",
@@ -50971,7 +52005,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 252
+      "intended": 252,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000016896_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-4--r2",
@@ -51014,7 +52053,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-33-al-5--r1",
@@ -51057,7 +52101,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-34a-al-1--r1",
@@ -51100,7 +52149,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-34a-al-2--r1",
@@ -51143,7 +52197,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-dr-par-1-t-20--r1",
@@ -51193,7 +52252,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000010240_23_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-dr-par-1-t-20--r2",
@@ -51237,7 +52301,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-dr-par-1-t-21--r1",
@@ -51281,7 +52350,12 @@
       "live": {
         "from": "2023-10-24"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000002560_23_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-al-1-t-1--r1",
@@ -51322,6 +52396,9 @@
       "end": 110,
       "live": {
         "from": "2025-05-13"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -51383,7 +52460,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 126
+      "intended": 126,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-al-1-t-2--r2",
@@ -51444,7 +52526,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 127
+      "intended": 127,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-al-1-t-2--r3",
@@ -51505,7 +52592,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 128
+      "intended": 128,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008704_23_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-al-1-t-3--r1",
@@ -51560,7 +52652,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 112
+      "intended": 112,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000008192_23_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-42-al-2--r1",
@@ -51615,7 +52712,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 296
+      "intended": 296,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000021504_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-44-al-1--r1",
@@ -51658,7 +52760,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 239
+      "intended": 239,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000015872_23_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzlpspoin-chl-44-al-2--r1",
@@ -51707,7 +52814,12 @@
       "live": {
         "from": "2025-05-13"
       },
-      "intended": 542
+      "intended": 542,
+      "kernel": {
+        "theorem": "Corpus.ZzlpspoinRefs0.v23000022528_23_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     }
   ],
   "findings": [
@@ -51785,7 +52897,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

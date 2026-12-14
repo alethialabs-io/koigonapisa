@@ -24,6 +24,20 @@
         "probable": 0,
         "signal": 0
       }
+    },
+    "kernel": {
+      "asOf": "2026-12-14",
+      "checked": 47,
+      "ok": 47,
+      "inactive": 0,
+      "defect": 0,
+      "outOfScope": 0,
+      "unchecked": 0,
+      "modules": [
+        "Corpus.KonstitutsiyaRefs0"
+      ],
+      "lemma": "Murtvi.ok_of_map",
+      "leanVersion": "4.36.0"
     }
   },
   "timeline": [
@@ -26223,7 +26237,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 68
+      "intended": 68,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000011264_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r1",
@@ -26266,7 +26285,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 90
+      "intended": 90,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000014336_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r2",
@@ -26309,7 +26333,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 91
+      "intended": 91,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000014848_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r3",
@@ -26358,7 +26387,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 101
+      "intended": 101,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000015872_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r4",
@@ -26407,7 +26441,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 102
+      "intended": 102,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000015872_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r5",
@@ -26456,7 +26495,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 103
+      "intended": 103,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000015872_4_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r6",
@@ -26505,7 +26549,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 109
+      "intended": 109,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000016384_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-57-al-3--r7",
@@ -26548,7 +26597,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 124
+      "intended": 124,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000018944_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-72-al-2--r1",
@@ -26603,7 +26657,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 234
+      "intended": 234,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000036864_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-72-al-2--r2",
@@ -26658,7 +26717,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 235
+      "intended": 235,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000036864_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-72-al-2--r3",
@@ -26713,7 +26777,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 236
+      "intended": 236,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000036864_4_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-85-al-2--r1",
@@ -26768,7 +26837,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 301
+      "intended": 301,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000043520_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-96--r1",
@@ -26811,7 +26885,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 244
+      "intended": 244,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000038912_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-97-al-1-t-3--r1",
@@ -26860,7 +26939,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 400
+      "intended": 400,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000052736_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-97-al-2--r1",
@@ -26915,7 +26999,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 349
+      "intended": 349,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000049664_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-97-al-2--r2",
@@ -26970,7 +27059,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 350
+      "intended": 350,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000049664_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-97-al-3--r1",
@@ -27019,7 +27113,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 348
+      "intended": 348,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000049664_4_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-99-al-6--r1",
@@ -27068,7 +27167,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000056832_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-99-al-7--r1",
@@ -27117,7 +27221,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 376
+      "intended": 376,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050688_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-99-al-7--r2",
@@ -27166,7 +27275,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 377
+      "intended": 377,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050688_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-101-al-1--r1",
@@ -27215,7 +27329,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 314
+      "intended": 314,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000045056_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-104--r1",
@@ -27258,7 +27377,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 363
+      "intended": 363,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050176_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-104--r2",
@@ -27301,7 +27425,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 365
+      "intended": 365,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050176_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-104--r3",
@@ -27344,7 +27473,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 366
+      "intended": 366,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050176_4_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-104--r4",
@@ -27387,7 +27521,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 367
+      "intended": 367,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050176_4_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-109--r1",
@@ -27430,7 +27569,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 244
+      "intended": 244,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000038912_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-129-al-3--r1",
@@ -27479,7 +27623,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 478
+      "intended": 478,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066048_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-129-al-5--r1",
@@ -27534,7 +27683,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 481
+      "intended": 481,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066048_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-129-al-5--r2",
@@ -27589,7 +27743,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 483
+      "intended": 483,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066048_4_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-129-al-6--r1",
@@ -27638,7 +27797,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 478
+      "intended": 478,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066048_4_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-130-al-3--r1",
@@ -27687,7 +27851,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066568_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-130-al-3--r2",
@@ -27736,7 +27905,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066568_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-130a-al-2-t-2--r1",
@@ -27791,7 +27965,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 496
+      "intended": 496,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066560_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-130a-al-2-t-5--r1",
@@ -27846,7 +28025,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 289
+      "intended": 289,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000043008_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-132a-al-3--r1",
@@ -27895,7 +28079,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 540
+      "intended": 540,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000067592_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-148-al-1-t-5--r1",
@@ -27950,7 +28139,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 589
+      "intended": 589,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000075264_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-150-al-1--r1",
@@ -28005,7 +28199,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 605
+      "intended": 605,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000076288_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-158-t-4--r1",
@@ -28054,7 +28253,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 16
+      "intended": 16,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000002560_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-158-t-4--r2",
@@ -28103,7 +28307,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 18
+      "intended": 18,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000002560_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-158-t-4--r3",
@@ -28152,7 +28361,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 194
+      "intended": 194,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000029184_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-158-t-4--r4",
@@ -28201,7 +28415,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 196
+      "intended": 196,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000029184_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-chl-159-al-2--r1",
@@ -28244,7 +28463,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 633
+      "intended": 633,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000080896_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-pzr-par-2--r1",
@@ -28288,7 +28512,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 491
+      "intended": 491,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000066560_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-pzr-par-2--r2",
@@ -28332,7 +28561,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 585
+      "intended": 585,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000075264_4_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-pzr-par-3-al-2--r1",
@@ -28382,7 +28616,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 16
+      "intended": 16,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000002560_4_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-pzr-par-4--r1",
@@ -28427,7 +28666,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 666
+      "intended": 666,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4203601536_4_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "konstitutsiya-pzr-par-7-al-1--r1",
@@ -28477,7 +28721,12 @@
       "live": {
         "from": "2024-08-10"
       },
-      "intended": 357
+      "intended": 357,
+      "kernel": {
+        "theorem": "Corpus.KonstitutsiyaRefs0.v4000050176_4_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     }
   ],
   "findings": []

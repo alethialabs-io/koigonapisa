@@ -25,6 +25,20 @@
         "probable": 2,
         "signal": 0
       }
+    },
+    "kernel": {
+      "asOf": "2026-12-14",
+      "checked": 478,
+      "ok": 377,
+      "inactive": 99,
+      "defect": 2,
+      "outOfScope": 92,
+      "unchecked": 0,
+      "modules": [
+        "Corpus.ApkRefs0"
+      ],
+      "lemma": "Murtvi.ok_of_map",
+      "leanVersion": "4.36.0"
     }
   },
   "timeline": [
@@ -125381,6 +125395,9 @@
       "end": 11,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125410,6 +125427,9 @@
       "end": 181,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125459,7 +125479,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000003072_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-6-al-4--r2",
@@ -125508,7 +125533,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 27
+      "intended": 27,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000003072_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-6-al-4--r3",
@@ -125557,7 +125587,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 28
+      "intended": 28,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000003072_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-7-al-3--r1",
@@ -125592,6 +125627,9 @@
       "end": 84,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125627,6 +125665,9 @@
       "end": 79,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125663,6 +125704,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125698,6 +125742,9 @@
       "end": 32,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125733,6 +125780,9 @@
       "end": 29,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125782,7 +125832,12 @@
       "live": {
         "from": "2020-11-21"
       },
-      "intended": 54
+      "intended": 54,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000007168_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-16-al-1-t-2--r1",
@@ -125823,6 +125878,9 @@
       "end": 28,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125864,6 +125922,9 @@
       "end": 54,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125899,6 +125960,9 @@
       "end": 116,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125935,6 +125999,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -125970,6 +126037,9 @@
       "end": 110,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -126019,7 +126089,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 79
+      "intended": 79,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009728_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-20-al-4--r1",
@@ -126068,7 +126143,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 83
+      "intended": 83,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000010240_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-20-al-6--r1",
@@ -126111,7 +126191,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 227
+      "intended": 227,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000027136_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-20-al-8--r1",
@@ -126154,7 +126239,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 608
+      "intended": 608,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074752_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-20-al-8--r2",
@@ -126189,6 +126279,9 @@
       "end": 157,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -126231,6 +126324,9 @@
       "end": 301,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -126280,7 +126376,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 102
+      "intended": 102,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000011776_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-25-al-2--r1",
@@ -126315,6 +126416,9 @@
       "end": 303,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -126364,7 +126468,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 108
+      "intended": 108,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000012800_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-25-al-3--r2",
@@ -126413,7 +126522,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 109
+      "intended": 109,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000012800_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-26-al-2--r1",
@@ -126463,7 +126577,12 @@
         "from": "2006-07-12",
         "to": "2019-10-10"
       },
-      "intended": 289
+      "intended": 289,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000031232_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-26-al-2--r2",
@@ -126506,7 +126625,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1675
+      "intended": 1675,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-27-al-1--r1",
@@ -126549,7 +126673,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 111
+      "intended": 111,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000013312_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-28-al-2--r1",
@@ -126598,7 +126727,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 124
+      "intended": 124,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000014336_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-28-al-3--r1",
@@ -126647,7 +126781,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 124
+      "intended": 124,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000014336_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-28-al-3--r2",
@@ -126696,7 +126835,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 131
+      "intended": 131,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000014336_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-28-al-3--r3",
@@ -126731,6 +126875,9 @@
       "end": 140,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -126780,7 +126927,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 147
+      "intended": 147,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000015872_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-33-al-1--r1",
@@ -126829,7 +126981,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 45
+      "intended": 45,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000005120_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-33-al-3--r1",
@@ -126878,7 +127035,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 153
+      "intended": 153,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000016896_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-34-al-4--r1",
@@ -126927,7 +127089,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 156
+      "intended": 156,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000017408_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-34-al-4--r2",
@@ -126976,7 +127143,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 157
+      "intended": 157,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000017408_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-34-al-4--r3",
@@ -127025,7 +127197,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 158
+      "intended": 158,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000017408_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-36-al-1--r1",
@@ -127060,6 +127237,9 @@
       "end": 97,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -127095,6 +127275,9 @@
       "end": 299,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -127130,6 +127313,9 @@
       "end": 124,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -127179,7 +127365,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 183
+      "intended": 183,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000022528_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-44-al-5--r1",
@@ -127228,7 +127419,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 184
+      "intended": 184,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000022528_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-44-al-5--r2",
@@ -127277,7 +127473,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 185
+      "intended": 185,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000022528_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-45-al-2--r1",
@@ -127326,7 +127527,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 189
+      "intended": 189,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023040_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-46-al-2--r1",
@@ -127375,7 +127581,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 192
+      "intended": 192,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-47-al-2--r1",
@@ -127424,7 +127635,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 185
+      "intended": 185,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000022528_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-47-al-2--r2",
@@ -127473,7 +127689,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 192
+      "intended": 192,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-48-al-1-t-2--r1",
@@ -127534,7 +127755,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 206
+      "intended": 206,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000024576_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-54-al-2--r1",
@@ -127589,7 +127815,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 234
+      "intended": 234,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000027648_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-54-al-2--r2",
@@ -127644,7 +127875,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 235
+      "intended": 235,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000027648_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-54-al-2--r3",
@@ -127699,7 +127935,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 237
+      "intended": 237,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000027648_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-56-al-2--r1",
@@ -127748,7 +127989,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 141
+      "intended": 141,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000015360_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-56-al-2--r2",
@@ -127797,7 +128043,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 142
+      "intended": 142,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000015360_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-2--r1",
@@ -127846,7 +128097,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 94
+      "intended": 94,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000010752_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-2--r2",
@@ -127895,7 +128151,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 95
+      "intended": 95,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000010752_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-3--r1",
@@ -127944,7 +128205,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 254
+      "intended": 254,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-5--r1",
@@ -127993,7 +128259,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 256
+      "intended": 256,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-6--r1",
@@ -128042,7 +128313,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 253
+      "intended": 253,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-6--r2",
@@ -128091,7 +128367,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 254
+      "intended": 254,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-6--r3",
@@ -128140,7 +128421,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 255
+      "intended": 255,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-6--r4",
@@ -128189,7 +128475,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 256
+      "intended": 256,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-6--r5",
@@ -128238,7 +128529,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 257
+      "intended": 257,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-8--r1",
@@ -128287,7 +128583,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 257
+      "intended": 257,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-8--r2",
@@ -128336,7 +128637,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 258
+      "intended": 258,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-57-al-8--r3",
@@ -128385,7 +128691,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 259
+      "intended": 259,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-60-al-3--r1",
@@ -128435,7 +128746,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 279
+      "intended": 279,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000030720_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-60-al-4--r1",
@@ -128484,7 +128800,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 279
+      "intended": 279,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000030720_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-61-al-1--r1",
@@ -128527,7 +128848,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1675
+      "intended": 1675,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 31,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-62-al-1--r1",
@@ -128562,6 +128888,9 @@
       "end": 238,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -128597,6 +128926,9 @@
       "end": 298,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -128632,6 +128964,9 @@
       "end": 221,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -128661,6 +128996,9 @@
       "end": 88,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -128690,6 +129028,9 @@
       "end": 150,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -128739,7 +129080,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-66-al-3--r1",
@@ -128788,7 +129134,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-67--r1",
@@ -128831,7 +129182,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-69-al-1--r1",
@@ -128880,7 +129236,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-69-al-2--r1",
@@ -128923,7 +129284,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 298
+      "intended": 298,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-70-al-2--r1",
@@ -128966,7 +129332,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 303
+      "intended": 303,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000034816_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-70-al-3--r1",
@@ -129009,7 +129380,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 298
+      "intended": 298,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-70-al-6--r1",
@@ -129058,7 +129434,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 313
+      "intended": 313,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000035840_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-70-al-7--r1",
@@ -129107,7 +129488,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 314
+      "intended": 314,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000035840_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-72-al-1--r1",
@@ -129150,7 +129536,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 298
+      "intended": 298,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000033792_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-76-al-1--r1",
@@ -129185,6 +129576,9 @@
       "end": 82,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -129214,6 +129608,9 @@
       "end": 94,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -129249,6 +129646,9 @@
       "end": 53,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -129292,7 +129692,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 365
+      "intended": 365,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000043520_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-87-al-1--r2",
@@ -129335,7 +129740,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 377
+      "intended": 377,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000044032_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-87-al-2--r1",
@@ -129384,7 +129794,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 383
+      "intended": 383,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000044544_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-88-al-1-t-2--r1",
@@ -129433,7 +129848,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 362
+      "intended": 362,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000043008_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-88-al-2--r1",
@@ -129488,7 +129908,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 388
+      "intended": 388,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000045056_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-89-al-1--r1",
@@ -129543,7 +129968,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 389
+      "intended": 389,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000045056_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-90-al-2-t-2--r1",
@@ -129592,7 +130022,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 278
+      "intended": 278,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000030720_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-90-al-3--r1",
@@ -129648,7 +130083,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 401
+      "intended": 401,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000046080_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-91-al-2--r1",
@@ -129683,6 +130123,9 @@
       "end": 54,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -129732,7 +130175,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 404
+      "intended": 404,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000046592_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-97-al-5--r1",
@@ -129781,7 +130229,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000049664_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r1",
@@ -129824,7 +130277,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 431
+      "intended": 431,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r2",
@@ -129867,7 +130325,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 432
+      "intended": 432,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r3",
@@ -129910,7 +130373,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 433
+      "intended": 433,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r4",
@@ -129953,7 +130421,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 434
+      "intended": 434,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r5",
@@ -129996,7 +130469,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 435
+      "intended": 435,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r6",
@@ -130039,7 +130517,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 436
+      "intended": 436,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-100--r7",
@@ -130082,7 +130565,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 437
+      "intended": 437,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-1--r1",
@@ -130131,7 +130619,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 431
+      "intended": 431,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-2--r1",
@@ -130180,7 +130673,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 432
+      "intended": 432,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-2--r2",
@@ -130229,7 +130727,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 433
+      "intended": 433,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-2--r3",
@@ -130278,7 +130781,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 434
+      "intended": 434,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-2--r4",
@@ -130327,7 +130835,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 435
+      "intended": 435,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-2--r5",
@@ -130376,7 +130889,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 436
+      "intended": 436,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-102-al-2--r6",
@@ -130425,7 +130943,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 437
+      "intended": 437,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-103-al-5--r1",
@@ -130474,7 +130997,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 435
+      "intended": 435,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000050688_1_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-104--r1",
@@ -130503,6 +131031,9 @@
       "end": 163,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -130552,7 +131083,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 455
+      "intended": 455,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000054784_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-108-al-1--r1",
@@ -130601,7 +131137,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 455
+      "intended": 455,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000054784_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-110-al-1--r1",
@@ -130650,7 +131191,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 455
+      "intended": 455,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000054784_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-110-al-2--r1",
@@ -130699,7 +131245,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 455
+      "intended": 455,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000054784_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-110-al-3--r1",
@@ -130748,7 +131299,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 455
+      "intended": 455,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000054784_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-111-al-2--r1",
@@ -130797,7 +131353,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 468
+      "intended": 468,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000056832_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-122-al-2--r1",
@@ -130846,7 +131407,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 495
+      "intended": 495,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000060928_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-126--r1",
@@ -130875,6 +131441,9 @@
       "end": 111,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -130916,6 +131485,9 @@
       "end": 69,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -130958,6 +131530,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2016-09-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -131007,7 +131582,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 533
+      "intended": 533,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000066048_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-131--r1",
@@ -131036,6 +131616,9 @@
       "end": 37,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -131086,7 +131669,12 @@
         "from": "2006-07-12",
         "to": "2014-01-04"
       },
-      "intended": 553
+      "intended": 553,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-133-al-2--r2",
@@ -131136,7 +131724,12 @@
         "from": "2014-01-04",
         "to": "2019-01-01"
       },
-      "intended": 553
+      "intended": 553,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-133-al-2--r3",
@@ -131185,7 +131778,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 553
+      "intended": 553,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-5--r1",
@@ -131235,7 +131833,12 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 562
+      "intended": 562,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-135-al-5--r2",
@@ -131285,7 +131888,12 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 563
+      "intended": 563,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-135-al-6--r1",
@@ -131335,7 +131943,12 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 561
+      "intended": 561,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-135-al-6--r2",
@@ -131385,7 +131998,12 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 562
+      "intended": 562,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-135-al-6--r3",
@@ -131435,7 +132053,12 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 563
+      "intended": 563,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-135-al-6--r4",
@@ -131484,7 +132107,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1715
+      "intended": 1715,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-6--r5",
@@ -131533,7 +132161,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 562
+      "intended": 562,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-6--r6",
@@ -131582,7 +132215,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 563
+      "intended": 563,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-7--r1",
@@ -131631,7 +132269,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 561
+      "intended": 561,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-7--r2",
@@ -131680,7 +132323,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1715
+      "intended": 1715,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-7--r3",
@@ -131729,7 +132377,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 562
+      "intended": 562,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-135-al-7--r4",
@@ -131778,7 +132431,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 563
+      "intended": 563,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-136-al-3--r1",
@@ -131827,7 +132485,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 568
+      "intended": 568,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000069632_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-1--r1",
@@ -131876,7 +132539,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1679
+      "intended": 1679,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-2--r1",
@@ -131930,6 +132598,11 @@
       "end": 555,
       "live": {
         "from": "2019-10-10"
+      },
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v20000184368_1_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -131980,7 +132653,12 @@
         "from": "2006-07-12",
         "to": "2019-10-10"
       },
-      "intended": 573
+      "intended": 573,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-3--r2",
@@ -132030,7 +132708,12 @@
         "from": "2006-07-12",
         "to": "2019-10-10"
       },
-      "intended": 574
+      "intended": 574,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-4--r1",
@@ -132080,7 +132763,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 573
+      "intended": 573,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-4--r2",
@@ -132130,7 +132818,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 574
+      "intended": 574,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-4--r3",
@@ -132180,7 +132873,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 575
+      "intended": 575,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-4--r4",
@@ -132230,7 +132928,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 1686
+      "intended": 1686,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-4--r5",
@@ -132280,7 +132983,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 1687
+      "intended": 1687,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-4--r6",
@@ -132330,7 +133038,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 1690
+      "intended": 1690,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r1",
@@ -132380,7 +133093,12 @@
         "from": "2019-10-10",
         "to": "2021-02-23"
       },
-      "intended": 1690
+      "intended": 1690,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r2",
@@ -132429,6 +133147,9 @@
       "live": {
         "from": "2019-10-10",
         "to": "2021-02-23"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -132478,7 +133199,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 573
+      "intended": 573,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r4",
@@ -132527,7 +133253,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 574
+      "intended": 574,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r5",
@@ -132576,7 +133307,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 575
+      "intended": 575,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 7,
+        "verdict": "defect:misdirected"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r6",
@@ -132625,7 +133361,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1686
+      "intended": 1686,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r7",
@@ -132674,7 +133415,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1687
+      "intended": 1687,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-5--r8",
@@ -132723,7 +133469,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1690
+      "intended": 1690,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-6--r1",
@@ -132773,7 +133524,12 @@
         "from": "2021-02-23",
         "to": "2026-02-17"
       },
-      "intended": 1690
+      "intended": 1690,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-137-al-6--r2",
@@ -132822,6 +133578,9 @@
       "live": {
         "from": "2021-02-23",
         "to": "2026-02-17"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -132871,7 +133630,12 @@
       "live": {
         "from": "2026-02-17"
       },
-      "intended": 1690
+      "intended": 1690,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-137-al-6--r4",
@@ -132913,6 +133677,9 @@
       "end": 699,
       "live": {
         "from": "2026-02-17"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -132949,6 +133716,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2019-10-10"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -132993,7 +133763,12 @@
         "from": "2006-07-12",
         "to": "2019-10-10"
       },
-      "intended": 572
+      "intended": 572,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-138-al-1--r3",
@@ -133036,7 +133811,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 572
+      "intended": 572,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-143-al-1--r1",
@@ -133085,7 +133865,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1776
+      "intended": 1776,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000098816_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-143-al-2--r1",
@@ -133135,7 +133920,12 @@
         "from": "2006-07-12",
         "to": "2025-08-05"
       },
-      "intended": 594
+      "intended": 594,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000073216_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-143-al-2--r2",
@@ -133184,7 +133974,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 594
+      "intended": 594,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000073216_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-143-al-2--r3",
@@ -133227,7 +134022,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 343
+      "intended": 343,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000040448_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-143-al-3--r1",
@@ -133269,6 +134069,9 @@
       "end": 257,
       "live": {
         "from": "2021-02-23"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -133318,6 +134121,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2021-02-23"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -133348,6 +134154,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2018-05-26"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -133377,6 +134186,9 @@
       "end": 76,
       "live": {
         "from": "2018-05-26"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -133421,7 +134233,12 @@
         "from": "2018-05-26",
         "to": "2018-09-01"
       },
-      "intended": 288
+      "intended": 288,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000031232_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-145-al-2-t-2--r1",
@@ -133483,7 +134300,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 604
+      "intended": 604,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074240_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-145-al-2-t-2--r2",
@@ -133544,7 +134366,12 @@
       "live": {
         "from": "2011-05-24"
       },
-      "intended": 604
+      "intended": 604,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074240_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-147-al-2--r1",
@@ -133587,7 +134414,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 62
+      "intended": 62,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000008192_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-148--r1",
@@ -133616,6 +134448,9 @@
       "end": 149,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -133665,7 +134500,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 619
+      "intended": 619,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076288_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-149-al-3--r2",
@@ -133714,7 +134554,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 620
+      "intended": 620,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076288_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-150-al-1-t-2--r1",
@@ -133755,6 +134600,9 @@
       "end": 258,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -133796,6 +134644,9 @@
       "end": 272,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -133846,7 +134697,12 @@
         "from": "2006-07-12",
         "to": "2026-07-01"
       },
-      "intended": 641
+      "intended": 641,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-152-al-4--r2",
@@ -133896,7 +134752,12 @@
         "from": "2006-07-12",
         "to": "2026-07-01"
       },
-      "intended": 642
+      "intended": 642,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-152-al-4--r3",
@@ -133946,7 +134807,12 @@
         "from": "2006-07-12",
         "to": "2026-07-01"
       },
-      "intended": 643
+      "intended": 643,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-153-al-4--r1",
@@ -133995,7 +134861,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 648
+      "intended": 648,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078336_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154-al-2--r1",
@@ -134044,7 +134915,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 643
+      "intended": 643,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-157-al-1--r1",
@@ -134079,6 +134955,9 @@
       "end": 394,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -134129,7 +135008,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 625
+      "intended": 625,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-158-al-1--r2",
@@ -134173,7 +135057,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 635
+      "intended": 635,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077312_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-158-al-1--r3",
@@ -134223,7 +135112,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 625
+      "intended": 625,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-158-al-1--r4",
@@ -134267,7 +135161,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 635
+      "intended": 635,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077312_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-158-al-1--r5",
@@ -134316,7 +135215,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 625
+      "intended": 625,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-158-al-1--r6",
@@ -134365,7 +135269,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1725
+      "intended": 1725,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-158-al-1--r7",
@@ -134408,7 +135317,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 635
+      "intended": 635,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077312_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-158-al-2--r1",
@@ -134457,7 +135371,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 667
+      "intended": 667,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000080896_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-158-al-3--r1",
@@ -134506,7 +135425,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 667
+      "intended": 667,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000080896_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-160-al-2--r1",
@@ -134556,7 +135480,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 675
+      "intended": 675,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000081408_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-160-al-2--r2",
@@ -134606,7 +135535,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000081408_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-161-al-2--r1",
@@ -134655,7 +135589,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 684
+      "intended": 684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000082432_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-161-al-3--r1",
@@ -134704,7 +135643,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 684
+      "intended": 684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000082432_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-162-al-2--r1",
@@ -134753,7 +135697,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 688
+      "intended": 688,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000082944_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-162-al-3--r1",
@@ -134802,7 +135751,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 688
+      "intended": 688,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000082944_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-163-al-2--r1",
@@ -134851,7 +135805,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1684
+      "intended": 1684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-163-al-2--r2",
@@ -134906,7 +135865,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 627
+      "intended": 627,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-163-al-2--r3",
@@ -134961,7 +135925,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 628
+      "intended": 628,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-163-al-2--r4",
@@ -135016,7 +135985,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 629
+      "intended": 629,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076800_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-166-al-2--r1",
@@ -135065,7 +136039,12 @@
       "live": {
         "from": "2011-05-24"
       },
-      "intended": 279
+      "intended": 279,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000030720_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-166-al-3--r1",
@@ -135114,7 +136093,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 699
+      "intended": 699,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000084992_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-168-al-1--r1",
@@ -135157,7 +136141,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 608
+      "intended": 608,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074752_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-168-al-3--r1",
@@ -135206,7 +136195,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 619
+      "intended": 619,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076288_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-168-al-3--r2",
@@ -135255,7 +136249,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 620
+      "intended": 620,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076288_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-168-al-3--r3",
@@ -135304,7 +136303,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 621
+      "intended": 621,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000076288_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-171-al-2--r1",
@@ -135339,6 +136343,9 @@
       "end": 108,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -135388,7 +136395,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 726
+      "intended": 726,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-174--r1",
@@ -135425,7 +136437,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1181
+      "intended": 1181,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000157184_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-180-al-2--r1",
@@ -135474,7 +136491,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 699
+      "intended": 699,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000084992_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-180-al-2--r2",
@@ -135523,7 +136545,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 700
+      "intended": 700,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000084992_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-181-al-3--r1",
@@ -135572,7 +136599,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 754
+      "intended": 754,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-181-al-3--r2",
@@ -135621,7 +136653,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 755
+      "intended": 755,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-182-al-2--r1",
@@ -135670,6 +136707,11 @@
       "live": {
         "from": "2006-07-12",
         "to": "2008-03-01"
+      },
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v3000033280_1_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -135708,7 +136750,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 653
+      "intended": 653,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000079360_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-188--r1",
@@ -135751,7 +136798,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 754
+      "intended": 754,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-188--r2",
@@ -135794,7 +136846,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 755
+      "intended": 755,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-189-al-4--r1",
@@ -135843,6 +136900,11 @@
       "live": {
         "from": "2006-07-12",
         "to": "2008-03-01"
+      },
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v3000033280_1_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -135892,7 +136954,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 781
+      "intended": 781,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000097280_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-196--r1",
@@ -135936,7 +137003,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 643
+      "intended": 643,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-196--r2",
@@ -135974,7 +137046,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 725
+      "intended": 725,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-196--r3",
@@ -136012,7 +137089,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 741
+      "intended": 741,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000091136_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-196--r4",
@@ -136055,7 +137137,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 643
+      "intended": 643,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-196--r5",
@@ -136092,7 +137179,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 725
+      "intended": 725,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-196--r6",
@@ -136129,7 +137221,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 741
+      "intended": 741,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000091136_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-196--r7",
@@ -136172,7 +137269,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 591
+      "intended": 591,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000072704_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-198-al-2--r1",
@@ -136221,7 +137323,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 798
+      "intended": 798,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000101376_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-203-al-2--r1",
@@ -136270,7 +137377,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 808
+      "intended": 808,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000103936_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-204-al-1--r1",
@@ -136319,7 +137431,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1776
+      "intended": 1776,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000098816_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-211-al-3--r1",
@@ -136368,7 +137485,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 831
+      "intended": 831,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000107520_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-212-al-1-t-2--r1",
@@ -136423,7 +137545,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1684
+      "intended": 1684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-212-al-2--r1",
@@ -136458,6 +137585,9 @@
       "end": 93,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -136507,7 +137637,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 1647
+      "intended": 1647,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-215-t-3--r1",
@@ -136550,7 +137685,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 833
+      "intended": 833,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108032_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-216--r1",
@@ -136588,7 +137728,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-216--r2",
@@ -136626,7 +137771,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-216--r3",
@@ -136664,7 +137814,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 666
+      "intended": 666,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000080896_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-221-al-4--r1",
@@ -136699,6 +137854,9 @@
       "end": 208,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -136754,7 +137912,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1733
+      "intended": 1733,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-231--r1",
@@ -136792,7 +137955,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-231--r2",
@@ -136830,7 +137998,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-231--r3",
@@ -136868,7 +138041,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 860
+      "intended": 860,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000110592_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-231--r4",
@@ -136906,7 +138084,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-231--r5",
@@ -136944,7 +138127,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-231--r6",
@@ -136982,7 +138170,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1635
+      "intended": 1635,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 9,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-231--r7",
@@ -137019,7 +138212,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-231--r8",
@@ -137056,7 +138254,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-231--r9",
@@ -137093,7 +138296,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1632
+      "intended": 1632,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-236--r1",
@@ -137131,7 +138339,12 @@
         "from": "2019-01-01",
         "to": "2019-12-03"
       },
-      "intended": 1645
+      "intended": 1645,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-236--r2",
@@ -137174,7 +138387,12 @@
       "live": {
         "from": "2019-12-03"
       },
-      "intended": 1646
+      "intended": 1646,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-236--r3",
@@ -137217,7 +138435,12 @@
       "live": {
         "from": "2019-12-03"
       },
-      "intended": 1655
+      "intended": 1655,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-236--r4",
@@ -137260,7 +138483,12 @@
       "live": {
         "from": "2019-12-03"
       },
-      "intended": 1656
+      "intended": 1656,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-236--r5",
@@ -137303,7 +138531,12 @@
       "live": {
         "from": "2019-12-03"
       },
-      "intended": 1657
+      "intended": 1657,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-2--r1",
@@ -137353,7 +138586,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 928
+      "intended": 928,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-240-al-2--r2",
@@ -137402,7 +138640,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 931
+      "intended": 931,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122880_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-241--r1",
@@ -137446,7 +138689,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 838
+      "intended": 838,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-241--r2",
@@ -137484,7 +138732,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-241--r3",
@@ -137521,7 +138774,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-241--r4",
@@ -137558,7 +138816,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-242-al-1--r1",
@@ -137602,7 +138865,12 @@
         "from": "2006-07-12",
         "to": "2019-01-01"
       },
-      "intended": 933
+      "intended": 933,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000123392_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-242-al-1--r2",
@@ -137646,7 +138914,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 933
+      "intended": 933,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000123392_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-242-al-1--r3",
@@ -137690,7 +138963,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1635
+      "intended": 1635,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 10,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-242-al-1--r4",
@@ -137733,7 +139011,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 933
+      "intended": 933,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000123392_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-242-al-1--r5",
@@ -137776,7 +139059,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1632
+      "intended": 1632,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-242-al-2--r1",
@@ -137825,7 +139113,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 935
+      "intended": 935,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000123904_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-242-al-2--r2",
@@ -137874,7 +139167,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 917
+      "intended": 917,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000121344_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-242-al-2--r3",
@@ -137917,7 +139215,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 923
+      "intended": 923,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-244-al-2--r1",
@@ -137966,7 +139269,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 927
+      "intended": 927,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-246-al-2--r1",
@@ -138015,7 +139323,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 754
+      "intended": 754,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-247--r1",
@@ -138052,7 +139365,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 930
+      "intended": 930,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122880_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-247--r2",
@@ -138089,7 +139407,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 933
+      "intended": 933,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000123392_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-247--r3",
@@ -138126,7 +139449,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 934
+      "intended": 934,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000123904_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-247--r4",
@@ -138163,7 +139491,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 937
+      "intended": 937,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000124416_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-251-al-1--r1",
@@ -138212,7 +139545,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1684
+      "intended": 1684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-253-al-2--r1",
@@ -138261,7 +139599,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 970
+      "intended": 970,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000129536_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-255--r1",
@@ -138304,7 +139647,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 530
+      "intended": 530,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000065536_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-255--r2",
@@ -138341,7 +139689,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 807
+      "intended": 807,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000103936_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-259-al-2--r1",
@@ -138391,7 +139744,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 986
+      "intended": 986,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000132608_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-260-al-2--r1",
@@ -138441,7 +139799,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 989
+      "intended": 989,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000133120_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-262-t-2--r1",
@@ -138491,7 +139854,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 986
+      "intended": 986,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000132608_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-262-t-3--r1",
@@ -138541,7 +139909,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 989
+      "intended": 989,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000133120_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-263-al-3--r1",
@@ -138591,7 +139964,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 999
+      "intended": 999,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000134656_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-263-al-3--r2",
@@ -138641,7 +140019,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 1000
+      "intended": 1000,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000134656_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-264-al-3--r1",
@@ -138691,7 +140074,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 1010
+      "intended": 1010,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000135168_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-264-al-3--r2",
@@ -138735,7 +140123,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 991
+      "intended": 991,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000133632_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-264-al-4--r1",
@@ -138785,7 +140178,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 1010
+      "intended": 1010,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000135168_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-266-al-2--r1",
@@ -138835,7 +140233,12 @@
         "from": "2006-07-12",
         "to": "2007-08-11"
       },
-      "intended": 989
+      "intended": 989,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000133120_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-267--r1",
@@ -138864,6 +140267,9 @@
       "end": 129,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -138893,6 +140299,9 @@
       "end": 37,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -138936,7 +140345,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1029
+      "intended": 1029,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000137216_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-269-al-1--r2",
@@ -138971,6 +140385,9 @@
       "end": 133,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -139014,7 +140431,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1029
+      "intended": 1029,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000137216_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-269-al-2--r2",
@@ -139049,6 +140471,9 @@
       "end": 349,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -139078,6 +140503,9 @@
       "end": 42,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -139107,6 +140535,9 @@
       "end": 134,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -139136,6 +140567,9 @@
       "end": 182,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -139191,7 +140625,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1039
+      "intended": 1039,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000138752_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-271-al-2--r2",
@@ -139240,7 +140679,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 647
+      "intended": 647,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078336_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-271-al-2--r3",
@@ -139289,7 +140733,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 648
+      "intended": 648,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078336_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-271-al-3--r1",
@@ -139338,7 +140787,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1038
+      "intended": 1038,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000138752_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-271-al-4--r1",
@@ -139387,7 +140841,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1050
+      "intended": 1050,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000139264_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-271-al-5--r1",
@@ -139436,7 +140895,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1043
+      "intended": 1043,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000138752_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-273--r1",
@@ -139473,7 +140937,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 1173
+      "intended": 1173,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000156160_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-275-al-1--r1",
@@ -139515,6 +140984,9 @@
       "end": 566,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -139564,7 +141036,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 647
+      "intended": 647,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078336_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-275-al-3--r2",
@@ -139613,7 +141090,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 648
+      "intended": 648,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078336_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-276-al-2--r1",
@@ -139656,7 +141138,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 666
+      "intended": 666,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000080896_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-277-al-2-t-6--r1",
@@ -139711,7 +141198,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1042
+      "intended": 1042,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000138752_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-281-al-2--r1",
@@ -139760,7 +141252,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1084
+      "intended": 1084,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000143360_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-1-t-1--r1",
@@ -139809,7 +141306,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1052
+      "intended": 1052,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000140288_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-1-t-4--r1",
@@ -139858,7 +141360,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1150
+      "intended": 1150,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000152576_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-1-t-9--r1",
@@ -139907,7 +141414,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1064
+      "intended": 1064,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000141824_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-1-t-9--r2",
@@ -139956,7 +141468,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1109
+      "intended": 1109,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000145920_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-1-t-10--r1",
@@ -140011,7 +141528,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1083
+      "intended": 1083,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000143360_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-1-t-11--r1",
@@ -140066,7 +141588,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1084
+      "intended": 1084,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000143360_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-282-al-4--r1",
@@ -140109,7 +141636,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1134
+      "intended": 1134,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000149504_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-284-al-2--r1",
@@ -140158,7 +141690,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1107
+      "intended": 1107,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000145408_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-287-al-2--r1",
@@ -140207,7 +141744,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1115
+      "intended": 1115,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000146944_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-287-al-3--r1",
@@ -140256,7 +141798,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1115
+      "intended": 1115,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000146944_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-287-al-3--r2",
@@ -140291,6 +141838,9 @@
       "end": 255,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140326,6 +141876,9 @@
       "end": 271,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140361,6 +141914,9 @@
       "end": 123,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140410,7 +141966,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1126
+      "intended": 1126,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000148480_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-290-al-3--r1",
@@ -140459,7 +142020,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1126
+      "intended": 1126,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000148480_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-290-al-3--r2",
@@ -140494,6 +142060,9 @@
       "end": 229,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140529,6 +142098,9 @@
       "end": 245,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140572,7 +142144,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1119
+      "intended": 1119,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000147456_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-291-al-2--r1",
@@ -140615,7 +142192,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1125
+      "intended": 1125,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000148480_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-293-al-3--r1",
@@ -140664,7 +142246,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1137
+      "intended": 1137,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000150016_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-298-al-3--r1",
@@ -140713,7 +142300,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1126
+      "intended": 1126,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000148480_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-300--r1",
@@ -140742,6 +142334,9 @@
       "end": 45,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140792,7 +142387,12 @@
         "from": "2006-07-12",
         "to": "2025-08-05"
       },
-      "intended": 1171
+      "intended": 1171,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155648_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-304-al-2--r2",
@@ -140841,7 +142441,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1770
+      "intended": 1770,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-305--r1",
@@ -140870,6 +142475,9 @@
       "end": 88,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -140913,7 +142521,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1170
+      "intended": 1170,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155648_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r1",
@@ -140957,7 +142570,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 1163
+      "intended": 1163,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000154624_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r2",
@@ -141001,7 +142619,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 1166
+      "intended": 1166,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155136_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r3",
@@ -141045,7 +142668,12 @@
         "from": "2006-07-12",
         "to": "2011-05-24"
       },
-      "intended": 1173
+      "intended": 1173,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000156160_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r4",
@@ -141089,7 +142717,12 @@
         "from": "2011-05-24",
         "to": "2018-11-19"
       },
-      "intended": 1163
+      "intended": 1163,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000154624_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r5",
@@ -141133,7 +142766,12 @@
         "from": "2011-05-24",
         "to": "2018-11-19"
       },
-      "intended": 1166
+      "intended": 1166,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155136_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r6",
@@ -141177,7 +142815,12 @@
         "from": "2011-05-24",
         "to": "2018-11-19"
       },
-      "intended": 1173
+      "intended": 1173,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000156160_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r7",
@@ -141220,7 +142863,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1163
+      "intended": 1163,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000154624_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r8",
@@ -141263,7 +142911,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1166
+      "intended": 1166,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155136_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-1--r9",
@@ -141306,7 +142959,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1173
+      "intended": 1173,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000156160_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-2--r1",
@@ -141342,6 +143000,9 @@
       "live": {
         "from": "2006-07-12",
         "to": "2018-11-19"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -141396,6 +143057,9 @@
       "end": 185,
       "live": {
         "from": "2018-11-19"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -141439,7 +143103,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1163
+      "intended": 1163,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000154624_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-3--r2",
@@ -141482,7 +143151,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1166
+      "intended": 1166,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155136_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-3--r3",
@@ -141525,7 +143199,12 @@
       "live": {
         "from": "2018-11-19"
       },
-      "intended": 1173
+      "intended": 1173,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000156160_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-307-al-3--r4",
@@ -141579,6 +143258,9 @@
       "end": 276,
       "live": {
         "from": "2018-11-19"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -141609,6 +143291,9 @@
       "end": 25,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -141639,6 +143324,9 @@
       "end": 11,
       "live": {
         "from": "2006-07-12"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -141690,7 +143378,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1196
+      "intended": 1196,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203601536_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-3-al-4--r1",
@@ -141741,7 +143434,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1198
+      "intended": 1198,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203601536_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-5--r1",
@@ -141785,7 +143483,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 989
+      "intended": 989,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000133120_1_0",
+        "index": 3,
+        "verdict": "defect:repealed"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r1",
@@ -141836,7 +143539,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1191
+      "intended": 1191,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203601024_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r2",
@@ -141887,7 +143595,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1192
+      "intended": 1192,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203601024_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r3",
@@ -141938,7 +143651,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1210
+      "intended": 1210,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203604608_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r4",
@@ -141989,7 +143707,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1211
+      "intended": 1211,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203604608_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r5",
@@ -142040,7 +143763,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1217
+      "intended": 1217,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203605632_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r6",
@@ -142091,7 +143819,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1218
+      "intended": 1218,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203605632_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r7",
@@ -142136,7 +143869,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1226
+      "intended": 1226,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203607680_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r8",
@@ -142187,7 +143925,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1280
+      "intended": 1280,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203622528_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r9",
@@ -142238,7 +143981,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1281
+      "intended": 1281,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203622528_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r10",
@@ -142289,7 +144037,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1297
+      "intended": 1297,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203626112_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r11",
@@ -142340,7 +144093,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1301
+      "intended": 1301,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203627136_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r12",
@@ -142391,7 +144149,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1319
+      "intended": 1319,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203631232_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r13",
@@ -142442,7 +144205,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1330
+      "intended": 1330,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203633792_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r14",
@@ -142493,7 +144261,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1342
+      "intended": 1342,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203638912_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r15",
@@ -142544,7 +144317,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1343
+      "intended": 1343,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203638912_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r16",
@@ -142595,7 +144373,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1344
+      "intended": 1344,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203638912_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r17",
@@ -142640,7 +144423,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1347
+      "intended": 1347,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203639936_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r18",
@@ -142685,7 +144473,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1348
+      "intended": 1348,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203640448_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r19",
@@ -142736,7 +144529,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1355
+      "intended": 1355,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203642496_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r20",
@@ -142787,7 +144585,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1358
+      "intended": 1358,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203643008_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r21",
@@ -142838,7 +144641,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1359
+      "intended": 1359,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203643008_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r22",
@@ -142889,7 +144697,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1368
+      "intended": 1368,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203645568_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r23",
@@ -142940,7 +144753,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1369
+      "intended": 1369,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203645568_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r24",
@@ -142991,7 +144809,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1370
+      "intended": 1370,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203645568_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r25",
@@ -143042,7 +144865,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1371
+      "intended": 1371,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203645568_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r26",
@@ -143093,7 +144921,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1402
+      "intended": 1402,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203651712_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r27",
@@ -143144,7 +144977,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1405
+      "intended": 1405,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203652224_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r28",
@@ -143189,7 +145027,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1411
+      "intended": 1411,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203654784_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r29",
@@ -143240,7 +145083,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1426
+      "intended": 1426,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203659904_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r30",
@@ -143291,7 +145139,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1427
+      "intended": 1427,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203659904_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r31",
@@ -143336,7 +145189,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1508
+      "intended": 1508,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203664000_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r32",
@@ -143387,7 +145245,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1518
+      "intended": 1518,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203665536_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r33",
@@ -143438,7 +145301,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1519
+      "intended": 1519,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203665536_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r34",
@@ -143489,7 +145357,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1537
+      "intended": 1537,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203667584_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r35",
@@ -143540,7 +145413,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1546
+      "intended": 1546,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203669632_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r36",
@@ -143585,7 +145463,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1261
+      "intended": 1261,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203617408_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r37",
@@ -143636,7 +145519,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1264
+      "intended": 1264,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203617920_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r38",
@@ -143687,7 +145575,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1277
+      "intended": 1277,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203622016_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r39",
@@ -143738,7 +145631,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1322
+      "intended": 1322,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203631744_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r40",
@@ -143789,7 +145687,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1329
+      "intended": 1329,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203633792_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r41",
@@ -143840,7 +145743,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1331
+      "intended": 1331,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203633792_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r42",
@@ -143891,7 +145799,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1388
+      "intended": 1388,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203649664_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-1--r43",
@@ -143942,7 +145855,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1509
+      "intended": 1509,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203664000_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-2--r1",
@@ -143987,7 +145905,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1431
+      "intended": 1431,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203661440_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-pzr-par-142-t-3--r1",
@@ -144032,7 +145955,12 @@
       "live": {
         "from": "2006-07-12"
       },
-      "intended": 1195
+      "intended": 1195,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1203601536_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-166-al-4--r1",
@@ -144081,7 +146009,12 @@
       "live": {
         "from": "2011-05-24"
       },
-      "intended": 699
+      "intended": 699,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000084992_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-4--r1",
@@ -144130,7 +146063,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 553
+      "intended": 553,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-4--r2",
@@ -144179,7 +146117,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 554
+      "intended": 554,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-4--r3",
@@ -144228,7 +146171,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 555
+      "intended": 555,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-5--r1",
@@ -144277,7 +146225,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 553
+      "intended": 553,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-5--r2",
@@ -144326,7 +146279,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 554
+      "intended": 554,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-5--r3",
@@ -144375,7 +146333,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 555
+      "intended": 555,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-133-al-5--r4",
@@ -144424,7 +146387,12 @@
       "live": {
         "from": "2014-01-04"
       },
-      "intended": 1572
+      "intended": 1572,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000068096_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-31-al-6--r1",
@@ -144472,6 +146440,9 @@
       "end": 360,
       "live": {
         "from": "2014-03-25"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -144516,7 +146487,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 92
+      "intended": 92,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000010752_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r2",
@@ -144560,7 +146536,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 111
+      "intended": 111,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000013312_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r3",
@@ -144604,7 +146585,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 150
+      "intended": 150,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000016384_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r4",
@@ -144648,7 +146634,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 160
+      "intended": 160,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000017920_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r5",
@@ -144692,7 +146683,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 261
+      "intended": 261,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029696_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r6",
@@ -144736,7 +146732,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 266
+      "intended": 266,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000030208_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r7",
@@ -144780,7 +146781,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 286
+      "intended": 286,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000031232_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r8",
@@ -144824,7 +146830,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 294
+      "intended": 294,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000032256_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-1--r9",
@@ -144868,7 +146879,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 295
+      "intended": 295,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000032768_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r1",
@@ -144917,7 +146933,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 253
+      "intended": 253,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r2",
@@ -144966,7 +146987,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 256
+      "intended": 256,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r3",
@@ -145015,7 +147041,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 257
+      "intended": 257,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r4",
@@ -145064,7 +147095,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 258
+      "intended": 258,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r5",
@@ -145113,7 +147149,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 259
+      "intended": 259,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r6",
@@ -145162,7 +147203,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 260
+      "intended": 260,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-2--r7",
@@ -145211,7 +147257,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 1579
+      "intended": 1579,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-4--r1",
@@ -145254,7 +147305,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 227
+      "intended": 227,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000027136_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19b-al-5--r1",
@@ -145297,7 +147353,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 252
+      "intended": 252,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000029184_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19g-al-2--r1",
@@ -145340,7 +147401,12 @@
       "live": {
         "from": "2016-09-24"
       },
-      "intended": 278
+      "intended": 278,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000030720_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19e--r1",
@@ -145377,7 +147443,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 608
+      "intended": 608,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074752_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-19e--r2",
@@ -145406,6 +147477,9 @@
       "end": 167,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -145450,7 +147524,12 @@
         "from": "2016-09-24",
         "to": "2019-01-01"
       },
-      "intended": 608
+      "intended": 608,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074752_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-128-al-1-t-9--r1",
@@ -145491,6 +147570,9 @@
       "end": 67,
       "live": {
         "from": "2016-09-24"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -145520,6 +147602,9 @@
       "end": 462,
       "live": {
         "from": "2017-11-05"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -145555,6 +147640,9 @@
       "end": 168,
       "live": {
         "from": "2018-11-19"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -145598,7 +147686,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 286
+      "intended": 286,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000031232_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-168-al-5--r1",
@@ -145648,7 +147741,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1622
+      "intended": 1622,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000086016_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-168-al-5--r2",
@@ -145698,7 +147796,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 612
+      "intended": 612,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074752_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-168-al-5--r3",
@@ -145748,7 +147851,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 613
+      "intended": 613,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000074752_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-202-t-1--r1",
@@ -145797,7 +147905,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 446
+      "intended": 446,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000052736_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-1--r1",
@@ -145840,7 +147953,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-1--r2",
@@ -145883,7 +148001,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-2--r1",
@@ -145933,7 +148056,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1633
+      "intended": 1633,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213a-al-2--r2",
@@ -145976,7 +148104,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 854
+      "intended": 854,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000110080_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213b-al-1--r1",
@@ -146020,7 +148153,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 837
+      "intended": 837,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000108544_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-1--r2",
@@ -146064,7 +148202,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 846
+      "intended": 846,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109056_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-2--r1",
@@ -146114,7 +148257,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1636
+      "intended": 1636,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-3--r1",
@@ -146164,7 +148312,12 @@
         "from": "2019-01-01",
         "to": "2019-12-03"
       },
-      "intended": 1637
+      "intended": 1637,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-3--r2",
@@ -146214,7 +148367,12 @@
         "from": "2019-12-03",
         "to": "2021-02-23"
       },
-      "intended": 1637
+      "intended": 1637,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-4--r1",
@@ -146264,7 +148422,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1637
+      "intended": 1637,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-4--r2",
@@ -146314,7 +148477,12 @@
         "from": "2019-01-01",
         "to": "2021-02-23"
       },
-      "intended": 1638
+      "intended": 1638,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-217-al-3--r1",
@@ -146350,6 +148518,9 @@
       "live": {
         "from": "2019-01-01",
         "to": "2019-05-07"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -146393,7 +148564,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 62
+      "intended": 62,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000008192_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-217-al-6--r1",
@@ -146428,6 +148604,9 @@
       "end": 114,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -146478,7 +148657,12 @@
         "from": "2019-12-03",
         "to": "2021-02-23"
       },
-      "intended": 1637
+      "intended": 1637,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-227a-al-2--r2",
@@ -146526,6 +148710,9 @@
       "end": 202,
       "live": {
         "from": "2022-12-27"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -146575,7 +148762,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 1646
+      "intended": 1646,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-227a-al-5--r2",
@@ -146624,7 +148816,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 1647
+      "intended": 1647,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-227a-al-5--r3",
@@ -146673,7 +148870,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 1655
+      "intended": 1655,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-227a-al-5--r4",
@@ -146722,7 +148924,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 1656
+      "intended": 1656,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000116232_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-227a-al-5--r5",
@@ -146757,6 +148964,9 @@
       "end": 116,
       "live": {
         "from": "2019-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -146812,7 +149022,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 924
+      "intended": 924,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-1-t-2--r1",
@@ -146867,7 +149082,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 925
+      "intended": 925,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-1-t-3--r1",
@@ -146922,7 +149142,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 926
+      "intended": 926,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-1-t-4--r1",
@@ -146977,7 +149202,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 927
+      "intended": 927,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-1-t-5--r1",
@@ -147032,7 +149262,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 929
+      "intended": 929,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-3--r1",
@@ -147081,7 +149316,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 928
+      "intended": 928,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000122368_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-240-al-3--r2",
@@ -147130,7 +149370,12 @@
       "live": {
         "from": "2019-01-01"
       },
-      "intended": 948
+      "intended": 948,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000125952_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-1--r1",
@@ -147165,6 +149410,9 @@
       "end": 367,
       "live": {
         "from": "2019-10-10"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -147200,6 +149448,9 @@
       "end": 468,
       "live": {
         "from": "2019-10-10"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -147236,6 +149487,9 @@
       "live": {
         "from": "2019-10-10",
         "to": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -147271,6 +149525,9 @@
       "end": 532,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -147332,7 +149589,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1680
+      "intended": 1680,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-5--r1",
@@ -147368,6 +149630,9 @@
       "live": {
         "from": "2019-10-10",
         "to": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -147417,7 +149682,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1676
+      "intended": 1676,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-8--r2",
@@ -147466,7 +149736,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1677
+      "intended": 1677,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-8--r3",
@@ -147515,7 +149790,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1678
+      "intended": 1678,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-8--r4",
@@ -147564,7 +149844,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1679
+      "intended": 1679,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-8--r5",
@@ -147613,7 +149898,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1684
+      "intended": 1684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-8--r6",
@@ -147662,7 +149952,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1685
+      "intended": 1685,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-36-al-7--r1",
@@ -147711,7 +150006,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 162
+      "intended": 162,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000018432_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-36-al-7--r2",
@@ -147754,7 +150054,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1675
+      "intended": 1675,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-36-al-8--r1",
@@ -147797,7 +150102,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1675
+      "intended": 1675,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-36-al-8--r2",
@@ -147846,7 +150156,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 163
+      "intended": 163,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000018432_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-138-al-3--r1",
@@ -147881,6 +150196,9 @@
       "end": 45,
       "live": {
         "from": "2019-10-10"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -147924,7 +150242,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 572
+      "intended": 572,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000070144_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-273a-al-1--r1",
@@ -147967,7 +150290,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 1675
+      "intended": 1675,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 28,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-273a-al-2--r1",
@@ -148016,7 +150344,12 @@
       "live": {
         "from": "2019-10-10"
       },
-      "intended": 287
+      "intended": 287,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000031232_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-204-al-5--r1",
@@ -148051,6 +150384,9 @@
       "end": 146,
       "live": {
         "from": "2019-12-03"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -148100,7 +150436,12 @@
       "live": {
         "from": "2019-12-03"
       },
-      "intended": 1701
+      "intended": 1701,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000104960_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213b-al-5--r1",
@@ -148150,7 +150491,12 @@
         "from": "2019-12-03",
         "to": "2021-02-23"
       },
-      "intended": 1637
+      "intended": 1637,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-5--r2",
@@ -148200,7 +150546,12 @@
         "from": "2019-12-03",
         "to": "2021-02-23"
       },
-      "intended": 1638
+      "intended": 1638,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-213b-al-5--r3",
@@ -148250,7 +150601,12 @@
         "from": "2019-12-03",
         "to": "2021-02-23"
       },
-      "intended": 1639
+      "intended": 1639,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109072_1_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-181-al-5--r1",
@@ -148299,7 +150655,12 @@
       "live": {
         "from": "2020-05-14"
       },
-      "intended": 754
+      "intended": 754,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-181-al-5--r2",
@@ -148348,7 +150709,12 @@
       "live": {
         "from": "2020-05-14"
       },
-      "intended": 1625
+      "intended": 1625,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000092672_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-46-al-4--r1",
@@ -148397,7 +150763,12 @@
       "live": {
         "from": "2020-11-21"
       },
-      "intended": 192
+      "intended": 192,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-46-al-5--r1",
@@ -148446,7 +150817,12 @@
       "live": {
         "from": "2020-11-21"
       },
-      "intended": 193
+      "intended": 193,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-96-al-2--r1",
@@ -148495,7 +150871,12 @@
       "live": {
         "from": "2020-11-21"
       },
-      "intended": 1706
+      "intended": 1706,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-96-al-2--r2",
@@ -148544,7 +150925,12 @@
       "live": {
         "from": "2020-11-21"
       },
-      "intended": 1707
+      "intended": 1707,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-96-al-2--r3",
@@ -148593,7 +150979,12 @@
       "live": {
         "from": "2020-11-21"
       },
-      "intended": 1708
+      "intended": 1708,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000023552_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-142b-al-2--r1",
@@ -148628,6 +151019,9 @@
       "end": 232,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -148671,7 +151065,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 697
+      "intended": 697,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000084992_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-3--r2",
@@ -148714,7 +151113,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 701
+      "intended": 701,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000085504_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-4--r1",
@@ -148763,7 +151167,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1634
+      "intended": 1634,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-5--r1",
@@ -148812,7 +151221,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1728
+      "intended": 1728,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-6-t-1--r1",
@@ -148867,7 +151281,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1633
+      "intended": 1633,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-6-t-2--r1",
@@ -148916,7 +151335,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 854
+      "intended": 854,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000110080_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-7--r1",
@@ -148965,7 +151389,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1633
+      "intended": 1633,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-7--r2",
@@ -149014,7 +151443,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1634
+      "intended": 1634,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-7--r3",
@@ -149069,7 +151503,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1732
+      "intended": 1732,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-8--r1",
@@ -149118,7 +151557,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1633
+      "intended": 1633,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-8--r2",
@@ -149167,7 +151611,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1634
+      "intended": 1634,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-8--r3",
@@ -149216,7 +151665,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1728
+      "intended": 1728,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-9--r1",
@@ -149271,7 +151725,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1732
+      "intended": 1732,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-213a-al-9--r2",
@@ -149320,7 +151779,12 @@
       "live": {
         "from": "2021-02-23"
       },
-      "intended": 1733
+      "intended": 1733,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000109064_1_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-11--r1",
@@ -149370,7 +151834,12 @@
         "from": "2024-03-31",
         "to": "2026-07-01"
       },
-      "intended": 93
+      "intended": 93,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000010752_1_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-18a-al-11--r2",
@@ -149419,7 +151888,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1684
+      "intended": 1684,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-11--r3",
@@ -149468,7 +151942,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1686
+      "intended": 1686,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-11--r4",
@@ -149517,7 +151996,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1687
+      "intended": 1687,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-11--r5",
@@ -149566,7 +152050,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1690
+      "intended": 1690,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-11--r6",
@@ -149615,7 +152104,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1691
+      "intended": 1691,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-18a-al-12--r1",
@@ -149665,7 +152159,12 @@
         "from": "2024-03-31",
         "to": "2026-07-01"
       },
-      "intended": 1750
+      "intended": 1750,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 16,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "apk-chl-18a-al-12--r2",
@@ -149714,7 +152213,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 93
+      "intended": 93,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000010752_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r1",
@@ -149769,7 +152273,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1757
+      "intended": 1757,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r2",
@@ -149824,7 +152333,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1758
+      "intended": 1758,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r3",
@@ -149879,7 +152393,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1759
+      "intended": 1759,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r4",
@@ -149934,7 +152453,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1760
+      "intended": 1760,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r5",
@@ -149989,7 +152513,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1761
+      "intended": 1761,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r6",
@@ -150044,7 +152573,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1762
+      "intended": 1762,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r7",
@@ -150099,7 +152633,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1763
+      "intended": 1763,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r8",
@@ -150154,7 +152693,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1764
+      "intended": 1764,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-2--r9",
@@ -150209,7 +152753,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1765
+      "intended": 1765,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r1",
@@ -150264,7 +152813,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1758
+      "intended": 1758,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r2",
@@ -150319,7 +152873,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1759
+      "intended": 1759,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r3",
@@ -150374,7 +152933,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1760
+      "intended": 1760,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r4",
@@ -150429,7 +152993,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1761
+      "intended": 1761,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r5",
@@ -150484,7 +153053,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1762
+      "intended": 1762,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r6",
@@ -150539,7 +153113,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1763
+      "intended": 1763,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-154a-al-3--r7",
@@ -150594,7 +153173,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1764
+      "intended": 1764,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000078856_1_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-173-al-5--r1",
@@ -150643,7 +153227,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 727
+      "intended": 727,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-173-al-5--r2",
@@ -150692,7 +153281,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 728
+      "intended": 728,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-173-al-5--r3",
@@ -150741,7 +153335,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 729
+      "intended": 729,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000088576_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-176a-al-2--r1",
@@ -150790,7 +153389,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1772
+      "intended": 1772,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000090120_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-304-al-3--r1",
@@ -150839,7 +153443,12 @@
       "live": {
         "from": "2025-08-05"
       },
-      "intended": 1171
+      "intended": 1171,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000155648_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-12-al-4--r1",
@@ -150874,6 +153483,9 @@
       "end": 32,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -150923,7 +153535,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1750
+      "intended": 1750,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000009224_1_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-26-al-3--r1",
@@ -150972,7 +153589,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 113
+      "intended": 113,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000013312_1_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-29a-al-5--r1",
@@ -151020,6 +153642,9 @@
       "end": 211,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -151068,6 +153693,9 @@
       "end": 211,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -151116,6 +153744,9 @@
       "end": 211,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -151164,6 +153795,9 @@
       "end": 236,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -151213,7 +153847,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1787
+      "intended": 1787,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000014856_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-29b-al-5--r1",
@@ -151262,7 +153901,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1796
+      "intended": 1796,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000014864_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-29v-al-3--r1",
@@ -151311,7 +153955,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1800
+      "intended": 1800,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000014872_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-142b-al-4-t-3--r1",
@@ -151365,6 +154014,9 @@
       "end": 91,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -151414,7 +154066,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1812
+      "intended": 1812,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000072728_1_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-142g--r1",
@@ -151443,6 +154100,9 @@
       "end": 154,
       "live": {
         "from": "2026-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -151492,7 +154152,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 641
+      "intended": 641,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-152-al-5--r2",
@@ -151541,7 +154206,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 642
+      "intended": 642,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-152-al-5--r3",
@@ -151590,7 +154260,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 643
+      "intended": 643,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "apk-chl-152-al-5--r4",
@@ -151639,7 +154314,12 @@
       "live": {
         "from": "2026-07-01"
       },
-      "intended": 1818
+      "intended": 1818,
+      "kernel": {
+        "theorem": "Corpus.ApkRefs0.v1000077824_1_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     }
   ],
   "findings": [
@@ -151739,7 +154419,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -151838,7 +154518,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

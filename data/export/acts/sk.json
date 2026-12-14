@@ -26,6 +26,20 @@
         "probable": 3,
         "signal": 0
       }
+    },
+    "kernel": {
+      "asOf": "2026-12-14",
+      "checked": 407,
+      "ok": 330,
+      "inactive": 74,
+      "defect": 3,
+      "outOfScope": 53,
+      "unchecked": 0,
+      "modules": [
+        "Corpus.SkRefs0"
+      ],
+      "lemma": "Murtvi.ok_of_map",
+      "leanVersion": "4.36.0"
     }
   },
   "timeline": [
@@ -55074,6 +55088,9 @@
       "end": 95,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -55109,6 +55126,9 @@
       "end": 70,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -55158,7 +55178,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 22
+      "intended": 22,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-9-al-1-t-2--r1",
@@ -55219,7 +55244,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 25
+      "intended": 25,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-9-al-1-t-2--r2",
@@ -55280,7 +55310,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-9-al-1-t-3--r1",
@@ -55341,7 +55376,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 25
+      "intended": 25,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-9-al-1-t-3--r2",
@@ -55402,7 +55442,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-10-al-1--r1",
@@ -55445,7 +55490,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 35
+      "intended": 35,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000004608_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-10-al-2--r1",
@@ -55494,7 +55544,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000004608_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-18-al-3--r1",
@@ -55537,7 +55592,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 65
+      "intended": 65,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000009728_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-18-al-4--r1",
@@ -55580,7 +55640,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 65
+      "intended": 65,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000009728_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-19-al-3--r1",
@@ -55629,7 +55694,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 67
+      "intended": 67,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000009728_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-19-al-3--r2",
@@ -55678,7 +55748,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 40
+      "intended": 40,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000004608_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-19-al-3--r3",
@@ -55727,7 +55802,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 97
+      "intended": 97,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000013824_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-19-al-3--r4",
@@ -55776,7 +55856,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 98
+      "intended": 98,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000013824_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-19-al-4--r1",
@@ -55825,7 +55910,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 66
+      "intended": 66,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000009728_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-22-al-1--r1",
@@ -55860,6 +55950,9 @@
       "end": 344,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -55910,7 +56003,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 81
+      "intended": 81,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000011264_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-23-al-2--r1",
@@ -55959,7 +56057,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 85
+      "intended": 85,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000011776_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-24-al-5--r1",
@@ -56008,7 +56111,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 91
+      "intended": 91,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000012288_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-27-al-4--r1",
@@ -56043,6 +56151,9 @@
       "end": 152,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -56092,7 +56203,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 97
+      "intended": 97,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000013824_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-30-al-2--r1",
@@ -56141,7 +56257,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 107
+      "intended": 107,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000015360_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-30-al-2--r2",
@@ -56190,7 +56311,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 83
+      "intended": 83,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000011264_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-31--r1",
@@ -56233,7 +56359,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 105
+      "intended": 105,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000014848_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-31--r2",
@@ -56270,7 +56401,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 106
+      "intended": 106,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000015360_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-31--r3",
@@ -56313,7 +56449,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 103
+      "intended": 103,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000014848_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-31--r4",
@@ -56356,7 +56497,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 104
+      "intended": 104,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000014848_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-34--r1",
@@ -56393,7 +56539,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 94
+      "intended": 94,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000013312_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-38-al-1-t-8--r1",
@@ -56434,6 +56585,9 @@
       "end": 89,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -56482,6 +56636,9 @@
       "end": 560,
       "live": {
         "from": "2010-12-21"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -56531,7 +56688,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 67
+      "intended": 67,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000009728_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-41-al-2--r1",
@@ -56580,7 +56742,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 147
+      "intended": 147,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000020480_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-42-al-2--r1",
@@ -56628,6 +56795,11 @@
       "end": 109,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v22000044544_11_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -56663,6 +56835,9 @@
       "end": 163,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -56712,7 +56887,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 17
+      "intended": 17,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003072_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-46-al-1-t-1--r2",
@@ -56761,7 +56941,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 22
+      "intended": 22,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-1--r1",
@@ -56811,7 +56996,12 @@
         "from": "2009-10-01",
         "to": "2025-01-01"
       },
-      "intended": 17
+      "intended": 17,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003072_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-1--r2",
@@ -56866,7 +57056,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 18
+      "intended": 18,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003072_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-2--r1",
@@ -56927,7 +57122,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 171
+      "intended": 171,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000023552_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-3--r1",
@@ -56988,7 +57188,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 24
+      "intended": 24,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-4--r1",
@@ -57049,7 +57254,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 25
+      "intended": 25,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-4--r2",
@@ -57110,7 +57320,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-1-t-4--r3",
@@ -57165,7 +57380,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 27
+      "intended": 27,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-3--r1",
@@ -57220,7 +57440,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 24
+      "intended": 24,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-4--r1",
@@ -57275,7 +57500,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 25
+      "intended": 25,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-5--r1",
@@ -57330,7 +57560,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 26
+      "intended": 26,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-47-al-6--r1",
@@ -57385,7 +57620,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 30
+      "intended": 30,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-48-al-2--r1",
@@ -57428,7 +57668,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 241
+      "intended": 241,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-49-al-5--r1",
@@ -57477,7 +57722,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 192
+      "intended": 192,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000025088_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-51-al-2--r1",
@@ -57526,7 +57776,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 196
+      "intended": 196,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000026112_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-54-al-1--r1",
@@ -57575,7 +57830,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 202
+      "intended": 202,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000026624_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-54-al-2--r1",
@@ -57624,7 +57884,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 206
+      "intended": 206,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000027648_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-56-al-4--r1",
@@ -57673,7 +57938,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 211
+      "intended": 211,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-56-al-4--r2",
@@ -57722,7 +57992,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 212
+      "intended": 212,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-56-al-6--r1",
@@ -57771,7 +58046,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 214
+      "intended": 214,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-57-al-1--r1",
@@ -57820,7 +58100,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 210
+      "intended": 210,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-57-al-1--r2",
@@ -57869,7 +58154,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 211
+      "intended": 211,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-57-al-1--r3",
@@ -57918,7 +58208,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 212
+      "intended": 212,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-57-al-1--r4",
@@ -57967,7 +58262,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 214
+      "intended": 214,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-57-al-1--r5",
@@ -58015,6 +58315,11 @@
       "end": 278,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v22000121344_11_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -58052,7 +58357,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 205
+      "intended": 205,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000027648_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-58--r2",
@@ -58089,7 +58399,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 208
+      "intended": 208,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028160_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-58--r3",
@@ -58126,7 +58441,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 209
+      "intended": 209,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000028672_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-58--r4",
@@ -58163,7 +58483,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 216
+      "intended": 216,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000029184_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-1--r1",
@@ -58213,7 +58538,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 193
+      "intended": 193,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000025088_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-59-al-1--r2",
@@ -58262,7 +58592,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 193
+      "intended": 193,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000025088_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-2--r1",
@@ -58312,7 +58647,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 221
+      "intended": 221,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 18,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-59-al-2--r2",
@@ -58361,7 +58701,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 221
+      "intended": 221,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-4--r1",
@@ -58411,7 +58756,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 20,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-59-al-6--r1",
@@ -58454,6 +58804,9 @@
       "live": {
         "from": "2009-10-01",
         "to": "2025-12-30"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -58503,7 +58856,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-6--r3",
@@ -58552,7 +58910,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 223
+      "intended": 223,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-6--r4",
@@ -58601,7 +58964,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 224
+      "intended": 224,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-8--r1",
@@ -58651,7 +59019,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 24,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-59-al-8--r2",
@@ -58701,7 +59074,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 227
+      "intended": 227,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 25,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-59-al-8--r3",
@@ -58743,6 +59121,9 @@
       "end": 96,
       "live": {
         "from": "2025-12-30"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -58793,7 +59174,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 14,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-59-al-10--r2",
@@ -58842,7 +59228,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-10--r3",
@@ -58891,7 +59282,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 232
+      "intended": 232,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-61-al-3--r1",
@@ -58940,7 +59336,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 242
+      "intended": 242,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-61-al-3--r2",
@@ -58989,7 +59390,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 243
+      "intended": 243,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-61-al-4--r1",
@@ -59038,7 +59444,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 242
+      "intended": 242,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-61-al-4--r2",
@@ -59087,7 +59498,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 243
+      "intended": 243,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-61-al-4--r3",
@@ -59136,7 +59552,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 244
+      "intended": 244,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-61-al-4--r4",
@@ -59185,7 +59606,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 237
+      "intended": 237,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030720_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-62-al-3--r1",
@@ -59234,7 +59660,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 243
+      "intended": 243,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-66-al-3--r1",
@@ -59283,7 +59714,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 257
+      "intended": 257,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000033280_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-68--r1",
@@ -59320,7 +59756,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 241
+      "intended": 241,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-70--r1",
@@ -59357,7 +59798,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 265
+      "intended": 265,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000034816_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-70--r2",
@@ -59394,7 +59840,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 266
+      "intended": 266,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000035328_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-70--r3",
@@ -59431,7 +59882,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-71--r1",
@@ -59468,7 +59924,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 241
+      "intended": 241,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000031232_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-77-al-2--r1",
@@ -59512,7 +59973,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 310
+      "intended": 310,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-77-al-2--r2",
@@ -59561,7 +60027,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-81-al-3--r1",
@@ -59610,7 +60081,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 300
+      "intended": 300,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041472_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-81-al-3--r2",
@@ -59659,7 +60135,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 301
+      "intended": 301,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041472_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-82-al-1--r1",
@@ -59708,7 +60189,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-82-al-1-t-1--r1",
@@ -59758,7 +60244,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 310
+      "intended": 310,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-82-al-1-t-2--r1",
@@ -59808,7 +60299,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-82-al-2--r1",
@@ -59857,7 +60353,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 304
+      "intended": 304,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-82-al-3--r1",
@@ -59901,7 +60402,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-82-al-3--r2",
@@ -59950,7 +60456,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-82-al-4--r1",
@@ -59999,7 +60510,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 308
+      "intended": 308,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-2--r1",
@@ -60048,7 +60564,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-3--r1",
@@ -60097,7 +60618,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-3--r2",
@@ -60140,7 +60666,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 362
+      "intended": 362,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048128_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-1--r1",
@@ -60189,7 +60720,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-2--r1",
@@ -60239,7 +60775,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-84-al-2--r2",
@@ -60288,6 +60829,9 @@
       "live": {
         "from": "2009-10-01",
         "to": "2010-12-21"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -60338,7 +60882,12 @@
         "from": "2010-12-21",
         "to": "2023-12-22"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-84-al-2--r4",
@@ -60387,6 +60936,9 @@
       "live": {
         "from": "2010-12-21",
         "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -60437,7 +60989,12 @@
         "from": "2020-07-01",
         "to": "2023-12-22"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-84-al-2--r6",
@@ -60486,7 +61043,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-2--r7",
@@ -60534,6 +61096,9 @@
       "end": 578,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -60583,7 +61148,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-4--r1",
@@ -60633,7 +61203,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 317
+      "intended": 317,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043008_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-84-al-4--r2",
@@ -60682,7 +61257,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-6--r1",
@@ -60718,6 +61298,9 @@
       "live": {
         "from": "2009-10-01",
         "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -60767,7 +61350,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-85--r1",
@@ -60811,7 +61399,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 313
+      "intended": 313,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 22,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-86-al-1--r1",
@@ -60860,7 +61453,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 786
+      "intended": 786,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-86-al-1--r2",
@@ -60909,7 +61507,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-86-al-2--r1",
@@ -60958,7 +61561,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 774
+      "intended": 774,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-86-al-3--r1",
@@ -61007,7 +61615,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-86-al-4--r1",
@@ -61043,6 +61656,9 @@
       "live": {
         "from": "2009-10-01",
         "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -61078,6 +61694,9 @@
       "end": 86,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -61127,7 +61746,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-86-al-5--r1",
@@ -61176,7 +61800,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044032_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-86-al-6--r1",
@@ -61226,7 +61855,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 313
+      "intended": 313,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 28,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-87-al-2--r1",
@@ -61275,7 +61909,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-87-al-3--r1",
@@ -61310,6 +61949,9 @@
       "end": 93,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -61359,7 +62001,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-88--r1",
@@ -61402,7 +62049,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 31,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-88--r2",
@@ -61445,7 +62097,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 786
+      "intended": 786,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-89-al-4--r1",
@@ -61500,7 +62157,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 339
+      "intended": 339,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-89-al-4--r2",
@@ -61555,7 +62217,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 340
+      "intended": 340,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-89-al-5--r1",
@@ -61604,7 +62271,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 337
+      "intended": 337,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-89-al-6--r1",
@@ -61653,7 +62325,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 337
+      "intended": 337,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-91-al-1--r1",
@@ -61696,7 +62373,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 336
+      "intended": 336,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-91-al-1--r2",
@@ -61739,7 +62421,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 347
+      "intended": 347,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000046080_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-91-al-3--r1",
@@ -61788,7 +62475,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 307
+      "intended": 307,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-92--r1",
@@ -61831,7 +62523,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-92--r2",
@@ -61874,7 +62571,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 459
+      "intended": 459,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000058368_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-93-al-3--r1",
@@ -61924,7 +62626,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 359
+      "intended": 359,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-93-al-3--r2",
@@ -61974,7 +62681,12 @@
         "from": "2010-12-21",
         "to": "2023-12-22"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 9,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-93-al-3--r3",
@@ -62023,7 +62735,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-93-al-3--r4",
@@ -62077,6 +62794,9 @@
       "end": 400,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -62131,6 +62851,9 @@
       "end": 400,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -62185,6 +62908,9 @@
       "end": 400,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -62233,6 +62959,9 @@
       "end": 508,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -62282,7 +63011,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 364
+      "intended": 364,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048128_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-94-al-6--r1",
@@ -62331,7 +63065,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 363
+      "intended": 363,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048128_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-1--r1",
@@ -62380,7 +63119,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 33,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-2--r1",
@@ -62430,7 +63174,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 371
+      "intended": 371,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-95-al-2--r2",
@@ -62474,7 +63223,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-95-al-3--r1",
@@ -62524,7 +63278,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 371
+      "intended": 371,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 6,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-95-al-3--r2",
@@ -62573,7 +63332,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 371
+      "intended": 371,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-3--r3",
@@ -62622,7 +63386,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 774
+      "intended": 774,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 34,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-4--r1",
@@ -62672,7 +63441,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 372
+      "intended": 372,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-95-al-6--r1",
@@ -62721,7 +63495,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-7--r1",
@@ -62771,7 +63550,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 10,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-95-al-7--r2",
@@ -62820,7 +63604,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-7--r3",
@@ -62869,7 +63658,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 35,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-96-al-2--r1",
@@ -62918,7 +63712,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 307
+      "intended": 307,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-96-al-2--r2",
@@ -62967,7 +63766,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 308
+      "intended": 308,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-97-al-1--r1",
@@ -63002,6 +63806,9 @@
       "end": 265,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -63052,7 +63859,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 383
+      "intended": 383,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000049664_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-98-al-1--r2",
@@ -63102,7 +63914,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 12,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-98-al-1--r3",
@@ -63151,7 +63968,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 383
+      "intended": 383,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000049664_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-98-al-1--r4",
@@ -63200,7 +64022,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 393
+      "intended": 393,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000051200_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r1",
@@ -63237,7 +64064,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 289
+      "intended": 289,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000039424_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r2",
@@ -63274,7 +64106,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 293
+      "intended": 293,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000039936_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r3",
@@ -63311,7 +64148,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 294
+      "intended": 294,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000040448_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r4",
@@ -63348,7 +64190,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 295
+      "intended": 295,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000040960_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r5",
@@ -63385,7 +64232,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041472_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r6",
@@ -63422,7 +64274,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 303
+      "intended": 303,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r7",
@@ -63459,7 +64316,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 310
+      "intended": 310,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 38,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r8",
@@ -63496,7 +64358,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 314
+      "intended": 314,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043008_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r9",
@@ -63533,7 +64400,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r10",
@@ -63570,7 +64442,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 322
+      "intended": 322,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044032_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r11",
@@ -63607,7 +64484,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 329
+      "intended": 329,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044544_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r12",
@@ -63644,7 +64526,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 334
+      "intended": 334,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045056_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r13",
@@ -63681,7 +64568,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 336
+      "intended": 336,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r14",
@@ -63718,7 +64610,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 347
+      "intended": 347,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000046080_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r15",
@@ -63755,7 +64652,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 353
+      "intended": 353,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000046592_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r16",
@@ -63792,7 +64694,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 357
+      "intended": 357,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047104_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r17",
@@ -63829,7 +64736,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 358
+      "intended": 358,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r18",
@@ -63866,7 +64778,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 362
+      "intended": 362,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048128_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r19",
@@ -63903,7 +64820,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 370
+      "intended": 370,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r20",
@@ -63940,7 +64862,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 378
+      "intended": 378,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000049152_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r21",
@@ -63977,7 +64904,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 382
+      "intended": 382,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000049664_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-99--r22",
@@ -64014,7 +64946,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 386
+      "intended": 386,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000050176_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-100-al-2-t-3--r1",
@@ -64070,7 +65007,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-100-al-2-t-3--r2",
@@ -64125,7 +65067,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-100-al-2-t-3--r3",
@@ -64180,7 +65127,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 736
+      "intended": 736,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-100-al-3--r1",
@@ -64223,7 +65175,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 336
+      "intended": 336,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-101-al-1--r1",
@@ -64278,7 +65235,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 28
+      "intended": 28,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-101-al-1--r2",
@@ -64333,7 +65295,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 29
+      "intended": 29,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003584_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-103-al-2--r1",
@@ -64383,7 +65350,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 405
+      "intended": 405,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000052736_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r1",
@@ -64438,7 +65410,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 290
+      "intended": 290,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000039424_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r2",
@@ -64487,7 +65464,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 293
+      "intended": 293,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000039936_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r3",
@@ -64536,7 +65518,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 294
+      "intended": 294,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000040448_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r4",
@@ -64591,7 +65578,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 296
+      "intended": 296,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000040960_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r5",
@@ -64646,7 +65638,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 297
+      "intended": 297,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000040960_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r6",
@@ -64695,7 +65692,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041472_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r7",
@@ -64756,7 +65758,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 305
+      "intended": 305,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 0,
+        "verdict": "defect:absent"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r8",
@@ -64817,7 +65824,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 338
+      "intended": 338,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r9",
@@ -64878,7 +65890,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 339
+      "intended": 339,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r10",
@@ -64939,7 +65956,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 341
+      "intended": 341,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r11",
@@ -64994,7 +66016,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 342
+      "intended": 342,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-1-t-1--r12",
@@ -65049,7 +66076,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 343
+      "intended": 343,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-2--r1",
@@ -65104,7 +66136,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 338
+      "intended": 338,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-2--r2",
@@ -65159,7 +66196,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 339
+      "intended": 339,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-2--r3",
@@ -65214,7 +66256,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 341
+      "intended": 341,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-2--r4",
@@ -65263,7 +66310,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 343
+      "intended": 343,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-2--r5",
@@ -65312,7 +66364,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 342
+      "intended": 342,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045568_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-3--r1",
@@ -65367,7 +66424,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 305
+      "intended": 305,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 1,
+        "verdict": "defect:absent"
+      }
     },
     {
       "id": "sk-chl-106-al-5--r1",
@@ -65423,7 +66485,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 413
+      "intended": 413,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-106-al-5--r2",
@@ -65478,7 +66545,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 413
+      "intended": 413,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-5--r3",
@@ -65521,7 +66593,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 407
+      "intended": 407,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000053248_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-6--r1",
@@ -65571,7 +66648,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 415
+      "intended": 415,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-106-al-6--r2",
@@ -65621,7 +66703,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 416
+      "intended": 416,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-106-al-6--r3",
@@ -65670,7 +66757,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 415
+      "intended": 415,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-6--r4",
@@ -65719,7 +66811,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 416
+      "intended": 416,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-6--r5",
@@ -65774,7 +66871,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 412
+      "intended": 412,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-6--r6",
@@ -65829,7 +66931,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 413
+      "intended": 413,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r1",
@@ -65879,7 +66986,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 415
+      "intended": 415,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r2",
@@ -65929,7 +67041,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 416
+      "intended": 416,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 9,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r3",
@@ -65978,7 +67095,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 411
+      "intended": 411,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r4",
@@ -66027,7 +67149,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 415
+      "intended": 415,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r5",
@@ -66076,7 +67203,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 416
+      "intended": 416,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r6",
@@ -66131,7 +67263,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 412
+      "intended": 412,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-106-al-7--r7",
@@ -66186,7 +67323,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 413
+      "intended": 413,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-108--r1",
@@ -66229,7 +67371,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 411
+      "intended": 411,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-110-al-1--r1",
@@ -66284,7 +67431,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 445
+      "intended": 445,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-110-al-1--r2",
@@ -66333,7 +67485,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 307
+      "intended": 307,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-111-al-1--r1",
@@ -66388,7 +67545,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 446
+      "intended": 446,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-111-al-1--r2",
@@ -66437,7 +67599,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 307
+      "intended": 307,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-111-al-2--r1",
@@ -66486,7 +67653,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 431
+      "intended": 431,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000056832_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-112-al-4--r1",
@@ -66535,7 +67707,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 429
+      "intended": 429,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000056320_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-112-al-6--r1",
@@ -66585,7 +67762,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 451
+      "intended": 451,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-112-al-6--r2",
@@ -66634,7 +67816,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 451
+      "intended": 451,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-2--r1",
@@ -66678,7 +67865,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 362
+      "intended": 362,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048128_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-2--r2",
@@ -66722,7 +67914,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 370
+      "intended": 370,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-2--r3",
@@ -66765,7 +67962,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 362
+      "intended": 362,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048128_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-2--r4",
@@ -66820,7 +68022,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 445
+      "intended": 445,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-2--r5",
@@ -66863,7 +68070,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 370
+      "intended": 370,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-2--r6",
@@ -66912,7 +68124,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-3--r1",
@@ -66968,7 +68185,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 445
+      "intended": 445,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-3--r2",
@@ -67017,7 +68239,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 449
+      "intended": 449,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-4--r1",
@@ -67067,7 +68294,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 444
+      "intended": 444,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-4--r2",
@@ -67122,7 +68354,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 445
+      "intended": 445,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-4--r3",
@@ -67171,7 +68408,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-114-al-5--r1",
@@ -67220,7 +68462,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 453
+      "intended": 453,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000058368_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-114-al-5--r2",
@@ -67269,7 +68516,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 454
+      "intended": 454,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000058368_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-114-al-7--r1",
@@ -67318,7 +68570,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 371
+      "intended": 371,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-115-t-3--r1",
@@ -67361,7 +68618,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 485
+      "intended": 485,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000061952_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-116-al-1--r1",
@@ -67410,6 +68672,9 @@
       "live": {
         "from": "2009-10-01",
         "to": "2018-01-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -67459,7 +68724,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 473
+      "intended": 473,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000059904_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-118-al-1--r1",
@@ -67502,7 +68772,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 471
+      "intended": 471,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000059904_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-118-al-1--r2",
@@ -67545,7 +68820,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 382
+      "intended": 382,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000049664_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-118-al-2--r1",
@@ -67595,7 +68875,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 479
+      "intended": 479,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000060416_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-118-al-2--r2",
@@ -67645,7 +68930,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 360
+      "intended": 360,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-118-al-2--r3",
@@ -67695,7 +68985,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 388
+      "intended": 388,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000050176_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-118-al-2--r4",
@@ -67744,7 +69039,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 479
+      "intended": 479,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000060416_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-118-al-2--r5",
@@ -67787,7 +69087,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 386
+      "intended": 386,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000050176_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-119-al-1--r1",
@@ -67836,7 +69141,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 411
+      "intended": 411,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-119-al-1--r2",
@@ -67885,7 +69195,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 419
+      "intended": 419,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-126-al-1--r1",
@@ -67928,7 +69243,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-126-al-1--r2",
@@ -67971,7 +69291,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065024_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-126-al-3--r1",
@@ -68020,7 +69345,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 509
+      "intended": 509,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000064512_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127-al-1--r1",
@@ -68069,6 +69399,11 @@
       "live": {
         "from": "2009-10-01",
         "to": "2025-12-30"
+      },
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v3000206848_11_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -68117,6 +69452,11 @@
       "end": 375,
       "live": {
         "from": "2025-12-30"
+      },
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v3000206848_11_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -68167,7 +69507,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065024_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r2",
@@ -68211,7 +69556,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r3",
@@ -68255,7 +69605,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 575
+      "intended": 575,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000072704_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r4",
@@ -68299,7 +69654,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 578
+      "intended": 578,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000073216_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r5",
@@ -68343,7 +69703,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 583
+      "intended": 583,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000073728_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r6",
@@ -68392,7 +69757,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065024_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r7",
@@ -68435,7 +69805,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r8",
@@ -68478,7 +69853,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 575
+      "intended": 575,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000072704_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r9",
@@ -68521,7 +69901,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 578
+      "intended": 578,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000073216_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127-al-2--r10",
@@ -68564,7 +69949,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 583
+      "intended": 583,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000073728_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127-al-4--r1",
@@ -68614,7 +70004,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 228
+      "intended": 228,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127-al-4--r2",
@@ -68663,7 +70058,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 233
+      "intended": 233,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-128-al-2--r1",
@@ -68713,7 +70113,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 228
+      "intended": 228,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-128-al-2--r2",
@@ -68763,7 +70168,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 232
+      "intended": 232,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 8,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-128-al-2--r3",
@@ -68812,7 +70222,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 233
+      "intended": 233,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-128-al-2--r4",
@@ -68861,7 +70276,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 808
+      "intended": 808,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-130-al-4--r1",
@@ -68910,7 +70330,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 527
+      "intended": 527,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000066560_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-130-al-5--r1",
@@ -68959,7 +70384,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 21
+      "intended": 21,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000003072_11_0",
+        "index": 0,
+        "verdict": "defect:repealed"
+      }
     },
     {
       "id": "sk-chl-131-al-2--r1",
@@ -69008,7 +70438,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 531
+      "intended": 531,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000067072_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-132-al-1-t-1--r1",
@@ -69057,7 +70492,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 530
+      "intended": 530,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000067072_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-134-t-2--r1",
@@ -69107,7 +70547,12 @@
         "from": "2009-10-01",
         "to": "2025-12-30"
       },
-      "intended": 228
+      "intended": 228,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 11,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-134-t-2--r2",
@@ -69156,7 +70601,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 233
+      "intended": 233,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-135-al-1--r1",
@@ -69199,7 +70649,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 530
+      "intended": 530,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000067072_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-135-al-1--r2",
@@ -69242,7 +70697,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 533
+      "intended": 533,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000067584_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-135-al-1--r3",
@@ -69285,7 +70745,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 542
+      "intended": 542,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000068608_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-136--r1",
@@ -69322,7 +70787,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 530
+      "intended": 530,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000067072_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-136--r2",
@@ -69359,7 +70829,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 533
+      "intended": 533,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000067584_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-136--r3",
@@ -69396,7 +70871,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 545
+      "intended": 545,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000069120_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-137-al-2--r1",
@@ -69445,7 +70925,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 550
+      "intended": 550,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000070144_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-137-al-3--r1",
@@ -69488,7 +70973,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 504
+      "intended": 504,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000064000_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-137-al-3--r2",
@@ -69537,7 +71027,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 510
+      "intended": 510,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000064512_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-137-al-4--r1",
@@ -69586,7 +71081,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 552
+      "intended": 552,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000070144_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-137-al-4--r2",
@@ -69635,7 +71135,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 645
+      "intended": 645,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000084480_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-137-al-5--r1",
@@ -69677,6 +71182,9 @@
       "end": 100,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -69726,7 +71234,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 553
+      "intended": 553,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000070144_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-138--r1",
@@ -69762,6 +71275,9 @@
       "end": 102,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -69806,7 +71322,12 @@
         "from": "2009-10-01",
         "to": "2020-07-01"
       },
-      "intended": 549
+      "intended": 549,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000070144_11_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-143-al-4--r2",
@@ -69849,7 +71370,12 @@
       "live": {
         "from": "2020-07-01"
       },
-      "intended": 549
+      "intended": 549,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000070144_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-146-al-2--r1",
@@ -69884,6 +71410,9 @@
       "end": 96,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -69933,7 +71462,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 596
+      "intended": 596,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000077312_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-152-al-2--r1",
@@ -69983,7 +71517,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 600
+      "intended": 600,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000077824_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-152-al-2--r2",
@@ -70032,7 +71571,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 600
+      "intended": 600,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000077824_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-152-al-4--r1",
@@ -70076,7 +71620,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 583
+      "intended": 583,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000073728_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-152-al-4--r2",
@@ -70120,7 +71669,12 @@
         "from": "2009-10-01",
         "to": "2010-12-21"
       },
-      "intended": 584
+      "intended": 584,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000074240_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-152-al-4--r3",
@@ -70163,7 +71717,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 584
+      "intended": 584,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000074240_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-152-al-5--r1",
@@ -70212,7 +71771,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 601
+      "intended": 601,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000077824_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-155-al-2--r1",
@@ -70261,7 +71825,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 614
+      "intended": 614,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000078336_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-155-al-2--r2",
@@ -70310,7 +71879,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 617
+      "intended": 617,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000079360_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-155-al-3--r1",
@@ -70352,6 +71926,9 @@
       "end": 185,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -70389,7 +71966,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 620
+      "intended": 620,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000079872_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-160-al-2--r1",
@@ -70438,7 +72020,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 629
+      "intended": 629,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000081920_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-160-al-3--r1",
@@ -70487,7 +72074,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 629
+      "intended": 629,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000081920_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-160-al-3--r2",
@@ -70536,7 +72128,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 630
+      "intended": 630,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000081920_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-160-al-3--r3",
@@ -70585,7 +72182,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 619
+      "intended": 619,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000079360_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-161--r1",
@@ -70622,7 +72224,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 625
+      "intended": 625,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000081408_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-163-al-3--r1",
@@ -70671,7 +72278,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 636
+      "intended": 636,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000083456_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-163-al-3--r2",
@@ -70720,7 +72332,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000064512_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-164-al-2--r1",
@@ -70763,7 +72380,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 504
+      "intended": 504,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000064000_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-164-al-2--r2",
@@ -70806,7 +72428,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 521
+      "intended": 521,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000066048_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-164-al-2--r3",
@@ -70849,7 +72476,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 521
+      "intended": 521,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000066048_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-165-al-2--r1",
@@ -70898,7 +72530,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 626
+      "intended": 626,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000081408_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-165-al-4--r1",
@@ -70947,7 +72584,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 527
+      "intended": 527,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000066560_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-165-al-4--r2",
@@ -70996,7 +72638,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 528
+      "intended": 528,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000066560_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-166-al-2--r1",
@@ -71045,7 +72692,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 308
+      "intended": 308,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000041984_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-167-al-1--r1",
@@ -71094,7 +72746,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 636
+      "intended": 636,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000083456_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-168-al-2--r1",
@@ -71137,7 +72794,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 638
+      "intended": 638,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000083968_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-168-al-2--r2",
@@ -71186,7 +72848,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 644
+      "intended": 644,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000084480_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-168-al-2--r3",
@@ -71235,7 +72902,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 646
+      "intended": 646,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000084480_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-169-al-3--r1",
@@ -71284,7 +72956,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 657
+      "intended": 657,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000086528_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-169-al-3--r2",
@@ -71333,7 +73010,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 658
+      "intended": 658,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000086528_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-170-al-2--r1",
@@ -71382,7 +73064,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 661
+      "intended": 661,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000087040_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-171-al-6--r1",
@@ -71431,7 +73118,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 668
+      "intended": 668,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000087552_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-171-al-7--r1",
@@ -71466,6 +73158,9 @@
       "end": 174,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -71508,6 +73203,9 @@
       "end": 160,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -71558,7 +73256,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 675
+      "intended": 675,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-173-al-3--r2",
@@ -71608,7 +73311,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-173-al-4--r1",
@@ -71658,7 +73366,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-173-al-4--r2",
@@ -71707,7 +73420,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 675
+      "intended": 675,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-173-al-4--r3",
@@ -71756,7 +73474,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 803
+      "intended": 803,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-173-al-4--r4",
@@ -71805,7 +73528,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-174-al-1--r1",
@@ -71855,7 +73583,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 7,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-174-al-1--r2",
@@ -71904,7 +73637,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 803
+      "intended": 803,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-174-al-1--r3",
@@ -71953,7 +73691,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-174-al-2--r1",
@@ -72003,7 +73746,12 @@
         "from": "2009-10-01",
         "to": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 10,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-174-al-2--r2",
@@ -72052,7 +73800,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 803
+      "intended": 803,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-174-al-2--r3",
@@ -72101,7 +73854,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r1",
@@ -72144,7 +73902,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 310
+      "intended": 310,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r2",
@@ -72187,7 +73950,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 314
+      "intended": 314,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043008_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r3",
@@ -72230,7 +73998,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r4",
@@ -72273,7 +74046,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 322
+      "intended": 322,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044032_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r5",
@@ -72316,7 +74094,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 329
+      "intended": 329,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044544_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r6",
@@ -72359,7 +74142,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 334
+      "intended": 334,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000045056_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-175-al-1--r7",
@@ -72402,7 +74190,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 370
+      "intended": 370,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000048640_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-176-al-3--r1",
@@ -72437,6 +74230,9 @@
       "end": 174,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72467,6 +74263,9 @@
       "end": 42,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72497,6 +74296,9 @@
       "end": 36,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72533,6 +74335,9 @@
       "end": 24,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72569,6 +74374,9 @@
       "end": 127,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72619,7 +74427,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 600
+      "intended": 600,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000077824_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-5-al-2--r1",
@@ -72670,7 +74483,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 697
+      "intended": 697,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11203602560_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-5-al-2--r2",
@@ -72706,6 +74524,9 @@
       "end": 133,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72755,6 +74576,9 @@
       "end": 118,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -72798,6 +74622,9 @@
       "end": 118,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -72849,7 +74676,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 698
+      "intended": 698,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11203602560_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-5-al-3--r4",
@@ -72885,6 +74717,9 @@
       "end": 225,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -72929,7 +74764,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 310
+      "intended": 310,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 39,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-6-al-1--r2",
@@ -72973,7 +74813,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-6-al-1--r3",
@@ -73009,6 +74854,9 @@
       "end": 147,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73053,7 +74901,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-6-al-2--r2",
@@ -73096,6 +74949,9 @@
       "end": 173,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -73126,6 +74982,9 @@
       "end": 53,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73162,6 +75021,9 @@
       "end": 258,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73198,6 +75060,9 @@
       "end": 99,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73249,7 +75114,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 705
+      "intended": 705,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11203604096_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-8-al-2--r3",
@@ -73285,6 +75155,9 @@
       "end": 424,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73336,7 +75209,12 @@
       "live": {
         "from": "2009-10-01"
       },
-      "intended": 705
+      "intended": 705,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11203604096_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-pzr-par-18--r1",
@@ -73366,6 +75244,9 @@
       "end": 11,
       "live": {
         "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73416,7 +75297,12 @@
         "from": "2010-12-21",
         "to": "2020-12-08"
       },
-      "intended": 260
+      "intended": 260,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000033792_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-66-al-5--r2",
@@ -73466,7 +75352,12 @@
         "from": "2010-12-21",
         "to": "2020-12-08"
       },
-      "intended": 263
+      "intended": 263,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000033792_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-66-al-5--r3",
@@ -73515,7 +75406,12 @@
       "live": {
         "from": "2020-12-08"
       },
-      "intended": 260
+      "intended": 260,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000033792_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-66-al-5--r4",
@@ -73564,7 +75460,12 @@
       "live": {
         "from": "2020-12-08"
       },
-      "intended": 263
+      "intended": 263,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000033792_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-93-al-4--r1",
@@ -73613,7 +75514,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 359
+      "intended": 359,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000047616_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-105-al-2--r1",
@@ -73648,6 +75554,9 @@
       "end": 369,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -73697,7 +75606,12 @@
       "live": {
         "from": "2010-12-21"
       },
-      "intended": 420
+      "intended": 420,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000054272_11_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-5--r1",
@@ -73753,7 +75667,12 @@
         "from": "2010-12-21",
         "to": "2023-12-22"
       },
-      "intended": 446
+      "intended": 446,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 9,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-5--r2",
@@ -73809,7 +75728,12 @@
         "from": "2010-12-21",
         "to": "2023-12-22"
       },
-      "intended": 447
+      "intended": 447,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 10,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-5--r3",
@@ -73858,7 +75782,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 444
+      "intended": 444,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-1--r1",
@@ -73901,7 +75830,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 195
+      "intended": 195,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000026112_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-1--r2",
@@ -73944,7 +75878,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-1--r3",
@@ -73987,7 +75926,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065024_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-2--r1",
@@ -74037,7 +75981,12 @@
         "from": "2010-12-21",
         "to": "2025-12-30"
       },
-      "intended": 743
+      "intended": 743,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065032_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127a-al-3--r1",
@@ -74086,7 +76035,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 743
+      "intended": 743,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065032_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-3--r2",
@@ -74135,7 +76089,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 744
+      "intended": 744,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065032_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-3--r3",
@@ -74178,7 +76137,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 195
+      "intended": 195,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000026112_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-3--r4",
@@ -74221,7 +76185,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127a-al-3--r5",
@@ -74264,7 +76233,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065024_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127b-al-1--r1",
@@ -74306,6 +76280,9 @@
       "end": 340,
       "live": {
         "from": "2025-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -74354,6 +76331,9 @@
       "end": 340,
       "live": {
         "from": "2025-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -74403,7 +76383,12 @@
       "live": {
         "from": "2025-07-01"
       },
-      "intended": 758
+      "intended": 758,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127b-al-3--r2",
@@ -74445,6 +76430,9 @@
       "end": 134,
       "live": {
         "from": "2025-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -74493,6 +76481,9 @@
       "end": 134,
       "live": {
         "from": "2025-07-01"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -74543,7 +76534,12 @@
         "from": "2023-08-08",
         "to": "2025-07-01"
       },
-      "intended": 761
+      "intended": 761,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127b-al-6--r2",
@@ -74592,7 +76588,12 @@
       "live": {
         "from": "2025-07-01"
       },
-      "intended": 762
+      "intended": 762,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127b-al-7--r1",
@@ -74642,7 +76643,12 @@
         "from": "2023-08-08",
         "to": "2025-07-01"
       },
-      "intended": 762
+      "intended": 762,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 3,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127b-al-8--r1",
@@ -74692,7 +76698,12 @@
         "from": "2023-08-08",
         "to": "2025-07-01"
       },
-      "intended": 760
+      "intended": 760,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 4,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127b-al-8--r2",
@@ -74742,7 +76753,12 @@
         "from": "2023-08-08",
         "to": "2025-07-01"
       },
-      "intended": 764
+      "intended": 764,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 5,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-127b-al-8--r3",
@@ -74791,7 +76807,12 @@
       "live": {
         "from": "2025-07-01"
       },
-      "intended": 761
+      "intended": 761,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-127b-al-8--r4",
@@ -74840,7 +76861,12 @@
       "live": {
         "from": "2025-07-01"
       },
-      "intended": 764
+      "intended": 764,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065040_11_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-77-al-4--r1",
@@ -74889,7 +76915,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 292
+      "intended": 292,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000039424_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-2-t-2--r1",
@@ -74944,7 +76975,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 786
+      "intended": 786,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-4--r1",
@@ -74993,7 +77029,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-4--r2",
@@ -75042,7 +77083,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 313
+      "intended": 313,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-5--r1",
@@ -75091,7 +77137,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-6--r1",
@@ -75140,7 +77191,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-7--r1",
@@ -75189,7 +77245,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 774
+      "intended": 774,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-7-t-1--r1",
@@ -75244,7 +77305,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 324
+      "intended": 324,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044032_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-7-t-6--r1",
@@ -75299,7 +77365,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000044032_11_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-83-al-7-t-6--r2",
@@ -75354,7 +77425,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-7--r1",
@@ -75403,7 +77479,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-7--r2",
@@ -75438,6 +77519,9 @@
       "end": 277,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -75487,7 +77571,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-84-al-8--r2",
@@ -75522,6 +77611,9 @@
       "end": 225,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -75571,7 +77663,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 786
+      "intended": 786,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000043520_11_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-85-al-2--r2",
@@ -75620,7 +77717,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 774
+      "intended": 774,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-91-al-4--r1",
@@ -75669,7 +77771,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 774
+      "intended": 774,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 32,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-8--r1",
@@ -75718,7 +77825,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 36,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-95-al-8--r2",
@@ -75767,7 +77879,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 774
+      "intended": 774,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000042496_11_0",
+        "index": 37,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-105-al-4--r1",
@@ -75816,7 +77933,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 737
+      "intended": 737,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000053760_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-105a-al-2--r1",
@@ -75866,7 +77988,12 @@
         "from": "2023-12-22",
         "to": "2025-01-01"
       },
-      "intended": 795
+      "intended": 795,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000053768_11_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-105a-al-3--r1",
@@ -75916,7 +78043,12 @@
         "from": "2023-12-22",
         "to": "2025-01-01"
       },
-      "intended": 795
+      "intended": 795,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000053768_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-105a-al-4--r1",
@@ -75966,7 +78098,12 @@
         "from": "2023-12-22",
         "to": "2025-01-01"
       },
-      "intended": 737
+      "intended": 737,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000053760_11_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-105a-al-4--r2",
@@ -76016,7 +78153,12 @@
         "from": "2023-12-22",
         "to": "2025-01-01"
       },
-      "intended": 738
+      "intended": 738,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000053760_11_0",
+        "index": 2,
+        "verdict": "inactive"
+      }
     },
     {
       "id": "sk-chl-113-al-6--r1",
@@ -76071,7 +78213,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 446
+      "intended": 446,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-113-al-6--r2",
@@ -76126,7 +78273,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 447
+      "intended": 447,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000057856_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-156-al-5--r1",
@@ -76175,7 +78327,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 800
+      "intended": 800,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000079872_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-156-al-5--r2",
@@ -76218,7 +78375,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 624
+      "intended": 624,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000080896_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-156-al-5--r3",
@@ -76260,6 +78422,11 @@
       "end": 215,
       "live": {
         "from": "2023-12-22"
+      },
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v7000160256_11_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -76309,7 +78476,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 676
+      "intended": 676,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000088576_11_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-173a--r1",
@@ -76352,7 +78524,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 499
+      "intended": 499,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000063488_11_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-173a--r2",
@@ -76395,7 +78572,12 @@
       "live": {
         "from": "2023-12-22"
       },
-      "intended": 501
+      "intended": 501,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000063488_11_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-59-al-11--r1",
@@ -76444,7 +78626,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 225
+      "intended": 225,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-138b--r1",
@@ -76473,6 +78660,9 @@
       "end": 189,
       "live": {
         "from": "2025-12-30"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -76509,6 +78699,11 @@
       "end": 243,
       "live": {
         "from": "2025-12-30"
+      },
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v3000165376_11_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -76546,7 +78741,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000030208_11_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-chl-138b--r4",
@@ -76583,7 +78783,12 @@
       "live": {
         "from": "2025-12-30"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.SkRefs0.v11000065024_11_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "sk-dr-par-2a--r1",
@@ -76613,6 +78818,9 @@
       "end": 46,
       "live": {
         "from": "2025-12-30"
+      },
+      "kernel": {
+        "scope": "act"
       }
     }
   ],
@@ -76725,7 +78933,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -76835,7 +79043,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -76939,7 +79147,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -24,6 +24,20 @@
         "probable": 0,
         "signal": 0
       }
+    },
+    "kernel": {
+      "asOf": "2026-12-14",
+      "checked": 33,
+      "ok": 33,
+      "inactive": 0,
+      "defect": 0,
+      "outOfScope": 4,
+      "unchecked": 0,
+      "modules": [
+        "Corpus.ZzdRefs0"
+      ],
+      "lemma": "Murtvi.ok_of_map",
+      "leanVersion": "4.36.0"
     }
   },
   "timeline": [
@@ -38046,7 +38060,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 319
+      "intended": 319,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000057344_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-112-al-2-t-1--r1",
@@ -38095,7 +38114,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 883
+      "intended": 883,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000182784_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-112-al-2-t-6--r1",
@@ -38136,6 +38160,9 @@
       "end": 34,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -38185,7 +38212,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 319
+      "intended": 319,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000057344_22_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-112-al-3--r2",
@@ -38228,7 +38260,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 336
+      "intended": 336,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000058880_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-112-al-3--r3",
@@ -38271,7 +38308,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 354
+      "intended": 354,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000060416_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-129-al-1--r1",
@@ -38314,7 +38356,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 276
+      "intended": 276,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000049664_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-136-al-1-t-1--r1",
@@ -38363,7 +38410,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 408
+      "intended": 408,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000068608_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-136-al-1-t-1--r2",
@@ -38412,7 +38464,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 412
+      "intended": 412,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000069120_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-136-al-1-t-4--r1",
@@ -38473,7 +38530,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 422
+      "intended": 422,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000069632_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-136-al-2--r1",
@@ -38528,7 +38590,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 424
+      "intended": 424,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000069632_22_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-136-al-2--r2",
@@ -38583,7 +38650,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 425
+      "intended": 425,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000069632_22_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-137-al-1--r1",
@@ -38638,7 +38710,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 425
+      "intended": 425,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000069632_22_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-137-al-2--r1",
@@ -38693,7 +38770,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 420
+      "intended": 420,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000069632_22_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-160--r1",
@@ -38729,6 +38811,11 @@
       "end": 351,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v3000214016_22_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -38772,7 +38859,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 473
+      "intended": 473,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000079872_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-165--r1",
@@ -38808,6 +38900,11 @@
       "end": 152,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v3000214016_22_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -38845,7 +38942,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 480
+      "intended": 480,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000081920_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-168-al-2--r1",
@@ -38894,7 +38996,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 494
+      "intended": 494,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000085504_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-173-al-2--r1",
@@ -38929,6 +39036,9 @@
       "end": 198,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -38971,6 +39081,11 @@
       "end": 258,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v3000214016_22_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -39008,7 +39123,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 528
+      "intended": 528,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000092160_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-182--r2",
@@ -39045,7 +39165,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 531
+      "intended": 531,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000092672_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-189-al-1--r1",
@@ -39088,7 +39213,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 239
+      "intended": 239,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000044544_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-195-al-1--r1",
@@ -39131,7 +39261,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 568
+      "intended": 568,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000098816_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-197-al-1--r1",
@@ -39174,7 +39309,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 575
+      "intended": 575,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000099840_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-201-al-1--r1",
@@ -39217,7 +39357,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 239
+      "intended": 239,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000044544_22_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-231-al-2--r1",
@@ -39266,7 +39411,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 671
+      "intended": 671,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000117760_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-231-al-3--r1",
@@ -39309,7 +39459,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 248
+      "intended": 248,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000045568_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-240-al-3--r1",
@@ -39352,7 +39507,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 714
+      "intended": 714,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000126464_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-248--r1",
@@ -39389,7 +39549,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 680
+      "intended": 680,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000119296_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-249-al-1--r1",
@@ -39432,7 +39597,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 707
+      "intended": 707,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000124928_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-253-al-1--r1",
@@ -39481,7 +39651,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 710
+      "intended": 710,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000124928_22_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-chl-257-al-3--r1",
@@ -39530,7 +39705,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 738
+      "intended": 738,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22000131584_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-pr-par-6--r1",
@@ -39569,7 +39749,12 @@
       "live": {
         "from": "2021-06-02"
       },
-      "intended": 1020
+      "intended": 1020,
+      "kernel": {
+        "theorem": "Corpus.ZzdRefs0.v22101202048_22_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zzd-pr-par-6--r2",
@@ -39599,6 +39784,9 @@
       "end": 151,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -39629,6 +39817,9 @@
       "end": 91,
       "live": {
         "from": "2021-06-02"
+      },
+      "kernel": {
+        "scope": "act"
       }
     }
   ],

@@ -25,6 +25,20 @@
         "probable": 0,
         "signal": 1
       }
+    },
+    "kernel": {
+      "asOf": "2026-12-14",
+      "checked": 577,
+      "ok": 484,
+      "inactive": 92,
+      "defect": 1,
+      "outOfScope": 59,
+      "unchecked": 0,
+      "modules": [
+        "Corpus.ZannRefs0"
+      ],
+      "lemma": "Murtvi.ok_of_map",
+      "leanVersion": "4.36.0"
     }
   },
   "timeline": [
@@ -28547,6 +28561,9 @@
       "end": 10,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -28576,6 +28593,9 @@
       "end": 10,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -28630,6 +28650,11 @@
       "end": 38,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000111632_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -28684,6 +28709,9 @@
       "end": 66,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -28713,6 +28741,9 @@
       "end": 189,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -28742,6 +28773,9 @@
       "end": 213,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -28791,7 +28825,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 30
+      "intended": 30,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000006656_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-19--r1",
@@ -28820,6 +28859,9 @@
       "end": 63,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -28863,7 +28905,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 29
+      "intended": 29,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000006656_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-20-al-4--r1",
@@ -28912,7 +28959,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 47
+      "intended": 47,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-20-al-4--r2",
@@ -28961,7 +29013,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 49
+      "intended": 49,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-27-al-1--r1",
@@ -28996,6 +29053,9 @@
       "end": 78,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -29045,7 +29105,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 38
+      "intended": 38,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000007680_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-1--r1",
@@ -29094,7 +29159,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 48
+      "intended": 48,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-1--r2",
@@ -29143,7 +29213,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 49
+      "intended": 49,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-1--r3",
@@ -29192,7 +29267,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 50
+      "intended": 50,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-1--r4",
@@ -29235,7 +29315,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-2--r1",
@@ -29284,7 +29369,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 72
+      "intended": 72,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-3--r1",
@@ -29327,7 +29417,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 272
+      "intended": 272,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029696_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-5--r1",
@@ -29376,7 +29471,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 72
+      "intended": 72,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-5--r2",
@@ -29425,7 +29525,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 73
+      "intended": 73,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-5--r3",
@@ -29474,7 +29579,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 85
+      "intended": 85,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-5--r4",
@@ -29523,7 +29633,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 86
+      "intended": 86,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-6--r1",
@@ -29572,7 +29687,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 72
+      "intended": 72,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-6--r2",
@@ -29621,7 +29741,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 73
+      "intended": 73,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-6--r3",
@@ -29670,7 +29795,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 85
+      "intended": 85,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-6--r4",
@@ -29719,7 +29849,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 86
+      "intended": 86,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-7--r1",
@@ -29768,7 +29903,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 72
+      "intended": 72,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-7--r2",
@@ -29817,7 +29957,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 73
+      "intended": 73,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-7--r3",
@@ -29866,7 +30011,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 85
+      "intended": 85,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-7--r4",
@@ -29915,7 +30065,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 86
+      "intended": 86,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-7--r5",
@@ -29964,7 +30119,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 87
+      "intended": 87,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-28-al-7--r6",
@@ -30013,7 +30173,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 88
+      "intended": 88,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-29--r1",
@@ -30050,7 +30215,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 71
+      "intended": 71,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-30--r1",
@@ -30093,7 +30263,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 4
+      "intended": 4,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000001024_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-30--r2",
@@ -30136,7 +30311,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 5
+      "intended": 5,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000001024_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-30--r3",
@@ -30173,7 +30353,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 94
+      "intended": 94,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000015872_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-30--r4",
@@ -30210,7 +30395,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 95
+      "intended": 95,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000016384_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-32-al-2--r1",
@@ -30259,7 +30449,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 96
+      "intended": 96,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000016384_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-32-al-3--r1",
@@ -30308,7 +30503,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 96
+      "intended": 96,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000016384_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-32-al-3--r2",
@@ -30357,7 +30557,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 97
+      "intended": 97,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000016384_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-33-al-2--r1",
@@ -30400,7 +30605,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 141
+      "intended": 141,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000020992_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-34-al-1-b-v--r1",
@@ -30441,6 +30651,9 @@
       "end": 824,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -30495,6 +30708,9 @@
       "end": 160,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -30530,6 +30746,9 @@
       "end": 923,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -30579,7 +30798,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 106
+      "intended": 106,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-37-al-4--r1",
@@ -30628,7 +30852,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 122
+      "intended": 122,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000018944_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-37-al-4-t-1--r1",
@@ -30683,7 +30912,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 118
+      "intended": 118,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000018944_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-37-al-4-t-1--r2",
@@ -30738,7 +30972,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 121
+      "intended": 121,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000018944_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-37-al-4-t-2--r1",
@@ -30799,7 +31038,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 126
+      "intended": 126,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000018944_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-39-al-4--r1",
@@ -30848,7 +31092,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 131
+      "intended": 131,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000019968_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-40-al-5--r1",
@@ -30897,7 +31146,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 139
+      "intended": 139,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000020480_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-40-al-5--r2",
@@ -30946,7 +31200,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 164
+      "intended": 164,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000022016_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-41--r1",
@@ -30983,7 +31242,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-41--r2",
@@ -31020,7 +31284,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-43-al-7--r1",
@@ -31062,6 +31331,9 @@
       "end": 205,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -31110,6 +31382,9 @@
       "end": 312,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -31158,6 +31433,9 @@
       "end": 401,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -31193,6 +31471,9 @@
       "end": 435,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -31241,6 +31522,9 @@
       "end": 239,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -31296,7 +31580,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 182
+      "intended": 182,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024064_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-47a--r1",
@@ -31339,7 +31628,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 34
+      "intended": 34,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000006656_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-48-al-3--r1",
@@ -31388,7 +31682,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 189
+      "intended": 189,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024576_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-51-al-4--r1",
@@ -31437,7 +31736,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 199
+      "intended": 199,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000026112_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-51-al-4-t-1--r1",
@@ -31492,7 +31796,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 185
+      "intended": 185,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024064_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-51-al-4-t-1--r2",
@@ -31553,7 +31862,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 182
+      "intended": 182,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024064_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-51-al-4-t-2--r1",
@@ -31614,7 +31928,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 183
+      "intended": 183,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024064_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-51-al-4-t-3--r1",
@@ -31675,7 +31994,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 182
+      "intended": 182,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024064_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-51-al-4-t-3--r2",
@@ -31730,7 +32054,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 185
+      "intended": 185,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000024064_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-52-al-1--r1",
@@ -31779,7 +32108,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 170
+      "intended": 170,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000022528_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-53-al-1--r1",
@@ -31822,7 +32156,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 71
+      "intended": 71,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-4--r1",
@@ -31883,7 +32222,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 107
+      "intended": 107,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-4--r2",
@@ -31944,7 +32288,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 108
+      "intended": 108,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-4--r3",
@@ -32005,7 +32354,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 109
+      "intended": 109,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-5--r1",
@@ -32060,7 +32414,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 106
+      "intended": 106,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-5--r2",
@@ -32115,7 +32474,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 110
+      "intended": 110,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-6--r1",
@@ -32170,7 +32534,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 111
+      "intended": 111,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000017408_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-6--r2",
@@ -32219,7 +32588,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 71
+      "intended": 71,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-8--r1",
@@ -32268,7 +32642,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 71
+      "intended": 71,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-1-t-9--r1",
@@ -32323,7 +32702,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 104
+      "intended": 104,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000016896_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-2--r1",
@@ -32372,7 +32756,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 219
+      "intended": 219,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-3--r1",
@@ -32421,7 +32810,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 178
+      "intended": 178,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000023552_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r1",
@@ -32476,7 +32870,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r2",
@@ -32531,7 +32930,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 221
+      "intended": 221,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r3",
@@ -32586,7 +32990,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r4",
@@ -32641,7 +33050,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 223
+      "intended": 223,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r5",
@@ -32696,7 +33110,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 224
+      "intended": 224,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r6",
@@ -32751,7 +33170,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 225
+      "intended": 225,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r7",
@@ -32806,7 +33230,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 226
+      "intended": 226,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6--r8",
@@ -32861,7 +33290,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 227
+      "intended": 227,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-6-t-3--r1",
@@ -32922,7 +33356,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 244
+      "intended": 244,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r1",
@@ -32977,7 +33416,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r2",
@@ -33032,7 +33476,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 221
+      "intended": 221,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r3",
@@ -33087,7 +33536,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r4",
@@ -33142,7 +33596,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 223
+      "intended": 223,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r5",
@@ -33197,7 +33656,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 224
+      "intended": 224,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r6",
@@ -33252,7 +33716,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 225
+      "intended": 225,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r7",
@@ -33307,7 +33776,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 226
+      "intended": 226,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-7--r8",
@@ -33362,7 +33836,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 227
+      "intended": 227,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-8--r1",
@@ -33405,7 +33884,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 209
+      "intended": 209,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000026624_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r1",
@@ -33454,7 +33938,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 219
+      "intended": 219,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r2",
@@ -33503,7 +33992,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 229
+      "intended": 229,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r3",
@@ -33552,7 +34046,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 230
+      "intended": 230,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r4",
@@ -33601,7 +34100,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 231
+      "intended": 231,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r5",
@@ -33650,7 +34154,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 242
+      "intended": 242,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r6",
@@ -33699,7 +34208,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 243
+      "intended": 243,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r7",
@@ -33748,7 +34262,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 247
+      "intended": 247,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-54-al-9--r8",
@@ -33797,7 +34316,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 248
+      "intended": 248,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-57-al-3--r1",
@@ -33840,7 +34364,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 473
+      "intended": 473,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000040464_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58-al-1a--r1",
@@ -33889,7 +34418,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 256
+      "intended": 256,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029184_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58a--r1",
@@ -33932,7 +34466,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 118
+      "intended": 118,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000018944_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58v-al-2--r1",
@@ -33981,7 +34520,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 287
+      "intended": 287,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029720_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58v-al-2--r2",
@@ -34024,7 +34568,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58v-al-2--r3",
@@ -34067,7 +34616,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-1--r1",
@@ -34116,7 +34670,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 210
+      "intended": 210,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000026624_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-1--r2",
@@ -34165,7 +34724,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 294
+      "intended": 294,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-2-t-2--r1",
@@ -34226,7 +34790,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 295
+      "intended": 295,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 35,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-2-t-3--r1",
@@ -34281,7 +34850,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 116
+      "intended": 116,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000018432_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-7--r1",
@@ -34330,7 +34904,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 312
+      "intended": 312,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 36,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-7--r2",
@@ -34379,7 +34958,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 37,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-8--r1",
@@ -34428,7 +35012,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 66
+      "intended": 66,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000013824_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-8--r2",
@@ -34477,7 +35066,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 67
+      "intended": 67,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000013824_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-8--r3",
@@ -34526,7 +35120,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 68
+      "intended": 68,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000013824_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-8--r4",
@@ -34575,7 +35174,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 69
+      "intended": 69,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000013824_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-9--r1",
@@ -34618,7 +35222,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-9--r2",
@@ -34661,7 +35270,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-9--r3",
@@ -34704,7 +35318,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 345
+      "intended": 345,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032256_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-12--r1",
@@ -34747,7 +35366,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 171
+      "intended": 171,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000023040_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-13--r1",
@@ -34796,7 +35420,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 316
+      "intended": 316,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-14--r1",
@@ -34845,7 +35474,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-15--r1",
@@ -34894,7 +35528,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 293
+      "intended": 293,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r1",
@@ -34943,7 +35582,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 293
+      "intended": 293,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r2",
@@ -34992,7 +35636,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 294
+      "intended": 294,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r3",
@@ -35041,7 +35690,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r4",
@@ -35090,7 +35744,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 300
+      "intended": 300,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r5",
@@ -35139,7 +35798,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r6",
@@ -35188,7 +35852,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 312
+      "intended": 312,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r7",
@@ -35237,7 +35906,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 313
+      "intended": 313,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r8",
@@ -35286,7 +35960,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 314
+      "intended": 314,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r9",
@@ -35335,7 +36014,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 315
+      "intended": 315,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r10",
@@ -35384,7 +36068,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 316
+      "intended": 316,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r11",
@@ -35433,7 +36122,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 317
+      "intended": 317,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r12",
@@ -35482,7 +36176,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 318
+      "intended": 318,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r13",
@@ -35531,7 +36230,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 319
+      "intended": 319,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r14",
@@ -35580,7 +36284,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 320
+      "intended": 320,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-16--r15",
@@ -35629,7 +36338,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r1",
@@ -35678,7 +36392,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 293
+      "intended": 293,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r2",
@@ -35727,7 +36446,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 294
+      "intended": 294,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r3",
@@ -35776,7 +36500,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 299
+      "intended": 299,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 28,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r4",
@@ -35825,7 +36554,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 300
+      "intended": 300,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r5",
@@ -35874,7 +36608,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 311
+      "intended": 311,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r6",
@@ -35923,7 +36662,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 312
+      "intended": 312,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 31,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r7",
@@ -35972,7 +36716,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 313
+      "intended": 313,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 32,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r8",
@@ -36021,7 +36770,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 314
+      "intended": 314,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 33,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r9",
@@ -36070,7 +36824,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 315
+      "intended": 315,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 34,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r10",
@@ -36119,7 +36878,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 316
+      "intended": 316,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r11",
@@ -36168,7 +36932,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 317
+      "intended": 317,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r12",
@@ -36217,7 +36986,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 318
+      "intended": 318,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r13",
@@ -36266,7 +37040,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 319
+      "intended": 319,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r14",
@@ -36315,7 +37094,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 320
+      "intended": 320,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r15",
@@ -36364,7 +37148,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 321
+      "intended": 321,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58g-al-17--r16",
@@ -36413,7 +37202,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 322
+      "intended": 322,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029728_13_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-58d-t-2--r1",
@@ -36456,7 +37250,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 71
+      "intended": 71,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000014336_13_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-59-al-1--r1",
@@ -36499,7 +37298,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-59-al-2--r1",
@@ -36542,7 +37346,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-60-al-1--r1",
@@ -36585,7 +37394,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-61-al-1--r1",
@@ -36634,7 +37448,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 252
+      "intended": 252,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000028160_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-61-al-1--r2",
@@ -36683,7 +37502,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 329
+      "intended": 329,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-61-al-3--r1",
@@ -36732,7 +37556,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 329
+      "intended": 329,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-2-t-1--r1",
@@ -36781,7 +37610,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-2-t-3--r1",
@@ -36830,7 +37664,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-2-t-4--r1",
@@ -36879,7 +37718,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-2-t-5--r1",
@@ -36928,7 +37772,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-3--r1",
@@ -36971,7 +37820,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-6--r1",
@@ -37014,7 +37868,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-7--r1",
@@ -37057,7 +37916,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-7-t-3--r1",
@@ -37112,7 +37976,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 38
+      "intended": 38,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000007680_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-7-t-5--r1",
@@ -37161,7 +38030,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-7-t-5--r2",
@@ -37210,7 +38084,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-7-t-5--r3",
@@ -37259,7 +38138,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63-al-9--r1",
@@ -37302,7 +38186,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63a-al-1--r1",
@@ -37337,6 +38226,9 @@
       "end": 267,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -37392,7 +38284,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 476
+      "intended": 476,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000040464_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-2--r1",
@@ -37447,7 +38344,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-3--r1",
@@ -37502,7 +38404,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-4--r1",
@@ -37557,7 +38464,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 376
+      "intended": 376,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-5--r1",
@@ -37612,7 +38524,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 375
+      "intended": 375,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-5-t-1-b-b--r1",
@@ -37673,7 +38590,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 38
+      "intended": 38,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000007680_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-5-t-1-b-g--r1",
@@ -37728,7 +38650,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-5-t-1-b-g--r2",
@@ -37783,7 +38710,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-6--r1",
@@ -37838,7 +38770,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 376
+      "intended": 376,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-6-t-1-b-b--r1",
@@ -37893,7 +38830,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 46
+      "intended": 46,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010240_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-6-t-1-b-b--r2",
@@ -37948,7 +38890,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 51
+      "intended": 51,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000010752_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-7--r1",
@@ -38009,7 +38956,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 388
+      "intended": 388,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-7--r2",
@@ -38070,7 +39022,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 395
+      "intended": 395,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r1",
@@ -38119,7 +39076,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 374
+      "intended": 374,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r2",
@@ -38168,7 +39130,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 377
+      "intended": 377,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r3",
@@ -38217,7 +39184,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 380
+      "intended": 380,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r4",
@@ -38266,7 +39238,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 381
+      "intended": 381,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r5",
@@ -38315,7 +39292,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 382
+      "intended": 382,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r6",
@@ -38364,7 +39346,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 391
+      "intended": 391,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63b-al-8--r7",
@@ -38413,7 +39400,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 398
+      "intended": 398,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63v--r1",
@@ -38442,6 +39434,9 @@
       "end": 144,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -38471,6 +39466,9 @@
       "end": 214,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -38506,6 +39504,9 @@
       "end": 182,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -38549,6 +39550,9 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-02-17"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -38597,6 +39601,9 @@
       "end": 457,
       "live": {
         "from": "2026-02-17"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -38645,6 +39652,9 @@
       "end": 510,
       "live": {
         "from": "2026-02-17"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -38688,7 +39698,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 325
+      "intended": 325,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000029736_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63d-al-5--r1",
@@ -38737,7 +39752,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 405
+      "intended": 405,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032296_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63d-al-5--r2",
@@ -38786,7 +39806,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 406
+      "intended": 406,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032296_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-63d-al-5--r3",
@@ -38828,6 +39853,9 @@
       "end": 182,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -38889,7 +39917,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 220
+      "intended": 220,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r2",
@@ -38950,7 +39983,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 221
+      "intended": 221,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r3",
@@ -39011,7 +40049,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 222
+      "intended": 222,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 28,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r4",
@@ -39072,7 +40115,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 223
+      "intended": 223,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r5",
@@ -39133,7 +40181,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 224
+      "intended": 224,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r6",
@@ -39194,7 +40247,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 225
+      "intended": 225,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 31,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r7",
@@ -39255,7 +40313,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 226
+      "intended": 226,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 32,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-1-t-4--r8",
@@ -39316,7 +40379,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 227
+      "intended": 227,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000027648_13_0",
+        "index": 33,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-2-t-1--r1",
@@ -39371,7 +40439,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-2-t-7--r1",
@@ -39426,7 +40499,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-2-t-8--r1",
@@ -39487,7 +40565,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 422
+      "intended": 422,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-2-t-8--r2",
@@ -39548,7 +40631,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 423
+      "intended": 423,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-2-t-8--r3",
@@ -39609,7 +40697,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 424
+      "intended": 424,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-2-t-8--r4",
@@ -39670,7 +40763,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 425
+      "intended": 425,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-70-al-3--r1",
@@ -39719,7 +40817,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 429
+      "intended": 429,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-1--r1",
@@ -39780,7 +40883,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 430
+      "intended": 430,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-1--r2",
@@ -39841,7 +40949,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 431
+      "intended": 431,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-1--r3",
@@ -39902,7 +41015,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 433
+      "intended": 433,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-1--r4",
@@ -39963,7 +41081,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 437
+      "intended": 437,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-2--r1",
@@ -40024,7 +41147,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 432
+      "intended": 432,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-2--r2",
@@ -40085,7 +41213,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 435
+      "intended": 435,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-3--r1",
@@ -40140,7 +41273,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-1-t-3--r2",
@@ -40201,7 +41339,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 436
+      "intended": 436,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-71-al-2--r1",
@@ -40250,7 +41393,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-72-al-1-t-1--r1",
@@ -40311,7 +41459,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 433
+      "intended": 433,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-72-al-1-t-1--r2",
@@ -40372,7 +41525,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 434
+      "intended": 434,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-72-al-1-t-2--r1",
@@ -40427,7 +41585,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-72-al-2--r1",
@@ -40482,7 +41645,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 448
+      "intended": 448,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000036864_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-72-al-2--r2",
@@ -40537,7 +41705,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 449
+      "intended": 449,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000036864_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-72-al-3--r1",
@@ -40586,7 +41759,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-73-al-1--r1",
@@ -40635,7 +41813,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 421
+      "intended": 421,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000035840_13_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-78--r1",
@@ -40671,6 +41854,11 @@
       "end": 204,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v3000214016_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -40706,6 +41894,9 @@
       "end": 247,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -40755,7 +41946,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 474
+      "intended": 474,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000040464_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-79b-al-2--r2",
@@ -40798,7 +41994,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 401
+      "intended": 401,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032288_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-79b-al-3--r1",
@@ -40841,7 +42042,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 373
+      "intended": 373,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000032272_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-79b-al-4--r1",
@@ -40890,7 +42096,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 474
+      "intended": 474,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000040464_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-79b-al-4--r2",
@@ -40939,7 +42150,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 475
+      "intended": 475,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000040464_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-79b-al-4--r3",
@@ -40988,7 +42204,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 476
+      "intended": 476,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000040464_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-81b-al-4--r1",
@@ -41023,6 +42244,9 @@
       "end": 177,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41065,6 +42289,9 @@
       "end": 183,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41107,6 +42334,9 @@
       "end": 183,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41149,6 +42379,9 @@
       "end": 183,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41191,6 +42424,9 @@
       "end": 183,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41233,6 +42469,9 @@
       "end": 183,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41275,6 +42514,9 @@
       "end": 290,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41317,6 +42559,9 @@
       "end": 290,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41359,6 +42604,9 @@
       "end": 290,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41401,6 +42649,9 @@
       "end": 290,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -41450,7 +42701,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 497
+      "intended": 497,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000041984_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-82-al-4--r1",
@@ -41499,7 +42755,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 497
+      "intended": 497,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000041984_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83-al-2--r1",
@@ -41534,6 +42795,9 @@
       "end": 63,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41569,6 +42833,9 @@
       "end": 318,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41604,6 +42871,9 @@
       "end": 343,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -41647,6 +42917,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058376_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41690,6 +42965,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058512_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41733,6 +43013,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000072704_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41776,6 +43061,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000073224_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41831,6 +43121,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000076288_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41886,6 +43181,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000077312_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41941,6 +43241,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000077824_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -41984,6 +43289,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000078336_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42027,6 +43337,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000078856_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42070,6 +43385,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079360_13_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -42113,6 +43433,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079368_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42156,6 +43481,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079376_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42199,6 +43529,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079384_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42242,6 +43577,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079872_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42285,6 +43625,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000080904_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42328,6 +43673,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000081408_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42371,6 +43721,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000081440_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42420,6 +43775,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000082944_13_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -42469,6 +43829,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000082944_13_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -42518,6 +43883,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000083968_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42567,6 +43937,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000087552_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42610,6 +43985,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000088072_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42653,6 +44033,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000089088_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42702,6 +44087,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000096256_13_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -42751,6 +44141,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000096256_13_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -42794,6 +44189,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000099328_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42849,6 +44249,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000099840_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42892,6 +44297,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000102912_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42935,6 +44345,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000103424_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -42978,6 +44393,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000103936_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43021,6 +44441,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000105472_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43064,6 +44489,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000107008_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43107,6 +44537,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000108552_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43150,6 +44585,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000109064_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43193,6 +44633,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000109568_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43236,6 +44681,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000110080_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43285,6 +44735,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000110592_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43328,6 +44783,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000115224_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43377,6 +44837,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -43426,6 +44891,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 6,
+        "verdict": "inactive"
       }
     },
     {
@@ -43475,6 +44945,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 7,
+        "verdict": "inactive"
       }
     },
     {
@@ -43524,6 +44999,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 8,
+        "verdict": "inactive"
       }
     },
     {
@@ -43573,6 +45053,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 9,
+        "verdict": "inactive"
       }
     },
     {
@@ -43616,6 +45101,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000123904_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43659,6 +45149,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000124416_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43702,6 +45197,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000124928_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43745,6 +45245,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000124936_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43794,6 +45299,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000125952_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43837,6 +45347,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000126984_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43880,6 +45395,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000127488_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43923,6 +45443,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000128000_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -43966,6 +45491,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000129024_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44009,6 +45539,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000129536_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44052,6 +45587,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130064_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44095,6 +45635,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130560_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44138,6 +45683,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130568_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44181,6 +45731,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130576_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44224,6 +45779,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000131072_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44267,6 +45827,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000133128_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44310,6 +45875,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000133144_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44353,6 +45923,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000142360_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44396,6 +45971,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000142376_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44439,6 +46019,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000143360_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44482,6 +46067,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000143872_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44525,6 +46115,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000144384_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44568,6 +46163,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000144896_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44611,6 +46211,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000154112_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44654,6 +46259,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000154624_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44697,6 +46307,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000155136_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44740,6 +46355,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000155648_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44783,6 +46403,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000156160_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44826,6 +46451,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000156672_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44869,6 +46499,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157184_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44912,6 +46547,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157200_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44955,6 +46595,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157208_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -44998,6 +46643,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157216_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45047,6 +46697,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157696_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45090,6 +46745,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000163336_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45133,6 +46793,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000163376_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45176,6 +46841,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000163840_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45219,6 +46889,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000164360_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45262,6 +46937,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000166408_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45305,6 +46985,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000166416_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45348,6 +47033,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000167424_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45391,6 +47081,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180224_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45434,6 +47129,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180232_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45477,6 +47177,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180752_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45520,6 +47225,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180784_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45563,6 +47273,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000181256_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45606,6 +47321,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000181272_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45649,6 +47369,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000182360_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45692,6 +47417,11 @@
       "live": {
         "from": "2025-10-31",
         "to": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000214536_13_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -45734,6 +47464,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058376_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -45776,6 +47511,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058512_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -45818,6 +47558,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000072704_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -45860,6 +47605,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000073224_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -45914,6 +47664,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000076288_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -45968,6 +47723,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000077312_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -46022,6 +47782,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000077824_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -46064,6 +47829,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000078336_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46106,6 +47876,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000078856_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46148,6 +47923,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079360_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -46190,6 +47970,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079368_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46232,6 +48017,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079376_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46274,6 +48064,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079384_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46316,6 +48111,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000079872_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46358,6 +48158,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000080904_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46400,6 +48205,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000081408_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46442,6 +48252,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000081440_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46490,6 +48305,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000082944_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46538,6 +48358,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000082944_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -46586,6 +48411,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000083968_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46634,6 +48464,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000087552_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46676,6 +48511,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000088072_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46718,6 +48558,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000089088_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46766,6 +48611,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000096256_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46814,6 +48664,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000096256_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -46856,6 +48711,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000099328_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46910,6 +48770,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000099840_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46952,6 +48817,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000102912_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -46994,6 +48864,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000103424_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47036,6 +48911,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000103936_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47078,6 +48958,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000105472_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47120,6 +49005,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000107008_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47162,6 +49052,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000108552_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47204,6 +49099,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000109064_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47246,6 +49146,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000109568_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47288,6 +49193,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000110080_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47336,6 +49246,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000110592_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47378,6 +49293,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000115224_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47426,6 +49346,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47474,6 +49399,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -47522,6 +49452,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -47570,6 +49505,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -47618,6 +49558,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000116224_13_0",
+        "index": 4,
+        "verdict": "ok"
       }
     },
     {
@@ -47660,6 +49605,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000119848_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47702,6 +49652,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000123904_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47744,6 +49699,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000124416_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47786,6 +49746,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000124928_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47828,6 +49793,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000124936_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47876,6 +49846,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000125952_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47918,6 +49893,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000126984_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -47960,6 +49940,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000127488_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48002,6 +49987,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000128000_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48044,6 +50034,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000129024_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48086,6 +50081,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000129536_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48128,6 +50128,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130064_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48170,6 +50175,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130560_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48212,6 +50222,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130568_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48254,6 +50269,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000130576_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48296,6 +50316,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000131072_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48338,6 +50363,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000133128_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48380,6 +50410,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000133144_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48422,6 +50457,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000142360_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48464,6 +50504,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000142376_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48506,6 +50551,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000143360_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48548,6 +50598,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000143872_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48590,6 +50645,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000144384_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48632,6 +50692,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000144896_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48674,6 +50739,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000154112_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48716,6 +50786,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000154624_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48758,6 +50833,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000155136_13_0",
+        "index": 0,
+        "verdict": "defect:repealed"
       }
     },
     {
@@ -48800,6 +50880,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000155648_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48842,6 +50927,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000156160_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48884,6 +50974,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000156672_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48926,6 +51021,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157184_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -48968,6 +51068,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157200_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49010,6 +51115,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157208_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49052,6 +51162,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157216_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49100,6 +51215,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000157696_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49142,6 +51262,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000163336_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49184,6 +51309,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000163376_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49226,6 +51356,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000163840_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49268,6 +51403,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000164360_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49310,6 +51450,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000166408_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49352,6 +51497,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000166416_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49394,6 +51544,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000167424_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49436,6 +51591,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180224_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49478,6 +51638,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180232_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49520,6 +51685,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180752_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49562,6 +51732,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000180784_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49604,6 +51779,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000181256_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49646,6 +51826,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000181272_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49688,6 +51873,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000182360_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49730,6 +51920,11 @@
       "end": 743,
       "live": {
         "from": "2026-01-03"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000214536_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -49785,7 +51980,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-2--r2",
@@ -49840,7 +52040,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-2--r3",
@@ -49895,7 +52100,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-2--r4",
@@ -49950,7 +52160,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 515
+      "intended": 515,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-2--r5",
@@ -49992,6 +52207,11 @@
       "end": 148,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058376_13_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -50034,6 +52254,11 @@
       "end": 148,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058512_13_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -50076,6 +52301,11 @@
       "end": 186,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000129536_13_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -50125,7 +52355,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-3--r1",
@@ -50174,7 +52409,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-4--r1",
@@ -50223,7 +52463,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-6--r1",
@@ -50278,7 +52523,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 525
+      "intended": 525,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-6--r2",
@@ -50333,7 +52583,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 526
+      "intended": 526,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-6--r3",
@@ -50388,7 +52643,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 527
+      "intended": 527,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 28,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-6--r4",
@@ -50443,7 +52703,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 528
+      "intended": 528,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-7--r1",
@@ -50492,7 +52757,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-7--r2",
@@ -50541,7 +52811,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 31,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-7--r3",
@@ -50590,7 +52865,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 32,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-8--r1",
@@ -50639,7 +52919,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 33,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-8--r2",
@@ -50688,7 +52973,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 34,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-8--r3",
@@ -50737,7 +53027,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 35,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-8-t-1--r1",
@@ -50792,7 +53087,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 36,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-8-t-1--r2",
@@ -50847,7 +53147,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 37,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-8-t-2--r1",
@@ -50902,7 +53207,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 38,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-9--r1",
@@ -50951,7 +53261,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 39,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-9--r2",
@@ -51000,7 +53315,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 40,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-9--r3",
@@ -51049,7 +53369,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 41,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-9--r4",
@@ -51098,7 +53423,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 42,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-10--r1",
@@ -51147,7 +53477,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-11--r1",
@@ -51196,7 +53531,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-11--r2",
@@ -51245,7 +53585,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r1",
@@ -51288,7 +53633,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 542
+      "intended": 542,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042512_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r2",
@@ -51343,7 +53693,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r3",
@@ -51398,7 +53753,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r4",
@@ -51453,7 +53813,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r5",
@@ -51502,7 +53867,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r6",
@@ -51551,7 +53921,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r7",
@@ -51606,7 +53981,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 525
+      "intended": 525,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r8",
@@ -51661,7 +54041,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 526
+      "intended": 526,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r9",
@@ -51716,7 +54101,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 527
+      "intended": 527,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-12--r10",
@@ -51771,7 +54161,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 528
+      "intended": 528,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-13--r1",
@@ -51820,7 +54215,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-13--r2",
@@ -51855,6 +54255,9 @@
       "end": 246,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -51904,7 +54307,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-14--r2",
@@ -51953,7 +54361,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-14--r3",
@@ -52002,7 +54415,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-14--r4",
@@ -52051,7 +54469,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 539
+      "intended": 539,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-15--r1",
@@ -52099,6 +54522,11 @@
       "end": 190,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000041472_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -52148,7 +54576,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83a-al-15--r3",
@@ -52197,7 +54630,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1--r1",
@@ -52240,7 +54678,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 510
+      "intended": 510,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 43,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1--r2",
@@ -52295,7 +54738,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 533
+      "intended": 533,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 44,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-1--r1",
@@ -52350,7 +54798,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 45,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-1--r2",
@@ -52405,7 +54858,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 46,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-1--r3",
@@ -52459,6 +54917,11 @@
       "end": 208,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012288_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -52513,6 +54976,11 @@
       "end": 208,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012288_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -52567,6 +55035,11 @@
       "end": 208,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012288_13_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -52621,6 +55094,11 @@
       "end": 208,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012288_13_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -52676,7 +55154,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 47,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-2--r2",
@@ -52731,7 +55214,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 48,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-2--r3",
@@ -52791,6 +55279,11 @@
       "end": 191,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000128000_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -52845,6 +55338,11 @@
       "end": 191,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000147968_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -52906,7 +55404,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 49,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r2",
@@ -52967,7 +55470,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 50,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r3",
@@ -53028,7 +55536,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 51,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r4",
@@ -53089,7 +55602,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 515
+      "intended": 515,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 52,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r5",
@@ -53144,7 +55662,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 53,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r6",
@@ -53199,7 +55722,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 54,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-3--r7",
@@ -53247,6 +55775,11 @@
       "end": 181,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000195072_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -53302,7 +55835,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 55,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-4--r2",
@@ -53357,7 +55895,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 56,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-5--r1",
@@ -53412,7 +55955,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 57,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-5--r2",
@@ -53467,7 +56015,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 58,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-1-t-5--r3",
@@ -53527,6 +56080,11 @@
       "end": 194,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012800_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -53587,6 +56145,11 @@
       "end": 194,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012800_13_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -53647,6 +56210,11 @@
       "end": 194,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012800_13_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -53707,6 +56275,11 @@
       "end": 194,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012800_13_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -53767,6 +56340,11 @@
       "end": 194,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000012800_13_0",
+        "index": 4,
+        "verdict": "ok"
       }
     },
     {
@@ -53827,6 +56405,11 @@
       "end": 194,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000124928_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -53881,6 +56464,11 @@
       "end": 82,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v3000063488_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -53924,7 +56512,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 510
+      "intended": 510,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_0",
+        "index": 59,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-2--r2",
@@ -53979,7 +56572,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-2--r3",
@@ -54034,7 +56632,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-2--r4",
@@ -54089,7 +56692,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-2--r5",
@@ -54144,7 +56752,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 515
+      "intended": 515,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-3--r1",
@@ -54187,7 +56800,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 510
+      "intended": 510,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-4-t-3-b-a--r1",
@@ -54248,7 +56866,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-4-t-3-b-b--r1",
@@ -54309,7 +56932,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-4-t-5--r1",
@@ -54370,7 +56998,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 556
+      "intended": 556,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042512_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-4-t-5--r2",
@@ -54431,7 +57064,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 557
+      "intended": 557,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042512_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83b-al-4-t-5--r3",
@@ -54492,7 +57130,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 558
+      "intended": 558,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042512_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83v-al-1--r1",
@@ -54527,6 +57170,9 @@
       "end": 204,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -54570,7 +57216,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 542
+      "intended": 542,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042512_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83v-al-2--r2",
@@ -54605,6 +57256,9 @@
       "end": 308,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -54654,7 +57308,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 567
+      "intended": 567,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042520_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-2--r1",
@@ -54709,7 +57368,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 572
+      "intended": 572,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-2--r2",
@@ -54764,7 +57428,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 573
+      "intended": 573,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-a--r1",
@@ -54825,7 +57494,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 36,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-a--r2",
@@ -54886,7 +57560,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 37,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-b--r1",
@@ -54947,7 +57626,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 38,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-1-b-b--r2",
@@ -55008,7 +57692,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 39,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-2--r1",
@@ -55063,7 +57752,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 597
+      "intended": 597,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-5-t-2--r2",
@@ -55117,6 +57811,11 @@
       "end": 127,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000046592_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -55165,6 +57864,11 @@
       "end": 127,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v8000047104_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -55226,7 +57930,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 587
+      "intended": 587,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-6-t-3--r1",
@@ -55287,7 +57996,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 587
+      "intended": 587,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-6-t-3--r2",
@@ -55348,7 +58062,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 588
+      "intended": 588,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-6-t-4--r1",
@@ -55409,7 +58128,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 587
+      "intended": 587,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-6-t-4--r2",
@@ -55470,7 +58194,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 588
+      "intended": 588,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-6-t-4--r3",
@@ -55531,7 +58260,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 589
+      "intended": 589,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-7-t-1--r1",
@@ -55592,7 +58326,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 582
+      "intended": 582,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-7-t-1--r2",
@@ -55653,7 +58392,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 585
+      "intended": 585,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-9--r1",
@@ -55708,7 +58452,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 587
+      "intended": 587,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-9--r2",
@@ -55763,7 +58512,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 588
+      "intended": 588,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-9--r3",
@@ -55818,7 +58572,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 589
+      "intended": 589,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-11--r1",
@@ -55853,6 +58612,9 @@
       "end": 187,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -55908,7 +58670,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 17,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-11--r3",
@@ -55963,7 +58730,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 18,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-11--r4",
@@ -56018,7 +58790,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 19,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-11--r5",
@@ -56073,7 +58850,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 515
+      "intended": 515,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 20,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-12-t-1--r1",
@@ -56128,7 +58910,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 539
+      "intended": 539,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-12-t-1--r2",
@@ -56183,7 +58970,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 22,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-12-t-2--r1",
@@ -56231,6 +59023,11 @@
       "end": 87,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058376_13_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -56279,6 +59076,11 @@
       "end": 87,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000058512_13_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -56327,6 +59129,11 @@
       "end": 125,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v7000129536_13_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -56382,7 +59189,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 539
+      "intended": 539,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 23,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-12-t-2--r5",
@@ -56437,7 +59249,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 24,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-14--r1",
@@ -56486,7 +59303,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 603
+      "intended": 603,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-16--r1",
@@ -56535,7 +59357,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 25,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-16--r2",
@@ -56584,7 +59411,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 26,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-16--r3",
@@ -56633,7 +59465,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 27,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-16--r4",
@@ -56682,7 +59519,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 28,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-16--r5",
@@ -56731,7 +59573,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 29,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-16--r6",
@@ -56780,7 +59627,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 539
+      "intended": 539,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 30,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-18--r1",
@@ -56835,7 +59687,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 616
+      "intended": 616,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-18--r2",
@@ -56884,7 +59741,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 31,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-18--r3",
@@ -56933,7 +59795,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 32,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-18--r4",
@@ -56982,7 +59849,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 33,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-18--r5",
@@ -57031,7 +59903,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 539
+      "intended": 539,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 34,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-21--r1",
@@ -57080,7 +59957,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 618
+      "intended": 618,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 6,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-21--r2",
@@ -57129,7 +60011,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 619
+      "intended": 619,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-21--r3",
@@ -57178,7 +60065,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 538
+      "intended": 538,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 35,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83g-al-25--r1",
@@ -57227,7 +60119,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 623
+      "intended": 623,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-1--r1",
@@ -57276,7 +60173,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 606
+      "intended": 606,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-4-t-6--r1",
@@ -57331,7 +60233,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 614
+      "intended": 614,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-6--r1",
@@ -57380,7 +60287,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 511
+      "intended": 511,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 8,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-6--r2",
@@ -57429,7 +60341,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 516
+      "intended": 516,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 9,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-6--r3",
@@ -57478,7 +60395,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 524
+      "intended": 524,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 10,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-6--r4",
@@ -57520,6 +60442,9 @@
       "end": 293,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -57575,7 +60500,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 525
+      "intended": 525,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 11,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-9--r1",
@@ -57630,7 +60560,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 526
+      "intended": 526,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 12,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83d-al-9--r2",
@@ -57672,6 +60607,9 @@
       "end": 272,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -57727,7 +60665,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 529
+      "intended": 529,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 7,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83e-al-1-t-3--r1",
@@ -57788,7 +60731,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 512
+      "intended": 512,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 13,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83e-al-1-t-3--r2",
@@ -57849,7 +60797,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 513
+      "intended": 513,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 14,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83e-al-1-t-3--r3",
@@ -57910,7 +60863,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 514
+      "intended": 514,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 15,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83e-al-1-t-3--r4",
@@ -57971,7 +60929,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 515
+      "intended": 515,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042504_13_1",
+        "index": 16,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83e-al-1-t-7--r1",
@@ -58020,7 +60983,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 626
+      "intended": 626,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042536_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83e-al-2--r1",
@@ -58075,7 +61043,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 650
+      "intended": 650,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042544_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83zh--r1",
@@ -58112,7 +61085,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 542
+      "intended": 542,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042512_13_0",
+        "index": 5,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83zh--r2",
@@ -58149,7 +61127,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 570
+      "intended": 570,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042528_13_0",
+        "index": 21,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83zh--r3",
@@ -58186,7 +61169,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 626
+      "intended": 626,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042536_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83zh--r4",
@@ -58223,7 +61211,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 643
+      "intended": 643,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000042544_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-83zh--r5",
@@ -58252,6 +61245,9 @@
       "end": 103,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58281,6 +61277,9 @@
       "end": 22,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58310,6 +61309,9 @@
       "end": 453,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58339,6 +61341,9 @@
       "end": 108,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58368,6 +61373,9 @@
       "end": 157,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58397,6 +61405,9 @@
       "end": 22,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58440,7 +61451,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 134
+      "intended": 134,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000019968_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-chl-85a--r3",
@@ -58469,6 +61485,9 @@
       "end": 226,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58498,6 +61517,9 @@
       "end": 73,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58527,6 +61549,9 @@
       "end": 105,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58563,6 +61588,9 @@
       "end": 24,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58638,7 +61666,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 677
+      "intended": 677,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13050000512_13_0",
+        "index": 0,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-dr-par-1-al-1-t-7-b-v--r1",
@@ -58713,7 +61746,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 677
+      "intended": 677,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13050000512_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-dr-par-1-al-1-t-7-b-v--r2",
@@ -58788,7 +61826,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 678
+      "intended": 678,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13050000512_13_0",
+        "index": 2,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-dr-par-1a--r1",
@@ -58818,6 +61861,9 @@
       "end": 10,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58848,6 +61894,9 @@
       "end": 65,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58878,6 +61927,9 @@
       "end": 198,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -58916,7 +61968,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 94
+      "intended": 94,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000015872_13_0",
+        "index": 1,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-dr-par-2--r2",
@@ -58954,7 +62011,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 95
+      "intended": 95,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000016384_13_0",
+        "index": 4,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-dr-par-4--r1",
@@ -58991,6 +62053,9 @@
       "end": 21,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -59034,6 +62099,9 @@
       "end": 119,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "outside"
       }
     },
     {
@@ -59072,7 +62140,12 @@
       "live": {
         "from": "2025-10-31"
       },
-      "intended": 29
+      "intended": 29,
+      "kernel": {
+        "theorem": "Corpus.ZannRefs0.v13000006656_13_0",
+        "index": 3,
+        "verdict": "ok"
+      }
     },
     {
       "id": "zann-dr-par-8--r1",
@@ -59102,6 +62175,9 @@
       "end": 176,
       "live": {
         "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
       }
     }
   ],
@@ -59175,7 +62251,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T18:43:34+00:00",
+        "checked": "2026-12-14T19:23:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

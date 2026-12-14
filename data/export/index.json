@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:26:14Z",
+  "generatedAt": "2026-12-14T18:57:03Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -29,6 +29,20 @@
           "probable": 2,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 478,
+        "ok": 377,
+        "inactive": 99,
+        "defect": 2,
+        "outOfScope": 92,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ApkRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -57,6 +71,21 @@
           "probable": 4,
           "signal": 1
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 2090,
+        "ok": 1933,
+        "inactive": 151,
+        "defect": 6,
+        "outOfScope": 232,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.DopkRefs0",
+          "Corpus.DopkRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -85,6 +114,21 @@
           "probable": 0,
           "signal": 1
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1147,
+        "ok": 957,
+        "inactive": 188,
+        "defect": 2,
+        "outOfScope": 249,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.GpkRefs0",
+          "Corpus.GpkRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -112,6 +156,20 @@
           "probable": 0,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 47,
+        "ok": 47,
+        "inactive": 0,
+        "defect": 0,
+        "outOfScope": 0,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.KonstitutsiyaRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -140,6 +198,21 @@
           "probable": 9,
           "signal": 2
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 4853,
+        "ok": 3157,
+        "inactive": 1669,
+        "defect": 27,
+        "outOfScope": 675,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.KsoRefs0",
+          "Corpus.KsoRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -167,6 +240,20 @@
           "probable": 0,
           "signal": 6
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 794,
+        "ok": 787,
+        "inactive": 0,
+        "defect": 7,
+        "outOfScope": 98,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.KtRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -194,6 +281,21 @@
           "probable": 0,
           "signal": 8
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1400,
+        "ok": 1392,
+        "inactive": 0,
+        "defect": 8,
+        "outOfScope": 46,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.NkRefs0",
+          "Corpus.NkRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -223,6 +325,22 @@
           "probable": 1,
           "signal": 5
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 3494,
+        "ok": 1569,
+        "inactive": 1919,
+        "defect": 6,
+        "outOfScope": 156,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.NpkRefs0",
+          "Corpus.NpkRefs1",
+          "Corpus.NpkRefs2"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -252,6 +370,21 @@
           "probable": 20,
           "signal": 1
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 2729,
+        "ok": 1831,
+        "inactive": 877,
+        "defect": 21,
+        "outOfScope": 146,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.PpzddsRefs0",
+          "Corpus.PpzddsRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -281,6 +414,20 @@
           "probable": 0,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1336,
+        "ok": 630,
+        "inactive": 706,
+        "defect": 0,
+        "outOfScope": 45,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.PpzopRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -310,6 +457,20 @@
           "probable": 3,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 407,
+        "ok": 330,
+        "inactive": 74,
+        "defect": 3,
+        "outOfScope": 53,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.SkRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -337,6 +498,21 @@
           "probable": 2,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1313,
+        "ok": 1311,
+        "inactive": 0,
+        "defect": 2,
+        "outOfScope": 177,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.TzRefs0",
+          "Corpus.TzRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -365,6 +541,20 @@
           "probable": 0,
           "signal": 1
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 577,
+        "ok": 484,
+        "inactive": 92,
+        "defect": 1,
+        "outOfScope": 59,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZannRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -394,6 +584,21 @@
           "probable": 2,
           "signal": 7
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 3871,
+        "ok": 2374,
+        "inactive": 1488,
+        "defect": 9,
+        "outOfScope": 582,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZddsRefs0",
+          "Corpus.ZddsRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -423,6 +628,20 @@
           "probable": 1,
           "signal": 2
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1598,
+        "ok": 743,
+        "inactive": 852,
+        "defect": 3,
+        "outOfScope": 462,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZdflRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -452,6 +671,20 @@
           "probable": 1,
           "signal": 1
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1345,
+        "ok": 876,
+        "inactive": 467,
+        "defect": 2,
+        "outOfScope": 441,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZdvpRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -481,6 +714,21 @@
           "probable": 3,
           "signal": 4
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 2482,
+        "ok": 1731,
+        "inactive": 743,
+        "defect": 8,
+        "outOfScope": 300,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZkpoRefs0",
+          "Corpus.ZkpoRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -508,6 +756,20 @@
           "probable": 3,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 44,
+        "ok": 41,
+        "inactive": 0,
+        "defect": 3,
+        "outOfScope": 18,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZnaRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -537,6 +799,21 @@
           "probable": 4,
           "signal": 14
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 2797,
+        "ok": 1729,
+        "inactive": 1049,
+        "defect": 19,
+        "outOfScope": 135,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZopRefs0",
+          "Corpus.ZopRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -566,6 +843,21 @@
           "probable": 16,
           "signal": 31
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1913,
+        "ok": 1035,
+        "inactive": 831,
+        "defect": 47,
+        "outOfScope": 176,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZsvRefs0",
+          "Corpus.ZsvRefs1"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -593,6 +885,20 @@
           "probable": 0,
           "signal": 4
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 1334,
+        "ok": 1330,
+        "inactive": 0,
+        "defect": 4,
+        "outOfScope": 216,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZutRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -620,6 +926,20 @@
           "probable": 0,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 33,
+        "ok": 33,
+        "inactive": 0,
+        "defect": 0,
+        "outOfScope": 4,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZzdRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     },
     {
@@ -649,6 +969,20 @@
           "probable": 1,
           "signal": 0
         }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 180,
+        "ok": 154,
+        "inactive": 25,
+        "defect": 1,
+        "outOfScope": 66,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZzlpspoinRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
       }
     }
   ],

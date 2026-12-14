@@ -75,6 +75,7 @@ def test_unnumbered_alineas_are_counted() -> None:
 def test_the_1950_layout_parses_into_units() -> None:
     doc = read_seed(TEXT, type_word="ЗАКОН", layout="1950")
     assert (doc.last.number, doc.last.year) == (35, 2021)
+    assert (doc.history[0].number, doc.history[0].year) == (275, 1950)  # not the correction
     [act] = parse_structure(doc.lines)
     slugs = [u.slug for u in act.units]
     assert slugs == [

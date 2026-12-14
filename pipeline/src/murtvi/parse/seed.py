@@ -360,7 +360,10 @@ def read_seed(text: str, *, type_word: str, layout: str | None = None) -> SeedDo
             continue
         if not started:
             if _HIST_LINE_RE.match(line):
-                history = parse_history(line)
+                # in date order: ЗЗД's line opens with its correction ("Попр. ДВ. бр.2 от 5
+                # Декември 1950г., обн. ДВ. бр.275 от 22 Ноември 1950г."); the first is the
+                # promulgation
+                history = sorted(parse_history(line), key=lambda d: d.date)
                 started = True
             continue
         foreign = _FOREIGN_ZONE_RE.search(line) and len(line) < 400

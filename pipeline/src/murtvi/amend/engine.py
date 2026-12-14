@@ -451,7 +451,10 @@ class ActState:
             inner = sorted(
                 (n.path for n in self.nodes.values()
                  if len(n.path) == len(a) and n.path[:-1] == a[:-1] and n.path[-1].t == a[-1].t
-                 and lo < (n.path[-1].n, n.path[-1].s) < hi),
+                 and lo < (n.path[-1].n, n.path[-1].s) < hi
+                 # a unit already repealed is not among the members ("глава 31а с чл. 411а –
+                 # 411е се отменя" after чл. 411г went in 2015, НПК)
+                 and n.status == "live"),
                 key=lambda p: (p[-1].n, p[-1].s),
             )  # fmt: skip
             if a in out:

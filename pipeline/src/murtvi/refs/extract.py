@@ -127,6 +127,14 @@ _OF_ANNEX_RE = re.compile(
     r"(?:приложение|приложения)(?:\s+№\s*\d+[а-я]?)?"
     r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
 )
+_RATE_AFTER_DASH_RE = re.compile(r"(?<=[–-] )\d+,\d+(?=\s*(?:на\s+сто|%|процент))")
+#: An annex of another act named a few words after the citation, the words between being
+#: the annex's own parts and titles ("…, раздел I, буква „б“ – „анюитети“, от приложение № 1
+#: към Кодекса за застраховането"): no other article is cited in between
+_LATER_ANNEX_RE = re.compile(
+    r"(?:(?!чл\.|член|;|\.\s)(?:[^;„“()]|„[^“]{0,60}“)){0,90}?\s(?:от|на|към)\s+"
+    r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*)"
+)
 _THIS_OTHER_RE = re.compile(
     r"\s*,?\s*(?:от|на)\s+(?:този|тази|това|настоящия|настоящата|настоящото)\s+"
     r"(?:договор|директива|регламент|конвенция|споразумение|протокол)\b",
@@ -293,6 +301,13 @@ def previous_article(art: Segment, exists: Callable[[Path], bool]) -> Path | Non
     return None
 
 
+#: "… (само размерът на капитала) и точка 6 на чл. 115": the article of a list of points
+_POINTS_LIST_OF_RE = re.compile(
+    r"\s*(?:\([^()]{0,80}\))?\s*и\s+(?:т\.|точка|точки)\s*\d+[а-я]?\s+(?:на|от)\s+"
+    r"(?:чл\.|член)\s*(?P<art>\d+)(?P<art_s>[а-я])?(?![а-я\d])(?!\s*,?\s*(?:ал\.|алинея))"
+)
+
+
 def _relative_bases(
     m: re.Match[str], src: Path, exists: Callable[[Path], bool] | None
 ) -> list[Path]:
@@ -353,6 +368,9 @@ def extract_refs(
     the bare "т. 3" continues "ал. 1" rather than the citing unit, when only that
     reading names a real unit.
     """
+    # "за лицата по чл. 69а – 15,8 на сто" (КСО чл. 6, ал. 1, т. 2, б. „а“): a rate after a
+    # dash is no range end; masked, offsets kept
+    text = _RATE_AFTER_DASH_RE.sub(lambda m: "#" * len(m.group(0)), text)
     out: list[RefMatch] = []
     prev_same: Path | None = None
     prev_same_at = 0
@@ -422,6 +440,11 @@ def extract_refs(
         if tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
             tail = (target_act, act_text, mx.end(), False)
+        elif tail is None and (ml := _LATER_ANNEX_RE.match(text, end)) is not None:
+            # "по т. 1, раздел I, буква „б“ – „анюитети“, от приложение № 1 към Кодекса за
+            # застраховането" (КСО чл. 343в, ал. 1, т. 3): the annex is named after the parts
+            target_act, act_text = UNRESOLVED, ml.group("annex")
+            tail = (target_act, act_text, end, False)
         if tail is not None:
             target_act, act_text, end, is_self = tail
         elif (mto := _THIS_OTHER_RE.match(text, end)) is not None:
@@ -575,6 +598,16 @@ def extract_refs(
             rel = _relative_bases(mr, src, exists)
             if rel:
                 end = mr.end()
+        elif (
+            same_act
+            and tail is None
+            and all(t.start and t.start[0].t == "item" for t in cm.targets)
+            and (ml := _POINTS_LIST_OF_RE.match(text, end)) is not None
+        ):
+            # "по точки 1, 2, 3, 4 (само размерът на капитала) и точка 6 на чл. 115" (ТЗ чл.
+            # 119, ал. 2): the points listed before "и точка 6 на чл. 115" are that article's
+            sl = letter_index(ml.group("art_s")) if ml.group("art_s") else 0
+            rel = [(Segment(t="art", n=int(ml.group("art")), s=sl),)]
         # "промяна в имуществото по ал. 1 …, като по т. 3 – 6 се посочват наличностите" (ЗСВ
         # чл. 175б, ал. 2, т. 2): points the citing алинея lacks, after "ал. N" of the same
         # article earlier in the sentence, are that алинея's — all of them, as one citation
@@ -659,6 +692,20 @@ def extract_refs(
                         and exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
                     ]
                     path = zalts[0] if len(zalts) == 1 else path
+                last = path[-1] if path else None
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and last is not None
+                    and last.s == letter_index("и")
+                    and not exists(path)
+                    and exists(un := (*path[:-1], last.model_copy(update={"s": 0})))
+                    and re.match(r"\s+(?:ал\.|т\.|чл\.)", text[end:])
+                ):
+                    # "по чл. 4, ал. 1, т. 5 и 10и ал. 3, т. 5" (КСО чл. 9, ал. 1, т. 2, МТСП's
+                    # print): the conjunction glued to the number, not a point "10и"
+                    path = un
                 if (
                     exists is not None
                     and same_act

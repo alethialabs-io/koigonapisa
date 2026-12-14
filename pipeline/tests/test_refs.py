@@ -457,3 +457,33 @@ def test_split_transitional_zones(registry):
                       act="self", src=parse_path("чл. 232б, ал. 1"), registry=registry,
                       exists=lambda p: path_slug(p) in have)  # fmt: skip
     assert rs and all(r.act != "self" for r in rs)
+
+
+def test_points_listed_before_the_article_they_belong_to(registry):
+    # ТЗ чл. 119, ал. 2: "точки 1, 2, 3, 4 (…) и точка 6 на чл. 115" are points of чл. 115
+    rs = refs("В регистъра се вписват данните по точки 1, 2, 3, 4 (само размерът на капитала) и "
+              "точка 6 на чл. 115, които се обявяват.", registry,
+              src=parse_path("чл. 119, ал. 2"))  # fmt: skip
+    got = {path_slug(r.path) for r in rs if r.act == "self"}
+    assert "chl-115/t-3" in got and "chl-115/t-6" in got
+    assert not any(s.startswith("chl-119") for s in got)
+
+
+def test_kso_rate_and_foreign_annex(registry):
+    # КСО чл. 6, ал. 1, т. 2, б. „а“: "15,8 на сто" is a rate, not the end of a range
+    rs = refs("за лицата по чл. 69а – 15,8 на сто;", registry, src=parse_path("чл. 6, ал. 1, т. 2"))
+    assert {path_slug(r.path) for r in rs} == {"chl-69a"}
+    # КСО чл. 343в, ал. 1, т. 3: parts of an annex of another code
+    rs = refs("застраховател, който има право да извършва дейност по т. 1, раздел I, буква „б“ – "
+              "„анюитети“, от приложение № 1 към Кодекса за застраховането.", registry,
+              src=parse_path("чл. 343в, ал. 1, т. 3"))  # fmt: skip
+    assert rs and all(r.act != "self" for r in rs)
+
+
+def test_conjunction_glued_to_a_point(registry):
+    have = {"chl-4/al-1/t-5", "chl-4/al-1/t-10", "chl-9/al-3/t-5"}
+    rs = extract_refs("за лицата по чл. 4, ал. 1, т. 5 и 10и ал. 3, т. 5; когато",
+                      act="self", src=parse_path("чл. 9, ал. 1, т. 2"), registry=registry,
+                      exists=lambda p: path_slug(p) in have)  # fmt: skip
+    got = {path_slug(r.path) for r in rs}
+    assert "chl-4/al-1/t-10" in got and "chl-4/al-1/t-10i" not in got

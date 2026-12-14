@@ -149,10 +149,15 @@ acts:
     kind: zakon
     title: Закон за корпоративното подоходно облагане
     short: ЗКПО
-    forms: [Закона за корпоративното подоходно облагане]
+    # "Закона корпоративното подоходно облагане": so printed in ДВ бр. 102/2019 (ЗИД на ДОПК, § 13)
+    forms: [Закона за корпоративното подоходно облагане, Закона корпоративното подоходно облагане]
     predecessors:
       - {title: Закон за корпоративното подоходно облагане (1997), note: "отм. с ЗКПО от 2006 г."}
-    promulgated: {year: 2006, number: 105, verified: false}
+    promulgated:
+      year: 2006
+      number: 105
+      verified: true
+      evidence: "ДВ бр. 105/2006 (22.12.2006), idMat=3005 — the promulgated text; history note in ДВ бр. 110/2026, idMat=248012"
 
   - slug: zdfl
     kind: zakon

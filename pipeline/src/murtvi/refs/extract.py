@@ -154,6 +154,10 @@ class RefMatch:
     path: Path
 
 
+#: Zones that split one law's "Преходни и заключителни разпоредби" (one § sequence)
+_SPLIT_ZONES = ("pr", "zr")
+
+
 def _complete(src: Path, cited: Path) -> Path:
     """Complete a same-act relative citation from the citing unit's path."""
     if not cited or not src:
@@ -631,6 +635,44 @@ def extract_refs(
                     prev_same = (*rel[-1], *p)
                     continue
                 path = _complete(src, p) if same_act and tail is None else p
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and path != p
+                    and path[0].t == "sec"
+                    and path[0].zone in _SPLIT_ZONES
+                    and not exists(path)
+                ):
+                    # "§ 31. Законът влиза в сила …, с изключение на § 16, ал. 3 и § 17" (ЗУТ,
+                    # ЗР): the act's ПР and ЗР number their §§ in one sequence, so a § the
+                    # citing zone lacks is the other zone's
+                    zalts = [
+                        q
+                        for z in _SPLIT_ZONES
+                        if z != path[0].zone
+                        and exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
+                    ]
+                    path = zalts[0] if len(zalts) == 1 else path
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and path[0].t == "sec"
+                    and path[0].zone is not None
+                    and not exists(path)
+                    and not any(
+                        exists((Segment(t="sec", n=k, zone=path[0].zone),)) for k in range(1, 400)
+                    )
+                ):
+                    # "по § 123, ал. 1 от преходните и заключителните разпоредби" (ЗУТ чл. 232б,
+                    # ал. 1): the act has no such zone; it is that of an amending act
+                    out.append(
+                        RefMatch(
+                            start, end, text[start:end], kind, UNRESOLVED, "ПЗР на изменящ закон", p
+                        )
+                    )
+                    continue
                 if (
                     exists is not None
                     and same_act

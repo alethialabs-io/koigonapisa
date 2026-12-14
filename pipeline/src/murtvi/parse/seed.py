@@ -99,6 +99,10 @@ _BARE_RE = re.compile(
 #: Placeholder text of a repealed unit, so the structural parser still sees it; removed
 #: again by the consolidation (a repealed unit has no text).
 REPEALED_MARK = "⟨отм.⟩"
+_LEAD_IN_FORCE_RE = re.compile(
+    r"^((?:§\s*\d+[а-я]?\.|Чл\.\s*\d+[а-я]?\.)\s+)\(В сила от \d{1,2}\.\d{1,2}\.\d{4}\s*г\.\)\s+"
+    r"(?=\(1\)\s)"
+)
 _HEAD_DOT_RE = re.compile(r"^((?:Част|Дял|Глава|Раздел)\s[^.]{1,60}?)\.(?=\s|$)")
 
 
@@ -387,6 +391,9 @@ def read_seed(text: str, *, type_word: str, layout: str | None = None) -> SeedDo
         if foreign:
             dropped = sum(1 for x in raw_lines[k:] if x.strip())
             break
+        # "§ 17. (В сила от 02.01.2001 г.) (1) …" (ЗУТ, ПР): an in-force note without an issue
+        # before ал. 1 would hide the алинея from the structural parser
+        line = _LEAD_IN_FORCE_RE.sub(r"\1", line)
         clean, ns = strip_notes(line)
         if not clean and not ns:
             continue

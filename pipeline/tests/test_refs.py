@@ -440,3 +440,19 @@ def test_points_of_an_annex_are_not_units_of_the_act(registry):
     ):
         rs = refs(text, registry, src=parse_slug("chl-40/al-4"), act="zdfl")
         assert rs and all(r.act == UNRESOLVED for r in rs), [(r.act, r.quote) for r in rs]
+
+
+def test_split_transitional_zones(registry):
+    # ЗУТ: ПР § 1 – 25 and ЗР § 26 – 31 are one sequence; ЗР § 31 cites ПР § 16 and § 17
+    have = {"pr/par-16", "pr/par-16/al-3", "pr/par-17", "zr/par-31"}
+    rs = extract_refs("Законът влиза в сила от 31 март 2001 г., с изключение на § 16, ал. 3 и "
+                      "§ 17, които влизат в сила от деня на обнародването",
+                      act="self", src=parse_path("§ 31 от ЗР"), registry=registry,
+                      exists=lambda p: path_slug(p) in have)  # fmt: skip
+    assert {path_slug(r.path) for r in rs if r.act == "self"} >= {"pr/par-16/al-3", "pr/par-17"}
+    # ЗУТ чл. 232б: the ПЗР of an amending act; ЗУТ has no ПЗР
+    rs = extract_refs("За неизпълнение на задължението по § 123, ал. 1 от преходните и "
+                      "заключителните разпоредби на кмета се налага глоба",
+                      act="self", src=parse_path("чл. 232б, ал. 1"), registry=registry,
+                      exists=lambda p: path_slug(p) in have)  # fmt: skip
+    assert rs and all(r.act != "self" for r in rs)

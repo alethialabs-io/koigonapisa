@@ -258,3 +258,15 @@ def test_bbox_ciela_layout() -> None:
     assert art.endswith("ограниченията по т. 2 и 3:")  # "т. 2 и 3:" is no point
     assert "1. първо;" in lines and "2. второ." in lines
     assert "(2) Разделен ред" in lines
+
+
+def test_lead_in_force_note_before_al_1() -> None:
+    text = (
+        "Обн. ДВ. бр.1 от 2 януари 2001г.\n"
+        "Преходни разпоредби\n"
+        "§ 17. (В сила от 02.01.2001 г.) (1) С решение строежите се запазват.\n"
+        "(2) Временните строежи по ал. 1 получават траен статут.\n"
+    )
+    doc = read_seed(text, type_word="ЗАКОН")
+    act = next(a for a in parse_structure(doc.lines) if not a.amending)
+    assert {"pr/par-17/al-1", "pr/par-17/al-2"} <= {u.slug for u in act.units}

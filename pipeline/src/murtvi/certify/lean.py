@@ -194,12 +194,10 @@ class Groups:
                 self._where[k] = (j, m)
 
     def member(self, k: int) -> str:
-        """Lean proof that group ``k`` is in ``parts``: two short indexed lookups."""
+        """Lean proof that group ``k`` is in ``parts``: its bucket is (``in_<bucket>``, proved
+        once in Facts), and it is in its bucket (a short indexed lookup)."""
         j, m = self._where[k]
-        return (
-            f"(mem_join (bs := buckets) (b := {self.buckets[j][0]}) "
-            f"(List.mem_of_getElem? (i := {j}) rfl) (List.mem_of_getElem? (i := {m}) rfl))"
-        )
+        return f"(mem_join in_{self.buckets[j][0]} (List.mem_of_getElem? (i := {m}) rfl))"
 
     def restrict(self, lemma: str, k: int) -> str:
         """The restriction lemma for a target with key ``k`` (``check``/``firstBreak``/
@@ -322,6 +320,10 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         ",\n".join(f"    {name}" for name, _ in gr.buckets),
         "  ]",
         "noncomputable def parts : KParts Nat := Bucket.join buckets",
+        *(
+            f"theorem in_{name} : {name} ∈ buckets := List.mem_of_getElem? (i := {j}) rfl"
+            for j, (name, _) in enumerate(gr.buckets)
+        ),
         "noncomputable def corpus : Corpus := Corpus.ofKParts acts parts",
         "",
         "theorem parts_ok : KParts.ok unitKey parts = true := buckets_ok buckets",

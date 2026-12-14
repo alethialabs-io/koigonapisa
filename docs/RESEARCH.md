@@ -48,6 +48,8 @@ The design system follows the Alethia Labs production code: `alethialabs-io/web`
 
 ## 2. Reference implementation: dg996/dvns-law (Italy)
 
+> **Superseded on 2026-12-14** by [PEERS.md](PEERS.md), which covers dvns-law v2 and its audit, plus the Canadian, US, Dutch, EU and UK Lean projects, with comparable rates. The snapshot below is kept as read on 2026-12-10.
+
 Read at HEAD `14ce7ca`. The relevant methodology lives in `METODO.md` and `/studi/dvns-law/report`. The site's `/metodologia` page is generic.
 
 **Stack:**

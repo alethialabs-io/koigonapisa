@@ -26,15 +26,16 @@ export async function createGithubIssue(draft: IssueDraft, token: string): Promi
 }
 
 /**
- * Sends the reviewer's email and reasoning privately to the team through Amazon SES, when
- * SES_REGION, REVIEW_NOTIFY_TO and REVIEW_NOTIFY_FROM are configured. Never throws: the public
- * issue is the record, the mail is a courtesy.
+ * Sends the reviewer's email, reasoning and conflict declaration privately to the team through
+ * Amazon SES, when SES_REGION, REVIEW_NOTIFY_TO and REVIEW_NOTIFY_FROM are configured and there
+ * is something private to send. Never throws: the public issue is the record, the mail is a
+ * courtesy.
  */
 export async function notifyPrivately(input: ReviewInput, issueUrl: string): Promise<boolean> {
   const region = process.env.SES_REGION;
   const to = process.env.REVIEW_NOTIFY_TO;
   const from = process.env.REVIEW_NOTIFY_FROM;
-  if (!region || !to || !from || !input.email) return false;
+  if (!region || !to || !from || (!input.email && !input.conflictNote)) return false;
   try {
     const { SESv2Client, SendEmailCommand } = await import("@aws-sdk/client-sesv2");
     const client = new SESv2Client({ region });
@@ -42,7 +43,7 @@ export async function notifyPrivately(input: ReviewInput, issueUrl: string): Pro
       new SendEmailCommand({
         FromEmailAddress: from,
         Destination: { ToAddresses: to.split(",").map((s) => s.trim()) },
-        ReplyToAddresses: [input.email],
+        ...(input.email ? { ReplyToAddresses: [input.email] } : {}),
         Content: {
           Simple: {
             Subject: { Data: `Legal review: ${input.verdict} · ${input.target}`, Charset: "UTF-8" },
@@ -50,11 +51,12 @@ export async function notifyPrivately(input: ReviewInput, issueUrl: string): Pro
               Text: {
                 Charset: "UTF-8",
                 Data: [
-                  `Reviewer email (private): ${input.email}`,
+                  `Reviewer email (private): ${input.email ?? "-"}`,
                   `Name/role: ${[input.name, input.role].filter(Boolean).join(", ") || "-"}`,
+                  `Conflict of interest (private): ${input.conflictNote ?? "none declared"}`,
                   `Public issue: ${issueUrl}`,
                   "",
-                  input.reasoning,
+                  input.reasoning ?? "",
                 ].join("\n"),
               },
             },

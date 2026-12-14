@@ -138,3 +138,38 @@ def test_a_cited_unit_under_a_seed_repealed_ancestor_is_repealed_with_it() -> No
     targets = {"nk": (nk, p_nk.units), "zpp": (zpp, p_zpp.units)}
     act = finish_act(p_zpp, "2026-12-14", corpus=corpus, targets=targets)
     assert [(f.tgt.slug, f.kind) for f in act.findings] == [("chl-2/al-1", "repealed")]
+
+
+def test_the_national_assemblys_constitution_text() -> None:
+    import json
+
+    from murtvi.parse.seed import parliament_nav_text, read_seed
+    from murtvi.parse.structure import parse_structure
+
+    # parliament.bg GET /api/v1/nav/bg/const (#10), abridged
+    body = (
+        "<p>(Обн., ДВ, бр. 56 от 13.07.1991 г., в сила от 13.07.1991 г., изм. и доп., бр. 106"
+        " от 22.12.2023 г., бр.66 от 06.08.2024 г. - Решение № 13 на Конституционния съд от"
+        " 2024 г.)</p><p>Ние, народните представители …, приемаме тази</p>"
+        '<p style="text-align:center"><strong>КОНСТИТУЦИЯ</strong></p>'
+        '<p style="text-align:center"><strong>Глава първа<br />ОСНОВНИ НАЧАЛА</strong></p>'
+        "<p><strong>Чл. 1. </strong>(1) България е република с парламентарно управление.<br />"
+        "(2) Цялата държавна власт произтича от народа.</p>"
+        "<p><strong>Чл. 2. </strong>(1) Първа.<br />(2) (Нова – ДВ, бр. 106 от 2023 г.; обявена"
+        " за противоконституционна с РКС № 13 от 2024 г. - ДВ, бр. 66 от 2024 г.)<br />"
+        "------</p><p>ЗАКОН ЗА ИЗМЕНЕНИЕ И ДОПЪЛНЕНИЕ НА КОНСТИТУЦИЯТА НА РЕПУБЛИКА БЪЛГАРИЯ</p>"
+        "<p>(ДВ, бр. 106 от 2023 г.)</p><p>§ 22. Чужд текст.</p>"
+    )
+    raw = json.dumps({"C_ArL_title": "Конституция на Република България", "C_ArL_body": body})
+    text = parliament_nav_text(raw.encode())
+    lines = text.splitlines()
+    assert lines[1] == "на Република България"
+    assert "Глава първа. ОСНОВНИ НАЧАЛА" in lines
+    assert lines[-1].startswith("(2) (Нова") and "§ 22" not in text and "------" not in text
+    doc = read_seed(text, type_word="КОНСТИТУЦИЯ")
+    assert (doc.last.number, doc.last.year) == (66, 2024)
+    [act] = parse_structure(doc.lines)
+    assert act.kind == "konstitutsiya"
+    assert [u.slug for u in act.units if u.slug.startswith("chl")] == [
+        "chl-1", "chl-1/al-1", "chl-1/al-2", "chl-2", "chl-2/al-1", "chl-2/al-2"
+    ]  # fmt: skip

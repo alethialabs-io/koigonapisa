@@ -28,8 +28,11 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import html as _html
+import json
 import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from lxml import html as lhtml
 
@@ -398,11 +401,60 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def parliament_nav_text(raw: bytes) -> str:
+    """One provision per line from the National Assembly's own consolidated text
+    (parliament.bg, ``GET /api/v1/nav/bg/const``: JSON whose ``C_ArL_body`` is HTML).
+
+    The history note opens the body in parentheses; it is printed without them, as the
+    other seeds' "Обн. ДВ …" line. A centred bold heading prints its designator and title
+    as two lines of one paragraph ("Глава първа" / "ОСНОВНИ НАЧАЛА"): they are joined
+    with ". ", as in the APIS exports. An article's number is bold and its first
+    paragraph follows on the same line. The transitional provisions of the amending laws
+    that the consolidator appends after the act ("ЗАКОН ЗА ИЗМЕНЕНИЕ И ДОПЪЛНЕНИЕ НА
+    КОНСТИТУЦИЯТА …", "(ДВ, бр. 100 от 2015 г.)", "……") are not the act's text: the
+    lines stop there."""
+    doc = json.loads(raw.decode("utf-8"))
+    body = doc["C_ArL_body"]
+    title = normalize_text(doc.get("C_ArL_title") or "")  # "Конституция на Република България"
+    out: list[str] = []
+    for p in lhtml.fragment_fromstring(body, create_parent="div").iter("p"):
+        parts = [normalize_text(x) for x in _br_lines(p)]
+        parts = [x for x in parts if x and not re.fullmatch(r"[-–.…_\s]+", x)]  # rules
+        if not parts:
+            continue
+        bold = "".join(b.text_content() for b in p.iter("strong", "b")).strip()
+        if re.match(r"^ЗАКОН\s+ЗА\s+ИЗМЕНЕНИЕ", parts[0]):
+            break
+        if (
+            bold
+            and re.sub(r"\s", "", bold) == re.sub(r"\s", "", "".join(parts))
+            and re.match(r"^(?:Глава|Раздел)\s", parts[0])
+        ):
+            out.append(". ".join(parts))
+            continue
+        if not out and parts[0].startswith("(") and parts[0].endswith(")"):
+            # "(Обн., ДВ, бр. 56 …)", then the rest of the title after its type word
+            out += [parts[0][1:-1], *title.split(" ", 1)[1:]]
+            continue
+        if parts == [title.split(" ")[0].upper()]:
+            continue  # the type word on a line of its own ("КОНСТИТУЦИЯ"), given above
+        out += parts
+    return "\n".join(out) + "\n"
+
+
+def _br_lines(p: Any) -> list[str]:
+    """The text of a paragraph, split at its ``<br>``s."""
+    src = lhtml.tostring(p, encoding="unicode")
+    src = re.sub(r"<br\s*/?>", "\n", src)
+    return _html.unescape(re.sub(r"<[^>]+>", "", src)).split("\n")
+
+
 __all__ = [
     "REPEALED_MARK",
     "SeedDoc",
     "SeedNote",
     "apis_html_text",
+    "parliament_nav_text",
     "parse_history",
     "read_note",
     "read_seed",

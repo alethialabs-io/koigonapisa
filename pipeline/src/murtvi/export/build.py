@@ -260,7 +260,13 @@ class Consolidated:
         return out
 
 
-_TYPE_WORD = {"kodeks": "КОДЕКС", "zakon": "ЗАКОН", "pravilnik": "ПРАВИЛНИК", "naredba": "НАРЕДБА"}
+_TYPE_WORD = {
+    "kodeks": "КОДЕКС",
+    "konstitutsiya": "КОНСТИТУЦИЯ",
+    "zakon": "ЗАКОН",
+    "pravilnik": "ПРАВИЛНИК",
+    "naredba": "НАРЕДБА",
+}
 
 
 def load_seed(spec: dict[str, Any], kind: str) -> tuple[Source, SeedDoc]:

@@ -1016,6 +1016,37 @@ acts:
         53, ал. 1, б. „а“). Voided units are taken from the seed's own notes (РКС № 14/2000,
         12/2016, 13/2022, 7/2025 whole units; partial voids are printed in full).
 
+  konstitutsiya:
+    # Seed (issue #10). The Constitution as promulgated (ДВ бр. 56/1991) exists on
+    # dv.parliament.bg only as a scanned PDF of the issue, without a text layer
+    # (idObj=7201, "56_1991.pdf", 6353438 bytes, sha256 ba750b8b…2c7a29): no text can be
+    # read from it without OCR. It starts instead from the National Assembly's own
+    # consolidated text, current through КС Решение № 13/2024 (ДВ бр. 66/2024).
+    # Checked against ДВ: every text quoted by the ЗИД of бр. 106/2023 (idMat=202060) is in
+    # the seed, except in the provisions Решение № 13/2024 (idMat=223760) voided (чл. 23,
+    # 84 т. 16 in part, 99 ал. 7, 110, 126 ал. 2–3, 129, 130, 130а, 130б, 130в т. 1, 132а
+    # ал. 4 изр. 2, 150 ал. 3), which the seed prints restored or voided. No law has amended
+    # the Constitution since; parliament.bg lists no bill to amend it in the 50th–52nd
+    # National Assemblies. The preamble is not a provision and is not kept.
+    seed:
+      url: "https://www.parliament.bg/api/v1/nav/bg/const"
+      original: "https://www.parliament.bg/bg/const"
+      publisher: "Народно събрание"
+      origin: >-
+        Consolidated text served by the National Assembly at parliament.bg ("Конституция"),
+        as JSON (C_ArL_body, HTML). Converted by murtvi.parse.seed.parliament_nav_text.
+      captured: "2026-12-14"
+      fetched: "2026-12-14"
+      sha256: 0547082a0b2159e287e5dd3bdb80346081f5a5badda3b81c1be76e5ea32a1198
+      format: "application/json"
+      converter: "murtvi.parse.seed.parliament_nav_text (lxml 6.2.1)"
+      text: seeds/konstitutsiya.txt
+      textSha256: 4f437668d14c61ed825b3bf3452e6bdc665f6a8dffb37d1ae5d495ab4f0317a8
+      through: {year: 2024, number: 66}
+      # КС Решение № 13/2024 is in force three days after its promulgation (чл. 151, ал. 2)
+      inForce: "2024-08-10"
+    base: {}
+    amendments: []
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are
     # not in the ДВ HTML archive. ЗНА starts from the Ministry of Justice's consolidated text

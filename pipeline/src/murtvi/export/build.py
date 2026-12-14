@@ -644,6 +644,20 @@ def defer_to_pending(groups: list[Group]) -> list[Group]:
     return out
 
 
+def _is_art_heading(rest: list[str]) -> bool:
+    """The last line kept is an article's heading: plain text, not a designator, not a
+    chapter's or section's own title (the line after "Глава …" / "Раздел …")."""
+    last = rest[-1].lstrip("„")
+    if (
+        not last
+        or last.isupper()
+        or re.match(r"(?:Чл\.|\(\d|\d+[а-я]?\.|[а-я]\)|§|Глава|Раздел|Част|Дял)", last)
+    ):
+        return False
+    before = rest[-2].lstrip("„") if len(rest) > 1 else ""
+    return not re.match(r"(?:Глава|Раздел|Част|Дял)\s", before)
+
+
 def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> list[Located]:
     dates = {path_slug(p): d for p, d in spec}
     rest: list[str] = []
@@ -676,6 +690,10 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
         # paragraphs an op adds to it
         if art is not None and whole:
             k = path_slug(art)
+            if head is not None and k not in later and rest and _is_art_heading(rest):
+                # "Уведомление за сключен договор или предявен изпълнителен лист / Чл. 182а."
+                # (ДВ бр. 66/2023, § 14, т. 10, ДОПК): the article's heading goes with it
+                later.setdefault(k, (art, dates[k], []))[2].append(rest.pop())
             later.setdefault(k, (art, dates[k], []))[2].append(line)
             continue
         if art is not None and para is not None:
@@ -974,6 +992,8 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
                 continue
             if "kind" in ov and ov["kind"] != loc.op.kind:
                 continue
+            if "quoted" in ov and ov["quoted"] not in (loc.op.old, loc.op.anchor):
+                continue  # one op of several in the instruction: the one quoting these words
             note = "; ".join(x for x in (loc.op.note, "ambiguous" if ov.get("ambiguous")
                                          else None) if x) or None  # fmt: skip
             # "след думите „чл. 163а“ се добавя „ал. 2“" where the text reads „чл. 161 и

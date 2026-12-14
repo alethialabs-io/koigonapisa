@@ -544,8 +544,13 @@ class ActState:
             # "ОВ, L 139/1" in the text); the fold is per character, so indices hold
             text, ndl = _fold(n.text), _fold(needle)
             i = text.find(ndl, lo)
+            unit = bool(op.note and "unit symbol" in op.note)
             while i != -1 and i + len(ndl) <= hi:
-                if not _cuts_number(text, i + len(ndl), ndl) and not _cuts_word(text, i, ndl):
+                if (
+                    not _cuts_number(text, i + len(ndl), ndl)
+                    and not _cuts_word(text, i, ndl)
+                    and (not unit or re.search(r"\d\s?$", text[max(0, i - 2) : i]))
+                ):
                     hits.append((n, i))
                 i = text.find(ndl, i + len(ndl))
         return hits
@@ -894,6 +899,12 @@ class ActState:
                 # пета, …" (ДВ бр. 39/2016, § 146): an item of the list
                 return text[:i] + new + ", " + text[i:]
             return text[:i] + new + " " + text[i:]
+        if re.search(r"\s(?:и|или)$", new) and re.match(r",\s", text[j:]):
+            # "след думите „свидетелство за управление“ се добавя „контролен талон и“" in
+            # "свидетелство за управление, свидетелство за регистрация …" (ДВ бр. 51/2007,
+            # § 56, ЗДвП чл. 183, ал. 1, т. 1): words ending with a conjunction join the next
+            # item of the list, after the comma
+            return text[:j] + ", " + new + " " + text[j:].lstrip(", ")
         comma = _comma_put(op.raw, op.anchor or needle, op.new or "")
         if comma == "after" and not re.match(r"\s*(?:[,.;:]|$)", text[j:]):
             # "след думата „категории“ се добавя „М2, М3“ и се поставя запетая" in

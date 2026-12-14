@@ -127,7 +127,7 @@ def _rx(pattern: str) -> regex.Pattern[str]:
     return regex.compile(_DEFINE + pattern, regex.IGNORECASE | regex.V1)
 
 
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|текстът|текста|изразът|абревиатурата|наименованието|буквите|буквата|знакът|годината)"  # noqa: E501
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|текстът|текста|изразът|абревиатурата|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
@@ -1186,6 +1186,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                     targets=heads + _expand(tg), in_force=iso, in_force_rule=rule)  # fmt: skip
         ops.append(o)
 
+    # "Навсякъде в закона означенията на единиците за измерване „км/ч“, „кг“, „куб. см“,
+    # „т“, „км/час“ и „мм“ се заменят съответно с „km/h“, „kg“, „cm3“, „t“, „km/h“ и „mm“"
+    # (ДВ бр. 54/2010, § 34, ЗДвП): a unit symbol only after a number, never „т.“ of a point
+    if regex.search(r"означенията\s+на\s+единиците\s+за\s+измерване", text):
+        for o in ops:
+            if o.kind == "replace-words":
+                o.note = "; ".join(x for x in (o.note, "unit symbol") if x)
     # "В чл. 18, ал. 8 след думата „данни“ се поставя запетая, а думата „проект“ се заменя с
     # „идеен проект“" (ДВ бр. 86/2018, § 7, ЗОП): "конкурс за проект" stays everywhere in
     # ЗОП; the "проект" meant is the one after "данни"

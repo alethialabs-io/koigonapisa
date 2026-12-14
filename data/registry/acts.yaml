@@ -60,8 +60,12 @@ acts:
     kind: zakon
     title: Търговски закон
     short: ТЗ
-    forms: [Търговския закон]
-    promulgated: {year: 1991, number: 48, verified: false}
+    forms: [Търговския закон, Търговският закон]
+    promulgated:
+      year: 1991
+      number: 48
+      verified: true
+      evidence: "ДВ бр. 69/2026, idMat=245041, § 42 — history note of the ЗДБРБ за 2026 г.; the issue is a scan (idObj=7118)"
 
   - slug: gpk
     kind: kodeks

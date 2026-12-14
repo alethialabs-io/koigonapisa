@@ -183,6 +183,9 @@ def _is_unit_start(line: str) -> bool:
     )
 
 
+#: The heading of a subsection, with its title on the same line
+_SUBSECTION_RE = re.compile(r"^Подраздел\s+[IVXLCІ]+[а-я]?(?:\.|\s|$)")
+
 #: A part named by a word, not numbered: "ОБЩА ЧАСТ", "Особена част" (НК)
 _NAMED_PART_RE = re.compile(r"^\s*(Обща|Особена)\s+част\s*$", re.IGNORECASE)
 
@@ -423,6 +426,12 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             b.named.add(path_slug((seg,)))
             mode = "body"
             last_line_open = False
+            i += 1
+            continue
+
+        if _SUBSECTION_RE.match(line):
+            # "Подраздел I Общо събрание на акционерите" (ТЗ), "Подраздел I. Общи положения"
+            # (ДОПК): a subsection is not a unit of the schema; its heading is no article text
             i += 1
             continue
 

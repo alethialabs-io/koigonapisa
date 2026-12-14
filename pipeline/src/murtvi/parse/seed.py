@@ -493,6 +493,141 @@ def unwrap_apis_pdf_text(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
+#: One ``<line>`` of ``pdftotext -bbox-layout`` output, with its box and its words.
+_BBOX_LINE_RE = re.compile(
+    r'<line xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</line>', re.S
+)
+_BBOX_WORD_RE = re.compile(r"<word [^>]*>([^<]*)</word>")
+_BBOX_BOX_RE = re.compile(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"')
+#: Page furniture of an APIS print ("Информационна система АПИС", its URL, "стр. 3 от 247").
+_APIS_FURNITURE_RE = re.compile(
+    r"^(?:Информационна система АПИС|https?://web\.apis\.bg/?|стр\.\s*\d+\s+от\s+\d+)$"
+)
+#: An editor's note of the publisher: "(**) (Бел. ред. - …", "(*) Бел. ред. - …".
+_APIS_EDITOR_ANY_RE = re.compile(r"^\(\*+\)\s*\(?\s*Бел\.\s*ред\.")
+#: The designator of a heading set in the large type: "Глава петнадесета "а"", "ДЯЛ ВТОРИ".
+_BBOX_HEAD_RE = re.compile(r"^(?:Част|ЧАСТ|Дял|ДЯЛ|Глава|Раздел|Подраздел)\s+\S")
+#: The start of a provision on an unindented line: "(2) ", "3. ", "б) ", "§ 4.".
+_BBOX_START_RE = re.compile(r"^(?:\(\d+[а-я]?\)\s|\d+[а-я]?\.\s|[а-я]{1,2}\)\s|§\s*\d|Чл\.\s*\d)")
+#: A line that ends with one of these words does not end its provision: "… по чл." / "2. …".
+_BBOX_OPEN_END_RE = re.compile(r"(?:\b(?:ал|чл|т|б|бр|п|изр)\.|№|§|,|\))$")
+
+
+def apis_pdf_bbox_text(xhtml: str) -> str:
+    """One provision per line from ``pdftotext -bbox-layout`` output of an APIS text that
+    Word printed to PDF (the Търговски закон of the Министерство на икономиката и
+    индустрията).
+
+    Plain ``pdftotext`` loses paragraph breaks: an article heading or a new алинея reads as
+    the continuation of the line before it (the МТСП print of КТ, #17). The boxes keep the
+    layout, which this reads:
+
+    * headings of parts, chapters and sections are set in a larger type (with their notes
+      and titles); each heading becomes one line, "Глава втора ТЪРГОВСКИ РЕГИСТЪР";
+    * an article, a § and an article heading start with a first-line indent;
+    * an алинея, a point or a letter starts flush left after a line that ends short of the
+      right margin (the last line of a justified paragraph), or after a full line that ends
+      a sentence; a line ending in "… по чл." or a comma continues;
+    * a flush-left line after a short one that starts no provision is an article heading,
+      or a note of the heading before it ("(Загл. изм. - ДВ, …)").
+
+    Page furniture and the publisher's editor's notes are dropped."""
+    rows: list[tuple[float, float, float, str]] = []  # x0, x1, height, text
+    for m in _BBOX_LINE_RE.finditer(xhtml):
+        x0, y0, x1, y1 = (float(m.group(k)) for k in range(1, 5))
+        text, last_x1 = "", None
+        for w in _BBOX_WORD_RE.finditer(m.group(5)):
+            wx0, wy0, wx1, wy1 = (float(v) for v in _BBOX_BOX_RE.findall(w.group(0))[-1])
+            word = _html.unescape(w.group(1))
+            if not word:
+                continue
+            if wy1 - wy0 < (y1 - y0) * 0.7 and word.isdigit():
+                # "Чл. 260и" + a raised "1" → "Чл. 260и¹" (as the parser reads ДВ's <sup>)
+                word = word.translate(_SUPERSCRIPT)
+            # a word that touches the one before it is the same word in another font
+            touching = last_x1 is not None and wx0 - last_x1 < 0.5
+            text += word if touching or not text else " " + word
+            last_x1 = wx1
+        if not text or _APIS_FURNITURE_RE.match(text):
+            continue
+        rows.append((x0, x1, y1 - y0, text))
+    if not rows:
+        raise ValueError("seed: no lines in the -bbox-layout output")
+    body_h = max({round(h) for *_, h, _ in rows}, key=lambda h: sum(round(r[2]) == h for r in rows))
+    right = max(x1 for _, x1, h, _ in rows if round(h) == body_h)
+    out: list[str] = []
+    kinds: list[str] = []  # per out line: "big", "head" (designator only so far), "body"
+    prev: tuple[float, float, float, str] | None = None
+    in_editor = False
+    for row in rows:
+        x0, x1, h, text = row
+        big = h > body_h * 1.3
+        text = _APIS_STAR_RE.sub("", text).strip()
+        if not text:
+            continue
+        if _APIS_EDITOR_ANY_RE.match(text):
+            in_editor = True
+            continue
+        if in_editor:
+            if not (big or x0 > 80 or _BBOX_START_RE.match(cyrillic_start(text))):
+                continue
+            in_editor = False
+            prev = None
+        open_paren = bool(out) and out[-1].count("(") > out[-1].count(")")
+        if big:
+            if out and kinds[-1] == "big" and prev is not None and not _BBOX_HEAD_RE.match(text):
+                out[-1] += " " + text  # its notes and title, a title on two lines
+            else:
+                out.append(text)
+                kinds.append("big")
+        elif prev is None or x0 > 80:
+            if re.match(r"^\d+[а-я]?\.\s", text) and _in_zone(out):
+                # "10. (Предишен § 5 - …)": a point is never indented; the § sign is missing
+                text = "§ " + text
+            if out and open_paren:
+                out[-1] += " " + text
+            else:
+                out.append(text)
+                kinds.append("body")
+        else:
+            px1, ptext = prev[1], out[-1]
+            full = px1 >= right - 10
+            start = bool(_BBOX_START_RE.match(cyrillic_start(text)))
+            if kinds[-1] == "big" or open_paren:
+                joins = open_paren or text.startswith("(")
+            elif re.match(r"^към\s", text) and parse_zone(ptext) is not None:
+                joins = True  # "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ" / "към Закона за …"
+            elif start:
+                joins = full and (
+                    bool(_BBOX_OPEN_END_RE.search(ptext)) or not ptext.endswith((".", ":", ";"))
+                )
+            elif full:
+                joins = True
+            else:
+                # a heading after a short line, or the heading's own note
+                joins = bool(re.match(r"\(\s*" + _NOTE_HEAD, text, re.I))
+            if joins:
+                # "по-" / "късно": a hyphen at the end of a line is a word's own ("по-късно")
+                out[-1] += ("" if re.search(r"\w-$", out[-1]) else " ") + text
+            else:
+                out.append(text)
+                kinds.append("body")
+        prev = row
+    return "\n".join(out) + "\n"
+
+
+def _in_zone(out: list[str]) -> bool:
+    """A § zone (ДР, ПЗР) has started among the lines so far."""
+    return any(parse_zone(_NOTE_RE.sub("", x).strip()) is not None for x in reversed(out[-400:]))
+
+
+def cyrillic_start(text: str) -> str:
+    """The line with a Latin letter designator read as Cyrillic ("e) " → "е) ")."""
+    if len(text) > 1 and text[1] == ")" and text[0] in "aceopxy":
+        return text[0].translate(str.maketrans("aceopxy", "асеорху")) + text[1:]
+    return text
+
+
 #: Blocks of an APIS HTML export that carry text, by class; the rest is page furniture
 #: (the "Редакции" / "Препратки" buttons).
 _APIS_HTML_HEADS = frozenset({
@@ -595,6 +730,8 @@ __all__ = [
     "SeedDoc",
     "SeedNote",
     "apis_html_text",
+    "apis_pdf_bbox_text",
+    "cyrillic_start",
     "old_layout",
     "parliament_nav_text",
     "parse_history",

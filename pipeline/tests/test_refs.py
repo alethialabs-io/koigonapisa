@@ -40,6 +40,7 @@ def test_registry_covers_the_slice(registry):
         "zop",
         "zna",
         "zsv",
+        "tz",
         "zzd",
         "zzlpspoin",
     }

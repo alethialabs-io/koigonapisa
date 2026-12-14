@@ -1187,6 +1187,86 @@ acts:
         Court act (3) was searched for the act's name: none names КТ. КС: Решения № 18–21/2026
         do not concern КТ.
 
+  tz:
+    # Seed (issue #13, under the rules of #122). The act (ДВ бр. 48/1991) is on
+    # dv.parliament.bg only as a scan of the issue without a text layer (idObj=7118), and its
+    # amendments up to 2002 only as issue files. No ДВ text can give the base, so ТЗ starts
+    # from the consolidated text of the responsible ministry, the Министерство на
+    # икономиката и индустрията, on its own site; the Ministry of Justice (mjs.bg) does not
+    # publish ТЗ. The PDF is an APIS print. Every ДВ amendment text from 2003 to the seed was
+    # checked against it, and nothing amends ТЗ after it (see complete). The PDF and the text
+    # are pinned by sha256.
+    seed:
+      url: "https://www.mi.government.bg/file/2011/08/targovski_zakon_31.07.2026.pdf"
+      original: "https://www.mi.government.bg/file/2011/08/targovski_zakon_31.07.2026.pdf"
+      publisher: "Министерство на икономиката и индустрията"
+      origin: >-
+        Consolidated text published by the Министерство на икономиката и индустрията on its
+        own site (mi.government.bg). Rendered by APIS: every page carries "Информационна
+        система АПИС / https://web.apis.bg" and "стр. N от 247"; the history line and the
+        notes are in the APIS layout. The PDF was printed by Microsoft Word 2016
+        (CreationDate 2026-08-03). Plain pdftotext loses its paragraph breaks (an article
+        heading or an алинея runs into the line before it, as in МТСП's КТ print, #17), so the
+        text is read from the line boxes: murtvi.parse.seed.apis_pdf_bbox_text keeps the
+        larger type of the headings, the first-line indent of articles and §§, and the
+        short last line of a justified paragraph; page furniture and the one editor's note
+        are dropped. Structure check: 1012 articles (чл. 260и¹ and 260ъ¹ included), and the
+        алинеи, points and letters of every article and § are numbered without a gap or a
+        repeat. The word stream equals plain pdftotext's except for the furniture, the
+        editor's note, 24 hyphens at line ends that pdftotext drops ("по-късно"), 18 spaced
+        dashes at line ends that it also drops, the two raised digits (¹), and the § sign
+        of § 10 of the ПЗР, which the print omits (an indented number in a zone is a §).
+      captured: "2026-08-03"
+      fetched: "2026-12-14"
+      sha256: 6cc00b16ddf9b2b6cc7b107e588f32e91c80027aba1b457f6a822252555896d6
+      format: "application/pdf"
+      converter: "pdftotext 26.09.0 -bbox-layout, then murtvi.parse.seed.apis_pdf_bbox_text"
+      text: seeds/tz.txt
+      textSha256: daffe3a0ca1eae516b2526d0783a82e20f314c22f0c47084dc58c73db5e52d3b
+      through: {year: 2026, number: 69}
+      # бр. 69/2026 (ЗДБРБ за 2026 г., § 42) amends чл. 16, ал. 2 and чл. 129, ал. 2 from
+      # 2.04.2027 (its § 48, т. 6: 8 months after promulgation). The seed prints that text
+      # already; no earlier text of those two алинеи is published, so the seed is taken as in
+      # force from the day бр. 69 was published, and those two алинеи show their 2027 text
+      # from then on. Every other "в сила от" in the seed is earlier (бр. 55/2026, no
+      # in-force clause: 19.06.2026).
+      inForce: "2026-07-31"
+    base: {}
+    amendments: []
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        The seed's history line lists 92 issues, бр. 48/1991 to бр. 69/2026; the history note
+        of ТЗ in ДВ бр. 69/2026 (idMat=245041, ЗДБРБ за 2026 г., § 42) lists the same 91
+        issues before it. Checked against ДВ (#122, rule 3): the 63 issues of 2003–2026 in
+        that note were found on the ДВ issue list (broeveList.faces, 2003–2026, pinned), and
+        every law and code of the Народно събрание and every Constitutional Court act in
+        them (275, every page of each issue's contents) was searched for the act's name
+        followed by "(обн." / "(ДВ": 63 materials amend ТЗ, one per issue; бр. 32/2009 only
+        moves the in-force date of бр. 12/2009 (the seed's editor's note says so). They give
+        ТЗ 2356 texts: 1962 are in the seed word for word, 287 are in units a later material
+        changed, and 107 differ. 82 of those are texts of глава шестнадесета as бр. 58/2003
+        rewrote it as a whole, which the checker cannot place in a unit: 77 are in articles
+        whose seed notes name a later issue (бр. 66/2005, 38/2006, 104/2007, 108/2008,
+        101/2010, 88/2018, 83/2019, 82/2024), and 5 read the same after spacing. Of the other
+        25: 16 differ only by the checker's quotes, spaces or the instruction's closing
+        punctuation ("…;“."); 2 are in units whose notes name a later issue (бр. 34/2011,
+        70/2024); 2 are "счетоводен отчет" in чл. 236, which бр. 66/2005, ДР § 31 replaced
+        everywhere with "финансов отчет"; 2 are "260и1"/"260ъ1" for the seed's raised "¹";
+        1 is the history note of the Закон за банките inside чл. 655, which the checker
+        split; 1 is бр. 66/2023, § 81, т. 4, which quotes the old words "списъка на
+        кредиторите" while the text reads "списък на кредиторите" (the seed applies the
+        change); and 1 differs from ДВ: бр. 66/2023, § 82 ends чл. 773, ал. 1, т. 1 with a
+        full stop, the seed with a semicolon. None is a seed error.
+        After бр. 69/2026 (#121): every one of the 42 issues from бр.
+        70/2026 to бр. 111/2026 (11.12.2026, the latest on the issue list re-read on
+        14.12.2026) was read on dv.parliament.bg, every page of each issue's contents, and
+        every law of the Народно събрание and every Constitutional Court act in them (85
+        materials) was searched for the act's name: 5 laws name ТЗ and none amends it. КС:
+        Решение № 12/2026 (бр. 70/2026) names ТЗ only in its reasons; it voids words of the
+        Закон за административното регулиране на икономическите дейности, свързани с нефт
+        и продукти от нефтен произход.
+
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are
     # not in the ДВ HTML archive. ЗНА starts from the Ministry of Justice's consolidated text

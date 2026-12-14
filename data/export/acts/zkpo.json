@@ -346465,7 +346465,7 @@
         "slug": "dr/par-1/t-75"
       },
       "tgt": {
-        "act": "zkpo",
+        "act": "unresolved",
         "path": [
           {
             "t": "art",
@@ -346474,17 +346474,16 @@
             "sup": 0
           }
         ],
-        "label": "чл. 11 от ЗКПО",
+        "label": "чл. 11 от от приложение",
         "slug": "chl-11"
       },
       "kind": "explicit",
-      "quote": "по чл. 11",
+      "quote": "по чл. 11 от приложение",
       "start": 58,
-      "end": 67,
+      "end": 81,
       "live": {
         "from": "2014-01-01"
-      },
-      "intended": 50
+      }
     },
     {
       "id": "zkpo-chl-189b-al-2-t-8--r1",
@@ -365461,20 +365460,8 @@
         "slug": "chl-5/al-7"
       },
       "tgt": {
-        "act": "zkpo",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "item",
             "n": 2,
@@ -365482,18 +365469,17 @@
             "sup": 0
           }
         ],
-        "label": "чл. 2, ал. 1, т. 2 от ЗКПО",
-        "slug": "chl-2/al-1/t-2"
+        "label": "т. 2 от на приложение № 4 към глава втора",
+        "slug": "t-2"
       },
       "kind": "explicit",
-      "quote": "т. 2",
+      "quote": "т. 2 на приложение № 4 към глава втора",
       "start": 61,
-      "end": 65,
+      "end": 99,
       "live": {
         "from": "2024-01-01",
         "to": "2027-01-01"
-      },
-      "intended": 15
+      }
     },
     {
       "id": "zkpo-chl-5-al-7--r5",
@@ -426475,7 +426461,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:41:23+00:00",
+        "checked": "2026-12-14T09:53:31+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -426581,7 +426567,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:41:23+00:00",
+        "checked": "2026-12-14T09:53:31+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -426727,7 +426713,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:41:23+00:00",
+        "checked": "2026-12-14T09:53:31+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -426808,7 +426794,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:41:23+00:00",
+        "checked": "2026-12-14T09:53:31+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -427193,7 +427179,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:41:23+00:00",
+        "checked": "2026-12-14T09:53:31+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

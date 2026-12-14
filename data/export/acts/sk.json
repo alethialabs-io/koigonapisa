@@ -76905,13 +76905,13 @@
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_106_al_1_t_1__r7",
         "statement": "check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨7, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000041984, g7000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000041984, g7000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨8, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨8, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000041984, g8000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000041984, g8000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T03:27:10+00:00",
+        "checked": "2026-12-14T04:01:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -77015,13 +77015,13 @@
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_106_al_3__r1",
         "statement": "check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨7, [.art 106 0 0, .para 3 0 0]⟩, ⟨7, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000041984, g7000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000041984, g7000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨8, [.art 106 0 0, .para 3 0 0]⟩, ⟨8, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000041984, g8000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000041984, g8000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T03:27:10+00:00",
+        "checked": "2026-12-14T04:01:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -77119,13 +77119,13 @@
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_130_al_5__r1",
         "statement": "check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 130, ал. 5 от СК → чл. 6, ал. 4 от СК -/\ndef r_sk_chl_130_al_5__r1 : Reference :=\n  ⟨⟨7, [.art 130 0 0, .para 5 0 0]⟩, ⟨7, [.art 6 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 21⟩\ntheorem f_sk_chl_130_al_5__r1 : check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000003072, g7000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_130_al_5__r1_blame : firstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000003072, g7000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 130, ал. 5 от СК → чл. 6, ал. 4 от СК -/\ndef r_sk_chl_130_al_5__r1 : Reference :=\n  ⟨⟨8, [.art 130 0 0, .para 5 0 0]⟩, ⟨8, [.art 6 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 21⟩\ntheorem f_sk_chl_130_al_5__r1 : check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000003072, g8000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_130_al_5__r1_blame : firstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000003072, g8000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T03:27:10+00:00",
+        "checked": "2026-12-14T04:01:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

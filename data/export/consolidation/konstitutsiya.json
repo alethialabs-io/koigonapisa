@@ -1,0 +1,25 @@
+{
+  "act": "konstitutsiya",
+  "asOf": "2026-12-14",
+  "complete": {},
+  "seed": {
+    "url": "https://www.parliament.bg/api/v1/nav/bg/const",
+    "original": "https://www.parliament.bg/bg/const",
+    "publisher": "Народно събрание",
+    "origin": "Consolidated text served by the National Assembly at parliament.bg (\"Конституция\"), as JSON (C_ArL_body, HTML). Converted by murtvi.parse.seed.parliament_nav_text.",
+    "captured": "2026-12-14",
+    "fetched": "2026-12-14",
+    "sha256": "0547082a0b2159e287e5dd3bdb80346081f5a5badda3b81c1be76e5ea32a1198",
+    "format": "application/json",
+    "converter": "murtvi.parse.seed.parliament_nav_text (lxml 6.2.1)",
+    "text": "seeds/konstitutsiya.txt",
+    "textSha256": "4f437668d14c61ed825b3bf3452e6bdc665f6a8dffb37d1ae5d495ab4f0317a8",
+    "through": {
+      "year": 2024,
+      "number": 66
+    },
+    "inForce": "2024-08-10"
+  },
+  "baseInForce": "2024-08-10",
+  "steps": []
+}

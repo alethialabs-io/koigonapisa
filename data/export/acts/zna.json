@@ -9250,13 +9250,13 @@
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r2",
         "statement": "check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 13) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 13) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000014848, g11000014848)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 16) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:35:45+00:00",
+        "checked": "2026-12-14T00:55:40+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9328,13 +9328,13 @@
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r3",
         "statement": "check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 30 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r3 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 30 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 104⟩\ntheorem f_zna_pzr_par_2_al_1__r3 : check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000015360, g11000015360)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 14) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r3_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000015360, g11000015360)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 14) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 30 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r3 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨11, [.art 30 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 104⟩\ntheorem f_zna_pzr_par_2_al_1__r3 : check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000015360, g11000015360)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 17) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r3_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000015360, g11000015360)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 17) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:35:45+00:00",
+        "checked": "2026-12-14T00:55:40+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9406,13 +9406,13 @@
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_2__r1",
         "statement": "check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 2 от ПЗР на ЗНА → чл. 31 от ЗНА -/\ndef r_zna_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨11, [.art 31 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 105⟩\ntheorem f_zna_pzr_par_2_al_2__r1 : check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000015872, g11000015872)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 15) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000015872, g11000015872)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 15) rfl⟩) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 2 от ПЗР на ЗНА → чл. 31 от ЗНА -/\ndef r_zna_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨11, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨11, [.art 31 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 105⟩\ntheorem f_zna_pzr_par_2_al_2__r1 : check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000015872, g11000015872)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000015872, g11000015872)) (List.mem_flatten.mpr ⟨p_42, List.mem_of_getElem? (i := 42) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:35:45+00:00",
+        "checked": "2026-12-14T00:55:40+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

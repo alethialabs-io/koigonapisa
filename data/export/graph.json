@@ -64801,18 +64801,6 @@
       "inDegree": 1
     },
     {
-      "id": "zkpo/chl-189/t-4/b-d",
-      "act": "zkpo",
-      "label": "чл. 189, т. 4, б. „д“ от ЗКПО",
-      "inDegree": 0
-    },
-    {
-      "id": "zkpo/chl-189/t-19",
-      "act": "zkpo",
-      "label": "чл. 189, т. 19 от ЗКПО",
-      "inDegree": 1
-    },
-    {
       "id": "zkpo/chl-189v",
       "act": "zkpo",
       "label": "чл. 189в от ЗКПО",
@@ -69217,9 +69205,9 @@
       "inDegree": 0
     },
     {
-      "id": "zkpo/chl-260h1/t-134a",
+      "id": "zkpo/dr/par-1/t-134a",
       "act": "zkpo",
-      "label": "чл. 260х1, т. 134а от ЗКПО",
+      "label": "§ 1, т. 134а от ДР на ЗКПО",
       "inDegree": 1
     },
     {
@@ -183589,15 +183577,6 @@
       }
     },
     {
-      "source": "zkpo/chl-189/t-4/b-d",
-      "target": "zkpo/chl-189/t-19",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-4-b-d--r1",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
       "source": "zkpo/chl-189v",
       "target": "zkpo/chl-189",
       "status": "ok",
@@ -192130,9 +192109,8 @@
     },
     {
       "source": "zkpo/dr/par-1/t-134b",
-      "target": "zkpo/chl-260h1/t-134a",
-      "status": "defect",
-      "finding": "zkpo-dr-par-1-t-134b--r1",
+      "target": "zkpo/dr/par-1/t-134a",
+      "status": "ok",
       "live": {
         "from": "2025-01-01"
       }

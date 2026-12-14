@@ -23,7 +23,7 @@
       "references": 2127,
       "findings": {
         "proven": 0,
-        "probable": 7,
+        "probable": 5,
         "signal": 9
       }
     }
@@ -350266,13 +350266,13 @@
             "sup": 0
           }
         ],
-        "label": "т. 19 от Договора за функционирането на Европейския съюз",
+        "label": "т. 19 от Насоките за регионална държавна помощ",
         "slug": "t-19"
       },
       "kind": "explicit",
-      "quote": "т. 19",
+      "quote": "т. 19 (3) от Насоките за регионална държавна помощ",
       "start": 165,
-      "end": 170,
+      "end": 215,
       "live": {
         "from": "2023-01-01"
       }
@@ -350366,14 +350366,8 @@
         "slug": "chl-189/t-4/b-d"
       },
       "tgt": {
-        "act": "zkpo",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 189,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "item",
             "n": 19,
@@ -350381,13 +350375,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 189, т. 19 от ЗКПО",
-        "slug": "chl-189/t-19"
+        "label": "т. 19 от Насоките за регионална държавна помощ",
+        "slug": "t-19"
       },
       "kind": "explicit",
-      "quote": "т. 19",
+      "quote": "т. 19 (3) от Насоките за регионална държавна помощ",
       "start": 292,
-      "end": 297,
+      "end": 342,
       "live": {
         "from": "2023-01-01"
       }
@@ -412373,10 +412367,11 @@
         "act": "zkpo",
         "path": [
           {
-            "t": "art",
-            "n": 260,
-            "s": 22,
-            "sup": 1
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
           },
           {
             "t": "item",
@@ -412385,8 +412380,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 260х1, т. 134а от ЗКПО",
-        "slug": "chl-260h1/t-134a"
+        "label": "§ 1, т. 134а от ДР на ЗКПО",
+        "slug": "dr/par-1/t-134a"
       },
       "kind": "explicit",
       "quote": "чл. 260х1 и т. 134а",
@@ -412394,7 +412389,8 @@
       "end": 59,
       "live": {
         "from": "2025-01-01"
-      }
+      },
+      "intended": 2966
     },
     {
       "id": "zkpo-dr-par-2-al-1--r1",
@@ -426601,7 +426597,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:34:43+00:00",
+        "checked": "2026-12-14T08:42:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -426707,7 +426703,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:34:43+00:00",
+        "checked": "2026-12-14T08:42:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -426778,175 +426774,6 @@
       "explanation": {
         "bg": "§ 1, т. 65 от ДР на ЗКПО препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 301 – 307 от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 1, item 65 of the Additional Provisions of ЗКПО cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 301 – 307 от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
-    },
-    {
-      "id": "zkpo-chl-189-t-4-b-d--r1",
-      "act": "zkpo",
-      "reference": "zkpo-chl-189-t-4-b-d--r1",
-      "src": {
-        "act": "zkpo",
-        "path": [
-          {
-            "t": "art",
-            "n": 189,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 189, т. 4, б. „д“ от ЗКПО",
-        "slug": "chl-189/t-4/b-d"
-      },
-      "tgt": {
-        "act": "zkpo",
-        "path": [
-          {
-            "t": "art",
-            "n": 189,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 19,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 189, т. 19 от ЗКПО",
-        "slug": "chl-189/t-19"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2023-01-01"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=181204",
-          "sha256": "889252be0d7f1a433c5f3328b8bd8a5fc48c19b8c0a4815cfc93f42f7668a9a8",
-          "quote": "т. 19",
-          "fact": "чл. 189, т. 4, б. „д“ от ЗКПО препраща към чл. 189, т. 19 от ЗКПО"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3005",
-          "sha256": "e3c4a49a041be3a3d2b11762d72d708cb4761bf90b27020bbf2a5cea06a3461b",
-          "fact": "чл. 189, т. 19 от ЗКПО не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zkpo",
-        "theorem": "Corpus.Zkpo.f_zkpo_chl_189_t_4_b_d__r1",
-        "statement": "check corpus r_zkpo_chl_189_t_4_b_d__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_zkpo_chl_189_t_4_b_d__r1 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 189, т. 4, б. „д“ от ЗКПО → чл. 189, т. 19 от ЗКПО -/\ndef r_zkpo_chl_189_t_4_b_d__r1 : Reference :=\n  ⟨⟨13, [.art 189 0 0, .item 4 0 0, .letter 5]⟩, ⟨13, [.art 189 0 0, .item 19 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_189_t_4_b_d__r1 : check corpus r_zkpo_chl_189_t_4_b_d__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (13000096768, g13000096768)) (mem_join in_bk_Zkpo_11 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_189_t_4_b_d__r1_blame : firstBreak corpus r_zkpo_chl_189_t_4_b_d__r1 = some (ymd 2023 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000096768, g13000096768)) (mem_join in_bk_Zkpo_11 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T08:34:43+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 189, т. 4, б. „д“ от ЗКПО препраща към чл. 189, т. 19 от ЗКПО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 189, item 4, letter „д“ of ЗКПО cites Art. 189, item 19 of ЗКПО, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "zkpo-dr-par-1-t-134b--r1",
-      "act": "zkpo",
-      "reference": "zkpo-dr-par-1-t-134b--r1",
-      "src": {
-        "act": "zkpo",
-        "path": [
-          {
-            "t": "sec",
-            "n": 1,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          },
-          {
-            "t": "item",
-            "n": 134,
-            "s": 2,
-            "sup": 0
-          }
-        ],
-        "label": "§ 1, т. 134б от ДР на ЗКПО",
-        "slug": "dr/par-1/t-134b"
-      },
-      "tgt": {
-        "act": "zkpo",
-        "path": [
-          {
-            "t": "art",
-            "n": 260,
-            "s": 22,
-            "sup": 1
-          },
-          {
-            "t": "item",
-            "n": 134,
-            "s": 1,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 260х1, т. 134а от ЗКПО",
-        "slug": "chl-260h1/t-134a"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-01-01"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=233694",
-          "sha256": "ea8d3a9bdf28891448a3a1bd9d0da3e2e560c5f1ac1135d7bd7786932da96588",
-          "quote": "чл. 260х1 и т. 134а",
-          "fact": "§ 1, т. 134б от ДР на ЗКПО препраща към чл. 260х1, т. 134а от ЗКПО"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3005",
-          "sha256": "e3c4a49a041be3a3d2b11762d72d708cb4761bf90b27020bbf2a5cea06a3461b",
-          "fact": "чл. 260х1, т. 134а от ЗКПО не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Zkpo",
-        "theorem": "Corpus.Zkpo.f_zkpo_dr_par_1_t_134b__r1",
-        "statement": "check corpus r_zkpo_dr_par_1_t_134b__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_zkpo_dr_par_1_t_134b__r1 = some (ymd 2025 1 1)",
-        "source": "/-- § 1, т. 134б от ДР на ЗКПО → чл. 260х1, т. 134а от ЗКПО -/\ndef r_zkpo_dr_par_1_t_134b__r1 : Reference :=\n  ⟨⟨13, [.sec .dr 1 0 0, .item 134 2 0]⟩, ⟨13, [.art 260 22 1, .item 134 1 0]⟩, .explicit, ⟨(ymd 2025 1 1), none⟩, none⟩\ntheorem f_zkpo_dr_par_1_t_134b__r1 : check corpus r_zkpo_dr_par_1_t_134b__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (13000133297, g13000133297)) (mem_join in_bk_Zkpo_16s1 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_dr_par_1_t_134b__r1_blame : firstBreak corpus r_zkpo_dr_par_1_t_134b__r1 = some (ymd 2025 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000133297, g13000133297)) (mem_join in_bk_Zkpo_16s1 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T08:34:43+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 1, т. 134б от ДР на ЗКПО препраща към чл. 260х1, т. 134а от ЗКПО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 1, item 134б of the Additional Provisions of ЗКПО cites Art. 260х1, item 134а of ЗКПО, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -427022,7 +426849,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:34:43+00:00",
+        "checked": "2026-12-14T08:42:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -427103,7 +426930,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:34:43+00:00",
+        "checked": "2026-12-14T08:42:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -427488,7 +427315,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:34:43+00:00",
+        "checked": "2026-12-14T08:42:50+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

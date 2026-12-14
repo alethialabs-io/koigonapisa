@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+import httpx
+
 from murtvi.sources.http import FetchError, PoliteClient, ensure_allowed_host
 from murtvi.store import Manifest, ManifestEntry, RawStore, sha256_hex, utc_now
 
@@ -89,14 +91,17 @@ class Fetcher:
         *,
         body: bytes | None = None,
         content_type: str | None = None,
+        session: httpx.Cookies | None = None,
     ) -> Fetched:
+        """Cache-first fetch. With a ``session`` the request is always sent (a session
+        cannot be replayed from the store) and its response is stored and pinned as usual."""
         ensure_allowed_host(url)
         if urlsplit(url).scheme not in ("http", "https"):
             raise ValueError(f"unsupported URL scheme: {url!r}")
         method = method.upper()
         body_sha = sha256_hex(body) if body is not None else None
         manifest = self.manifest_for(url)
-        if not self.refresh:
+        if not self.refresh and session is None:
             hit = manifest.lookup(method, url, body_sha)
             if hit is not None and not self.store.has(hit.sha256):
                 if not self.refetch_missing:
@@ -109,7 +114,7 @@ class Fetcher:
             if hit is not None:
                 return Fetched(hit, self.store.get(hit.sha256), cached=True)
         headers = {"Content-Type": content_type} if content_type else None
-        resp = self.client.request(method, url, content=body, headers=headers)
+        resp = self.client.request(method, url, content=body, headers=headers, session=session)
         if resp.status_code >= 400:
             raise FetchError(f"{method} {url} → HTTP {resp.status_code}")
         data = resp.content
@@ -126,6 +131,16 @@ class Fetcher:
         )
         manifest.append(entry)
         return Fetched(entry, data, cached=False)
+
+    def cached(self, method: str, url: str, body: bytes | None = None) -> Fetched | None:
+        """The stored response for this request, or ``None``; never sends anything."""
+        if self.refresh:
+            return None
+        body_sha = sha256_hex(body) if body is not None else None
+        hit = self.manifest_for(url).lookup(method.upper(), url, body_sha)
+        if hit is None or not self.store.has(hit.sha256):
+            return None
+        return Fetched(hit, self.store.get(hit.sha256), cached=True)
 
     def get(self, url: str) -> Fetched:
         return self.fetch("GET", url)

@@ -163,17 +163,27 @@ class PoliteClient:
         *,
         content: bytes | None = None,
         headers: dict[str, str] | None = None,
+        session: httpx.Cookies | None = None,
     ) -> httpx.Response:
         host = ensure_allowed_host(url)
         if self.respect_robots and not self._robots_for(url, host).can_fetch(ROBOTS_AGENT, url):
             raise RobotsDisallowedError(f"robots.txt disallows {url}")
         # Stateless on purpose: the ДВ TOC (a JSF page) keeps the *first* idObj of a
         # session and serves that issue's materials for every later idObj (observed
-        # 2026-12-10). No official source we use needs a session. Cookies are merged into
-        # the request when it is built, so the jar is emptied before that.
+        # 2026-12-10). Cookies are merged into the request when it is built, so the jar is
+        # emptied before that. The one exception is an explicit ``session``: the pages of a
+        # ДВ table of contents after the first are JSF postbacks that need the session of
+        # the GET that served page 1 (:func:`murtvi.sources.dv.fetch_issue_all`). Its cookies
+        # are sent with the request and updated from the response, and live only in it.
         self._http.cookies.clear()
-        request = self._http.build_request(method, url, content=content, headers=headers)
-        return self._send(host, request)
+        request = self._http.build_request(
+            method, url, content=content, headers=headers, cookies=session
+        )
+        response = self._send(host, request)
+        if session is not None:
+            session.extract_cookies(response)
+        self._http.cookies.clear()
+        return response
 
 
 __all__ = [

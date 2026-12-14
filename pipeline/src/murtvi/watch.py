@@ -85,7 +85,7 @@ def scan_issue(
     *,
     max_materials: int = 8,
 ) -> IssueReport:
-    _, toc = dv.fetch_issue(fetcher, id_obj)
+    _, toc = dv.fetch_issue_all(fetcher, id_obj)
     rep = IssueReport(id_obj, pub_date, len(toc.materials))
     read = 0
     for m in toc.materials:

@@ -147,7 +147,7 @@ def locate(
     if loc.id_obj is None:
         loc.note = "parliament.bg has no L_Act_dv_ID"
         return loc
-    _, toc = dv.fetch_issue(fetcher, loc.id_obj)
+    _, toc = dv.fetch_issue_all(fetcher, loc.id_obj)
     want = _norm_title(loc.title or "")
     hit = next((m for m in toc.materials if _norm_title(m.title)[:80] == want[:80]), None)
     if hit is None:
@@ -188,7 +188,7 @@ def locate_all(
     if first.id_obj is None:
         return [first]
     out = [first] if first.id_mat is not None else []
-    _, toc = dv.fetch_issue(fetcher, first.id_obj)
+    _, toc = dv.fetch_issue_all(fetcher, first.id_obj)
     for m in toc.materials:
         if m.id_mat == first.id_mat or not m.issuer.startswith("Народно събрание"):
             continue
@@ -209,7 +209,7 @@ def locate_all(
 def _scan_issue(
     fetcher: Fetcher, loc: Located, id_obj: int, genitive: str, *, max_materials: int
 ) -> Located:
-    _, toc = dv.fetch_issue(fetcher, id_obj)
+    _, toc = dv.fetch_issue_all(fetcher, id_obj)
     tried = set(loc.tried_titles)
     laws = [
         m

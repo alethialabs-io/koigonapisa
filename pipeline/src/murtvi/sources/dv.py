@@ -7,7 +7,9 @@ Verified 2026-12-10 (see pipeline/README.md for the full list):
 * All pages are served as UTF-8 (``Content-Type: text/html;charset=utf-8`` and a
   matching ``<meta>``); no windows-1251 seen. :func:`decode_html` still honors
   header → meta → BOM → strict UTF-8 → windows-1251, in that order.
-* ``materiali.faces?idObj=N`` (TOC) works with a plain GET, no JSF session. Its
+* ``materiali.faces?idObj=N`` (TOC) works with a plain GET, no JSF session. It lists
+  30 materials a page; the rest are JSF postbacks in the GET's session
+  (:func:`fetch_issue_all`). Its
   header line ("брой: 46, от дата 10.12.2026") is **wrong**: it shows the same
   value for every idObj. The real issue number and date are on each material
   page ("брой: 90, от дата 30.9.2026 г."), so take them from there.
@@ -24,8 +26,11 @@ Verified 2026-12-10 (see pipeline/README.md for the full list):
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from urllib.parse import urlencode
 
+import httpx
 from lxml import etree
 from lxml import html as lhtml
 
@@ -283,6 +288,84 @@ def parse_rss_channel_title(raw: bytes) -> str:
 def fetch_issue(fetcher: Fetcher, id_obj: int) -> tuple[Fetched, IssueToc]:
     f = fetcher.get(issue_url(id_obj))
     return f, parse_issue_toc(decode_html(f.content, f.content_type))
+
+
+TOC_URL = f"{BASE}/materiali.faces"
+_VIEWSTATE_RE = re.compile(
+    r'name="javax\.faces\.ViewState" id="javax\.faces\.ViewState" value="([^"]*)"'
+)
+
+
+def toc_next_page_body(page: str) -> bytes | None:
+    """The form a browser posts for "Следваща" on a contents page, or ``None`` when the page
+    has no ViewState. The ViewState is the same on every request for a view (observed
+    2026-12-14), so the body, and with it the manifest key of the next page, is
+    reproducible from the stored page."""
+    m = _VIEWSTATE_RE.findall(page)
+    if not m:
+        return None
+    return urlencode(
+        {
+            "active_tab": "2",
+            "material_form:not_first": "1",
+            "material_form_SUBMIT": "1",
+            "material_form:_link_hidden_": "",
+            "material_form:_idcl": "material_form:next_",
+            "javax.faces.ViewState": m[-1],
+        }
+    ).encode()
+
+
+def fetch_issue_all(fetcher: Fetcher, id_obj: int) -> tuple[list[Fetched], IssueToc]:
+    """Every material of an issue's contents, on every page.
+
+    ``materiali.faces`` lists 30 materials a page; "Намерени резултати" gives the total.
+    The later pages are JSF postbacks ("Следваща") within the session of the GET that
+    served page 1. They are read from the store when every page is there; otherwise page
+    1 is fetched again in a new session and the pages after it are posted in it. Every
+    page is pinned in the manifest like any other response."""
+    first, toc = fetch_issue(fetcher, id_obj)
+    total = toc.result_count or 0
+    if len(toc.materials) >= total:
+        return [first], toc
+
+    def walk(
+        page1: Fetched, post: Callable[[bytes], Fetched | None]
+    ) -> tuple[list[Fetched], list[TocMaterial]] | None:
+        pages, mats = (
+            [page1],
+            list(parse_issue_toc(decode_html(page1.content, page1.content_type)).materials),
+        )
+        seen = {m.id_mat for m in mats}
+        while len(mats) < total:
+            body = toc_next_page_body(decode_html(pages[-1].content, pages[-1].content_type))
+            if body is None:
+                break
+            f = post(body)
+            if f is None:
+                return None
+            new = [m for m in parse_issue_toc(decode_html(f.content, f.content_type)).materials
+                   if m.id_mat not in seen]  # fmt: skip
+            pages.append(f)
+            if not new:
+                break
+            mats += new
+            seen.update(m.id_mat for m in new)
+        return pages, mats
+
+    got = walk(first, lambda body: fetcher.cached("POST", TOC_URL, body))
+    if got is None:
+        session = httpx.Cookies()
+        live = fetcher.fetch("GET", issue_url(id_obj), session=session)
+        got = walk(
+            live,
+            lambda body: fetcher.fetch("POST", TOC_URL, body=body, session=session,
+                                       content_type="application/x-www-form-urlencoded"),
+        )  # fmt: skip
+        assert got is not None
+    pages, mats = got
+    return pages, IssueToc(materials=mats, header_unreliable=toc.header_unreliable,
+                           result_count=toc.result_count)  # fmt: skip
 
 
 def fetch_material(fetcher: Fetcher, id_mat: int) -> tuple[Fetched, Material]:

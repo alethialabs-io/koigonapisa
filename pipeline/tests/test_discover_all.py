@@ -36,7 +36,7 @@ def test_every_law_of_the_issue_that_names_the_act(monkeypatch: pytest.MonkeyPat
         return None, SimpleNamespace(issue_number=60, issue_date="2012-08-07",
                                      lines=bodies.get(id_mat, ["друго"]))  # fmt: skip
 
-    monkeypatch.setattr(dv, "fetch_issue", lambda *a: (None, toc))
+    monkeypatch.setattr(dv, "fetch_issue_all", lambda *a: (None, toc))
     monkeypatch.setattr(dv, "fetch_material", material)
     got = discover.locate_all(None, issue, {}, genitive="Закона за движението по пътищата")  # type: ignore[arg-type]
     assert [x.id_mat for x in got] == [67008, 67006]

@@ -46,5 +46,8 @@ describe("cross-act findings", () => {
     const r = kso.references.find((x) => x.tgt.act === "zdsl" && x.tgt.slug === "chl-105");
     expect(r, "КСО → ЗДСл чл. 105").toBeDefined();
     expect(zdsl.units.some((u) => u.slug === "chl-105")).toBe(true);
+    // чл. 7, ал. 2, т. 8: voided by КС Решение № 3/2019, whose note the seed never closes
+    const t8 = zdsl.units.find((u) => u.slug === "chl-7/al-2/t-8")!;
+    expect(t8.versions.at(-1)!.status).toBe("voided");
   });
 });

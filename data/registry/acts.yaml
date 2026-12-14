@@ -106,7 +106,11 @@ acts:
     title: Кодекс на труда
     short: КТ
     forms: [Кодекса на труда, Кодексът на труда]
-    promulgated: {year: 1986, number: 26, verified: false}
+    promulgated:
+      year: 1986
+      number: 26
+      verified: true
+      evidence: "ДВ бр. 89/2026, idMat=246111 — history note of the ЗИД на КТ"
 
   - slug: apk
     kind: kodeks

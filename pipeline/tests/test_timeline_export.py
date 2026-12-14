@@ -620,3 +620,21 @@ def test_a_seeded_acts_unchanged_words_date_from_its_promulgation() -> None:
     assert _enacted(c, ref, by_slug) == "2005-12-29"  # type: ignore[arg-type]
     c.seed.notes = {7: ["(Изм. – ДВ, бр. 1 от 2020 г.)"]}
     assert _enacted(c, ref, by_slug) == "2021-05-01"  # type: ignore[arg-type]
+
+
+def test_a_range_with_a_lettered_end_holds_its_numbered_interior() -> None:
+    # КТ чл. 167б, ал. 6: "по чл. 163 -167а" holds чл. 165 (repealed): a signal
+    from murtvi.export.build import _between_ends
+    from murtvi.model import Segment
+
+    assert _between_ends(Segment(t="art", n=165), "по чл. 163 -167а")
+    assert not _between_ends(Segment(t="art", n=163), "по чл. 163 -167а")
+    assert not _between_ends(Segment(t="art", n=165), "по чл. 163 и 167а")
+
+
+def test_amendments_of_an_earlier_code_are_spent() -> None:
+    from murtvi.export.build import _OTHER_ACT_LEAD_RE
+
+    assert _OTHER_ACT_LEAD_RE.match(
+        "В дял III и IV от Кодекса на труда от 1951 г. се правят следните изменения:"
+    )

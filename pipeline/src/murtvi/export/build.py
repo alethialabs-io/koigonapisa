@@ -1400,6 +1400,9 @@ _OTHER_ACT_LEAD_RE = re.compile(
     r"|^(?:Член|Чл\.)\s+\d+[а-я]?\s+от\s+[А-Я][^():;]{3,120}?\s+се\s+(?:изменя|допълва)"
     # "§ 4. Член 2 от Закона за задълженията и договорите се отменява." (ЗНА of 1973)
     r"|^(?:Член|Чл\.)\s+\d+[а-я]?\s+от\s+[А-Я][^():;]{3,120}?\s+се\s+отменя(?:ва)?\b"
+    # "§ 5. В дял III и IV от Кодекса на труда от 1951 г. се правят следните изменения:" (КТ)
+    r"|^(?:Във|В)\s+[^:;]{0,80}?\s+от\s+(?:Закона|Кодекса)\s+[^:;]{3,150}?\s+се\s+правят\s+"
+    r"следните\s+(?:изменения|допълнения)"
 )
 
 
@@ -1676,6 +1679,24 @@ def _range_interior(quote: str) -> set[tuple[str, int, int, int]]:
     return out
 
 
+def _between_ends(last: Segment, quote: str) -> bool:
+    """Strictly between the ends of a range whose members the text does not list: "по чл.
+    163 – 167а" (КТ чл. 167б, ал. 6) holds чл. 165, which ``expand`` leaves out (#33)."""
+    m = _DESIGNATOR_RE.search(quote)
+    cm = parse_citation(quote, m.start()) if m else None
+    for t in cm.targets if cm else ():
+        if t.end is None:
+            continue
+        a, b = t.start[-1], t.end[-1]
+        if a.t == b.t == last.t and (a.n, a.s, a.sup) < (last.n, last.s, last.sup) < (
+            b.n,
+            b.s,
+            b.sup,
+        ):
+            return True
+    return False
+
+
 def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) -> list[Finding]:
     """A range („чл. 164, ал. 1 – 7“) expands to one reference per member, all with the same
     span of the citing text. A defect in a member strictly inside the range (ал. 2–6 here)
@@ -1694,7 +1715,9 @@ def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) ->
         group = members.get(key, []) if key is not None and key[1] is not None else []
         q = next(r.quote for r in refs if r.id == f.reference)
         last = f.tgt.path[-1] if f.tgt.path else None
-        inside = last is not None and (last.t, last.n, last.s, last.sup) in _range_interior(q)
+        inside = last is not None and (
+            (last.t, last.n, last.s, last.sup) in _range_interior(q) or _between_ends(last, q)
+        )
         if inside and len(group) > 1 and any(m not in bad for m in group) and f.tier != "signal":
             f = found.model_copy(
                 update={

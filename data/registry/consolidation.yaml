@@ -1101,6 +1101,60 @@ acts:
         № 4/2021, is on § 2 of the ПЗР of the ЗД на ЗЗД, which the seed prints and the
         seed reader cuts as the amending law's own provisions.
 
+  kt:
+    # Seed (issue #17). The code (ДВ бр. 26 and 27/1986) and its amendments up to 2002 are on
+    # dv.parliament.bg only as issue files: the contents lists of бр. 94/1990, 100/1992 and
+    # 120/2002 hold no materials (HTML materials start in 2003). КТ starts from the
+    # consolidated text the Ministry of Justice publishes on its own site (as for НК, ЗНА and
+    # ЗЗД), current through ДВ бр. 99/2026 (КС Решение № 17/2026). The responsible ministry
+    # (МТСП) publishes its own text only as a PDF printed from an APIS .rtf, current through
+    # бр. 89/2026 and without paragraph structure; it served as a cross-check (see
+    # complete). Nothing amends КТ after the seed. The HTML and the text are pinned.
+    seed:
+      url: "https://mjs.bg/home/normdoc/1594373121"
+      original: "https://mjs.bg/home/normdoc/1594373121"
+      publisher: "Министерство на правосъдието"
+      origin: >-
+        Consolidated text served by the Ministry of Justice at mjs.bg ("Нормативни актове →
+        Кодекси"; also at portal.justice.government.bg/home/normdoc/1594373121), in the HTML
+        export layout of the НК, ЗНА and ЗЗД seeds (xmlns:ciela, rendered by the site's
+        PutCiela). КТ is not the Ministry of Justice's act: the responsible ministry is МТСП,
+        whose only text (mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2026/
+        kt-0926.pdf, sha256 96e266e1…a5bf, through бр. 89/2026) is a "Microsoft: Print To PDF"
+        of an APIS .rtf that loses the line structure (article headings run into the
+        paragraph before them); this text keeps one provision per line. It prints no
+        article headings ("Предмет и цел"): КТ's units carry none. Converted by
+        murtvi.parse.seed.apis_html_text.
+      captured: "2026-12-14"
+      fetched: "2026-12-14"
+      sha256: c30414b120861acce1cfee7aab7543da44e06b16670df5cf67de3cfcf4340597
+      format: "text/html"
+      converter: "murtvi.parse.seed.apis_html_text (lxml 6.2.1)"
+      text: seeds/kt.txt
+      textSha256: d1bfdf70428099e65587718961a4c592377d3768f42dc861d6f7ca446f21ec2b
+      through: {year: 2026, number: 99}
+      # КС Решение № 17/2026 (ДВ бр. 99 of 30.10.2026) is in force three days after its
+      # promulgation (Конституция чл. 151, ал. 2); every "в сила от" in the seed is earlier
+      inForce: "2026-11-03"
+    base: {}
+    amendments: []
+    complete:
+      through: "2026-12-14"
+      evidence: >-
+        The seed's history line ends with бр. 89/2026 (ЗИД на КТ, idMat=246111) and бр.
+        99/2026 (КС Решение № 17/2026 on чл. 355, printed in the seed's notes). Checked against
+        ДВ: 1499 texts that 101 amending materials of 2003–2026 give КТ (28 before 2009, found
+        on the ДВ issue list; 73 found with `murtvi discover`): 1104 are in the seed, 326 are
+        in units a later material changed, 40 are article headings (the seed prints none) and
+        29 differ by a renumbered point, a later change the checker does not attribute to КТ
+        (бр. 44/2020) or punctuation; none is a seed error. In бр. 105/2005 and 30/2006 no law
+        that names КТ was found. Cross-check with МТСП's PDF: of 30 provisions sampled from
+        the six most amended chapters, 28 read the same, 1 differs by commas МТСП added (чл.
+        333, ал. 5; the seed has ДВ бр. 103/2009's words) and 1 by a note left in МТСП's text
+        (чл. 360, ал. 2). After the seed, every law in ДВ бр. 99–111/2026 (the issues'
+        contents, read on dv.parliament.bg) was read: none amends КТ. КС (constcourt.bg
+        index, fetched 2026-12-10): Решения № 18–21/2026 do not concern КТ.
+
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are
     # not in the ДВ HTML archive. ЗНА starts from the Ministry of Justice's consolidated text

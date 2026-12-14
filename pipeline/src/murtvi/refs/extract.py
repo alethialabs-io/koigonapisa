@@ -172,12 +172,19 @@ def _act_tail(
     if (mc := _CURRENT_ACT_RE.match(text, at)) and (nm := registry.match_at(text, mc.end())):
         return nm.slug, nm.text, nm.end, False
     if nm := registry.match_at(text, at):
+        if (my := _ACT_YEAR_RE.match(text, nm.end)) is not None:
+            p = registry.get(nm.slug).promulgated
+            if p is not None and int(my.group(1)) != p.year:
+                # "по чл. 33, ал. 2 – 4 от Кодекса на труда от 1951 г." (КТ чл. 352, ал. 1,
+                # т. 8): an earlier act with the same title, not the one in the registry
+                return UNRESOLVED, nm.text + my.group(0), my.end(), False
         return nm.slug, nm.text, nm.end, False
     if mu := _UNKNOWN_ACT_RE.match(text, at):
         return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
     return None
 
 
+_ACT_YEAR_RE = re.compile(r"\s+от\s+(\d{4})\s+г\.")
 _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
 #: "по досегашния ред": a transitional provision on the order before this act
 _OLD_ORDER_RE = re.compile(r"\bпо\s+досегашния\s+ред\b", re.IGNORECASE)
@@ -236,7 +243,7 @@ _REL_AFTER_RE = re.compile(
     # "по т. 3 на ал. 1 от предходния член" (Конституция чл. 150, ал. 1)
     r"(?P<prev>\s+(?:на|от)\s+предходния\s+член\b)?|"
     # "след вземанията по т. 6 на чл. 136", "съгласно ал. 3 на чл. 244" (ЗЗД, 1950)
-    r"(?:чл\.|член)\s*(?P<art>\d+)(?P<art_s>[а-я])?(?![а-я\d])(?!\s*,?\s*(?:ал\.|т\.|б\.|буква|алинея|точка))"
+    r"(?P<kw>чл\.|член|§)\s*(?P<art>\d+)(?P<art_s>[а-я])?(?![а-я\d])(?!\s*,?\s*(?:ал\.|т\.|б\.|буква|алинея|точка))"
     r"(?!\s+(?:от|на)\s+(?:[А-Я]|същ)))"
 )
 #: "Ако деецът след деянието по предходния член …, наказанието е:" (НК чл. 343а, ал. 1)
@@ -260,6 +267,11 @@ def _relative_bases(
 ) -> list[Path]:
     if m.group("art"):
         s = letter_index(m.group("art_s")) if m.group("art_s") else 0
+        if m.group("kw") == "§":
+            # "Точки 1 – 4 на § 9 влизат в сила …" (КТ, ЗР § 17): a § of the citing § zone
+            if not src or src[0].t != "sec":
+                return []
+            return [(Segment(t="sec", n=int(m.group("art")), s=s, zone=src[0].zone),)]
         return [(Segment(t="art", n=int(m.group("art")), s=s),)]
     if not src or src[0].t != "art":
         return []

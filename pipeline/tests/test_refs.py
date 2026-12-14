@@ -27,6 +27,7 @@ def test_registry_covers_the_slice(registry):
     assert verified == {
         "apk",
         "gpk",
+        "kt",
         "nk",
         "npk",
         "ppzop",
@@ -364,3 +365,24 @@ def test_an_elided_alineya_of_the_only_alineya_with_points(registry):
     refs = extract_refs("в случаите по чл. 25, т. 5", act="npk", src=parse_slug("chl-24/al-4"),
                         registry=registry, exists=lambda p: path_slug(p) in units)  # fmt: skip
     assert [path_slug(r.path) for r in refs] == ["chl-25/al-1/t-5"]
+
+
+def test_an_earlier_act_with_the_same_title(registry):
+    # КТ чл. 352, ал. 1, т. 8: "по реда на чл. 33, ал. 2 – 4 от Кодекса на труда от 1951 г."
+    refs = extract_refs(
+        "по реда на чл. 33, ал. 2 – 4 от Кодекса на труда от 1951 г.",
+        act="kt", src=parse_slug("chl-352/al-1/t-8"), registry=registry, exists=lambda p: True,
+    )  # fmt: skip
+    assert {r.act for r in refs} == {UNRESOLVED}
+    # the year of the registry's own act keeps it
+    refs = extract_refs("по чл. 33 от Кодекса на труда от 1986 г.", act="zop",
+                        src=parse_slug("chl-1"), registry=registry)  # fmt: skip
+    assert [r.act for r in refs] == ["kt"]
+
+
+def test_points_named_before_their_paragraph_sign(registry):
+    # КТ, ЗР § 17: "Точки 1 – 4 на § 9 влизат в сила от деня на обнародването"
+    src = parse_slug("zr/par-17")
+    refs = extract_refs("Точки 1 – 4 на § 9 влизат в сила от деня", act="kt", src=src,
+                        registry=registry, exists=lambda p: True)  # fmt: skip
+    assert [path_slug(r.path) for r in refs] == [f"zr/par-9/t-{k}" for k in range(1, 5)]

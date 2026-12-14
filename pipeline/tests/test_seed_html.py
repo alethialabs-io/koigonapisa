@@ -173,3 +173,20 @@ def test_the_national_assemblys_constitution_text() -> None:
     assert [u.slug for u in act.units if u.slug.startswith("chl")] == [
         "chl-1", "chl-1/al-1", "chl-1/al-2", "chl-2", "chl-2/al-1", "chl-2/al-2"
     ]  # fmt: skip
+
+
+def test_kt_notes_on_paragraphs_points_and_sections() -> None:
+    # КТ (mjs.bg/home/normdoc/1594373121)
+    from murtvi.parse.seed import strip_notes
+
+    for line, want in [
+        (
+            "(3) (Ал. 1 отменена, предишна ал. 2 – изм., ДВ, бр. 100 от 1992 г.) Работникът",
+            "(3) Работникът",
+        ),
+        ("4. (т. 4 зал., предишна т. 5 – изм., ДВ, бр. 100 от 1992 г.) за работа", "4. за работа"),
+        ("(Ал. 2 – отм. – ДВ, бр. 100 от 1992 г.)", ""),
+        ("(Раздел ІІ „Основни права и задължения“ отм. – ДВ, бр. 100 от 1992 г.)", ""),
+    ]:
+        got, notes = strip_notes(line)
+        assert got == want and notes

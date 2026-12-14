@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:54:34Z",
+  "generatedAt": "2026-12-14T12:30:25Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -512,6 +512,33 @@
       }
     },
     {
+      "slug": "zut",
+      "kind": "zakon",
+      "title": "Закон за устройство на територията",
+      "short": "ЗУТ",
+      "promulgated": {
+        "year": 2001,
+        "number": 1,
+        "date": "2001-01-02"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 99,
+        "date": "2026-10-30"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 99.9,
+        "references": 1550,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
+          "signal": 4
+        }
+      }
+    },
+    {
       "slug": "zzd",
       "kind": "zakon",
       "title": "Закон за задълженията и договорите",
@@ -569,10 +596,10 @@
     }
   ],
   "totals": {
-    "acts": 20,
-    "references": 21226,
+    "acts": 21,
+    "references": 22776,
     "proven": 0,
     "probable": 47,
-    "signal": 86
+    "signal": 90
   }
 }

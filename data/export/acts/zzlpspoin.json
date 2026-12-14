@@ -38639,13 +38639,13 @@
         "module": "Corpus.Zzlpspoin",
         "theorem": "Corpus.Zzlpspoin.f_zzlpspoin_zr_par_9__r2",
         "statement": "check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 3)",
-        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨20, [.sec .zr 9 0 0]⟩, ⟨20, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 3), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (20000009728, g20000009728)) (mem_join in_bk_Zzlpspoin_1 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000009728, g20000009728)) (mem_join in_bk_Zzlpspoin_1 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 9 от ЗР на ЗЗЛПСПОИН → чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН -/\ndef r_zzlpspoin_zr_par_9__r2 : Reference :=\n  ⟨⟨21, [.sec .zr 9 0 0]⟩, ⟨21, [.art 19 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2023 5 3), none⟩, none⟩\ntheorem f_zzlpspoin_zr_par_9__r2 : check corpus r_zzlpspoin_zr_par_9__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (21000009728, g21000009728)) (mem_join in_bk_Zzlpspoin_1 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zzlpspoin_zr_par_9__r2_blame : firstBreak corpus r_zzlpspoin_zr_par_9__r2 = some (ymd 2023 5 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (21000009728, g21000009728)) (mem_join in_bk_Zzlpspoin_1 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T12:19:42+00:00",
+        "checked": "2026-12-14T12:51:20+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

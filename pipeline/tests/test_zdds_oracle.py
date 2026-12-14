@@ -201,6 +201,40 @@ def test_a_recipe_override_reads_an_ambiguous_op_everywhere() -> None:
     assert run(recipe).count("10 дни") == 3
 
 
+def test_a_recipe_override_marks_a_repeated_change_as_an_expected_no_op() -> None:
+    from dataclasses import replace as dc_replace
+
+    from murtvi.export.build import Recipe
+
+    # ДВ бр. 19/2015, § 11 (ЗДвП) repeats a rename ДВ бр. 14/2015, § 40 made everywhere (#120)
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Първа.", "(2) До 10 дни от събитието.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 се правят следните изменения:",
+           "1. В ал. 2 думите „5 дни“ се заменят с „10 дни“.",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    am = dc_replace(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), id_mat=777)
+    recipe = Recipe("zpp", {}, [{"idMat": 777, "overrides": [
+        {"instruction": "§ 1, т. 1", "redundant": True, "reason": "r"}]}])  # fmt: skip
+
+    def run(r: Recipe | None) -> list[tuple[bool, list[str]]]:
+        c = consolidate_sources(
+            slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+            base=(src("zpp", 12, "2019-02-08"), base), amendments=[(am, zid)], recipe=r,
+        )  # fmt: skip
+        assert c.history.versions["chl-1/al-2"][-1].node.text == "До 10 дни от събитието."
+        return [(s.ok, s.warnings) for _, s in c.history.steps if s.op.kind == "replace-words"]
+
+    assert [ok for ok, _ in run(None)] == [False]
+    [(ok, warnings)] = run(recipe)
+    assert ok and any("expected no-op" in w for w in warnings)
+
+
 def test_a_whole_quoted_sentence_then_another_instruction_is_not_a_term() -> None:
     # ДВ бр. 62/2016, § 148 (ЗСВ чл. 258, ал. 1): "изречение второ се изменя така: „През
     # време на обучението … правосъдието.“ и се създава изречение трето: „…“"

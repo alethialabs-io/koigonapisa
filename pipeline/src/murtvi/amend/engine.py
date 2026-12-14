@@ -416,6 +416,10 @@ class ActState:
 
     def apply(self, op: AmendOp, change: Change) -> Step:
         step = Step(op=op, source=change.source, ok=True)
+        if op.note and "redundant" in op.note.split("; "):
+            # the recipe records that an earlier law already did this (#120)
+            step.warnings.append("expected no-op: an earlier law already made this change")
+            return step
         try:
             handler = _HANDLERS.get(op.kind)
             if handler is None:

@@ -981,7 +981,8 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
            ambiguous: true, reason: "…"}]}
 
     ("В ал. 4 думите „5 дни“ се заменят с „10 дни“", ДВ бр. 110/2026, § 32, ЗДДС чл. 113:
-    one deadline written three times)."""
+    one deadline written three times). ``redundant: true`` marks an op an earlier law
+    already carried out: an expected no-op, applied as nothing (#120)."""
     if recipe is None:
         return loc
     for spec in recipe.amendments:
@@ -995,6 +996,7 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
             if "quoted" in ov and ov["quoted"] not in (loc.op.old, loc.op.anchor):
                 continue  # one op of several in the instruction: the one quoting these words
             note = "; ".join(x for x in (loc.op.note, "ambiguous" if ov.get("ambiguous")
+                                         else None, "redundant" if ov.get("redundant")
                                          else None) if x) or None  # fmt: skip
             # "след думите „чл. 163а“ се добавя „ал. 2“" where the text reads „чл. 161 и
             # 163а“ (ДВ бр. 102/2022, § 17, ЗДДС чл. 117, ал. 1, т. 4): the words as meant

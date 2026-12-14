@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any
@@ -111,6 +112,10 @@ def test_mirror_predicts_and_mismatch_is_rejected(tmp_path: Path) -> None:
 @pytest.mark.skipif(
     shutil.which("lake") is None and not (Path.home() / ".elan/bin/lake").exists(),
     reason="Lean toolchain not installed",
+)
+@pytest.mark.skipif(
+    not (os.environ.get("CI") or os.environ.get("MURTVI_LEAN")),
+    reason="builds Lean: on CI, or locally with MURTVI_LEAN=1 (no Lean builds on dev machines)",
 )
 def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
     exp = fictional_export(tmp_path / "export")

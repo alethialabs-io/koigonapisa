@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:53:01Z",
+  "generatedAt": "2026-12-14T10:31:59Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -248,6 +248,33 @@
       "health": {
         "score": 99.4,
         "references": 380,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
+          "signal": 0
+        }
+      }
+    },
+    {
+      "slug": "tz",
+      "kind": "zakon",
+      "title": "Търговски закон",
+      "short": "ТЗ",
+      "promulgated": {
+        "year": 1991,
+        "number": 48,
+        "date": "1991-06-18"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 69,
+        "date": "2026-07-31"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 99.9,
+        "references": 1490,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -542,10 +569,10 @@
     }
   ],
   "totals": {
-    "acts": 19,
-    "references": 19726,
+    "acts": 20,
+    "references": 21216,
     "proven": 0,
-    "probable": 45,
+    "probable": 48,
     "signal": 86
   }
 }

@@ -9213,13 +9213,13 @@
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r2",
         "statement": "check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨15, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨15, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000014848, g15000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000014848, g15000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨16, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨16, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (16000014848, g16000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000014848, g16000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:53:31+00:00",
+        "checked": "2026-12-14T10:47:58+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9291,13 +9291,13 @@
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r3",
         "statement": "check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 30 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r3 : Reference :=\n  ⟨⟨15, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨15, [.art 30 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 104⟩\ntheorem f_zna_pzr_par_2_al_1__r3 : check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000015360, g15000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r3_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000015360, g15000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 30 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r3 : Reference :=\n  ⟨⟨16, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨16, [.art 30 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 104⟩\ntheorem f_zna_pzr_par_2_al_1__r3 : check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (16000015360, g16000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r3_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000015360, g16000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:53:31+00:00",
+        "checked": "2026-12-14T10:47:58+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9369,13 +9369,13 @@
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_2__r1",
         "statement": "check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 2 от ПЗР на ЗНА → чл. 31 от ЗНА -/\ndef r_zna_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨15, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨15, [.art 31 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 105⟩\ntheorem f_zna_pzr_par_2_al_2__r1 : check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000015872, g15000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000015872, g15000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2, ал. 2 от ПЗР на ЗНА → чл. 31 от ЗНА -/\ndef r_zna_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨16, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨16, [.art 31 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 105⟩\ntheorem f_zna_pzr_par_2_al_2__r1 : check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (16000015872, g16000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000015872, g16000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:53:31+00:00",
+        "checked": "2026-12-14T10:47:58+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

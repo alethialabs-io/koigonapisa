@@ -213861,13 +213861,13 @@
         "module": "Corpus.Zdfl",
         "theorem": "Corpus.Zdfl.f_zdfl_pzr_par_10__r3",
         "statement": "check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1)",
-        "source": "/-- § 10 от ПЗР на ЗДДФЛ → чл. 59, ал. 1 от ЗДДФЛ -/\ndef r_zdfl_pzr_par_10__r3 : Reference :=\n  ⟨⟨12, [.sec .pzr 10 0 0]⟩, ⟨12, [.art 59 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 451⟩\ntheorem f_zdfl_pzr_par_10__r3 : check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000030208, g12000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_pzr_par_10__r3_blame : firstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000030208, g12000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 10 от ПЗР на ЗДДФЛ → чл. 59, ал. 1 от ЗДДФЛ -/\ndef r_zdfl_pzr_par_10__r3 : Reference :=\n  ⟨⟨13, [.sec .pzr 10 0 0]⟩, ⟨13, [.art 59 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 451⟩\ntheorem f_zdfl_pzr_par_10__r3 : check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (13000030208, g13000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_pzr_par_10__r3_blame : firstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000030208, g13000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T09:53:31+00:00",
+        "checked": "2026-12-14T10:47:58+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

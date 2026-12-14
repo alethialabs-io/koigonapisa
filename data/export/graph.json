@@ -8404,7 +8404,7 @@
       "id": "dopk/chl-184/al-1",
       "act": "dopk",
       "label": "чл. 184, ал. 1 от ДОПК",
-      "inDegree": 5
+      "inDegree": 4
     },
     {
       "id": "dopk/chl-184/al-2",
@@ -8476,7 +8476,7 @@
       "id": "dopk/chl-184",
       "act": "dopk",
       "label": "чл. 184 от ДОПК",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "dopk/chl-185",
@@ -54145,12 +54145,6 @@
       "inDegree": 0
     },
     {
-      "id": "zdvp/chl-140/al-7",
-      "act": "zdvp",
-      "label": "чл. 140, ал. 7 от ЗДвП",
-      "inDegree": 0
-    },
-    {
       "id": "zdvp/chl-143/al-14",
       "act": "zdvp",
       "label": "чл. 143, ал. 14 от ЗДвП",
@@ -54797,6 +54791,12 @@
       "act": "zdvp",
       "label": "чл. 80а, ал. 2, т. 2 от ЗДвП",
       "inDegree": 2
+    },
+    {
+      "id": "zdvp/chl-140/al-8",
+      "act": "zdvp",
+      "label": "чл. 140, ал. 8 от ЗДвП",
+      "inDegree": 0
     },
     {
       "id": "zdvp/chl-189z",
@@ -80731,10 +80731,10 @@
     },
     {
       "source": "dopk/chl-189/al-1",
-      "target": "dopk/chl-184/al-1",
+      "target": "dopk/chl-184",
       "status": "ok",
       "live": {
-        "from": "2021-05-01"
+        "from": "2023-08-05"
       }
     },
     {
@@ -80742,7 +80742,7 @@
       "target": "dopk/chl-189/al-1",
       "status": "ok",
       "live": {
-        "from": "2021-05-01"
+        "from": "2023-08-05"
       }
     },
     {
@@ -153410,14 +153410,6 @@
       }
     },
     {
-      "source": "zdvp/chl-140/al-7",
-      "target": "zdvp/chl-140/al-2",
-      "status": "ok",
-      "live": {
-        "from": "2017-07-27"
-      }
-    },
-    {
       "source": "zdvp/chl-143/al-14",
       "target": "zdvp/chl-140/al-2",
       "status": "ok",
@@ -154856,6 +154848,14 @@
       "status": "ok",
       "live": {
         "from": "2026-02-14"
+      }
+    },
+    {
+      "source": "zdvp/chl-140/al-8",
+      "target": "zdvp/chl-140/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-11"
       }
     },
     {

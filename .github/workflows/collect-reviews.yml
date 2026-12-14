@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Lawyers' opinions from /pregled arrive as public issues labelled legal-review. Once a day
+# collect them into review/rounds/public/answers.jsonl and data/reviews/opinions.json, so each
+# finding page shows its opinions after the next deploy. Nothing is committed when nothing changed.
+name: collect-reviews
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: read
+  actions: write  # a push by this token starts no workflow: start the deploy by dispatch
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect-reviews.py
+      - name: Commit if changed
+        run: |
+          git add review/rounds/public data/reviews
+          if git diff --cached --quiet; then echo "no new opinions"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "review: collect lawyers' opinions (run ${GITHUB_RUN_ID})"
+          git push origin HEAD:main
+          gh workflow run deploy-azure.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

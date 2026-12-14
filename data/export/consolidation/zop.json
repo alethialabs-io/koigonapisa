@@ -8,6 +8,7 @@
   "baseInForce": "2016-04-15",
   "steps": [
     {
+      "scope": "body",
       "source": "zid-zop-2016-34",
       "dv": "бр. 34/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=103268",
@@ -36,6 +37,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-dopk-2017-63",
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116448",
@@ -64,6 +66,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-dopk-2017-63",
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116448",
@@ -92,6 +95,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-dopk-2017-63",
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116448",
@@ -120,6 +124,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-dopk-2017-63",
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116448",
@@ -148,6 +153,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zedep-2017-85",
       "dv": "бр. 85/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=118838",
@@ -176,6 +182,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-kt-2017-102",
       "dv": "бр. 102/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120933",
@@ -205,6 +212,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-kt-2017-102",
       "dv": "бр. 102/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120933",
@@ -234,6 +242,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-kt-2017-102",
       "dv": "бр. 102/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120933",
@@ -263,6 +272,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-kt-2017-102",
       "dv": "бр. 102/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120933",
@@ -292,6 +302,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-dopk-2017-63",
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116448",
@@ -327,6 +338,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zk-2017-96",
       "dv": "бр. 96/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120044",
@@ -362,6 +374,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zk-2017-96",
       "dv": "бр. 96/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120044",
@@ -391,6 +404,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zk-2017-96",
       "dv": "бр. 96/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=120044",
@@ -420,6 +434,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpkonpi-2018-7",
       "dv": "бр. 7/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=121757",
@@ -444,6 +459,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpfi-2018-15",
       "dv": "бр. 15/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122475",
@@ -471,6 +487,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpfi-2018-15",
       "dv": "бр. 15/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122475",
@@ -498,6 +515,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpfi-2018-15",
       "dv": "бр. 15/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122475",
@@ -525,6 +543,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpfi-2018-15",
       "dv": "бр. 15/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122475",
@@ -552,6 +571,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpfi-2018-15",
       "dv": "бр. 15/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122475",
@@ -579,6 +599,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpfi-2018-15",
       "dv": "бр. 15/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122475",
@@ -606,6 +627,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-17",
       "dv": "бр. 17/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=122793",
@@ -634,6 +656,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-30",
       "dv": "бр. 30/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=124668",
@@ -662,6 +685,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-ztmtm-2018-24",
       "dv": "бр. 24/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=123923",
@@ -691,6 +715,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -719,6 +744,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -748,6 +774,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -776,6 +803,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -808,6 +836,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -846,6 +875,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -874,6 +904,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -901,6 +932,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -926,6 +958,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -954,6 +987,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -982,6 +1016,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1010,6 +1045,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1041,6 +1077,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1072,6 +1109,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1099,6 +1137,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1127,6 +1166,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1161,6 +1201,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1193,6 +1234,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1221,6 +1263,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1247,6 +1290,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1274,6 +1318,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1302,6 +1347,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1330,6 +1376,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1357,6 +1404,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-49",
       "dv": "бр. 49/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=127080",
@@ -1385,6 +1433,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zp-2018-80",
       "dv": "бр. 80/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130146",
@@ -1414,6 +1463,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1440,6 +1490,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1496,6 +1547,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1575,6 +1627,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1600,6 +1653,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1625,6 +1679,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1652,6 +1707,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1677,6 +1733,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1702,6 +1759,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1732,6 +1790,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1758,6 +1817,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1783,6 +1843,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1808,6 +1869,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1834,6 +1896,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1859,6 +1922,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1885,6 +1949,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1910,6 +1975,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1944,6 +2010,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -1974,6 +2041,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2000,6 +2068,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2032,6 +2101,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2061,6 +2131,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2087,6 +2158,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zbnzkg-2018-102",
       "dv": "бр. 102/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132509",
@@ -2124,6 +2196,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zhu-2018-105",
       "dv": "бр. 105/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132871",
@@ -2152,6 +2225,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zhu-2018-105",
       "dv": "бр. 105/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132871",
@@ -2180,6 +2254,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2207,6 +2282,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2234,6 +2310,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2262,6 +2339,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2290,6 +2368,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2316,6 +2395,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2342,6 +2422,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2370,6 +2451,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2397,6 +2479,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2423,6 +2506,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2451,6 +2535,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2478,6 +2563,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2506,6 +2592,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2535,6 +2622,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2562,6 +2650,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2589,6 +2678,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2616,6 +2706,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2643,6 +2734,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2670,6 +2762,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2697,6 +2790,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2724,6 +2818,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2751,6 +2846,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2778,6 +2874,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2805,6 +2902,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2836,6 +2934,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2865,6 +2964,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2892,6 +2992,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2919,6 +3020,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2947,6 +3049,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -2974,6 +3077,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3001,6 +3105,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3027,6 +3132,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3055,6 +3161,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3086,6 +3193,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3113,6 +3221,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3140,6 +3249,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3168,6 +3278,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3194,6 +3305,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3222,6 +3334,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3249,6 +3362,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3276,6 +3390,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3302,6 +3417,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3329,6 +3445,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3357,6 +3474,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3383,6 +3501,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3411,6 +3530,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3469,6 +3589,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3519,6 +3640,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3548,6 +3670,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3575,6 +3698,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3606,6 +3730,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3634,6 +3759,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3662,6 +3788,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3690,6 +3817,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3723,6 +3851,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3753,6 +3882,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3781,6 +3911,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3809,6 +3940,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3836,6 +3968,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3864,6 +3997,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3891,6 +4025,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3917,6 +4052,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3943,6 +4079,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -3977,6 +4114,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4005,6 +4143,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4030,6 +4169,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4056,6 +4196,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4084,6 +4225,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4110,6 +4252,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4138,6 +4281,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4165,6 +4309,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4193,6 +4338,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4219,6 +4365,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4246,6 +4393,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4273,6 +4421,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4300,6 +4449,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4327,6 +4477,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4355,6 +4506,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4381,6 +4533,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4414,6 +4567,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4442,6 +4596,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4470,6 +4625,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4501,6 +4657,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4529,6 +4686,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4578,6 +4736,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4609,6 +4768,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4636,6 +4796,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4667,6 +4828,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4701,6 +4863,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4728,6 +4891,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4759,6 +4923,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4790,6 +4955,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4821,6 +4987,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4849,6 +5016,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4877,6 +5045,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4903,6 +5072,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4930,6 +5100,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4956,6 +5127,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -4984,6 +5156,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5011,6 +5184,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5039,6 +5213,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5064,6 +5239,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5094,6 +5270,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5122,6 +5299,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5153,6 +5331,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5184,6 +5363,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5212,6 +5392,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5238,6 +5419,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5280,6 +5462,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5306,6 +5489,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5336,6 +5520,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5363,6 +5548,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5394,6 +5580,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5421,6 +5608,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5457,6 +5645,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5486,6 +5675,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5526,6 +5716,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5554,6 +5745,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5588,6 +5780,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5615,6 +5808,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5642,6 +5836,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5668,6 +5863,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5696,6 +5892,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5724,6 +5921,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5752,6 +5950,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5779,6 +5978,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5806,6 +6006,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5836,6 +6037,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5864,6 +6066,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5891,6 +6094,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5918,6 +6122,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5946,6 +6151,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -5974,6 +6180,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6000,6 +6207,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6027,6 +6235,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6053,6 +6262,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6080,6 +6290,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6108,6 +6319,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6136,6 +6348,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6162,6 +6375,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6188,6 +6402,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6214,6 +6429,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6242,6 +6458,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6269,6 +6486,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6303,6 +6521,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6335,6 +6554,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6362,6 +6582,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6394,6 +6615,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6425,6 +6647,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6452,6 +6675,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6477,6 +6701,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6504,6 +6729,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6532,6 +6758,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6559,6 +6786,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6597,6 +6825,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6624,6 +6853,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6652,6 +6882,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6678,6 +6909,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6709,6 +6941,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6737,6 +6970,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6766,6 +7000,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6793,6 +7028,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6819,6 +7055,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6844,6 +7081,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6875,6 +7113,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6906,6 +7145,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6938,6 +7178,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6966,6 +7207,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -6995,6 +7237,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7021,6 +7264,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7047,6 +7291,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7074,6 +7319,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7105,6 +7351,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7133,6 +7380,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7158,6 +7406,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7184,6 +7433,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7211,6 +7461,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7239,6 +7490,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7275,6 +7527,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7303,6 +7556,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7337,6 +7591,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7364,6 +7619,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7393,6 +7649,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7421,6 +7678,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7449,6 +7707,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7477,6 +7736,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7505,6 +7765,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7532,6 +7793,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7560,6 +7822,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7600,6 +7863,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7627,6 +7891,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7655,6 +7920,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7695,6 +7961,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7729,6 +7996,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7754,6 +8022,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7788,6 +8057,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7813,6 +8083,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7841,6 +8112,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7868,6 +8140,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7895,6 +8168,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7927,6 +8201,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -7967,6 +8242,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8002,6 +8278,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8033,6 +8310,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8064,6 +8342,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8095,6 +8374,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8123,6 +8403,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8150,6 +8431,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8177,6 +8459,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8205,6 +8488,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8233,6 +8517,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8260,6 +8545,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8287,6 +8573,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8315,6 +8602,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8343,6 +8631,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8371,6 +8660,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8397,6 +8687,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8425,6 +8716,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8453,6 +8745,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8491,6 +8784,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8553,6 +8847,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8593,6 +8888,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8620,6 +8916,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8647,6 +8944,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8685,6 +8983,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8717,6 +9016,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8751,6 +9051,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8779,6 +9080,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8806,6 +9108,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8856,6 +9159,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8884,6 +9188,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8930,6 +9235,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8957,6 +9263,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -8985,6 +9292,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9011,6 +9319,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9038,6 +9347,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9064,6 +9374,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9092,6 +9403,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9120,6 +9432,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9148,6 +9461,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9176,6 +9490,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9207,6 +9522,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9235,6 +9551,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9265,6 +9582,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9293,6 +9611,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9321,6 +9640,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9348,6 +9668,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9376,6 +9697,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9403,6 +9725,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9430,6 +9753,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9458,6 +9782,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9489,6 +9814,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9523,6 +9849,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9551,6 +9878,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9578,6 +9906,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9612,6 +9941,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9646,6 +9976,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9674,6 +10005,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9701,6 +10033,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9727,6 +10060,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9761,6 +10095,7 @@
       "warnings": []
     },
     {
+      "scope": "annex",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9790,6 +10125,7 @@
       ]
     },
     {
+      "scope": "annex",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9815,6 +10151,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zzld-2019-17",
       "dv": "бр. 17/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135056",
@@ -9844,6 +10181,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zzld-2019-17",
       "dv": "бр. 17/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135056",
@@ -9873,6 +10211,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zzld-2019-17",
       "dv": "бр. 17/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=135056",
@@ -9902,6 +10241,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9930,6 +10270,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9959,6 +10300,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -9986,6 +10328,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10014,6 +10357,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10041,6 +10385,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10069,6 +10414,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10094,6 +10440,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10128,6 +10475,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10153,6 +10501,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10181,6 +10530,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10211,6 +10561,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10237,6 +10588,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10290,6 +10642,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10318,6 +10671,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10348,6 +10702,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10376,6 +10731,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10404,6 +10760,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10432,6 +10789,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10460,6 +10818,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10488,6 +10847,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10520,6 +10880,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10548,6 +10909,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10576,6 +10938,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10601,6 +10964,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10628,6 +10992,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10655,6 +11020,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10682,6 +11048,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10711,6 +11078,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10737,6 +11105,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10768,6 +11137,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10795,6 +11165,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10826,6 +11197,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10854,6 +11226,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10882,6 +11255,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10909,6 +11283,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10935,6 +11310,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10963,6 +11339,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -10990,6 +11367,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11019,6 +11397,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11044,6 +11423,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11072,6 +11452,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11098,6 +11479,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11125,6 +11507,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11153,6 +11536,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11180,6 +11564,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11206,6 +11591,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11231,6 +11617,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11261,6 +11648,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11287,6 +11675,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11314,6 +11703,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11342,6 +11732,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11374,6 +11765,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11399,6 +11791,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11448,6 +11841,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11476,6 +11870,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11503,6 +11898,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11531,6 +11927,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11559,6 +11956,7 @@
       "warnings": []
     },
     {
+      "scope": "annex",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11587,6 +11985,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -11615,6 +12014,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11642,6 +12042,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11669,6 +12070,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11696,6 +12098,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11724,6 +12127,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11752,6 +12156,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11780,6 +12185,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11808,6 +12214,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11835,6 +12242,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11862,6 +12270,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11889,6 +12298,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11916,6 +12326,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11947,6 +12358,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -11973,6 +12385,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12001,6 +12414,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12029,6 +12443,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12059,6 +12474,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12087,6 +12503,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12115,6 +12532,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12142,6 +12560,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12169,6 +12588,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12196,6 +12616,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12223,6 +12644,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12251,6 +12673,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12278,6 +12701,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12310,6 +12734,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12337,6 +12762,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12368,6 +12794,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12395,6 +12822,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12423,6 +12851,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12449,6 +12878,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12475,6 +12905,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12507,6 +12938,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12533,6 +12965,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12559,6 +12992,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12590,6 +13024,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12618,6 +13053,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12649,6 +13085,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12677,6 +13114,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12747,6 +13185,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12775,6 +13214,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12815,6 +13255,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12843,6 +13284,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12874,6 +13316,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12905,6 +13348,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12933,6 +13377,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -12981,6 +13426,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13016,6 +13462,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13045,6 +13492,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13072,6 +13520,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13100,6 +13549,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13128,6 +13578,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13155,6 +13606,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13183,6 +13635,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13210,6 +13663,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13237,6 +13691,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13262,6 +13717,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13290,6 +13746,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13317,6 +13774,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13344,6 +13802,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13372,6 +13831,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13400,6 +13860,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13427,6 +13888,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13455,6 +13917,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13481,6 +13944,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13507,6 +13971,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13533,6 +13998,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13561,6 +14027,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13589,6 +14056,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13643,6 +14111,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13670,6 +14139,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13696,6 +14166,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13721,6 +14192,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13747,6 +14219,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13773,6 +14246,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13798,6 +14272,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13824,6 +14299,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13849,6 +14325,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13877,6 +14354,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13915,6 +14393,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13949,6 +14428,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -13974,6 +14454,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14001,6 +14482,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14027,6 +14509,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14052,6 +14535,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14080,6 +14564,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14115,6 +14600,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14143,6 +14629,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14171,6 +14658,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14207,6 +14695,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14232,6 +14721,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14258,6 +14748,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14286,6 +14777,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14313,6 +14805,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14341,6 +14834,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14369,6 +14863,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14394,6 +14889,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14422,6 +14918,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14451,6 +14948,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14477,6 +14975,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14504,6 +15003,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14531,6 +15031,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14563,6 +15064,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14591,6 +15093,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14619,6 +15122,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14686,6 +15190,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14714,6 +15219,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14741,6 +15247,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14767,6 +15274,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14803,6 +15311,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14831,6 +15340,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14858,6 +15368,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14884,6 +15395,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14911,6 +15423,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14939,6 +15452,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14967,6 +15481,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -14994,6 +15509,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15022,6 +15538,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15049,6 +15566,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15076,6 +15594,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15103,6 +15622,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15130,6 +15650,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15157,6 +15678,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15182,6 +15704,7 @@
       "warnings": []
     },
     {
+      "scope": "annex",
       "source": "zid-zop-2019-102",
       "dv": "бр. 102/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=144178",
@@ -15211,6 +15734,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zz-2020-23",
       "dv": "бр. 23/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=146941",
@@ -15240,6 +15764,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2018-86",
       "dv": "бр. 86/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130598",
@@ -15268,6 +15793,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15295,6 +15821,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15323,6 +15850,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15351,6 +15879,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15378,6 +15907,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15405,6 +15935,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15432,6 +15963,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15459,6 +15991,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15485,6 +16018,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15511,6 +16045,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15537,6 +16072,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15569,6 +16105,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15594,6 +16131,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15620,6 +16158,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15647,6 +16186,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15673,6 +16213,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15699,6 +16240,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15727,6 +16269,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15752,6 +16295,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15779,6 +16323,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15807,6 +16352,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15834,6 +16380,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15875,6 +16422,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15906,6 +16454,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15939,6 +16488,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15967,6 +16517,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -15998,6 +16549,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16038,6 +16590,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16069,6 +16622,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16100,6 +16654,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16131,6 +16686,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16179,6 +16735,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16207,6 +16764,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16234,6 +16792,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16261,6 +16820,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16288,6 +16848,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16316,6 +16877,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16341,6 +16903,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16367,6 +16930,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16398,6 +16962,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16426,6 +16991,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16453,6 +17019,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16480,6 +17047,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16507,6 +17075,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16534,6 +17103,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16561,6 +17131,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16587,6 +17158,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16627,6 +17199,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16655,6 +17228,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16681,6 +17255,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16709,6 +17284,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16737,6 +17313,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16765,6 +17342,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16794,6 +17372,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16820,6 +17399,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16848,6 +17428,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16875,6 +17456,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16906,6 +17488,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16946,6 +17529,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -16973,6 +17557,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17001,6 +17586,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17029,6 +17615,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17058,6 +17645,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17086,6 +17674,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17117,6 +17706,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17145,6 +17735,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17179,6 +17770,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17207,6 +17799,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17235,6 +17828,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17260,6 +17854,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17286,6 +17881,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17313,6 +17909,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17340,6 +17937,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17366,6 +17964,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17394,6 +17993,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17422,6 +18022,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17450,6 +18051,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17478,6 +18080,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17506,6 +18109,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17532,6 +18136,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17559,6 +18164,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17586,6 +18192,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17613,6 +18220,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17641,6 +18249,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17686,6 +18295,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17713,6 +18323,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17738,6 +18349,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17765,6 +18377,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17796,6 +18409,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2022-62",
       "dv": "бр. 62/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=175342",
@@ -17828,6 +18442,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2020-107",
       "dv": "бр. 107/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=154394",
@@ -17856,6 +18471,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpk-2023-84",
       "dv": "бр. 84/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199935",
@@ -17880,6 +18496,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zevi-2023-86",
       "dv": "бр. 86/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200211",
@@ -17909,6 +18526,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -17937,6 +18555,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -17963,6 +18582,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -17988,6 +18608,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18016,6 +18637,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18052,6 +18674,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18078,6 +18701,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18104,6 +18728,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18135,6 +18760,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18163,6 +18789,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18191,6 +18818,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18218,6 +18846,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18244,6 +18873,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18272,6 +18902,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18297,6 +18928,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18323,6 +18955,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18349,6 +18982,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18389,6 +19023,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18415,6 +19050,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18446,6 +19082,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18474,6 +19111,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18501,6 +19139,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18543,6 +19182,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18571,6 +19211,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18599,6 +19240,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18627,6 +19269,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18689,6 +19332,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18717,6 +19361,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18748,6 +19393,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18779,6 +19425,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18806,6 +19453,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18837,6 +19485,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18868,6 +19517,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18908,6 +19558,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18936,6 +19587,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18963,6 +19615,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -18995,6 +19648,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19022,6 +19676,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19054,6 +19709,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19079,6 +19735,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19106,6 +19763,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19135,6 +19793,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19163,6 +19822,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19191,6 +19851,7 @@
       "warnings": []
     },
     {
+      "scope": "annex",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19222,6 +19883,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19262,6 +19924,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19290,6 +19953,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19318,6 +19982,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19345,6 +20010,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19371,6 +20037,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19398,6 +20065,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19429,6 +20097,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19471,6 +20140,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19509,6 +20179,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19541,6 +20212,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19573,6 +20245,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19599,6 +20272,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19627,6 +20301,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19655,6 +20330,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19681,6 +20357,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19706,6 +20383,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19738,6 +20416,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19768,6 +20447,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19795,6 +20475,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19823,6 +20504,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19851,6 +20533,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19877,6 +20560,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19904,6 +20588,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19930,6 +20615,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19957,6 +20643,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -19988,6 +20675,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20019,6 +20707,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20047,6 +20736,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20074,6 +20764,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20100,6 +20791,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20127,6 +20819,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20155,6 +20848,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20181,6 +20875,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20209,6 +20904,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20237,6 +20933,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20271,6 +20968,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20299,6 +20997,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20326,6 +21025,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20354,6 +21054,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20383,6 +21084,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20411,6 +21113,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20439,6 +21142,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20466,6 +21170,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20492,6 +21197,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20520,6 +21226,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20548,6 +21255,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20576,6 +21284,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20608,6 +21317,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20656,6 +21366,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20683,6 +21394,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20709,6 +21421,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20739,6 +21452,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20767,6 +21481,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20794,6 +21509,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20820,6 +21536,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20848,6 +21565,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20874,6 +21592,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20901,6 +21620,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20927,6 +21647,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20955,6 +21676,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -20982,6 +21704,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21009,6 +21732,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21036,6 +21760,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21063,6 +21788,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21090,6 +21816,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21117,6 +21844,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21145,6 +21873,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21172,6 +21901,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21200,6 +21930,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21228,6 +21959,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21256,6 +21988,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21282,6 +22015,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21309,6 +22043,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21336,6 +22071,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21363,6 +22099,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21390,6 +22127,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21422,6 +22160,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21454,6 +22193,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21481,6 +22221,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21508,6 +22249,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21535,6 +22277,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21562,6 +22305,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21589,6 +22333,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21616,6 +22361,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21644,6 +22390,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21672,6 +22419,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21699,6 +22447,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21726,6 +22475,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21754,6 +22504,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21782,6 +22533,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21810,6 +22562,7 @@
       "warnings": []
     },
     {
+      "scope": "annex",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -21858,6 +22611,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zs-2023-105",
       "dv": "бр. 105/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201798",
@@ -21887,6 +22641,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zs-2023-105",
       "dv": "бр. 105/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=201798",
@@ -21920,6 +22675,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zdbrbg-2023-108",
       "dv": "бр. 108/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
@@ -21949,6 +22705,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zdbrbg-2023-108",
       "dv": "бр. 108/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
@@ -21978,6 +22735,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zdbrbg-2023-108",
       "dv": "бр. 108/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=202168",
@@ -22007,6 +22765,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22034,6 +22793,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22061,6 +22821,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22091,6 +22852,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22118,6 +22880,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22145,6 +22908,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22172,6 +22936,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22199,6 +22964,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22226,6 +22992,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22253,6 +23020,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22280,6 +23048,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22307,6 +23076,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22334,6 +23104,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22361,6 +23132,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22392,6 +23164,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22421,6 +23194,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22448,6 +23222,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22475,6 +23250,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22502,6 +23278,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22529,6 +23306,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22556,6 +23334,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22583,6 +23362,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22610,6 +23390,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22637,6 +23418,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22664,6 +23446,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22691,6 +23474,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22729,6 +23513,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22758,6 +23543,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22786,6 +23572,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22814,6 +23601,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22842,6 +23630,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22870,6 +23659,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22897,6 +23687,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22925,6 +23716,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -22953,6 +23745,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23011,6 +23804,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23039,6 +23833,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23067,6 +23862,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23094,6 +23890,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23120,6 +23917,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23183,6 +23981,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23210,6 +24009,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23237,6 +24037,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23265,6 +24066,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23292,6 +24094,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23319,6 +24122,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23344,6 +24148,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23372,6 +24177,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23399,6 +24205,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23424,6 +24231,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23451,6 +24259,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23477,6 +24286,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23505,6 +24315,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23531,6 +24342,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23556,6 +24368,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23584,6 +24397,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23611,6 +24425,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23640,6 +24455,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23668,6 +24484,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23705,6 +24522,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23733,6 +24551,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23761,6 +24580,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23788,6 +24608,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23815,6 +24636,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23842,6 +24664,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23870,6 +24693,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23897,6 +24721,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23925,6 +24750,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23957,6 +24783,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -23984,6 +24811,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24011,6 +24839,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zdfi-2024-11",
       "dv": "бр. 11/2024",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=204926",
@@ -24040,6 +24869,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24068,6 +24898,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24108,6 +24939,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24135,6 +24967,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24169,6 +25002,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24197,6 +25031,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zdbrb-2024-67",
       "dv": "бр. 67/2024",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=223984",
@@ -24232,6 +25067,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24288,6 +25124,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24324,6 +25161,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24351,6 +25189,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zop-2023-88",
       "dv": "бр. 88/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=200381",
@@ -24379,6 +25218,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-nk-2025-61",
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
@@ -24407,6 +25247,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-nk-2025-61",
       "dv": "бр. 61/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
@@ -24435,6 +25276,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zsp-2026-16",
       "dv": "бр. 16/2026",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241044",
@@ -24463,6 +25305,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zsp-2026-16",
       "dv": "бр. 16/2026",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241044",
@@ -24491,6 +25334,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpkslzpd-2026-51",
       "dv": "бр. 51/2026",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",
@@ -24519,6 +25363,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zpkslzpd-2026-51",
       "dv": "бр. 51/2026",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=243769",

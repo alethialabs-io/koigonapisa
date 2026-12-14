@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.7,
-      "references": 1856,
+      "references": 1857,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -248158,13 +248158,62 @@
         "slug": "chl-44/al-3"
       },
       "kind": "explicit",
-      "quote": "по ал. 3",
+      "quote": "по ал. 3 и/или 4",
       "start": 39,
-      "end": 47,
+      "end": 55,
       "live": {
         "from": "2016-04-15"
       },
       "intended": 517
+    },
+    {
+      "id": "zop-chl-44-al-5--r2",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 44,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 44, ал. 5 от ЗОП",
+        "slug": "chl-44/al-5"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 44,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 44, ал. 4 от ЗОП",
+        "slug": "chl-44/al-4"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 3 и/или 4",
+      "start": 39,
+      "end": 55,
+      "live": {
+        "from": "2016-04-15"
+      },
+      "intended": 520
     },
     {
       "id": "zop-chl-45-al-1--r1",
@@ -378293,13 +378342,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_27__r1",
         "statement": "check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21)",
-        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨18, [.sec .pzr 27 0 0]⟩, ⟨18, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (18000036352, g18000036352)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (18000036352, g18000036352)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨19, [.sec .pzr 27 0 0]⟩, ⟨19, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (19000036352, g19000036352)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000036352, g19000036352)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378410,13 +378459,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_5_b_b__r1",
         "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
-        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨18, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨18, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (18000034304, g18000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (18000034304, g18000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨19, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨19, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (19000034304, g19000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000034304, g19000034304)) (mem_join in_bk_Zop_4 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378509,13 +378558,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_6__r1",
         "statement": "check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨18, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨18, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (18000049664, g18000049664)) (mem_join in_bk_Zop_6 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (18000049664, g18000049664)) (mem_join in_bk_Zop_6 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨19, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨19, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (19000049664, g19000049664)) (mem_join in_bk_Zop_6 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000049664, g19000049664)) (mem_join in_bk_Zop_6 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378590,13 +378639,13 @@
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pril_14__r1",
         "statement": "check corpus r_zop_pril_14__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_zop_pril_14__r1 = some (ymd 2016 4 15)",
-        "source": "/-- Приложение № 14 от ЗОП → чл. 144, ал. 1, т. 11 от ЗОП -/\ndef r_zop_pril_14__r1 : Reference :=\n  ⟨⟨18, [.annex 14 0]⟩, ⟨18, [.art 144 0 0, .para 1 0 0, .item 11 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, none⟩\ntheorem f_zop_pril_14__r1 : check corpus r_zop_pril_14__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (18000073728, g18000073728)) (mem_join in_bk_Zop_9 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pril_14__r1_blame : firstBreak corpus r_zop_pril_14__r1 = some (ymd 2016 4 15) :=\n  (firstBreak_member parts_ok parts_asc (p := (18000073728, g18000073728)) (mem_join in_bk_Zop_9 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- Приложение № 14 от ЗОП → чл. 144, ал. 1, т. 11 от ЗОП -/\ndef r_zop_pril_14__r1 : Reference :=\n  ⟨⟨19, [.annex 14 0]⟩, ⟨19, [.art 144 0 0, .para 1 0 0, .item 11 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, none⟩\ntheorem f_zop_pril_14__r1 : check corpus r_zop_pril_14__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (19000073728, g19000073728)) (mem_join in_bk_Zop_9 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pril_14__r1_blame : firstBreak corpus r_zop_pril_14__r1 = some (ymd 2016 4 15) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000073728, g19000073728)) (mem_join in_bk_Zop_9 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

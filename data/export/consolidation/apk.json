@@ -8,6 +8,7 @@
   "baseInForce": "2006-07-12",
   "steps": [
     {
+      "scope": "body",
       "source": "zsv-2007-64",
       "dv": "бр. 64/2007",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=4034",
@@ -106,6 +107,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "gpk-2007-59",
       "dv": "бр. 59/2007",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3951",
@@ -134,6 +136,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "gpk-2007-59",
       "dv": "бр. 59/2007",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3951",
@@ -162,6 +165,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zprki-2008-94",
       "dv": "бр. 94/2008",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=10141",
@@ -188,6 +192,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zprki-2008-94",
       "dv": "бр. 94/2008",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=10141",
@@ -214,6 +219,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zprki-2008-94",
       "dv": "бр. 94/2008",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=10141",
@@ -241,6 +247,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zprki-2008-94",
       "dv": "бр. 94/2008",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=10141",
@@ -268,6 +275,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zprki-2008-94",
       "dv": "бр. 94/2008",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=10141",
@@ -294,6 +302,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zprki-2008-94",
       "dv": "бр. 94/2008",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=10141",
@@ -321,6 +330,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zovsrb-2009-35",
       "dv": "бр. 35/2009",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=20303",
@@ -348,6 +358,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -376,6 +387,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -403,6 +415,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -431,6 +444,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -458,6 +472,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -487,6 +502,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -513,6 +529,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -541,6 +558,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -569,6 +587,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -597,6 +616,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -647,6 +667,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -679,6 +700,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -707,6 +729,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2011-39",
       "dv": "бр. 39/2011",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=50214",
@@ -733,6 +756,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zedep-2010-100",
       "dv": "бр. 100/2010",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41673",
@@ -761,6 +785,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zann-2012-77",
       "dv": "бр. 77/2012",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=68830",
@@ -787,6 +812,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2013-104",
       "dv": "бр. 104/2013",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=80751",
@@ -829,6 +855,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2013-104",
       "dv": "бр. 104/2013",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=80751",
@@ -857,6 +884,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -885,6 +913,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -914,6 +943,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -940,6 +970,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -967,6 +998,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -995,6 +1027,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1023,6 +1056,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1051,6 +1085,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1078,6 +1113,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1106,6 +1142,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1134,6 +1171,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1162,6 +1200,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2014-27",
       "dv": "бр. 27/2014",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=83504",
@@ -1190,6 +1229,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1218,6 +1258,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1246,6 +1287,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1327,6 +1369,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1353,6 +1396,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1429,6 +1473,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1457,6 +1502,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2016-74",
       "dv": "бр. 74/2016",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=107549",
@@ -1485,6 +1531,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zinzps-2017-13",
       "dv": "бр. 13/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=111584",
@@ -1512,6 +1559,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zedep-2017-85",
       "dv": "бр. 85/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=118838",
@@ -1540,6 +1588,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-npk-2017-63",
       "dv": "бр. 63/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=116789",
@@ -1570,6 +1619,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zoarakvsd-2017-103",
       "dv": "бр. 103/2017",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=121172",
@@ -1599,6 +1649,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2018-42",
       "dv": "бр. 42/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=126432",
@@ -1626,6 +1677,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2018-65",
       "dv": "бр. 65/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=129004",
@@ -1653,6 +1705,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1680,6 +1733,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1708,6 +1762,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1739,6 +1794,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1773,6 +1829,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1799,6 +1856,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1825,6 +1883,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1852,6 +1911,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1879,6 +1939,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1904,6 +1965,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1935,6 +1997,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1969,6 +2032,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -1996,6 +2060,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2023,6 +2088,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2051,6 +2117,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2079,6 +2146,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2105,6 +2173,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2132,6 +2201,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2159,6 +2229,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2185,6 +2256,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2212,6 +2284,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2237,6 +2310,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2264,6 +2338,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2290,6 +2365,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2317,6 +2393,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2345,6 +2422,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2373,6 +2451,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2401,6 +2480,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2477,6 +2557,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2505,6 +2586,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2533,6 +2615,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2561,6 +2644,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2587,6 +2671,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2613,6 +2698,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2640,6 +2726,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2667,6 +2754,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2695,6 +2783,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2722,6 +2811,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2756,6 +2846,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2782,6 +2873,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2818,6 +2910,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2846,6 +2939,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2875,6 +2969,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2903,6 +2998,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2932,6 +3028,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2959,6 +3056,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -2987,6 +3085,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3014,6 +3113,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3048,6 +3148,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3076,6 +3177,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3104,6 +3206,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3132,6 +3235,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3161,6 +3265,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3187,6 +3292,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3218,6 +3324,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3247,6 +3354,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3275,6 +3383,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3310,6 +3419,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3338,6 +3448,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3366,6 +3477,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3392,6 +3504,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3421,6 +3534,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3449,6 +3563,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3477,6 +3592,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3509,6 +3625,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3545,6 +3662,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3576,6 +3694,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3604,6 +3723,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3629,6 +3749,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3669,6 +3790,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3694,6 +3816,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3721,6 +3844,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3773,6 +3897,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3799,6 +3924,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3828,6 +3954,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3856,6 +3983,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3885,6 +4013,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3911,6 +4040,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3938,6 +4068,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3965,6 +4096,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -3991,6 +4123,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4019,6 +4152,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4063,6 +4197,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4091,6 +4226,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4117,6 +4253,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4148,6 +4285,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4176,6 +4314,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4204,6 +4343,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4233,6 +4373,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4262,6 +4403,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4288,6 +4430,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4315,6 +4458,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4342,6 +4486,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4368,6 +4513,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4396,6 +4542,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4430,6 +4577,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4457,6 +4605,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4485,6 +4634,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4513,6 +4663,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4540,6 +4691,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4567,6 +4719,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4593,6 +4746,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4621,6 +4775,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "reshenie-5-ks-2019-36",
       "dv": "бр. 36/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=137127",
@@ -4652,6 +4807,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "reshenie-5-ks-2019-36",
       "dv": "бр. 36/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=137127",
@@ -4679,6 +4835,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4739,6 +4896,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4767,6 +4925,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4793,6 +4952,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4833,6 +4993,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4858,6 +5019,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4885,6 +5047,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4913,6 +5076,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4948,6 +5112,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -4988,6 +5153,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -5022,6 +5188,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2018-77",
       "dv": "бр. 77/2018",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=130127",
@@ -5054,6 +5221,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5081,6 +5249,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5108,6 +5277,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5135,6 +5305,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5162,6 +5333,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5191,6 +5363,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5220,6 +5393,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5247,6 +5421,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5276,6 +5451,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5305,6 +5481,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5334,6 +5511,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5362,6 +5540,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5391,6 +5570,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5421,6 +5601,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5450,6 +5631,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5479,6 +5661,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5509,6 +5692,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5537,6 +5721,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5565,6 +5750,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5594,6 +5780,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5624,6 +5811,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5652,6 +5840,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zodov-2019-94",
       "dv": "бр. 94/2019",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=143213",
@@ -5681,6 +5870,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zz-2020-44",
       "dv": "бр. 44/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=148005",
@@ -5710,6 +5900,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5738,6 +5929,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5766,6 +5958,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5807,6 +6000,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5834,6 +6028,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5863,6 +6058,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5913,6 +6109,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5942,6 +6139,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-gpk-2020-98",
       "dv": "бр. 98/2020",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=153496",
@@ -5971,6 +6169,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zbzhe-2021-9",
       "dv": "бр. 9/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155333",
@@ -5999,6 +6198,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6031,6 +6231,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6062,6 +6263,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6093,6 +6295,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6124,6 +6327,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6164,6 +6368,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6192,6 +6397,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6219,6 +6425,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6246,6 +6453,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6295,6 +6503,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6323,6 +6532,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6357,6 +6567,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6391,6 +6602,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6426,6 +6638,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6454,6 +6667,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6482,6 +6696,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6512,6 +6727,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6540,6 +6756,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6590,6 +6807,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6620,6 +6838,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6647,6 +6866,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6673,6 +6893,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6700,6 +6921,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6727,6 +6949,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2021-15",
       "dv": "бр. 15/2021",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=155923",
@@ -6767,6 +6990,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zpp-2022-102",
       "dv": "бр. 102/2022",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=181907",
@@ -6796,6 +7020,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -6825,6 +7050,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -6853,6 +7079,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -6881,6 +7108,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -6907,6 +7135,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -6958,6 +7187,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -6986,6 +7216,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7013,6 +7244,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7042,6 +7274,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7071,6 +7304,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7098,6 +7332,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7127,6 +7362,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7154,6 +7390,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7183,6 +7420,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7212,6 +7450,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7241,6 +7480,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-zeu-2023-80",
       "dv": "бр. 80/2023",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199540",
@@ -7276,6 +7516,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7325,6 +7566,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7359,6 +7601,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7387,6 +7630,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7414,6 +7658,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7442,6 +7687,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7470,6 +7716,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7496,6 +7743,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7524,6 +7772,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7580,6 +7829,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7608,6 +7858,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7644,6 +7895,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7675,6 +7927,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7703,6 +7956,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7729,6 +7983,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7755,6 +8010,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7795,6 +8051,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7823,6 +8080,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7850,6 +8108,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7881,6 +8140,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7908,6 +8168,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7936,6 +8197,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -7964,6 +8226,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-za-2026-17",
       "dv": "бр. 17/2026",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=241067",
@@ -7991,6 +8254,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8031,6 +8295,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8059,6 +8324,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8087,6 +8353,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8112,6 +8379,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8140,6 +8408,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8168,6 +8437,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8200,6 +8470,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8231,6 +8502,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8258,6 +8530,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8289,6 +8562,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8317,6 +8591,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8345,6 +8620,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8371,6 +8647,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8413,6 +8690,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8451,6 +8729,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8485,6 +8764,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8513,6 +8793,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8541,6 +8822,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8571,6 +8853,7 @@
       ]
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8599,6 +8882,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8627,6 +8911,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8667,6 +8952,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8698,6 +8984,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8726,6 +9013,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8762,6 +9050,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8791,6 +9080,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8818,6 +9108,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8844,6 +9135,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8882,6 +9174,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8913,6 +9206,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8940,6 +9234,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8968,6 +9263,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -8995,6 +9291,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -9023,6 +9320,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -9081,6 +9379,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -9109,6 +9408,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -9135,6 +9435,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -9162,6 +9463,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",
@@ -9189,6 +9491,7 @@
       "warnings": []
     },
     {
+      "scope": "body",
       "source": "zid-apk-2025-63",
       "dv": "бр. 63/2025",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236378",

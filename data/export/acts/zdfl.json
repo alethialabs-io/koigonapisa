@@ -210997,13 +210997,62 @@
         "slug": "chl-22v"
       },
       "kind": "explicit",
-      "quote": "чл. 22в",
+      "quote": "чл. 22в и/или 22г",
       "start": 84,
-      "end": 91,
+      "end": 101,
       "live": {
         "from": "2027-01-01"
       },
       "intended": 884
+    },
+    {
+      "id": "zdfl-chl-22g1-al-2-t-1--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 4,
+            "sup": 1
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22г1, ал. 2, т. 1 от ЗДДФЛ",
+        "slug": "chl-22g1/al-2/t-1"
+      },
+      "tgt": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 4,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22г от ЗДДФЛ",
+        "slug": "chl-22g"
+      },
+      "kind": "explicit",
+      "quote": "чл. 22в и/или 22г",
+      "start": 84,
+      "end": 101,
+      "live": {
+        "from": "2027-01-01"
+      },
+      "intended": 907
     },
     {
       "id": "zdfl-chl-22g1-al-3--r1",
@@ -211040,9 +211089,9 @@
         "slug": "chl-22v"
       },
       "kind": "explicit",
-      "quote": "по чл. 22в",
+      "quote": "по чл. 22в и/или чл. 22г",
       "start": 21,
-      "end": 31,
+      "end": 45,
       "live": {
         "from": "2027-01-01"
       },
@@ -211083,8 +211132,8 @@
         "slug": "chl-22g"
       },
       "kind": "explicit",
-      "quote": "чл. 22г",
-      "start": 38,
+      "quote": "по чл. 22в и/или чл. 22г",
+      "start": 21,
       "end": 45,
       "live": {
         "from": "2027-01-01"
@@ -211756,9 +211805,9 @@
         "slug": "chl-22v"
       },
       "kind": "explicit",
-      "quote": "по чл. 22в",
+      "quote": "по чл. 22в и/или чл. 22г",
       "start": 41,
-      "end": 51,
+      "end": 65,
       "live": {
         "from": "2027-01-01"
       },
@@ -211799,8 +211848,8 @@
         "slug": "chl-22g"
       },
       "kind": "explicit",
-      "quote": "чл. 22г",
-      "start": 58,
+      "quote": "по чл. 22в и/или чл. 22г",
+      "start": 41,
       "end": 65,
       "live": {
         "from": "2027-01-01"
@@ -212105,9 +212154,9 @@
         "slug": "chl-22v"
       },
       "kind": "explicit",
-      "quote": "по чл. 22в",
+      "quote": "по чл. 22в и/или чл. 22г",
       "start": 91,
-      "end": 101,
+      "end": 115,
       "live": {
         "from": "2027-01-01"
       },
@@ -212148,8 +212197,8 @@
         "slug": "chl-22g"
       },
       "kind": "explicit",
-      "quote": "чл. 22г",
-      "start": 108,
+      "quote": "по чл. 22в и/или чл. 22г",
+      "start": 91,
       "end": 115,
       "live": {
         "from": "2027-01-01"
@@ -215719,13 +215768,13 @@
         "module": "Corpus.Zdfl",
         "theorem": "Corpus.Zdfl.f_zdfl_pzr_par_10__r3",
         "statement": "check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1)",
-        "source": "/-- § 10 от ПЗР на ЗДДФЛ → чл. 59, ал. 1 от ЗДДФЛ -/\ndef r_zdfl_pzr_par_10__r3 : Reference :=\n  ⟨⟨14, [.sec .pzr 10 0 0]⟩, ⟨14, [.art 59 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 451⟩\ntheorem f_zdfl_pzr_par_10__r3 : check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000030208, g14000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_pzr_par_10__r3_blame : firstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000030208, g14000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 10 от ПЗР на ЗДДФЛ → чл. 59, ал. 1 от ЗДДФЛ -/\ndef r_zdfl_pzr_par_10__r3 : Reference :=\n  ⟨⟨15, [.sec .pzr 10 0 0]⟩, ⟨15, [.art 59 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 451⟩\ntheorem f_zdfl_pzr_par_10__r3 : check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000030208, g15000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_pzr_par_10__r3_blame : firstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000030208, g15000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

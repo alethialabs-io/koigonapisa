@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:39:21Z",
+  "generatedAt": "2026-12-14T15:10:55Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2157,
+        "references": 2158,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -134,7 +134,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.5,
-        "references": 3825,
+        "references": 3829,
         "findings": {
           "proven": 0,
           "probable": 25,
@@ -222,6 +222,35 @@
           "proven": 0,
           "probable": 1,
           "signal": 5
+        }
+      }
+    },
+    {
+      "slug": "ppzdds",
+      "kind": "pravilnik",
+      "title": "Правилник за прилагане на Закона за данък върху добавената стойност",
+      "short": "ППЗДДС",
+      "promulgated": {
+        "year": 2006,
+        "number": 76,
+        "date": "2006-09-15",
+        "idObj": 325
+      },
+      "lastAmended": {
+        "year": 2024,
+        "number": 54,
+        "date": "2024-06-25",
+        "idObj": 11684
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.0,
+        "references": 1974,
+        "findings": {
+          "proven": 0,
+          "probable": 29,
+          "signal": 1
         }
       }
     },
@@ -359,7 +388,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2764,
+        "references": 2767,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -502,7 +531,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.7,
-        "references": 1856,
+        "references": 1857,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -624,10 +653,10 @@
     }
   ],
   "totals": {
-    "acts": 22,
-    "references": 26664,
+    "acts": 23,
+    "references": 28647,
     "proven": 0,
-    "probable": 73,
-    "signal": 107
+    "probable": 102,
+    "signal": 108
   }
 }

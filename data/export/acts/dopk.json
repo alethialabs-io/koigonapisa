@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 2157,
+      "references": 2158,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -264610,9 +264610,9 @@
         "slug": "chl-143ya1/al-6"
       },
       "kind": "explicit",
-      "quote": "по ал. 6, 7",
+      "quote": "по ал. 6, 7 и/или 8",
       "start": 344,
-      "end": 355,
+      "end": 363,
       "live": {
         "from": "2021-05-01"
       },
@@ -264659,9 +264659,9 @@
         "slug": "chl-143ya1/al-7"
       },
       "kind": "explicit",
-      "quote": "по ал. 6, 7",
+      "quote": "по ал. 6, 7 и/или 8",
       "start": 344,
-      "end": 355,
+      "end": 363,
       "live": {
         "from": "2021-05-01"
       },
@@ -264669,6 +264669,55 @@
     },
     {
       "id": "dopk-chl-143ya1-al-12--r4",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 30,
+            "sup": 1
+          },
+          {
+            "t": "para",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143я1, ал. 12 от ДОПК",
+        "slug": "chl-143ya1/al-12"
+      },
+      "tgt": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 30,
+            "sup": 1
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143я1, ал. 8 от ДОПК",
+        "slug": "chl-143ya1/al-8"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 6, 7 и/или 8",
+      "start": 344,
+      "end": 363,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "intended": 1812
+    },
+    {
+      "id": "dopk-chl-143ya1-al-12--r5",
       "src": {
         "act": "dopk",
         "path": [
@@ -264711,7 +264760,7 @@
       "intended": 1821
     },
     {
-      "id": "dopk-chl-143ya1-al-12--r5",
+      "id": "dopk-chl-143ya1-al-12--r6",
       "src": {
         "act": "dopk",
         "path": [
@@ -330967,7 +331016,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331139,7 +331188,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331220,7 +331269,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331307,7 +331356,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

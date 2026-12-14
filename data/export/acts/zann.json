@@ -59406,13 +59406,13 @@
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r3",
         "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨12, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨13, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -59484,13 +59484,13 @@
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r4",
         "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨12, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨13, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:39:53+00:00",
+        "checked": "2026-12-14T15:36:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

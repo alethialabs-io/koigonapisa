@@ -52,11 +52,24 @@ export interface TrustBoundary {
 }
 
 /**
- * The exact §2.6 wording with the finding's verdict filled in. Signal-tier findings have no
- * Lean proof, and say so instead.
+ * The exact §2.6 wording with the finding's verdict filled in. A signal without a Lean proof
+ * says so; a proved signal (a member inside a working range) says what the kernel checked.
  */
-export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang): TrustBoundary {
+export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang, proved = false): TrustBoundary {
   const v = VERDICT[kind][lang];
+  if (tier === "signal" && proved) {
+    // A member inside a range that still leads somewhere: the kernel proves the member's state,
+    // the tier says the range as a whole still works.
+    return lang === "bg"
+      ? {
+          proves: `Lean доказва: при тези факти правилото дава „${v}“ за тази разпоредба от диапазона.`,
+          doesNotProve: "Lean не доказва: че фактите са прочетени вярно, нито че препратката като цяло е дефектна: диапазонът още води до действащи разпоредби, затова това е сигнал.",
+        }
+      : {
+          proves: `Lean proves: given these facts, the rule returns "${v}" for this member of the range.`,
+          doesNotProve: "Lean does not prove: that the facts were read correctly, nor that the reference as a whole is defective: the range still leads to provisions in force, so this is a signal.",
+        };
+  }
   if (tier === "signal") {
     return lang === "bg"
       ? {
@@ -80,8 +93,8 @@ export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang): TrustBo
 }
 
 /** The boundary as one sentence pair, for plain-text and tool outputs. */
-export function trustSentence(f: Pick<Finding, "kind" | "tier">, lang: Lang): string {
-  const t = trustBoundary(f.kind, f.tier, lang);
+export function trustSentence(f: Pick<Finding, "kind" | "tier" | "proof">, lang: Lang): string {
+  const t = trustBoundary(f.kind, f.tier, lang, Boolean(f.proof));
   return `${t.proves} ${t.doesNotProve}`;
 }
 
@@ -91,10 +104,10 @@ export function trustSentence(f: Pick<Finding, "kind" | "tier">, lang: Lang): st
  * sentence says so whether the answer is "in order" or a defect.
  */
 export function checkTrustBoundary(
-  check: { verdict: "ok" | DefectKind; finding?: Pick<Finding, "kind" | "tier">; kernel?: { theorem: string; agrees: boolean } },
+  check: { verdict: "ok" | DefectKind; finding?: Pick<Finding, "kind" | "tier" | "proof">; kernel?: { theorem: string; agrees: boolean } },
   lang: Lang,
 ): TrustBoundary {
-  if (check.finding) return trustBoundary(check.finding.kind, check.finding.tier, lang);
+  if (check.finding) return trustBoundary(check.finding.kind, check.finding.tier, lang, Boolean(check.finding.proof));
   const ok = check.verdict === "ok";
   if (check.kernel?.agrees) {
     const v = check.verdict === "ok" ? (lang === "bg" ? "в сила" : "in force") : VERDICT[check.verdict][lang];

@@ -352,9 +352,11 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             "",
         ]
         for f in a.findings:
-            if f.tier == "signal" or f.kind not in KIND_TO_LEAN:
-                # Signals are heuristics by definition (METHODOLOGY §4); kinds the kernel
-                # does not model yet (cycle, ks-partial, expired-deadline) stay signals.
+            if f.kind not in KIND_TO_LEAN:
+                # Kinds the kernel does not model yet (cycle, ks-partial, expired-deadline)
+                # stay unproved signals. A signal of a modelled kind (a member inside a range
+                # that still leads somewhere) is proved like any finding: the kernel checks
+                # the member's state; the tier says how much the defect matters.
                 if f.tier != "signal":
                     em.mismatches.append(f"{f.id}: kind {f.kind} is not kernel-modelled")
                 continue

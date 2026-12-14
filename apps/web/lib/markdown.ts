@@ -25,7 +25,7 @@ export const unitUrl = (lang: Lang, act: string, slug: string) => url(lang, slug
 export function findingMarkdown(f: Finding, lang: Lang, opts: { demo?: boolean; heading?: number } = {}): string {
   const h = "#".repeat(opts.heading ?? 1);
   const L = lang === "bg";
-  const tb = trustBoundary(f.kind, f.tier, lang);
+  const tb = trustBoundary(f.kind, f.tier, lang, Boolean(f.proof));
   const lines: string[] = [];
   lines.push(`${h} ${f.src.label} → ${f.tgt.label}`);
   lines.push("");

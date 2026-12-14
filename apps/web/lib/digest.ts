@@ -53,7 +53,7 @@ export function digestEntries(acts: Act[], lang: Lang, opts: { since?: string; l
 
 function findingEntry(f: Finding, lang: Lang): DigestEntry {
   const L = lang === "bg";
-  const tb = trustBoundary(f.kind, f.tier, lang);
+  const tb = trustBoundary(f.kind, f.tier, lang, Boolean(f.proof));
   return {
     kind: "finding",
     id: `finding:${f.id}`,

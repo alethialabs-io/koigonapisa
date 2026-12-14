@@ -85,7 +85,7 @@ export function FindingPanel({ f, lang }: { f: Finding; lang: Lang }) {
   const tt = useTranslations("tier");
   const tk = useTranslations("kind");
   const tr = useTranslations("review");
-  const tb = trustBoundary(f.kind, f.tier, lang);
+  const tb = trustBoundary(f.kind, f.tier, lang, Boolean(f.proof));
   return (
     <article className="mc-panel p-5" aria-labelledby={`f-${f.id}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">

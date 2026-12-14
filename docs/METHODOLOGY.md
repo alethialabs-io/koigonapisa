@@ -64,7 +64,7 @@ That is the **reading**, and it is checked by:
 |---|---|---|
 | **Доказано / Proven** | solid dot | Kernel-checked, **and** every fact is read verbatim from an official ДВ or КС text, **and** the defect kind's human-reviewed precision is ≥ 98% (Wilson 95% lower bound ≥ 95%) |
 | **Вероятно / Probable** | haloed dot | Kernel-checked, but at least one fact is derived by our consolidation, or the kind's precision has not yet met the bar |
-| **Сигнал / Signal** | ring | Heuristic, not kernel-checked (e.g. the cited act could not be identified), or a defect strictly inside a range (below) |
+| **Сигнал / Signal** | ring | Heuristic, not kernel-checked (e.g. the cited act could not be identified), or a defect strictly inside a range (below). A range member's state is kernel-checked like any finding's; the tier records that the range still works |
 
 Until the first human review round is complete, **no finding is shown as Доказано**, however strong the kernel proof.
 

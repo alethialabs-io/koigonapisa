@@ -550398,6 +550398,92 @@
           {
             "t": "art",
             "n": 120,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 120б от ЗДДС",
+        "slug": "chl-120b"
+      },
+      "kind": "explicit",
+      "quote": "по реда на чл. 120а – 120г",
+      "start": 282,
+      "end": 308,
+      "live": {
+        "from": "2028-07-01"
+      },
+      "intended": 3460
+    },
+    {
+      "id": "zdds-chl-113-al-21--r4",
+      "src": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 113,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 113, ал. 21 от ЗДДС",
+        "slug": "chl-113/al-21"
+      },
+      "tgt": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 120,
+            "s": 3,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 120в от ЗДДС",
+        "slug": "chl-120v"
+      },
+      "kind": "explicit",
+      "quote": "по реда на чл. 120а – 120г",
+      "start": 282,
+      "end": 308,
+      "live": {
+        "from": "2028-07-01"
+      },
+      "intended": 3473
+    },
+    {
+      "id": "zdds-chl-113-al-21--r5",
+      "src": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 113,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 113, ал. 21 от ЗДДС",
+        "slug": "chl-113/al-21"
+      },
+      "tgt": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 120,
             "s": 4,
             "sup": 0
           }
@@ -553626,7 +553712,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2010-01-01",
         "cause": {
@@ -553741,7 +553827,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -553856,7 +553942,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -553971,7 +554057,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -554086,7 +554172,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -554201,7 +554287,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -554316,7 +554402,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -554402,7 +554488,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2016-01-01",
         "cause": {
@@ -554448,14 +554534,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_pzr_par_15b__r3",
-        "statement": "check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1)",
-        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 7 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r3 : Reference :=\n  ⟨⟨9, [.sec .pzr 15 2 0]⟩, ⟨9, [.art 118 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1868⟩\ntheorem f_zdds_pzr_par_15b__r3 : check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 7) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r3_blame : firstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 7) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1)",
+        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 7 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r3 : Reference :=\n  ⟨⟨9, [.sec .pzr 15 2 0]⟩, ⟨9, [.art 118 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1868⟩\ntheorem f_zdds_pzr_par_15b__r3 : check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 4) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r3_blame : firstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 4) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -554508,7 +554594,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -554554,14 +554640,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_pzr_par_15b__r5",
-        "statement": "check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1)",
-        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 9, т. 1 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r5 : Reference :=\n  ⟨⟨9, [.sec .pzr 15 2 0]⟩, ⟨9, [.art 118 0 0, .para 9 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1922⟩\ntheorem f_zdds_pzr_par_15b__r5 : check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 7) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r5_blame : firstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 7) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1)",
+        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 9, т. 1 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r5 : Reference :=\n  ⟨⟨9, [.sec .pzr 15 2 0]⟩, ⟨9, [.art 118 0 0, .para 9 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1922⟩\ntheorem f_zdds_pzr_par_15b__r5 : check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 4) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r5_blame : firstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000060416, g9000060416)) (List.mem_flatten.mpr ⟨p_37, List.mem_of_getElem? (i := 37) rfl, List.mem_of_getElem? (i := 4) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

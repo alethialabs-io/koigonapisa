@@ -1,6 +1,6 @@
 {
   "act": "zop",
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-14",
   "complete": {
     "through": "2026-06-05",
     "evidence": "History note of ЗОП in ДВ бр. 51/2026 (idMat=243769, ЗПКСЛЗПД, § 68): \"(обн., ДВ, бр. 13 от 2016 г.; изм., бр. 34 от 2016 г., бр. 63, 85, 96 и 102 от 2017 г., бр. 7, 15, 17, 24, 30, 49, 77, 80, 86, 102 и 105 от 2018 г., бр. 17, 83 и 102 от 2019 г., бр. 23 и 107 от 2020 г., бр. 62 от 2022 г., бр. 84, 86, 88, 105 и 108 от 2023 г., бр. 11 и 67 от 2024 г., бр. 61 от 2025 г. и бр. 16 от 2026 г.)\" plus бр. 51/2026 itself. Each issue's material was found with `murtvi discover`; бр. 67/2024 (§ 3 of the ЗИД на ЗДБРБ за 2024 г.) from the issue's TOC. One material per issue. No law of the 52nd National Assembly (parliament.bg, through ДВ бр. 107/2026) amends ЗОП by its title; amendments made through the ПЗР of other laws after бр. 51/2026 are not detected. Known limits: ДВ бр. 83/2019 (ЗИД на ЗПФИ, § 77) rewrites § 131 and § 137 of the ЗИД на ЗОП (бр. 86/2018) so that some of its provisions enter into force by a Council of Ministers schedule instead of on 1.11.2019; the engine keeps 1.11.2019. Amendments to units promulgated but not yet in force (ЗИД на ЗЗЛД, бр. 17/2019, § 49 on чл. 36а and чл. 42; ЗИД на ЗОП, бр. 102/2019, § 13 on чл. 36а) and amendments to the annexes (приложения) are logged, not applied."

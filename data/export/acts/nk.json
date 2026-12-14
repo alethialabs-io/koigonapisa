@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 1448,
+      "references": 1449,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -135901,6 +135901,43 @@
           {
             "t": "art",
             "n": 159,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 159б от НК",
+        "slug": "chl-159b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 159а – 159в",
+      "start": 16,
+      "end": 34,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "intended": 1114
+    },
+    {
+      "id": "nk-chl-159g--r3",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 159,
+            "s": 4,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 159г от НК",
+        "slug": "chl-159g"
+      },
+      "tgt": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 159,
             "s": 3,
             "sup": 0
           }
@@ -186197,7 +186234,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186273,7 +186310,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186343,7 +186380,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186413,7 +186450,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186489,7 +186526,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186565,7 +186602,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186635,7 +186672,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -186717,7 +186754,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {

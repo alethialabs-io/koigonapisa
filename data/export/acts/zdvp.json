@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 1171,
+      "references": 1185,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -248809,6 +248809,104 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 209,
+      "end": 231,
+      "live": {
+        "from": "2026-05-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189-al-4--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 4 от ЗДвП",
+        "slug": "chl-189/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 209,
+      "end": 231,
+      "live": {
+        "from": "2026-05-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-189-al-4--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189, ал. 4 от ЗДвП",
+        "slug": "chl-189/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -248826,7 +248924,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189-al-4--r3",
+      "id": "zdvp-chl-189-al-4--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -248874,7 +248972,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189-al-4--r4",
+      "id": "zdvp-chl-189-al-4--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -294554,6 +294652,118 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 31,
+      "end": 53,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-167a-al-2-t-2--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 2, т. 2 от ЗДвП",
+        "slug": "chl-167a/al-2/t-2"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 31,
+      "end": 53,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-167a-al-2-t-2--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 2, т. 2 от ЗДвП",
+        "slug": "chl-167a/al-2/t-2"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -294572,7 +294782,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-2--r3",
+      "id": "zdvp-chl-167a-al-2-t-2--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -294633,7 +294843,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-2--r4",
+      "id": "zdvp-chl-167a-al-2-t-2--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -294688,7 +294898,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-2--r5",
+      "id": "zdvp-chl-167a-al-2-t-2--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -294743,7 +294953,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-2--r6",
+      "id": "zdvp-chl-167a-al-2-t-2--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -295645,6 +295855,118 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 112,
+      "end": 134,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-167a-al-2-t-8--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 2, т. 8 от ЗДвП",
+        "slug": "chl-167a/al-2/t-8"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 112,
+      "end": 134,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-167a-al-2-t-8--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 2, т. 8 от ЗДвП",
+        "slug": "chl-167a/al-2/t-8"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -295663,7 +295985,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-8--r3",
+      "id": "zdvp-chl-167a-al-2-t-8--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -295724,7 +296046,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-8--r4",
+      "id": "zdvp-chl-167a-al-2-t-8--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -295779,7 +296101,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-8--r5",
+      "id": "zdvp-chl-167a-al-2-t-8--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -295834,7 +296156,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-2-t-8--r6",
+      "id": "zdvp-chl-167a-al-2-t-8--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296025,6 +296347,106 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 133,
+      "end": 155,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-167a-al-3--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 3 от ЗДвП",
+        "slug": "chl-167a/al-3"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 133,
+      "end": 155,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-167a-al-3--r5",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 3 от ЗДвП",
+        "slug": "chl-167a/al-3"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -296043,7 +296465,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-3--r4",
+      "id": "zdvp-chl-167a-al-3--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296091,7 +296513,7 @@
       }
     },
     {
-      "id": "zdvp-chl-167a-al-3--r5",
+      "id": "zdvp-chl-167a-al-3--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296146,7 +296568,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-167a-al-3--r6",
+      "id": "zdvp-chl-167a-al-3--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296195,7 +296617,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-167a-al-3--r7",
+      "id": "zdvp-chl-167a-al-3--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296244,7 +296666,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-3--r8",
+      "id": "zdvp-chl-167a-al-3--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296298,7 +296720,7 @@
       }
     },
     {
-      "id": "zdvp-chl-167a-al-3--r9",
+      "id": "zdvp-chl-167a-al-3--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296353,7 +296775,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-167a-al-3--r10",
+      "id": "zdvp-chl-167a-al-3--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296539,6 +296961,106 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 159,
+      "end": 181,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-167a-al-4--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 4 от ЗДвП",
+        "slug": "chl-167a/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 159,
+      "end": 181,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-167a-al-4--r5",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 4 от ЗДвП",
+        "slug": "chl-167a/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -296557,7 +297079,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-4--r4",
+      "id": "zdvp-chl-167a-al-4--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296606,7 +297128,7 @@
       "intended": 1903
     },
     {
-      "id": "zdvp-chl-167a-al-4--r5",
+      "id": "zdvp-chl-167a-al-4--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296655,7 +297177,105 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-167a-al-4--r6",
+      "id": "zdvp-chl-167a-al-4--r8",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 4 от ЗДвП",
+        "slug": "chl-167a/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 159,
+      "end": 181,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-167a-al-4--r9",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 4 от ЗДвП",
+        "slug": "chl-167a/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 159,
+      "end": 181,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-167a-al-4--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296704,7 +297324,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-4--r7",
+      "id": "zdvp-chl-167a-al-4--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296759,7 +297379,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-167a-al-4--r8",
+      "id": "zdvp-chl-167a-al-4--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296808,7 +297428,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-167a-al-4--r9",
+      "id": "zdvp-chl-167a-al-4--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296857,7 +297477,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-167a-al-4--r10",
+      "id": "zdvp-chl-167a-al-4--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296906,7 +297526,7 @@
       "intended": 706
     },
     {
-      "id": "zdvp-chl-167a-al-4--r11",
+      "id": "zdvp-chl-167a-al-4--r15",
       "src": {
         "act": "zdvp",
         "path": [
@@ -296960,7 +297580,7 @@
       }
     },
     {
-      "id": "zdvp-chl-167a-al-4--r12",
+      "id": "zdvp-chl-167a-al-4--r16",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297008,7 +297628,7 @@
       }
     },
     {
-      "id": "zdvp-chl-167a-al-4--r13",
+      "id": "zdvp-chl-167a-al-4--r17",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297182,6 +297802,56 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167, ал. 3а от ЗДвП",
+        "slug": "chl-167/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 165 и чл. 167, ал. 3 – 3б",
+      "start": 9,
+      "end": 41,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1956
+    },
+    {
+      "id": "zdvp-chl-167a-al-5--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 5 от ЗДвП",
+        "slug": "chl-167a/al-5"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -297200,7 +297870,7 @@
       "intended": 1887
     },
     {
-      "id": "zdvp-chl-167a-al-5--r4",
+      "id": "zdvp-chl-167a-al-5--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297250,7 +297920,7 @@
       "intended": 1903
     },
     {
-      "id": "zdvp-chl-167a-al-5--r5",
+      "id": "zdvp-chl-167a-al-5--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297300,7 +297970,7 @@
       "intended": 1904
     },
     {
-      "id": "zdvp-chl-167a-al-5--r6",
+      "id": "zdvp-chl-167a-al-5--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297349,7 +298019,7 @@
       }
     },
     {
-      "id": "zdvp-chl-167a-al-5--r7",
+      "id": "zdvp-chl-167a-al-5--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297392,7 +298062,7 @@
       "intended": 594
     },
     {
-      "id": "zdvp-chl-167a-al-5--r8",
+      "id": "zdvp-chl-167a-al-5--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297435,7 +298105,7 @@
       "intended": 605
     },
     {
-      "id": "zdvp-chl-167a-al-5--r9",
+      "id": "zdvp-chl-167a-al-5--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297484,7 +298154,56 @@
       "intended": 1248
     },
     {
-      "id": "zdvp-chl-167a-al-5--r10",
+      "id": "zdvp-chl-167a-al-5--r11",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167а, ал. 5 от ЗДвП",
+        "slug": "chl-167a/al-5"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167, ал. 3а от ЗДвП",
+        "slug": "chl-167/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 165, 166 и чл. 167, ал. 3 – 3б",
+      "start": 9,
+      "end": 46,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 1956
+    },
+    {
+      "id": "zdvp-chl-167a-al-5--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297533,7 +298252,7 @@
       "intended": 1887
     },
     {
-      "id": "zdvp-chl-167a-al-5--r11",
+      "id": "zdvp-chl-167a-al-5--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -297582,7 +298301,7 @@
       "intended": 1903
     },
     {
-      "id": "zdvp-chl-167a-al-5--r12",
+      "id": "zdvp-chl-167a-al-5--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -299775,6 +300494,104 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 3 – 3в",
+      "start": 12,
+      "end": 25,
+      "live": {
+        "from": "2019-01-01"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-179-al-3e--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 6,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3е от ЗДвП",
+        "slug": "chl-179/al-3e"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 3 – 3в",
+      "start": 12,
+      "end": 25,
+      "live": {
+        "from": "2019-01-01"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-179-al-3e--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 6,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3е от ЗДвП",
+        "slug": "chl-179/al-3e"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -299792,7 +300609,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-179-al-3e--r3",
+      "id": "zdvp-chl-179-al-3e--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -299841,7 +300658,7 @@
       "intended": 1894
     },
     {
-      "id": "zdvp-chl-179-al-3e--r4",
+      "id": "zdvp-chl-179-al-3e--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -299940,6 +300757,55 @@
     },
     {
       "id": "zdvp-chl-187a-al-1--r2",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 187,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 187а, ал. 1 от ЗДвП",
+        "slug": "chl-187a/al-1"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 30,
+      "end": 52,
+      "live": {
+        "from": "2019-01-01"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-187a-al-1--r3",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300478,6 +301344,55 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 152,
+      "end": 174,
+      "live": {
+        "from": "2019-01-01"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-187a-al-4--r5",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 187,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 187а, ал. 4 от ЗДвП",
+        "slug": "chl-187a/al-4"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -300626,6 +301541,106 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 54,
+      "end": 76,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189e-al-1--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 1 от ЗДвП",
+        "slug": "chl-189e/al-1"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 54,
+      "end": 76,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-189e-al-1--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 1 от ЗДвП",
+        "slug": "chl-189e/al-1"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -300644,7 +301659,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-1--r3",
+      "id": "zdvp-chl-189e-al-1--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300688,7 +301703,7 @@
       "intended": 594
     },
     {
-      "id": "zdvp-chl-189e-al-1--r4",
+      "id": "zdvp-chl-189e-al-1--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300738,7 +301753,57 @@
       "intended": 1248
     },
     {
-      "id": "zdvp-chl-189e-al-1--r5",
+      "id": "zdvp-chl-189e-al-1--r7",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 1 от ЗДвП",
+        "slug": "chl-189e/al-1"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167, ал. 3а от ЗДвП",
+        "slug": "chl-167/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 165, чл. 167, ал. 3 – 3б и чл. 167а",
+      "start": 133,
+      "end": 175,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1956
+    },
+    {
+      "id": "zdvp-chl-189e-al-1--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300788,7 +301853,7 @@
       "intended": 1887
     },
     {
-      "id": "zdvp-chl-189e-al-1--r6",
+      "id": "zdvp-chl-189e-al-1--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300832,7 +301897,7 @@
       "intended": 1892
     },
     {
-      "id": "zdvp-chl-189e-al-1--r7",
+      "id": "zdvp-chl-189e-al-1--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300887,7 +301952,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189e-al-1--r8",
+      "id": "zdvp-chl-189e-al-1--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300936,7 +302001,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-1--r9",
+      "id": "zdvp-chl-189e-al-1--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -300985,7 +302050,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-1--r10",
+      "id": "zdvp-chl-189e-al-1--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301034,7 +302099,7 @@
       "intended": 706
     },
     {
-      "id": "zdvp-chl-189e-al-1--r11",
+      "id": "zdvp-chl-189e-al-1--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301088,7 +302153,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-1--r12",
+      "id": "zdvp-chl-189e-al-1--r15",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301136,7 +302201,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-1--r13",
+      "id": "zdvp-chl-189e-al-1--r16",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301184,7 +302249,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-1--r14",
+      "id": "zdvp-chl-189e-al-1--r17",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301227,7 +302292,7 @@
       "intended": 594
     },
     {
-      "id": "zdvp-chl-189e-al-1--r15",
+      "id": "zdvp-chl-189e-al-1--r18",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301270,7 +302335,7 @@
       "intended": 605
     },
     {
-      "id": "zdvp-chl-189e-al-1--r16",
+      "id": "zdvp-chl-189e-al-1--r19",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301319,7 +302384,56 @@
       "intended": 1248
     },
     {
-      "id": "zdvp-chl-189e-al-1--r17",
+      "id": "zdvp-chl-189e-al-1--r20",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 1 от ЗДвП",
+        "slug": "chl-189e/al-1"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167, ал. 3а от ЗДвП",
+        "slug": "chl-167/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 165, 166, чл. 167, ал. 3 – 3б и чл. 167а",
+      "start": 285,
+      "end": 332,
+      "live": {
+        "from": "2026-05-06"
+      },
+      "intended": 1956
+    },
+    {
+      "id": "zdvp-chl-189e-al-1--r21",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301368,7 +302482,7 @@
       "intended": 1887
     },
     {
-      "id": "zdvp-chl-189e-al-1--r18",
+      "id": "zdvp-chl-189e-al-1--r22",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301493,6 +302607,56 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 30,
+      "end": 52,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189e-al-2--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 2 от ЗДвП",
+        "slug": "chl-189e/al-2"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -301511,7 +302675,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189e-al-2--r3",
+      "id": "zdvp-chl-189e-al-2--r4",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301560,7 +302724,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-2--r4",
+      "id": "zdvp-chl-189e-al-2--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301615,7 +302779,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189e-al-2--r5",
+      "id": "zdvp-chl-189e-al-2--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301664,7 +302828,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-2--r6",
+      "id": "zdvp-chl-189e-al-2--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301713,7 +302877,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-2--r7",
+      "id": "zdvp-chl-189e-al-2--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301767,7 +302931,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-2--r8",
+      "id": "zdvp-chl-189e-al-2--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301815,7 +302979,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-2--r9",
+      "id": "zdvp-chl-189e-al-2--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -301988,6 +303152,56 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167, ал. 3а от ЗДвП",
+        "slug": "chl-167/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 167, ал. 3 – 3б",
+      "start": 126,
+      "end": 148,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1956
+    },
+    {
+      "id": "zdvp-chl-189e-al-3--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 3 от ЗДвП",
+        "slug": "chl-189e/al-3"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -302006,7 +303220,7 @@
       "intended": 1887
     },
     {
-      "id": "zdvp-chl-189e-al-3--r4",
+      "id": "zdvp-chl-189e-al-3--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302056,7 +303270,57 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-3--r5",
+      "id": "zdvp-chl-189e-al-3--r6",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 3 от ЗДвП",
+        "slug": "chl-189e/al-3"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 316,
+      "end": 338,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189e-al-3--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302106,7 +303370,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189e-al-3--r6",
+      "id": "zdvp-chl-189e-al-3--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302154,7 +303418,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-3--r7",
+      "id": "zdvp-chl-189e-al-3--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302196,7 +303460,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-3--r8",
+      "id": "zdvp-chl-189e-al-3--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302245,7 +303509,56 @@
       "intended": 1248
     },
     {
-      "id": "zdvp-chl-189e-al-3--r9",
+      "id": "zdvp-chl-189e-al-3--r11",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 3 от ЗДвП",
+        "slug": "chl-189e/al-3"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 167,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 167, ал. 3а от ЗДвП",
+        "slug": "chl-167/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 167, ал. 3 – 3б",
+      "start": 126,
+      "end": 148,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 1956
+    },
+    {
+      "id": "zdvp-chl-189e-al-3--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302294,7 +303607,7 @@
       "intended": 1887
     },
     {
-      "id": "zdvp-chl-189e-al-3--r10",
+      "id": "zdvp-chl-189e-al-3--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302349,7 +303662,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189e-al-3--r11",
+      "id": "zdvp-chl-189e-al-3--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302398,7 +303711,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-3--r12",
+      "id": "zdvp-chl-189e-al-3--r15",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302447,7 +303760,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-3--r13",
+      "id": "zdvp-chl-189e-al-3--r16",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302871,6 +304184,56 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 270,
+      "end": 292,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189e-al-5--r6",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 5 от ЗДвП",
+        "slug": "chl-189e/al-5"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -302889,7 +304252,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189e-al-5--r6",
+      "id": "zdvp-chl-189e-al-5--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302937,7 +304300,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-5--r7",
+      "id": "zdvp-chl-189e-al-5--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -302979,7 +304342,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-5--r8",
+      "id": "zdvp-chl-189e-al-5--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303028,7 +304391,7 @@
       "intended": 1931
     },
     {
-      "id": "zdvp-chl-189e-al-5--r9",
+      "id": "zdvp-chl-189e-al-5--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303077,7 +304440,7 @@
       "intended": 1932
     },
     {
-      "id": "zdvp-chl-189e-al-5--r10",
+      "id": "zdvp-chl-189e-al-5--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303132,7 +304495,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189e-al-5--r11",
+      "id": "zdvp-chl-189e-al-5--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303181,7 +304544,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-5--r12",
+      "id": "zdvp-chl-189e-al-5--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303230,7 +304593,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-5--r13",
+      "id": "zdvp-chl-189e-al-5--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303515,6 +304878,56 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 150,
+      "end": 172,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189e-al-6--r6",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 6 от ЗДвП",
+        "slug": "chl-189e/al-6"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -303533,7 +304946,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189e-al-6--r6",
+      "id": "zdvp-chl-189e-al-6--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303581,7 +304994,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-6--r7",
+      "id": "zdvp-chl-189e-al-6--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303623,7 +305036,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189e-al-6--r8",
+      "id": "zdvp-chl-189e-al-6--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303672,7 +305085,7 @@
       "intended": 1931
     },
     {
-      "id": "zdvp-chl-189e-al-6--r9",
+      "id": "zdvp-chl-189e-al-6--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303721,7 +305134,7 @@
       "intended": 1932
     },
     {
-      "id": "zdvp-chl-189e-al-6--r10",
+      "id": "zdvp-chl-189e-al-6--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303776,7 +305189,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189e-al-6--r11",
+      "id": "zdvp-chl-189e-al-6--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303825,7 +305238,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-6--r12",
+      "id": "zdvp-chl-189e-al-6--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -303874,7 +305287,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-6--r13",
+      "id": "zdvp-chl-189e-al-6--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -304731,6 +306144,106 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 57,
+      "end": 79,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189e-al-12--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 12 от ЗДвП",
+        "slug": "chl-189e/al-12"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 57,
+      "end": 79,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2025-09-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-189e-al-12--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 6,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189е, ал. 12 от ЗДвП",
+        "slug": "chl-189e/al-12"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -304749,7 +306262,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-12--r3",
+      "id": "zdvp-chl-189e-al-12--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -304804,7 +306317,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189e-al-12--r4",
+      "id": "zdvp-chl-189e-al-12--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -304853,7 +306366,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189e-al-12--r5",
+      "id": "zdvp-chl-189e-al-12--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -304902,7 +306415,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189e-al-12--r6",
+      "id": "zdvp-chl-189e-al-12--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -306164,6 +307677,55 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 62,
+      "end": 84,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189zh-al-2--r7",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189ж, ал. 2 от ЗДвП",
+        "slug": "chl-189zh/al-2"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -306181,7 +307743,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189zh-al-2--r7",
+      "id": "zdvp-chl-189zh-al-2--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -306229,7 +307791,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189zh-al-2--r8",
+      "id": "zdvp-chl-189zh-al-2--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -306278,7 +307840,7 @@
       "intended": 1931
     },
     {
-      "id": "zdvp-chl-189zh-al-2--r9",
+      "id": "zdvp-chl-189zh-al-2--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -306327,7 +307889,7 @@
       "intended": 1932
     },
     {
-      "id": "zdvp-chl-189zh-al-2--r10",
+      "id": "zdvp-chl-189zh-al-2--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -307189,6 +308751,56 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 45,
+      "end": 67,
+      "live": {
+        "from": "2019-01-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189zh-al-7--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189ж, ал. 7 от ЗДвП",
+        "slug": "chl-189zh/al-7"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 2,
             "sup": 0
           }
@@ -307207,7 +308819,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189zh-al-7--r3",
+      "id": "zdvp-chl-189zh-al-7--r4",
       "src": {
         "act": "zdvp",
         "path": [
@@ -307257,7 +308869,7 @@
       "intended": 1538
     },
     {
-      "id": "zdvp-chl-189zh-al-7--r4",
+      "id": "zdvp-chl-189zh-al-7--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -307306,7 +308918,7 @@
       "intended": 1943
     },
     {
-      "id": "zdvp-chl-189zh-al-7--r5",
+      "id": "zdvp-chl-189zh-al-7--r6",
       "src": {
         "act": "zdvp",
         "path": [
@@ -307355,7 +308967,7 @@
       "intended": 2415
     },
     {
-      "id": "zdvp-chl-189zh-al-7--r6",
+      "id": "zdvp-chl-189zh-al-7--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312443,6 +314055,106 @@
           {
             "t": "para",
             "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 55,
+      "end": 77,
+      "live": {
+        "from": "2023-08-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189zh-al-8--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189ж, ал. 8 от ЗДвП",
+        "slug": "chl-189zh/al-8"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3б от ЗДвП",
+        "slug": "chl-179/al-3b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3в",
+      "start": 55,
+      "end": 77,
+      "live": {
+        "from": "2023-08-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1958
+    },
+    {
+      "id": "zdvp-chl-189zh-al-8--r4",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189ж, ал. 8 от ЗДвП",
+        "slug": "chl-189zh/al-8"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
             "s": 3,
             "sup": 0
           }
@@ -312461,7 +314173,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r3",
+      "id": "zdvp-chl-189zh-al-8--r5",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312511,7 +314223,57 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r4",
+      "id": "zdvp-chl-189zh-al-8--r6",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 189,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 189ж, ал. 8 от ЗДвП",
+        "slug": "chl-189zh/al-8"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 179,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 179, ал. 3а от ЗДвП",
+        "slug": "chl-179/al-3a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 179, ал. 3 – 3б",
+      "start": 111,
+      "end": 133,
+      "live": {
+        "from": "2023-08-01",
+        "to": "2026-05-06"
+      },
+      "intended": 1957
+    },
+    {
+      "id": "zdvp-chl-189zh-al-8--r7",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312561,7 +314323,7 @@
       "intended": 1958
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r5",
+      "id": "zdvp-chl-189zh-al-8--r8",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312605,7 +314367,7 @@
       "intended": 1892
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r6",
+      "id": "zdvp-chl-189zh-al-8--r9",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312667,7 +314429,7 @@
       "intended": 2111
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r7",
+      "id": "zdvp-chl-189zh-al-8--r10",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312723,7 +314485,7 @@
       "intended": 2113
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r8",
+      "id": "zdvp-chl-189zh-al-8--r11",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312773,7 +314535,7 @@
       "intended": 2114
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r9",
+      "id": "zdvp-chl-189zh-al-8--r12",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312823,7 +314585,7 @@
       "intended": 2115
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r10",
+      "id": "zdvp-chl-189zh-al-8--r13",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312873,7 +314635,7 @@
       "intended": 2117
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r11",
+      "id": "zdvp-chl-189zh-al-8--r14",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312923,7 +314685,7 @@
       "intended": 2118
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r12",
+      "id": "zdvp-chl-189zh-al-8--r15",
       "src": {
         "act": "zdvp",
         "path": [
@@ -312978,7 +314740,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r13",
+      "id": "zdvp-chl-189zh-al-8--r16",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313027,7 +314789,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r14",
+      "id": "zdvp-chl-189zh-al-8--r17",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313076,7 +314838,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r15",
+      "id": "zdvp-chl-189zh-al-8--r18",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313130,7 +314892,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r16",
+      "id": "zdvp-chl-189zh-al-8--r19",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313173,7 +314935,7 @@
       "intended": 1892
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r17",
+      "id": "zdvp-chl-189zh-al-8--r20",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313228,7 +314990,7 @@
       "intended": 1767
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r18",
+      "id": "zdvp-chl-189zh-al-8--r21",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313277,7 +315039,7 @@
       "intended": 1061
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r19",
+      "id": "zdvp-chl-189zh-al-8--r22",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313326,7 +315088,7 @@
       "intended": 1916
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r20",
+      "id": "zdvp-chl-189zh-al-8--r23",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313375,7 +315137,7 @@
       "intended": 706
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r21",
+      "id": "zdvp-chl-189zh-al-8--r24",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313436,7 +315198,7 @@
       "intended": 2111
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r22",
+      "id": "zdvp-chl-189zh-al-8--r25",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313491,7 +315253,7 @@
       "intended": 2113
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r23",
+      "id": "zdvp-chl-189zh-al-8--r26",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313540,7 +315302,7 @@
       "intended": 2114
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r24",
+      "id": "zdvp-chl-189zh-al-8--r27",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313589,7 +315351,7 @@
       "intended": 2115
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r25",
+      "id": "zdvp-chl-189zh-al-8--r28",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313638,7 +315400,7 @@
       "intended": 2117
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r26",
+      "id": "zdvp-chl-189zh-al-8--r29",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313687,7 +315449,7 @@
       "intended": 2118
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r27",
+      "id": "zdvp-chl-189zh-al-8--r30",
       "src": {
         "act": "zdvp",
         "path": [
@@ -313741,7 +315503,7 @@
       }
     },
     {
-      "id": "zdvp-chl-189zh-al-8--r28",
+      "id": "zdvp-chl-189zh-al-8--r31",
       "src": {
         "act": "zdvp",
         "path": [
@@ -315473,6 +317235,104 @@
     },
     {
       "id": "zdvp-chl-143-al-6g--r2",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 4,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143, ал. 6г от ЗДвП",
+        "slug": "chl-143/al-6g"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143, ал. 6а от ЗДвП",
+        "slug": "chl-143/al-6a"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 6 – 6в",
+      "start": 142,
+      "end": 155,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 2215
+    },
+    {
+      "id": "zdvp-chl-143-al-6g--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 4,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143, ал. 6г от ЗДвП",
+        "slug": "chl-143/al-6g"
+      },
+      "tgt": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143, ал. 6б от ЗДвП",
+        "slug": "chl-143/al-6b"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 6 – 6в",
+      "start": 142,
+      "end": 155,
+      "live": {
+        "from": "2025-09-06"
+      },
+      "intended": 2216
+    },
+    {
+      "id": "zdvp-chl-143-al-6g--r4",
       "src": {
         "act": "zdvp",
         "path": [
@@ -327627,7 +329487,7 @@
       },
       "kind": "absent",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2025-09-06"
       },
@@ -327643,19 +329503,19 @@
       "proof": {
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_183_al_1_t_5__r1",
-        "statement": "check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 13) = .defect .absent\nfirstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 6)",
-        "source": "/-- чл. 183, ал. 1, т. 5 от ЗДвП → чл. 80, т. 1 от ЗДвП -/\ndef r_zdvp_chl_183_al_1_t_5__r1 : Reference :=\n  ⟨⟨10, [.art 183 0 0, .para 1 0 0, .item 5 0 0]⟩, ⟨10, [.art 80 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2012 8 7), none⟩, some 1567⟩\ntheorem f_zdvp_chl_183_al_1_t_5__r1 : check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 13) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (10000040960, g10000040960)) (List.mem_flatten.mpr ⟨p_39, List.mem_of_getElem? (i := 39) rfl, List.mem_of_getElem? (i := 76) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zdvp_chl_183_al_1_t_5__r1_blame : firstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 6) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000040960, g10000040960)) (List.mem_flatten.mpr ⟨p_39, List.mem_of_getElem? (i := 39) rfl, List.mem_of_getElem? (i := 76) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 6)",
+        "source": "/-- чл. 183, ал. 1, т. 5 от ЗДвП → чл. 80, т. 1 от ЗДвП -/\ndef r_zdvp_chl_183_al_1_t_5__r1 : Reference :=\n  ⟨⟨10, [.art 183 0 0, .para 1 0 0, .item 5 0 0]⟩, ⟨10, [.art 80 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2012 8 7), none⟩, some 1567⟩\ntheorem f_zdvp_chl_183_al_1_t_5__r1 : check corpus r_zdvp_chl_183_al_1_t_5__r1 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (10000040960, g10000040960)) (List.mem_flatten.mpr ⟨p_39, List.mem_of_getElem? (i := 39) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdvp_chl_183_al_1_t_5__r1_blame : firstBreak corpus r_zdvp_chl_183_al_1_t_5__r1 = some (ymd 2025 9 6) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000040960, g10000040960)) (List.mem_flatten.mpr ⟨p_39, List.mem_of_getElem? (i := 39) rfl, List.mem_of_getElem? (i := 73) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 183, ал. 1, т. 5 от ЗДвП препраща към чл. 80, т. 1 от ЗДвП, която към 13.12.2026 не съществува. Текстът, към който препратката е сочела, сега е чл. 80, ал. 1, т. 1. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 183(1), item 5 of ЗДвП cites Art. 80, item 1 of ЗДвП, which does not exist on 2026-12-13. The text it originally pointed to is now Art. 80(1), item 1 of ЗДвП. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 183, ал. 1, т. 5 от ЗДвП препраща към чл. 80, т. 1 от ЗДвП, която към 14.12.2026 не съществува. Текстът, към който препратката е сочела, сега е чл. 80, ал. 1, т. 1. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 183(1), item 5 of ЗДвП cites Art. 80, item 1 of ЗДвП, which does not exist on 2026-12-14. The text it originally pointed to is now Art. 80(1), item 1 of ЗДвП. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -327702,7 +329562,7 @@
       },
       "kind": "ks-voided",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2019-01-01",
         "cause": {
@@ -327735,14 +329595,14 @@
       "proof": {
         "module": "Corpus.Zdvp",
         "theorem": "Corpus.Zdvp.f_zdvp_chl_189e_al_13__r4",
-        "statement": "check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 13) = .defect .voided\nfirstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1)",
-        "source": "/-- чл. 189е, ал. 13 от ЗДвП → чл. 189, ал. 13 от ЗДвП -/\ndef r_zdvp_chl_189e_al_13__r4 : Reference :=\n  ⟨⟨10, [.art 189 6 0, .para 13 0 0]⟩, ⟨10, [.art 189 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2019 1 1), none⟩, some 1286⟩\ntheorem f_zdvp_chl_189e_al_13__r4 : check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 13) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (10000096768, g10000096768)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zdvp_chl_189e_al_13__r4_blame : firstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000096768, g10000096768)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 49) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 14) = .defect .voided\nfirstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1)",
+        "source": "/-- чл. 189е, ал. 13 от ЗДвП → чл. 189, ал. 13 от ЗДвП -/\ndef r_zdvp_chl_189e_al_13__r4 : Reference :=\n  ⟨⟨10, [.art 189 6 0, .para 13 0 0]⟩, ⟨10, [.art 189 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2019 1 1), none⟩, some 1286⟩\ntheorem f_zdvp_chl_189e_al_13__r4 : check corpus r_zdvp_chl_189e_al_13__r4 (ymd 2026 12 14) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (10000096768, g10000096768)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 46) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdvp_chl_189e_al_13__r4_blame : firstBreak corpus r_zdvp_chl_189e_al_13__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000096768, g10000096768)) (List.mem_flatten.mpr ⟨p_41, List.mem_of_getElem? (i := 41) rfl, List.mem_of_getElem? (i := 46) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -327806,7 +329666,7 @@
       },
       "kind": "ks-voided",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2025-09-06",
         "cause": {

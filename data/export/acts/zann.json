@@ -19,7 +19,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.7,
-      "references": 545,
+      "references": 546,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -58131,6 +58131,43 @@
           {
             "t": "art",
             "n": 83,
+            "s": 5,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 83д от ЗАНН",
+        "slug": "chl-83d"
+      },
+      "kind": "explicit",
+      "quote": "чл. 83б, 83г – 83е",
+      "start": 17,
+      "end": 35,
+      "live": {
+        "from": "2025-10-31"
+      },
+      "intended": 626
+    },
+    {
+      "id": "zann-chl-83zh--r4",
+      "src": {
+        "act": "zann",
+        "path": [
+          {
+            "t": "art",
+            "n": 83,
+            "s": 7,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 83ж от ЗАНН",
+        "slug": "chl-83zh"
+      },
+      "tgt": {
+        "act": "zann",
+        "path": [
+          {
+            "t": "art",
+            "n": 83,
             "s": 6,
             "sup": 0
           }
@@ -58148,7 +58185,7 @@
       "intended": 643
     },
     {
-      "id": "zann-chl-83zh--r4",
+      "id": "zann-chl-83zh--r5",
       "src": {
         "act": "zann",
         "path": [
@@ -59238,7 +59275,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -59303,7 +59340,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -59327,14 +59364,14 @@
       "proof": {
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r3",
-        "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -59381,7 +59418,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -59405,14 +59442,14 @@
       "proof": {
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r4",
-        "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨8, [.sec .dr 2 0 0]⟩, ⟨4, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000138752, g4000138752)) (List.mem_flatten.mpr ⟨p_22, List.mem_of_getElem? (i := 22) rfl, List.mem_of_getElem? (i := 8) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

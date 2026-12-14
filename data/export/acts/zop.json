@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.7,
-      "references": 1834,
+      "references": 1850,
       "findings": {
         "proven": 0,
         "probable": 3,
@@ -331404,6 +331404,43 @@
           {
             "t": "art",
             "n": 256,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 256а от ЗОП",
+        "slug": "chl-256a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247, 249 – 255 и 256 – 256б",
+      "start": 11,
+      "end": 45,
+      "live": {
+        "from": "2019-03-01"
+      },
+      "intended": 2520
+    },
+    {
+      "id": "zop-chl-257--r20",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 257,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 257 от ЗОП",
+        "slug": "chl-257"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 256,
             "s": 2,
             "sup": 0
           }
@@ -332196,6 +332233,561 @@
     },
     {
       "id": "zop-chl-259--r16",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 248,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 248 от ЗОП",
+        "slug": "chl-248"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2187
+    },
+    {
+      "id": "zop-chl-259--r17",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 249,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 249 от ЗОП",
+        "slug": "chl-249"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2188
+    },
+    {
+      "id": "zop-chl-259--r18",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 249,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 249а от ЗОП",
+        "slug": "chl-249a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2697
+    },
+    {
+      "id": "zop-chl-259--r19",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 250,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 250 от ЗОП",
+        "slug": "chl-250"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2189
+    },
+    {
+      "id": "zop-chl-259--r20",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 250,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 250а от ЗОП",
+        "slug": "chl-250a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2698
+    },
+    {
+      "id": "zop-chl-259--r21",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 251,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 251 от ЗОП",
+        "slug": "chl-251"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2190
+    },
+    {
+      "id": "zop-chl-259--r22",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 252,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 252 от ЗОП",
+        "slug": "chl-252"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2191
+    },
+    {
+      "id": "zop-chl-259--r23",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 253,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 253 от ЗОП",
+        "slug": "chl-253"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2192
+    },
+    {
+      "id": "zop-chl-259--r24",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 254,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 254 от ЗОП",
+        "slug": "chl-254"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2195
+    },
+    {
+      "id": "zop-chl-259--r25",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 255,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 255 от ЗОП",
+        "slug": "chl-255"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2196
+    },
+    {
+      "id": "zop-chl-259--r26",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 255,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 255а от ЗОП",
+        "slug": "chl-255a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2518
+    },
+    {
+      "id": "zop-chl-259--r27",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 256,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 256 от ЗОП",
+        "slug": "chl-256"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2201
+    },
+    {
+      "id": "zop-chl-259--r28",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 256,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 256а от ЗОП",
+        "slug": "chl-256a"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2520
+    },
+    {
+      "id": "zop-chl-259--r29",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 256,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 256б от ЗОП",
+        "slug": "chl-256b"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2521
+    },
+    {
+      "id": "zop-chl-259--r30",
+      "src": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 259,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 259 от ЗОП",
+        "slug": "chl-259"
+      },
+      "tgt": {
+        "act": "zop",
+        "path": [
+          {
+            "t": "art",
+            "n": 256,
+            "s": 3,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 256в от ЗОП",
+        "slug": "chl-256v"
+      },
+      "kind": "explicit",
+      "quote": "по чл. 247 – 256г",
+      "start": 43,
+      "end": 60,
+      "live": {
+        "from": "2023-12-21"
+      },
+      "intended": 2565
+    },
+    {
+      "id": "zop-chl-259--r31",
       "src": {
         "act": "zop",
         "path": [
@@ -367533,7 +368125,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -367603,7 +368195,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -367673,7 +368265,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -367743,7 +368335,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -367813,7 +368405,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -367883,7 +368475,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -367953,7 +368545,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368023,7 +368615,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368093,7 +368685,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368163,7 +368755,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368233,7 +368825,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368303,7 +368895,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368373,7 +368965,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368443,7 +369035,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -368508,7 +369100,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2023-12-21",
         "cause": {
@@ -368553,14 +369145,14 @@
       "proof": {
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_27__r1",
-        "statement": "check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21)",
-        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨12, [.sec .pzr 27 0 0]⟩, ⟨12, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000036352, g12000036352)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 22) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000036352, g12000036352)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 22) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21)",
+        "source": "/-- § 27 от ПЗР на ЗОП → чл. 71, ал. 5 от ЗОП -/\ndef r_zop_pzr_par_27__r1 : Reference :=\n  ⟨⟨12, [.sec .pzr 27 0 0]⟩, ⟨12, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 799⟩\ntheorem f_zop_pzr_par_27__r1 : check corpus r_zop_pzr_par_27__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000036352, g12000036352)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 19) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_27__r1_blame : firstBreak corpus r_zop_pzr_par_27__r1 = some (ymd 2023 12 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000036352, g12000036352)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 19) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -368625,7 +369217,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2019-03-01",
         "cause": {
@@ -368670,14 +369262,14 @@
       "proof": {
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_5_b_b__r1",
-        "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
-        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨12, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨12, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000034304, g12000034304)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000034304, g12000034304)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 18) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1)",
+        "source": "/-- § 29, т. 5, б. „б“ от ПЗР на ЗОП → чл. 67, ал. 8, т. 2 от ЗОП -/\ndef r_zop_pzr_par_29_t_5_b_b__r1 : Reference :=\n  ⟨⟨12, [.sec .pzr 29 0 0, .item 5 0 0, .letter 2]⟩, ⟨12, [.art 67 0 0, .para 8 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 748⟩\ntheorem f_zop_pzr_par_29_t_5_b_b__r1 : check corpus r_zop_pzr_par_29_t_5_b_b__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000034304, g12000034304)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 15) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_5_b_b__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_5_b_b__r1 = some (ymd 2019 3 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000034304, g12000034304)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 15) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -368724,7 +369316,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "brokenSince": {
         "date": "2018-10-18",
         "cause": {
@@ -368769,14 +369361,14 @@
       "proof": {
         "module": "Corpus.Zop",
         "theorem": "Corpus.Zop.f_zop_pzr_par_29_t_6__r1",
-        "statement": "check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 13) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18)",
-        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨12, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨12, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 13) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000049664, g12000049664)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 48) rfl⟩) rfl (ymd 2026 12 13)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000049664, g12000049664)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 48) rfl⟩) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18)",
+        "source": "/-- § 29, т. 6 от ПЗР на ЗОП → чл. 97 от ЗОП -/\ndef r_zop_pzr_par_29_t_6__r1 : Reference :=\n  ⟨⟨12, [.sec .pzr 29 0 0, .item 6 0 0]⟩, ⟨12, [.art 97 0 0]⟩, .explicit, ⟨(ymd 2016 4 15), none⟩, some 1080⟩\ntheorem f_zop_pzr_par_29_t_6__r1 : check corpus r_zop_pzr_par_29_t_6__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000049664, g12000049664)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 45) rfl⟩) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_pzr_par_29_t_6__r1_blame : firstBreak corpus r_zop_pzr_par_29_t_6__r1 = some (ymd 2018 10 18) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000049664, g12000049664)) (List.mem_flatten.mpr ⟨p_43, List.mem_of_getElem? (i := 43) rfl, List.mem_of_getElem? (i := 45) rfl⟩) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T00:05:03+00:00",
+        "checked": "2026-12-14T00:35:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

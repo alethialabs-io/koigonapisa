@@ -402,3 +402,18 @@ def test_zkpo_points_of_the_definitions_and_the_eu_guidelines(registry):
     rs = refs("ефектите, описани в т. 111 – 118 от Насоките за регионална държавна помощ",
               registry, src=parse_path("чл. 189, т. 1"))  # fmt: skip
     assert all(r.act != "self" for r in rs)
+    rs = refs("както е определен в т. 19 (3) от Насоките за регионална държавна помощ",
+              registry, src=parse_path("чл. 189, т. 4"))  # fmt: skip
+    assert all(r.act != "self" for r in rs)
+
+
+def test_a_point_of_the_citing_definitions_list(registry):
+    # ЗКПО ДР § 1, т. 134б: "за целите на чл. 260х1 и т. 134а"; чл. 260х1 has no т. 134а
+    from murtvi.legal.paths import parse_path, path_slug
+
+    have = {"chl-260h1", "dr/par-1", "dr/par-1/t-134a", "dr/par-1/t-134b"}
+    rs = extract_refs("„Приложима данъчна ставка“ за целите на чл. 260х1 и т. 134а е ставката",
+                      act="self", src=parse_path("§ 1, т. 134б от ДР"), registry=registry,
+                      exists=lambda p: path_slug(p) in have)  # fmt: skip
+    assert "dr/par-1/t-134a" in [path_slug(r.path) for r in rs]
+    assert "chl-260h1/t-134a" not in [path_slug(r.path) for r in rs]

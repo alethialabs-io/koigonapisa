@@ -45,6 +45,9 @@ _SELF_RE = re.compile(
 )
 #: "… и 393 от особената част на Наказателния кодекс" (НПК чл. 172, ал. 2): the act still
 _LINK_RE = re.compile(
+    # "т. 19 (3) от Насоките за регионална държавна помощ" (ЗКПО чл. 189, т. 4): an EU
+    # text's own sub-number between the citation and the act
+    r"(?:\s*\(\d+\))?"
     r"\s*,?\s*(?:от|на|по|съгласно|към)\s+(?:(?:общата|особената)\s+част\s+(?:на\s+)?)?"
 )
 _PREP_RE = re.compile(
@@ -629,6 +632,22 @@ def extract_refs(
                     }  # fmt: skip
                     if len(alts) == 1:
                         path = alts.pop()
+                if (
+                    exists is not None
+                    and same_act
+                    and not exists(path)
+                    and len(path) == 2
+                    and path[0].t == "art"
+                    and path[1].t == "item"
+                    and src[:1]
+                    and src[0].t == "sec"
+                    and len(src) >= 2
+                    and src[1].t == "item"
+                    and exists(dsib := (src[0], path[1]))
+                ):
+                    # "„Приложима данъчна ставка“ за целите на чл. 260х1 и т. 134а" (ЗКПО ДР
+                    # § 1, т. 134б): a point of the citing definitions list, not of чл. 260х1
+                    path = dsib
                 if (
                     exists is not None
                     and bases

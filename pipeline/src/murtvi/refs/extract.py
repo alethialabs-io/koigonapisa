@@ -400,6 +400,7 @@ def extract_refs(
     prev_same: Path | None = None
     prev_same_at = 0
     last_art: Segment | None = None  # the article of the last citation, of any act
+    last_cited_act: str | None = None
     last_other: tuple[str, str | None] | None = None
     #: the article last cited from another act, with that act
     last_other_art: tuple[Segment, str, str | None] | None = None
@@ -514,6 +515,19 @@ def extract_refs(
         if md is not None and tail is None:
             target_act, act_text = UNRESOLVED, text[k.start() : end] + " (двойна буква)"
             tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t == "art"
+            and not exists(cm.targets[0].start[:1])
+            and (basis := next((a.basis for a in registry.acts if a.slug == act), None))
+        ):
+            # "по чл. 167а, т. 4 – по реда на чл. 87, ал. 11 от ДОПК" (ППЗДДС чл. 49а, ал. 2,
+            # т. 2): an article the правилник never had is its law's, before any act named
+            # further on
+            target_act, act_text = basis, None
+            tail = (target_act, act_text, end, False)
         if tail is None and exists is not None:
             # "производства по чл. 126, ал. 2, чл. 127а, и чл. 130, ал. 3 от Семейния
             # кодекс": a list the act name closes further on in the sentence. Read it so
@@ -612,8 +626,11 @@ def extract_refs(
             # another act, are that act's
             target_act, act_text = sibling
             tail = (target_act, act_text, end, False)
+        art_before = last_art  # the article cited before this citation
+        act_before = last_cited_act
         if cm.targets[-1].start and cm.targets[-1].start[0].t == "art":
             last_art = cm.targets[-1].start[0]
+        last_cited_act = target_act
         if target_act != act:
             last_other = (target_act, act_text)
             if cm.targets[0].start and cm.targets[0].start[0].t == "art":
@@ -712,6 +729,17 @@ def extract_refs(
                     prev_same = (*rel[-1], *p)
                     continue
                 path = _complete(src, p) if same_act and tail is None else p
+                if (
+                    not (same_act and tail is None)
+                    and p
+                    and p[0].t == "para"
+                    and art_before is not None
+                    and target_act == act_before
+                ):
+                    # "по чл. 96, ал. 1, … по реда на ал. 10, чл. 100, ал. 1 и чл. 132а от
+                    # закона" (ППЗДДС чл. 74, ал. 2, т. 1): a bare алинея of another act is of
+                    # the article cited last
+                    path = (art_before, *p)
                 if (
                     exists is not None
                     and same_act

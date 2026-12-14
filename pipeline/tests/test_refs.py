@@ -531,3 +531,20 @@ def test_the_law_named_a_few_words_on(registry):
                       act="ppzdds", src=parse_path("чл. 51а, ал. 8"), registry=registry,
                       exists=lambda p: False)  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-58/al-7")]
+
+
+def test_ppzdds_law_before_an_act_named_further_on(registry):
+    # ППЗДДС чл. 49а, ал. 2, т. 2: чл. 167а is ЗДДС's; чл. 87, ал. 11 is ДОПК's
+    rs = extract_refs("по чл. 167а, т. 4 – по реда на чл. 87, ал. 11 от Данъчно-осигурителния "
+                      "процесуален кодекс.", act="ppzdds", src=parse_path("чл. 49а, ал. 2, т. 2"),
+                      registry=registry, exists=lambda p: False)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [
+        ("zdds", "chl-167a/t-4"),
+        ("dopk", "chl-87/al-11"),
+    ]
+    # чл. 74, ал. 2, т. 1: "ал. 10" in a list of the law's units is of чл. 96, cited before
+    rs = extract_refs("по чл. 96, ал. 1, включително и с оборот, формиран по реда на ал. 10, "
+                      "чл. 100, ал. 1 и чл. 132а от закона", act="ppzdds",
+                      src=parse_path("чл. 74, ал. 2, т. 1"), registry=registry,
+                      exists=lambda p: False)  # fmt: skip
+    assert ("zdds", "chl-96/al-10") in [(r.act, path_slug(r.path)) for r in rs]

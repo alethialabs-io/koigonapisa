@@ -55171,10 +55171,10 @@
       "inDegree": 0
     },
     {
-      "id": "ppzdds/chl-99/al-7",
-      "act": "ppzdds",
-      "label": "чл. 99, ал. 7 от ППЗДДС",
-      "inDegree": 1
+      "id": "zdds/chl-99/al-7",
+      "act": "zdds",
+      "label": "чл. 99, ал. 7 от ЗДДС",
+      "inDegree": 5
     },
     {
       "id": "ppzdds/chl-73/al-3",
@@ -55249,9 +55249,9 @@
       "inDegree": 1
     },
     {
-      "id": "zdds/al-10",
+      "id": "zdds/chl-96/al-10",
       "act": "zdds",
-      "label": "ал. 10 от ЗДДС",
+      "label": "чл. 96, ал. 10 от ЗДДС",
       "inDegree": 1
     },
     {
@@ -60821,12 +60821,6 @@
       "act": "ppzdds",
       "label": "чл. 77, ал. 2, т. 2, б. „б“ от ППЗДДС",
       "inDegree": 0
-    },
-    {
-      "id": "zdds/chl-99/al-7",
-      "act": "zdds",
-      "label": "чл. 99, ал. 7 от ЗДДС",
-      "inDegree": 4
     },
     {
       "id": "ppzdds/chl-109a/al-1",
@@ -210735,9 +210729,8 @@
     },
     {
       "source": "ppzdds/chl-73/al-2",
-      "target": "ppzdds/chl-99/al-7",
-      "status": "defect",
-      "finding": "ppzdds-chl-73-al-2--r1",
+      "target": "zdds/chl-99/al-7",
+      "status": "ok",
       "live": {
         "from": "2020-03-20"
       }
@@ -210800,7 +210793,7 @@
     },
     {
       "source": "ppzdds/chl-74/al-2/t-1",
-      "target": "zdds/al-10",
+      "target": "zdds/chl-96/al-10",
       "status": "defect",
       "finding": "ppzdds-chl-74-al-2-t-1--r13",
       "live": {

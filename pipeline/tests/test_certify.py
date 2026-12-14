@@ -186,7 +186,8 @@ def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
     assert set(proof["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
     assert out["findings"][0]["brokenSince"]["date"] == "2023-07-01"
     refs = {r["id"]: r["kernel"] for r in out["references"]}
-    assert refs["r-ok"]["verdict"] == "ok" and refs["r-ok"]["theorem"].startswith("Corpus.ZppRefs0.")
+    assert refs["r-ok"]["verdict"] == "ok"
+    assert refs["r-ok"]["theorem"].startswith("Corpus.ZppRefs0.")
     assert refs["r-out"] == {"scope": "outside"} and refs["r-act"] == {"scope": "act"}
     k = out["summary"]["kernel"]
     assert (k["checked"], k["ok"], k["defect"], k["outOfScope"], k["unchecked"]) == (3, 1, 2, 2, 0)

@@ -705,6 +705,11 @@ def test_annex_steps_are_scoped_for_acts_whose_annexes_are_not_modelled(tmp_path
     assert is_annex_op(AmendOp("replace-words", "§ 15", "В приложение № 10 към чл. 113, ал. 2 "
                                "в колона 12 думите „к.12“ се заменят с „к.11“."))  # fmt: skip
     assert is_annex_op(AmendOp("replace", "§ 1", "", targets=[parse_slug("pril-10/t-5")]))
+    # "§ 22. В приложения № 13 и 19 се правят следните изменения: 1. Ред „Дата на
+    # съставяне: …“ се изменя така: …" (ДВ бр. 58/2018): the lead-in names the annexes
+    row = AmendOp("unparsed", "§ 22, т. 1", "Ред „Дата на съставяне: …“ се изменя така: „…“.")
+    assert not is_annex_op(row)
+    assert is_annex_op(row, ["§ 22. В приложения № 13 и 19 се правят следните изменения:"])
     body = "В чл. 28, ал. 1 думите „а“ се заменят с „б“."
     assert not is_annex_op(
         AmendOp("replace-words", "§ 3", body, targets=[parse_slug("chl-28/al-1")])

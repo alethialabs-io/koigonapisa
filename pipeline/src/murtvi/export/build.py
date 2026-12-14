@@ -254,7 +254,9 @@ class Consolidated:
         out = []
         not_modelled = self.recipe is not None and self.recipe.annexes == "not-modelled"
         for g, s in self.history.steps:
-            scope = "annex" if is_annex_op(s.op) else "body"
+            loc = next((x for x in g.ops if x.op is s.op), None)
+            heads = [loc.top.text, loc.instruction.text] if loc is not None else []
+            scope = "annex" if is_annex_op(s.op, heads) else "body"
             reason = s.reason
             if not s.ok and scope == "annex" and not_modelled:
                 reason = f"annex table/form not modelled: {reason}"
@@ -1219,11 +1221,21 @@ _ANNEX_WORDS_RE = re.compile(
 )
 
 
-def is_annex_op(op: Any) -> bool:
-    """Whether an amending step edits an annex (forms, tables, file layouts)."""
+#: The lead-in of an instruction that opens an annex: "§ 22. В приложения № 13 и 19 се правят
+#: следните изменения:" (ДВ бр. 58/2018, ППЗДДС)
+_ANNEX_LEAD_RE = re.compile(
+    r"^(?:§\s*\d+[а-я]?\.\s*|\d+[а-я]?\.\s*|[а-я]\)\s*)?В\s+приложени[ея]\b"
+)
+
+
+def is_annex_op(op: Any, heads: list[str] | None = None) -> bool:
+    """Whether an amending step edits an annex (forms, tables, file layouts): by its target,
+    its own words, or the lead-in of the instruction it sits in."""
     if any(t and t[0].t == "annex" for t in (op.targets or [])):
         return True
-    return bool(_ANNEX_WORDS_RE.search(op.raw or ""))
+    if _ANNEX_WORDS_RE.search(op.raw or ""):
+        return True
+    return any(_ANNEX_LEAD_RE.match(h or "") for h in heads or [])
 
 
 def build_units(c: Consolidated) -> list[Unit]:

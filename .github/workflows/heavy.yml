@@ -7,6 +7,7 @@
 # export   — fetch from ДВ (cached), export <acts> (required, in corpus order), certify, push back to <ref>
 #   gh workflow run heavy.yml -f ref=<branch> -f job=export -f acts="npk zdds"
 # certify  — Lean-certify data/export and push the certified export back to <ref>
+#            (cold=true: without the cached kernel build, to measure a cold build)
 # web      — production build, then Lighthouse (mobile) on the main pages; report as an artifact
 # pipeline — the full pipeline suite with the kernel round-trip
 name: heavy
@@ -26,6 +27,11 @@ on:
         description: "export: act slugs, space-separated, in corpus order (required)"
         required: false
         default: ""
+      cold:
+        description: "certify: start without the cached kernel build, to measure a cold build"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -111,6 +117,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: astral-sh/setup-uv@v5
       - name: Restore the kernel build (unchanged buckets are not rebuilt, #6)
+        if: ${{ !inputs.cold }}
         uses: actions/cache/restore@v4
         with:
           path: kernel/.lake

@@ -89,8 +89,8 @@ theorem someRefs_2022 :
     someRefs.map (fun r => check corpus r (ymd 2022 1 1)) = [.defect .repealed, .ok] := by
   decide
 example : ∀ k, ¬ Defect corpus toRenumbered (ymd 2022 1 1) k :=
-  (ok_of_map corpus_wf someRefs_2022 (i := 1) rfl rfl).1
+  (ok_of_map corpus_wf someRefs_2022 (i := 1) (r := toRenumbered) rfl rfl).1
 example : Defect corpus basis (ymd 2022 1 1) .repealed :=
-  defect_of_map someRefs_2022 (i := 0) rfl rfl
+  defect_of_map someRefs_2022 (i := 0) (r := basis) rfl rfl
 
 end Murtvi.Test

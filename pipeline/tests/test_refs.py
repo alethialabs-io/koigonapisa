@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from murtvi.legal.paths import format_path, parse_slug, path_slug
+from murtvi.legal.paths import format_path, parse_path, parse_slug, path_slug
 from murtvi.model import Interval, dump
 from murtvi.refs.extract import UNRESOLVED, extract_refs, to_references
 from murtvi.refs.registry import load_registry
@@ -406,6 +406,13 @@ def test_zkpo_points_of_the_definitions_and_the_eu_guidelines(registry):
     assert all(r.act != "self" for r in rs)
     rs = refs("както е определен в т. 19 (3) от Насоките за регионална държавна помощ",
               registry, src=parse_path("чл. 189, т. 4"))  # fmt: skip
+    assert all(r.act != "self" for r in rs)
+
+
+def test_an_article_of_a_decree(registry):
+    # ТЗ, § 6 от ПЗР: an article of Указ № 56, not of the act
+    rs = refs("отменя глави първа и втора и чл. 65, ал. 4 от Указ № 56 за стопанската дейност "
+              "(обн., ДВ, бр. 4 от 1989 г.)", registry, src=parse_path("§ 6 от ПЗР"))  # fmt: skip
     assert all(r.act != "self" for r in rs)
 
 

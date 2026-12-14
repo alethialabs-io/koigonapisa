@@ -431,8 +431,15 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
 
         if _SUBSECTION_RE.match(line):
             # "Подраздел I Общо събрание на акционерите" (ТЗ), "Подраздел I. Общи положения"
-            # (ДОПК): a subsection is not a unit of the schema; its heading is no article text
+            # (ДОПК): a subsection is not a unit of the schema; its heading is no article text.
+            # A bare designator ("Подраздел II.") has its title on the next line.
+            bare = _SUBSECTION_RE.fullmatch(line.strip()) is not None or re.fullmatch(
+                r"Подраздел\s+[IVXLCІ]+[а-я]?\.?", line.strip()
+            )
             i += 1
+            titled = bare and i < n and not _is_unit_start(lines[i])
+            if titled and not (i + 1 < n and _ART_RE.match(lines[i + 1])):
+                i += 1  # its title, not an article heading
             continue
 
         h = parse_heading(line)

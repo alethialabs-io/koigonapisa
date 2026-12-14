@@ -188,3 +188,21 @@ def test_bbox_seed_structure() -> None:
     art = next(u for u in act.units if u.slug == "chl-260i1")
     assert "Подраздел" not in " ".join(art.text_lines)
     assert any(u.slug.endswith("par-10") for u in act.units)
+
+
+def test_subsection_heading_on_two_lines() -> None:
+    # ДОПК (НАП's seed): "Подраздел II." and its title on lines of their own
+    lines = [
+        "КОДЕКС",
+        "Чл. 142г. (1) Текст.",
+        "(3) Изпълнителният директор публикува списък.",
+        "Подраздел II.",
+        "Процедури за комплексна проверка",
+        "Общи правила за комплексна проверка",
+        "Чл. 142д. (1) Друг текст.",
+    ]
+    act = next(a for a in parse_structure(lines) if not a.amending)
+    al3 = next(u for u in act.units if u.slug == "chl-142g/al-3")
+    assert " ".join(al3.text_lines) == "Изпълнителният директор публикува списък."
+    art = next(u for u in act.units if u.slug == "chl-142d")
+    assert art.heading == "Общи правила за комплексна проверка"

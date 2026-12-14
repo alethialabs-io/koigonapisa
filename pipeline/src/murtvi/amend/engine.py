@@ -1490,6 +1490,17 @@ class ActState:
         if not op.targets and len(op.to) == 1 and re.search(r"текст", op.raw):
             self._text_to_para(op, change, step)
             return
+        if (
+            len(op.targets) == 1
+            and len(op.to) == 1
+            and op.to[0][:-1] == op.targets[0]
+            and op.to[0][-1].t == "para"
+            and re.search(r"[Дд]осегашни(?:ят|я)\s+текст", op.raw)
+        ):
+            # "Досегашният текст на чл. 26 става ал. 1" (ДВ бр. 39/2008, § 6, ППЗДДС): the
+            # article names itself; its text, not the article, becomes ал. 1
+            self._text_to_para(replace(op, targets=[]), change, step)
+            return
         if not op.targets or len(op.targets) != len(op.to):
             raise StepError(f"cannot pair {len(op.targets)} old with {len(op.to)} new numbers")
         moving: list[tuple[Path, Path, list[Node]]] = []

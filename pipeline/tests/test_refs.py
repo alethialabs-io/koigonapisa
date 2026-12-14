@@ -387,3 +387,18 @@ def test_points_named_before_their_paragraph_sign(registry):
     refs = extract_refs("Точки 1 – 4 на § 9 влизат в сила от деня", act="kt", src=src,
                         registry=registry, exists=lambda p: True)  # fmt: skip
     assert [path_slug(r.path) for r in refs] == [f"zr/par-9/t-{k}" for k in range(1, 5)]
+
+
+def test_zkpo_points_of_the_definitions_and_the_eu_guidelines(registry):
+    from murtvi.legal.paths import parse_path
+
+    src = parse_path("чл. 260ш, ал. 3")
+    (r,) = refs("НДД е данъкът по т. 144 от допълнителните разпоредби.", registry, src=src)
+    assert format_path(r.path) == "§ 1, т. 144 от ДР"
+    (r,) = refs("инвестиционен фонд съгласно т. 146 от § 1 от допълнителните разпоредби",
+                registry, src=parse_path("чл. 260я14, ал. 1"))  # fmt: skip
+    assert format_path(r.path) == "§ 1, т. 146 от ДР"
+    # points of an EU text, not of the act (ЗКПО чл. 189, т. 1, б. „б“)
+    rs = refs("ефектите, описани в т. 111 – 118 от Насоките за регионална държавна помощ",
+              registry, src=parse_path("чл. 189, т. 1"))  # fmt: skip
+    assert all(r.act != "self" for r in rs)

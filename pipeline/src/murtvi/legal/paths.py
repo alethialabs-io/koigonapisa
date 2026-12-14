@@ -433,6 +433,18 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
         return None
 
     zone: Zone | None = None
+    if all(t.start[0].t == "item" for t in targets):
+        # "т. 146 от § 1 от допълнителните разпоредби" (ЗКПО чл. 260я14): the § follows
+        if (ms := _OF_SEC_RE.match(text, end)) is not None:
+            sec = Segment(
+                t="sec", n=int(ms.group(1)), s=letter_index(ms.group(2)) if ms.group(2) else 0
+            )
+            targets = [_under(t, sec) for t in targets]
+            end = ms.end()
+        # "по т. 144 от допълнителните разпоредби" (ЗКПО чл. 260ш, ал. 3): a point of the
+        # definitions, § 1 of the ДР
+        elif (mz := _ZONE_TAIL_RE.match(text, end)) and zone_from_match(mz) == "dr":
+            targets = [_under(t, Segment(t="sec", n=1)) for t in targets]
     if any(seg.t == "sec" for t in targets for seg in t.start):
         mz = _ZONE_TAIL_RE.match(text, end)
         if mz:
@@ -440,6 +452,15 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
             end = mz.end()
             targets = [_with_zone(t, zone) for t in targets]
     return CitationMatch(tuple(targets), pos, end, zone)
+
+
+_OF_SEC_RE = re.compile(
+    r"\s+от\s+§\s*(\d+)([а-я]?)\b(?=\s+от\s+" + ZONE_PHRASE + ")", re.IGNORECASE
+)
+
+
+def _under(t: Target, sec: Segment) -> Target:
+    return Target((sec, *t.start), (sec, *t.end) if t.end is not None else None)
 
 
 def _with_zone(t: Target, zone: Zone) -> Target:

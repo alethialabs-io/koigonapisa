@@ -124,7 +124,13 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             bare = True
             continue
         if depth > 0:
-            if _CLOSING_RE.match(line) or _INSTRUCTION_RE.match(line):
+            if (
+                _CLOSING_RE.match(line)
+                or _INSTRUCTION_RE.match(line)
+                # "„55. „Застраховки „Живот“ са тези … лица.“ / Допълнителна разпоредба"
+                # (ДВ бр. 106/2008, § 15): the amending act's own heading, unquoted
+                or (parse_zone(line) is not None and not line.startswith("„"))
+            ):
                 depth = 0  # the source dropped a closing quote
             else:
                 if stack:

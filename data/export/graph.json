@@ -13168,7 +13168,7 @@
       "id": "zkpo/dr/par-1/t-144",
       "act": "zkpo",
       "label": "§ 1, т. 144 от ДР на ЗКПО",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "dopk/dr/par-1/t-77",
@@ -50893,18 +50893,6 @@
       "inDegree": 0
     },
     {
-      "id": "zdds/dr/par-1/t-45",
-      "act": "zdds",
-      "label": "§ 1, т. 45 от ДР на ЗДДС",
-      "inDegree": 0
-    },
-    {
-      "id": "zdds/dr/par-1/t-69",
-      "act": "zdds",
-      "label": "§ 1, т. 69 от ДР на ЗДДС",
-      "inDegree": 1
-    },
-    {
       "id": "zdds/pzr/par-15a/al-2",
       "act": "zdds",
       "label": "§ 15а, ал. 2 от ПЗР на ЗДДС",
@@ -51694,6 +51682,12 @@
       "id": "zdds/chl-118/al-11",
       "act": "zdds",
       "label": "чл. 118, ал. 11 от ЗДДС",
+      "inDegree": 0
+    },
+    {
+      "id": "zdds/dr/par-1/t-69",
+      "act": "zdds",
+      "label": "§ 1, т. 69 от ДР на ЗДДС",
       "inDegree": 0
     },
     {
@@ -64069,60 +64063,6 @@
       "inDegree": 1
     },
     {
-      "id": "zkpo/dr/par-17",
-      "act": "zkpo",
-      "label": "§ 17 от ДР на ЗКПО",
-      "inDegree": 0
-    },
-    {
-      "id": "zkpo/chl-177",
-      "act": "zkpo",
-      "label": "чл. 177 от ЗКПО",
-      "inDegree": 2
-    },
-    {
-      "id": "zkpo/chl-192",
-      "act": "zkpo",
-      "label": "чл. 192 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/dr/par-18",
-      "act": "zkpo",
-      "label": "§ 18 от ДР на ЗКПО",
-      "inDegree": 0
-    },
-    {
-      "id": "zkpo/chl-189a",
-      "act": "zkpo",
-      "label": "чл. 189а от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/dr/par-19",
-      "act": "zkpo",
-      "label": "§ 19 от ДР на ЗКПО",
-      "inDegree": 0
-    },
-    {
-      "id": "zkpo/dr/par-12/t-2",
-      "act": "zkpo",
-      "label": "§ 12, т. 2 от ДР на ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-209/al-3/t-3",
-      "act": "zkpo",
-      "label": "чл. 209, ал. 3, т. 3 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-209/al-3/t-4",
-      "act": "zkpo",
-      "label": "чл. 209, ал. 3, т. 4 от ЗКПО",
-      "inDegree": 1
-    },
-    {
       "id": "zkpo/chl-47a/al-2",
       "act": "zkpo",
       "label": "чл. 47а, ал. 2 от ЗКПО",
@@ -64477,6 +64417,12 @@
       "inDegree": 0
     },
     {
+      "id": "zkpo/chl-177",
+      "act": "zkpo",
+      "label": "чл. 177 от ЗКПО",
+      "inDegree": 1
+    },
+    {
       "id": "zkpo/chl-177a",
       "act": "zkpo",
       "label": "чл. 177а от ЗКПО",
@@ -64780,60 +64726,6 @@
       "id": "zkpo/chl-189/t-1/b-a",
       "act": "zkpo",
       "label": "чл. 189, т. 1, б. „а“ от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-59",
-      "act": "zkpo",
-      "label": "чл. 189, т. 59 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-111",
-      "act": "zkpo",
-      "label": "чл. 189, т. 111 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-112",
-      "act": "zkpo",
-      "label": "чл. 189, т. 112 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-113",
-      "act": "zkpo",
-      "label": "чл. 189, т. 113 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-114",
-      "act": "zkpo",
-      "label": "чл. 189, т. 114 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-115",
-      "act": "zkpo",
-      "label": "чл. 189, т. 115 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-116",
-      "act": "zkpo",
-      "label": "чл. 189, т. 116 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-117",
-      "act": "zkpo",
-      "label": "чл. 189, т. 117 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/chl-189/t-118",
-      "act": "zkpo",
-      "label": "чл. 189, т. 118 от ЗКПО",
       "inDegree": 1
     },
     {
@@ -67333,12 +67225,6 @@
       "inDegree": 4
     },
     {
-      "id": "zkpo/chl-260sh/al-3/t-144",
-      "act": "zkpo",
-      "label": "чл. 260ш, ал. 3, т. 144 от ЗКПО",
-      "inDegree": 1
-    },
-    {
       "id": "zkpo/chl-260sh/al-4",
       "act": "zkpo",
       "label": "чл. 260ш, ал. 4 от ЗКПО",
@@ -68011,15 +67897,9 @@
       "inDegree": 0
     },
     {
-      "id": "zkpo/chl-260ya14/al-1/t-146",
+      "id": "zkpo/dr/par-1/t-146",
       "act": "zkpo",
-      "label": "чл. 260я14, ал. 1, т. 146 от ЗКПО",
-      "inDegree": 1
-    },
-    {
-      "id": "zkpo/dr/par-1",
-      "act": "zkpo",
-      "label": "§ 1 от ДР на ЗКПО",
+      "label": "§ 1, т. 146 от ДР на ЗКПО",
       "inDegree": 1
     },
     {
@@ -159503,14 +159383,6 @@
       }
     },
     {
-      "source": "zdds/dr/par-1/t-45",
-      "target": "zdds/dr/par-1/t-69",
-      "status": "ok",
-      "live": {
-        "from": "2014-01-01"
-      }
-    },
-    {
       "source": "zdds/pzr/par-15a/al-2",
       "target": "zdds/pzr/par-15a/al-1",
       "status": "ok",
@@ -179092,7 +178964,7 @@
       "target": "zkpo/chl-37",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -179751,7 +179623,7 @@
       "target": "zkpo/chl-74/al-1",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180039,7 +179911,7 @@
       "target": "zkpo/chl-126",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180047,7 +179919,7 @@
       "target": "zkpo/chl-127",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180055,7 +179927,7 @@
       "target": "zkpo/chl-128",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180063,7 +179935,7 @@
       "target": "zkpo/chl-129",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180071,7 +179943,7 @@
       "target": "zkpo/chl-130",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180079,7 +179951,7 @@
       "target": "zkpo/chl-131",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180223,7 +180095,7 @@
       "target": "zkpo/chl-139/t-2",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180295,7 +180167,7 @@
       "target": "zkpo/chl-144/al-1",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180303,7 +180175,7 @@
       "target": "zkpo/chl-146/al-1",
       "status": "ok",
       "live": {
-        "from": "2007-01-01"
+        "from": "2009-01-01"
       }
     },
     {
@@ -180967,7 +180839,7 @@
       "target": "zkpo/dr/par-1/t-21",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -181519,7 +181391,7 @@
       "target": "zkpo/chl-44",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -181527,7 +181399,7 @@
       "target": "zkpo/chl-196",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -182367,8 +182239,7 @@
     {
       "source": "zkpo/dr/par-1/t-5/b-a",
       "target": "zkpo/dr/par-1/t-4/b-a",
-      "status": "defect",
-      "finding": "zkpo-dr-par-1-t-5-b-a--r1",
+      "status": "ok",
       "live": {
         "from": "2010-01-01"
       }
@@ -182376,8 +182247,7 @@
     {
       "source": "zkpo/dr/par-1/t-5/b-a",
       "target": "zkpo/dr/par-1/t-4/b-b",
-      "status": "defect",
-      "finding": "zkpo-dr-par-1-t-5-b-a--r2",
+      "status": "ok",
       "live": {
         "from": "2010-01-01"
       }
@@ -182387,7 +182257,7 @@
       "target": "zkpo/dr/par-1/t-21",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -182395,7 +182265,7 @@
       "target": "zkpo/dr/par-1/t-21",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -182403,7 +182273,7 @@
       "target": "zkpo/chl-55/al-3/t-1",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -182411,59 +182281,7 @@
       "target": "zkpo/chl-55/al-3",
       "status": "ok",
       "live": {
-        "from": "2008-12-16"
-      }
-    },
-    {
-      "source": "zkpo/dr/par-17",
-      "target": "zkpo/chl-177",
-      "status": "ok",
-      "live": {
-        "from": "2008-12-16"
-      }
-    },
-    {
-      "source": "zkpo/dr/par-17",
-      "target": "zkpo/chl-192",
-      "status": "ok",
-      "live": {
-        "from": "2008-12-16"
-      }
-    },
-    {
-      "source": "zkpo/dr/par-18",
-      "target": "zkpo/chl-189a",
-      "status": "defect",
-      "finding": "zkpo-dr-par-18--r1",
-      "live": {
-        "from": "2008-12-16"
-      }
-    },
-    {
-      "source": "zkpo/dr/par-19",
-      "target": "zkpo/dr/par-12/t-2",
-      "status": "defect",
-      "finding": "zkpo-dr-par-19--r1",
-      "live": {
-        "from": "2008-12-16"
-      }
-    },
-    {
-      "source": "zkpo/dr/par-19",
-      "target": "zkpo/chl-209/al-3/t-3",
-      "status": "defect",
-      "finding": "zkpo-dr-par-19--r2",
-      "live": {
-        "from": "2008-12-16"
-      }
-    },
-    {
-      "source": "zkpo/dr/par-19",
-      "target": "zkpo/chl-209/al-3/t-4",
-      "status": "defect",
-      "finding": "zkpo-dr-par-19--r3",
-      "live": {
-        "from": "2008-12-16"
+        "from": "2009-01-01"
       }
     },
     {
@@ -183686,87 +183504,6 @@
       "source": "zkpo/chl-189/t-1/b-b",
       "target": "zkpo/chl-189/t-1/b-a",
       "status": "ok",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-59",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r5",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-111",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r6",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-112",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r7",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-113",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r8",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-114",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r9",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-115",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r10",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-116",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r11",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-117",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r12",
-      "live": {
-        "from": "2023-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-189/t-1/b-b",
-      "target": "zkpo/chl-189/t-118",
-      "status": "defect",
-      "finding": "zkpo-chl-189-t-1-b-b--r13",
       "live": {
         "from": "2023-01-01"
       }
@@ -187639,9 +187376,8 @@
     },
     {
       "source": "zkpo/chl-260sh/al-3",
-      "target": "zkpo/chl-260sh/al-3/t-144",
-      "status": "defect",
-      "finding": "zkpo-chl-260sh-al-3--r4",
+      "target": "zkpo/dr/par-1/t-144",
+      "status": "ok",
       "live": {
         "from": "2025-01-01"
       }
@@ -189480,16 +189216,7 @@
     },
     {
       "source": "zkpo/chl-260ya14/al-1",
-      "target": "zkpo/chl-260ya14/al-1/t-146",
-      "status": "defect",
-      "finding": "zkpo-chl-260ya14-al-1--r1",
-      "live": {
-        "from": "2024-01-01"
-      }
-    },
-    {
-      "source": "zkpo/chl-260ya14/al-1",
-      "target": "zkpo/dr/par-1",
+      "target": "zkpo/dr/par-1/t-146",
       "status": "ok",
       "live": {
         "from": "2024-01-01"

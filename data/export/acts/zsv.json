@@ -297684,11 +297684,12 @@
                   "t": "sec",
                   "n": 60,
                   "s": 0,
-                  "sup": 0
+                  "sup": 0,
+                  "zone": "pzr"
                 }
               ],
               "label": "§ 60 от ЗИД на ЗЛЗ (ДВ, бр. 59 от 2010 г.)",
-              "slug": "par-60"
+              "slug": "pzr/par-60"
             }
           },
           "text": "условията и реда за заплащане на разходите на лечебните заведения при извършване на съдебномедицински експертизи и свързания с тях медицински транспорт.",
@@ -418517,7 +418518,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419344,7 +419345,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419449,7 +419450,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419548,7 +419549,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419653,7 +419654,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419758,7 +419759,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419863,7 +419864,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419962,7 +419963,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420075,7 +420076,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420554,7 +420555,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420665,7 +420666,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -421862,7 +421863,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422223,7 +422224,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422311,7 +422312,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422430,7 +422431,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422549,7 +422550,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T08:09:33+00:00",
+        "checked": "2026-12-14T08:34:43+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -321,7 +321,7 @@
       "p2": "Nonexistent target, repealed target, target not yet in force, provision declared unconstitutional in whole or in part, repealed act, orphaned delegation, misdirection after renumbering, expired deadline, and a cycle of blanket referrals.",
       "s3": "Confidence tiers",
       "s4": "Trust boundary",
-      "p4": "The Lean kernel checks that, given the recorded facts, the rule returns the verdict. It does not check that the facts were read correctly from the State Gazette. The sources and independent human review check that.",
+      "p4": "The Lean kernel checks that, given the recorded facts, the rule returns the verdict. It does not check that the facts were read correctly from the State Gazette. The sources and independent human review check that. The kernel checks more than the findings: for every reference in scope it proves the verdict on the data date, and a reference is shown in order with Lean behind it only when the kernel checked that. A reference to an act outside the corpus, or to an act as a whole, is out of scope: it is not checked and not in order.",
       "s5": "Health and labyrinth",
       "p5": "Act health is H = 100 · (1 − Σ w(kind) · t(tier) / references). In the demo, w = 1 for every kind, t = 1 for Proven, 0.6 for Probable and 0.2 for Signal. Labyrinth depth is the longest of the shortest paths from a provision to any reachable provision.",
       "s6": "Human review",

@@ -150,7 +150,7 @@ def test_a_garbled_line_is_read_as_the_recipe_records_it() -> None:
 
 
 def test_ppzdds_art_3_stays_live_after_the_annexes_of_2022() -> None:
-    # the recorded reads of ДВ бр. 59/2022 (C-2026-018): § 42 – 44 are annex steps
+    # the recorded reads of ДВ бр. 59/2022 (C-2026-023): § 42 – 44 are annex steps
     recipe = build.load_recipes()["ppzdds"]
     spec = next(a for a in recipe.amendments if a.get("idMat") == 175010)
     got = {r["line"]: r["as"] for r in spec["reads"]}

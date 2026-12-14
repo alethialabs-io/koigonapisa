@@ -2,6 +2,87 @@
   "$comment": "Confirmed reading errors (#63). Each entry names the regression test that keeps it fixed; apps/web/tests/corrections.test.ts fails if a named test disappears. Newest first.",
   "corrections": [
     {
+      "id": "C-2026-026",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": "kso",
+      "wrong": "КСО чл. 351, ал. 1, т. 1 was read in its 2027 text from 21.03.2026. ДВ бр. 27/2026, § 197 puts § 170, т. 1, б. „а“ in force early only „по отношение на промяната на размера на глобата от лева в евро“; the new list of articles applies from 1.01.2027. The same clause's б. „б“, „в“, „г“ and т. 2 – 8 had lost their § 170 context.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_review_r1.py :: test_a_clause_on_the_amount_of_a_fine_alone_puts_only_the_amount_in_force_early"
+    },
+    {
+      "id": "C-2026-025",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": "zkpo",
+      "wrong": "ЗКПО глава 34 „н“, раздел III (чл. 260я40 – 260я55) was put in force from 1.01.2026. ДВ бр. 110/2026, § 56 puts § 34 in force early only „относно глава тридесет и четвърта „м“ и глава тридесет и четвърта „н“, раздели I и II“; раздел III applies from 1.01.2027.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_review_r1.py :: test_a_clause_on_sections_of_a_new_chapter"
+    },
+    {
+      "id": "C-2026-024",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": "ppzdds",
+      "wrong": "ППЗДДС чл. 81, ал. 1, т. 3: in „по чл. 6, ал. 3 (включително …), чл. 7, ал. 4 и чл. 9, ал. 3 от закона“ the aside broke the list, and чл. 6, ал. 3 was read as the правилник's own. „от закона“ closes the whole list, so all three are ЗДДС's.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_refs.py :: test_an_aside_inside_a_list_keeps_the_act_that_closes_it"
+    },
+    {
+      "id": "C-2026-023",
+      "date": "2026-12-14",
+      "area": "consolidation",
+      "act": "ppzdds",
+      "wrong": "ППЗДДС чл. 3 and 4 were replaced by forms from 1.08.2022. The ДВ page of бр. 59/2022 prints „§ 42.18 към чл.3 се изменя така:“ and „§ 44.30 към чл.4 …“ for Приложение № 18 and № 30 „към чл. 95, ал. 3/4“. The recipe now records how these lines read.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_review_r1.py :: test_a_garbled_line_is_read_as_the_recipe_records_it"
+    },
+    {
+      "id": "C-2026-022",
+      "date": "2026-12-14",
+      "area": "consolidation",
+      "act": "ppzdds",
+      "wrong": "ППЗДДС чл. 79а kept its 2011 text. ДВ бр. 20/2013, § 9, т. 2 („Алинеи 1 – 13 се изменят така: „Чл. 79а. (1) …““) was refused: the article's designator printed before the paragraphs was read as a unit of the new text. ДВ бр. 16/2007, § 3 on чл. 28 (a new ал. 1 printed „Чл. 28. (1) …“) was refused the same way.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_amend.py :: test_an_articles_designator_printed_before_the_paragraphs_an_op_names"
+    },
+    {
+      "id": "C-2026-021",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": null,
+      "wrong": "A citation of a point written before its article gained алинеи was shown as dangling or absent: КСО чл. 287, ал. 2 and чл. 54б, ал. 3 („чл. 325, т. 1/2“ КТ, whose text ДВ бр. 7/2012 made ал. 1), ТЗ чл. 674, ал. 2 („чл. 677, т. 8“) and ППЗДДС ПЗР § 3, ал. 3 („§ 1, т. 1“ ДР, made ал. 1 by ДВ бр. 3/2007). It is now read through ал. 1, or through the one алинея that has the point.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_review_r1.py :: test_a_point_cited_before_its_article_gained_paragraphs"
+    },
+    {
+      "id": "C-2026-020",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": "zsv",
+      "wrong": "ЗСВ ПЗР § 31 → Конституция чл. 130б, ал. 2, т. 2 and ал. 3, т. 2 was shown as dangling. The points existed in the text of ДВ бр. 106/2023 and were voided by КС Решение № 13/2024 (ДВ бр. 66/2024), before the seed. The ruling's effect is now modelled.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_review_r1.py :: test_a_unit_a_ks_ruling_voided_before_the_seed"
+    },
+    {
+      "id": "C-2026-019",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": null,
+      "wrong": "Units left out when their parent was rewritten („… се изменя така:“) were shown as repealed. They are absent, and the finding names the rewrite. Cases: ЗДДС ПЗР § 15б (ДВ бр. 107/2014), СК чл. 106, ал. 3 (ДВ бр. 106/2023), ЗОП ПЗР § 29, т. 5, б. „б“ (ДВ бр. 86/2018), ППЗДДС чл. 73, ал. 8 and чл. 74, ал. 2, т. 1 (ЗДДС чл. 96, ДВ бр. 115/2025).",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_timeline_export.py :: test_points_a_replacement_leaves_out_are_absent_not_repealed"
+    },
+    {
+      "id": "C-2026-018",
+      "date": "2026-12-14",
+      "area": "findings",
+      "act": null,
+      "wrong": "References the legislator made knowingly were shown as defects. КСО ПЗР § 4б (ДВ бр. 60/2011) settles what follows from § 4а, voided by КС (ДВ бр. 45/2011), so it is kept on purpose. ЗАНН ДР § 2 redirects other acts' citations of НК чл. 271 and is not a reference. КСО чл. 193, ал. 11 and чл. 193а, ал. 7 („чл. 177 – 178“) end on the day чл. 177б and 177в start.",
+      "fix": "03af23d",
+      "test": "pipeline/tests/test_review_r1.py :: test_a_transitional_provision_enacted_after_its_target_was_voided"
+    },
+    {
       "id": "C-2026-017",
       "date": "2026-12-13",
       "area": "findings",

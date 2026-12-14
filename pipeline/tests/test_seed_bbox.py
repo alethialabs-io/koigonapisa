@@ -33,9 +33,16 @@ def _line(x0: float, x1: float, h: float, text: str, *, sup: str | None = None) 
 
 
 def _page(*lines: str) -> str:
-    return (
-        '<page width="595" height="842"><flow><block>' + "".join(lines) + "</block></flow></page>"
-    )
+    """A page whose lines sit on their own baselines, 20 pt apart."""
+    out = []
+    for k, line in enumerate(lines):
+        shift = 20.0 * k
+
+        def move(m: re.Match[str], shift: float = shift) -> str:
+            return f'y{m.group(1)}="{float(m.group(2)) + shift:.3f}"'
+
+        out.append(re.sub(r'y(Min|Max)="([\d.]+)"', move, line) if 'yMin="100.' in line else line)
+    return '<page width="595" height="842"><flow><block>' + "".join(out) + "</block></flow></page>"
 
 
 FURNITURE = (
@@ -270,3 +277,79 @@ def test_lead_in_force_note_before_al_1() -> None:
     doc = read_seed(text, type_word="ЗАКОН")
     act = next(a for a in parse_structure(doc.lines) if not a.amending)
     assert {"pr/par-17/al-1", "pr/par-17/al-2"} <= {u.slug for u in act.units}
+
+
+def test_bbox_mtsp_layout() -> None:
+    # МТСП's print of КСО: articles at 92.3, points indented further, a heading on two
+    # indented lines, struck-through words between two rules, the editor's note first
+    rows = [
+        (180.0, 410.0, 19.4, "КОДЕКС за социално осигуряване"),
+        (
+            68.9,
+            526.6,
+            12.9,
+            "Обн., ДВ, бр. 110 от 17.12.1999 г., в сила от 1.01.2000 г.; изм., бр. 64",
+        ),
+        (68.9, 241.5, 12.9, "от 4.08.2000 г., бр. 54 от 4.07.2025 г."),
+        (
+            92.3,
+            526.9,
+            12.9,
+            "(*) (Бел. ред. - относно влизането в сила на измененията на КСО с ДВ, бр. 34 от",
+        ),
+        (
+            68.9,
+            449.1,
+            12.9,
+            "25.04.2006 г., виж § 56 от преходните и заключителните разпоредби на ЗТР)",
+        ),
+        (
+            92.3,
+            507.8,
+            12.9,
+            "Обезщетение при трудоустрояване поради бременност или кърмене или напреднал",
+        ),
+        (92.3, 218.8, 12.9, "етап на лечение ин-витро"),
+        (92.3, 526.6, 12.9, "Чл. 4. (1) Задължително осигурени са:"),
+        (97.0, 300.0, 12.9, "1. работниците;"),
+        (
+            97.0,
+            467.6,
+            12.9,
+            "3. (обявена за противоконституционна от КС на РБ - ДВ, бр. 55 от 2000 г.)",
+        ),
+        (92.3, 466.1, 12.9, "————————————————————————————————"),
+        (92.3, 417.4, 12.9, "докторантите, ако не са осигурени за пенсия на друго основание;"),
+        (92.3, 466.1, 12.9, "————————————————————————————————"),
+        (97.0, 300.0, 12.9, "4. земеделските стопани."),
+        (184.8, 410.7, 19.4, "Допълнителни разпоредби"),
+        (92.3, 300.0, 12.9, "§ 1. (1) По смисъла на този кодекс:"),
+        (97.0, 300.0, 12.9, "14. „Детски заведения“ са заведенията."),
+        (68.9, 526.6, 12.9, "(2) Това е алинея, отпечатана в ляво, след къс ред."),
+    ]
+    out, y = [], 100.0
+    for x0, x1, h, text in rows:
+        y += 20
+        out.append(_at(y, _line(x0, x1, h, text)))
+    lines = apis_pdf_bbox_text("<doc>" + _page(*out) + "</doc>").splitlines()
+    assert not any("Бел. ред." in x or "ЗТР)" in x for x in lines)
+    assert (
+        "Обезщетение при трудоустрояване поради бременност или кърмене или напреднал "
+        "етап на лечение ин-витро" in lines
+    )
+    assert any(x.startswith("3. (обявена") and x.endswith("друго основание;") for x in lines)
+    assert not any(x.startswith("—") for x in lines)
+    assert any(x.startswith("14. ") for x in lines)  # a point, not "§ 14."
+
+
+def test_stop_after_a_repealed_designator() -> None:
+    # "(2) (Отм. - ДВ, бр. 12 от 2007 г.)." (Конституция чл. 132): a repealed алинея, no text
+    text = (
+        "Обн., ДВ, бр. 110 от 17.12.1999 г., изм., бр. 67 от 29.07.2003 г.\n"
+        "Чл. 139. (1) Осигуряването дава право на пенсия.\n"
+        "(2) (Отм. - ДВ, бр. 67 от 2003 г.).\n"
+        "3. (отм. - ДВ, бр. 67 от 2003 г.);\n"
+    )
+    doc = read_seed(text, type_word="КОДЕКС")
+    assert doc.lines[2].startswith("(2) ") and doc.lines[2].endswith("⟨отм.⟩")
+    assert doc.lines[3].startswith("3. ") and doc.lines[3].endswith("⟨отм.⟩")

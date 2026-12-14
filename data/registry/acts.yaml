@@ -206,12 +206,16 @@ acts:
 
   - slug: kso
     kind: kodeks
-    title: Кодекс за социалното осигуряване
+    title: Кодекс за социално осигуряване
     short: КСО
-    forms: [Кодекса за социалното осигуряване, Кодексът за социалното осигуряване]
+    forms: [Кодекса за социално осигуряване, Кодексът за социално осигуряване]
     former:
-      - {title: Кодекс за задължителното обществено осигуряване, short: КЗОО, note: "renamed in 2003; unverified"}
-    promulgated: {year: 1999, number: 110, verified: false}
+      - {title: Кодекс за задължително обществено осигуряване, short: КЗОО, note: "renamed by ДВ бр. 67/2003"}
+    promulgated:
+      year: 1999
+      number: 110
+      verified: true
+      evidence: "ДВ бр. 68/2026, idMat=244982 — history note of the ЗБДОО за 2026 г.; the issue PDF (idFileAtt=205256) prints УКАЗ № 342"
 
   - slug: zsv
     kind: zakon

@@ -1338,6 +1338,104 @@ acts:
         materials) was searched for the act's name: 1 law names ЗУТ (бр. 110/2026, ЗИД на
         ЗДДС) and does not amend it.
 
+  kso:
+    # Seed (issue #25, under #122). Rule 1: the act (ДВ бр. 110/1999, as the Кодекс за
+    # задължително обществено осигуряване) is in its issue PDF with a usable text layer
+    # (idFileAtt=205256), but three amending issues of 2001 are not: бр. 1, 35 and 41/2001
+    # (idFileAtt 135827, 136109, 136117, PageMaker 6.52) give 709, 1465 and 2445 Cyrillic
+    # letters in over 500 000 characters, their fonts having no Unicode map. ДВ cannot carry
+    # the text forward past 2001, so КСО starts from the consolidated text of the
+    # responsible ministry, МТСП, current through ДВ бр. 54/2025, and is rebuilt from ДВ
+    # after it. The PDF and the text are pinned by sha256.
+    seed:
+      url: "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf"
+      original: "https://www.mlsp.government.bg/zakonodatelstvo"
+      publisher: "Министерство на труда и социалната политика"
+      origin: >-
+        Consolidated text published by МТСП on its own site ("Законодателство", page
+        pinned). A "Microsoft: Print To PDF" of KODEKS_za_socialno_osigurqvane_0725.rtf
+        (CreationDate 2025-08-20), in the APIS layout (history line "Обн., ДВ, бр. 110 от
+        17.12.1999 г., …", APIS notes and editor's notes), as МТСП's КТ print (#17): rendered by
+        APIS. Plain pdftotext loses its paragraph breaks; read from the line boxes by
+        murtvi.parse.seed.apis_pdf_bbox_text (headings in larger type, articles and points
+        indented, a heading on two indented lines joined, a line that pdftotext split at
+        justification gaps joined back, words between two strike-through rules kept with
+        the voided point they belong to, the editor's notes dropped). Structure check: 539
+        articles; the алинеи, points and letters of every article are numbered without a
+        gap (б. „й“ is not used); ДР § 1, ал. 2 has two т. 38, as in ДВ (бр. 84 and 85/2023;
+        the print's editor's note says so). Tables (чл. 54е, чл. 69б) are read row by row.
+      captured: "2025-08-20"
+      fetched: "2026-12-14"
+      sha256: a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4
+      format: "application/pdf"
+      converter: "pdftotext 26.09.0 -bbox-layout, then murtvi.parse.seed.apis_pdf_bbox_text"
+      text: seeds/kso.txt
+      textSha256: afaeb6ba7b10efbbf5b2ed28aee3da820940c02939d49bb31694e61eb3c4d509
+      through: {year: 2025, number: 54}
+      # бр. 54/2025 (4.07.2025) is in force on 8.07.2025 (ЗНА чл. 40, ал. 1). The seed also
+      # prints changes of бр. 25/2025 in force from 27.11.2025 (6 notes): those units show
+      # their later text from the seed's first day.
+      inForce: "2025-07-08"
+    base: {}
+    amendments:
+      # бр. 100/2025
+      - {idMat: 239105, idObj: 12184, parliament: null, short: ЗИД на ЗОВСРБ,
+         act: "Закон за изменение и допълнение на Закона за отбраната и въоръжените сили на Република България"}
+      # бр. 16/2026
+      - {idMat: 241044, idObj: 12381, parliament: null, short: ЗИД на ЗСП,
+         act: "Закон за изменение и допълнение на Закона за Сметната палата"}
+      # бр. 25/2026
+      - {idMat: 241742, idObj: 12439, parliament: null, short: ЗИД на ЗППЦК,
+         act: "Закон за изменение и допълнение на Закона за публичното предлагане на ценни книжа"}
+      # бр. 27/2026
+      - {idMat: 241886, idObj: 12441, parliament: null, short: ЗИД на КСО,
+         act: "Закон за изменение и допълнение на Кодекса за социално осигуряване"}
+      # бр. 51/2026
+      - {idMat: 243769, idObj: 12559, parliament: null, short: ЗПКЛЗПД,
+         act: "Закон за противодействие на корупцията сред лица, заемащи публични длъжности"}
+      # бр. 52/2026
+      - {idMat: 243855, idObj: 12578, parliament: null, short: ЗИД на ЗСПИР 2026,
+         act: "Закон за изменение и допълнение на Закона за събирането на приходи и извършването на разходи през 2026 г. до приемането на Закона за държавния бюджет на Република България за 2026 г., Закона за бюджета на държавното обществено осигуряване за 2026 г. и Закона за бюджета на Националната здравноосигурителна каса за 2026 г."}
+      # бр. 67/2026
+      - {idMat: 244694, idObj: 12604, parliament: null, short: ЗИД на ЗКИ,
+         act: "Закон за изменение и допълнение на Закона за кредитните институции"}
+      # бр. 68/2026
+      - {idMat: 244982, idObj: 12605, parliament: null, short: ЗБДОО 2026,
+         act: "Закон за бюджета на държавното обществено осигуряване за 2026 г."}
+      # бр. 104/2026
+      - {idMat: 247341, idObj: 12743, parliament: null, short: ЗИД на ЗППЦК,
+         act: "Закон за изменение и допълнение на Закона за публичното предлагане на ценни книжа"}
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        The seed's history line lists 180 issues, бр. 110/1999 to бр. 54/2025 (with КС
+        Решения № 5/2000, 7/2011 and 6/2025); the history note of КСО in ДВ бр. 104/2026
+        (idMat=247341, ЗИД на ЗППЦК, § 24) lists the same, except that the print misdates бр.
+        85/2023 as "10.10.12023 г." (so the reader skips that entry; the seed's notes cite бр.
+        85/2023 correctly), and then бр. 100/2025 and бр. 16, 25, 27, 51, 52, 67 and 68/2026. Checked against ДВ (#122, rule 3): the 175 issues of
+        2003–2026 in the note of бр. 68/2026 were found on the ДВ issue list (pinned) and every
+        law and code of the Народно събрание and every КС act in them (701 materials, every page
+        of each issue's contents) was searched for the act's name followed by "(обн." / "(ДВ":
+        177 materials amend it up to the seed (two in each of 14 issues). бр. 21/2004 (ЗД на
+        ЗБДОО за 2004 г.), 80/2006 and 53/2007 (ЗИ на ЗТР) only move in-force dates; бр.
+        16/2018 corrects the ЗПФИ of бр. 15/2018. They give КСО 4842 texts: 3461 are in the
+        seed word for word, 1251 are in units a later material changed, and 130 differ: 27 sit
+        on a seed line or unit whose note names a later issue; 13 are a last point or letter
+        that ДВ ends with a full stop and the seed with a semicolon, because a later law added
+        the next one; 86 differ only by the checker's quotes, spaces or the instruction's
+        closing punctuation, or by a history note inside the text that the checker strips; 2
+        are texts the checker split; 1 is ДВ's own typing ("є" for "е", бр. 77/2021, ПЗР § 7е);
+        1 is the seed's: "чл. 229 г, ал. 4 и 5" in чл. 346а, ал. 3 (ДВ бр. 12/2019: "229г").
+        None is a seed error. КС: Решение № 5/2000 (чл. 4, ал. 3, т. 3), № 7/2011 (ПЗР § 4а)
+        and № 6/2025 (чл. 120, ал. 2) are in the seed's notes and the units are voided; the
+        "частично обявена" note on чл. 4, ал. 3 voids words only. After бр. 54/2025 (#121):
+        every one of the 172 issues from бр. 55/2025 to бр. 111/2026 (11.12.2026) was read,
+        every page of each issue's contents, and every law of the Народно събрание and every
+        КС act in them (223 materials) was searched for the act's name: 9 laws amend КСО, all
+        in the recipe (бр. 100/2025; 16, 25, 27, 51, 52, 67, 68 and 104/2026; бр. 67 and
+        104/2026 come after the note of бр. 68/2026). КС: Решения № 13/2025 and № 17/2026 name
+        КСО only in their reasons.
+
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are
     # not in the ДВ HTML archive. ЗНА starts from the Ministry of Justice's consolidated text

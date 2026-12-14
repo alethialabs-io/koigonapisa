@@ -60,7 +60,10 @@ _JUNK_RE = re.compile(r"^(?:PAGE|NUMPAGES)\s+\\\*|^\s*$")
 #: First word(s) of a consolidator's annotation. "обн." is deliberately absent: "(обн.,
 #: ДВ, бр. …)" inside a § that amends another act is part of the law's text.
 _NOTE_HEAD = (
-    r"(?:нов|нова|ново|нови|изм\.?|доп\.?|отм\.?|загл\.|предиш\w*|"
+    r"(?:нов|нова|ново|нови|изм\.?|доп\.?|отм\.?|загл\.?|предиш\w*|"
+    # КСО (МТСП): "(Частично обявена за противоконституционна от КС на РБ … - ДВ, …)",
+    # "(Решение № 5 на КС на РБ от 29.06.2000 г. установява несъответствие …)"
+    r"частично\s+обявен\w*|решение\s+№|"
     r"в\s+сила|обявен\w*|попр\.?|изключ\w*|възстановен\w*|отменен\w*|"
     r"текстът\s+на|ал\.\s*\d+\s+обявена|"
     # НК (mjs.bg): "(Зал. – ДВ, бр. 28 от 1982 г.)", "(Ал. 2 отм., предишна ал. 3, изм. –
@@ -154,6 +157,8 @@ def read_note(raw: str) -> SeedNote:
         # what "е обявено" names is a change, not the unit
         whole = not (v[-1].group("part") or v[-1].group("part2"))
         whole = whole and not re.search(r"\bе\s+$", body[: v[-1].start()])
+        # "Частично обявена за противоконституционна …" (КСО, МТСП): words of the unit
+        whole = whole and not re.search(r"частично\s+$", body[: v[-1].start()], re.I)
         voided = whole and not _REENACT_RE.search(after)
         if voided and (ks := _ISSUE_RE.findall(after)):
             issue = (int(ks[0][1]), int(ks[0][0]))
@@ -410,8 +415,11 @@ def read_seed(text: str, *, type_word: str, layout: str | None = None) -> SeedDo
         clean = _HEAD_DOT_RE.sub(r"\1 ", clean).strip()
         if ns:
             notes[len(lines)] = ns
-            if any(n.repealed for n in ns) and _BARE_RE.match(clean):
-                clean = f"{clean} {REPEALED_MARK}"
+            # "(2) (Отм. - ДВ, бр. 12 от 2007 г.)." / "3. (отм. - …);": the stop after the note
+            # is no text of a repealed unit (Конституция чл. 132, ТЗ чл. 70, ал. 1, т. 3)
+            bare = re.sub(r"(?<=[).])\s*[.;,]$", "", clean)
+            if any(n.repealed for n in ns) and _BARE_RE.match(bare):
+                clean = f"{bare} {REPEALED_MARK}"
         lines.append(clean)
     if not history:
         raise ValueError("seed: no 'Обн. ДВ. бр. …' history line found")
@@ -554,7 +562,9 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
 
     Page furniture and the publisher's editor's notes are dropped."""
     rows: list[tuple[float, float, float, str]] = []  # x0, x1, height, text
-    last_y0 = -1.0
+    page_at = -1  # where the next page starts in the input
+    page_y: list[tuple[float, int]] = []
+    struck = False
     for m in _BBOX_LINE_RE.finditer(xhtml):
         x0, y0, x1, y1 = (float(m.group(k)) for k in range(1, 5))
         text, last_x1 = "", None
@@ -572,12 +582,30 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
             last_x1 = wx1
         if not text or _APIS_FURNITURE_RE.match(text):
             continue
-        if rows and abs(y0 - last_y0) < 1.0 and x0 > rows[-1][1]:
-            # one printed line that pdftotext split at wide justification gaps
-            r0 = rows[-1]
-            rows[-1] = (r0[0], x1, r0[2], r0[3] + " " + text)
+        if re.fullmatch(r"—{3,}", text):
+            # a strike-through rule: the words between two rules are what a ruling voided
+            # ("3. (обявена за противоконституционна …)" / "докторантите …;", КСО чл. 4,
+            # ал. 3, МТСП); they belong to the line before the first rule
+            struck = not struck
             continue
-        last_y0 = y0
+        if struck and rows:
+            r0 = rows[-1]
+            rows[-1] = (r0[0], r0[1], r0[2], r0[3] + " " + text)
+            continue
+        if m.start() > page_at:
+            page_at = xhtml.find("<page ", m.start())
+            page_at = len(xhtml) if page_at < 0 else page_at
+            page_y = []  # (y0, index into rows) of this page's rows
+        same = [k for y, k in page_y[-6:] if abs(y0 - y) < 1.0 and x0 > rows[k][1]]
+        if same:
+            # one printed line that pdftotext split at wide justification gaps, its pieces
+            # sometimes read after the next line ("6. други обективни причини," /
+            # "пенсионноосигурителното дружество." / "писмено обосновани …", КСО чл. 251а)
+            k = same[-1]
+            r0 = rows[k]
+            rows[k] = (r0[0], x1, r0[2], r0[3] + " " + text)
+            continue
+        page_y.append((y0, len(rows)))
         rows.append((x0, x1, y1 - y0, text))
     if not rows:
         raise ValueError("seed: no lines in the -bbox-layout output")
@@ -589,6 +617,9 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
     # Ciela's print indents every provision; APIS's indents articles only
     starts = [r for r in body if _BBOX_START_RE.match(cyrillic_start(r[3]))]
     indent_all = sum(r[0] < indent for r in starts) < 0.02 * max(1, len(starts))
+    # APIS's Word print sets points flush left; МТСП's print indents them
+    points = [r for r in starts if re.match(r"\d+[а-я]?\.\s", r[3])]
+    points_flush = sum(r[0] < indent for r in points) > 0.5 * max(1, len(points))
     out: list[str] = []
     kinds: list[str] = []  # per out line: "big", "head" (designator only so far), "body"
     prev: tuple[float, float, float, str] | None = None
@@ -596,11 +627,11 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
     for row in rows:
         x0, x1, h, text = row
         big = h > body_h * 1.04
-        text = _APIS_STAR_RE.sub("", text).strip()
-        if not text:
-            continue
         if _APIS_EDITOR_ANY_RE.match(text):
             in_editor = True
+            continue
+        text = _APIS_STAR_RE.sub("", text).strip()
+        if not text:
             continue
         if in_editor:
             if not (big or x0 > indent or _BBOX_START_RE.match(cyrillic_start(text))):
@@ -615,10 +646,25 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
                 out.append(text)
                 kinds.append("big")
         elif prev is None or x0 > indent:
-            if not indent_all and re.match(r"^\d+[а-я]?\.\s", text) and _in_zone(out):
+            if points_flush and re.match(r"^\d+[а-я]?\.\s", text) and _in_zone(out):
                 # "10. (Предишен § 5 - …)": a point is never indented; the § sign is missing
                 text = "§ " + text
-            if out and open_paren:
+            heading_wrap = (
+                kinds[-1:] == ["body"]
+                and not _BBOX_START_RE.match(cyrillic_start(out[-1]))
+                and not _BBOX_START_RE.match(cyrillic_start(text))
+                and not out[-1].endswith((".", ";", ":", ")"))
+                and not text.startswith("(")
+                and len(out[-1]) < 200
+                and not _in_zone(out[-1:])
+                and parse_zone(text) is None
+                and not _BBOX_HEAD_RE.match(out[-1])
+                and not points_flush
+                and not indent_all
+            )
+            if out and (open_paren or heading_wrap):
+                # "Обезщетение при трудоустрояване … напреднал" / "етап на лечение ин-витро"
+                # (КСО, МТСП): an article heading on two indented lines
                 out[-1] += " " + text
             else:
                 out.append(text)

@@ -27,6 +27,7 @@ def test_registry_covers_the_slice(registry):
     assert verified == {
         "apk",
         "gpk",
+        "kso",
         "kt",
         "nk",
         "npk",

@@ -296,7 +296,7 @@ def export_cmd(
             f"{a.summary.slug}: {len(c.history.sources) - 1} amending sources, "
             f"{len(steps)} ops ({len(c.failed)} not applied), {len(a.units)} units, "
             f"{len(a.references)} references, findings {kinds or 'none'}, "
-            f"health {a.summary.health.score}"
+            f"deliberate {len(a.deliberate or [])}, health {a.summary.health.score}"
         )
     typer.echo(f"wrote {res.out}")
 

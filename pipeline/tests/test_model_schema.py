@@ -43,6 +43,8 @@ SUMMARY = m.ActSummary(
     slug="gpk", kind="kodeks", title="Граждански процесуален кодекс", short="ГПК",
     promulgated=m.DvIssue(year=2007, number=59, date="2007-07-20"), lastAmended=DV,
     status="in-force", consolidation="partial", health=HEALTH,
+    coverage=m.Coverage(extracted=44, inScope=40, outside=3, wholeAct=1, steps=12,
+                        failedSteps=1, failedAnnexSteps=0, signalRanges=0, deliberate=1),
 )  # fmt: skip
 SRC = ref("gpk", "чл. 388ц, ал. 1")
 TGT = ref("gpk", "чл. 388т, ал. 3")
@@ -60,6 +62,13 @@ FINDING = m.Finding(
                       sha256="0" * 64, start=1, end=5, quote="x", fact="f")],
     proof=m.Proof(module="Corpus.Gpk.Findings", theorem="t", statement="s", axioms=["propext"]),
     explanation=m.Explanation(bg="пример", en="example"),
+    timing=m.Timing(case="ended-after-source", enacted="2007-07-21"), basis="proved",
+    lexifinaKind="refToInactive",
+)  # fmt: skip
+DELIBERATE = m.Deliberate(
+    reference="chl-388ts/al-1--r2", src=SRC, tgt=TGT, quote="по отменения чл. 388т",
+    kind="repealed", rule="named-repealed", brokenSince="2026-10-09",
+    reason=m.Explanation(bg="умишлено", en="on purpose"),
 )  # fmt: skip
 UNIT = m.Unit(
     slug="chl-388ts/al-1", path=SRC.path, label=SRC.label, parent="chl-388ts",
@@ -71,7 +80,7 @@ ACT = m.Act(
     summary=SUMMARY,
     timeline=[m.TimelineEntry(dv=DV, change="ЗИД", by=ref("zid-gpk-2026-92", "§ 1"),
                               units=["chl-388s"])],
-    units=[UNIT], references=[REFERENCE], findings=[FINDING],
+    units=[UNIT], references=[REFERENCE], findings=[FINDING], deliberate=[DELIBERATE],
 )  # fmt: skip
 GRAPH = m.Graph(
     nodes=[m.GraphNode(id="gpk/chl-1", act="gpk", label="чл. 1 ГПК", inDegree=3, depth=1)],
@@ -80,7 +89,8 @@ GRAPH = m.Graph(
 )  # fmt: skip
 INDEX = m.Index(
     generatedAt="2026-12-10T12:00:00Z", asOf="2026-12-10", demo=False, acts=[SUMMARY],
-    totals=m.Totals(acts=1, references=40, proven=1, probable=0, signal=0),
+    totals=m.Totals(acts=1, references=40, proven=1, probable=0, signal=0, extracted=44,
+                    inScope=40, checked=38, deliberate=1),
 )  # fmt: skip
 
 SAMPLES: dict[str, Any] = {
@@ -96,6 +106,9 @@ SAMPLES: dict[str, Any] = {
     "RefKernel": m.RefKernel(theorem="Corpus.GpkRefs0.v1_1_0", index=3, verdict="ok"),
     "Proof": FINDING.proof,
     "Finding": FINDING,
+    "Timing": FINDING.timing,
+    "Deliberate": DELIBERATE,
+    "Coverage": SUMMARY.coverage,
     "Health": HEALTH,
     "ActSummary": SUMMARY,
     "ActKernel": m.ActKernel(

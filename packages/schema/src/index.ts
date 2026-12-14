@@ -138,6 +138,13 @@ export const DefectKind = z.enum([
   "misdirected", "orphan-delegation", "expired-deadline", "cycle",
 ]);
 export const Tier = z.enum(["proven", "probable", "signal"]);
+/** How a finding is known (Lexifina STANDARDS §3): "proved" by the kernel; the others reserved. */
+export const Basis = z.enum(["proved", "mechanical", "reading"]);
+/** Lexifina's reference fault kinds (STANDARDS §2), our kinds mapped onto them. */
+export const LexifinaKind = z.enum(["danglingRef", "refToInactive", "wrongReference"]);
+/** When the target broke, against the day the citing words were enacted (VLRS timing cases). */
+export const TimingCase = z.enum(["ended-after-source", "born-broken", "before-coverage", "undetermined"]);
+export const Timing = z.object({ case: TimingCase, enacted: DateStr.optional() }).strict();
 
 export const Proof = z
   .object({
@@ -165,6 +172,29 @@ export const Finding = z
     anchors: z.array(Anchor),
     proof: Proof.optional(),
     explanation: z.object({ bg: z.string(), en: z.string() }).strict(),
+    timing: Timing.optional(),
+    basis: Basis.optional(),
+    lexifinaKind: LexifinaKind.optional(),
+    /** A member inside a range (a Сигнал): the range's key, shared by its members. */
+    range: z.string().optional(),
+  })
+  .strict();
+
+export const DeliberateRule = z.enum([
+  "named-repealed", "transitional-after-break", "repealed-together", "recreated-together", "predecessor-act", "no-overlap",
+]);
+
+/** A reference the rule judges defective that the legislator wrote or left on purpose: never a finding. */
+export const Deliberate = z
+  .object({
+    reference: z.string(),
+    src: UnitRef,
+    tgt: UnitRef,
+    quote: z.string(),
+    kind: DefectKind,
+    rule: DeliberateRule,
+    brokenSince: DateStr.optional(),
+    reason: z.object({ bg: z.string(), en: z.string() }).strict(),
   })
   .strict();
 
@@ -198,6 +228,21 @@ export const ActKernel = z
   })
   .strict();
 
+/** Denominators: extracted = inScope + outside + wholeAct; the kernel-checked count is kernel.checked. */
+export const Coverage = z
+  .object({
+    extracted: z.number().int().min(0),
+    inScope: z.number().int().min(0),
+    outside: z.number().int().min(0),
+    wholeAct: z.number().int().min(0),
+    steps: z.number().int().min(0),
+    failedSteps: z.number().int().min(0),
+    failedAnnexSteps: z.number().int().min(0),
+    signalRanges: z.number().int().min(0),
+    deliberate: z.number().int().min(0),
+  })
+  .strict();
+
 export const ActSummary = z
   .object({
     slug: ActSlug,
@@ -211,6 +256,7 @@ export const ActSummary = z
     consolidation: z.enum(["complete", "partial"]),
     health: Health,
     kernel: ActKernel.optional(),
+    coverage: Coverage.optional(),
   })
   .strict();
 
@@ -225,6 +271,7 @@ export const Act = z
     units: z.array(Unit),
     references: z.array(Reference),
     findings: z.array(Finding),
+    deliberate: z.array(Deliberate).optional(),
   })
   .strict();
 
@@ -270,6 +317,15 @@ export const Index = z
         proven: z.number().int(),
         probable: z.number().int(),
         signal: z.number().int(),
+        extracted: z.number().int().min(0).optional(),
+        inScope: z.number().int().min(0).optional(),
+        checked: z.number().int().min(0).optional(),
+        outside: z.number().int().min(0).optional(),
+        wholeAct: z.number().int().min(0).optional(),
+        steps: z.number().int().min(0).optional(),
+        failedSteps: z.number().int().min(0).optional(),
+        signalRanges: z.number().int().min(0).optional(),
+        deliberate: z.number().int().min(0).optional(),
       })
       .strict(),
   })
@@ -291,6 +347,13 @@ export type DefectKind = z.infer<typeof DefectKind>;
 export type Tier = z.infer<typeof Tier>;
 export type Proof = z.infer<typeof Proof>;
 export type Finding = z.infer<typeof Finding>;
+export type Basis = z.infer<typeof Basis>;
+export type LexifinaKind = z.infer<typeof LexifinaKind>;
+export type TimingCase = z.infer<typeof TimingCase>;
+export type Timing = z.infer<typeof Timing>;
+export type DeliberateRule = z.infer<typeof DeliberateRule>;
+export type Deliberate = z.infer<typeof Deliberate>;
+export type Coverage = z.infer<typeof Coverage>;
 export type Health = z.infer<typeof Health>;
 export type ActKernel = z.infer<typeof ActKernel>;
 export type ActSummary = z.infer<typeof ActSummary>;

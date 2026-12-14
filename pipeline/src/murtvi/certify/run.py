@@ -19,6 +19,7 @@ from typing import Any
 
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
+from murtvi.export.build import totals
 from murtvi.model import Act, ActKernel, BrokenSince, Index, RefKernel, dump
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -162,6 +163,7 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
         kernels = {a.summary.slug: a.summary.kernel for a in acts}
         for s in index.acts:
             s.kernel = kernels.get(s.slug, s.kernel)
+        index.totals = totals(index.acts)
         ipath = export / "index.json"
         itext = json.dumps(dump(index), ensure_ascii=False, indent=2) + "\n"
         if ipath.read_text(encoding="utf-8") != itext:
@@ -178,7 +180,7 @@ def report_refs(em: lean.Emitted, unchecked: dict[str, str]) -> None:
         f"out of scope {len(em.scope)}; unchecked {len(unchecked)}"
     )
     for line in em.no_finding:
-        print(f"certify: judged defective, no finding (kept by the pipeline): {line}")
+        print(f"certify: judged defective, a deliberate reference, no finding: {line}")
 
 
 class MemoryPeak:

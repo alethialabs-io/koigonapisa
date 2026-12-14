@@ -423,6 +423,45 @@
         "signal"
       ]
     },
+    "Basis": {
+      "description": "How a finding is known (Lexifina STANDARDS §3): 'proved' by the Lean kernel; 'mechanical' (a program, not proved) and 'reading' (two independent readings) are reserved.",
+      "enum": [
+        "proved",
+        "mechanical",
+        "reading"
+      ]
+    },
+    "LexifinaKind": {
+      "description": "Lexifina's reference fault kinds (STANDARDS §2): dangling and absent are danglingRef; repealed, ks-voided, act-repealed and pending are refToInactive; misdirected is wrongReference.",
+      "enum": [
+        "danglingRef",
+        "refToInactive",
+        "wrongReference"
+      ]
+    },
+    "Timing": {
+      "type": "object",
+      "required": [
+        "case"
+      ],
+      "additionalProperties": false,
+      "description": "When the target broke (brokenSince) against the day the citing words were enacted (VLRS timing cases).",
+      "properties": {
+        "case": {
+          "enum": [
+            "ended-after-source",
+            "born-broken",
+            "before-coverage",
+            "undetermined"
+          ],
+          "description": "ended-after-source: the target broke after the citing words were enacted; born-broken: on or before that day (the words were written or restated when the target was already gone); before-coverage: the target ended before the cited act's history starts (a seeded act before its seed); undetermined: a date is unknown."
+        },
+        "enacted": {
+          "$ref": "#/$defs/Date",
+          "description": "Start of the citing unit's current text; for a seed's text, its latest 'Нов/Изм. – ДВ, бр. …' note, else the act's promulgation."
+        }
+      }
+    },
     "Proof": {
       "type": "object",
       "required": [
@@ -528,6 +567,79 @@
           "$ref": "#/$defs/Proof"
         },
         "explanation": {
+          "type": "object",
+          "required": [
+            "bg",
+            "en"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bg": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
+        },
+        "timing": {
+          "$ref": "#/$defs/Timing"
+        },
+        "basis": {
+          "$ref": "#/$defs/Basis"
+        },
+        "lexifinaKind": {
+          "$ref": "#/$defs/LexifinaKind"
+        },
+        "range": {
+          "type": "string",
+          "description": "For a member strictly inside a range (a Сигнал): the range's key, shared by its members, so a range is counted once."
+        }
+      }
+    },
+    "Deliberate": {
+      "type": "object",
+      "required": [
+        "reference",
+        "src",
+        "tgt",
+        "quote",
+        "kind",
+        "rule",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "description": "A reference the rule judges defective that the legislator wrote or left on purpose. Counted and listed, never a finding; its kernel verdict stays on the reference.",
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "src": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "tgt": {
+          "$ref": "#/$defs/UnitRef"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DefectKind"
+        },
+        "rule": {
+          "enum": [
+            "named-repealed",
+            "transitional-after-break",
+            "repealed-together",
+            "recreated-together",
+            "predecessor-act",
+            "no-overlap"
+          ]
+        },
+        "brokenSince": {
+          "$ref": "#/$defs/Date"
+        },
+        "reason": {
           "type": "object",
           "required": [
             "bg",
@@ -660,6 +772,69 @@
         }
       }
     },
+    "Coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extracted",
+        "inScope",
+        "outside",
+        "wholeAct",
+        "steps",
+        "failedSteps",
+        "failedAnnexSteps",
+        "signalRanges",
+        "deliberate"
+      ],
+      "description": "Denominators: extracted = inScope + outside + wholeAct. The kernel-checked count is kernel.checked.",
+      "properties": {
+        "extracted": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "References extracted, on any day."
+        },
+        "inScope": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Citing a unit of an act in the corpus: judged by the rule and listed for the kernel."
+        },
+        "outside": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Citing an act outside the corpus."
+        },
+        "wholeAct": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Citing an act as a whole."
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Amendment steps."
+        },
+        "failedSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Amendment steps not applied (unparsed or failed)."
+        },
+        "failedAnnexSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Of failedSteps, those on annexes."
+        },
+        "signalRanges": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Ranges with a Сигнал member, each range once."
+        },
+        "deliberate": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Deliberate references (the act's 'deliberate' list)."
+        }
+      }
+    },
     "ActSummary": {
       "type": "object",
       "required": [
@@ -713,6 +888,9 @@
         },
         "kernel": {
           "$ref": "#/$defs/ActKernel"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
         }
       }
     },
@@ -775,6 +953,13 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/Finding"
+          }
+        },
+        "deliberate": {
+          "type": "array",
+          "description": "Deliberate references to defective text: never findings, never in the counts or the score.",
+          "items": {
+            "$ref": "#/$defs/Deliberate"
           }
         }
       }
@@ -903,6 +1088,51 @@
             },
             "signal": {
               "type": "integer"
+            },
+            "extracted": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "References extracted."
+            },
+            "inScope": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "References in scope."
+            },
+            "checked": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "References whose verdict on asOf is kernel-checked."
+            },
+            "outside": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "References to acts outside the corpus."
+            },
+            "wholeAct": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "References to an act as a whole."
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Amendment steps."
+            },
+            "failedSteps": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Amendment steps not applied."
+            },
+            "signalRanges": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Ranges with a Сигнал member, each once."
+            },
+            "deliberate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Deliberate references."
             }
           }
         }

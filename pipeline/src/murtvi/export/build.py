@@ -55,6 +55,9 @@ from murtvi.model import (
     Anchor,
     BrokenSince,
     Cause,
+    Coverage,
+    Deliberate,
+    DeliberateRule,
     DvIssue,
     Explanation,
     Finding,
@@ -64,10 +67,13 @@ from murtvi.model import (
     GraphNode,
     Health,
     Index,
+    LexifinaKind,
     Path,
     Reference,
     Segment,
     TimelineEntry,
+    Timing,
+    TimingCase,
     Totals,
     Unit,
     UnitRef,
@@ -1929,8 +1935,11 @@ def _kept_on_purpose(
     units: list[Unit],
     enacted: str | None = None,
     cut: str | None = None,
-) -> bool:
-    """The legislator saw the citation when it broke it, so it is not a defect.
+) -> DeliberateRule | None:
+    """The legislator saw the citation when it broke it, so it is not a defect: the rule
+    that says so (``DELIBERATE_REASON``), or None.
+
+    - The text names the cited unit as repealed ("по отменения чл. 91").
 
     - Enacted after the break, in a transitional zone (ПР, ПЗР, ПДР): words written
       after the cited unit was repealed or voided, to settle what follows from that (КСО
@@ -1946,7 +1955,7 @@ def _kept_on_purpose(
       ДВ бр. 55/2025 creates a new чл. 78а on the same costs in § 3 and amends чл. 329,
       ал. 1 in § 11, so чл. 329, ал. 2 cites the successor)."""
     if src_unit is not None and _named_as_repealed(r, src_unit):
-        return True
+        return "named-repealed"
     if (
         kind in ("repealed", "ks-voided")
         and enacted
@@ -1955,28 +1964,71 @@ def _kept_on_purpose(
         and r.src.path
         and r.src.path[0].zone in ("pr", "pzr", "pdr")
     ):
-        return True
+        return "transitional-after-break"
     if kind in ("repealed", "absent") and broken and src_unit is not None:
         # absent: tgt_v is the rewrite of an enclosing unit that left the cited unit out
         by = _by_act(tgt_v)
-        return by is not None and any(
+        together = by is not None and any(
             v.span.from_ == broken and _by_act(v) == by for v in src_unit.versions
         )
+        return "repealed-together" if together else None
     if kind == "misdirected" and tgt_unit is not None:
         now = _version_at(tgt_unit, as_of)
         by = _by_act(now)
         if by is None or now is None or now.cause.type not in ("inserted", "enacted"):
-            return False
+            return None
         if not any(v.status in ("voided", "repealed") for v in tgt_unit.versions):
-            return False  # a re-creation of a unit that was gone, not a new unit at its place
-        return any(
+            return None  # a re-creation of a unit that was gone, not a new unit at its place
+        again = any(
             _by_act(v) == by
             for u in units
             if u.path[:1] == r.src.path[:1] and u.slug != r.tgt.slug
             and not u.slug.startswith(r.tgt.slug + "/")
             for v in u.versions
         )  # fmt: skip
-    return False
+        return "recreated-together" if again else None
+    return None
+
+
+#: METHODOLOGY §3a: why each class of deliberate reference is not a defect (bg, en).
+DELIBERATE_REASON: dict[str, tuple[str, str]] = {
+    "named-repealed": (
+        "Текстът сам нарича цитираната разпоредба отменена („по отменения …“): препраща към"
+        " нея умишлено, за да уреди последиците от отмяната.",
+        "The text itself calls the cited provision repealed („по отменения …“): it cites it on"
+        " purpose, to settle what follows from the repeal.",
+    ),
+    "transitional-after-break": (
+        "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена"
+        " за противоконституционна: написана е, за да уреди последиците от това.",
+        "A transitional provision enacted after the cited provision was repealed or declared"
+        " unconstitutional: it was written to settle what follows from that.",
+    ),
+    "repealed-together": (
+        "Актът, който отменя цитираната разпоредба, изменя от същия ден и цитиращия текст:"
+        " законодателят е видял препратката и я е оставил.",
+        "The act that repeals the cited provision amends the citing text from the same day:"
+        " the legislator saw the reference and left it.",
+    ),
+    "recreated-together": (
+        "Цитираната разпоредба е създадена отново под същия номер с акт, който изменя и"
+        " цитиращия член: препратката сочи новия текст умишлено.",
+        "The cited provision was created again under the same number by an act that also"
+        " amends the citing article: the reference means the new text on purpose.",
+    ),
+    "predecessor-act": (
+        "Цитиращите думи са по-стари от цитирания акт: те назовават акта със същото заглавие,"
+        " действал тогава (предшественика му), който не е в корпуса.",
+        "The citing words are older than the cited act: they name the act of that title then"
+        " in force (its predecessor), which is not in the corpus.",
+    ),
+    "no-overlap": (
+        "Цитиращият текст престава да действа, преди цитираната разпоредба да влезе в сила:"
+        " думите никога не са я имали предвид.",
+        "The citing text ceases before the cited provision enters into force: the words never"
+        " meant it.",
+    ),
+}
 
 
 def build_findings(
@@ -1989,10 +2041,15 @@ def build_findings(
     as_of: str,
     corpus: sem.Corpus | None = None,
     targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
+    deliberate: list[Deliberate] | None = None,
 ) -> list[Finding]:
     """Judge the act's references against ``corpus``: every act of the export (#112), or
     the act alone. A reference into another act of the corpus is judged like one into
-    the act itself; its target is looked up in ``targets``, that act's own units."""
+    the act itself; its target is looked up in ``targets``, that act's own units.
+
+    A defective reference the legislator made on purpose is no finding: it goes to
+    ``deliberate``, with the rule that keeps it (METHODOLOGY §3a)."""
+    kept: list[Deliberate] = deliberate if deliberate is not None else []
     if corpus is None:
         act = Act(summary=summary, timeline=[], units=units, references=refs, findings=[])
         corpus = lean.build_corpus([act])
@@ -2007,11 +2064,10 @@ def build_findings(
             continue  # out of the corpus, or the act as a whole ("този закон")
         tc, tunits = targets[r.tgt.act]
         prom = (tc.promulgated or tc.base.dv).date
-        if r.tgt.act != c.slug and prom and _enacted(c, r, by_slug) < prom:
-            # "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената стойност" in ДОПК's ПЗР of
-            # 2005: words enacted before the cited act was promulgated (ЗДДС, 2006) name the
-            # act of that title then in force, its predecessor; out of the corpus
-            continue
+        # "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената стойност" in ДОПК's ПЗР of
+        # 2005: words enacted before the cited act was promulgated (ЗДДС, 2006) name the act
+        # of that title then in force, its predecessor; out of the corpus
+        predecessor = bool(r.tgt.act != c.slug and prom and _enacted(c, r, by_slug) < prom)
         stop = None if r.live.to is None else sem.day(r.live.to)
         sr = sem.Ref(
             r.id,
@@ -2026,13 +2082,18 @@ def build_findings(
         if not isinstance(verdict, tuple):
             continue
         kind = lean.LEAN_TO_KIND[verdict[1]]
+        lexi = LEXIFINA_KIND[kind]
         if r.kind == "delegation":
             kind = "orphan-delegation"
         fb = sem.first_break(corpus, sr)
         broken = None if fb is None else (sem.EPOCH + dt.timedelta(days=fb)).isoformat()
         src_rec = origin[r.id]
         tgt_unit = target_slugs[r.tgt.act].get(r.tgt.slug)
+        if predecessor:
+            kept.append(_deliberate(r, kind, "predecessor-act", broken))
+            continue
         if kind == "pending" and _never_meets(r, tgt_unit):
+            kept.append(_deliberate(r, kind, "no-overlap", broken))
             continue
         tgt_v = _version_at(tgt_unit, broken) if broken else None
         if kind == "absent" and tgt_v is None and broken:
@@ -2042,11 +2103,13 @@ def build_findings(
         else:
             gone_with = None
         src_unit = by_slug.get(r.src.slug)
-        if _kept_on_purpose(
+        rule = _kept_on_purpose(
             kind, r, broken=broken, as_of=as_of, tgt_unit=tgt_unit, tgt_v=tgt_v,
             src_unit=src_unit, units=units, enacted=_words_enacted(c, r, src_unit),
             cut=_break_issue(target_slugs[r.tgt.act], r.tgt.slug, broken),
-        ):  # fmt: skip
+        )  # fmt: skip
+        if rule is not None:
+            kept.append(_deliberate(r, kind, rule, broken))
             continue
         facts: list[str | None] = [src_rec.node.consolidation]
         if src_unit is not None:  # every version of the citing text up to asOf
@@ -2078,9 +2141,96 @@ def build_findings(
                 units=units,
                 facts=facts,
                 gone_with=gone_with,
+            ).model_copy(
+                update={
+                    "lexifinaKind": lexi,
+                    "timing": timing(c, tc, r, src_unit, broken=broken, as_of=as_of),
+                }
             )
         )
     return _range_members_as_signals(out, refs)
+
+
+#: Lexifina's reference fault kinds (STANDARDS §2), from the kernel's defect kind.
+LEXIFINA_KIND: dict[str, LexifinaKind] = {
+    "dangling": "danglingRef",
+    "absent": "danglingRef",
+    "repealed": "refToInactive",
+    "ks-voided": "refToInactive",
+    "act-repealed": "refToInactive",
+    "pending": "refToInactive",
+    "misdirected": "wrongReference",
+}
+
+
+def _deliberate(r: Reference, kind: str, rule: DeliberateRule, broken: str | None) -> Deliberate:
+    bg, en = DELIBERATE_REASON[rule]
+    return Deliberate.model_validate({
+        "reference": r.id, "src": r.src, "tgt": r.tgt, "quote": r.quote, "kind": kind,
+        "rule": rule, "brokenSince": broken, "reason": Explanation(bg=bg, en=en),
+    })  # fmt: skip
+
+
+#: A seed's note on a change of the unit's own text: "Нов – ДВ, бр. 60 от 2011 г.", "Изм. и
+#: доп. – ДВ, бр. 100 от 2015 г., в сила от 1.01.2016 г."
+_TEXT_NOTE_RE = re.compile(r"^\(?\s*(?:Нов|Нова|Ново|Нови|Изм|Доп)", re.IGNORECASE)
+_NEW_RE = re.compile(r"^\(?\s*(?:Нов|Нова|Ново|Нови)\b", re.IGNORECASE)
+
+
+def _note_day(seed: SeedDoc, note: Any) -> str | None:
+    """The day a seed's note puts its last change in force: its own "в сила от", else the
+    date of its ДВ issue. None for a note whose last change repeals or voids."""
+    if getattr(note, "repealed", False) or getattr(note, "voided", False):
+        return None
+    if getattr(note, "in_force", None):
+        return str(note.in_force)
+    issue = getattr(note, "issue", None)
+    return seed.date_of(*issue) if issue else None
+
+
+def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: str) -> str | None:
+    """When the citing words were enacted: the start of the citing unit's current text.
+    For a text the seed gives, the latest "Нов/Изм./Доп. – ДВ, бр. …" note on the unit (or
+    a "Нов" note on a unit that holds it); with none, the act's promulgation. None: unknown."""
+    v = _version_at(src_unit, as_of)
+    if v is None:
+        return None
+    if v.cause.type != "seed" or c.seed is None:
+        return v.span.from_
+    ups = range(1, r.src.slug.count("/") + 1)
+    holders = {r.src.slug.rsplit("/", k)[0] for k in ups}
+    got: list[str] = []
+    for u in c.base_act.units:
+        if u.slug != r.src.slug and u.slug not in holders:
+            continue
+        pattern = _TEXT_NOTE_RE if u.slug == r.src.slug else _NEW_RE
+        for n in c.seed.notes.get(u.line, []):
+            if pattern.match(getattr(n, "raw", str(n))) and (d := _note_day(c.seed, n)):
+                got.append(d)
+    if got:
+        return max(got)
+    return c.promulgated.date if c.promulgated is not None else None
+
+
+def timing(
+    c: Consolidated,
+    tc: Consolidated,
+    r: Reference,
+    src_unit: Unit | None,
+    *,
+    broken: str | None,
+    as_of: str,
+) -> Timing:
+    """The VLRS timing case of a finding (METHODOLOGY §2a): whether the target broke after
+    the citing words were enacted, on or before that day (born broken), or before the
+    cited act's history starts (a seeded act whose seed already shows it gone)."""
+    enacted = text_enacted(c, r, src_unit, as_of)
+    if broken is None or enacted is None:
+        return Timing(case="undetermined", enacted=enacted)
+    if tc.seed is not None and broken <= tc.history.base_in_force and enacted < broken:
+        return Timing(case="before-coverage", enacted=enacted)
+    case: TimingCase = "ended-after-source" if broken > enacted else "born-broken"
+    return Timing(case=case, enacted=enacted)
 
 
 def _never_meets(r: Reference, unit: Unit | None) -> bool:
@@ -2187,6 +2337,7 @@ def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) ->
             f = found.model_copy(
                 update={
                     "tier": "signal",
+                    "range": f"{key[0]}@{key[1]}-{key[2]}" if key is not None else None,
                     "explanation": Explanation(
                         bg=f.explanation.bg + _RANGE_BG.format(quote=q),
                         en=f.explanation.en + _RANGE_EN.format(quote=q),
@@ -2478,15 +2629,45 @@ def finish_act(
     corpus: sem.Corpus | None = None,
     targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
 ) -> Act:
+    kept: list[Deliberate] = []
     findings = build_findings(
         p.c, units=p.units, refs=p.refs, origin=p.origin, summary=p.summary, as_of=as_of,
-        corpus=corpus, targets=targets,
+        corpus=corpus, targets=targets, deliberate=kept,
     )  # fmt: skip
     p.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), findings)
+    in_corpus = set(targets) if targets else {p.c.slug}
+    p.summary.coverage = coverage(p.c, p.refs, findings, kept, in_corpus)
     return Act(
         summary=p.summary, timeline=timeline(p.c), units=p.units, references=p.refs,
-        findings=findings,
+        findings=findings, deliberate=kept,
     )  # fmt: skip
+
+
+def coverage(
+    c: Consolidated,
+    refs: list[Reference],
+    findings: list[Finding],
+    kept: list[Deliberate],
+    in_corpus: set[str],
+) -> Coverage:
+    """The act's denominators (METHODOLOGY §3b): every reference extracted, where it went,
+    the amendment steps and those not applied, the ranges with a Сигнал member (each
+    once) and the deliberate references."""
+    outside = sum(1 for r in refs if r.tgt.act not in in_corpus)
+    whole = sum(1 for r in refs if r.tgt.act in in_corpus and not r.tgt.path)
+    log = c.step_log()
+    failed = [s for s in log if not s["ok"]]
+    return Coverage(
+        extracted=len(refs),
+        inScope=len(refs) - outside - whole,
+        outside=outside,
+        wholeAct=whole,
+        steps=len(log),
+        failedSteps=len(failed),
+        failedAnnexSteps=sum(1 for s in failed if s["scope"] == "annex"),
+        signalRanges=len({f.range or f.id for f in findings if f.tier == "signal"}),
+        deliberate=len(kept),
+    )
 
 
 #: "Предишен текст на чл. 325 – ДВ, бр. 7 от 2012 г." (a seed's note on ал. 1, КТ)
@@ -2650,19 +2831,35 @@ def _now() -> str:
     return dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def build_index(acts: list[Act], as_of: str) -> Index:
+def totals(summaries: list[ActSummary]) -> Totals:
+    """The index's totals: findings by tier, and the denominators summed over the acts
+    (``checked`` from each act's kernel, once certified)."""
     tot = {"proven": 0, "probable": 0, "signal": 0}
-    for a in acts:
+    for s in summaries:
         for k in tot:
-            tot[k] += getattr(a.summary.health.findings, k)
+            tot[k] += getattr(s.health.findings, k)
+    extra: dict[str, int] = {}
+    covs = [s.coverage for s in summaries if s.coverage is not None]
+    if covs:
+        for k in ("extracted", "inScope", "outside", "wholeAct", "steps", "failedSteps",
+                  "signalRanges", "deliberate"):  # fmt: skip
+            extra[k] = sum(getattr(cv, k) for cv in covs)
+    kernels = [s.kernel for s in summaries if s.kernel is not None]
+    if kernels:
+        extra["checked"] = sum(k.checked for k in kernels)
+    return Totals(
+        acts=len(summaries), references=sum(s.health.references for s in summaries), **tot,
+        **extra,
+    )  # fmt: skip
+
+
+def build_index(acts: list[Act], as_of: str) -> Index:
     return Index(
         generatedAt=_now(),
         asOf=as_of,
         demo=False,
         acts=[a.summary for a in acts],
-        totals=Totals(
-            acts=len(acts), references=sum(a.summary.health.references for a in acts), **tot
-        ),
+        totals=totals([a.summary for a in acts]),
     )
 
 

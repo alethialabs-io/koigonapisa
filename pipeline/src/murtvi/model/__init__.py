@@ -50,6 +50,21 @@ DefectKind = Literal[
     "cycle",
 ]
 Tier = Literal["proven", "probable", "signal"]
+#: How a finding is known (Lexifina STANDARDS §3): ``proved`` by the kernel; the others reserved.
+Basis = Literal["proved", "mechanical", "reading"]
+#: Lexifina's reference fault kinds (STANDARDS §2), our kinds mapped onto them.
+LexifinaKind = Literal["danglingRef", "refToInactive", "wrongReference"]
+#: When the target broke, against the day the citing words were enacted (VLRS timing cases).
+TimingCase = Literal["ended-after-source", "born-broken", "before-coverage", "undetermined"]
+#: Why a reference the rule judges defective is kept on purpose, not reported as a finding.
+DeliberateRule = Literal[
+    "named-repealed",
+    "transitional-after-break",
+    "repealed-together",
+    "recreated-together",
+    "predecessor-act",
+    "no-overlap",
+]
 CauseType = Literal[
     "enacted", "amended", "inserted", "renumbered", "repealed", "ks-voided", "lapsed", "seed"
 ]
@@ -180,6 +195,14 @@ class Explanation(_Model):
     en: str
 
 
+class Timing(_Model):
+    """When the target broke (``brokenSince``), against ``enacted``: the start of the citing
+    unit's current text (for a seed's text, its latest "Нов/Изм. – ДВ, бр. …" note)."""
+
+    case: TimingCase
+    enacted: Date | None = None
+
+
 class Finding(_Model):
     id: str
     act: ActSlug
@@ -193,6 +216,25 @@ class Finding(_Model):
     anchors: list[Anchor]
     proof: Proof | None = None
     explanation: Explanation
+    timing: Timing | None = None
+    basis: Basis | None = None
+    lexifinaKind: LexifinaKind | None = None  # noqa: N815
+    #: A member inside a range („чл. 164, ал. 1 – 7“): the range's key, shared by its members
+    range: str | None = None
+
+
+class Deliberate(_Model):
+    """A reference the rule judges defective that the legislator wrote, or left, on purpose:
+    counted and listed, never a finding. Its kernel verdict stays on the reference."""
+
+    reference: str
+    src: UnitRef
+    tgt: UnitRef
+    quote: str
+    kind: DefectKind
+    rule: DeliberateRule
+    brokenSince: Date | None = None  # noqa: N815
+    reason: Explanation
 
 
 class FindingCounts(_Model):
@@ -229,6 +271,22 @@ class ActKernel(_Model):
     leanVersion: str | None = None  # noqa: N815
 
 
+class Coverage(_Model):
+    """Denominators: what the act's references and amendment steps were, and where each went.
+    ``extracted`` = ``inScope`` + ``outside`` + ``wholeAct``; the kernel-checked count is
+    ``kernel.checked``."""
+
+    extracted: int = Field(ge=0)
+    inScope: int = Field(ge=0)  # noqa: N815
+    outside: int = Field(ge=0)
+    wholeAct: int = Field(ge=0)  # noqa: N815
+    steps: int = Field(ge=0)
+    failedSteps: int = Field(ge=0)  # noqa: N815
+    failedAnnexSteps: int = Field(ge=0)  # noqa: N815
+    signalRanges: int = Field(ge=0)  # noqa: N815
+    deliberate: int = Field(ge=0)
+
+
 class ActSummary(_Model):
     slug: ActSlug
     kind: ActKind
@@ -241,6 +299,7 @@ class ActSummary(_Model):
     consolidation: Literal["complete", "partial"]
     health: Health
     kernel: ActKernel | None = None
+    coverage: Coverage | None = None
 
 
 class TimelineEntry(_Model):
@@ -256,6 +315,7 @@ class Act(_Model):
     units: list[Unit]
     references: list[Reference]
     findings: list[Finding]
+    deliberate: list[Deliberate] | None = None
 
 
 class GraphNode(_Model):
@@ -285,6 +345,15 @@ class Totals(_Model):
     proven: int
     probable: int
     signal: int
+    extracted: int | None = None
+    inScope: int | None = None  # noqa: N815
+    checked: int | None = None
+    outside: int | None = None
+    wholeAct: int | None = None  # noqa: N815
+    steps: int | None = None
+    failedSteps: int | None = None  # noqa: N815
+    signalRanges: int | None = None  # noqa: N815
+    deliberate: int | None = None
 
 
 class Index(_Model):
@@ -314,6 +383,9 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "Reference": Reference,
     "Proof": Proof,
     "Finding": Finding,
+    "Timing": Timing,
+    "Deliberate": Deliberate,
+    "Coverage": Coverage,
     "Health": Health,
     "ActKernel": ActKernel,
     "ActSummary": ActSummary,
@@ -331,7 +403,9 @@ __all__ = [
     "ActSummary",
     "Anchor",
     "Cause",
+    "Coverage",
     "Date",
+    "Deliberate",
     "DvIssue",
     "Finding",
     "Graph",
@@ -345,6 +419,7 @@ __all__ = [
     "ReferenceKind",
     "SegType",
     "Segment",
+    "Timing",
     "Unit",
     "UnitRef",
     "Version",

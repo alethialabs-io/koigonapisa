@@ -490,6 +490,7 @@ def emit_refs(
     for a in acts:
         slug = a.summary.slug
         found = {f.reference for f in a.findings}
+        kept = {d.reference: d.rule for d in a.deliberate or []}
         for r in sorted(a.references, key=lambda r: r.id):
             if r.tgt.act not in ids:
                 em.scope[r.id] = "outside"
@@ -507,7 +508,10 @@ def emit_refs(
             )
             v = sem.check(corpus, sr, d)
             if isinstance(v, tuple) and r.id not in found:
-                em.no_finding.append(f"{r.id}: {verdict_str(v)}")
+                if r.id in kept:
+                    em.no_finding.append(f"{r.id}: {verdict_str(v)} ({kept[r.id]})")
+                else:  # a defect is a finding or a deliberate reference, never dropped
+                    em.mismatches.append(f"{r.id}: {verdict_str(v)}, neither found nor kept")
             intended = "none" if r.intended is None else f"some {r.intended}"
             term = (
                 f"⟨{uid(sr.src)}, {uid(sr.tgt)}, .{REFKIND[r.kind]}, {lean_span(sr.live)}, "
@@ -705,3 +709,4 @@ def annotate(
         if old is not None and old.model_copy(update={"checked": checked}) == new:
             new = old
         f.proof = new
+        f.basis = "proved"

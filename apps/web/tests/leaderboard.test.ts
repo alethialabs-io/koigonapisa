@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { indexHeadline } from "@/lib/buckets";
 import { describe, expect, it } from "vitest";
 import { getIndex } from "@/lib/data";
 import { actColumns, filterActs, sortActs, totals } from "@/lib/leaderboard";
@@ -29,7 +30,7 @@ describe("act table", () => {
   it("totals match the index", () => {
     const t = totals(acts);
     expect(t.probable).toBe(getIndex().totals.probable);
-    expect(t.signal).toBe(getIndex().totals.signal);
+    expect(t.signal).toBe(indexHeadline(getIndex()).signals); // each range once
   });
 
   it("leaves out Λ columns when no act has them", () => {

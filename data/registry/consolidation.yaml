@@ -107,18 +107,32 @@ acts:
          act: "Закон за изменение на Данъчно-осигурителния процесуален кодекс"}
       - {idMat: 242046, idObj: 12444, parliament: null, short: ЗИД на ЗКПО,
          act: "Закон за изменение и допълнение на Закона за корпоративното подоходно облагане"}
+      # бр. 110/2026: § 55 of the ЗИД на ЗКПО amends чл. 143з (в сила от 1.01.2027, its §
+      # 56); found by reading the issue (#121), not on parliament.bg's lists
+      - {idMat: 248012, idObj: 12761, parliament: null, short: ЗИД на ЗКПО,
+         act: "Закон за изменение и допълнение на Закона за корпоративното подоходно облагане"}
     complete:
-      through: "2026-09-15"
+      through: "2026-12-11"
       evidence: >-
-        History note of ДВ бр. 85/2026 (idMat=245886), the issues after the seed's бр. 105/2020:
-        бр. 25, 56, 100, 102/2022; 8, 66, 80, 84, 102, 106/2023; 36, 70, 82/2024;
-        26, 49, 54, 63, 65/2025; 16, 17, 30, 51, 67, 69/2026; and бр. 85/2026 itself.
-        Each issue's material was found with `murtvi discover` (parliament.bg → ДВ TOC →
-        material, issue number checked on the material page). One material per issue: a
-        second law in the same issue that also amends ДОПК would be missed. Not applied:
-        бр. 28/2020 (ЗМДВИП, § 29 suspends ДОПК deadlines during the emergency; no textual
-        amendment, and the seed does not list it). Later amendments made through the ПЗР
-        of other acts after бр. 85/2026 are not detected.
+        History note of ДВ бр. 110/2026 (§ 55 of idMat=248012), the issues after the seed's
+        бр. 105/2020: бр. 25, 56, 100, 102/2022; 8, 66, 80, 84, 102, 106/2023; 36, 70,
+        82/2024; 26, 49, 54, 63, 65/2025; 16, 17, 30, 51, 67, 69, 85/2026; and бр. 110/2026
+        itself. Checked against ДВ itself (#121): every one of the 665 issues from бр.
+        106/2020 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ
+        issue list (broeveList.faces) and every page of each issue's contents (materiali.faces
+        shows 30 materials a page; 20 issues have more), and every law of the Народно
+        събрание in them (603 laws, 155 of them ratifications) and every Constitutional Court
+        act (156) was searched for the act's name. 69 laws name ДОПК: the 27 materials above
+        amend its text; 6 amend only the transitional provisions of earlier amending laws,
+        not a provision of ДОПК (бр. 23/2021 § 32, 17/2022 § 8, 100/2022 on § 59–60 of the
+        ЗИД of бр. 105/2020; бр. 18/2022 § 13, 52/2022 § 29, 110/2026 ЗИД на ЗДДС § 104 on
+        § 9 of the ЗИД of бр. 98/2013, a ЗДДС term; бр. 16/2024 § 9 on § 8 of the ЗИ of бр.
+        106/2023, a ЗОЗЗ procedure); the rest only refer to it. КС: of the 6 rulings that
+        name ДОПК, none voids a provision (Решение № 13/2025, бр. 106/2025, rejects on чл.
+        129, ал. 6; Решение № 3/2025, бр. 37/2025, voids words of the ЗОЗЗ that § 7 of the ЗИ
+        of бр. 106/2023 wrote). Not applied: бр. 28/2020 (ЗМДВИП, § 29 suspends
+        ДОПК deadlines during the emergency; no textual amendment, and the seed does not
+        list it).
 
   apk:
     # Rebuilt from ДВ alone (issue #18): the promulgated text (ДВ бр. 30/2006) plus every
@@ -962,12 +976,14 @@ acts:
         History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): the issues up to бр.
         64/2025 are exactly the seed's own history (which adds бр. 89/1998, a postponement),
         then бр. 115/2025 (ЗИД на НК) and бр. 17/2026 itself; both found with `murtvi
-        discover`. After бр. 17/2026, every law of the 51st and 52nd Народно събрание
-        (parliament.bg, A_ns_id 61 and 62) published in ДВ up to бр. 109/2026, ratifications
-        excepted (52 laws), was read on parliament.bg: none amends ЗАНН (4 only refer to it).
-        Laws missing from parliament.bg's lists would be missed. КС: the only ruling on
-        ЗАНН in the court's index (fetched 2026-12-10) after the seed, Решение № 12/2025
-        on чл. 79б, ал. 2, rejects the request.
+        discover`. Checked against ДВ itself (#121): every one of the 162 issues from бр.
+        65/2025 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue
+        list (broeveList.faces) and every page of each issue's contents, and every law of the
+        Народно събрание in them (164 laws, 47 of them ratifications) and every
+        Constitutional Court act (37) was searched for the act's name. 11 laws name ЗАНН:
+        бр. 115/2025 (§ 7) and 17/2026 (§ 27) amend it, the rest only refer to it. КС: 4
+        acts name ЗАНН; none voids a provision (Решение № 12/2025, бр. 104/2025, rejects on
+        чл. 79б, ал. 2).
 
   nk:
     # Seed (issue #15). The ДВ HTML archive starts in 2005: the act (ДВ бр. 26/1968) and
@@ -1000,7 +1016,7 @@ acts:
     base: {}
     amendments: []
     complete:
-      through: "2026-12-13"
+      through: "2026-12-11"
       evidence: >-
         The seed's history line ends with бр. 55/2026; the history note of ДВ бр. 115/2025
         (idMat=240236) lists the same issues up to бр. 87/2025, and бр. 115/2025, 27/2026
@@ -1008,12 +1024,13 @@ acts:
         found with `murtvi discover`. Checked against ДВ: 848 ops of the 58 post-2005
         amending materials that `murtvi discover` resolves; every new text either appears
         in the seed or was replaced by a later op (the 23 issues of 2005–2009 that
-        parliament.bg does not list were not checked). After бр. 55/2026, every law of the
-        51st and 52nd Народно събрание (parliament.bg, A_ns_id 61 and 62) published in ДВ up
-        to бр. 109/2026, ratifications excepted (53 laws), was read on parliament.bg: none
-        amends НК (2 only refer to it). КС (constcourt.bg index, fetched 2026-12-13): no
-        ruling after бр. 55/2026 voids a provision of НК (Решение № 18/2026 rejects on чл.
-        53, ал. 1, б. „а“). Voided units are taken from the seed's own notes (РКС № 14/2000,
+        parliament.bg does not list were not checked). After бр. 55/2026 (#121): every one of
+        the 56 issues from бр. 56/2026 to бр. 111/2026 (11.12.2026) was read on
+        dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each
+        issue's contents, and every law of the Народно събрание in them (63 laws, 19 of them
+        ratifications) and every Constitutional Court act (15) was searched for the act's
+        name: 2 laws name НК and neither amends it. КС: 3 acts name НК; none voids a
+        provision (Решение № 18/2026, бр. 100/2026, rejects on чл. 53, ал. 1, б. „а“). Voided units are taken from the seed's own notes (РКС № 14/2000,
         12/2016, 13/2022, 7/2025 whole units; partial voids are printed in full).
 
   konstitutsiya:
@@ -1047,6 +1064,15 @@ acts:
       inForce: "2024-08-10"
     base: {}
     amendments: []
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        After бр. 66/2024 (#121): every one of the 270 issues from бр. 67/2024 to бр.
+        111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue list
+        (broeveList.faces) and every page of each issue's contents. None of the 243 laws of
+        the Народно събрание in them (68 of them ratifications) is a law amending the
+        Constitution (no title names it, as the ЗИД of бр. 106/2023 did), and none of the 67
+        Constitutional Court acts voids a provision of it.
   zzd:
     # Seed (issue #12). The act (ДВ бр. 275/1950) and its amendments up to 1990 predate
     # the ДВ archive, so ЗЗД starts from the consolidated text the Ministry of Justice
@@ -1083,7 +1109,7 @@ acts:
     base: {}
     amendments: []
     complete:
-      through: "2026-12-14"
+      through: "2026-12-11"
       evidence: >-
         The seed's history line: бр. 275/1950 … 50/2008, 96/2017, 42/2018, 102/2020,
         35/2021. Checked against ДВ: every text that the ДВ archive's amending materials
@@ -1094,12 +1120,15 @@ acts:
         of 2003, repealed by the КМЧП in 2005; the words of 2006 in чл. 136, т. 2, replaced
         in 2017); the pre-2009 issues were found on the ДВ issue list (broeveList.faces),
         not on parliament.bg. Spelling aside ("прекъсването й" in ДВ, "ѝ" in the seed),
-        the texts are equal. After бр. 35/2021, every law of the 45th–52nd Народно събрание
-        (parliament.bg, A_ns_id 55–62) published in ДВ up to бр. 109/2026, ratifications
-        excepted (388 laws), was read on parliament.bg: none amends ЗЗД (8 only refer to
-        it). КС (constcourt.bg index, fetched 2026-12-10): the only ruling on ЗЗД, Решение
-        № 4/2021, is on § 2 of the ПЗР of the ЗД на ЗЗД, which the seed prints and the
-        seed reader cuts as the amending law's own provisions.
+        the texts are equal. After бр. 35/2021 (#121): every one of the 624 issues from бр.
+        36/2021 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue
+        list (broeveList.faces) and every page of each issue's contents, and every law of the
+        Народно събрание in them (544 laws, 147 of them ratifications) and every
+        Constitutional Court act (151) was searched for the act's name: 8 laws name ЗЗД and
+        none amends it. КС: 3 acts after the seed name ЗЗД only in their reasons (Решение №
+        8/2021, 11/2024, Определение № 1/2025); none voids a provision. The only ruling on
+        ЗЗД, Решение № 4/2021, is on § 2 of the ПЗР of the ЗД на ЗЗД, which the seed prints
+        and the seed reader cuts as the amending law's own provisions.
 
   kt:
     # Seed (issue #17). The code (ДВ бр. 26 and 27/1986) and its amendments up to 2002 are on
@@ -1139,7 +1168,7 @@ acts:
     base: {}
     amendments: []
     complete:
-      through: "2026-12-14"
+      through: "2026-12-11"
       evidence: >-
         The seed's history line ends with бр. 89/2026 (ЗИД на КТ, idMat=246111) and бр.
         99/2026 (КС Решение № 17/2026 on чл. 355, printed in the seed's notes). Checked against
@@ -1151,9 +1180,12 @@ acts:
         that names КТ was found. Cross-check with МТСП's PDF: of 30 provisions sampled from
         the six most amended chapters, 28 read the same, 1 differs by commas МТСП added (чл.
         333, ал. 5; the seed has ДВ бр. 103/2009's words) and 1 by a note left in МТСП's text
-        (чл. 360, ал. 2). After the seed, every law in ДВ бр. 99–111/2026 (the issues'
-        contents, read on dv.parliament.bg) was read: none amends КТ. КС (constcourt.bg
-        index, fetched 2026-12-10): Решения № 18–21/2026 do not concern КТ.
+        (чл. 360, ал. 2). After the seed (#121): every one of the 12 issues from бр. 100/2026
+        to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue list
+        (broeveList.faces) and every page of each issue's contents, and every law of the
+        Народно събрание in them (15 laws, 4 of them ratifications) and every Constitutional
+        Court act (3) was searched for the act's name: none names КТ. КС: Решения № 18–21/2026
+        do not concern КТ.
 
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are
@@ -1181,15 +1213,19 @@ acts:
     base: {}
     amendments: []
     complete:
-      through: "2026-12-13"
+      through: "2026-12-11"
       evidence: >-
         The seed's history line: бр. 27/1973, 65/1995, 55/2003, 46/2007, 34/2016, 30/2026.
         Checked against ДВ: the 20 ops of бр. 34/2016 (idMat=103215, ЗИД на ЗНА) and § 6 of
         бр. 30/2026 (idMat=242221, found by reading every law of the issue: parliament.bg
-        does not list it as amending ЗНА) appear in the seed. After бр. 30/2026, every law
-        of the 51st and 52nd Народно събрание published in ДВ up to бр. 109/2026 was read on
-        parliament.bg: none amends ЗНА (3 only refer to it). КС: no ruling on ЗНА in the
-        court's index (fetched 2026-12-13).
+        does not list it as amending ЗНА) appear in the seed. After бр. 30/2026 (#121): every
+        one of the 81 issues from бр. 31/2026 to бр. 111/2026 (11.12.2026) was read on
+        dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each
+        issue's contents, and every law of the Народно събрание in them (72 laws, 20 of them
+        ratifications) and every Constitutional Court act (21) was searched for the act's
+        name: 3 laws name ЗНА and none amends it. КС: 8 acts name ЗНА only in their reasons;
+        none voids a provision, and the court's index (fetched 2026-12-13) has no ruling on
+        ЗНА.
 
   sk:
     # Rebuilt from ДВ alone (issue #27): the promulgated text (ДВ бр. 47/2009, in force

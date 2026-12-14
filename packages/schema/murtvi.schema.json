@@ -321,6 +321,38 @@
         "deadline"
       ]
     },
+    "RefKernel": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the Lean kernel established about the reference's verdict on the export's day (asOf). Checked: `theorem` states the verdicts of a list of references (`refs.map (fun r => check corpus r asOf) = [...]`), this one at `index`; `verdict` is its entry. Out of scope: `scope` says why nothing judges it. In scope but not checked: `unchecked` says why.",
+      "properties": {
+        "theorem": {
+          "type": "string",
+          "description": "Fully qualified Lean theorem, e.g. 'Corpus.ZddsRefs0.v3000004096_23_0'."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Position of this reference in the theorem's list."
+        },
+        "verdict": {
+          "type": "string",
+          "pattern": "^(ok|inactive|defect:[A-Za-z]+)$",
+          "description": "The kernel-checked verdict: 'ok' (в ред), 'inactive' (the citing text is not in force) or 'defect:<kind>'."
+        },
+        "scope": {
+          "enum": [
+            "outside",
+            "act"
+          ],
+          "description": "Out of scope, judged by nothing: 'outside' (the cited act is not in the corpus) or 'act' (the act as a whole is cited)."
+        },
+        "unchecked": {
+          "type": "string",
+          "description": "In scope, but no theorem was checked (e.g. its module failed to build)."
+        }
+      }
+    },
     "Reference": {
       "type": "object",
       "required": [
@@ -363,6 +395,9 @@
           "type": "integer",
           "minimum": 0,
           "description": "Lineage of the target unit when the citing words were enacted (what the legislator meant). Enables the 'misdirected' check."
+        },
+        "kernel": {
+          "$ref": "#/$defs/RefKernel"
         }
       }
     },
@@ -564,6 +599,67 @@
         }
       }
     },
+    "ActKernel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asOf",
+        "checked",
+        "ok",
+        "inactive",
+        "defect",
+        "outOfScope",
+        "unchecked",
+        "modules",
+        "lemma"
+      ],
+      "description": "How many of the act's references the Lean kernel judged on asOf, and in which modules.",
+      "properties": {
+        "asOf": {
+          "$ref": "#/$defs/Date"
+        },
+        "checked": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "References whose verdict on asOf is kernel-checked."
+        },
+        "ok": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inactive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defect": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outOfScope": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "References judged by nothing: the cited act is outside the corpus, or the act as a whole is cited."
+        },
+        "unchecked": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "References in scope without a checked theorem."
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lemma": {
+          "type": "string",
+          "description": "The general theorem that gives an 'ok' entry its meaning, e.g. 'Murtvi.ok_of_map'."
+        },
+        "leanVersion": {
+          "type": "string"
+        }
+      }
+    },
     "ActSummary": {
       "type": "object",
       "required": [
@@ -614,6 +710,9 @@
         },
         "health": {
           "$ref": "#/$defs/Health"
+        },
+        "kernel": {
+          "$ref": "#/$defs/ActKernel"
         }
       }
     },

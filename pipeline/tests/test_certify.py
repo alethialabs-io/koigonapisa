@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+from murtvi.certify import run
 from murtvi.certify import semantics as sem
 from murtvi.certify.run import CertifyError, certify
 from murtvi.config import repo_root
@@ -61,6 +62,17 @@ def fictional_export(tmp: Path) -> Path:
     phantom = {"id": "r-phantom", "src": ref("zpp", [ART(5)], "чл. 5 ЗПП"),
                "tgt": ref("zpp", [ART(40)], "чл. 40 ЗПП"), "kind": "explicit",
                "quote": "чл. 40", "live": {"from": "2001-01-01"}}  # fmt: skip
+    # in order: чл. 9, ал. 4 is in force; out of scope: an act outside the corpus, and the
+    # act as a whole ("този закон"); a reference into an article no unit of which exists
+    fine = {"id": "r-ok", "src": ref("zpp", [ART(21)], "чл. 21 ЗПП"),
+            "tgt": ref("zpp", [ART(9), PARA(4)], "чл. 9, ал. 4 ЗПП"), "kind": "explicit",
+            "quote": "чл. 9, ал. 4", "live": {"from": "2023-07-01"}}  # fmt: skip
+    outside = {"id": "r-out", "src": ref("zpp", [ART(22)], "чл. 22 ЗПП"),
+               "tgt": ref("zzd", [ART(45)], "чл. 45 ЗЗД"), "kind": "explicit",
+               "quote": "чл. 45 ЗЗД", "live": {"from": "2001-01-01"}}  # fmt: skip
+    whole = {"id": "r-act", "src": ref("zpp", [ART(23)], "чл. 23 ЗПП"),
+             "tgt": ref("zpp", [], "ЗПП"), "kind": "self",
+             "quote": "този закон", "live": {"from": "2001-01-01"}}  # fmt: skip
     zpp = {"summary": summary("zpp", "ЗПП"), "timeline": [],
            "units": [unit([ART(7)], "chl-7", [version("2001-01-01", "2020-03-01", "live", 70),
                                               version("2020-03-01", None, "repealed", 70)]),
@@ -69,7 +81,7 @@ def fictional_export(tmp: Path) -> Path:
                            version("2023-07-01", None, "live", 94)]),
                      unit([ART(9), PARA(4)], "chl-9/al-4",
                           [version("2023-07-01", None, "live", 93)])],
-           "references": [renum, phantom],
+           "references": [renum, phantom, fine, outside, whole],
            "findings": [finding("zpp-renum", renum, "misdirected"),
                         finding("zpp-phantom", phantom, "dangling")]}  # fmt: skip
     pp = {"summary": summary("ppzpp", "ППЗПП"), "timeline": [],
@@ -117,6 +129,50 @@ def test_mirror_predicts_and_mismatch_is_rejected(tmp_path: Path) -> None:
     not (os.environ.get("CI") or os.environ.get("MURTVI_LEAN")),
     reason="builds Lean: on CI, or locally with MURTVI_LEAN=1 (no Lean builds on dev machines)",
 )
+def test_every_reference_gets_a_verdict_list(tmp_path: Path) -> None:
+    exp = fictional_export(tmp_path / "export")
+    em = certify(exp, tmp_path / "kernel", build=False)
+    assert em.scope == {"r-out": "outside", "r-act": "act"}
+    verdicts = {rid: p["verdict"] for rid, p in em.refs.items()}
+    assert verdicts == {
+        "r-ok": "ok",
+        "r-renum": "defect:misdirected",
+        "r-phantom": "defect:dangling",  # no unit of чл. 40: its key has no group
+        "r-basis": "defect:repealed",
+    }
+    assert em.no_finding == []
+    files = {p.name: t for p, t in em.files.items()}
+    restated = files["ZppRefs0.lean"]
+    assert "map_check_member parts_ok parts_asc" in restated
+    assert "map_check_absent parts_ok" in restated
+    assert "check corpus r asOf) =" in restated
+    # the lists are decided next to their bucket, which they alone import besides the acts
+    local = next(t for n, t in files.items() if n.endswith("R.lean") and "B" in n)
+    assert "import Corpus.Facts" not in local and "by decide +kernel" in local
+    assert "check ⟨acts, []⟩ r (ymd 2026 12 10)" in files["RefsAbsent.lean"]
+    # a list that does not build leaves its references unchecked, and only those
+    mod = em.refs["r-ok"]["module"]
+    unchecked = run.drop_failed(em, {mod})
+    assert set(unchecked) == {r for r, p in em.refs.items() if p["module"] == mod}
+    assert run.drop_failed(em, set()) == {}
+
+
+def test_failed_modules_are_read_from_lakes_log() -> None:
+    log = (
+        "✔ [3/9] Built Corpus.Acts (1.2s)\n"
+        "✖ [7/9] Building Corpus.ZppB0R\n"
+        "error: ././././Corpus/ZppB0R.lean:12:0: (kernel) declaration type mismatch, 'Corpus.rv1'\n"
+        "Some required targets logged failures:\n- Corpus.ZppB0R\n"
+    )
+    assert run.failed_modules(log) >= {"Corpus.ZppB0R"}
+    assert run.is_ref_module("Corpus.ZppB0R") and run.is_ref_module("Corpus.ZppRefs0")
+    assert run.is_ref_module("Corpus.RefsAbsent")
+    assert not run.is_ref_module("Corpus.ZppB0") and not run.is_ref_module("Corpus.Zpp")
+    assert not run.is_ref_module("Corpus.ZppTl0") and not run.is_ref_module("Corpus.Facts")
+    times = run.build_times(["✔ [3/9] Built Corpus.ZppB0R (2.5s)", "✔ Built Corpus.ZppB0 (40ms)"])
+    assert any(t.startswith("verdict lists, local: 1 built, 2 s") for t in times)
+
+
 def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
     exp = fictional_export(tmp_path / "export")
     kernel = tmp_path / "kernel"
@@ -129,6 +185,13 @@ def test_kernel_confirms_every_finding(tmp_path: Path) -> None:
     assert proof["theorem"] == "Corpus.Zpp.f_zpp_renum"
     assert set(proof["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
     assert out["findings"][0]["brokenSince"]["date"] == "2023-07-01"
+    refs = {r["id"]: r["kernel"] for r in out["references"]}
+    assert refs["r-ok"]["verdict"] == "ok" and refs["r-ok"]["theorem"].startswith("Corpus.ZppRefs0.")
+    assert refs["r-out"] == {"scope": "outside"} and refs["r-act"] == {"scope": "act"}
+    k = out["summary"]["kernel"]
+    assert (k["checked"], k["ok"], k["defect"], k["outOfScope"], k["unchecked"]) == (3, 1, 2, 2, 0)
+    index = json.loads((exp / "index.json").read_text(encoding="utf-8"))
+    assert index["acts"][0]["kernel"] == k
 
 
 def test_a_seeded_act_is_unknown_before_its_seed() -> None:

@@ -82,4 +82,15 @@ example : ∃ v ∈ corpus.records, v.unit = chl7 ∧ v.span.contains (ymd 2019 
 example : ∀ k, ¬ Defect corpus toPending (ymd 2028 1 1) k :=
   (ok_iff_no_defect corpus_wf (by decide) ⟨_, List.Mem.head _, rfl⟩).mp pending_2028
 
+-- Many references at once, as the pipeline certifies the references judged in order: one
+-- verdict list, and each entry read back as a statement about the specification.
+def someRefs : List Reference := [basis, toRenumbered]
+theorem someRefs_2022 :
+    someRefs.map (fun r => check corpus r (ymd 2022 1 1)) = [.defect .repealed, .ok] := by
+  decide
+example : ∀ k, ¬ Defect corpus toRenumbered (ymd 2022 1 1) k :=
+  (ok_of_map corpus_wf someRefs_2022 (i := 1) rfl rfl).1
+example : Defect corpus basis (ymd 2022 1 1) .repealed :=
+  defect_of_map someRefs_2022 (i := 0) rfl rfl
+
 end Murtvi.Test

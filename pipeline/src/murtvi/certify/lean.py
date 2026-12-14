@@ -108,6 +108,17 @@ class Emitted:
     proofs: dict[str, dict[str, str]] = field(default_factory=dict)  # finding id -> proof
     mismatches: list[str] = field(default_factory=list)
     timelines: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # act -> rows
+    #: reference id -> where its verdict on ``asOf`` is proved: ``theorem``, ``index`` in the
+    #: theorem's list, ``verdict`` (``ok``, ``inactive``, ``defect:<kind>``), ``module``
+    refs: dict[str, dict[str, Any]] = field(default_factory=dict)
+    #: reference id -> why nothing judges it: ``outside`` (cited act not in the corpus) or
+    #: ``act`` (the act as a whole is cited)
+    scope: dict[str, str] = field(default_factory=dict)
+    #: verdict-list module -> the local modules whose theorems it restates
+    ref_deps: dict[str, set[str]] = field(default_factory=dict)
+    #: references the rule judges defective on ``asOf`` that have no finding (the pipeline
+    #: keeps them on purpose, e.g. the legislator repealed the citation with its target)
+    no_finding: list[str] = field(default_factory=list)
 
 
 def build_corpus(acts: list[Act]) -> sem.Corpus:
@@ -426,7 +437,158 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             }
         body += [f"end {lib}.{mod}", ""]
         em.files[out / f"{mod}.lean"] = "\n".join(body)
+    emit_refs(em, acts, corpus=corpus, gr=gr, ids=ids, uid=uid, out=out, lib=lib, as_of=as_of)
     return em
+
+
+REFS_PER_THEOREM = 60
+"""References per verdict list: one list literal stays as shallow as a group chunk."""
+REF_THEOREMS_PER_MODULE = 250
+"""Restated verdict lists per module of a citing act."""
+
+
+def verdict_str(v: sem.Verdict) -> str:
+    """``ok``, ``inactive``, ``outOfScope`` or ``defect:<kind>``, as in the timelines."""
+    return v if isinstance(v, str) else f"defect:{v[1]}"
+
+
+def emit_refs(
+    em: Emitted,
+    acts: list[Act],
+    *,
+    corpus: sem.Corpus,
+    gr: Groups,
+    ids: dict[str, int],
+    uid: Any,
+    out: Path,
+    lib: str,
+    as_of: str,
+) -> None:
+    """Every reference's verdict on ``asOf``, as verdict lists (``Murtvi.Defects.Refs``).
+
+    The references of one citing act that cite units of one group (``unitKey``) form lists
+    of at most ``REFS_PER_THEOREM``. Each list is decided over its group alone, next to the
+    group's bucket, in ``<Bucket>R`` (``RefsAbsent`` for keys with no record): that module
+    imports only the acts and the bucket, so it rebuilds only when the bucket, the citing
+    references or the day change. ``<Act>Refs<n>`` restates each list about the whole
+    corpus through ``map_check_member``/``map_check_absent``, which evaluates no record.
+
+    A reference whose cited act is outside the corpus, or that cites an act as a whole, is
+    judged by nothing: it gets no theorem and is counted out of scope. References with
+    findings are in the lists too, with their defect verdict, proved a second time."""
+    d = sem.day(as_of)
+    date = lean_date(d)
+    where: dict[int, str] = {}  # group key -> its bucket's local module
+    for name, ks in gr.buckets:
+        for k in ks:
+            where[k] = bucket_module(name)
+    # (key, citing act id) -> [(reference, its Lean term, verdict)]
+    lists: dict[tuple[int, int], list[tuple[str, str, sem.Verdict]]] = {}
+    for a in acts:
+        slug = a.summary.slug
+        found = {f.reference for f in a.findings}
+        for r in sorted(a.references, key=lambda r: r.id):
+            if r.tgt.act not in ids:
+                em.scope[r.id] = "outside"
+                continue
+            if not r.tgt.path:
+                em.scope[r.id] = "act"
+                continue
+            sr = sem.Ref(
+                r.id,
+                unit_key(r.src.act, r.src.path),
+                unit_key(r.tgt.act, r.tgt.path),
+                r.kind,
+                sem.checkable(corpus, r.tgt.act, sem.Span(sem.day(r.live.from_), _opt(r.live.to))),
+                r.intended,
+            )
+            v = sem.check(corpus, sr, d)
+            if isinstance(v, tuple) and r.id not in found:
+                em.no_finding.append(f"{r.id}: {verdict_str(v)}")
+            intended = "none" if r.intended is None else f"some {r.intended}"
+            term = (
+                f"⟨{uid(sr.src)}, {uid(sr.tgt)}, .{REFKIND[r.kind]}, {lean_span(sr.live)}, "
+                f"{intended}⟩"
+            )
+            k = unit_key_code(ids, sr.tgt)
+            lists.setdefault((k, ids[slug]), []).append((r.id, term, v))
+    local: dict[str, list[str]] = {}  # local module -> its blocks
+    restated: dict[int, list[tuple[list[str], str, list[tuple[str, sem.Verdict]]]]] = {}
+    for (k, act), rows in sorted(lists.items()):
+        mod = f"{where[k]}R" if k in gr.records else "RefsAbsent"
+        corp = f"⟨acts, g{k}⟩" if k in gr.records else "⟨acts, []⟩"
+        for c in range(0, len(rows), REFS_PER_THEOREM):
+            chunk = rows[c : c + REFS_PER_THEOREM]
+            n = f"{k}_{act}_{c // REFS_PER_THEOREM}"
+            vs = ", ".join(lean_verdict(v) for _, _, v in chunk)
+            local.setdefault(mod, []).append(
+                "\n".join(
+                    [
+                        f"noncomputable def rs{n} : List Reference := [",
+                        ",\n".join(f"  {t}" for _, t, _ in chunk),
+                        "]",
+                        f"theorem rv{n} : rs{n}.map (fun r => check {corp} r {date}) =",
+                        f"    [{vs}] := by decide +kernel",
+                        "",
+                    ]
+                )
+            )
+            if k in gr.records:
+                restrict = (
+                    f"(map_check_member parts_ok parts_asc (p := ({k}, g{k})) {gr.member(k)} "
+                    "(by decide +kernel) asOf)"
+                )
+            else:
+                restrict = "(map_check_absent parts_ok (by decide +kernel) asOf)"
+            block = [
+                f"theorem v{n} : rs{n}.map (fun r => check corpus r asOf) =",
+                f"    [{vs}] :=",
+                f"  {restrict}.trans rv{n}",
+            ]
+            restated.setdefault(act, []).append((block, mod, [(rid, v) for rid, _, v in chunk]))
+    for mod, blocks in local.items():
+        bucket = "" if mod == "RefsAbsent" else f"import {lib}.{mod[:-1]}"
+        em.files[out / f"{mod}.lean"] = "\n".join(
+            [
+                "-- GENERATED by `murtvi certify`. Do not edit.",
+                f"import {lib}.Acts",
+                *([bucket] if bucket else []),
+                f"namespace {lib}",
+                "open Murtvi Murtvi.Date",
+                "",
+                *blocks,
+                f"end {lib}",
+                "",
+            ]
+        )
+    slug_of = {i: s for s, i in ids.items()}
+    for act, items in sorted(restated.items()):
+        base = pascal(slug_of[act])
+        for c in range(0, len(items), REF_THEOREMS_PER_MODULE):
+            vm = f"{base}Refs{c // REF_THEOREMS_PER_MODULE}"
+            part = items[c : c + REF_THEOREMS_PER_MODULE]
+            deps = sorted({m for _, m, _ in part})
+            em.ref_deps[f"{lib}.{vm}"] = {f"{lib}.{m}" for m in deps}
+            body = [
+                "-- GENERATED by `murtvi certify`. Do not edit.",
+                f"import {lib}.Facts",
+                *(f"import {lib}.{m}" for m in deps),
+                f"namespace {lib}.{vm}",
+                "open Murtvi Murtvi.Date",
+                "",
+            ]
+            for block, _, entries in part:
+                body += [*block, ""]
+                thm = f"{lib}.{vm}.{block[0].split()[1]}"
+                for i, (rid, v) in enumerate(entries):
+                    em.refs[rid] = {
+                        "theorem": thm,
+                        "index": i,
+                        "verdict": verdict_str(v),
+                        "module": f"{lib}.{vm}",
+                    }
+            body += [f"end {lib}.{vm}", ""]
+            em.files[out / f"{vm}.lean"] = "\n".join(body)
 
 
 def group_defs(gr: Groups, keys: list[int], uid: Any) -> list[str]:

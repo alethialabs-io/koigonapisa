@@ -14,3 +14,7 @@ import Murtvi
 #print axioms Murtvi.buckets_asc
 #print axioms Murtvi.buckets_wf
 #print axioms Murtvi.mem_join
+#print axioms Murtvi.map_check_member
+#print axioms Murtvi.map_check_absent
+#print axioms Murtvi.ok_of_map
+#print axioms Murtvi.defect_of_map

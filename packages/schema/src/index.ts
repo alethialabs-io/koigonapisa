@@ -101,6 +101,22 @@ export const Anchor = z
 
 export const ReferenceKind = z.enum(["explicit", "self", "definition", "delegation", "deadline"]);
 
+/**
+ * What the Lean kernel established about a reference's verdict on the export's day (asOf).
+ * Checked: `theorem` states the verdicts of a list of references, this one at `index`, and
+ * `verdict` is its entry. Out of scope: `scope` says why nothing judges it. In scope but not
+ * checked: `unchecked` says why.
+ */
+export const RefKernel = z
+  .object({
+    theorem: z.string().optional(),
+    index: z.number().int().min(0).optional(),
+    verdict: z.string().regex(/^(ok|inactive|defect:[A-Za-z]+)$/).optional(),
+    scope: z.enum(["outside", "act"]).optional(),
+    unchecked: z.string().optional(),
+  })
+  .strict();
+
 export const Reference = z
   .object({
     id: z.string(),
@@ -113,6 +129,7 @@ export const Reference = z
     live: Interval,
     /** Lineage of the target when the citing words were enacted: what the legislator meant. */
     intended: z.number().int().min(0).optional(),
+    kernel: RefKernel.optional(),
   })
   .strict();
 
@@ -165,6 +182,22 @@ export const Health = z
   })
   .strict();
 
+/** How many of the act's references the Lean kernel judged on asOf, and in which modules. */
+export const ActKernel = z
+  .object({
+    asOf: DateStr,
+    checked: z.number().int().min(0),
+    ok: z.number().int().min(0),
+    inactive: z.number().int().min(0),
+    defect: z.number().int().min(0),
+    outOfScope: z.number().int().min(0),
+    unchecked: z.number().int().min(0),
+    modules: z.array(z.string()),
+    lemma: z.string(),
+    leanVersion: z.string().optional(),
+  })
+  .strict();
+
 export const ActSummary = z
   .object({
     slug: ActSlug,
@@ -177,6 +210,7 @@ export const ActSummary = z
     status: z.enum(["in-force", "repealed", "pending"]).optional(),
     consolidation: z.enum(["complete", "partial"]),
     health: Health,
+    kernel: ActKernel.optional(),
   })
   .strict();
 
@@ -251,12 +285,14 @@ export type VersionStatus = z.infer<typeof VersionStatus>;
 export type Unit = z.infer<typeof Unit>;
 export type Anchor = z.infer<typeof Anchor>;
 export type ReferenceKind = z.infer<typeof ReferenceKind>;
+export type RefKernel = z.infer<typeof RefKernel>;
 export type Reference = z.infer<typeof Reference>;
 export type DefectKind = z.infer<typeof DefectKind>;
 export type Tier = z.infer<typeof Tier>;
 export type Proof = z.infer<typeof Proof>;
 export type Finding = z.infer<typeof Finding>;
 export type Health = z.infer<typeof Health>;
+export type ActKernel = z.infer<typeof ActKernel>;
 export type ActSummary = z.infer<typeof ActSummary>;
 export type TimelineEntry = z.infer<typeof TimelineEntry>;
 export type Act = z.infer<typeof Act>;

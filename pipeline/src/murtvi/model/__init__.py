@@ -132,6 +132,21 @@ class Anchor(_Model):
     fact: str | None = None
 
 
+class RefKernel(_Model):
+    """What the Lean kernel established about a reference's verdict on the export's day.
+
+    Checked: ``theorem`` states the verdicts of a list of references, this one at ``index``,
+    and ``verdict`` is its entry (``ok``, ``inactive`` or ``defect:<kind>``). Out of scope:
+    ``scope`` says why nothing judges it (``outside``: the cited act is not in the corpus;
+    ``act``: the act as a whole is cited). In scope but not checked: ``unchecked`` says why."""
+
+    theorem: str | None = None
+    index: int | None = Field(default=None, ge=0)
+    verdict: str | None = None
+    scope: Literal["outside", "act"] | None = None
+    unchecked: str | None = None
+
+
 class Reference(_Model):
     id: str
     src: UnitRef
@@ -142,6 +157,7 @@ class Reference(_Model):
     end: int | None = None
     live: Interval
     intended: int | None = Field(default=None, ge=0)
+    kernel: RefKernel | None = None
 
 
 class Proof(_Model):
@@ -198,6 +214,21 @@ class Health(_Model):
     labyrinth: Labyrinth | None = None
 
 
+class ActKernel(_Model):
+    """Per act: how many of its references the kernel judged on ``asOf``, and where."""
+
+    asOf: Date  # noqa: N815
+    checked: int = Field(ge=0)
+    ok: int = Field(ge=0)
+    inactive: int = Field(ge=0)
+    defect: int = Field(ge=0)
+    outOfScope: int = Field(ge=0)  # noqa: N815
+    unchecked: int = Field(ge=0)
+    modules: list[str]
+    lemma: str
+    leanVersion: str | None = None  # noqa: N815
+
+
 class ActSummary(_Model):
     slug: ActSlug
     kind: ActKind
@@ -209,6 +240,7 @@ class ActSummary(_Model):
     status: Literal["in-force", "repealed", "pending"] | None = None
     consolidation: Literal["complete", "partial"]
     health: Health
+    kernel: ActKernel | None = None
 
 
 class TimelineEntry(_Model):
@@ -278,10 +310,12 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "Version": Version,
     "Unit": Unit,
     "Anchor": Anchor,
+    "RefKernel": RefKernel,
     "Reference": Reference,
     "Proof": Proof,
     "Finding": Finding,
     "Health": Health,
+    "ActKernel": ActKernel,
     "ActSummary": ActSummary,
     "Act": Act,
     "Graph": Graph,
@@ -291,6 +325,7 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
 __all__ = [
     "SCHEMA_MODELS",
     "Act",
+    "ActKernel",
     "ActKind",
     "ActSlug",
     "ActSummary",
@@ -305,6 +340,7 @@ __all__ = [
     "Interval",
     "Path",
     "Proof",
+    "RefKernel",
     "Reference",
     "ReferenceKind",
     "SegType",

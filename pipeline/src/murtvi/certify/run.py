@@ -11,13 +11,15 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
-from murtvi.model import Act, BrokenSince, Index, dump
+from murtvi.model import Act, ActKernel, BrokenSince, Index, RefKernel, dump
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -77,21 +79,34 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
         else []
     )
     t0 = time.monotonic()
-    r = subprocess.run(
-        [*timed, lake, "build", "-v", *mods], cwd=kernel, env=env, capture_output=True,
-        text=True, check=False,
-    )  # fmt: skip
+    with MemoryPeak() as mem:
+        r = subprocess.run(
+            [*timed, lake, "build", "-v", *mods], cwd=kernel, env=env, capture_output=True,
+            text=True, check=False,
+        )  # fmt: skip
     print(f"certify: lake build {time.monotonic() - t0:.0f} s for {len(mods)} modules")
     built = [ln for ln in r.stdout.splitlines() if re.search(r"Built Corpus\.\S+.*\(\d", ln)]
     for line in built:
         print("certify:", line.strip())
     print(f"certify: {len(built)} of {len(mods)} modules built, the rest reused from the cache")
+    for line in build_times(built):
+        print("certify:", line)
     if mrss := re.search(r"Maximum resident set size \(kbytes\): (\d+)", r.stderr):
-        print(f"certify: peak memory {int(mrss.group(1)) / 1024 / 1024:.2f} GB")
+        print(f"certify: peak memory {int(mrss.group(1)) / 1024 / 1024:.2f} GB (largest process)")
+    if mem.peak is not None:
+        print(f"certify: peak memory {mem.peak / 2**30:.2f} GB (whole machine, above the start)")
+    failed: set[str] = set()
     if r.returncode != 0:
-        raise CertifyError(f"lake build failed:\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}")
+        failed = failed_modules(r.stdout + "\n" + r.stderr) & set(mods)
+        if not failed or not all(is_ref_module(x) for x in failed):
+            raise CertifyError(f"lake build failed:\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}")
+        # A verdict list that does not build leaves its references unchecked, and the export
+        # says so. Findings, timelines and the corpus itself must always build.
+        print(f"certify: {len(failed)} verdict-list modules failed: {', '.join(sorted(failed))}")
+        print(r.stdout[-4000:])
+    unchecked = drop_failed(em, failed)
     t1 = time.monotonic()
-    axioms = audit_axioms(kernel, em, lake, env)
+    axioms = audit_axioms(kernel, em, lake, env, unchecked)
     print(f"certify: axiom audit {time.monotonic() - t1:.0f} s")
     bad = {t: a for t, a in axioms.items() if not set(a) <= ALLOWED_AXIOMS}
     if bad:
@@ -139,11 +154,164 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
                     ],
                 }
                 _write_if_changed(tl, doc)
+            annotate_refs(a, em, index.asOf, unchecked, m.group(1) if m else version)
             path = export / "acts" / f"{a.summary.slug}.json"
             text = json.dumps(dump(a), ensure_ascii=False, indent=2) + "\n"
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 path.write_text(text, encoding="utf-8")
+        kernels = {a.summary.slug: a.summary.kernel for a in acts}
+        for s in index.acts:
+            s.kernel = kernels.get(s.slug, s.kernel)
+        ipath = export / "index.json"
+        itext = json.dumps(dump(index), ensure_ascii=False, indent=2) + "\n"
+        if ipath.read_text(encoding="utf-8") != itext:
+            ipath.write_text(itext, encoding="utf-8")
+    report_refs(em, unchecked)
     return em
+
+
+def report_refs(em: lean.Emitted, unchecked: dict[str, str]) -> None:
+    by = Counter(v["verdict"].split(":")[0] for k, v in em.refs.items() if k not in unchecked)
+    print(
+        f"certify: references kernel-checked on asOf: {sum(by.values())} "
+        f"({', '.join(f'{k} {n}' for k, n in sorted(by.items()))}); "
+        f"out of scope {len(em.scope)}; unchecked {len(unchecked)}"
+    )
+    for line in em.no_finding:
+        print(f"certify: judged defective, no finding (kept by the pipeline): {line}")
+
+
+class MemoryPeak:
+    """Peak memory in use on the machine while a build runs, above what was in use when it
+    started (Linux, ``/proc/meminfo``). It counts every process Lake starts, not just one."""
+
+    def __init__(self) -> None:
+        self.peak: int | None = None
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    @staticmethod
+    def _used() -> int | None:
+        try:
+            info = Path("/proc/meminfo").read_text(encoding="utf-8")
+        except OSError:
+            return None
+        kb: dict[str, int] = {}
+        for ln in info.splitlines():
+            k, _, v = ln.partition(":")
+            if v.split():
+                kb[k] = int(v.split()[0])
+        if "MemTotal" not in kb or "MemAvailable" not in kb:
+            return None
+        return (kb["MemTotal"] - kb["MemAvailable"]) * 1024
+
+    def __enter__(self) -> MemoryPeak:
+        base = self._used()
+        if base is None:
+            return self
+        start: int = base
+
+        def run() -> None:
+            top = 0
+            while not self._stop.wait(1.0):
+                now = self._used()
+                if now is not None:
+                    top = max(top, now - start)
+                    self.peak = top
+
+        self._thread = threading.Thread(target=run, daemon=True)
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join()
+
+
+_KINDS = (
+    ("verdict lists, local", re.compile(r"Corpus\.(?:\w+B\d+(?:s\d+)?R|RefsAbsent)")),
+    ("verdict lists, restated", re.compile(r"Corpus\.\w+Refs\d+")),
+    ("buckets", re.compile(r"Corpus\.\w+B\d+(?:s\d+)?")),
+    ("timelines", re.compile(r"Corpus\.\w+Tl\d+")),
+)
+
+
+def build_times(built: list[str]) -> list[str]:
+    """Total and slowest build time per kind of module, from Lake's ``Built … (t)`` lines."""
+    sums: dict[str, list[tuple[float, str]]] = {}
+    for ln in built:
+        x = re.search(r"Built (Corpus\.\S+).*\((\d+(?:\.\d+)?)(ms|s)\)", ln)
+        if not x:
+            continue
+        t = float(x.group(2)) / (1000 if x.group(3) == "ms" else 1)
+        kind = next((k for k, rx in _KINDS if rx.fullmatch(x.group(1))), "other")
+        sums.setdefault(kind, []).append((t, x.group(1)))
+    out = []
+    for kind, ts in sums.items():
+        ts.sort(reverse=True)
+        slow = ", ".join(f"{n} {t:.0f} s" for t, n in ts[:3])
+        out.append(f"{kind}: {len(ts)} built, {sum(t for t, _ in ts):.0f} s in all; slowest {slow}")
+    return out
+
+
+def is_ref_module(name: str) -> bool:
+    return any(rx.fullmatch(name) for _, rx in _KINDS[:2])
+
+
+def failed_modules(log: str) -> set[str]:
+    """Modules Lake reports as failed: ``✖ … Corpus.X``, ``error: …/Corpus/X.lean``, and
+    ``- Corpus.X`` in its closing list."""
+    out: set[str] = set()
+    for ln in log.splitlines():
+        if not re.search(r"✖|error|^\s*- ", ln):
+            continue
+        out |= {f"Corpus.{x}" for x in re.findall(r"Corpus[./](\w+)", ln)}
+    return out
+
+
+def drop_failed(em: lean.Emitted, failed: set[str]) -> dict[str, str]:
+    """References whose verdict list did not build: reference id -> why. A restated list
+    fails with any local module it restates."""
+    bad = {vm for vm, deps in em.ref_deps.items() if vm in failed or deps & failed}
+    return {
+        rid: f"module {p['module']} did not build"
+        for rid, p in em.refs.items()
+        if p["module"] in bad
+    }
+
+
+def annotate_refs(
+    a: Act, em: lean.Emitted, as_of: str, unchecked: dict[str, str], lean_version: str
+) -> None:
+    """Each reference's kernel verdict, or why it has none, and the act's totals."""
+    counts: Counter[str] = Counter()
+    modules: set[str] = set()
+    for r in a.references:
+        p = em.refs.get(r.id)
+        if r.id in em.scope:
+            r.kernel = RefKernel(scope="outside" if em.scope[r.id] == "outside" else "act")
+            counts["outOfScope"] += 1
+        elif p is None or r.id in unchecked:
+            r.kernel = RefKernel(unchecked=unchecked.get(r.id, "not emitted"))
+            counts["unchecked"] += 1
+        else:
+            r.kernel = RefKernel(theorem=p["theorem"], index=p["index"], verdict=p["verdict"])
+            counts["checked"] += 1
+            counts[p["verdict"].split(":")[0]] += 1
+            modules.add(p["module"])
+    a.summary.kernel = ActKernel(
+        asOf=as_of,
+        checked=counts["checked"],
+        ok=counts["ok"],
+        inactive=counts["inactive"],
+        defect=counts["defect"],
+        outOfScope=counts["outOfScope"],
+        unchecked=counts["unchecked"],
+        modules=sorted(modules),
+        lemma="Murtvi.ok_of_map",
+        leanVersion=lean_version,
+    )
 
 
 def _write_if_changed(path: Path, doc: dict[str, Any]) -> None:
@@ -156,9 +324,16 @@ def _write_if_changed(path: Path, doc: dict[str, Any]) -> None:
 
 
 def audit_axioms(
-    kernel: Path, em: lean.Emitted, lake: str, env: dict[str, str]
+    kernel: Path,
+    em: lean.Emitted,
+    lake: str,
+    env: dict[str, str],
+    unchecked: dict[str, str] | None = None,
 ) -> dict[str, list[str]]:
     timelines = [r["theorem"] for rows in em.timelines.values() for r in rows]
+    skip = unchecked or {}
+    lists = sorted({p["theorem"] for rid, p in em.refs.items() if rid not in skip})
+    timelines += lists
     theorems = [t for p in em.proofs.values() for t in p["theorems"].split()] + timelines
     if not theorems:
         return {}

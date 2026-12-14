@@ -15,4 +15,16 @@ describe("cross-act findings", () => {
     expect(targetHrefs([f!])[key]).toBe(`/akt/nk/${f!.tgt.slug}`);
     expect(Object.keys(targetsFor([f!]))).toContain(key);
   });
+
+  it("ЗДвП's citations of the Закон за пътищата resolve to ЗП's own provisions", () => {
+    const zdvp = getAct("zdvp")!;
+    const zp = getAct("zp")!;
+    expect(zp, "ЗП is in the corpus").toBeDefined();
+    const toZp = zdvp.references.filter((r) => r.tgt.act === "zp" && r.tgt.slug);
+    expect(toZp.length).toBeGreaterThan(100);
+    const units = new Set(zp.units.map((u) => u.slug));
+    // чл. 179, ал. 3 "по чл. 10, ал. 2 от Закона за пътищата" (the vignette fee)
+    expect(toZp.map((r) => r.tgt.slug)).toContain("chl-10/al-2");
+    expect(units.has("chl-10/al-2")).toBe(true);
+  });
 });

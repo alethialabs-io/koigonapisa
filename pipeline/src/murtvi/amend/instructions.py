@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from murtvi.legal.alphabet import index_letter, letter_index
 from murtvi.legal.paths import parse_heading, parse_zone
 from murtvi.model import Path, Segment, Zone
-from murtvi.parse.amending import AmendOp, _Ctx, classify_text
+from murtvi.parse.amending import AmendOp, _Ctx, classify_text, follow_new_unit
 from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance
 
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
@@ -96,6 +96,26 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     return depth
 
 
+_VERB_RE = re.compile(
+    r"\bсе\s+(?:отменя|отменят|изменя|изменят|създава|създават|добавя|добавят|заличава|"
+    r"заличават|заменя|заменят)\b"
+)
+
+
+def _next_item(line: str, stack: list[Instruction]) -> bool:
+    """ "1. Точки 11 – 14 се изменят така: „11. … 14. „Застраховки „Живот“ са … услуги.“ /
+    2. Точки 22 и 23 се отменят." (ДВ бр. 106/2008, § 18 of the ЗИД на ЗДДФЛ): the new text
+    closes one quote too few, and the next item of the same § is an instruction. It is the
+    item after the open one, and the new text's own points have run past that number."""
+    if len(stack) < 2 or stack[1].path[-1].t != "item" or line.startswith("„"):
+        return False
+    m = _ITEM_RE.match(line)
+    if m is None or m.group(2) or int(m.group(1)) != stack[1].path[-1].n + 1:
+        return False
+    nums = [int(x.group(1)) for p in stack[-1].payload if (x := re.match(r"„?(\d+)\.\s", p))]
+    return bool(nums) and nums[-1] + 1 != int(m.group(1)) and _VERB_RE.search(line) is not None
+
+
 def split_instructions(lines: list[str]) -> list[Instruction]:
     """Top-level § instructions of every act in a material, in document order.
 
@@ -130,6 +150,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
                 # "„55. „Застраховки „Живот“ са тези … лица.“ / Допълнителна разпоредба"
                 # (ДВ бр. 106/2008, § 15): the amending act's own heading, unquoted
                 or (parse_zone(line) is not None and not line.startswith("„"))
+                or _next_item(line, stack)
             ):
                 depth = 0  # the source dropped a closing quote
             else:
@@ -264,7 +285,9 @@ def ops_for_act(
     mine: list[Located] = []
     in_force: list[Located] = []
 
-    def visit(ins: Instruction, ctx: _Ctx, top: Instruction) -> None:
+    def visit(
+        ins: Instruction, ctx: _Ctx, top: Instruction, before: list[AmendOp] | None
+    ) -> list[AmendOp]:
         text = ins.text[:1].upper() + ins.text[1:]
         ops, sub = classify_text(
             text,
@@ -273,6 +296,7 @@ def ops_for_act(
             payload=ins.payload,
             in_supplementary=ins.zone is not None,
         )
+        follow_new_unit(ops, before)
         for o in ops:
             if o.kind == "set-in-force":
                 if o.act is None:
@@ -291,11 +315,14 @@ def ops_for_act(
             )
             if targets_us:
                 mine.append(Located(o, ins, top))
+        prev: list[AmendOp] | None = None
         for c in ins.children:
-            visit(c, sub, top)
+            prev = visit(c, sub, top, prev)
+        return ops
 
+    prev_top: list[AmendOp] | None = None
     for t in tops:
-        visit(t, _Ctx(), t)
+        prev_top = visit(t, _Ctx(), t, prev_top)
     return mine, in_force
 
 

@@ -6,6 +6,7 @@ import pytest
 
 from murtvi.legal.paths import format_path
 from murtvi.parse.amending import _Ctx, classify_act, classify_text, extract_in_force
+from murtvi.parse.structure import parse_structure
 
 from .conftest import acts_of
 
@@ -230,3 +231,24 @@ def test_points_of_a_list_inside_a_point() -> None:
         "В т. 30 думите „а“ се заменят с „б“.", _Ctx(path=parse_path("§ 1 от ДР"))
     )
     assert [format_path(t) for o in ops for t in o.targets] == ["§ 1, т. 30 от ДР"]
+
+
+def test_old_point_that_makes_room_for_a_new_one_is_in_its_paragraph():
+    """ДВ бр. 110/2026, § 12 of the ЗИД на ЗДДФЛ: "2. В ал. 4 се създава нова т. 8: „…“
+    3. Досегашната т. 8 става т. 9." The old т. 8 is the т. 8 of ал. 4."""
+    a = parse_structure([
+        "ЗАКОН", "за изменение и допълнение на Закона за пробата",
+        "§ 1. В чл. 49 се правят следните изменения и допълнения:",
+        "1. В ал. 3, т. 2 думите „22в“ се заменят с „22ж“.",
+        "2. В ал. 4 се създава нова т. 8:", "„8. декларация;“.",
+        "3. Досегашната т. 8 става т. 9.",
+    ])[0]  # fmt: skip
+    (rn,) = [o for o in classify_act(a) if o.kind == "renumber"]
+    assert labels(rn.targets) == ["чл. 49, ал. 4, т. 8"]
+    assert labels(rn.to) == ["чл. 49, ал. 4, т. 9"]
+
+
+def test_abbreviation_deleted():
+    """ "В чл. 23, т. 1 съкращението „ДЕЛК“ се заличава." (ДВ бр. 40/2012, § 20, ЗДДФЛ)"""
+    o = one("В чл. 23, т. 1 съкращението „ДЕЛК“ се заличава.")
+    assert (o.kind, o.old, labels(o.targets)) == ("delete-words", "ДЕЛК", ["чл. 23, т. 1"])

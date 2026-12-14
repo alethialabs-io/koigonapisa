@@ -283,6 +283,13 @@ _CITES_RE = re.compile(r"(?<![\w.])(?:чл\.|ал\.|т\.|§|б\.|букв|точ
 _HOMOGLYPHS = str.maketrans("ABCEHKMOPTXaceopxy-—ùѝ", "АВСЕНКМОРТХасеорху––йй")
 
 
+def _capitals(text: str) -> bool:
+    """A heading set in capitals, though the source may print a word or two of it in small
+    letters ("УДЪРЖАН В друга държава - членка на ЕВРОПЕЙСКАТА ОБЩНОСТ")."""
+    letters = [c for c in text if c.isalpha()]
+    return bool(letters) and sum(c.isupper() for c in letters) >= 0.6 * len(letters)
+
+
 def _fold(text: str) -> str:
     return text.translate(_HOMOGLYPHS)
 
@@ -534,17 +541,20 @@ class ActState:
             nodes = [n for n in nodes if any(n.path == t for t in op.targets)]
             for n in nodes:
                 h = n.heading or ""
-                if h.isupper() and not needle.isupper():
+                want = needle
+                if _capitals(h) and not needle.isupper():
                     # "след думата „лица“" in the heading "ВЕЩИ ЛИЦА" (ДВ бр. 21/2014, § 6):
-                    # a heading set in capitals matches the words in any case
-                    h = h.lower()
+                    # a heading set in capitals matches the words in any case; so does
+                    # "думата „Размер“" in "РАЗМЕР НА ОКОНЧАТЕЛНИЯ ДАНЪК ПО ГЛАВА шеста" (ДВ
+                    # бр. 113/2007, § 33, ЗДДФЛ), set in capitals but for a word or two
+                    h, want = h.lower(), needle.lower()
                 if op.kind == "insert-words" and h.startswith(needle.capitalize()):
                     # "след думата „прекратяване“" in "Прекратяване на изпълнението" (бр. 86/2017)
                     h = needle[:1] + h[1:]
-                i = h.find(needle)
+                i = h.find(want)
                 while i != -1:
                     hits.append((n, i))
-                    i = h.find(needle, i + len(needle))
+                    i = h.find(want, i + len(want))
             return hits
         for n in nodes:
             lo, hi = 0, len(n.text)
@@ -797,7 +807,10 @@ class ActState:
             for t in op.targets:
                 mine = [(n, i) for n, i in hits if is_prefix(t, n.path)]
                 if len(mine) > 1:
-                    first = op.kind == "replace-words"
+                    # "след думите „X“ съюзът „или“ се заличава": the one after X
+                    first = op.kind == "replace-words" or (
+                        op.kind == "delete-words" and op.near is not None
+                    )
                     step.warnings.append(
                         f"{len(mine)} occurrences of „{needle}“ in {path_slug(t)}; "
                         + ("the first changed" if first else "all changed")
@@ -805,7 +818,7 @@ class ActState:
                     if first:
                         past = [
                             (n, i) for n, i in mine
-                            if op.near and 0 <= n.text.find(op.near) <= i
+                            if op.near and 0 <= _fold(n.text).find(_fold(op.near)) <= i
                         ]  # fmt: skip
                         mine = (past or mine)[:1]
                 chosen += [h for h in mine if h not in chosen]
@@ -819,7 +832,7 @@ class ActState:
             text = (n.heading or "") if op.heading else n.text
             # words put into a heading set in capitals are set in capitals too
             eop = (replace(op, new=op.new.upper())
-                   if op.heading and op.new and text.isupper() else op)  # fmt: skip
+                   if op.heading and op.new and _capitals(text) else op)  # fmt: skip
             for i in sorted(idxs, reverse=True):
                 before = len(text)
                 if _comma_to_conj(text, i, needle, eop):
@@ -832,7 +845,7 @@ class ActState:
                 if op.kind == "replace-words" and op.new and not op.heading:
                     put.append((slug, i, op.new))
             after = _tidy(text)
-            if op.kind == "replace-words" and op.new and op.new not in after:
+            if op.kind == "replace-words" and eop.new and eop.new not in after:
                 raise StepError("after-check failed: new words absent")
             if op.heading:
                 n.heading = after
@@ -883,6 +896,10 @@ class ActState:
                 # отговорност“ или …" (ДВ бр. 43/2002, § 71): the quoted name stays whole
             own = re.search(r"[.;:,]\s*$", text[j:])
             return text[:j] + (op.new or (own.group(0).strip() if own else ""))
+        if op.kind == "delete-words" and text[i - 1 : i] == "/" and text[j : j + 1] == "/":
+            # "съкращението „ДЕЛК“ се заличава" in "ТЕЛК/ДЕЛК/НЕЛК" (ДВ бр. 40/2012, § 20,
+            # ЗДДФЛ): one of the slashes goes with it
+            return text[: i - 1] + text[j:]
         if op.kind == "delete-words":
             start = i
             if re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата)|след\s+(?:думите|думата)\s+"
@@ -1470,7 +1487,10 @@ class ActState:
         art = self.live(dst[:-1])
         if art is None:
             raise StepError(f"{path_slug(dst[:-1])} does not exist")
-        kids = [n for n in self.subtree(art.path) if n is not art]
+        # "Член 56 се изменя така: „Чл. 56. Декларацията …“" (ДВ бр. 94/2012) repealed its
+        # алинеи; "Досегашният текст става ал. 1" (бр. 97/2017, § 45) moves the live text
+        # only, and the new ал. 1 takes the slot of the repealed one
+        kids = [n for n in self.subtree(art.path) if n is not art and n.status == "live"]
         # "1. Създава се ал. 1: … 2. Досегашният текст става ал. 2." (ДВ бр. 86/2017,
         # чл. 434 ГПК): a paragraph the same § just created stays where it is
         fresh = {

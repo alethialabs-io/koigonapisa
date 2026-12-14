@@ -1287,3 +1287,12 @@ def test_a_paragraph_dated_before_its_new_article_comes_with_it() -> None:
     assert len(got) == 1 and got[0].in_force is not None
     assert got[0].in_force[0] == "2021-07-01"
     assert "(4) Четвърта." in got[0].op.payload
+
+
+def test_heading_in_capitals_with_a_word_in_small_letters() -> None:
+    """ДВ бр. 113/2007, § 33 (ЗДДФЛ): "В наименованието на глава девета думата „Размер“ се
+    заменя с „Данъчни ставки“" in "РАЗМЕР НА ОКОНЧАТЕЛНИЯ ДАНЪК ПО ГЛАВА шеста": the words
+    match in any case and go in as capitals."""
+    st = _state("Глава първа", "РАЗМЕР НА ОКОНЧАТЕЛНИЯ ДАНЪК ПО ГЛАВА шеста", "Чл. 1. Текст.")
+    _apply(st, "В наименованието на глава първа думата „Размер“ се заменя с „Данъчни ставки“.")
+    assert st.nodes["glava-1"].heading == "ДАНЪЧНИ СТАВКИ НА ОКОНЧАТЕЛНИЯ ДАНЪК ПО ГЛАВА шеста"

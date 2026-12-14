@@ -377342,6 +377342,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r115",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r115 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r115 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 221 от НК -/\ndef r_zop_chl_54_al_1_t_1__r115 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 221 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r115 : check corpus r_zop_chl_54_al_1_t_1__r115 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000113152, g7000113152)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 21) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r115_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r115 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000113152, g7000113152)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 21) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 221 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377412,6 +377425,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r116",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r116 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r116 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 222 от НК -/\ndef r_zop_chl_54_al_1_t_1__r116 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 222 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r116 : check corpus r_zop_chl_54_al_1_t_1__r116 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000113664, g7000113664)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 24) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r116_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r116 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000113664, g7000113664)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 24) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 222 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377482,6 +377508,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r135",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r135 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r135 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 241 от НК -/\ndef r_zop_chl_54_al_1_t_1__r135 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 241 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r135 : check corpus r_zop_chl_54_al_1_t_1__r135 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000123392, g7000123392)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r135_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r135 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000123392, g7000123392)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК, която е отменена с ДВ, бр. 50 от 1995 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 241 of НК, which has been repealed by State Gazette No. 50/1995 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377552,6 +377591,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r141",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r141 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r141 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 247 от НК -/\ndef r_zop_chl_54_al_1_t_1__r141 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 247 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r141 : check corpus r_zop_chl_54_al_1_t_1__r141 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000126464, g7000126464)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r141_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r141 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000126464, g7000126464)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК, която е отменена с ДВ, бр. 26 от 2010 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 247 of НК, which has been repealed by State Gazette No. 26/2010 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377622,6 +377674,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r148",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r148 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r148 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 254 от НК -/\ndef r_zop_chl_54_al_1_t_1__r148 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 254 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r148 : check corpus r_zop_chl_54_al_1_t_1__r148 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000130048, g7000130048)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r148_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r148 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000130048, g7000130048)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 254 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377692,6 +377757,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r151",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r151 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r151 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 257 от НК -/\ndef r_zop_chl_54_al_1_t_1__r151 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 257 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r151 : check corpus r_zop_chl_54_al_1_t_1__r151 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000131584, g7000131584)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r151_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r151 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000131584, g7000131584)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 257 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377762,6 +377840,19 @@
           "fact": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_54_al_1_t_1__r157",
+        "statement": "check corpus r_zop_chl_54_al_1_t_1__r157 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_54_al_1_t_1__r157 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 54, ал. 1, т. 1 от ЗОП → чл. 303 от НК -/\ndef r_zop_chl_54_al_1_t_1__r157 : Reference :=\n  ⟨⟨19, [.art 54 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_54_al_1_t_1__r157 : check corpus r_zop_chl_54_al_1_t_1__r157 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_54_al_1_t_1__r157_blame : firstBreak corpus r_zop_chl_54_al_1_t_1__r157 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 54, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 54(1), item 1 of ЗОП cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 172, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321, 321а и чл. 352 – 353е от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377832,6 +377923,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r111",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r111 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r111 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 221 от НК -/\ndef r_zop_chl_157_al_1_t_1__r111 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 221 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r111 : check corpus r_zop_chl_157_al_1_t_1__r111 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000113152, g7000113152)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 21) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r111_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r111 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000113152, g7000113152)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 21) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 221 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 221 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377902,6 +378006,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r112",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r112 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r112 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 222 от НК -/\ndef r_zop_chl_157_al_1_t_1__r112 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 222 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r112 : check corpus r_zop_chl_157_al_1_t_1__r112 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000113664, g7000113664)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 24) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r112_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r112 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000113664, g7000113664)) (mem_join in_bk_Nk_13 (List.mem_of_getElem? (i := 24) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 222 от НК, която е отменена с ДВ, бр. 1 от 1991 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 222 of НК, which has been repealed by State Gazette No. 1/1991 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -377972,6 +378089,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r131",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r131 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r131 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 241 от НК -/\ndef r_zop_chl_157_al_1_t_1__r131 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 241 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r131 : check corpus r_zop_chl_157_al_1_t_1__r131 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000123392, g7000123392)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r131_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r131 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000123392, g7000123392)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 241 от НК, която е отменена с ДВ, бр. 50 от 1995 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 241 of НК, which has been repealed by State Gazette No. 50/1995 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -378042,6 +378172,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r137",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r137 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r137 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 247 от НК -/\ndef r_zop_chl_157_al_1_t_1__r137 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 247 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r137 : check corpus r_zop_chl_157_al_1_t_1__r137 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000126464, g7000126464)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r137_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r137 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000126464, g7000126464)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 247 от НК, която е отменена с ДВ, бр. 26 от 2010 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 247 of НК, which has been repealed by State Gazette No. 26/2010 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -378112,6 +378255,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r144",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r144 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r144 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 254 от НК -/\ndef r_zop_chl_157_al_1_t_1__r144 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 254 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r144 : check corpus r_zop_chl_157_al_1_t_1__r144 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000130048, g7000130048)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r144_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r144 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000130048, g7000130048)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 254 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 254 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -378182,6 +378338,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r147",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r147 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r147 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 257 от НК -/\ndef r_zop_chl_157_al_1_t_1__r147 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 257 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r147 : check corpus r_zop_chl_157_al_1_t_1__r147 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000131584, g7000131584)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r147_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r147 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000131584, g7000131584)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 257 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 257 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -378252,6 +378421,19 @@
           "fact": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zop",
+        "theorem": "Corpus.Zop.f_zop_chl_157_al_1_t_1__r153",
+        "statement": "check corpus r_zop_chl_157_al_1_t_1__r153 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zop_chl_157_al_1_t_1__r153 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 157, ал. 1, т. 1 от ЗОП → чл. 303 от НК -/\ndef r_zop_chl_157_al_1_t_1__r153 : Reference :=\n  ⟨⟨19, [.art 157 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zop_chl_157_al_1_t_1__r153 : check corpus r_zop_chl_157_al_1_t_1__r153 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zop_chl_157_al_1_t_1__r153_blame : firstBreak corpus r_zop_chl_157_al_1_t_1__r153 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 157, ал. 1, т. 1 от ЗОП препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 157(1), item 1 of ЗОП cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114т, чл. 159а – 159г, чл. 192а, чл. 194 – 217, чл. 219 – 252, чл. 253 – 260, чл. 301 – 307, чл. 321 и 321а от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -378348,7 +378530,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378465,7 +378647,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378564,7 +378746,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -378645,7 +378827,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

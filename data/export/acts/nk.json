@@ -186126,6 +186126,19 @@
           "fact": "чл. 58а, ал. 5 от НК препраща към чл. 37, ал. 1, т. 5 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_58a_al_5__r9",
+        "statement": "check corpus r_nk_chl_58a_al_5__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_58a_al_5__r9 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 58а, ал. 5 от НК → чл. 37, ал. 1, т. 5 от НК -/\ndef r_nk_chl_58a_al_5__r9 : Reference :=\n  ⟨⟨7, [.art 58 1 0, .para 5 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 5 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 153⟩\ntheorem f_nk_chl_58a_al_5__r9 : check corpus r_nk_chl_58a_al_5__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_58a_al_5__r9_blame : firstBreak corpus r_nk_chl_58a_al_5__r9 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 58а, ал. 5 от НК препраща към чл. 37, ал. 1, т. 5 от НК, която е отменена с ДВ, бр. 92 от 2002 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 37, ал. 1, т. 2 – 11“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 58а(5) of НК cites Art. 37(1), item 5 of НК, which has been repealed by State Gazette No. 92/2002 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 37, ал. 1, т. 2 – 11“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186202,6 +186215,19 @@
           "fact": "чл. 58а, ал. 5 от НК препраща към чл. 37, ал. 1, т. 8 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_58a_al_5__r12",
+        "statement": "check corpus r_nk_chl_58a_al_5__r12 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_58a_al_5__r12 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 58а, ал. 5 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_58a_al_5__r12 : Reference :=\n  ⟨⟨7, [.art 58 1 0, .para 5 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_58a_al_5__r12 : check corpus r_nk_chl_58a_al_5__r12 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_58a_al_5__r12_blame : firstBreak corpus r_nk_chl_58a_al_5__r12 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 58а, ал. 5 от НК препраща към чл. 37, ал. 1, т. 8 от НК, която е отменена с ДВ, бр. 92 от 2002 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 37, ал. 1, т. 2 – 11“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 58а(5) of НК cites Art. 37(1), item 8 of НК, which has been repealed by State Gazette No. 92/2002 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 37, ал. 1, т. 2 – 11“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186272,6 +186298,19 @@
           "fact": "чл. 78а, ал. 7 от НК препраща към чл. 78а, ал. 2 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_78a_al_7__r2",
+        "statement": "check corpus r_nk_chl_78a_al_7__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_78a_al_7__r2 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 78а, ал. 7 от НК → чл. 78а, ал. 2 от НК -/\ndef r_nk_chl_78a_al_7__r2 : Reference :=\n  ⟨⟨7, [.art 78 1 0, .para 7 0 0]⟩, ⟨7, [.art 78 1 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 398⟩\ntheorem f_nk_chl_78a_al_7__r2 : check corpus r_nk_chl_78a_al_7__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_78a_al_7__r2_blame : firstBreak corpus r_nk_chl_78a_al_7__r2 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 78а, ал. 7 от НК препраща към чл. 78а, ал. 2 от НК, която е отменена с ДВ, бр. 21 от 2000 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („Алинеи 1 – 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 78а(7) of НК cites Art. 78а(2) of НК, which has been repealed by State Gazette No. 21/2000 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („Алинеи 1 – 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186342,6 +186381,19 @@
           "fact": "чл. 78а, ал. 7 от НК препраща към чл. 78а, ал. 3 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_78a_al_7__r3",
+        "statement": "check corpus r_nk_chl_78a_al_7__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_78a_al_7__r3 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 78а, ал. 7 от НК → чл. 78а, ал. 3 от НК -/\ndef r_nk_chl_78a_al_7__r3 : Reference :=\n  ⟨⟨7, [.art 78 1 0, .para 7 0 0]⟩, ⟨7, [.art 78 1 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 399⟩\ntheorem f_nk_chl_78a_al_7__r3 : check corpus r_nk_chl_78a_al_7__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_78a_al_7__r3_blame : firstBreak corpus r_nk_chl_78a_al_7__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 78а, ал. 7 от НК препраща към чл. 78а, ал. 3 от НК, която е отменена с ДВ, бр. 21 от 2000 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („Алинеи 1 – 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 78а(7) of НК cites Art. 78а(3) of НК, which has been repealed by State Gazette No. 21/2000 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („Алинеи 1 – 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186418,6 +186470,19 @@
           "fact": "чл. 114, ал. 1 от НК препраща към чл. 37, ал. 1, т. 8 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_114_al_1__r3",
+        "statement": "check corpus r_nk_chl_114_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_114_al_1__r3 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 114, ал. 1 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_114_al_1__r3 : Reference :=\n  ⟨⟨7, [.art 114 0 0, .para 1 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_114_al_1__r3 : check corpus r_nk_chl_114_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_114_al_1__r3_blame : firstBreak corpus r_nk_chl_114_al_1__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 114, ал. 1 от НК препраща към чл. 37, ал. 1, т. 8 от НК, която е отменена с ДВ, бр. 92 от 2002 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 37, ал. 1, т. 6 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 114(1) of НК cites Art. 37(1), item 8 of НК, which has been repealed by State Gazette No. 92/2002 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 37, ал. 1, т. 6 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186494,6 +186559,19 @@
           "fact": "чл. 114у, ал. 1 от НК препраща към чл. 37, ал. 1, т. 8 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_114u_al_1__r3",
+        "statement": "check corpus r_nk_chl_114u_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_114u_al_1__r3 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 114у, ал. 1 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_114u_al_1__r3 : Reference :=\n  ⟨⟨7, [.art 114 20 0, .para 1 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_114u_al_1__r3 : check corpus r_nk_chl_114u_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_114u_al_1__r3_blame : firstBreak corpus r_nk_chl_114u_al_1__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 114у, ал. 1 от НК препраща към чл. 37, ал. 1, т. 8 от НК, която е отменена с ДВ, бр. 92 от 2002 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 37, ал. 1, т. 6 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 114у(1) of НК cites Art. 37(1), item 8 of НК, which has been repealed by State Gazette No. 92/2002 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 37, ал. 1, т. 6 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186564,6 +186642,19 @@
           "fact": "чл. 142, ал. 6 от НК препраща към чл. 142, ал. 4 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_142_al_6__r4",
+        "statement": "check corpus r_nk_chl_142_al_6__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_142_al_6__r4 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 142, ал. 6 от НК → чл. 142, ал. 4 от НК -/\ndef r_nk_chl_142_al_6__r4 : Reference :=\n  ⟨⟨7, [.art 142 0 0, .para 6 0 0]⟩, ⟨7, [.art 142 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 883⟩\ntheorem f_nk_chl_142_al_6__r4 : check corpus r_nk_chl_142_al_6__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000072704, g7000072704)) (mem_join in_bk_Nk_8 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_142_al_6__r4_blame : firstBreak corpus r_nk_chl_142_al_6__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000072704, g7000072704)) (mem_join in_bk_Nk_8 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 142, ал. 6 от НК препраща към чл. 142, ал. 4 от НК, която е отменена с ДВ, бр. 26 от 2010 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 5“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 142(6) of НК cites Art. 142(4) of НК, which has been repealed by State Gazette No. 26/2010 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 5“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -186646,6 +186737,19 @@
           "fact": "чл. 341б, ал. 4, б. „в“ от НК препраща към чл. 37, ал. 1, т. 8 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Nk",
+        "theorem": "Corpus.Nk.f_nk_chl_341b_al_4_b_v__r6",
+        "statement": "check corpus r_nk_chl_341b_al_4_b_v__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_341b_al_4_b_v__r6 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 341б, ал. 4, б. „в“ от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_341b_al_4_b_v__r6 : Reference :=\n  ⟨⟨7, [.art 341 2 0, .para 4 0 0, .letter 3]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_341b_al_4_b_v__r6 : check corpus r_nk_chl_341b_al_4_b_v__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_341b_al_4_b_v__r6_blame : firstBreak corpus r_nk_chl_341b_al_4_b_v__r6 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 341б, ал. 4, б. „в“ от НК препраща към чл. 37, ал. 1, т. 8 от НК, която е отменена с ДВ, бр. 92 от 2002 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 37, ал. 1, точки 6 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 341б(4), letter „в“ of НК cites Art. 37(1), item 8 of НК, which has been repealed by State Gazette No. 92/2002 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 37, ал. 1, точки 6 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."

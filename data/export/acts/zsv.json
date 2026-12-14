@@ -418380,6 +418380,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_52__r8",
+        "statement": "check corpus r_zsv_chl_52__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_52__r8 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 52 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_52__r8 : Reference :=\n  ⟨⟨20, [.art 52 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_chl_52__r8 : check corpus r_zsv_chl_52__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_52__r8_blame : firstBreak corpus r_zsv_chl_52__r8 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 52 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 52 of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -418465,6 +418478,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_52__r11",
+        "statement": "check corpus r_zsv_chl_52__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_52__r11 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 52 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_52__r11 : Reference :=\n  ⟨⟨20, [.art 52 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_chl_52__r11 : check corpus r_zsv_chl_52__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_52__r11_blame : firstBreak corpus r_zsv_chl_52__r11 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 52 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 52 of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -418562,6 +418588,19 @@
           "fact": "чл. 183, ал. 2, т. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_183_al_4__r9",
+        "statement": "check corpus r_zsv_chl_183_al_4__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_183_al_4__r9 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 183, ал. 4 от ЗСВ → чл. 183, ал. 2, т. 3 от ЗСВ -/\ndef r_zsv_chl_183_al_4__r9 : Reference :=\n  ⟨⟨20, [.art 183 0 0, .para 4 0 0]⟩, ⟨20, [.art 183 0 0, .para 2 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, some 3195⟩\ntheorem f_zsv_chl_183_al_4__r9 : check corpus r_zsv_chl_183_al_4__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000093696, g20000093696)) (mem_join in_bk_Zsv_11 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_183_al_4__r9_blame : firstBreak corpus r_zsv_chl_183_al_4__r9 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000093696, g20000093696)) (mem_join in_bk_Zsv_11 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 183, ал. 4 от ЗСВ препраща към чл. 183, ал. 2, т. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 2, т. 1 – 8“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 183(4) of ЗСВ cites Art. 183(2), item 3 of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 2, т. 1 – 8“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -418659,6 +418698,19 @@
           "fact": "чл. 183, ал. 2, т. 7 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_183_al_4__r13",
+        "statement": "check corpus r_zsv_chl_183_al_4__r13 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_183_al_4__r13 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 183, ал. 4 от ЗСВ → чл. 183, ал. 2, т. 7 от ЗСВ -/\ndef r_zsv_chl_183_al_4__r13 : Reference :=\n  ⟨⟨20, [.art 183 0 0, .para 4 0 0]⟩, ⟨20, [.art 183 0 0, .para 2 0 0, .item 7 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, some 3194⟩\ntheorem f_zsv_chl_183_al_4__r13 : check corpus r_zsv_chl_183_al_4__r13 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000093696, g20000093696)) (mem_join in_bk_Zsv_11 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_183_al_4__r13_blame : firstBreak corpus r_zsv_chl_183_al_4__r13 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000093696, g20000093696)) (mem_join in_bk_Zsv_11 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 183, ал. 4 от ЗСВ препраща към чл. 183, ал. 2, т. 7 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 2, т. 1 – 8“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 183(4) of ЗСВ cites Art. 183(2), item 7 of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 2, т. 1 – 8“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -418742,7 +418794,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -418830,6 +418882,19 @@
           "fact": "чл. 321 от ЗСВ: repealed, ДВ, бр. 62 от 2016 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_314_al_5__r19",
+        "statement": "check corpus r_zsv_chl_314_al_5__r19 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_314_al_5__r19 = some (ymd 2020 2 11)",
+        "source": "/-- чл. 314, ал. 5 от ЗСВ → чл. 321 от ЗСВ -/\ndef r_zsv_chl_314_al_5__r19 : Reference :=\n  ⟨⟨20, [.art 314 0 0, .para 5 0 0]⟩, ⟨20, [.art 321 0 0]⟩, .explicit, ⟨(ymd 2020 2 11), none⟩, some 1377⟩\ntheorem f_zsv_chl_314_al_5__r19 : check corpus r_zsv_chl_314_al_5__r19 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000164352, g20000164352)) (mem_join in_bk_Zsv_20 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_314_al_5__r19_blame : firstBreak corpus r_zsv_chl_314_al_5__r19 = some (ymd 2020 2 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000164352, g20000164352)) (mem_join in_bk_Zsv_20 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 314, ал. 5 от ЗСВ препраща към чл. 321 от ЗСВ, която е отменена с ДВ, бр. 62 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 316 – 322“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 314(5) of ЗСВ cites Art. 321 of ЗСВ, which has been repealed by State Gazette No. 62/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на чл. 316 – 322“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -418921,6 +418986,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_355_al_7__r8",
+        "statement": "check corpus r_zsv_chl_355_al_7__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_355_al_7__r8 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 355, ал. 7 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_355_al_7__r8 : Reference :=\n  ⟨⟨20, [.art 355 0 0, .para 7 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_chl_355_al_7__r8 : check corpus r_zsv_chl_355_al_7__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_355_al_7__r8_blame : firstBreak corpus r_zsv_chl_355_al_7__r8 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 355, ал. 7 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 355(7) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419012,6 +419090,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_355_al_7__r11",
+        "statement": "check corpus r_zsv_chl_355_al_7__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_355_al_7__r11 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 355, ал. 7 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_355_al_7__r11 : Reference :=\n  ⟨⟨20, [.art 355 0 0, .para 7 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_chl_355_al_7__r11 : check corpus r_zsv_chl_355_al_7__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_355_al_7__r11_blame : firstBreak corpus r_zsv_chl_355_al_7__r11 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 355, ал. 7 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 355(7) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419103,6 +419194,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_356_al_7__r8",
+        "statement": "check corpus r_zsv_chl_356_al_7__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_356_al_7__r8 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 356, ал. 7 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_356_al_7__r8 : Reference :=\n  ⟨⟨20, [.art 356 0 0, .para 7 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_chl_356_al_7__r8 : check corpus r_zsv_chl_356_al_7__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_356_al_7__r8_blame : firstBreak corpus r_zsv_chl_356_al_7__r8 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 356, ал. 7 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 356(7) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419194,6 +419298,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_356_al_7__r11",
+        "statement": "check corpus r_zsv_chl_356_al_7__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_356_al_7__r11 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 356, ал. 7 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_356_al_7__r11 : Reference :=\n  ⟨⟨20, [.art 356 0 0, .para 7 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_chl_356_al_7__r11 : check corpus r_zsv_chl_356_al_7__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_356_al_7__r11_blame : firstBreak corpus r_zsv_chl_356_al_7__r11 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 356, ал. 7 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 356(7) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419291,6 +419408,19 @@
           "fact": "чл. 372, ал. 1, т. 2 от ЗСВ: repealed, ДВ, бр. 62 от 2016 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_372_al_2__r3",
+        "statement": "check corpus r_zsv_chl_372_al_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_372_al_2__r3 = some (ymd 2016 8 9)",
+        "source": "/-- чл. 372, ал. 2 от ЗСВ → чл. 372, ал. 1, т. 2 от ЗСВ -/\ndef r_zsv_chl_372_al_2__r3 : Reference :=\n  ⟨⟨20, [.art 372 0 0, .para 2 0 0]⟩, ⟨20, [.art 372 0 0, .para 1 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1566⟩\ntheorem f_zsv_chl_372_al_2__r3 : check corpus r_zsv_chl_372_al_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000190464, g20000190464)) (mem_join in_bk_Zsv_23 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_372_al_2__r3_blame : firstBreak corpus r_zsv_chl_372_al_2__r3 = some (ymd 2016 8 9) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000190464, g20000190464)) (mem_join in_bk_Zsv_23 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 372, ал. 2 от ЗСВ препраща към чл. 372, ал. 1, т. 2 от ЗСВ, която е отменена с ДВ, бр. 62 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 4“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 372(2) of ЗСВ cites Art. 372(1), item 2 of ЗСВ, which has been repealed by State Gazette No. 62/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 4“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419382,6 +419512,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_375_al_3__r8",
+        "statement": "check corpus r_zsv_chl_375_al_3__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_375_al_3__r8 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 375, ал. 3 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_375_al_3__r8 : Reference :=\n  ⟨⟨20, [.art 375 0 0, .para 3 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2012 7 7), none⟩, some 1943⟩\ntheorem f_zsv_chl_375_al_3__r8 : check corpus r_zsv_chl_375_al_3__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_375_al_3__r8_blame : firstBreak corpus r_zsv_chl_375_al_3__r8 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 375, ал. 3 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 375(3) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419473,6 +419616,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_375_al_3__r11",
+        "statement": "check corpus r_zsv_chl_375_al_3__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_375_al_3__r11 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 375, ал. 3 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_375_al_3__r11 : Reference :=\n  ⟨⟨20, [.art 375 0 0, .para 3 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2012 7 7), none⟩, some 1942⟩\ntheorem f_zsv_chl_375_al_3__r11 : check corpus r_zsv_chl_375_al_3__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_375_al_3__r11_blame : firstBreak corpus r_zsv_chl_375_al_3__r11 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 375, ал. 3 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 375(3) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -419569,7 +419725,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419674,7 +419830,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419773,7 +419929,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419878,7 +420034,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -419983,7 +420139,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420088,7 +420244,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420187,7 +420343,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420300,7 +420456,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420395,6 +420551,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_pzr_par_11_al_1__r8",
+        "statement": "check corpus r_zsv_pzr_par_11_al_1__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_11_al_1__r8 = some (ymd 2022 7 27)",
+        "source": "/-- § 11, ал. 1 от ПЗР на ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_11_al_1__r8 : Reference :=\n  ⟨⟨20, [.sec .pzr 11 0 0, .para 1 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_pzr_par_11_al_1__r8 : check corpus r_zsv_pzr_par_11_al_1__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_11_al_1__r8_blame : firstBreak corpus r_zsv_pzr_par_11_al_1__r8 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 11, ал. 1 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(1) of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420487,6 +420656,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_pzr_par_11_al_1__r11",
+        "statement": "check corpus r_zsv_pzr_par_11_al_1__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_11_al_1__r11 = some (ymd 2022 7 27)",
+        "source": "/-- § 11, ал. 1 от ПЗР на ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_pzr_par_11_al_1__r11 : Reference :=\n  ⟨⟨20, [.sec .pzr 11 0 0, .para 1 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_pzr_par_11_al_1__r11 : check corpus r_zsv_pzr_par_11_al_1__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_11_al_1__r11_blame : firstBreak corpus r_zsv_pzr_par_11_al_1__r11 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 11, ал. 1 от ПЗР на ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(1) of the Transitional and Final Provisions of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420579,6 +420761,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_pzr_par_11_al_2__r8",
+        "statement": "check corpus r_zsv_pzr_par_11_al_2__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_11_al_2__r8 = some (ymd 2022 7 27)",
+        "source": "/-- § 11, ал. 2 от ПЗР на ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_pzr_par_11_al_2__r8 : Reference :=\n  ⟨⟨20, [.sec .pzr 11 0 0, .para 2 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_pzr_par_11_al_2__r8 : check corpus r_zsv_pzr_par_11_al_2__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_11_al_2__r8_blame : firstBreak corpus r_zsv_pzr_par_11_al_2__r8 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 11, ал. 2 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(2) of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420671,6 +420866,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_pzr_par_11_al_2__r11",
+        "statement": "check corpus r_zsv_pzr_par_11_al_2__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_pzr_par_11_al_2__r11 = some (ymd 2022 7 27)",
+        "source": "/-- § 11, ал. 2 от ПЗР на ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_pzr_par_11_al_2__r11 : Reference :=\n  ⟨⟨20, [.sec .pzr 11 0 0, .para 2 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_pzr_par_11_al_2__r11 : check corpus r_zsv_pzr_par_11_al_2__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_pzr_par_11_al_2__r11_blame : firstBreak corpus r_zsv_pzr_par_11_al_2__r11 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 11, ал. 2 от ПЗР на ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(2) of the Transitional and Final Provisions of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420779,7 +420987,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420890,7 +421098,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -420984,6 +421192,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_164_al_8__r3",
+        "statement": "check corpus r_zsv_chl_164_al_8__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_164_al_8__r3 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 164, ал. 8 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_164_al_8__r3 : Reference :=\n  ⟨⟨20, [.art 164 0 0, .para 8 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_chl_164_al_8__r3 : check corpus r_zsv_chl_164_al_8__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_164_al_8__r3_blame : firstBreak corpus r_zsv_chl_164_al_8__r3 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 164, ал. 8 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(8) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421075,6 +421296,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_164_al_8__r6",
+        "statement": "check corpus r_zsv_chl_164_al_8__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_164_al_8__r6 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 164, ал. 8 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_164_al_8__r6 : Reference :=\n  ⟨⟨20, [.art 164 0 0, .para 8 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_chl_164_al_8__r6 : check corpus r_zsv_chl_164_al_8__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_164_al_8__r6_blame : firstBreak corpus r_zsv_chl_164_al_8__r6 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 164, ал. 8 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(8) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421166,6 +421400,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_164_al_9__r10",
+        "statement": "check corpus r_zsv_chl_164_al_9__r10 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_164_al_9__r10 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 164, ал. 9 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_164_al_9__r10 : Reference :=\n  ⟨⟨20, [.art 164 0 0, .para 9 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2016 8 9), none⟩, some 1943⟩\ntheorem f_zsv_chl_164_al_9__r10 : check corpus r_zsv_chl_164_al_9__r10 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_164_al_9__r10_blame : firstBreak corpus r_zsv_chl_164_al_9__r10 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 164, ал. 9 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(9) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421257,6 +421504,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_164_al_9__r13",
+        "statement": "check corpus r_zsv_chl_164_al_9__r13 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_164_al_9__r13 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 164, ал. 9 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_164_al_9__r13 : Reference :=\n  ⟨⟨20, [.art 164 0 0, .para 9 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2016 8 9), none⟩, some 1942⟩\ntheorem f_zsv_chl_164_al_9__r13 : check corpus r_zsv_chl_164_al_9__r13 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_164_al_9__r13_blame : firstBreak corpus r_zsv_chl_164_al_9__r13 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 164, ал. 9 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(9) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421348,6 +421608,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_164_al_10__r3",
+        "statement": "check corpus r_zsv_chl_164_al_10__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_164_al_10__r3 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 164, ал. 10 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_164_al_10__r3 : Reference :=\n  ⟨⟨20, [.art 164 0 0, .para 10 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_chl_164_al_10__r3 : check corpus r_zsv_chl_164_al_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_164_al_10__r3_blame : firstBreak corpus r_zsv_chl_164_al_10__r3 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 164, ал. 10 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(10) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421439,6 +421712,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_164_al_10__r6",
+        "statement": "check corpus r_zsv_chl_164_al_10__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_164_al_10__r6 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 164, ал. 10 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_164_al_10__r6 : Reference :=\n  ⟨⟨20, [.art 164 0 0, .para 10 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_chl_164_al_10__r6 : check corpus r_zsv_chl_164_al_10__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_164_al_10__r6_blame : firstBreak corpus r_zsv_chl_164_al_10__r6 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 164, ал. 10 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(10) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421530,6 +421816,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_357_al_10__r3",
+        "statement": "check corpus r_zsv_chl_357_al_10__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_357_al_10__r3 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 357, ал. 10 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_357_al_10__r3 : Reference :=\n  ⟨⟨20, [.art 357 0 0, .para 10 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1943⟩\ntheorem f_zsv_chl_357_al_10__r3 : check corpus r_zsv_chl_357_al_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_357_al_10__r3_blame : firstBreak corpus r_zsv_chl_357_al_10__r3 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 357, ал. 10 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 357(10) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421621,6 +421920,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_357_al_10__r6",
+        "statement": "check corpus r_zsv_chl_357_al_10__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_357_al_10__r6 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 357, ал. 10 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_357_al_10__r6 : Reference :=\n  ⟨⟨20, [.art 357 0 0, .para 10 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2011 1 4), none⟩, some 1942⟩\ntheorem f_zsv_chl_357_al_10__r6 : check corpus r_zsv_chl_357_al_10__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_357_al_10__r6_blame : firstBreak corpus r_zsv_chl_357_al_10__r6 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 357, ал. 10 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 357(10) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421712,6 +422024,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_258a_al_6__r3",
+        "statement": "check corpus r_zsv_chl_258a_al_6__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_258a_al_6__r3 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 258а, ал. 6 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_258a_al_6__r3 : Reference :=\n  ⟨⟨20, [.art 258 1 0, .para 6 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2012 1 1), none⟩, some 1943⟩\ntheorem f_zsv_chl_258a_al_6__r3 : check corpus r_zsv_chl_258a_al_6__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_258a_al_6__r3_blame : firstBreak corpus r_zsv_chl_258a_al_6__r3 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 258а, ал. 6 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 258а(6) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421803,6 +422128,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_258a_al_6__r6",
+        "statement": "check corpus r_zsv_chl_258a_al_6__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_258a_al_6__r6 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 258а, ал. 6 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_258a_al_6__r6 : Reference :=\n  ⟨⟨20, [.art 258 1 0, .para 6 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2012 1 1), none⟩, some 1942⟩\ntheorem f_zsv_chl_258a_al_6__r6 : check corpus r_zsv_chl_258a_al_6__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_258a_al_6__r6_blame : firstBreak corpus r_zsv_chl_258a_al_6__r6 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 258а, ал. 6 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 258а(6) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421894,6 +422232,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_28_al_1__r20",
+        "statement": "check corpus r_zsv_chl_28_al_1__r20 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_28_al_1__r20 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 28, ал. 1 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_28_al_1__r20 : Reference :=\n  ⟨⟨20, [.art 28 0 0, .para 1 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2020 10 10), none⟩, some 1943⟩\ntheorem f_zsv_chl_28_al_1__r20 : check corpus r_zsv_chl_28_al_1__r20 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_28_al_1__r20_blame : firstBreak corpus r_zsv_chl_28_al_1__r20 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 28, ал. 1 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 28(1) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -421985,6 +422336,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_28_al_1__r23",
+        "statement": "check corpus r_zsv_chl_28_al_1__r23 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_28_al_1__r23 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 28, ал. 1 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_28_al_1__r23 : Reference :=\n  ⟨⟨20, [.art 28 0 0, .para 1 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2020 10 10), none⟩, some 1942⟩\ntheorem f_zsv_chl_28_al_1__r23 : check corpus r_zsv_chl_28_al_1__r23 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_28_al_1__r23_blame : firstBreak corpus r_zsv_chl_28_al_1__r23 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 28, ал. 1 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 28(1) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -422087,7 +422451,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422181,6 +422545,19 @@
           "fact": "чл. 164, ал. 3 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_195_al_4__r4",
+        "statement": "check corpus r_zsv_chl_195_al_4__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_195_al_4__r4 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 195, ал. 4 от ЗСВ → чл. 164, ал. 3 от ЗСВ -/\ndef r_zsv_chl_195_al_4__r4 : Reference :=\n  ⟨⟨20, [.art 195 0 0, .para 4 0 0]⟩, ⟨20, [.art 164 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2017 8 15), none⟩, some 1943⟩\ntheorem f_zsv_chl_195_al_4__r4 : check corpus r_zsv_chl_195_al_4__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_195_al_4__r4_blame : firstBreak corpus r_zsv_chl_195_al_4__r4 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 195, ал. 4 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 195(4) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -422272,6 +422649,19 @@
           "fact": "чл. 164, ал. 6 от ЗСВ: repealed, ДВ, бр. 32 от 2022 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_195_al_4__r7",
+        "statement": "check corpus r_zsv_chl_195_al_4__r7 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_195_al_4__r7 = some (ymd 2022 7 27)",
+        "source": "/-- чл. 195, ал. 4 от ЗСВ → чл. 164, ал. 6 от ЗСВ -/\ndef r_zsv_chl_195_al_4__r7 : Reference :=\n  ⟨⟨20, [.art 195 0 0, .para 4 0 0]⟩, ⟨20, [.art 164 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2017 8 15), none⟩, some 1942⟩\ntheorem f_zsv_chl_195_al_4__r7 : check corpus r_zsv_chl_195_al_4__r7 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_195_al_4__r7_blame : firstBreak corpus r_zsv_chl_195_al_4__r7 = some (ymd 2022 7 27) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000083968, g20000083968)) (mem_join in_bk_Zsv_10 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 195, ал. 4 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 195(4) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -422363,6 +422753,19 @@
           "fact": "чл. 143, ал. 4 от ЗСВ: repealed, ДВ, бр. 62 от 2016 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zsv",
+        "theorem": "Corpus.Zsv.f_zsv_chl_143_al_8__r4",
+        "statement": "check corpus r_zsv_chl_143_al_8__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zsv_chl_143_al_8__r4 = some (ymd 2020 12 8)",
+        "source": "/-- чл. 143, ал. 8 от ЗСВ → чл. 143, ал. 4 от ЗСВ -/\ndef r_zsv_chl_143_al_8__r4 : Reference :=\n  ⟨⟨20, [.art 143 0 0, .para 8 0 0]⟩, ⟨20, [.art 143 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2020 12 8), none⟩, some 1933⟩\ntheorem f_zsv_chl_143_al_8__r4 : check corpus r_zsv_chl_143_al_8__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000073216, g20000073216)) (mem_join in_bk_Zsv_8 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zsv_chl_143_al_8__r4_blame : firstBreak corpus r_zsv_chl_143_al_8__r4 = some (ymd 2020 12 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000073216, g20000073216)) (mem_join in_bk_Zsv_8 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 143, ал. 8 от ЗСВ препраща към чл. 143, ал. 4 от ЗСВ, която е отменена с ДВ, бр. 62 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („Алинеи 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 143(8) of ЗСВ cites Art. 143(4) of ЗСВ, which has been repealed by State Gazette No. 62/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („Алинеи 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -422448,7 +422851,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422536,7 +422939,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422655,7 +423058,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -422774,7 +423177,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

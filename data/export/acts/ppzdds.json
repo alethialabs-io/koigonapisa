@@ -318312,7 +318312,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318416,7 +318416,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318520,7 +318520,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318630,7 +318630,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318740,7 +318740,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318850,7 +318850,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318931,7 +318931,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319008,7 +319008,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319103,6 +319103,19 @@
           "fact": "чл. 39, ал. 6 от ППЗДДС: repealed, ДВ, бр. 39 от 2008 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Ppzdds",
+        "theorem": "Corpus.Ppzdds.f_ppzdds_pzr_par_19_al_3__r4",
+        "statement": "check corpus r_ppzdds_pzr_par_19_al_3__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_ppzdds_pzr_par_19_al_3__r4 = some (ymd 2008 4 15)",
+        "source": "/-- § 19, ал. 3 от ПЗР на ППЗДДС → чл. 39, ал. 6 от ППЗДДС -/\ndef r_ppzdds_pzr_par_19_al_3__r4 : Reference :=\n  ⟨⟨9, [.sec .pzr 19 0 0, .para 3 0 0]⟩, ⟨9, [.art 39 0 0, .para 6 0 0]⟩, .self, ⟨(ymd 2006 12 19), none⟩, some 855⟩\ntheorem f_ppzdds_pzr_par_19_al_3__r4 : check corpus r_ppzdds_pzr_par_19_al_3__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000019968, g9000019968)) (mem_join in_bk_Ppzdds_2 (List.mem_of_getElem? (i := 11) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_ppzdds_pzr_par_19_al_3__r4_blame : firstBreak corpus r_ppzdds_pzr_par_19_al_3__r4 = some (ymd 2008 4 15) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000019968, g9000019968)) (mem_join in_bk_Ppzdds_2 (List.mem_of_getElem? (i := 11) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 19, ал. 3 от ПЗР на ППЗДДС препраща към чл. 39, ал. 6 от ППЗДДС, която е отменена с ДВ, бр. 39 от 2008 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 39, ал. 4 - 7 на този правилник“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 19(3) of the Transitional and Final Provisions of ППЗДДС cites Art. 39(6) of ППЗДДС, which has been repealed by State Gazette No. 39/2008. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на чл. 39, ал. 4 - 7 на този правилник“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -319205,7 +319218,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319309,7 +319322,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319427,7 +319440,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319545,7 +319558,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319649,7 +319662,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319747,7 +319760,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319857,7 +319870,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319955,7 +319968,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320059,7 +320072,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320170,7 +320183,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320274,7 +320287,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320378,7 +320391,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320476,7 +320489,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320574,7 +320587,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320672,7 +320685,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320753,7 +320766,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -215774,7 +215774,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -215869,6 +215869,19 @@
           "fact": "чл. 22в, ал. 5 от ЗДДФЛ: repealed, ДВ, бр. 98 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdfl",
+        "theorem": "Corpus.Zdfl.f_zdfl_chl_22v_al_8__r5",
+        "statement": "check corpus r_zdfl_chl_22v_al_8__r5 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdfl_chl_22v_al_8__r5 = some (ymd 2019 1 1)",
+        "source": "/-- чл. 22в, ал. 8 от ЗДДФЛ → чл. 22в, ал. 5 от ЗДДФЛ -/\ndef r_zdfl_chl_22v_al_8__r5 : Reference :=\n  ⟨⟨15, [.art 22 3 0, .para 8 0 0]⟩, ⟨15, [.art 22 3 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2015 1 1), none⟩, some 901⟩\ntheorem f_zdfl_chl_22v_al_8__r5 : check corpus r_zdfl_chl_22v_al_8__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000011288, g15000011288)) (mem_join in_bk_Zdfl_1s0 (List.mem_of_getElem? (i := 9) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_chl_22v_al_8__r5_blame : firstBreak corpus r_zdfl_chl_22v_al_8__r5 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000011288, g15000011288)) (mem_join in_bk_Zdfl_1s0 (List.mem_of_getElem? (i := 9) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 22в, ал. 8 от ЗДДФЛ препраща към чл. 22в, ал. 5 от ЗДДФЛ, която е отменена с ДВ, бр. 98 от 2018 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 22в(8) of ЗДДФЛ cites Art. 22в(5) of ЗДДФЛ, which has been repealed by State Gazette No. 98/2018. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -215961,6 +215974,19 @@
           "fact": "чл. 22г, ал. 5 от ЗДДФЛ: repealed, ДВ, бр. 98 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdfl",
+        "theorem": "Corpus.Zdfl.f_zdfl_chl_22g_al_7__r5",
+        "statement": "check corpus r_zdfl_chl_22g_al_7__r5 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_zdfl_chl_22g_al_7__r5 = some (ymd 2019 1 1)",
+        "source": "/-- чл. 22г, ал. 7 от ЗДДФЛ → чл. 22г, ал. 5 от ЗДДФЛ -/\ndef r_zdfl_chl_22g_al_7__r5 : Reference :=\n  ⟨⟨15, [.art 22 4 0, .para 7 0 0]⟩, ⟨15, [.art 22 4 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2015 1 1), none⟩, some 921⟩\ntheorem f_zdfl_chl_22g_al_7__r5 : check corpus r_zdfl_chl_22g_al_7__r5 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (15000011296, g15000011296)) (mem_join in_bk_Zdfl_1s0 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_chl_22g_al_7__r5_blame : firstBreak corpus r_zdfl_chl_22g_al_7__r5 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000011296, g15000011296)) (mem_join in_bk_Zdfl_1s0 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 22г, ал. 7 от ЗДДФЛ препраща към чл. 22г, ал. 5 от ЗДДФЛ. Когато препратката е приета, там е стоял друг текст (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 22г(7) of ЗДДФЛ cites Art. 22г(5) of ЗДДФЛ. When the reference was enacted, a different text stood there (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."

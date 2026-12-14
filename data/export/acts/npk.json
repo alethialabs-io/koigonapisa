@@ -420441,6 +420441,19 @@
           "fact": "чл. 35, ал. 2 от НПК препраща към чл. 254 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Npk",
+        "theorem": "Corpus.Npk.f_npk_chl_35_al_2__r793",
+        "statement": "check corpus r_npk_chl_35_al_2__r793 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_npk_chl_35_al_2__r793 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 35, ал. 2 от НПК → чл. 254 от НК -/\ndef r_npk_chl_35_al_2__r793 : Reference :=\n  ⟨⟨8, [.art 35 0 0, .para 2 0 0]⟩, ⟨7, [.art 254 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_35_al_2__r793 : check corpus r_npk_chl_35_al_2__r793 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000130048, g7000130048)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_35_al_2__r793_blame : firstBreak corpus r_npk_chl_35_al_2__r793 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000130048, g7000130048)) (mem_join in_bk_Nk_15 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 35, ал. 2 от НПК препраща към чл. 254 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 242, 243 – 246, 248 – 250, 252 – 260, 260а – 260в, 277а – 278д, чл. 280, ал. 2, т. 5, чл. 282 – 283б, 287а, 301 – 307, 319а – 319е, 321, 321а, чл. 330, ал. 2 и 3, чл. 333, 334, 340 – 342, чл. 343, ал. 1, буква „в“, ал. 3, буква „б“ и ал. 4, чл. 346, ал. 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 35(2) of НПК cites Art. 254 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 242, 243 – 246, 248 – 250, 252 – 260, 260а – 260в, 277а – 278д, чл. 280, ал. 2, т. 5, чл. 282 – 283б, 287а, 301 – 307, 319а – 319е, 321, 321а, чл. 330, ал. 2 и 3, чл. 333, 334, 340 – 342, чл. 343, ал. 1, буква „в“, ал. 3, буква „б“ и ал. 4, чл. 346, ал. 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420505,6 +420518,19 @@
           "fact": "чл. 35, ал. 2 от НПК препраща към чл. 257 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Npk",
+        "theorem": "Corpus.Npk.f_npk_chl_35_al_2__r796",
+        "statement": "check corpus r_npk_chl_35_al_2__r796 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_npk_chl_35_al_2__r796 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 35, ал. 2 от НПК → чл. 257 от НК -/\ndef r_npk_chl_35_al_2__r796 : Reference :=\n  ⟨⟨8, [.art 35 0 0, .para 2 0 0]⟩, ⟨7, [.art 257 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_35_al_2__r796 : check corpus r_npk_chl_35_al_2__r796 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000131584, g7000131584)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_35_al_2__r796_blame : firstBreak corpus r_npk_chl_35_al_2__r796 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000131584, g7000131584)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 35, ал. 2 от НПК препраща към чл. 257 от НК, която е отменена с ДВ, бр. 75 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 242, 243 – 246, 248 – 250, 252 – 260, 260а – 260в, 277а – 278д, чл. 280, ал. 2, т. 5, чл. 282 – 283б, 287а, 301 – 307, 319а – 319е, 321, 321а, чл. 330, ал. 2 и 3, чл. 333, 334, 340 – 342, чл. 343, ал. 1, буква „в“, ал. 3, буква „б“ и ал. 4, чл. 346, ал. 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 35(2) of НПК cites Art. 257 of НК, which has been repealed by State Gazette No. 75/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 242, 243 – 246, 248 – 250, 252 – 260, 260а – 260в, 277а – 278д, чл. 280, ал. 2, т. 5, чл. 282 – 283б, 287а, 301 – 307, 319а – 319е, 321, 321а, чл. 330, ал. 2 и 3, чл. 333, 334, 340 – 342, чл. 343, ал. 1, буква „в“, ал. 3, буква „б“ и ал. 4, чл. 346, ал. 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420569,6 +420595,19 @@
           "fact": "чл. 35, ал. 2 от НПК препраща към чл. 303 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Npk",
+        "theorem": "Corpus.Npk.f_npk_chl_35_al_2__r810",
+        "statement": "check corpus r_npk_chl_35_al_2__r810 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_npk_chl_35_al_2__r810 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 35, ал. 2 от НПК → чл. 303 от НК -/\ndef r_npk_chl_35_al_2__r810 : Reference :=\n  ⟨⟨8, [.art 35 0 0, .para 2 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_35_al_2__r810 : check corpus r_npk_chl_35_al_2__r810 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_35_al_2__r810_blame : firstBreak corpus r_npk_chl_35_al_2__r810 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 35, ал. 2 от НПК препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 242, 243 – 246, 248 – 250, 252 – 260, 260а – 260в, 277а – 278д, чл. 280, ал. 2, т. 5, чл. 282 – 283б, 287а, 301 – 307, 319а – 319е, 321, 321а, чл. 330, ал. 2 и 3, чл. 333, 334, 340 – 342, чл. 343, ал. 1, буква „в“, ал. 3, буква „б“ и ал. 4, чл. 346, ал. 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 35(2) of НПК cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 242, 243 – 246, 248 – 250, 252 – 260, 260а – 260в, 277а – 278д, чл. 280, ал. 2, т. 5, чл. 282 – 283б, 287а, 301 – 307, 319а – 319е, 321, 321а, чл. 330, ал. 2 и 3, чл. 333, 334, 340 – 342, чл. 343, ал. 1, буква „в“, ал. 3, буква „б“ и ал. 4, чл. 346, ал. 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420633,6 +420672,19 @@
           "fact": "чл. 173, ал. 5 от НПК препраща към чл. 303 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Npk",
+        "theorem": "Corpus.Npk.f_npk_chl_173_al_5__r23",
+        "statement": "check corpus r_npk_chl_173_al_5__r23 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_npk_chl_173_al_5__r23 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 173, ал. 5 от НПК → чл. 303 от НК -/\ndef r_npk_chl_173_al_5__r23 : Reference :=\n  ⟨⟨8, [.art 173 0 0, .para 5 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_npk_chl_173_al_5__r23 : check corpus r_npk_chl_173_al_5__r23 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_173_al_5__r23_blame : firstBreak corpus r_npk_chl_173_al_5__r23 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 173, ал. 5 от НПК препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114а – 114и, чл. 114л – 114п, чл. 143 – 143а, чл. 159а – 159г, чл. 301 – 305 и чл. 321 от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 173(5) of НПК cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114а – 114и, чл. 114л – 114п, чл. 143 – 143а, чл. 159а – 159г, чл. 301 – 305 и чл. 321 от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420725,6 +420777,19 @@
           "fact": "чл. 71, ал. 5 от НПК: repealed, ДВ, бр. 80 от 2021 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Npk",
+        "theorem": "Corpus.Npk.f_npk_chl_219_al_6__r9",
+        "statement": "check corpus r_npk_chl_219_al_6__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_npk_chl_219_al_6__r9 = some (ymd 2021 9 28)",
+        "source": "/-- чл. 219, ал. 6 от НПК → чл. 71, ал. 5 от НПК -/\ndef r_npk_chl_219_al_6__r9 : Reference :=\n  ⟨⟨8, [.art 219 0 0, .para 6 0 0]⟩, ⟨8, [.art 71 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2014 4 9), none⟩, some 2310⟩\ntheorem f_npk_chl_219_al_6__r9 : check corpus r_npk_chl_219_al_6__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (8000036352, g8000036352)) (mem_join in_bk_Npk_4 (List.mem_of_getElem? (i := 11) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_219_al_6__r9_blame : firstBreak corpus r_npk_chl_219_al_6__r9 = some (ymd 2021 9 28) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000036352, g8000036352)) (mem_join in_bk_Npk_4 (List.mem_of_getElem? (i := 11) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 219, ал. 6 от НПК препраща към чл. 71, ал. 5 от НПК, която е отменена с ДВ, бр. 80 от 2021 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 71, ал. 3 – 8“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 219(6) of НПК cites Art. 71(5) of НПК, which has been repealed by State Gazette No. 80/2021. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на чл. 71, ал. 3 – 8“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -420841,7 +420906,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

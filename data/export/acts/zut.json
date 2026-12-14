@@ -172242,6 +172242,19 @@
           "fact": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 9 от ЗУТ"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zut",
+        "theorem": "Corpus.Zut.f_zut_chl_147_al_6__r9",
+        "statement": "check corpus r_zut_chl_147_al_6__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zut_chl_147_al_6__r9 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 147, ал. 6 от ЗУТ → чл. 147, ал. 1, т. 9 от ЗУТ -/\ndef r_zut_chl_147_al_6__r9 : Reference :=\n  ⟨⟨21, [.art 147 0 0, .para 6 0 0]⟩, ⟨21, [.art 147 0 0, .para 1 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1181⟩\ntheorem f_zut_chl_147_al_6__r9 : check corpus r_zut_chl_147_al_6__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zut_chl_147_al_6__r9_blame : firstBreak corpus r_zut_chl_147_al_6__r9 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 9 от ЗУТ, която е отменена с ДВ, бр. 101 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 9 of ЗУТ, which has been repealed by State Gazette No. 101/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -172318,6 +172331,19 @@
           "fact": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 11 от ЗУТ"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zut",
+        "theorem": "Corpus.Zut.f_zut_chl_147_al_6__r11",
+        "statement": "check corpus r_zut_chl_147_al_6__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zut_chl_147_al_6__r11 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 147, ал. 6 от ЗУТ → чл. 147, ал. 1, т. 11 от ЗУТ -/\ndef r_zut_chl_147_al_6__r11 : Reference :=\n  ⟨⟨21, [.art 147 0 0, .para 6 0 0]⟩, ⟨21, [.art 147 0 0, .para 1 0 0, .item 11 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1183⟩\ntheorem f_zut_chl_147_al_6__r11 : check corpus r_zut_chl_147_al_6__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zut_chl_147_al_6__r11_blame : firstBreak corpus r_zut_chl_147_al_6__r11 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 11 от ЗУТ, която е отменена с ДВ, бр. 61 от 2007 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 11 of ЗУТ, which has been repealed by State Gazette No. 61/2007 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -172394,6 +172420,19 @@
           "fact": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 12 от ЗУТ"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zut",
+        "theorem": "Corpus.Zut.f_zut_chl_147_al_6__r12",
+        "statement": "check corpus r_zut_chl_147_al_6__r12 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zut_chl_147_al_6__r12 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 147, ал. 6 от ЗУТ → чл. 147, ал. 1, т. 12 от ЗУТ -/\ndef r_zut_chl_147_al_6__r12 : Reference :=\n  ⟨⟨21, [.art 147 0 0, .para 6 0 0]⟩, ⟨21, [.art 147 0 0, .para 1 0 0, .item 12 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1184⟩\ntheorem f_zut_chl_147_al_6__r12 : check corpus r_zut_chl_147_al_6__r12 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zut_chl_147_al_6__r12_blame : firstBreak corpus r_zut_chl_147_al_6__r12 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 12 от ЗУТ, която е отменена с ДВ, бр. 101 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 12 of ЗУТ, which has been repealed by State Gazette No. 101/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -172470,6 +172509,19 @@
           "fact": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 13 от ЗУТ"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zut",
+        "theorem": "Corpus.Zut.f_zut_chl_147_al_6__r13",
+        "statement": "check corpus r_zut_chl_147_al_6__r13 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zut_chl_147_al_6__r13 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 147, ал. 6 от ЗУТ → чл. 147, ал. 1, т. 13 от ЗУТ -/\ndef r_zut_chl_147_al_6__r13 : Reference :=\n  ⟨⟨21, [.art 147 0 0, .para 6 0 0]⟩, ⟨21, [.art 147 0 0, .para 1 0 0, .item 13 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1185⟩\ntheorem f_zut_chl_147_al_6__r13 : check corpus r_zut_chl_147_al_6__r13 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zut_chl_147_al_6__r13_blame : firstBreak corpus r_zut_chl_147_al_6__r13 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (21000075264, g21000075264)) (mem_join in_bk_Zut_9 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 13 от ЗУТ, която е отменена с ДВ, бр. 65 от 2003 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 13 of ЗУТ, which has been repealed by State Gazette No. 65/2003 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."

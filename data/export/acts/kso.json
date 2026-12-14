@@ -582729,7 +582729,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582810,7 +582810,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582903,7 +582903,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582990,7 +582990,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583049,6 +583049,19 @@
           "fact": "чл. 193, ал. 11 от КСО препраща към чл. 177б от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_193_al_11__r10",
+        "statement": "check corpus r_kso_chl_193_al_11__r10 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_193_al_11__r10 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 193, ал. 11 от КСО → чл. 177б от КСО -/\ndef r_kso_chl_193_al_11__r10 : Reference :=\n  ⟨⟨5, [.art 193 0 0, .para 11 0 0]⟩, ⟨5, [.art 177 2 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_193_al_11__r10 : check corpus r_kso_chl_193_al_11__r10 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000090640, g5000090640)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_193_al_11__r10_blame : firstBreak corpus r_kso_chl_193_al_11__r10 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000090640, g5000090640)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 193, ал. 11 от КСО препраща към чл. 177б от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, чл. 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 193(11) of КСО cites Art. 177б of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, чл. 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -583105,6 +583118,19 @@
           "fact": "чл. 193, ал. 11 от КСО препраща към чл. 177в от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_193_al_11__r11",
+        "statement": "check corpus r_kso_chl_193_al_11__r11 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_193_al_11__r11 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 193, ал. 11 от КСО → чл. 177в от КСО -/\ndef r_kso_chl_193_al_11__r11 : Reference :=\n  ⟨⟨5, [.art 193 0 0, .para 11 0 0]⟩, ⟨5, [.art 177 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_193_al_11__r11 : check corpus r_kso_chl_193_al_11__r11 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000090648, g5000090648)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_193_al_11__r11_blame : firstBreak corpus r_kso_chl_193_al_11__r11 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000090648, g5000090648)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 193, ал. 11 от КСО препраща към чл. 177в от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, чл. 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 193(11) of КСО cites Art. 177в of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, чл. 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -583200,7 +583226,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583259,6 +583285,19 @@
           "fact": "чл. 193а, ал. 7 от КСО препраща към чл. 177б от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_193a_al_7__r9",
+        "statement": "check corpus r_kso_chl_193a_al_7__r9 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_193a_al_7__r9 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 193а, ал. 7 от КСО → чл. 177б от КСО -/\ndef r_kso_chl_193a_al_7__r9 : Reference :=\n  ⟨⟨5, [.art 193 1 0, .para 7 0 0]⟩, ⟨5, [.art 177 2 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_193a_al_7__r9 : check corpus r_kso_chl_193a_al_7__r9 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000090640, g5000090640)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_193a_al_7__r9_blame : firstBreak corpus r_kso_chl_193a_al_7__r9 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000090640, g5000090640)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 193а, ал. 7 от КСО препраща към чл. 177б от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 193а(7) of КСО cites Art. 177б of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -583315,6 +583354,19 @@
           "fact": "чл. 193а, ал. 7 от КСО препраща към чл. 177в от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_193a_al_7__r10",
+        "statement": "check corpus r_kso_chl_193a_al_7__r10 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_193a_al_7__r10 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 193а, ал. 7 от КСО → чл. 177в от КСО -/\ndef r_kso_chl_193a_al_7__r10 : Reference :=\n  ⟨⟨5, [.art 193 1 0, .para 7 0 0]⟩, ⟨5, [.art 177 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_193a_al_7__r10 : check corpus r_kso_chl_193a_al_7__r10 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000090648, g5000090648)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_193a_al_7__r10_blame : firstBreak corpus r_kso_chl_193a_al_7__r10 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000090648, g5000090648)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 193а, ал. 7 от КСО препраща към чл. 177в от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 193а(7) of КСО cites Art. 177в of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -583410,7 +583462,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583514,7 +583566,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583595,7 +583647,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583676,7 +583728,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583776,6 +583828,19 @@
           "fact": "чл. 123в, ал. 12 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r103",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r103 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r103 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 123в, ал. 12 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r103 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 123 3 0, .para 12 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4676⟩\ntheorem f_kso_chl_351_al_1_t_1__r103 : check corpus r_kso_chl_351_al_1_t_1__r103 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r103_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r103 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 123в, ал. 12 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 123в(12) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -583883,7 +583948,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583983,6 +584048,19 @@
           "fact": "чл. 123т, ал. 3 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r140",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r140 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r140 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 123т, ал. 3 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r140 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 123 19 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4784⟩\ntheorem f_kso_chl_351_al_1_t_1__r140 : check corpus r_kso_chl_351_al_1_t_1__r140 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r140_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r140 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 123т, ал. 3 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 123т(3) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584080,6 +584158,19 @@
           "fact": "чл. 123т, ал. 4 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r141",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r141 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r141 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 123т, ал. 4 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r141 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 123 19 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4785⟩\ntheorem f_kso_chl_351_al_1_t_1__r141 : check corpus r_kso_chl_351_al_1_t_1__r141 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r141_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r141 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 123т, ал. 4 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 123т(4) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584177,6 +584268,19 @@
           "fact": "чл. 123т, ал. 5 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r142",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r142 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r142 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 123т, ал. 5 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r142 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 123 19 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4786⟩\ntheorem f_kso_chl_351_al_1_t_1__r142 : check corpus r_kso_chl_351_al_1_t_1__r142 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r142_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r142 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 123т, ал. 5 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 123т(5) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584274,6 +584378,19 @@
           "fact": "чл. 123т, ал. 6 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r143",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r143 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r143 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 123т, ал. 6 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r143 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 123 19 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4787⟩\ntheorem f_kso_chl_351_al_1_t_1__r143 : check corpus r_kso_chl_351_al_1_t_1__r143 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r143_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r143 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063128, g5000063128)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 123т, ал. 6 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 123т(6) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584381,7 +584498,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584460,6 +584577,19 @@
           "fact": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 137, ал. 5 от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r150",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r150 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r150 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 137, ал. 5 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r150 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 137 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 2104⟩\ntheorem f_kso_chl_351_al_1_t_1__r150 : check corpus r_kso_chl_351_al_1_t_1__r150 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r150_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r150 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 137, ал. 5 от КСО, която е отменена с ДВ, бр. 67 от 2003 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 137(5) of КСО, which has been repealed by State Gazette No. 67/2003 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584557,6 +584687,19 @@
           "fact": "чл. 137, ал. 6 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r151",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r151 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r151 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 137, ал. 6 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r151 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 137 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4842⟩\ntheorem f_kso_chl_351_al_1_t_1__r151 : check corpus r_kso_chl_351_al_1_t_1__r151 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r151_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r151 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 137, ал. 6 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 137(6) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584654,6 +584797,19 @@
           "fact": "чл. 137, ал. 7 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r152",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r152 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r152 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 137, ал. 7 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r152 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 137 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4843⟩\ntheorem f_kso_chl_351_al_1_t_1__r152 : check corpus r_kso_chl_351_al_1_t_1__r152 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r152_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r152 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 137, ал. 7 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 137(7) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584751,6 +584907,19 @@
           "fact": "чл. 137, ал. 8 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r153",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r153 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r153 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 137, ал. 8 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r153 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 137 0 0, .para 8 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4848⟩\ntheorem f_kso_chl_351_al_1_t_1__r153 : check corpus r_kso_chl_351_al_1_t_1__r153 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r153_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r153 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 137, ал. 8 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 137(8) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584848,6 +585017,19 @@
           "fact": "чл. 137, ал. 9 от КСО: inserted, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_1__r154",
+        "statement": "check corpus r_kso_chl_351_al_1_t_1__r154 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351_al_1_t_1__r154 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 1 от КСО → чл. 137, ал. 9 от КСО -/\ndef r_kso_chl_351_al_1_t_1__r154 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨5, [.art 137 0 0, .para 9 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 4849⟩\ntheorem f_kso_chl_351_al_1_t_1__r154 : check corpus r_kso_chl_351_al_1_t_1__r154 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_1__r154_blame : firstBreak corpus r_kso_chl_351_al_1_t_1__r154 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 1 от КСО препраща към чл. 137, ал. 9 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 1 of КСО cites Art. 137(9) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121а, чл. 121д, ал. 17, чл. 121д1, ал. 5, чл. 121ж, ал. 11, чл. 121з, чл. 122а, ал. 4, чл. 122к, ал. 2 и 3, чл. 123а, ал. 11 и 12, чл. 123б, ал. 1 и 6, чл. 123в, ал. 12, чл. 123г, ал. 1 – 4 , 8 – 13, 14 – 16 и 18, чл. 123г1, чл. 123е, ал. 5, чл. 123е2, ал. 4, чл. 123з, 123з1, 123з2, ал. 1 – 13, чл. 123з3, ал. 1, 2 и 4, чл. 123и2, ал. 9, чл. 123т, ал. 3 – 6, чл. 123ф, ал. 1, чл. 135, чл. 137, ал. 1 – 9, 142а, чл. 143, ал. 3, чл. 144, ал. 5, чл. 145, ал. 3, чл. 173, чл. 174а, чл. 174б, чл. 175а, ал. 3 и 4, чл. 180, ал. 1, чл. 181, ал. 1, чл. 188, ал. 1 и 2, чл. 213а, ал. 3, чл. 216, 216а, чл. 218, ал. 4, чл. 229, ал. 5, чл. 229а, ал. 2 и 4, чл. 229в, ал. 1, 2 и 7 – 9, чл. 230, ал. 5 и 6, чл. 231, чл. 233, чл. 235, ал. 3, чл. 235а, чл. 236, ал. 1 и 2, чл. 237, 238, 239, 240, 248а, 248б, чл. 248в, чл. 252, ал. 3, чл. 317, ал. 3, чл. 326, ал. 2, чл. 327, ал. 3, чл. 330, чл. 330а, чл. 331, ал. 5 и чл. 347, ал. 3“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -584949,7 +585131,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585053,7 +585235,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585157,7 +585339,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585236,6 +585418,19 @@
           "fact": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 123в, ал. 3 от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r8",
+        "statement": "check corpus r_kso_chl_351_al_1_t_2__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r8 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 123в, ал. 3 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r8 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 123 3 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 1744⟩\ntheorem f_kso_chl_351_al_1_t_2__r8 : check corpus r_kso_chl_351_al_1_t_2__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r8_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r8 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 123в, ал. 3 от КСО, която е отменена с ДВ, бр. 92 от 2017 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 2 of КСО cites Art. 123в(3) of КСО, which has been repealed by State Gazette No. 92/2017 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -585312,6 +585507,19 @@
           "fact": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 123и, ал. 2 от КСО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r38",
+        "statement": "check corpus r_kso_chl_351_al_1_t_2__r38 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r38 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 123и, ал. 2 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r38 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 123 9 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 1947⟩\ntheorem f_kso_chl_351_al_1_t_2__r38 : check corpus r_kso_chl_351_al_1_t_2__r38 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000063048, g5000063048)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r38_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r38 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063048, g5000063048)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 123и, ал. 2 от КСО, която е отменена с ДВ, бр. 92 от 2017 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 2 of КСО cites Art. 123и(2) of КСО, which has been repealed by State Gazette No. 92/2017 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -585419,7 +585627,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585519,6 +585727,19 @@
           "fact": "чл. 180в, ал. 2 от КСО: repealed, ДВ, бр. 27 от 2026 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Kso",
+        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r98",
+        "statement": "check corpus r_kso_chl_351_al_1_t_2__r98 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r98 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 180в, ал. 2 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r98 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 180 3 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2613⟩\ntheorem f_kso_chl_351_al_1_t_2__r98 : check corpus r_kso_chl_351_al_1_t_2__r98 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r98_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r98 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 180в, ал. 2 от КСО, която е отменена с ДВ, бр. 27 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 2 of КСО cites Art. 180в(2) of КСО, which has been repealed by State Gazette No. 27/2026. The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -585640,7 +585861,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585725,7 +585946,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585810,7 +586031,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585895,7 +586116,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585980,7 +586201,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586065,7 +586286,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586150,7 +586371,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586235,7 +586456,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586319,7 +586540,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586403,7 +586624,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

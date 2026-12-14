@@ -430587,6 +430587,19 @@
           "fact": "чл. 43, ал. 3 от ЗКПО: inserted, ДВ, бр. 98 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_43_al_7__r3",
+        "statement": "check corpus r_zkpo_chl_43_al_7__r3 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_zkpo_chl_43_al_7__r3 = some (ymd 2019 1 1)",
+        "source": "/-- чл. 43, ал. 7 от ЗКПО → чл. 43, ал. 3 от ЗКПО -/\ndef r_zkpo_chl_43_al_7__r3 : Reference :=\n  ⟨⟨17, [.art 43 0 0, .para 7 0 0]⟩, ⟨17, [.art 43 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 225⟩\ntheorem f_zkpo_chl_43_al_7__r3 : check corpus r_zkpo_chl_43_al_7__r3 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (17000022016, g17000022016)) (mem_join in_bk_Zkpo_2 (List.mem_of_getElem? (i := 13) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_43_al_7__r3_blame : firstBreak corpus r_zkpo_chl_43_al_7__r3 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000022016, g17000022016)) (mem_join in_bk_Zkpo_2 (List.mem_of_getElem? (i := 13) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 43, ал. 7 от ЗКПО препраща към чл. 43, ал. 3 от ЗКПО. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 43, ал. 4 (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на ал. 1 - 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 43(7) of ЗКПО cites Art. 43(3) of ЗКПО. When the reference was enacted, a different text stood there; after renumbering it is now Art. 43(4) of ЗКПО (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на ал. 1 - 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -430692,6 +430705,19 @@
           "fact": "чл. 43, ал. 4 от ЗКПО: renumbered, ДВ, бр. 98 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_43_al_7__r4",
+        "statement": "check corpus r_zkpo_chl_43_al_7__r4 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_zkpo_chl_43_al_7__r4 = some (ymd 2019 1 1)",
+        "source": "/-- чл. 43, ал. 7 от ЗКПО → чл. 43, ал. 4 от ЗКПО -/\ndef r_zkpo_chl_43_al_7__r4 : Reference :=\n  ⟨⟨17, [.art 43 0 0, .para 7 0 0]⟩, ⟨17, [.art 43 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 229⟩\ntheorem f_zkpo_chl_43_al_7__r4 : check corpus r_zkpo_chl_43_al_7__r4 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (17000022016, g17000022016)) (mem_join in_bk_Zkpo_2 (List.mem_of_getElem? (i := 13) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_43_al_7__r4_blame : firstBreak corpus r_zkpo_chl_43_al_7__r4 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000022016, g17000022016)) (mem_join in_bk_Zkpo_2 (List.mem_of_getElem? (i := 13) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 43, ал. 7 от ЗКПО препраща към чл. 43, ал. 4 от ЗКПО. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 43, ал. 5 (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на ал. 1 - 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 43(7) of ЗКПО cites Art. 43(4) of ЗКПО. When the reference was enacted, a different text stood there; after renumbering it is now Art. 43(5) of ЗКПО (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на ал. 1 - 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -430797,6 +430823,19 @@
           "fact": "чл. 43, ал. 5 от ЗКПО: renumbered, ДВ, бр. 98 от 2018 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_43_al_7__r5",
+        "statement": "check corpus r_zkpo_chl_43_al_7__r5 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_zkpo_chl_43_al_7__r5 = some (ymd 2019 1 1)",
+        "source": "/-- чл. 43, ал. 7 от ЗКПО → чл. 43, ал. 5 от ЗКПО -/\ndef r_zkpo_chl_43_al_7__r5 : Reference :=\n  ⟨⟨17, [.art 43 0 0, .para 7 0 0]⟩, ⟨17, [.art 43 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 230⟩\ntheorem f_zkpo_chl_43_al_7__r5 : check corpus r_zkpo_chl_43_al_7__r5 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (17000022016, g17000022016)) (mem_join in_bk_Zkpo_2 (List.mem_of_getElem? (i := 13) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_43_al_7__r5_blame : firstBreak corpus r_zkpo_chl_43_al_7__r5 = some (ymd 2019 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000022016, g17000022016)) (mem_join in_bk_Zkpo_2 (List.mem_of_getElem? (i := 13) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 43, ал. 7 от ЗКПО препраща към чл. 43, ал. 5 от ЗКПО. Когато препратката е приета, там е стоял друг текст (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на ал. 1 - 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 43(7) of ЗКПО cites Art. 43(5) of ЗКПО. When the reference was enacted, a different text stood there (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на ал. 1 - 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -430887,7 +430926,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -430993,7 +431032,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -431061,6 +431100,19 @@
           "fact": "§ 1, т. 65 от ДР на ЗКПО препраща към чл. 303 от НК"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_dr_par_1_t_65__r4",
+        "statement": "check corpus r_zkpo_dr_par_1_t_65__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zkpo_dr_par_1_t_65__r4 = some (ymd 2026 6 20)",
+        "source": "/-- § 1, т. 65 от ДР на ЗКПО → чл. 303 от НК -/\ndef r_zkpo_dr_par_1_t_65__r4 : Reference :=\n  ⟨⟨17, [.sec .dr 1 0 0, .item 65 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zkpo_dr_par_1_t_65__r4 : check corpus r_zkpo_dr_par_1_t_65__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_dr_par_1_t_65__r4_blame : firstBreak corpus r_zkpo_dr_par_1_t_65__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "§ 1, т. 65 от ДР на ЗКПО препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 301 – 307 от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 1, item 65 of the Additional Provisions of ЗКПО cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 301 – 307 от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -431139,7 +431191,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -431220,7 +431272,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -431285,6 +431337,19 @@
           "fact": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 5 от ЗКПО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya46_al_2__r4",
+        "statement": "check corpus r_zkpo_chl_260ya46_al_2__r4 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya46_al_2__r4 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 5 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r4 : Reference :=\n  ⟨⟨17, [.art 260 30 46, .para 2 0 0]⟩, ⟨17, [.art 260 30 16, .para 5 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r4 : check corpus r_zkpo_chl_260ya46_al_2__r4 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r4_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r4 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 5 от ЗКПО, която е обнародвана, но още не е влязла в сила. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 260я16, ал. 2 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 260я46(2) of ЗКПО cites Art. 260я16(5) of ЗКПО, which is promulgated but not yet in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 260я16, ал. 2 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -431347,6 +431412,19 @@
           "fact": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 6 от ЗКПО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya46_al_2__r5",
+        "statement": "check corpus r_zkpo_chl_260ya46_al_2__r5 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya46_al_2__r5 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 6 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r5 : Reference :=\n  ⟨⟨17, [.art 260 30 46, .para 2 0 0]⟩, ⟨17, [.art 260 30 16, .para 6 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r5 : check corpus r_zkpo_chl_260ya46_al_2__r5 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r5_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r5 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 6 от ЗКПО, която е обнародвана, но още не е влязла в сила. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 260я16, ал. 2 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 260я46(2) of ЗКПО cites Art. 260я16(6) of ЗКПО, which is promulgated but not yet in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 260я16, ал. 2 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -431409,6 +431487,19 @@
           "fact": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 7 от ЗКПО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya46_al_2__r6",
+        "statement": "check corpus r_zkpo_chl_260ya46_al_2__r6 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya46_al_2__r6 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 7 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r6 : Reference :=\n  ⟨⟨17, [.art 260 30 46, .para 2 0 0]⟩, ⟨17, [.art 260 30 16, .para 7 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r6 : check corpus r_zkpo_chl_260ya46_al_2__r6 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r6_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r6 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 7 от ЗКПО, която е обнародвана, но още не е влязла в сила. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 260я16, ал. 2 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 260я46(2) of ЗКПО cites Art. 260я16(7) of ЗКПО, which is promulgated but not yet in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 260я16, ал. 2 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -431471,6 +431562,19 @@
           "fact": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 8 от ЗКПО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya46_al_2__r7",
+        "statement": "check corpus r_zkpo_chl_260ya46_al_2__r7 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya46_al_2__r7 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 8 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r7 : Reference :=\n  ⟨⟨17, [.art 260 30 46, .para 2 0 0]⟩, ⟨17, [.art 260 30 16, .para 8 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r7 : check corpus r_zkpo_chl_260ya46_al_2__r7 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r7_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r7 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 8 от ЗКПО, която е обнародвана, но още не е влязла в сила. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 260я16, ал. 2 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 260я46(2) of ЗКПО cites Art. 260я16(8) of ЗКПО, which is promulgated but not yet in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 260я16, ал. 2 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -431533,6 +431637,19 @@
           "fact": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 9 от ЗКПО"
         }
       ],
+      "proof": {
+        "module": "Corpus.Zkpo",
+        "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya46_al_2__r8",
+        "statement": "check corpus r_zkpo_chl_260ya46_al_2__r8 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya46_al_2__r8 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 9 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r8 : Reference :=\n  ⟨⟨17, [.art 260 30 46, .para 2 0 0]⟩, ⟨17, [.art 260 30 16, .para 9 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r8 : check corpus r_zkpo_chl_260ya46_al_2__r8 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r8_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r8 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (17000133376, g17000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 260я46, ал. 2 от ЗКПО препраща към чл. 260я16, ал. 9 от ЗКПО, която е обнародвана, но още не е влязла в сила. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 260я16, ал. 2 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 260я46(2) of ЗКПО cites Art. 260я16(9) of ЗКПО, which is promulgated but not yet in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 260я16, ал. 2 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -431605,7 +431722,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

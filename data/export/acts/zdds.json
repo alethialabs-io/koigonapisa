@@ -554649,6 +554649,19 @@
           "fact": "чл. 114, ал. 1, т. 6 от ЗДДС: repealed, ДВ, бр. 95 от 2009 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_168_al_8__r5",
+        "statement": "check corpus r_zdds_chl_168_al_8__r5 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_168_al_8__r5 = some (ymd 2010 1 1)",
+        "source": "/-- чл. 168, ал. 8 от ЗДДС → чл. 114, ал. 1, т. 6 от ЗДДС -/\ndef r_zdds_chl_168_al_8__r5 : Reference :=\n  ⟨⟨14, [.art 168 0 0, .para 8 0 0]⟩, ⟨14, [.art 114 0 0, .para 1 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 874⟩\ntheorem f_zdds_chl_168_al_8__r5 : check corpus r_zdds_chl_168_al_8__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000058368, g14000058368)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_168_al_8__r5_blame : firstBreak corpus r_zdds_chl_168_al_8__r5 = some (ymd 2010 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000058368, g14000058368)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 168, ал. 8 от ЗДДС препраща към чл. 114, ал. 1, т. 6 от ЗДДС, която е отменена с ДВ, бр. 95 от 2009 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114, ал. 1, т. 3 - 15“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 168(8) of ЗДДС cites Art. 114(1), item 6 of ЗДДС, which has been repealed by State Gazette No. 95/2009. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114, ал. 1, т. 3 - 15“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -554764,6 +554777,19 @@
           "fact": "чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС: repealed, ДВ, бр. 105 от 2014 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_m__r8",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r8 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r8 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 8]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1764⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r8 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r8_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r8 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „л““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „м“ of ЗДДС cites Art. 21(5), item 2, letter „з“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „л““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -554879,6 +554905,19 @@
           "fact": "чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС: repealed, ДВ, бр. 105 от 2014 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_m__r9",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r9 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r9 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 9]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1765⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r9 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r9_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r9 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „л““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „м“ of ЗДДС cites Art. 21(5), item 2, letter „и“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „л““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -554994,6 +555033,19 @@
           "fact": "чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС: repealed, ДВ, бр. 105 от 2014 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_m__r10",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r10 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r10 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r10 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 11]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1766⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r10 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r10 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r10_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r10 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „л““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „м“ of ЗДДС cites Art. 21(5), item 2, letter „к“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „л““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -555109,6 +555161,19 @@
           "fact": "чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС: repealed, ДВ, бр. 105 от 2014 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_n__r8",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r8 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r8 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 8]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1764⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r8 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r8_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r8 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „м““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „н“ of ЗДДС cites Art. 21(5), item 2, letter „з“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „м““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -555224,6 +555289,19 @@
           "fact": "чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС: repealed, ДВ, бр. 105 от 2014 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_n__r9",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r9 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r9 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 9]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1765⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r9 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r9_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r9 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „м““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „н“ of ЗДДС cites Art. 21(5), item 2, letter „и“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „м““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -555339,6 +555417,19 @@
           "fact": "чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС: repealed, ДВ, бр. 105 от 2014 г."
         }
       ],
+      "proof": {
+        "module": "Corpus.Zdds",
+        "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_n__r10",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r10 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r10 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r10 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 11]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1766⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r10 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r10 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r10_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r10 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T17:18:35+00:00",
+        "leanVersion": "4.36.0"
+      },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „м““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „н“ of ЗДДС cites Art. 21(5), item 2, letter „к“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „м““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
@@ -555436,7 +555527,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -555542,7 +555633,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T16:16:53+00:00",
+        "checked": "2026-12-14T17:18:35+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

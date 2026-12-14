@@ -88,6 +88,8 @@ _VOID_RE = re.compile(
     r"(?P<part2>\s+в\s+частта)?",
     re.I,
 )
+#: the words a ruling voids, quoted right after "в частта" ("в частта относно думите „…“")
+_VOID_WORDS_RE = re.compile(r"в\s+частта\s+(?:относно\s+думите\s+)?[\"„“]([^\"„“”]+)[\"“”]")
 _REENACT_RE = re.compile(r"\b(?:нов|нова|ново|изм\.|доп\.)", re.I)
 #: A designator left alone once its note is cut ("3." of "3. (отм. - ДВ, …)").
 _BARE_RE = re.compile(
@@ -115,6 +117,9 @@ class SeedNote:
     #: ("обявена за противоконституционна с РКС № 7 от 2025 г. – ДВ, бр. 50 от 2025 г."),
     #: not words of it ("… в частта „…“ …"); its (year, number) is :attr:`issue`.
     voided: bool = False
+    #: The last action is a ruling that voids words of the unit, quoted in the note ("обявена
+    #: за противоконституционна в частта „часове“ с РКС № 17 от 2026 г."): those words (#105).
+    voided_words: str | None = None
 
 
 def read_note(raw: str) -> SeedNote:
@@ -137,6 +142,7 @@ def read_note(raw: str) -> SeedNote:
         d, mo, y = dates[0]
         in_force = f"{y}-{int(mo):02d}-{int(d):02d}"
     voided = False
+    words = None
     if not repealed and (v := list(_VOID_RE.finditer(body))):
         after = body[v[-1].end() :]
         # nothing re-enacts it after the ruling ("…, нова – ДВ, бр. 32 от 2026 г.")
@@ -147,7 +153,11 @@ def read_note(raw: str) -> SeedNote:
         voided = whole and not _REENACT_RE.search(after)
         if voided and (ks := _ISSUE_RE.findall(after)):
             issue = (int(ks[0][1]), int(ks[0][0]))
-    return SeedNote(raw=body, repealed=repealed, issue=issue, in_force=in_force, voided=voided)
+        if not whole and not _REENACT_RE.search(after):
+            q = _VOID_WORDS_RE.search(body[v[-1].start() :])
+            words = q.group(1).strip() if q else None
+    return SeedNote(raw=body, repealed=repealed, issue=issue, in_force=in_force, voided=voided,
+                    voided_words=words)  # fmt: skip
 
 
 def strip_notes(line: str) -> tuple[str, list[SeedNote]]:

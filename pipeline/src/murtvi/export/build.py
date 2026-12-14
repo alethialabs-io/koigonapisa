@@ -296,6 +296,27 @@ def load_seed(spec: dict[str, Any], kind: str) -> tuple[Source, SeedDoc]:
     return src, doc
 
 
+_PREP_END_RE = re.compile(r"(?:^|\s)(?:в|във|на|за|от|с|със|по|до|при|към|без|чрез|и|или)$", re.I)
+
+
+def strike_words(text: str, words: str) -> str:
+    """``text`` without ``words`` and the comma the cut leaves over: "в часове, дни" less
+    "часове" is "в дни"; "държавата, независимо чия собственост е, а" less the middle is
+    "държавата, а"."""
+    i = text.index(words)
+    head, tail = text[:i].rstrip(), text[i + len(words) :].lstrip()
+    if tail.startswith(",") and (not head or head.endswith(",") or _PREP_END_RE.search(head)):
+        # "държавата, независимо чия собственост е, а": one comma for the two sides; "в
+        # часове, дни": the first of a list after a preposition, its comma goes with it.
+        # Otherwise the comma is the sentence's ("отпуск, отложен …, правото за който")
+        tail = tail[1:].lstrip()
+    if not tail or tail[0] in ".;:)":
+        return head.rstrip(",") + tail
+    if tail[0] == ",":
+        return head + tail
+    return f"{head} {tail}" if head else tail
+
+
 def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
     """The seed's units as an :class:`ActState`: every unit ``Change("seed")``,
     consolidation ``derived`` (not read from ДВ); units whose text is only an
@@ -321,6 +342,15 @@ def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
                 k.status = "repealed"
                 k.change = Change("repealed", src.id, raw=f"({rep.raw})", dv=dv)
             continue
+        # "(1) (… обявена за противоконституционна в частта „часове“ с РКС № 17 от 2026 г. – ДВ,
+        # бр. 99 от 2026 г.) …" (КТ чл. 355): the seed prints the voided words; strike them
+        # when they occur once in the unit's own text (#105)
+        part = next((x for x in reversed(notes) if x.voided_words), None)
+        if part is not None and part is notes[-1] and part.voided_words:
+            w = part.voided_words
+            if n.text.count(w) == 1:
+                n.text = strike_words(n.text, w)
+                n.change = Change("seed", src.id, raw=f"({part.raw})")
         # "(2) (… обявена за противоконституционна с РКС № 13 от 2022 г. – ДВ, бр. 79 от
         # 2022 г.) Който системно …" (НК чл. 329): the seed prints a voided unit's text
         void = next((x for x in reversed(notes) if x.voided), None)

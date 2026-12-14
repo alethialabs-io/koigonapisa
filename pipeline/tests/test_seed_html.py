@@ -190,3 +190,34 @@ def test_kt_notes_on_paragraphs_points_and_sections() -> None:
     ]:
         got, notes = strip_notes(line)
         assert got == want and notes
+
+
+def test_words_a_ruling_voids_are_struck_from_a_seeded_unit() -> None:
+    """#105: "(Доп. – …, обявена за противоконституционна в частта „часове“ с РКС № 17 от 2026
+    г. – ДВ, бр. 99 от 2026 г.)" (КТ чл. 355, ал. 1): the seed prints the words; they go,
+    with the comma the cut leaves over, and the rest stays in force."""
+    from murtvi.export.build import strike_words
+
+    n = read_note(
+        "Доп. - ДВ, бр. 69 от 2026 г., в сила от 01.09.2026 г., обявена за "
+        'противоконституционна в частта "часове" с РКС № 17 от 2026 г. - ДВ, бр. 99 от 2026 г.'
+    )
+    assert not n.voided and n.voided_words == "часове"
+    assert (
+        read_note(
+            'Обявена за противоконституционна в частта относно думите "или в акт на Министерския '
+            'съвет" с РКС № 12 от 1995 г. - ДВ, бр. 69 от 1995 г., изм. - ДВ, бр. 2 от 1996 г.'
+        ).voided_words
+        is None
+    )  # amended after the ruling: the seed's text is the later one
+    assert strike_words("се изчислява в часове, дни, месеци и години.", "часове") == (
+        "се изчислява в дни, месеци и години."
+    )
+    got = strike_words("държавата, независимо чия собственост е, а", "независимо чия собственост е")
+    assert got == "държавата, а"
+    got = strike_words("държавата и когато не е собственост на дееца, освен ако",
+                       "и когато не е собственост на дееца")  # fmt: skip
+    assert got == "държавата, освен ако"
+    assert strike_words("през който са изработени всички работни дни.", "всички работни дни") == (
+        "през който са изработени."
+    )

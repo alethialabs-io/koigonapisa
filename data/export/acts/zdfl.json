@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-14",
-      "checked": 1631,
-      "ok": 755,
-      "inactive": 873,
+      "checked": 1673,
+      "ok": 762,
+      "inactive": 908,
       "defect": 3,
-      "outOfScope": 429,
+      "outOfScope": 387,
       "unchecked": 0,
       "modules": [
         "Corpus.ZdflRefs0"
@@ -43,8 +43,8 @@
     },
     "coverage": {
       "extracted": 2060,
-      "inScope": 1631,
-      "outside": 264,
+      "inScope": 1673,
+      "outside": 222,
       "wholeAct": 165,
       "steps": 660,
       "failedSteps": 6,
@@ -119261,7 +119261,7 @@
         "from": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000092672_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000092672_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -119396,7 +119396,7 @@
         "to": "2008-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -119462,7 +119462,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -119656,7 +119656,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -119849,7 +119849,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000092672_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000092672_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -119965,7 +119965,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000107016_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000107016_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120121,7 +120121,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000107520_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000107520_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -120233,7 +120233,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000107520_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000107520_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -120397,7 +120397,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000107520_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000107520_15_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -120613,7 +120613,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000107520_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000107520_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120826,7 +120826,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000095232_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000095232_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -121579,7 +121579,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 8,
         "verdict": "inactive"
       }
@@ -121633,7 +121633,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000129024_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000129024_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -121687,7 +121687,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000071200_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000071200_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -121753,7 +121753,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000071216_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000071216_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -121819,7 +121819,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000071216_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000071216_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -121879,7 +121879,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000080392_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000080392_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -121933,7 +121933,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000096376_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000096376_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -121966,7 +121966,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -121975,7 +121975,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 78 от Закона за държавния служител",
+        "label": "чл. 78 от ЗДСл",
         "slug": "chl-78"
       },
       "kind": "explicit",
@@ -121987,7 +121987,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000039936_15_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -122018,7 +122020,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -122033,7 +122035,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 81б, ал. 4 от Закона за държавния служител",
+        "label": "чл. 81б, ал. 4 от ЗДСл",
         "slug": "chl-81b/al-4"
       },
       "kind": "explicit",
@@ -122045,7 +122047,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041488_15_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -122076,7 +122080,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -122091,7 +122095,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 82, ал. 3 от Закона за държавния служител",
+        "label": "чл. 82, ал. 3 от ЗДСл",
         "slug": "chl-82/al-3"
       },
       "kind": "explicit",
@@ -122103,7 +122107,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041984_15_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -122134,7 +122140,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -122149,7 +122155,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 85, ал. 5 от Закона за държавния служител",
+        "label": "чл. 85, ал. 5 от ЗДСл",
         "slug": "chl-85/al-5"
       },
       "kind": "explicit",
@@ -122161,7 +122167,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000043520_15_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -122192,7 +122200,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -122207,7 +122215,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 3 от Закона за държавния служител",
+        "label": "чл. 104, ал. 3 от ЗДСл",
         "slug": "chl-104/al-3"
       },
       "kind": "explicit",
@@ -122219,7 +122227,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 4,
+        "verdict": "inactive"
       }
     },
     {
@@ -122250,7 +122260,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -122265,7 +122275,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 4 от Закона за държавния служител",
+        "label": "чл. 104, ал. 4 от ЗДСл",
         "slug": "chl-104/al-4"
       },
       "kind": "explicit",
@@ -122277,7 +122287,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -122308,7 +122320,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -122323,7 +122335,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 106, ал. 3 от Закона за държавния служител",
+        "label": "чл. 106, ал. 3 от ЗДСл",
         "slug": "chl-106/al-3"
       },
       "kind": "explicit",
@@ -122335,7 +122347,9 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000054272_15_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -123035,7 +123049,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 9,
         "verdict": "inactive"
       }
@@ -123089,7 +123103,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000129024_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000129024_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123143,7 +123157,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000115200_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000115200_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123203,7 +123217,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000141824_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000141824_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123257,7 +123271,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000181248_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000181248_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123290,7 +123304,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123299,7 +123313,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 78 от Закона за държавния служител",
+        "label": "чл. 78 от ЗДСл",
         "slug": "chl-78"
       },
       "kind": "explicit",
@@ -123311,7 +123325,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000039936_15_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -123342,7 +123358,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123357,7 +123373,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 81б, ал. 4 от Закона за държавния служител",
+        "label": "чл. 81б, ал. 4 от ЗДСл",
         "slug": "chl-81b/al-4"
       },
       "kind": "explicit",
@@ -123369,7 +123385,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041488_15_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -123400,7 +123418,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123415,7 +123433,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 82, ал. 3 от Закона за държавния служител",
+        "label": "чл. 82, ал. 3 от ЗДСл",
         "slug": "chl-82/al-3"
       },
       "kind": "explicit",
@@ -123427,7 +123445,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041984_15_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -123458,7 +123478,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123473,7 +123493,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 85, ал. 5 от Закона за държавния служител",
+        "label": "чл. 85, ал. 5 от ЗДСл",
         "slug": "chl-85/al-5"
       },
       "kind": "explicit",
@@ -123485,7 +123505,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000043520_15_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -123516,7 +123538,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123531,7 +123553,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 3 от Закона за държавния служител",
+        "label": "чл. 104, ал. 3 от ЗДСл",
         "slug": "chl-104/al-3"
       },
       "kind": "explicit",
@@ -123543,7 +123565,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 6,
+        "verdict": "inactive"
       }
     },
     {
@@ -123574,7 +123598,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123589,7 +123613,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 4 от Закона за държавния служител",
+        "label": "чл. 104, ал. 4 от ЗДСл",
         "slug": "chl-104/al-4"
       },
       "kind": "explicit",
@@ -123601,7 +123625,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 7,
+        "verdict": "inactive"
       }
     },
     {
@@ -123632,7 +123658,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -123647,7 +123673,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 106, ал. 3 от Закона за държавния служител",
+        "label": "чл. 106, ал. 3 от ЗДСл",
         "slug": "chl-106/al-3"
       },
       "kind": "explicit",
@@ -123659,7 +123685,9 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000054272_15_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -124359,7 +124387,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 10,
         "verdict": "inactive"
       }
@@ -124413,7 +124441,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000129024_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000129024_15_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -124577,7 +124605,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000115200_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000115200_15_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -124637,7 +124665,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000141824_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000141824_15_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -124691,7 +124719,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000181248_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000181248_15_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -124724,7 +124752,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -124733,7 +124761,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 78 от Закона за държавния служител",
+        "label": "чл. 78 от ЗДСл",
         "slug": "chl-78"
       },
       "kind": "explicit",
@@ -124745,7 +124773,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000039936_15_0",
+        "index": 4,
+        "verdict": "inactive"
       }
     },
     {
@@ -124776,7 +124806,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -124791,7 +124821,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 81б, ал. 4 от Закона за държавния служител",
+        "label": "чл. 81б, ал. 4 от ЗДСл",
         "slug": "chl-81b/al-4"
       },
       "kind": "explicit",
@@ -124803,7 +124833,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041488_15_0",
+        "index": 4,
+        "verdict": "inactive"
       }
     },
     {
@@ -124834,7 +124866,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -124849,7 +124881,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 82, ал. 3 от Закона за държавния служител",
+        "label": "чл. 82, ал. 3 от ЗДСл",
         "slug": "chl-82/al-3"
       },
       "kind": "explicit",
@@ -124861,7 +124893,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041984_15_0",
+        "index": 4,
+        "verdict": "inactive"
       }
     },
     {
@@ -124892,7 +124926,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -124907,7 +124941,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 85, ал. 5 от Закона за държавния служител",
+        "label": "чл. 85, ал. 5 от ЗДСл",
         "slug": "chl-85/al-5"
       },
       "kind": "explicit",
@@ -124919,7 +124953,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000043520_15_0",
+        "index": 4,
+        "verdict": "inactive"
       }
     },
     {
@@ -124950,7 +124986,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -124965,7 +125001,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 3 от Закона за държавния служител",
+        "label": "чл. 104, ал. 3 от ЗДСл",
         "slug": "chl-104/al-3"
       },
       "kind": "explicit",
@@ -124977,7 +125013,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 8,
+        "verdict": "inactive"
       }
     },
     {
@@ -125008,7 +125046,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -125023,7 +125061,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 4 от Закона за държавния служител",
+        "label": "чл. 104, ал. 4 от ЗДСл",
         "slug": "chl-104/al-4"
       },
       "kind": "explicit",
@@ -125035,7 +125073,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 9,
+        "verdict": "inactive"
       }
     },
     {
@@ -125066,7 +125106,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -125081,7 +125121,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 106, ал. 3 от Закона за държавния служител",
+        "label": "чл. 106, ал. 3 от ЗДСл",
         "slug": "chl-106/al-3"
       },
       "kind": "explicit",
@@ -125093,7 +125133,9 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000054272_15_0",
+        "index": 4,
+        "verdict": "inactive"
       }
     },
     {
@@ -125793,7 +125835,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 11,
         "verdict": "inactive"
       }
@@ -125847,7 +125889,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000129024_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000129024_15_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126011,7 +126053,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000115200_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000115200_15_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126071,7 +126113,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000141824_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000141824_15_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126125,7 +126167,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000181248_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000181248_15_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126158,7 +126200,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126167,7 +126209,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 78 от Закона за държавния служител",
+        "label": "чл. 78 от ЗДСл",
         "slug": "chl-78"
       },
       "kind": "explicit",
@@ -126179,7 +126221,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000039936_15_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -126210,7 +126254,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126225,7 +126269,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 81б, ал. 4 от Закона за държавния служител",
+        "label": "чл. 81б, ал. 4 от ЗДСл",
         "slug": "chl-81b/al-4"
       },
       "kind": "explicit",
@@ -126237,7 +126281,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041488_15_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -126268,7 +126314,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126283,7 +126329,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 82, ал. 3 от Закона за държавния служител",
+        "label": "чл. 82, ал. 3 от ЗДСл",
         "slug": "chl-82/al-3"
       },
       "kind": "explicit",
@@ -126295,7 +126341,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041984_15_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -126326,7 +126374,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126341,7 +126389,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 85, ал. 5 от Закона за държавния служител",
+        "label": "чл. 85, ал. 5 от ЗДСл",
         "slug": "chl-85/al-5"
       },
       "kind": "explicit",
@@ -126353,7 +126401,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000043520_15_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -126384,7 +126434,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126399,7 +126449,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 3 от Закона за държавния служител",
+        "label": "чл. 104, ал. 3 от ЗДСл",
         "slug": "chl-104/al-3"
       },
       "kind": "explicit",
@@ -126411,7 +126461,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 10,
+        "verdict": "inactive"
       }
     },
     {
@@ -126442,7 +126494,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126457,7 +126509,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 4 от Закона за държавния служител",
+        "label": "чл. 104, ал. 4 от ЗДСл",
         "slug": "chl-104/al-4"
       },
       "kind": "explicit",
@@ -126469,7 +126521,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 11,
+        "verdict": "inactive"
       }
     },
     {
@@ -126500,7 +126554,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -126515,7 +126569,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 106, ал. 3 от Закона за държавния служител",
+        "label": "чл. 106, ал. 3 от ЗДСл",
         "slug": "chl-106/al-3"
       },
       "kind": "explicit",
@@ -126527,7 +126581,9 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000054272_15_0",
+        "index": 5,
+        "verdict": "inactive"
       }
     },
     {
@@ -127227,7 +127283,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 7,
         "verdict": "inactive"
       }
@@ -127281,7 +127337,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000129024_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000129024_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127445,7 +127501,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000115200_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000115200_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127505,7 +127561,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000141824_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000141824_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127559,7 +127615,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000181248_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000181248_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127592,7 +127648,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127601,7 +127657,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 78 от Закона за държавния служител",
+        "label": "чл. 78 от ЗДСл",
         "slug": "chl-78"
       },
       "kind": "explicit",
@@ -127613,7 +127669,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000039936_15_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -127644,7 +127702,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127659,7 +127717,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 81б, ал. 4 от Закона за държавния служител",
+        "label": "чл. 81б, ал. 4 от ЗДСл",
         "slug": "chl-81b/al-4"
       },
       "kind": "explicit",
@@ -127671,7 +127729,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041488_15_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -127702,7 +127762,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127717,7 +127777,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 82, ал. 5 от Закона за държавния служител",
+        "label": "чл. 82, ал. 5 от ЗДСл",
         "slug": "chl-82/al-5"
       },
       "kind": "explicit",
@@ -127729,7 +127789,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041984_15_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -127760,7 +127822,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127775,7 +127837,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 85, ал. 5 от Закона за държавния служител",
+        "label": "чл. 85, ал. 5 от ЗДСл",
         "slug": "chl-85/al-5"
       },
       "kind": "explicit",
@@ -127787,7 +127849,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000043520_15_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -127818,7 +127882,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127833,7 +127897,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 3 от Закона за държавния служител",
+        "label": "чл. 104, ал. 3 от ЗДСл",
         "slug": "chl-104/al-3"
       },
       "kind": "explicit",
@@ -127845,7 +127909,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -127876,7 +127942,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127891,7 +127957,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 4 от Закона за държавния служител",
+        "label": "чл. 104, ал. 4 от ЗДСл",
         "slug": "chl-104/al-4"
       },
       "kind": "explicit",
@@ -127903,7 +127969,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -127934,7 +128002,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -127949,7 +128017,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 106, ал. 3 от Закона за държавния служител",
+        "label": "чл. 106, ал. 3 от ЗДСл",
         "slug": "chl-106/al-3"
       },
       "kind": "explicit",
@@ -127961,7 +128029,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000054272_15_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -128649,7 +128719,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -128708,7 +128778,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -128767,7 +128837,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -128826,7 +128896,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -128885,7 +128955,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -128944,7 +129014,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -129003,7 +129073,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000119808_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000119808_15_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -129056,7 +129126,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000120832_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000120832_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -129217,7 +129287,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000115200_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000115200_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129276,7 +129346,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000141824_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000141824_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129329,7 +129399,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v22000181248_15_0",
+        "theorem": "Corpus.ZdflRefs0.v23000181248_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129362,7 +129432,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129371,7 +129441,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 78 от Закона за държавния служител",
+        "label": "чл. 78 от ЗДСл",
         "slug": "chl-78"
       },
       "kind": "explicit",
@@ -129382,7 +129452,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000039936_15_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -129413,7 +129485,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129428,7 +129500,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 81б, ал. 4 от Закона за държавния служител",
+        "label": "чл. 81б, ал. 4 от ЗДСл",
         "slug": "chl-81b/al-4"
       },
       "kind": "explicit",
@@ -129439,7 +129511,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041488_15_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -129470,7 +129544,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129485,7 +129559,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 82, ал. 5 от Закона за държавния служител",
+        "label": "чл. 82, ал. 5 от ЗДСл",
         "slug": "chl-82/al-5"
       },
       "kind": "explicit",
@@ -129496,7 +129570,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000041984_15_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -129527,7 +129603,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129542,7 +129618,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 85, ал. 5 от Закона за държавния служител",
+        "label": "чл. 85, ал. 5 от ЗДСл",
         "slug": "chl-85/al-5"
       },
       "kind": "explicit",
@@ -129553,7 +129629,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000043520_15_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -129584,7 +129662,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129599,7 +129677,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 3 от Закона за държавния служител",
+        "label": "чл. 104, ал. 3 от ЗДСл",
         "slug": "chl-104/al-3"
       },
       "kind": "explicit",
@@ -129610,7 +129688,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -129641,7 +129721,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129656,7 +129736,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 104, ал. 4 от Закона за държавния служител",
+        "label": "чл. 104, ал. 4 от ЗДСл",
         "slug": "chl-104/al-4"
       },
       "kind": "explicit",
@@ -129667,7 +129747,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000053248_15_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -129698,7 +129780,7 @@
         "slug": "chl-24/al-2/t-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -129713,7 +129795,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 106, ал. 3 от Закона за държавния служител",
+        "label": "чл. 106, ал. 3 от ЗДСл",
         "slug": "chl-106/al-3"
       },
       "kind": "explicit",
@@ -129724,7 +129806,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v16000054272_15_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -130133,7 +130217,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -130251,7 +130335,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -130421,7 +130505,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 6,
         "verdict": "inactive"
       }
@@ -130643,7 +130727,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000104448_15_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -130862,7 +130946,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v18000093184_15_0",
+        "theorem": "Corpus.ZdflRefs0.v19000093184_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -167340,7 +167424,7 @@
         "from": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000082944_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000082944_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -177517,7 +177601,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000082944_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000082944_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -182319,7 +182403,7 @@
         "to": "2014-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000096784_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000096784_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -195752,7 +195836,7 @@
         "from": "2013-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000027136_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000027136_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -197577,7 +197661,7 @@
         "to": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000082944_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000082944_15_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -198331,7 +198415,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000082944_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000082944_15_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -204170,7 +204254,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -204224,7 +204308,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17050000512_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18050000512_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -204277,7 +204361,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000111104_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000111104_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -204336,7 +204420,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000104448_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000104448_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -208688,7 +208772,7 @@
         "to": "2021-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000111104_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000111104_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -217055,7 +217139,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17050000512_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18050000512_15_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -217110,7 +217194,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17050000512_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18050000512_15_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -222359,7 +222443,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v17000107016_15_0",
+        "theorem": "Corpus.ZdflRefs0.v18000107016_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -222717,7 +222801,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -222828,7 +222912,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -222940,7 +223024,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

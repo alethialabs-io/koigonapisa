@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 892,
+      "references": 894,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -31,7 +31,7 @@
       "ok": 787,
       "inactive": 0,
       "defect": 7,
-      "outOfScope": 98,
+      "outOfScope": 100,
       "unchecked": 0,
       "modules": [
         "Corpus.KtRefs0"
@@ -40,10 +40,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 892,
+      "extracted": 894,
       "inScope": 794,
       "outside": 39,
-      "wholeAct": 59,
+      "wholeAct": 61,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -97906,6 +97906,44 @@
       }
     },
     {
+      "id": "kt-chl-107a-al-8--r1",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 107,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 107а, ал. 8 от КТ",
+        "slug": "chl-107a/al-8"
+      },
+      "tgt": {
+        "act": "zdsl",
+        "path": [],
+        "label": "ЗДСл",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за държавния служител",
+      "start": 137,
+      "end": 165,
+      "live": {
+        "from": "2026-11-03"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "kt-chl-107a-al-9-t-1--r1",
       "src": {
         "act": "kt",
@@ -127721,6 +127759,44 @@
       }
     },
     {
+      "id": "kt-chl-349-al-3--r1",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 349,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 349, ал. 3 от КТ",
+        "slug": "chl-349/al-3"
+      },
+      "tgt": {
+        "act": "zdsl",
+        "path": [],
+        "label": "ЗДСл",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за държавния служител",
+      "start": 58,
+      "end": 86,
+      "live": {
+        "from": "2026-11-03"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "kt-chl-350a-al-3--r1",
       "src": {
         "act": "kt",
@@ -140273,7 +140349,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140363,7 +140439,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140453,7 +140529,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140543,7 +140619,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140627,7 +140703,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140723,7 +140799,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

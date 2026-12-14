@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:17:13Z",
+  "generatedAt": "2026-12-14T23:00:40Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -85,11 +85,11 @@
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 2100,
-        "ok": 1936,
+        "checked": 2102,
+        "ok": 1938,
         "inactive": 158,
         "defect": 6,
-        "outOfScope": 232,
+        "outOfScope": 230,
         "unchecked": 0,
         "modules": [
           "Corpus.DopkRefs0",
@@ -100,8 +100,8 @@
       },
       "coverage": {
         "extracted": 2332,
-        "inScope": 2100,
-        "outside": 70,
+        "inScope": 2102,
+        "outside": 68,
         "wholeAct": 162,
         "steps": 305,
         "failedSteps": 3,
@@ -236,7 +236,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 3813,
+        "references": 3815,
         "findings": {
           "proven": 0,
           "probable": 9,
@@ -245,11 +245,11 @@
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 4862,
-        "ok": 3166,
+        "checked": 4876,
+        "ok": 3180,
         "inactive": 1669,
         "defect": 27,
-        "outOfScope": 684,
+        "outOfScope": 672,
         "unchecked": 0,
         "modules": [
           "Corpus.KsoRefs0",
@@ -259,10 +259,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 5546,
-        "inScope": 4862,
-        "outside": 474,
-        "wholeAct": 210,
+        "extracted": 5548,
+        "inScope": 4876,
+        "outside": 460,
+        "wholeAct": 212,
         "steps": 624,
         "failedSteps": 11,
         "failedAnnexSteps": 0,
@@ -289,7 +289,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.9,
-        "references": 892,
+        "references": 894,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -302,7 +302,7 @@
         "ok": 787,
         "inactive": 0,
         "defect": 7,
-        "outOfScope": 98,
+        "outOfScope": 100,
         "unchecked": 0,
         "modules": [
           "Corpus.KtRefs0"
@@ -311,10 +311,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 892,
+        "extracted": 894,
         "inScope": 794,
         "outside": 39,
-        "wholeAct": 59,
+        "wholeAct": 61,
         "steps": 0,
         "failedSteps": 0,
         "failedAnnexSteps": 0,
@@ -785,11 +785,11 @@
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 1631,
-        "ok": 755,
-        "inactive": 873,
+        "checked": 1673,
+        "ok": 762,
+        "inactive": 908,
         "defect": 3,
-        "outOfScope": 429,
+        "outOfScope": 387,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdflRefs0"
@@ -799,13 +799,66 @@
       },
       "coverage": {
         "extracted": 2060,
-        "inScope": 1631,
-        "outside": 264,
+        "inScope": 1673,
+        "outside": 222,
         "wholeAct": 165,
         "steps": 660,
         "failedSteps": 6,
         "failedAnnexSteps": 3,
         "signalRanges": 2,
+        "deliberate": 0
+      }
+    },
+    {
+      "slug": "zdsl",
+      "kind": "zakon",
+      "title": "Закон за държавния служител",
+      "short": "ЗДСл",
+      "promulgated": {
+        "year": 1999,
+        "number": 67,
+        "date": "1999-07-27"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 78,
+        "date": "2026-08-26",
+        "idObj": 12659
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.7,
+        "references": 383,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
+          "signal": 2
+        }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 335,
+        "ok": 318,
+        "inactive": 14,
+        "defect": 3,
+        "outOfScope": 69,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZdslRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 404,
+        "inScope": 335,
+        "outside": 27,
+        "wholeAct": 42,
+        "steps": 59,
+        "failedSteps": 2,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
         "deliberate": 0
       }
     },
@@ -939,7 +992,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 1240,
+        "references": 1243,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -952,7 +1005,7 @@
         "ok": 1025,
         "inactive": 439,
         "defect": 5,
-        "outOfScope": 274,
+        "outOfScope": 281,
         "unchecked": 0,
         "modules": [
           "Corpus.ZmvrRefs0"
@@ -961,10 +1014,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1743,
+        "extracted": 1750,
         "inScope": 1469,
         "outside": 152,
-        "wholeAct": 122,
+        "wholeAct": 129,
         "steps": 715,
         "failedSteps": 7,
         "failedAnnexSteps": 5,
@@ -1100,7 +1153,7 @@
       "consolidation": "partial",
       "health": {
         "score": 100.0,
-        "references": 367,
+        "references": 368,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -1113,7 +1166,7 @@
         "ok": 322,
         "inactive": 287,
         "defect": 0,
-        "outOfScope": 79,
+        "outOfScope": 80,
         "unchecked": 0,
         "modules": [
           "Corpus.ZpRefs0"
@@ -1122,10 +1175,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 688,
+        "extracted": 689,
         "inScope": 609,
         "outside": 19,
-        "wholeAct": 60,
+        "wholeAct": 61,
         "steps": 605,
         "failedSteps": 11,
         "failedAnnexSteps": 8,
@@ -1167,7 +1220,7 @@
         "ok": 1060,
         "inactive": 852,
         "defect": 47,
-        "outOfScope": 132,
+        "outOfScope": 133,
         "unchecked": 0,
         "modules": [
           "Corpus.ZsvRefs0",
@@ -1177,10 +1230,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2091,
+        "extracted": 2092,
         "inScope": 1959,
         "outside": 43,
-        "wholeAct": 89,
+        "wholeAct": 90,
         "steps": 1796,
         "failedSteps": 6,
         "failedAnnexSteps": 0,
@@ -1348,19 +1401,19 @@
     }
   ],
   "totals": {
-    "acts": 25,
-    "references": 30043,
+    "acts": 26,
+    "references": 30434,
     "proven": 0,
-    "probable": 75,
-    "signal": 89,
-    "extracted": 43165,
-    "inScope": 38618,
-    "checked": 38618,
-    "outside": 2307,
-    "wholeAct": 2240,
-    "steps": 13672,
-    "failedSteps": 534,
-    "signalRanges": 46,
+    "probable": 76,
+    "signal": 91,
+    "extracted": 43582,
+    "inScope": 39011,
+    "checked": 39011,
+    "outside": 2276,
+    "wholeAct": 2295,
+    "steps": 13731,
+    "failedSteps": 536,
+    "signalRanges": 47,
     "deliberate": 22
   }
 }

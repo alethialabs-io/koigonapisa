@@ -28,11 +28,11 @@
     },
     "kernel": {
       "asOf": "2026-12-14",
-      "checked": 2100,
-      "ok": 1936,
+      "checked": 2102,
+      "ok": 1938,
       "inactive": 158,
       "defect": 6,
-      "outOfScope": 232,
+      "outOfScope": 230,
       "unchecked": 0,
       "modules": [
         "Corpus.DopkRefs0",
@@ -43,8 +43,8 @@
     },
     "coverage": {
       "extracted": 2332,
-      "inScope": 2100,
-      "outside": 70,
+      "inScope": 2102,
+      "outside": 68,
       "wholeAct": 162,
       "steps": 305,
       "failedSteps": 3,
@@ -226496,7 +226496,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000007680_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000007680_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -226957,7 +226957,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000038400_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000038400_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -229534,7 +229534,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 7,
         "verdict": "ok"
       }
@@ -270572,7 +270572,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000047104_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000047104_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283535,7 +283535,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v24000068608_2_0",
+        "theorem": "Corpus.DopkRefs1.v25000068608_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283582,7 +283582,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v24000069120_2_0",
+        "theorem": "Corpus.DopkRefs1.v25000069120_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283635,7 +283635,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v24000069120_2_0",
+        "theorem": "Corpus.DopkRefs1.v25000069120_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -300974,7 +300974,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v16050003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v17050003072_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -301029,7 +301029,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v16050003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v17050003072_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -301084,7 +301084,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v16050003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v17050003072_2_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -301139,7 +301139,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v16050003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v17050003072_2_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -307699,7 +307699,7 @@
         "slug": "pzr/par-6/al-5/t-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -307708,7 +307708,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 12 от Закона за държавния служител",
+        "label": "чл. 12 от ЗДСл",
         "slug": "chl-12"
       },
       "kind": "explicit",
@@ -307719,7 +307719,9 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.DopkRefs1.v16000006144_2_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -307801,7 +307803,7 @@
         "slug": "pzr/par-6/al-7"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zdsl",
         "path": [
           {
             "t": "art",
@@ -307816,7 +307818,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 10, ал. 1 от Закона за държавния служител",
+        "label": "чл. 10, ал. 1 от ЗДСл",
         "slug": "chl-10/al-1"
       },
       "kind": "explicit",
@@ -307827,7 +307829,9 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.DopkRefs1.v16000005120_2_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -323603,7 +323607,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -323651,7 +323655,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000003072_2_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -323711,7 +323715,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -323771,7 +323775,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -323825,7 +323829,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -323873,7 +323877,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000003072_2_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -323932,7 +323936,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -323991,7 +323995,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -324044,7 +324048,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000002560_2_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -324091,7 +324095,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000003072_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -324348,7 +324352,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000003072_2_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -325654,7 +325658,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000010240_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000010240_2_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -325979,7 +325983,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000010240_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000010240_2_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -326196,7 +326200,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000010240_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000010240_2_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -327850,7 +327854,7 @@
         "from": "2024-05-02"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v20000006656_2_0",
+        "theorem": "Corpus.DopkRefs1.v21000006656_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -329778,7 +329782,7 @@
         "from": "2025-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -329832,7 +329836,7 @@
         "to": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -330360,7 +330364,7 @@
         "from": "2025-03-31"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000047104_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000047104_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -337285,7 +337289,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -337874,7 +337878,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -340941,7 +340945,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17050000512_2_0",
+        "theorem": "Corpus.DopkRefs1.v18050000512_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -340996,7 +341000,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17050000512_2_0",
+        "theorem": "Corpus.DopkRefs1.v18050000512_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -341056,7 +341060,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133368_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133368_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -341110,7 +341114,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -341164,7 +341168,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -341218,7 +341222,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v17000133383_2_0",
+        "theorem": "Corpus.DopkRefs1.v18000133383_2_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -342468,7 +342472,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342578,7 +342582,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342666,7 +342670,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342753,7 +342757,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342846,7 +342850,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T22:44:19+00:00",
+        "checked": "2026-12-14T23:33:24+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

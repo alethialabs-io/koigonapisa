@@ -292,7 +292,7 @@ def test_zdvp_extractor_other_acts() -> None:
     got = refs("по реда на наредбата по чл. 26 от Закона за пътищата или на наредбата по "
                "чл. 139, ал. 3 – до отстраняване")  # fmt: skip
     assert got == [
-        (UNRESOLVED, "chl-26", "по чл. 26 от Закона за пътищата"),
+        ("zp", "chl-26", "по чл. 26 от Закона за пътищата"),
         ("zdvp", "chl-139/al-3", "по чл. 139, ал. 3"),
     ]
     # … and before the words that lead to the next citation (чл. 167а, ал. 3)

@@ -304,3 +304,14 @@ acts:
       number: 92
       verified: true
       evidence: "ДВ бр. 92/1969 (28.11.1969) — not in the ДВ archive; history note of ЗАНН in ДВ бр. 17/2026, idMat=241067 (обн., ДВ, бр. 92 от 1969 г.)"
+
+  - slug: zp
+    kind: zakon
+    title: Закон за пътищата
+    short: ЗП
+    forms: [Закона за пътищата]
+    promulgated:
+      year: 2000
+      number: 26
+      verified: true
+      evidence: "ДВ бр. 26/2000 (29.03.2000, извънреден), idObj=4144 — the issue PDF (idFileAtt=148822); history note in ДВ бр. 63/2025, idMat=236330"

@@ -3174,3 +3174,262 @@ acts:
         #121 reading) list no material that amends the Правилник. The base (бр. 76/2006,
         idObj 325) is the ДВ material "Правилник за прилагане на Закона за данък върху
         добавената стойност" of the Министерство на финансите in the issue's TOC.
+
+  zp:
+    # Rebuilt from ДВ alone (#122, rule 1). The act (ДВ бр. 26/2000, извънреден) and its
+    # amendments of 2000–2002 are on dv.parliament.bg only as the PDF of the whole issue
+    # ("Изтегли броя"; the idFileAtt is the target of that link's postback on
+    # broeveList.faces). Unlike ДВ бр. 1/2001 (ЗУТ), these PDFs (re-rendered by Ghostscript)
+    # have a usable text layer, so each act is cut out with `murtvi parse dv-pdf` and
+    # committed under data/dvpdf/; the PDF and the text are pinned by sha256. In force
+    # three days after promulgation (ЗНА чл. 40, ал. 1): the act has no in-force clause.
+    base:
+      pdf: {idFileAtt: 148822, sha256: ae0421cdceec47b9438cd0b6877a96a17f844295695ef7ed7b80799047c59f66,
+            year: 2000, number: 26, date: "2000-03-29", idObj: 4144,
+            text: dvpdf/zp-2000-26.txt,
+            textSha256: 3a0f79b33f97148c0a97a65b2a9a2ebaa08061885c4e62acecc891fa00782665}
+    amendments:
+      # бр. 88/2000
+      - short: ЗИД на ЗП
+        act: "Закон за изменение и допълнение на Закона за пътищата"
+        pdf: {idFileAtt: 162417, sha256: d8a22b63ed5be21a31710d99ebc759e149fc2b2c0f8df894b418a5d8aa176412,
+              year: 2000, number: 88, date: "2000-10-27", idObj: 4377,
+              text: dvpdf/zid-zp-2000-88.txt,
+              textSha256: b554f9e10f52822de88be998f3c8d24749518a81dd7da86e2ab2e0bbe58a93ee}
+      # бр. 111/2001: § 54 of the ПЗР of the State Budget Act for 2002 (чл. 48, ал. 2)
+      - short: ЗДБРБ за 2002 г.
+        act: "Закон за държавния бюджет на Република България за 2002 г."
+        pdf: {idFileAtt: 142390, sha256: 83f7f937c0961c3c3861952ba8bde4563e1f3793100b5dfeae09c23e4b78b18e,
+              year: 2001, number: 111, date: "2001-12-28", idObj: 3994,
+              text: dvpdf/zdbrb-2001-111.txt,
+              textSha256: 61b788137feb7be338e19f270fddcb65d5ef7e762fd9c523e9eb0c6cc5c7b066}
+      # бр. 47/2002: § 21 of the ЗИД на Закона за железопътния транспорт (чл. 48, т. 3)
+      - short: ЗИД на ЗЖТ
+        act: "Закон за изменение и допълнение на Закона за железопътния транспорт"
+        pdf: {idFileAtt: 131200, sha256: b6d04a57b9f909966dc69e96b074872b416b217fec944220005766e2ffb5df1d,
+              year: 2002, number: 47, date: "2002-05-10", idObj: 3594,
+              text: dvpdf/zid-zzht-2002-47.txt,
+              textSha256: d231471c767a679afea3402579e2dfb5f1560ef19212aadc983fe05e01bae7e1}
+      # бр. 118/2002: § 22 of the ЗИД на Закона за акцизите (чл. 45, 46)
+      - short: ЗИД на ЗА
+        act: "Закон за изменение и допълнение на Закона за акцизите"
+        pdf: {idFileAtt: 142382, sha256: b6cf50fb2681d0f1661a07776cefa1cd81339e46bc5b9de5a1582bcf6456a3d2,
+              year: 2002, number: 118, date: "2002-12-20", idObj: 3989,
+              text: dvpdf/zid-za-2002-118.txt,
+              textSha256: 6f9a4c4538866f0b031e0e89a08e3e7ee6c40962d196de45229ea0def4b54c35}
+      # бр. 9/2003
+      - {idMat: 100331, idObj: 3150, parliament: null, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 112/2003
+      - {idMat: 124267, idObj: 3263, parliament: null, short: ЗИД на ЗА,
+         act: "Закон за изменение и допълнение на Закона за акцизите"}
+      # бр. 6/2004
+      - {idMat: 22241, idObj: 1643, parliament: null, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 14/2004
+      - {idMat: 21623, idObj: 1604, parliament: null, short: ЗРР,
+         act: "Закон за регионалното развитие"}
+      # бр. 88/2005
+      - {idMat: 994, idObj: 231, parliament: null, short: ЗИД на ЗД,
+         act: "Закон за изменение и допълнение на Закона за далекосъобщенията"}
+      # бр. 104/2005
+      - {idMat: 1189, idObj: 247, parliament: null, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 30/2006
+      - {idMat: 1655, idObj: 279, parliament: null, short: АПК,
+         act: "Административнопроцесуален кодекс"}
+      # бр. 36/2006
+      - {idMat: 1746, idObj: 285, parliament: null, short: ЗК,
+         act: "Закон за концесиите"}
+      # бр. 64/2006
+      - {idMat: 2325, idObj: 313, parliament: null, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 102/2006
+      - {idMat: 2971, idObj: 351, parliament: null, short: ЗЗБ,
+         act: "Закон за защита при бедствия"}
+      # бр. 105/2006
+      - {idMat: 3000, idObj: 354, parliament: null, short: ЗД на ЗП,
+         act: "Закон за допълнение на Закона за пътищата"}
+      # бр. 108/2006
+      - {idMat: 3060, idObj: 357, parliament: null, short: ЗДБРБ за 2007 г.,
+         act: "Закон за държавния бюджет на Република България за 2007 г."}
+      # бр. 59/2007
+      - {idMat: 3951, idObj: 416, parliament: null, short: ГПК,
+         act: "Граждански процесуален кодекс"}
+      # бр. 43/2008
+      - {idMat: 5124, idObj: 513, parliament: null, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 69/2008
+      - {idMat: 7279, idObj: 701, parliament: null, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 69/2008
+      - {idMat: 7316, idObj: 701, parliament: null, short: ЗИД на ЗМВР,
+         act: "Закон за изменение и допълнение на Закона за Министерството на вътрешните работи"}
+      # бр. 12/2009
+      - {idMat: 16044, idObj: 983, parliament: null, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      # бр. 41/2009
+      - {idMat: 21369, idObj: 1481, parliament: null, short: ЗИД на ЗЗ,
+         act: "Закон за изменение и допълнение на Закона за здравето"}
+      # бр. 42/2009
+      - {idMat: 21752, idObj: 1501, parliament: null, short: ЗИД на ЗА,
+         act: "Закон за изменение и допълнение на Закона за администрацията"}
+      # бр. 75/2009
+      - idMat: 25034
+        idObj: 1804
+        parliament: 9640
+        short: ЗИД на ЗП
+        act: "Закон за изменение и допълнение на Закона за пътищата"
+        overrides:
+          # § 21, т. 1 „… упълномощено от него длъжностно лице“ in чл. 26, ал. 3
+          - instruction: "§ 21, т. 1"
+            kind: replace-words
+            old: "изпълнителния директор на агенцията или от упълномощено от него длъжностнолице"
+            ambiguous: true
+            reason: >-
+              Цитира „… упълномощено от него длъжностно лице“; текстът на чл. 26, ал. 3 гласи
+              „длъжностнолице“, както е обнародван в ДВ бр. 6/2004, § 10 (слято в ДВ); едно
+              място в алинеята.
+      # бр. 82/2009
+      - {idMat: 25812, idObj: 1823, parliament: 9704, short: ЗИ на ЗРР,
+         act: "Закон за изменение на Закона за регионалното развитие"}
+      # бр. 93/2009
+      - {idMat: 26935, idObj: 1885, parliament: 9689, short: ЗИД на ЗМВР,
+         act: "Закон за изменение и допълнение на Закона за Министерството на вътрешните работи"}
+      # бр. 87/2010
+      - {idMat: 38753, idObj: 2362, parliament: 9843, short: ЗИД на ЗДС,
+         act: "Закон за изменение и допълнение на Закона за държавната собственост"}
+      # бр. 19/2011
+      - {idMat: 45944, idObj: 2581, parliament: 10047, short: ЗГ,
+         act: "Закон за горите"}
+      # бр. 39/2011
+      - {idMat: 49616, idObj: 2665, parliament: 10105, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 55/2011
+      - {idMat: 54514, idObj: 2728, parliament: 13567, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 99/2011
+      - {idMat: 59467, idObj: 2840, parliament: null, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2012 г."}
+      # бр. 38/2012
+      - {idMat: 64582, idObj: 2995, parliament: 13742, short: ЗИД на ЗДС,
+         act: "Закон за изменение и допълнение на Закона за държавния служител"}
+      # бр. 44/2012
+      - {idMat: 65184, idObj: 3014, parliament: 13882, short: ЗИД на ЗМВР,
+         act: "Закон за изменение и допълнение на Закона за Министерството на вътрешните работи"}
+      # бр. 47/2012
+      - {idMat: 65541, idObj: 3017, parliament: 13831, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 53/2012
+      - {idMat: 66119, idObj: 3034, parliament: 13631, short: ЗУО,
+         act: "Закон за управление на отпадъците"}
+      # бр. 15/2013
+      - {idMat: 72906, idObj: 3352, parliament: 14142, short: ЗПФ,
+         act: "Закон за публичните финанси"}
+      # бр. 66/2013
+      - {idMat: 77670, idObj: 3545, parliament: 14467, short: ЗИД на ЗУТ,
+         act: "Закон за изменение и допълнение на Закона за устройство на територията"}
+      # бр. 16/2014
+      - {idMat: 82758, idObj: 4029, parliament: 14638, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 53/2014
+      - {idMat: 86030, idObj: 4271, parliament: 14662, short: ЗМВР,
+         act: "Закон за Министерството на вътрешните работи"}
+      # бр. 98/2014
+      - {idMat: 90097, idObj: 4393, parliament: 15061, short: ЗИД на ЗУТ,
+         act: "Закон за изменение и допълнение на Закона за устройство на територията"}
+      # бр. 10/2015
+      - {idMat: 91759, idObj: 4526, parliament: 15066, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 14/2015
+      - {idMat: 92194, idObj: 4566, parliament: 15170, short: ЗИД на ЗМВР,
+         act: "Закон за изменение и допълнение на Закона за Министерството на вътрешните работи"}
+      # бр. 37/2015
+      - {idMat: 94391, idObj: 4718, parliament: 15336, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
+      # бр. 61/2015
+      - {idMat: 96406, idObj: 4868, parliament: 15267, short: ЗНСО,
+         act: "Закон за Националната служба за охрана"}
+      # бр. 95/2015
+      - {idMat: 99076, idObj: 5391, parliament: null, short: ЗС,
+         act: "Закон за счетоводството"}
+      # бр. 101/2015
+      - {idMat: 99473, idObj: 5486, parliament: 15414, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 30/2016
+      - {idMat: 102593, idObj: 5737, parliament: 42022, short: ЗИ на ЗП,
+         act: "Закон за изменение на Закона за пътищата"}
+      # бр. 75/2016
+      - {idMat: 107661, idObj: 6122, parliament: 42263, short: ЗИД на ЗКПО,
+         act: "Закон за изменение и допълнение на Закона за корпоративното подоходно облагане"}
+      # бр. 11/2017
+      - {idMat: 111481, idObj: 6524, parliament: 66505, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 89/2017
+      - {idMat: 119313, idObj: 7479, parliament: 77830, short: ЗИ на ЗП,
+         act: "Закон за изменение на Закона за пътищата"}
+      # бр. 96/2017
+      - {idMat: 120044, idObj: 7559, parliament: 66626, short: ЗК,
+         act: "Закон за концесиите"}
+      # бр. 31/2018
+      - {idMat: 124967, idObj: 7901, parliament: 78000, short: ЗИД на ЗОПБ,
+         act: "Закон за изменение и допълнение на Закона за ограничаване на плащанията в брой"}
+      # бр. 80/2018
+      - {idMat: 130146, idObj: 8281, parliament: 78172, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 105/2018
+      - {idMat: 132873, idObj: 8699, parliament: 156802, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
+      # бр. 60/2019
+      - {idMat: 139795, idObj: 9484, parliament: 157058, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 14/2020
+      - {idMat: 145831, idObj: 10001, parliament: 157264, short: ЗИД на ВЗ,
+         act: "Закон за изменение и допълнение на Валутния закон"}
+      # бр. 60/2020
+      - {idMat: 149452, idObj: 10179, parliament: 157302, short: ЗИД на ЗАП,
+         act: "Закон за изменение и допълнение на Закона за автомобилните превози"}
+      # бр. 17/2021
+      - {idMat: 155952, idObj: 10358, parliament: 163492, short: ЗИД на ЗК,
+         act: "Закон за изменение и допълнение на Закона за концесиите"}
+      # бр. 23/2021
+      - {idMat: 156458, idObj: 10364, parliament: 163512, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 14/2023
+      - {idMat: 185903, idObj: 11101, parliament: 164667, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 66/2023
+      - {idMat: 198020, idObj: 11299, parliament: 164945, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2023 г."}
+      # бр. 13/2024
+      - {idMat: 205801, idObj: 11481, parliament: 164821, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 39/2024
+      - {idMat: 214101, idObj: 11598, parliament: 165349, short: ЗД на ЗП,
+         act: "Закон за допълнение на Закона за пътищата"}
+      # бр. 26/2025
+      - {idMat: 233694, idObj: 11945, parliament: 166100, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2025 г."}
+      # бр. 63/2025
+      - {idMat: 236330, idObj: 12058, parliament: 166357, short: ЗИД на ЗП,
+         act: "Закон за изменение и допълнение на Закона за пътищата"}
+      # бр. 64/2025
+      - {idMat: 236331, idObj: 12059, parliament: 166333, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        History note of ЗП in ДВ бр. 63/2025 (idMat=236330, ЗИД на ЗП): 64 amending issues, бр.
+        88/2000 to бр. 26/2025, plus бр. 63/2025 itself. The four issues before 2003 (бр. 88/2000,
+        111/2001, 47/2002, 118/2002) are read from the issue PDFs; in each, the law that names
+        ЗП followed by "(обн." / "(ДВ" was found in the issue text. For the 61 issues of
+        2003–2025 (the note's and бр. 63/2025), every law of the Народно събрание and every КС
+        act of each issue (every page of its contents) was searched for "Закона за пътищата"
+        followed by "(обн." / "(ДВ": one material in each, two in бр. 69/2008 (ЗИД на ЗП, ЗИД
+        на ЗМВР). Not found: бр. 32/2009 is in every note from бр. 41/2009 on, but none of
+        the three laws of the issue names ЗП, and the issue PDF (idFileAtt=80011) does not
+        name it either. бр. 60/2020 (ЗИД на Закона за автомобилните превози, § 62) amends §
+        33 of the ПЗР of the ЗИД на ЗП (бр. 80/2018), not ЗП: no step. After бр. 63/2025
+        (#121): every law of the Народно събрание and every КС act in the 163 issues from бр.
+        64/2025 to бр. 111/2026 (11.12.2026, the latest) was read: one amends ЗП, the ЗИД на
+        ЗДвП of бр. 64/2025 (§ 110).

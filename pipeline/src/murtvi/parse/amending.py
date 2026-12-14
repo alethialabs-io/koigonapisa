@@ -201,6 +201,12 @@ RE_DELETE_WORDS_LIST = _rx(
     r"|(?<!(?:след|пред)\s+)(?:думите|думата)\s+(?P<olds>" + _Q
     + r"\s+и\s+(?:думите|думата)\s+" + _Q + r")\s+се\s+заличават"
 )  # fmt: skip
+#: "В ал. 3 думите „съответно Национална компания „Стратегически инфраструктурни
+#: проекти“ и изречение второ се заличават." (ДВ бр. 10/2015, § 1, ЗП чл. 30)
+RE_DELETE_WORDS_AND_SENTENCE = _rx(
+    _WORDS + r"\s+(?P<old>" + _Q + r")\s+и\s+изречение\s+"
+    r"(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличават"
+)
 RE_DELETE_WORDS = _rx(
     _WORDS + r"\s+(?P<old>" + _Q + r")(?:\s+и\s+[^„“]{0,40}?)?\s+се\s+заличава(?:т)?"
 )
@@ -358,11 +364,22 @@ def _unquote(q: str) -> str:
 
 
 _NEXT_CLAUSE_RE = regex.compile(
-    r"\s*(?:,\s*)?(?:и|а)\s+(?:думите|думата|след|числото|накрая)\b"
+    r"\s*(?:,\s*)?(?:и|а)\s+"
+    # "…“, а в т. 3 думата „получила“ се заменя …" (ДВ бр. 64/2006, § 24): a unit first
+    # "…“, а в изречение второ накрая се поставя …" (бр. 63/2025, § 2)
+    r"(?:в\s+(?:(?:чл\.|ал\.|т\.|б\.|буква)\s*[\dа-я]+(?:,\s*(?:ал\.|т\.)\s*\d+[а-я]?)*"
+    r"|изречение\s+[а-я]+)\s+)?"
+    r"(?:думите|думата|след|числото|накрая)\b"
     # "се добавя „глава първа „а“, след думите „…“ се добавя …" (ДВ бр. 61/2025, § 45)
     r"|\s*,\s*след\s+(?:думите|думата)\b"
     # "думите „…, букви „б“ и „г“ се заменят с …" (ДВ бр. 9/2017, § 12)
     r"|\s+се\s+(?:заменя(?:т)?|заличава(?:т)?)\b"
+    # "думите „… „Стратегически инфраструктурни проекти“ и изречение второ се заличават"
+    # (ДВ бр. 10/2015, § 1)
+    r"|\s+и\s+изречение\s+[а-я]+\s+се\s+заличават\b"
+    # "се добавя „наричана „Директива 1999/62/ЕО“ и се създава изречение второ: …" (ДВ бр.
+    # 80/2018, § 2, т. 5)
+    r"|\s+и\s+се\s+създава(?:т)?\s+(?:ново\s+|нови\s+)?изречени[ея]\b"
 )
 #: "… се добавя „или на Агенция „Митници“." (ДВ бр. 93/2011, § 4): the end of the text
 _END_CLOSE_RE = regex.compile(r"[.;]?\s*$")
@@ -920,6 +937,17 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     rest = regex.sub(r"\bбувка\b", "буква", rest)  # "се създава бувка „г“" (ДВ бр. 88/2023, § 30)
     rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
     rest = _close_nested(rest)
+    # "В § 1а накрая се поставя запетая и се добавя „и въвежда изисквания на Директива
+    # (ЕС) 2022/362 … инфраструктури." (ДВ бр. 63/2025, § 9): the last quote is never
+    # closed; it closes before the instruction's final mark
+    last = rest.rfind("„")
+    if (
+        last >= 0
+        and "“" not in rest[last:]
+        and rest.count("„") > rest.count("“")
+        and regex.search(r"[.;]\s*$", rest)
+    ):
+        rest = regex.sub(r"\s*([.;])\s*$", r"“\1", rest)
     rest = _punctuation_as_words(rest)
     # "думите по „чл. 234 и 235“ се заменят" (ДВ бр. 86/2018, § 112): a misplaced quote
     rest = regex.sub(r"\b(думите|думата)\s+по\s+(?=„)", r"\1 ", rest)
@@ -1076,6 +1104,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             continue
         consumed.append(m.span())
         found.append((m.start(), m.end(), "prepend-words", {"new": _unquote(m.group("new"))}))
+    for m in RE_DELETE_WORDS_AND_SENTENCE.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        # the sentence first: the words, in an earlier sentence, keep its number
+        found.append((m.start(), m.end(), "delete-words", {"sentence": m.group("w").lower()}))
+        found.append((m.start(), m.end(), "delete-words",
+                      {"old": _unquote(m.group("old")), "sentence": None}))  # fmt: skip
     for m in RE_DELETE_WORDS.finditer(rest):
         if not free(m):
             continue

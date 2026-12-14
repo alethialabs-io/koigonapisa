@@ -127,7 +127,10 @@ def _keeps_hyphen(head: str, tail: str, vocab: set[str]) -> bool:
     """Whether a hyphen at the end of a line is part of the word ("по-голям",
     "строително-ремонтни") rather than a break inside it ("сред-ство"). The issue's
     own words decide: the hyphenated form, then the closed-up form; failing both, only
-    the comparative prefixes "по"/"най" keep it."""
+    the comparative prefixes "по"/"най" keep it. After a digit the hyphen is always
+    kept: no word is broken after a digit, so "6-" + "месечен" is "6-месечен"."""
+    if re.search(r"\d$", head) and re.match(r"[А-Яа-я]", tail):
+        return True
     a = re.search(r"([А-Яа-я]+(?:-[А-Яа-я]+)*)$", head)
     b = _WORD_RE.match(tail)
     if a is None or b is None:

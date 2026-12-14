@@ -676,17 +676,26 @@ class ActState:
     @staticmethod
     def _other_quotes(scope: list[Node], needle: str) -> str | None:
         """The words with their „ and “ wherever the text puts them, if exactly one place
-        matches; a quote left open at its end takes the “ that follows."""
-        parts = [re.escape(x) for x in re.split(r"[„“]", needle)]
-        rx = re.compile(r"[„“]?".join(parts))
-        found: set[str] = set()
-        for n in scope:
-            for m in rx.finditer(n.text):
-                got = m.group(0)
-                if got.count("„") > got.count("“") and n.text[m.end() : m.end() + 1] == "“":
-                    got += "“"
-                found.add(got)
-        return found.pop() if len(found) == 1 else None
+        matches; a quote left open at its end takes the “ that follows. Failing that, an
+        inner quote may also close after any word: „Фонд „Републиканска пътна
+        инфраструктура към министъра на финансите“ for "Фонд „Републиканска пътна
+        инфраструктура“ към министъра на финансите" (ДВ бр. 69/2008, § 5, ЗП чл. 19)."""
+        split = re.split(r"[„“]", needle)
+        for loose in (False, True):
+            parts = [re.escape(x) for x in split]
+            if loose:
+                parts = [re.sub(r"(?:\\ )+", "“?\\\\s+", p) for p in parts]
+            rx = re.compile(r"[„“]?".join(parts))
+            found: set[str] = set()
+            for n in scope:
+                for m in rx.finditer(n.text):
+                    got = m.group(0)
+                    if got.count("„") > got.count("“") and n.text[m.end() : m.end() + 1] == "“":
+                        got += "“"
+                    found.add(got)
+            if found:
+                return found.pop() if len(found) == 1 else None
+        return None
 
     def _other_ending(self, scope: list[Node], needle: str, op: AmendOp) -> str | None:
         """The words with one of them (of 6+ letters) ending otherwise, if the unit has
@@ -867,7 +876,11 @@ class ActState:
                 hits = self._occurrences(scope, got, op)
                 needle = got
                 op = replace(op, anchor=got)
-        if not hits and ("„" in needle or "“" in needle) and op.kind == "delete-words":
+        if (
+            not hits
+            and ("„" in needle or "“" in needle)
+            and op.kind in ("delete-words", "replace-words")
+        ):
             # "думите „документ за сключена задължителна застраховка „Гражданска отговорност“
             # на автомобилистите“ се заличават" in "… „Гражданска отговорност на
             # автомобилистите“" (ДВ бр. 51/2007, § 56, ЗДвП чл. 183, ал. 1, т. 1): the inner
@@ -1421,6 +1434,12 @@ class ActState:
         k = _SENTENCE_ORD.get(op.sentence or "", 0)
         starts = [0, *(x.end() for x in _SPLIT_RE.finditer(n.text))]
         if op.sentence == "последно" or k == len(starts) + 1:
+            n.text = _tidy(n.text + " " + new)
+        elif k == len(starts) + 2:
+            # "В ал. 9 се създава изречение четвърто" (ДВ бр. 63/2025, § 2, ЗП чл. 10), in
+            # force before the law that creates изречение трето (бр. 64/2025, § 110, in force
+            # later): the sentence goes last; the later one is put before it in its turn
+            step.warnings.append(f"{n.slug} has {len(starts)} sentences; sentence {k} added last")
             n.text = _tidy(n.text + " " + new)
         elif 1 <= k <= len(starts):
             i = starts[k - 1]

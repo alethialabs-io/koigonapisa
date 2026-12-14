@@ -127,12 +127,18 @@ def _rx(pattern: str) -> regex.Pattern[str]:
     return regex.compile(_DEFINE + pattern, regex.IGNORECASE | regex.V1)
 
 
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|текстът|текста|изразът|абревиатурата|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|текстът|текста|изразът|абревиатурата|съкращението|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
     r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза|думата)\s+(?P<old>" + _Q
     + r")\s+се\s+заменя\s+(?:със|с)\s+запетая"
+)  # fmt: skip
+#: "след думите „X“ съюзът „или“ се заличава" (ДВ бр. 14/2020, § 13, ЗДДФЛ): delete the
+#: conjunction that follows X, not every "или" of the unit.
+RE_CONJ_DELETE = _rx(
+    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза)\s+(?P<old>" + _Q
+    + r")\s+се\s+заличава"
 )  # fmt: skip
 #: "съюзът „и“ след думите „X“ се заменя със запетая" (ДВ бр. 1/2011, § 51): the same.
 RE_CONJ_COMMA_AFTER = _rx(
@@ -865,6 +871,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         a = _unquote(m.group("anchor"))
         found.append((m.start(), m.end(), "replace-words",
                       {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
+    for m in RE_CONJ_DELETE.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        kw_del: dict[str, Any] = {"old": _unquote(m.group("old")),
+                                  "near": _unquote(m.group("anchor"))}  # fmt: skip
+        found.append((m.start(), m.end(), "delete-words", kw_del))
     for m in RE_CONJ_COMMA_AFTER.finditer(rest):
         if not free(m):
             continue
@@ -1346,6 +1359,7 @@ def classify_act(act: ParsedAct) -> list[AmendOp]:
     by_slug: dict[str, ParsedUnit] = {u.slug: u for u in act.units}
     ctxs: dict[str, _Ctx] = {}
     ops: list[AmendOp] = []
+    prev: dict[str, list[AmendOp]] = {}  # the ops of the last unit under each parent
     for u in act.units:
         if u.is_heading:
             continue
@@ -1362,8 +1376,36 @@ def classify_act(act: ParsedAct) -> list[AmendOp]:
             text, parent_ctx, unit=u.slug, payload=u.quoted, in_supplementary=supplementary
         )
         ctxs[u.slug] = ctx
+        follow_new_unit(unit_ops, prev.get(u.parent or ""))
+        prev[u.parent or ""] = unit_ops
         ops.extend(unit_ops)
     return ops
 
 
-__all__ = ["AmendOp", "OpKind", "classify_act", "classify_text", "extract_in_force"]
+def follow_new_unit(ops: list[AmendOp], before: list[AmendOp] | None) -> None:
+    """ "2. В ал. 4 се създава нова т. 8: „…“ 3. Досегашната т. 8 става т. 9." (ДВ бр.
+    110/2026, § 12 of the ЗИД на ЗДДФЛ): the old т. 8 that makes room for the new one is
+    the т. 8 of ал. 4, which the previous item of the same § named."""
+    if not before:
+        return
+    for o in ops:
+        if o.kind != "renumber" or len(o.targets) != 1 or len(o.to) != 1:
+            continue
+        new = [t for b in before if b.kind == "insert" and b.act == o.act for t in b.targets]
+        src, dst = o.targets[0], o.to[0]
+        if len(src) != len(dst) or src[:-1] != dst[:-1]:
+            continue
+        for t in new:
+            if len(t) > len(src) and t[-1] == src[-1] and t[: len(src) - 1] == src[:-1]:
+                o.targets, o.to = [(*t[:-1], src[-1])], [(*t[:-1], dst[-1])]
+                break
+
+
+__all__ = [
+    "AmendOp",
+    "OpKind",
+    "classify_act",
+    "classify_text",
+    "extract_in_force",
+    "follow_new_unit",
+]

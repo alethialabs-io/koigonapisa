@@ -547,3 +547,60 @@ def test_an_unclosed_quote_ends_at_the_amending_acts_own_heading() -> None:
     tops = split_instructions(lines)
     assert [t.label for t in tops] == ["§ 15", "§ 16", "§ 19"]
     assert tops[0].children[0].payload[-1].startswith("55.")
+
+
+def test_new_text_one_quote_short_ends_at_the_next_item() -> None:
+    """ДВ бр. 106/2008, § 18 of the ЗИД на ЗДДФЛ: т. 14 of the new text opens „Застраховки
+    „Живот“ and closes one quote, so the new text is never closed. "2. Точки 22 и 23 се
+    отменят." is the § 's next item, not a point of the new text (which ran to 14)."""
+    lines = [
+        "§ 18. В § 1 от допълнителните разпоредби се правят следните изменения и допълнения:",
+        "1. Точки 11 - 14 се изменят така:",
+        "„11. „Разпореждане“ са сделките:",
+        "а) с дялове;",
+        "13. „Доброволно здравно осигуряване“ е осигуряването.",
+        "14. „Застраховки „Живот“ са видовете застраховки по раздел I, т. 1 и 3.“",
+        "2. Точки 22 и 23 се отменят.",
+        "3. В т. 24 след думите „Лечебни заведения“ се добавя „за целите“.",
+    ]
+    (sec,) = split_instructions(lines)
+    assert [c.label for c in sec.children] == ["§ 18, т. 1", "§ 18, т. 2", "§ 18, т. 3"]
+    assert len(sec.children[0].payload) == 4
+    assert sec.children[1].text == "Точки 22 и 23 се отменят."
+
+
+def test_conjunction_deleted_after_the_named_words_only() -> None:
+    """ДВ бр. 14/2020, § 13 (ЗИД на Валутния закон, ЗДДФЛ § 1, т. 12 ДР): "след думите
+    „държава – членка на Европейския съюз“ съюзът „или“ се заличава": the "или" after those
+    words; "осигуряване или с осигуряването" later in the point stays."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    act = parse_structure([
+        "ЗАКОН", "за примерните препратки",
+        "Чл. 1. Лицата от държава - членка на Европейския съюз, или на друга държава, "
+        "свързани с пенсионното осигуряване или с осигуряването.",
+    ])[0]  # fmt: skip
+    st_ = ActState.from_parsed(act, "base")
+    raw = ("В чл. 1 след думите „държава – членка на Европейския съюз“ съюзът „или“ се "
+           "заличава.")  # fmt: skip
+    ops, _ = classify_text(raw, _Ctx(), unit="§ 13")
+    assert [(o.kind, o.old, o.near) for o in ops] == [
+        ("delete-words", "или", "държава – членка на Европейския съюз")
+    ]
+    s = st_.apply(ops[0], ch())
+    assert s.ok, s.reason
+    assert st_.nodes["chl-1"].text == (
+        "Лицата от държава - членка на Европейския съюз, на друга държава, свързани с "
+        "пенсионното осигуряване или с осигуряването."
+    )
+
+
+def test_abbreviation_deleted_from_a_slashed_list() -> None:
+    """ "В чл. 23, т. 1 съкращението „ДЕЛК“ се заличава." in "ТЕЛК/ДЕЛК/НЕЛК" (ДВ бр.
+    40/2012, § 20, ЗДДФЛ): "ТЕЛК/НЕЛК"."""
+    act = parse_structure(["ЗАКОН", "за примерните препратки",
+                           "Чл. 1. Копие на решение на ТЕЛК/ДЕЛК/НЕЛК."])[0]  # fmt: skip
+    st_ = ActState.from_parsed(act, "base")
+    s = st_.apply(AmendOp("delete-words", "§ 20", "съкращението „ДЕЛК“ се заличава",
+                          targets=[P("chl-1")], old="ДЕЛК"), ch())  # fmt: skip
+    assert s.ok and st_.nodes["chl-1"].text == "Копие на решение на ТЕЛК/НЕЛК."

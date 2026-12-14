@@ -10,6 +10,8 @@ import os
 import re
 import shutil
 import subprocess
+import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -68,12 +70,28 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
     lake = _lake()
     env = {**os.environ, "PATH": f"{Path(lake).parent}:{os.environ.get('PATH', '')}"}
     mods = sorted(f"Corpus.{p.stem}" for p in em.files)
-    r = subprocess.run(
-        [lake, "build", *mods], cwd=kernel, env=env, capture_output=True, text=True, check=False
+    # #6: time and peak memory of the build, and each module's own time, in the log
+    timed = (
+        ["/usr/bin/time", "-v"]
+        if Path("/usr/bin/time").exists() and sys.platform == "linux"
+        else []
     )
+    t0 = time.monotonic()
+    r = subprocess.run(
+        [*timed, lake, "build", "-v", *mods], cwd=kernel, env=env, capture_output=True,
+        text=True, check=False,
+    )  # fmt: skip
+    print(f"certify: lake build {time.monotonic() - t0:.0f} s for {len(mods)} modules")
+    for line in r.stdout.splitlines():
+        if re.search(r"Built Corpus\.\S+.*\(\d", line):
+            print("certify:", line.strip())
+    if mrss := re.search(r"Maximum resident set size \(kbytes\): (\d+)", r.stderr):
+        print(f"certify: peak memory {int(mrss.group(1)) / 1024 / 1024:.2f} GB")
     if r.returncode != 0:
         raise CertifyError(f"lake build failed:\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}")
+    t1 = time.monotonic()
     axioms = audit_axioms(kernel, em, lake, env)
+    print(f"certify: axiom audit {time.monotonic() - t1:.0f} s")
     bad = {t: a for t, a in axioms.items() if not set(a) <= ALLOWED_AXIOMS}
     if bad:
         raise CertifyError(f"non-standard axioms: {bad}")

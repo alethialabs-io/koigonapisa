@@ -353,3 +353,23 @@ def test_stop_after_a_repealed_designator() -> None:
     doc = read_seed(text, type_word="КОДЕКС")
     assert doc.lines[2].startswith("(2) ") and doc.lines[2].endswith("⟨отм.⟩")
     assert doc.lines[3].startswith("3. ") and doc.lines[3].endswith("⟨отм.⟩")
+
+
+def test_bbox_mtsp_ragged_page() -> None:
+    # КСО ПЗР § 4 (МТСП): a page set ragged right, first-line indent 4.7 pt; "глава осма."
+    # continues the sentence and is no chapter heading
+    rows = [
+        (92.3, 526.6, 12.9, "Чл. 1. (1) Текст на член с достатъчно дълъг ред, за да е пълен ред."),
+        (97.0, 300.0, 12.9, "1. точка;"),
+        (73.6, 469.2, 12.9, "(9) Сумите по ал. 2, 3 и 4 се"),
+        (68.9, 503.6, 12.9, "възстановяват и могат да се обжалват по реда на"),
+        (68.9, 124.8, 12.9, "глава осма."),
+        (73.9, 506.5, 12.9, "§ 5. Нов параграф."),
+    ]
+    out, y = [], 100.0
+    for x0, x1, h, text in rows:
+        y += 20
+        out.append(_at(y, _line(x0, x1, h, text)))
+    lines = apis_pdf_bbox_text("<doc>" + _page(*out) + "</doc>").splitlines()
+    assert any(x.endswith("по реда на глава осма.") for x in lines)
+    assert "§ 5. Нов параграф." in lines

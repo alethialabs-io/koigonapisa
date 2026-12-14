@@ -675,7 +675,10 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
             start = bool(_BBOX_START_RE.match(cyrillic_start(text)))
             if kinds[-1] == "big" or open_paren:
                 joins = open_paren or text.startswith("(")
-            elif indent_all:
+            elif indent_all or (not points_flush and not start and not big):
+                # МТСП's print sets article headings and provisions indented, so a flush line
+                # that starts no provision continues the one before, even on its pages set
+                # ragged right ("… по реда на" / "глава осма.", КСО ПЗР § 4, ал. 9)
                 joins = True
             elif re.match(r"^към\s", text) and parse_zone(ptext) is not None:
                 joins = True  # "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ" / "към Закона за …"

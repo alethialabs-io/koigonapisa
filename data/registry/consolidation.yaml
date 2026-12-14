@@ -1370,7 +1370,7 @@ acts:
       format: "application/pdf"
       converter: "pdftotext 26.09.0 -bbox-layout, then murtvi.parse.seed.apis_pdf_bbox_text"
       text: seeds/kso.txt
-      textSha256: afaeb6ba7b10efbbf5b2ed28aee3da820940c02939d49bb31694e61eb3c4d509
+      textSha256: 69b97d6d42b276a200cef43fecb28a1c20972a99e6b3be7b855c74126f4bb80b
       through: {year: 2025, number: 54}
       # бр. 54/2025 (4.07.2025) is in force on 8.07.2025 (ЗНА чл. 40, ал. 1). The seed also
       # prints changes of бр. 25/2025 in force from 27.11.2025 (6 notes): those units show

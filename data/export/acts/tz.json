@@ -21,7 +21,7 @@
       "references": 1490,
       "findings": {
         "proven": 0,
-        "probable": 3,
+        "probable": 2,
         "signal": 0
       }
     }
@@ -238881,7 +238881,7 @@
         "slug": "pzr/par-6"
       },
       "tgt": {
-        "act": "tz",
+        "act": "unresolved",
         "path": [
           {
             "t": "art",
@@ -238896,13 +238896,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 65, ал. 4 от ТЗ",
+        "label": "чл. 65, ал. 4 от Указ № 56 за стопанската дейност",
         "slug": "chl-65/al-4"
       },
       "kind": "explicit",
-      "quote": "чл. 65, ал. 4",
+      "quote": "чл. 65, ал. 4 от Указ № 56 за стопанската дейност",
       "start": 72,
-      "end": 85,
+      "end": 121,
       "live": {
         "from": "2026-07-31"
       }
@@ -239349,7 +239349,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T10:47:58+00:00",
+        "checked": "2026-12-14T10:55:52+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -239424,88 +239424,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T10:47:58+00:00",
+        "checked": "2026-12-14T10:55:52+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 262р, ал. 2 от ТЗ препраща към чл. 488а от ГПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 262р(2) of ТЗ cites Art. 488а of ГПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "tz-pzr-par-6--r2",
-      "act": "tz",
-      "reference": "tz-pzr-par-6--r2",
-      "src": {
-        "act": "tz",
-        "path": [
-          {
-            "t": "sec",
-            "n": 6,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          }
-        ],
-        "label": "§ 6 от ПЗР на ТЗ",
-        "slug": "pzr/par-6"
-      },
-      "tgt": {
-        "act": "tz",
-        "path": [
-          {
-            "t": "art",
-            "n": 65,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 65, ал. 4 от ТЗ",
-        "slug": "chl-65/al-4"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2026-07-31"
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mi.government.bg/file/2011/08/targovski_zakon_31.07.2026.pdf",
-          "sha256": "6cc00b16ddf9b2b6cc7b107e588f32e91c80027aba1b457f6a822252555896d6",
-          "quote": "чл. 65, ал. 4",
-          "fact": "§ 6 от ПЗР на ТЗ препраща към чл. 65, ал. 4 от ТЗ"
-        },
-        {
-          "source": "derived",
-          "url": "https://www.mi.government.bg/file/2011/08/targovski_zakon_31.07.2026.pdf",
-          "sha256": "6cc00b16ddf9b2b6cc7b107e588f32e91c80027aba1b457f6a822252555896d6",
-          "fact": "чл. 65, ал. 4 от ТЗ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Tz",
-        "theorem": "Corpus.Tz.f_tz_pzr_par_6__r2",
-        "statement": "check corpus r_tz_pzr_par_6__r2 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_tz_pzr_par_6__r2 = some (ymd 2026 7 31)",
-        "source": "/-- § 6 от ПЗР на ТЗ → чл. 65, ал. 4 от ТЗ -/\ndef r_tz_pzr_par_6__r2 : Reference :=\n  ⟨⟨10, [.sec .pzr 6 0 0]⟩, ⟨10, [.art 65 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, none⟩\ntheorem f_tz_pzr_par_6__r2 : check corpus r_tz_pzr_par_6__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (10000033280, g10000033280)) (mem_join in_bk_Tz_4 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_pzr_par_6__r2_blame : firstBreak corpus r_tz_pzr_par_6__r2 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000033280, g10000033280)) (mem_join in_bk_Tz_4 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T10:47:58+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 6 от ПЗР на ТЗ препраща към чл. 65, ал. 4 от ТЗ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 6 of the Transitional and Final Provisions of ТЗ cites Art. 65(4) of ТЗ, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     }
   ]

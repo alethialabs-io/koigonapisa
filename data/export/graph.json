@@ -52507,18 +52507,6 @@
       "inDegree": 2
     },
     {
-      "id": "tz/pzr/par-6",
-      "act": "tz",
-      "label": "§ 6 от ПЗР на ТЗ",
-      "inDegree": 0
-    },
-    {
-      "id": "tz/chl-65/al-4",
-      "act": "tz",
-      "label": "чл. 65, ал. 4 от ТЗ",
-      "inDegree": 1
-    },
-    {
       "id": "tz/pzr/par-7",
       "act": "tz",
       "label": "§ 7 от ПЗР на ТЗ",
@@ -170959,15 +170947,6 @@
       "source": "tz/dr/par-5a",
       "target": "tz/chl-58",
       "status": "ok",
-      "live": {
-        "from": "2026-07-31"
-      }
-    },
-    {
-      "source": "tz/pzr/par-6",
-      "target": "tz/chl-65/al-4",
-      "status": "defect",
-      "finding": "tz-pzr-par-6--r2",
       "live": {
         "from": "2026-07-31"
       }

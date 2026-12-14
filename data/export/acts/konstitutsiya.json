@@ -15182,17 +15182,15 @@
             "from": "2024-08-10"
           },
           "published": "2024-08-06",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2024,
-              "number": 66,
-              "date": "2024-08-06"
+              "year": 2023,
+              "number": 106,
+              "date": "2023-12-22"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 395
         }
@@ -20700,17 +20698,15 @@
             "from": "2024-08-10"
           },
           "published": "2024-08-06",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2024,
-              "number": 66,
-              "date": "2024-08-06"
+              "year": 2007,
+              "number": 12,
+              "date": "2007-02-06"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 535
         }
@@ -20740,17 +20736,15 @@
             "from": "2024-08-10"
           },
           "published": "2024-08-06",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2024,
-              "number": 66,
-              "date": "2024-08-06"
+              "year": 2007,
+              "number": 12,
+              "date": "2007-02-06"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 536
         }
@@ -20780,17 +20774,15 @@
             "from": "2024-08-10"
           },
           "published": "2024-08-06",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2024,
-              "number": 66,
-              "date": "2024-08-06"
+              "year": 2007,
+              "number": 12,
+              "date": "2007-02-06"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 537
         }

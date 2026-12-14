@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 910,
+      "references": 926,
       "findings": {
         "proven": 0,
         "probable": 1,
@@ -117474,7 +117474,7 @@
         "slug": "chl-20"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "sec",
@@ -117484,7 +117484,7 @@
             "zone": "pzr"
           }
         ],
-        "label": "§ 9 от ПЗР на Кодекса за социално осигуряване",
+        "label": "§ 9 от ПЗР на КСО",
         "slug": "pzr/par-9"
       },
       "kind": "explicit",
@@ -117550,7 +117550,7 @@
         "slug": "chl-20"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "sec",
@@ -117560,7 +117560,7 @@
             "zone": "pzr"
           }
         ],
-        "label": "§ 9 от ПЗР на Кодекса за социално осигуряване",
+        "label": "§ 9 от ПЗР на КСО",
         "slug": "pzr/par-9"
       },
       "kind": "explicit",
@@ -117625,7 +117625,7 @@
         "slug": "chl-20"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -117634,7 +117634,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 9а от Кодекса за социално осигуряване",
+        "label": "чл. 9а от КСО",
         "slug": "chl-9a"
       },
       "kind": "explicit",
@@ -130904,6 +130904,90 @@
         "slug": "chl-24/al-2/t-14"
       },
       "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 42,
+      "end": 73,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-24-al-2-t-14--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 24,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 24, ал. 2, т. 14 от ЗДДФЛ",
+        "slug": "chl-24/al-2/t-14"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 42,
+      "end": 73,
+      "live": {
+        "from": "2008-01-01",
+        "to": "2011-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-24-al-2-t-14--r3",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 24,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 24, ал. 2, т. 14 от ЗДДФЛ",
+        "slug": "chl-24/al-2/t-14"
+      },
+      "tgt": {
         "act": "unresolved",
         "path": [
           {
@@ -130932,7 +131016,48 @@
       }
     },
     {
-      "id": "zdfl-chl-24-al-2-t-14--r2",
+      "id": "zdfl-chl-24-al-2-t-14--r4",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 24,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 24, ал. 2, т. 14 от ЗДДФЛ",
+        "slug": "chl-24/al-2/t-14"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 42,
+      "end": 73,
+      "live": {
+        "from": "2011-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-24-al-2-t-14--r5",
       "src": {
         "act": "zdfl",
         "path": [
@@ -131868,6 +131993,36 @@
         "to": "2010-01-01"
       },
       "intended": 186
+    },
+    {
+      "id": "zdfl-chl-25--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 25,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 25 от ЗДДФЛ",
+        "slug": "chl-25"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 296,
+      "end": 327,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2010-01-01"
+      }
     },
     {
       "id": "zdfl-chl-26-al-1--r1",
@@ -133151,6 +133306,36 @@
       "intended": 215
     },
     {
+      "id": "zdfl-chl-28--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 28,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 28 от ЗДДФЛ",
+        "slug": "chl-28"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 214,
+      "end": 245,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      }
+    },
+    {
       "id": "zdfl-chl-29--r1",
       "src": {
         "act": "zdfl",
@@ -133250,6 +133435,36 @@
     },
     {
       "id": "zdfl-chl-30--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 30,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 30 от ЗДДФЛ",
+        "slug": "chl-30"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 341,
+      "end": 372,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2016-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-30--r3",
       "src": {
         "act": "zdfl",
         "path": [
@@ -141870,6 +142085,42 @@
         "slug": "chl-42/al-2"
       },
       "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 228,
+      "end": 259,
+      "live": {
+        "from": "2008-01-01",
+        "to": "2010-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-42-al-2--r5",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 42,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 42, ал. 2 от ЗДДФЛ",
+        "slug": "chl-42/al-2"
+      },
+      "tgt": {
         "act": "zdfl",
         "path": [
           {
@@ -141892,7 +142143,42 @@
       "intended": 186
     },
     {
-      "id": "zdfl-chl-42-al-2--r5",
+      "id": "zdfl-chl-42-al-2--r6",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 42,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 42, ал. 2 от ЗДДФЛ",
+        "slug": "chl-42/al-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 228,
+      "end": 259,
+      "live": {
+        "from": "2010-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-42-al-2--r7",
       "src": {
         "act": "zdfl",
         "path": [
@@ -141946,6 +142232,48 @@
         "from": "2010-01-01"
       },
       "intended": 765
+    },
+    {
+      "id": "zdfl-chl-42-al-2-t-1--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 42,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 42, ал. 2, т. 1 от ЗДДФЛ",
+        "slug": "chl-42/al-2/t-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 112,
+      "end": 143,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      }
     },
     {
       "id": "zdfl-chl-42-al-2-t-2--r1",
@@ -143404,6 +143732,90 @@
       "intended": 239
     },
     {
+      "id": "zdfl-chl-43-al-2-t-1--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 43,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 43, ал. 2, т. 1 от ЗДДФЛ",
+        "slug": "chl-43/al-2/t-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-43-al-2-t-1--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 43,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 43, ал. 2, т. 1 от ЗДДФЛ",
+        "slug": "chl-43/al-2/t-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2008-01-01",
+        "to": "2009-01-01"
+      }
+    },
+    {
       "id": "zdfl-chl-43-al-3--r1",
       "src": {
         "act": "zdfl",
@@ -143854,6 +144266,41 @@
         "from": "2009-01-01"
       },
       "intended": 370
+    },
+    {
+      "id": "zdfl-chl-43-al-5--r4",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 43,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 43, ал. 5 от ЗДДФЛ",
+        "slug": "chl-43/al-5"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 99,
+      "end": 130,
+      "live": {
+        "from": "2009-01-01"
+      }
     },
     {
       "id": "zdfl-chl-44-al-1--r1",
@@ -145550,7 +145997,7 @@
         "slug": "chl-45/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -145565,7 +146012,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 5, ал. 10 от Кодекса за социално осигуряване",
+        "label": "чл. 5, ал. 10 от КСО",
         "slug": "chl-5/al-10"
       },
       "kind": "explicit",
@@ -145649,7 +146096,7 @@
         "slug": "chl-45/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -145664,7 +146111,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 5, ал. 10 от Кодекса за социално осигуряване",
+        "label": "чл. 5, ал. 10 от КСО",
         "slug": "chl-5/al-10"
       },
       "kind": "explicit",
@@ -145774,6 +146221,41 @@
         "from": "2019-01-01"
       },
       "intended": 377
+    },
+    {
+      "id": "zdfl-chl-45-al-3--r6",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 45,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 45, ал. 3 от ЗДДФЛ",
+        "slug": "chl-45/al-3"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 315,
+      "end": 346,
+      "live": {
+        "from": "2019-01-01"
+      }
     },
     {
       "id": "zdfl-chl-45-al-4--r1",
@@ -146017,6 +146499,41 @@
         "slug": "chl-45/al-4"
       },
       "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 54,
+      "end": 85,
+      "live": {
+        "from": "2019-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-45-al-4--r7",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 45,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 45, ал. 4 от ЗДДФЛ",
+        "slug": "chl-45/al-4"
+      },
+      "tgt": {
         "act": "zdfl",
         "path": [
           {
@@ -146039,7 +146556,7 @@
       "intended": 239
     },
     {
-      "id": "zdfl-chl-45-al-4--r7",
+      "id": "zdfl-chl-45-al-4--r8",
       "src": {
         "act": "zdfl",
         "path": [
@@ -146082,7 +146599,7 @@
       "intended": 247
     },
     {
-      "id": "zdfl-chl-45-al-4--r8",
+      "id": "zdfl-chl-45-al-4--r9",
       "src": {
         "act": "zdfl",
         "path": [
@@ -146125,7 +146642,7 @@
       "intended": 364
     },
     {
-      "id": "zdfl-chl-45-al-4--r9",
+      "id": "zdfl-chl-45-al-4--r10",
       "src": {
         "act": "zdfl",
         "path": [
@@ -154480,6 +154997,41 @@
         "from": "2018-01-01"
       },
       "intended": 438
+    },
+    {
+      "id": "zdfl-chl-56-al-2--r6",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 56,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 56, ал. 2 от ЗДДФЛ",
+        "slug": "chl-56/al-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 81,
+      "end": 112,
+      "live": {
+        "from": "2019-01-01"
+      }
     },
     {
       "id": "zdfl-chl-57--r1",
@@ -163660,6 +164212,113 @@
       "intended": 507
     },
     {
+      "id": "zdfl-chl-73-al-1--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73, ал. 1 от ЗДДФЛ",
+        "slug": "chl-73/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2013-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-73-al-1--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73, ал. 1 от ЗДДФЛ",
+        "slug": "chl-73/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2013-01-01",
+        "to": "2023-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-73-al-1--r3",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73, ал. 1 от ЗДДФЛ",
+        "slug": "chl-73/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2023-01-01"
+      }
+    },
+    {
       "id": "zdfl-chl-73-al-2--r1",
       "src": {
         "act": "zdfl",
@@ -167022,6 +167681,116 @@
       }
     },
     {
+      "id": "zdfl-dr-par-1-t-12--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 12 от ДР на ЗДДФЛ",
+        "slug": "dr/par-1/t-12"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 96,
+      "end": 127,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2009-01-01"
+      }
+    },
+    {
+      "id": "zdfl-dr-par-1-t-12--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 12 от ДР на ЗДДФЛ",
+        "slug": "dr/par-1/t-12"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 96,
+      "end": 127,
+      "live": {
+        "from": "2009-01-01",
+        "to": "2021-01-01"
+      }
+    },
+    {
+      "id": "zdfl-dr-par-1-t-12--r3",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 12 от ДР на ЗДДФЛ",
+        "slug": "dr/par-1/t-12"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 96,
+      "end": 127,
+      "live": {
+        "from": "2021-01-01"
+      }
+    },
+    {
       "id": "zdfl-dr-par-1-t-14--r1",
       "src": {
         "act": "zdfl",
@@ -167797,6 +168566,48 @@
       }
     },
     {
+      "id": "zdfl-dr-par-1-t-29-b-v--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 29,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 29, б. „в“ от ДР на ЗДДФЛ",
+        "slug": "dr/par-1/t-29/b-v"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 41,
+      "end": 72,
+      "live": {
+        "from": "2007-01-01"
+      }
+    },
+    {
       "id": "zdfl-dr-par-1-t-30--r1",
       "src": {
         "act": "zdfl",
@@ -168073,7 +168884,7 @@
         "slug": "dr/par-1/t-33"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -168082,7 +168893,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 8 от Кодекса за социално осигуряване",
+        "label": "чл. 8 от КСО",
         "slug": "chl-8"
       },
       "kind": "explicit",
@@ -170293,6 +171104,41 @@
       "intended": 215
     },
     {
+      "id": "zdfl-chl-28-al-1--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 28,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 28, ал. 1 от ЗДДФЛ",
+        "slug": "chl-28/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 271,
+      "end": 302,
+      "live": {
+        "from": "2008-01-01"
+      }
+    },
+    {
       "id": "zdfl-chl-28-al-2--r1",
       "src": {
         "act": "zdfl",
@@ -170479,7 +171325,7 @@
         "slug": "chl-28/al-2/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "sec",
@@ -170489,13 +171335,13 @@
             "zone": "pzr"
           }
         ],
-        "label": "§ 9 от ПЗР на Кодекса за социално осигуряване и размера на ползваното облекчение",
+        "label": "§ 9 от ПЗР на КСО",
         "slug": "pzr/par-9"
       },
       "kind": "explicit",
-      "quote": "по § 9 от преходните и заключителните разпоредби на Кодекса за социално осигуряване и размера на ползваното облекчение",
+      "quote": "по § 9 от преходните и заключителните разпоредби на Кодекса за социално осигуряване",
       "start": 62,
-      "end": 180,
+      "end": 145,
       "live": {
         "from": "2008-01-01",
         "to": "2011-01-01"
@@ -170579,7 +171425,7 @@
         "slug": "chl-28/al-2/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -170588,13 +171434,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 9а от Кодекса за социално осигуряване и размера на ползваното облекчение",
+        "label": "чл. 9а от КСО",
         "slug": "chl-9a"
       },
       "kind": "explicit",
-      "quote": "по чл. 9а от Кодекса за социално осигуряване и размера на ползваното облекчение",
+      "quote": "по чл. 9а от Кодекса за социално осигуряване",
       "start": 62,
-      "end": 141,
+      "end": 106,
       "live": {
         "from": "2011-01-01"
       }
@@ -176999,6 +177845,41 @@
       "intended": 186
     },
     {
+      "id": "zdfl-chl-25-al-1--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 25,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 25, ал. 1 от ЗДДФЛ",
+        "slug": "chl-25/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 296,
+      "end": 327,
+      "live": {
+        "from": "2010-01-01"
+      }
+    },
+    {
       "id": "zdfl-chl-25-al-2--r1",
       "src": {
         "act": "zdfl",
@@ -177102,6 +177983,41 @@
         "from": "2010-01-01"
       },
       "intended": 765
+    },
+    {
+      "id": "zdfl-chl-25-al-2--r3",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 25,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 25, ал. 2 от ЗДДФЛ",
+        "slug": "chl-25/al-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 298,
+      "end": 329,
+      "live": {
+        "from": "2010-01-01"
+      }
     },
     {
       "id": "zdfl-chl-25-al-3--r1",
@@ -180614,7 +181530,7 @@
         "slug": "pzr/par-10b"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "sec",
@@ -180630,7 +181546,7 @@
             "sup": 0
           }
         ],
-        "label": "§ 22о, т. 1 от ПЗР на Кодекса за социално осигуряване",
+        "label": "§ 22о, т. 1 от ПЗР на КСО",
         "slug": "pzr/par-22o/t-1"
       },
       "kind": "explicit",
@@ -185566,7 +186482,7 @@
         "slug": "pzr/par-10a/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -185575,7 +186491,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 68 от Кодекса за социално осигуряване",
+        "label": "чл. 68 от КСО",
         "slug": "chl-68"
       },
       "kind": "explicit",
@@ -190913,6 +191829,42 @@
         "slug": "chl-73a/al-1"
       },
       "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2014-01-01",
+        "to": "2023-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-73a-al-1--r2",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73а, ал. 1 от ЗДДФЛ",
+        "slug": "chl-73a/al-1"
+      },
+      "tgt": {
         "act": "zdfl",
         "path": [
           {
@@ -190948,7 +191900,7 @@
       "intended": 295
     },
     {
-      "id": "zdfl-chl-73a-al-1--r2",
+      "id": "zdfl-chl-73a-al-1--r3",
       "src": {
         "act": "zdfl",
         "path": [
@@ -190998,7 +191950,42 @@
       "intended": 438
     },
     {
-      "id": "zdfl-chl-73a-al-1--r3",
+      "id": "zdfl-chl-73a-al-1--r4",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73а, ал. 1 от ЗДДФЛ",
+        "slug": "chl-73a/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 56,
+      "end": 87,
+      "live": {
+        "from": "2023-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-73a-al-1--r5",
       "src": {
         "act": "zdfl",
         "path": [
@@ -191053,7 +192040,7 @@
       "intended": 292
     },
     {
-      "id": "zdfl-chl-73a-al-1--r4",
+      "id": "zdfl-chl-73a-al-1--r6",
       "src": {
         "act": "zdfl",
         "path": [
@@ -191108,7 +192095,7 @@
       "intended": 295
     },
     {
-      "id": "zdfl-chl-73a-al-1--r5",
+      "id": "zdfl-chl-73a-al-1--r7",
       "src": {
         "act": "zdfl",
         "path": [
@@ -191157,7 +192144,7 @@
       "intended": 438
     },
     {
-      "id": "zdfl-chl-73a-al-1--r6",
+      "id": "zdfl-chl-73a-al-1--r8",
       "src": {
         "act": "zdfl",
         "path": [
@@ -191189,6 +192176,41 @@
       "end": 422,
       "live": {
         "from": "2026-01-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-73a-al-2--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73а, ал. 2 от ЗДДФЛ",
+        "slug": "chl-73a/al-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 64,
+      "end": 95,
+      "live": {
+        "from": "2014-01-01"
       }
     },
     {
@@ -197184,6 +198206,41 @@
       "end": 133,
       "live": {
         "from": "2015-11-01"
+      }
+    },
+    {
+      "id": "zdfl-chl-30-t-1--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 30,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 30, т. 1 от ЗДДФЛ",
+        "slug": "chl-30/t-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 223,
+      "end": 254,
+      "live": {
+        "from": "2016-01-01"
       }
     },
     {
@@ -203255,6 +204312,41 @@
         "to": "2025-01-01"
       },
       "intended": 913
+    },
+    {
+      "id": "zdfl-chl-53-al-7--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 53,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 53, ал. 7 от ЗДДФЛ",
+        "slug": "chl-53/al-7"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 72,
+      "end": 103,
+      "live": {
+        "from": "2019-01-01"
+      }
     },
     {
       "id": "zdfl-chl-65-al-14--r1",
@@ -214627,13 +215719,13 @@
         "module": "Corpus.Zdfl",
         "theorem": "Corpus.Zdfl.f_zdfl_pzr_par_10__r3",
         "statement": "check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1)",
-        "source": "/-- § 10 от ПЗР на ЗДДФЛ → чл. 59, ал. 1 от ЗДДФЛ -/\ndef r_zdfl_pzr_par_10__r3 : Reference :=\n  ⟨⟨13, [.sec .pzr 10 0 0]⟩, ⟨13, [.art 59 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 451⟩\ntheorem f_zdfl_pzr_par_10__r3 : check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (13000030208, g13000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_pzr_par_10__r3_blame : firstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000030208, g13000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 10 от ПЗР на ЗДДФЛ → чл. 59, ал. 1 от ЗДДФЛ -/\ndef r_zdfl_pzr_par_10__r3 : Reference :=\n  ⟨⟨14, [.sec .pzr 10 0 0]⟩, ⟨14, [.art 59 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 451⟩\ntheorem f_zdfl_pzr_par_10__r3 : check corpus r_zdfl_pzr_par_10__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000030208, g14000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdfl_pzr_par_10__r3_blame : firstBreak corpus r_zdfl_pzr_par_10__r3 = some (ymd 2008 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000030208, g14000030208)) (mem_join in_bk_Zdfl_3 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

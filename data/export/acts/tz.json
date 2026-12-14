@@ -21,7 +21,7 @@
       "references": 1490,
       "findings": {
         "proven": 0,
-        "probable": 2,
+        "probable": 3,
         "signal": 0
       }
     }
@@ -2283,17 +2283,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 57
         }
@@ -2323,17 +2321,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 58
         }
@@ -2363,17 +2359,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 59
         }
@@ -3333,17 +3327,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 80,
+              "date": "2006-10-03"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 84
         }
@@ -3373,17 +3365,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 85
         }
@@ -3413,17 +3403,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 86
         }
@@ -3453,17 +3441,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2005,
+              "number": 66,
+              "date": "2005-08-12"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 87
         }
@@ -10901,17 +10887,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 279
         }
@@ -11205,17 +11189,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 286
         }
@@ -15179,17 +15161,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2000,
+              "number": 84,
+              "date": "2000-10-13"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 391
         }
@@ -17050,17 +17030,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2009,
+              "number": 82,
+              "date": "2009-10-16"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 440
         }
@@ -17414,17 +17392,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2000,
+              "number": 84,
+              "date": "2000-10-13"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 449
         }
@@ -22686,17 +22662,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2000,
+              "number": 84,
+              "date": "2000-10-13"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 581
         }
@@ -26815,17 +26789,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2018,
+              "number": 88,
+              "date": "2018-10-23"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 687
         }
@@ -28133,17 +28105,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2018,
+              "number": 88,
+              "date": "2018-10-23"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 720
         }
@@ -32023,17 +31993,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2018,
+              "number": 88,
+              "date": "2018-10-23"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 818
         }
@@ -32941,17 +32909,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2017,
+              "number": 62,
+              "date": "2017-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 842
         }
@@ -33266,17 +33232,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2003,
+              "number": 58,
+              "date": "2003-06-27"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 850
         }
@@ -45386,17 +45350,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 1993,
+              "number": 103,
+              "date": "1993-12-07"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1154
         }
@@ -59194,17 +59156,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 1501
         }
@@ -59240,17 +59200,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 1502
         }
@@ -59378,17 +59336,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 1505
         }
@@ -59602,17 +59558,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1510
         }
@@ -59939,17 +59893,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 1518
         }
@@ -59985,17 +59937,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 1519
         }
@@ -60077,17 +60027,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 1521
         }
@@ -60301,17 +60249,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1526
         }
@@ -60567,17 +60513,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1533
         }
@@ -60607,17 +60551,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1534
         }
@@ -60720,17 +60662,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1537
         }
@@ -60760,17 +60700,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1538
         }
@@ -65115,17 +65053,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1648
         }
@@ -66518,17 +66454,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1684
         }
@@ -66558,17 +66492,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 1685
         }
@@ -80051,17 +79983,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 2018
         }
@@ -80091,17 +80021,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 2019
         }
@@ -80131,17 +80059,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 2020
         }
@@ -116815,17 +116741,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 1998,
+              "number": 70,
+              "date": "1998-06-19"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 2986
         }
@@ -122881,17 +122805,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3139
         }
@@ -130423,17 +130345,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 1998,
+              "number": 70,
+              "date": "1998-06-19"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3322
         }
@@ -131014,17 +130934,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3337
         }
@@ -131351,17 +131269,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ";",
-          "textSha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
           "consolidation": "derived",
           "lineage": 3346
         }
@@ -133219,17 +133135,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3394
         }
@@ -135085,17 +134999,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2006,
+              "number": 38,
+              "date": "2006-05-09"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3441
         }
@@ -140486,17 +140398,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2000,
+              "number": 84,
+              "date": "2000-10-13"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3574
         }
@@ -141523,17 +141433,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 1998,
+              "number": 70,
+              "date": "1998-06-19"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3600
         }
@@ -144520,17 +144428,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3678
         }
@@ -144600,17 +144506,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3680
         }
@@ -144640,17 +144544,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3681
         }
@@ -144680,17 +144582,15 @@
             "from": "2026-07-31"
           },
           "published": "2026-07-31",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "seed",
+            "type": "repealed",
             "dv": {
-              "year": 2026,
-              "number": 69,
-              "date": "2026-07-31"
+              "year": 2023,
+              "number": 66,
+              "date": "2023-08-01"
             }
           },
-          "text": ".",
-          "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
           "consolidation": "derived",
           "lineage": 3682
         }
@@ -211209,7 +211109,7 @@
         "slug": "chl-632/al-6"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -211224,7 +211124,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 5, ал. 10 от Кодекса за социално осигуряване",
+        "label": "чл. 5, ал. 10 от КСО",
         "slug": "chl-5/al-10"
       },
       "kind": "explicit",
@@ -229529,7 +229429,7 @@
         "slug": "chl-735/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -229544,7 +229444,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 5, ал. 10 от Кодекса за социално осигуряване",
+        "label": "чл. 5, ал. 10 от КСО",
         "slug": "chl-5/al-10"
       },
       "kind": "explicit",
@@ -232463,7 +232363,7 @@
         "slug": "chl-764/t-9"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -232478,7 +232378,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 121, ал. 1 от Кодекса за социално осигуряване",
+        "label": "чл. 121, ал. 1 от КСО",
         "slug": "chl-121/al-1"
       },
       "kind": "definition",
@@ -232511,7 +232411,7 @@
         "slug": "chl-764/t-9"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -232526,7 +232426,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 123к, ал. 1 от Кодекса за социално осигуряване",
+        "label": "чл. 123к, ал. 1 от КСО",
         "slug": "chl-123k/al-1"
       },
       "kind": "definition",
@@ -239343,18 +239243,107 @@
         "module": "Corpus.Tz",
         "theorem": "Corpus.Tz.f_tz_chl_47_al_5__r1",
         "statement": "check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31)",
-        "source": "/-- чл. 47, ал. 5 от ТЗ → чл. 4 от ТЗ -/\ndef r_tz_chl_47_al_5__r1 : Reference :=\n  ⟨⟨10, [.art 47 0 0, .para 5 0 0]⟩, ⟨10, [.art 4 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, some 30⟩\ntheorem f_tz_chl_47_al_5__r1 : check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (10000002048, g10000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_47_al_5__r1_blame : firstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (10000002048, g10000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 47, ал. 5 от ТЗ → чл. 4 от ТЗ -/\ndef r_tz_chl_47_al_5__r1 : Reference :=\n  ⟨⟨11, [.art 47 0 0, .para 5 0 0]⟩, ⟨11, [.art 4 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, some 30⟩\ntheorem f_tz_chl_47_al_5__r1 : check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000002048, g11000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_47_al_5__r1_blame : firstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000002048, g11000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 47, ал. 5 от ТЗ препраща към чл. 4 от ТЗ, която е отменена с ДВ, бр. 38 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 47(5) of ТЗ cites Art. 4 of ТЗ, which has been repealed by State Gazette No. 38/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      }
+    },
+    {
+      "id": "tz-chl-119-al-2--r3",
+      "act": "tz",
+      "reference": "tz-chl-119-al-2--r3",
+      "src": {
+        "act": "tz",
+        "path": [
+          {
+            "t": "art",
+            "n": 119,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 119, ал. 2 от ТЗ",
+        "slug": "chl-119/al-2"
+      },
+      "tgt": {
+        "act": "tz",
+        "path": [
+          {
+            "t": "art",
+            "n": 119,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 119, ал. 1, т. 3 от ТЗ",
+        "slug": "chl-119/al-1/t-3"
+      },
+      "kind": "repealed",
+      "tier": "probable",
+      "asOf": "2026-12-14",
+      "brokenSince": {
+        "date": "2026-07-31",
+        "cause": {
+          "type": "repealed",
+          "dv": {
+            "year": 2009,
+            "number": 82,
+            "date": "2009-10-16"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://www.mi.government.bg/file/2011/08/targovski_zakon_31.07.2026.pdf",
+          "sha256": "6cc00b16ddf9b2b6cc7b107e588f32e91c80027aba1b457f6a822252555896d6",
+          "quote": "по точки 1, 2, 3, 4",
+          "fact": "чл. 119, ал. 2 от ТЗ препраща към чл. 119, ал. 1, т. 3 от ТЗ"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Tz",
+        "theorem": "Corpus.Tz.f_tz_chl_119_al_2__r3",
+        "statement": "check corpus r_tz_chl_119_al_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_tz_chl_119_al_2__r3 = some (ymd 2026 7 31)",
+        "source": "/-- чл. 119, ал. 2 от ТЗ → чл. 119, ал. 1, т. 3 от ТЗ -/\ndef r_tz_chl_119_al_2__r3 : Reference :=\n  ⟨⟨11, [.art 119 0 0, .para 2 0 0]⟩, ⟨11, [.art 119 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, some 440⟩\ntheorem f_tz_chl_119_al_2__r3 : check corpus r_tz_chl_119_al_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000060928, g11000060928)) (mem_join in_bk_Tz_7 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_119_al_2__r3_blame : firstBreak corpus r_tz_chl_119_al_2__r3 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000060928, g11000060928)) (mem_join in_bk_Tz_7 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T14:15:48+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "чл. 119, ал. 2 от ТЗ препраща към чл. 119, ал. 1, т. 3 от ТЗ, която е отменена с ДВ, бр. 82 от 2009 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 119(2) of ТЗ cites Art. 119(1), item 3 of ТЗ, which has been repealed by State Gazette No. 82/2009 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -239418,13 +239407,13 @@
         "module": "Corpus.Tz",
         "theorem": "Corpus.Tz.f_tz_chl_262r_al_2__r1",
         "statement": "check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31)",
-        "source": "/-- чл. 262р, ал. 2 от ТЗ → чл. 488а от ГПК -/\ndef r_tz_chl_262r_al_2__r1 : Reference :=\n  ⟨⟨10, [.art 262 17 0, .para 2 0 0]⟩, ⟨3, [.art 488 1 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, none⟩\ntheorem f_tz_chl_262r_al_2__r1 : check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_262r_al_2__r1_blame : firstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "source": "/-- чл. 262р, ал. 2 от ТЗ → чл. 488а от ГПК -/\ndef r_tz_chl_262r_al_2__r1 : Reference :=\n  ⟨⟨11, [.art 262 17 0, .para 2 0 0]⟩, ⟨3, [.art 488 1 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, none⟩\ntheorem f_tz_chl_262r_al_2__r1 : check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_262r_al_2__r1_blame : firstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

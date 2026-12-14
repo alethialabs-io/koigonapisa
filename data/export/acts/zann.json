@@ -19,7 +19,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.7,
-      "references": 546,
+      "references": 547,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -30403,6 +30403,47 @@
       "intended": 141
     },
     {
+      "id": "zann-chl-34-al-1-b-v--r1",
+      "src": {
+        "act": "zann",
+        "path": [
+          {
+            "t": "art",
+            "n": 34,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 34, ал. 1, б. „в“ от ЗАНН",
+        "slug": "chl-34/al-1/b-v"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 793,
+      "end": 824,
+      "live": {
+        "from": "2025-10-31"
+      }
+    },
+    {
       "id": "zann-chl-34-al-2--r1",
       "src": {
         "act": "zann",
@@ -59365,13 +59406,13 @@
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r3",
         "statement": "check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨11, [.sec .dr 2 0 0]⟩, ⟨6, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000138752, g6000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000138752, g6000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 1 от НК -/\ndef r_zann_dr_par_2__r3 : Reference :=\n  ⟨⟨12, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r3 : check corpus r_zann_dr_par_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r3_blame : firstBreak corpus r_zann_dr_par_2__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -59443,13 +59484,13 @@
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_dr_par_2__r4",
         "statement": "check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20)",
-        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨11, [.sec .dr 2 0 0]⟩, ⟨6, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000138752, g6000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000138752, g6000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 2 от ДР на ЗАНН → чл. 271, ал. 3 от НК -/\ndef r_zann_dr_par_2__r4 : Reference :=\n  ⟨⟨12, [.sec .dr 2 0 0]⟩, ⟨7, [.art 271 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_dr_par_2__r4 : check corpus r_zann_dr_par_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_dr_par_2__r4_blame : firstBreak corpus r_zann_dr_par_2__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000138752, g7000138752)) (mem_join in_bk_Nk_16 (List.mem_of_getElem? (i := 20) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

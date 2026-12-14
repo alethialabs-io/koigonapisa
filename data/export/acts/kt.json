@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 887,
+      "references": 892,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -99652,6 +99652,47 @@
       "intended": 638
     },
     {
+      "id": "kt-chl-107s-al-5-t-4--r1",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 107,
+            "s": 18,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 107с, ал. 5, т. 4 от КТ",
+        "slug": "chl-107s/al-5/t-4"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 70,
+      "end": 101,
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
       "id": "kt-chl-107t-al-1-t-9--r1",
       "src": {
         "act": "kt",
@@ -100110,6 +100151,47 @@
       "quote": "този кодекс",
       "start": 22,
       "end": 33,
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "id": "kt-chl-107h-al-1-t-11--r1",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 107,
+            "s": 22,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 107х, ал. 1, т. 11 от КТ",
+        "slug": "chl-107h/al-1/t-11"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 39,
+      "end": 70,
       "live": {
         "from": "2026-11-03"
       }
@@ -101045,6 +101127,41 @@
         "from": "2026-11-03"
       },
       "intended": 703
+    },
+    {
+      "id": "kt-chl-114a-al-8--r2",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 114,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 8,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 114а, ал. 8 от КТ",
+        "slug": "chl-114a/al-8"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 91,
+      "end": 122,
+      "live": {
+        "from": "2026-11-03"
+      }
     },
     {
       "id": "kt-chl-115--r1",
@@ -102768,6 +102885,35 @@
         "from": "2026-11-03"
       },
       "intended": 831
+    },
+    {
+      "id": "kt-chl-129--r1",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 129,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 129 от КТ",
+        "slug": "chl-129"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 93,
+      "end": 124,
+      "live": {
+        "from": "2026-11-03"
+      }
     },
     {
       "id": "kt-chl-130-al-1--r1",
@@ -115949,6 +116095,41 @@
         "slug": "chl-187/al-2"
       },
       "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 362,
+      "end": 393,
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "id": "kt-chl-187-al-2--r2",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 187,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 187, ал. 2 от КТ",
+        "slug": "chl-187/al-2"
+      },
+      "tgt": {
         "act": "kt",
         "path": [
           {
@@ -117578,7 +117759,7 @@
         "slug": "chl-222/al-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -117587,7 +117768,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 68а от Кодекса за социално осигуряване",
+        "label": "чл. 68а от КСО",
         "slug": "chl-68a"
       },
       "kind": "explicit",
@@ -121336,7 +121517,7 @@
         "slug": "chl-328/al-1/t-10"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -121345,7 +121526,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 69в от Кодекса за социално осигуряване",
+        "label": "чл. 69в от КСО",
         "slug": "chl-69v"
       },
       "kind": "explicit",
@@ -121433,7 +121614,7 @@
         "slug": "chl-328/al-1/t-10a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -121442,7 +121623,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 68а от Кодекса за социално осигуряване",
+        "label": "чл. 68а от КСО",
         "slug": "chl-68a"
       },
       "kind": "explicit",
@@ -121481,7 +121662,7 @@
         "slug": "chl-328/al-1/t-10v"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -121490,7 +121671,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 68а от Кодекса за социално осигуряване",
+        "label": "чл. 68а от КСО",
         "slug": "chl-68a"
       },
       "kind": "explicit",
@@ -132660,7 +132841,7 @@
         "slug": "pr/par-3a/al-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -132669,7 +132850,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 49 от Кодекса за социално осигуряване",
+        "label": "чл. 49 от КСО",
         "slug": "chl-49"
       },
       "kind": "explicit",
@@ -133435,7 +133616,7 @@
         "slug": "pr/par-3v/al-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -133444,7 +133625,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 49 от Кодекса за социално осигуряване",
+        "label": "чл. 49 от КСО",
         "slug": "chl-49"
       },
       "kind": "explicit",

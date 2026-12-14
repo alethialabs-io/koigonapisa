@@ -557331,13 +557331,13 @@
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_pzr_par_15b__r3",
         "statement": "check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1)",
-        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 7 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r3 : Reference :=\n  ⟨⟨12, [.sec .pzr 15 2 0]⟩, ⟨12, [.art 118 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1893⟩\ntheorem f_zdds_pzr_par_15b__r3 : check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000060416, g12000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r3_blame : firstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000060416, g12000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 7 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r3 : Reference :=\n  ⟨⟨13, [.sec .pzr 15 2 0]⟩, ⟨13, [.art 118 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1893⟩\ntheorem f_zdds_pzr_par_15b__r3 : check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (13000060416, g13000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r3_blame : firstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000060416, g13000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -557437,13 +557437,13 @@
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_pzr_par_15b__r5",
         "statement": "check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1)",
-        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 9, т. 1 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r5 : Reference :=\n  ⟨⟨12, [.sec .pzr 15 2 0]⟩, ⟨12, [.art 118 0 0, .para 9 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1947⟩\ntheorem f_zdds_pzr_par_15b__r5 : check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000060416, g12000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r5_blame : firstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000060416, g12000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 9, т. 1 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r5 : Reference :=\n  ⟨⟨13, [.sec .pzr 15 2 0]⟩, ⟨13, [.art 118 0 0, .para 9 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1947⟩\ntheorem f_zdds_pzr_par_15b__r5 : check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (13000060416, g13000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r5_blame : firstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (13000060416, g13000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

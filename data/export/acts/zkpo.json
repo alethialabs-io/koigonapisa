@@ -294491,7 +294491,7 @@
         "slug": "chl-2/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -294500,7 +294500,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 8 от Кодекса за социално осигуряване",
+        "label": "чл. 8 от КСО",
         "slug": "chl-8"
       },
       "kind": "explicit",
@@ -430881,13 +430881,13 @@
         "module": "Corpus.Zkpo",
         "theorem": "Corpus.Zkpo.f_zkpo_pzr_par_25__r1",
         "statement": "check corpus r_zkpo_pzr_par_25__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zkpo_pzr_par_25__r1 = some (ymd 2011 1 1)",
-        "source": "/-- § 25 от ПЗР на ЗКПО → чл. 187 от ЗКПО -/\ndef r_zkpo_pzr_par_25__r1 : Reference :=\n  ⟨⟨15, [.sec .pzr 25 0 0]⟩, ⟨15, [.art 187 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 798⟩\ntheorem f_zkpo_pzr_par_25__r1 : check corpus r_zkpo_pzr_par_25__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000095744, g15000095744)) (mem_join in_bk_Zkpo_11 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_pzr_par_25__r1_blame : firstBreak corpus r_zkpo_pzr_par_25__r1 = some (ymd 2011 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000095744, g15000095744)) (mem_join in_bk_Zkpo_11 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 25 от ПЗР на ЗКПО → чл. 187 от ЗКПО -/\ndef r_zkpo_pzr_par_25__r1 : Reference :=\n  ⟨⟨16, [.sec .pzr 25 0 0]⟩, ⟨16, [.art 187 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 798⟩\ntheorem f_zkpo_pzr_par_25__r1 : check corpus r_zkpo_pzr_par_25__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (16000095744, g16000095744)) (mem_join in_bk_Zkpo_11 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_pzr_par_25__r1_blame : firstBreak corpus r_zkpo_pzr_par_25__r1 = some (ymd 2011 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000095744, g16000095744)) (mem_join in_bk_Zkpo_11 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -430987,13 +430987,13 @@
         "module": "Corpus.Zkpo",
         "theorem": "Corpus.Zkpo.f_zkpo_pzr_par_28_al_2__r1",
         "statement": "check corpus r_zkpo_pzr_par_28_al_2__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zkpo_pzr_par_28_al_2__r1 = some (ymd 2018 1 1)",
-        "source": "/-- § 28, ал. 2 от ПЗР на ЗКПО → чл. 92, ал. 5 от ЗКПО -/\ndef r_zkpo_pzr_par_28_al_2__r1 : Reference :=\n  ⟨⟨15, [.sec .pzr 28 0 0, .para 2 0 0]⟩, ⟨15, [.art 92 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 443⟩\ntheorem f_zkpo_pzr_par_28_al_2__r1 : check corpus r_zkpo_pzr_par_28_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (15000047104, g15000047104)) (mem_join in_bk_Zkpo_5 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_pzr_par_28_al_2__r1_blame : firstBreak corpus r_zkpo_pzr_par_28_al_2__r1 = some (ymd 2018 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000047104, g15000047104)) (mem_join in_bk_Zkpo_5 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 28, ал. 2 от ПЗР на ЗКПО → чл. 92, ал. 5 от ЗКПО -/\ndef r_zkpo_pzr_par_28_al_2__r1 : Reference :=\n  ⟨⟨16, [.sec .pzr 28 0 0, .para 2 0 0]⟩, ⟨16, [.art 92 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 443⟩\ntheorem f_zkpo_pzr_par_28_al_2__r1 : check corpus r_zkpo_pzr_par_28_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (16000047104, g16000047104)) (mem_join in_bk_Zkpo_5 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_pzr_par_28_al_2__r1_blame : firstBreak corpus r_zkpo_pzr_par_28_al_2__r1 = some (ymd 2018 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000047104, g16000047104)) (mem_join in_bk_Zkpo_5 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -431133,13 +431133,13 @@
         "module": "Corpus.Zkpo",
         "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya41_al_4_t_5__r1",
         "statement": "check corpus r_zkpo_chl_260ya41_al_4_t_5__r1 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya41_al_4_t_5__r1 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 260я41, ал. 4, т. 5 от ЗКПО → чл. 260н, ал. 22 от ЗКПО -/\ndef r_zkpo_chl_260ya41_al_4_t_5__r1 : Reference :=\n  ⟨⟨15, [.art 260 30 41, .para 4 0 0, .item 5 0 0]⟩, ⟨15, [.art 260 14 0, .para 22 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya41_al_4_t_5__r1 : check corpus r_zkpo_chl_260ya41_al_4_t_5__r1 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (15000133232, g15000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya41_al_4_t_5__r1_blame : firstBreak corpus r_zkpo_chl_260ya41_al_4_t_5__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000133232, g15000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 260я41, ал. 4, т. 5 от ЗКПО → чл. 260н, ал. 22 от ЗКПО -/\ndef r_zkpo_chl_260ya41_al_4_t_5__r1 : Reference :=\n  ⟨⟨16, [.art 260 30 41, .para 4 0 0, .item 5 0 0]⟩, ⟨16, [.art 260 14 0, .para 22 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya41_al_4_t_5__r1 : check corpus r_zkpo_chl_260ya41_al_4_t_5__r1 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (16000133232, g16000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya41_al_4_t_5__r1_blame : firstBreak corpus r_zkpo_chl_260ya41_al_4_t_5__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000133232, g16000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -431214,13 +431214,13 @@
         "module": "Corpus.Zkpo",
         "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya41_al_4_t_6__r1",
         "statement": "check corpus r_zkpo_chl_260ya41_al_4_t_6__r1 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya41_al_4_t_6__r1 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 260я41, ал. 4, т. 6 от ЗКПО → чл. 260н, ал. 23 от ЗКПО -/\ndef r_zkpo_chl_260ya41_al_4_t_6__r1 : Reference :=\n  ⟨⟨15, [.art 260 30 41, .para 4 0 0, .item 6 0 0]⟩, ⟨15, [.art 260 14 0, .para 23 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya41_al_4_t_6__r1 : check corpus r_zkpo_chl_260ya41_al_4_t_6__r1 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (15000133232, g15000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya41_al_4_t_6__r1_blame : firstBreak corpus r_zkpo_chl_260ya41_al_4_t_6__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000133232, g15000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 260я41, ал. 4, т. 6 от ЗКПО → чл. 260н, ал. 23 от ЗКПО -/\ndef r_zkpo_chl_260ya41_al_4_t_6__r1 : Reference :=\n  ⟨⟨16, [.art 260 30 41, .para 4 0 0, .item 6 0 0]⟩, ⟨16, [.art 260 14 0, .para 23 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya41_al_4_t_6__r1 : check corpus r_zkpo_chl_260ya41_al_4_t_6__r1 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (16000133232, g16000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya41_al_4_t_6__r1_blame : firstBreak corpus r_zkpo_chl_260ya41_al_4_t_6__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000133232, g16000133232)) (mem_join in_bk_Zkpo_16s0 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -431599,13 +431599,13 @@
         "module": "Corpus.Zkpo",
         "theorem": "Corpus.Zkpo.f_zkpo_chl_260ya46_al_2__r9",
         "statement": "check corpus r_zkpo_chl_260ya46_al_2__r9 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_zkpo_chl_260ya46_al_2__r9 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 10 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r9 : Reference :=\n  ⟨⟨15, [.art 260 30 46, .para 2 0 0]⟩, ⟨15, [.art 260 30 16, .para 10 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r9 : check corpus r_zkpo_chl_260ya46_al_2__r9 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (15000133376, g15000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r9_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r9 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (15000133376, g15000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 260я46, ал. 2 от ЗКПО → чл. 260я16, ал. 10 от ЗКПО -/\ndef r_zkpo_chl_260ya46_al_2__r9 : Reference :=\n  ⟨⟨16, [.art 260 30 46, .para 2 0 0]⟩, ⟨16, [.art 260 30 16, .para 10 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_zkpo_chl_260ya46_al_2__r9 : check corpus r_zkpo_chl_260ya46_al_2__r9 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (16000133376, g16000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zkpo_chl_260ya46_al_2__r9_blame : firstBreak corpus r_zkpo_chl_260ya46_al_2__r9 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000133376, g16000133376)) (mem_join in_bk_Zkpo_16s2 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

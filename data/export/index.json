@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:01:11Z",
+  "generatedAt": "2026-12-14T13:55:26Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2154,
+        "references": 2157,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -115,6 +115,34 @@
       }
     },
     {
+      "slug": "kso",
+      "kind": "kodeks",
+      "title": "Кодекс за социално осигуряване",
+      "short": "КСО",
+      "promulgated": {
+        "year": 1999,
+        "number": 110,
+        "date": "1999-12-17"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 104,
+        "date": "2026-11-17",
+        "idObj": 12743
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.4,
+        "references": 3833,
+        "findings": {
+          "proven": 0,
+          "probable": 33,
+          "signal": 17
+        }
+      }
+    },
+    {
       "slug": "kt",
       "kind": "kodeks",
       "title": "Кодекс на труда",
@@ -133,7 +161,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.9,
-        "references": 887,
+        "references": 892,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -277,7 +305,7 @@
         "references": 1490,
         "findings": {
           "proven": 0,
-          "probable": 2,
+          "probable": 3,
           "signal": 0
         }
       }
@@ -302,7 +330,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.7,
-        "references": 546,
+        "references": 547,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -360,7 +388,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 910,
+        "references": 926,
         "findings": {
           "proven": 0,
           "probable": 1,
@@ -503,7 +531,7 @@
       "consolidation": "partial",
       "health": {
         "score": 98.6,
-        "references": 1188,
+        "references": 1195,
         "findings": {
           "proven": 0,
           "probable": 16,
@@ -596,10 +624,10 @@
     }
   ],
   "totals": {
-    "acts": 21,
-    "references": 22807,
+    "acts": 22,
+    "references": 26672,
     "proven": 0,
-    "probable": 48,
-    "signal": 90
+    "probable": 82,
+    "signal": 107
   }
 }

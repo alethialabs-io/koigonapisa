@@ -420835,13 +420835,13 @@
         "module": "Corpus.Npk",
         "theorem": "Corpus.Npk.f_npk_chl_239_al_6__r1",
         "statement": "check corpus r_npk_chl_239_al_6__r1 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_npk_chl_239_al_6__r1 = some (ymd 2020 11 21)",
-        "source": "/-- чл. 239, ал. 6 от НПК → чл. 239, ал. 3 от НПК -/\ndef r_npk_chl_239_al_6__r1 : Reference :=\n  ⟨⟨7, [.art 239 0 0, .para 6 0 0]⟩, ⟨7, [.art 239 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2020 11 21), none⟩, some 1028⟩\ntheorem f_npk_chl_239_al_6__r1 : check corpus r_npk_chl_239_al_6__r1 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (7000122368, g7000122368)) (mem_join in_bk_Npk_14 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_239_al_6__r1_blame : firstBreak corpus r_npk_chl_239_al_6__r1 = some (ymd 2020 11 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000122368, g7000122368)) (mem_join in_bk_Npk_14 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 239, ал. 6 от НПК → чл. 239, ал. 3 от НПК -/\ndef r_npk_chl_239_al_6__r1 : Reference :=\n  ⟨⟨8, [.art 239 0 0, .para 6 0 0]⟩, ⟨8, [.art 239 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2020 11 21), none⟩, some 1028⟩\ntheorem f_npk_chl_239_al_6__r1 : check corpus r_npk_chl_239_al_6__r1 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (8000122368, g8000122368)) (mem_join in_bk_Npk_14 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_npk_chl_239_al_6__r1_blame : firstBreak corpus r_npk_chl_239_al_6__r1 = some (ymd 2020 11 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (8000122368, g8000122368)) (mem_join in_bk_Npk_14 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 2154,
+      "references": 2157,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -270586,7 +270586,7 @@
         "slug": "chl-179/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -270601,7 +270601,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 4б, ал. 1 от Кодекса за социално осигуряване",
+        "label": "чл. 4б, ал. 1 от КСО",
         "slug": "chl-4b/al-1"
       },
       "kind": "explicit",
@@ -270634,7 +270634,7 @@
         "slug": "chl-179/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -270649,7 +270649,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 4в, ал. 1 от Кодекса за социално осигуряване",
+        "label": "чл. 4в, ал. 1 от КСО",
         "slug": "chl-4v/al-1"
       },
       "kind": "explicit",
@@ -271206,7 +271206,7 @@
         "slug": "chl-183/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -271215,7 +271215,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 113 от Кодекса за социално осигуряване",
+        "label": "чл. 113 от КСО",
         "slug": "chl-113"
       },
       "kind": "explicit",
@@ -298724,6 +298724,36 @@
         "slug": "pzr/par-4"
       },
       "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 84,
+      "end": 115,
+      "live": {
+        "from": "2021-05-01"
+      }
+    },
+    {
+      "id": "dopk-pzr-par-4--r2",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 4 от ПЗР на ДОПК",
+        "slug": "pzr/par-4"
+      },
+      "tgt": {
         "act": "dopk",
         "path": [],
         "label": "ДОПК",
@@ -298769,6 +298799,42 @@
       "quote": "този кодекс",
       "start": 16,
       "end": 27,
+      "live": {
+        "from": "2021-05-01"
+      }
+    },
+    {
+      "id": "dopk-pzr-par-5-al-1--r2",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "sec",
+            "n": 5,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 5, ал. 1 от ПЗР на ДОПК",
+        "slug": "pzr/par-5/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 242,
+      "end": 273,
       "live": {
         "from": "2021-05-01"
       }
@@ -298832,7 +298898,7 @@
         "slug": "pzr/par-5/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -298841,7 +298907,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 349 от Кодекса за социално осигуряване",
+        "label": "чл. 349 от КСО",
         "slug": "chl-349"
       },
       "kind": "explicit",
@@ -298875,7 +298941,7 @@
         "slug": "pzr/par-5/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -298884,7 +298950,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 350 от Кодекса за социално осигуряване",
+        "label": "чл. 350 от КСО",
         "slug": "chl-350"
       },
       "kind": "explicit",
@@ -298918,7 +298984,7 @@
         "slug": "pzr/par-5/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -298933,13 +298999,13 @@
             "sup": 0
           }
         ],
-        "label": "чл. 110, ал. 3 от Кодекса за социално осигуряване и неговото обжалване",
+        "label": "чл. 110, ал. 3 от КСО",
         "slug": "chl-110/al-3"
       },
       "kind": "explicit",
-      "quote": "съгласно чл. 110, ал. 3 от Кодекса за социално осигуряване и неговото обжалване",
+      "quote": "съгласно чл. 110, ал. 3 от Кодекса за социално осигуряване",
       "start": 263,
-      "end": 342,
+      "end": 321,
       "live": {
         "from": "2021-05-01"
       }
@@ -317400,7 +317466,7 @@
         "slug": "chl-182g/t-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -317427,7 +317493,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 11, ал. 1, т. 2, б. „б“ от Кодекса за социално осигуряване",
+        "label": "чл. 11, ал. 1, т. 2, б. „б“ от КСО",
         "slug": "chl-11/al-1/t-2/b-b"
       },
       "kind": "explicit",
@@ -317460,7 +317526,7 @@
         "slug": "chl-182g/t-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "kso",
         "path": [
           {
             "t": "art",
@@ -317469,7 +317535,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 13в от Кодекса за социално осигуряване",
+        "label": "чл. 13в от КСО",
         "slug": "chl-13v"
       },
       "kind": "explicit",
@@ -320821,6 +320887,47 @@
       "end": 119,
       "live": {
         "from": "2025-07-08"
+      }
+    },
+    {
+      "id": "dopk-chl-71z-al-2-t-4--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 71,
+            "s": 8,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 71з, ал. 2, т. 4 от ДОПК",
+        "slug": "chl-71z/al-2/t-4"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [],
+        "label": "КСО",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за социално осигуряване",
+      "start": 62,
+      "end": 93,
+      "live": {
+        "from": "2026-01-01"
       }
     },
     {
@@ -330860,7 +330967,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331032,7 +331139,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331113,7 +331220,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331200,7 +331307,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T13:24:40+00:00",
+        "checked": "2026-12-14T14:15:48+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

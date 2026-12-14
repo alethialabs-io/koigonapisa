@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:58:46Z",
+  "generatedAt": "2026-12-14T03:50:24Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -84,6 +84,33 @@
           "proven": 0,
           "probable": 0,
           "signal": 1
+        }
+      }
+    },
+    {
+      "slug": "konstitutsiya",
+      "kind": "konstitutsiya",
+      "title": "Конституция на Република България",
+      "short": "КРБ",
+      "promulgated": {
+        "year": 1991,
+        "number": 56,
+        "date": "1991-07-13"
+      },
+      "lastAmended": {
+        "year": 2024,
+        "number": 66,
+        "date": "2024-08-06"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 98.5,
+        "references": 47,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
+          "signal": 0
         }
       }
     },
@@ -363,11 +390,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 98.7,
+        "score": 98.6,
         "references": 1188,
         "findings": {
           "proven": 0,
-          "probable": 14,
+          "probable": 16,
           "signal": 31
         }
       }
@@ -403,10 +430,10 @@
     }
   ],
   "totals": {
-    "acts": 14,
-    "references": 15721,
+    "acts": 15,
+    "references": 15768,
     "proven": 0,
-    "probable": 37,
+    "probable": 40,
     "signal": 69
   }
 }

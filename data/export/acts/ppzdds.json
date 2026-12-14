@@ -19,11 +19,11 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.0,
+      "score": 99.1,
       "references": 1973,
       "findings": {
         "proven": 0,
-        "probable": 28,
+        "probable": 25,
         "signal": 1
       }
     }
@@ -234135,7 +234135,7 @@
         "slug": "pzr/par-4/al-3"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "unresolved",
         "path": [
           {
             "t": "art",
@@ -234144,7 +234144,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 91 от ППЗДДС",
+        "label": "чл. 91 от отменения Правилник за прилагане на Закона за данък върху добавената стойност",
         "slug": "chl-91"
       },
       "kind": "explicit",
@@ -234153,8 +234153,7 @@
       "end": 137,
       "live": {
         "from": "2007-01-01"
-      },
-      "intended": 567
+      }
     },
     {
       "id": "ppzdds-pzr-par-4-al-3--r3",
@@ -234179,7 +234178,7 @@
         "slug": "pzr/par-4/al-3"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "unresolved",
         "path": [
           {
             "t": "art",
@@ -234188,7 +234187,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 92 от ППЗДДС",
+        "label": "чл. 92 от отменения Правилник за прилагане на Закона за данък върху добавената стойност",
         "slug": "chl-92"
       },
       "kind": "explicit",
@@ -234197,8 +234196,7 @@
       "end": 137,
       "live": {
         "from": "2007-01-01"
-      },
-      "intended": 568
+      }
     },
     {
       "id": "ppzdds-pzr-par-4-al-4--r1",
@@ -241790,7 +241788,7 @@
         "slug": "pzr/par-17/al-1"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -241805,7 +241803,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 66, ал. 2 от ППЗДДС",
+        "label": "чл. 66, ал. 2 от ЗДДС",
         "slug": "chl-66/al-2"
       },
       "kind": "explicit",
@@ -241814,8 +241812,7 @@
       "end": 296,
       "live": {
         "from": "2006-12-19"
-      },
-      "intended": 381
+      }
     },
     {
       "id": "ppzdds-pzr-par-17-al-1-t-2--r1",
@@ -255827,7 +255824,7 @@
         "slug": "chl-51a/al-4"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -255842,7 +255839,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 58, ал. 7 от ППЗДДС",
+        "label": "чл. 58, ал. 7 от ЗДДС",
         "slug": "chl-58/al-7"
       },
       "kind": "explicit",
@@ -256302,7 +256299,7 @@
         "slug": "chl-51a/al-8"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -256317,7 +256314,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 58, ал. 7 от ППЗДДС",
+        "label": "чл. 58, ал. 7 от ЗДДС",
         "slug": "chl-58/al-7"
       },
       "kind": "explicit",
@@ -277516,7 +277513,7 @@
         "slug": "chl-111a/al-1"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -277531,7 +277528,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 117, ал. 2 от ППЗДДС",
+        "label": "чл. 117, ал. 2 от ЗДДС",
         "slug": "chl-117/al-2"
       },
       "kind": "explicit",
@@ -277540,8 +277537,7 @@
       "end": 417,
       "live": {
         "from": "2016-01-29"
-      },
-      "intended": 730
+      }
     },
     {
       "id": "ppzdds-chl-111a-al-2--r1",
@@ -289889,7 +289885,7 @@
         "slug": "chl-49a/al-2/t-2"
       },
       "tgt": {
-        "act": "dopk",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -289904,7 +289900,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 167а, т. 4 от ДОПК",
+        "label": "чл. 167а, т. 4 от ЗДДС",
         "slug": "chl-167a/t-4"
       },
       "kind": "explicit",
@@ -318281,7 +318277,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318362,7 +318358,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318466,7 +318462,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318570,7 +318566,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318680,7 +318676,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318790,7 +318786,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318900,7 +318896,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318981,7 +318977,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319058,111 +319054,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 3, ал. 3 от ПЗР на ППЗДДС препраща към § 1, т. 1 от ДР на ППЗДДС, която към 14.12.2026 не съществува. Част от фактите са непълни: стъпка от консолидацията не е приложена. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 3(3) of the Transitional and Final Provisions of ППЗДДС cites § 1, item 1 of the Additional Provisions of ППЗДДС, which does not exist on 2026-12-14. Some facts are partial: a consolidation step could not be applied. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "ppzdds-pzr-par-4-al-3--r3",
-      "act": "ppzdds",
-      "reference": "ppzdds-pzr-par-4-al-3--r3",
-      "src": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "sec",
-            "n": 4,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 4, ал. 3 от ПЗР на ППЗДДС",
-        "slug": "pzr/par-4/al-3"
-      },
-      "tgt": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 92,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 92 от ППЗДДС",
-        "slug": "chl-92"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2010-01-01",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2010,
-            "number": 6,
-            "date": "2010-01-22",
-            "idObj": 2002
-          },
-          "by": {
-            "act": "pid-ppzdds-2010-6",
-            "path": [
-              {
-                "t": "sec",
-                "n": 33,
-                "s": 0,
-                "sup": 0
-              }
-            ],
-            "label": "§ 33 от ПИД на ППЗДДС (ДВ, бр. 6 от 2010 г.)",
-            "slug": "par-33"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=2549",
-          "sha256": "8df22322856813af34facc654fe781c91cc8392350250e3964e24eabe7e20b79",
-          "quote": "чл. 91 и 92",
-          "fact": "§ 4, ал. 3 от ПЗР на ППЗДДС препраща към чл. 92 от ППЗДДС"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=28799",
-          "sha256": "0cb65ee0cab8dd6c82fab8b45b7dfa6a22a6e1aa15bddbd2250da80ee4e8cd1c",
-          "quote": "Член 92 се отменя.",
-          "fact": "чл. 92 от ППЗДДС: repealed, ДВ, бр. 6 от 2010 г."
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Ppzdds",
-        "theorem": "Corpus.Ppzdds.f_ppzdds_pzr_par_4_al_3__r3",
-        "statement": "check corpus r_ppzdds_pzr_par_4_al_3__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_ppzdds_pzr_par_4_al_3__r3 = some (ymd 2010 1 1)",
-        "source": "/-- § 4, ал. 3 от ПЗР на ППЗДДС → чл. 92 от ППЗДДС -/\ndef r_ppzdds_pzr_par_4_al_3__r3 : Reference :=\n  ⟨⟨9, [.sec .pzr 4 0 0, .para 3 0 0]⟩, ⟨9, [.art 92 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 568⟩\ntheorem f_ppzdds_pzr_par_4_al_3__r3 : check corpus r_ppzdds_pzr_par_4_al_3__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (9000047104, g9000047104)) (mem_join in_bk_Ppzdds_5 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_ppzdds_pzr_par_4_al_3__r3_blame : firstBreak corpus r_ppzdds_pzr_par_4_al_3__r3 = some (ymd 2010 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000047104, g9000047104)) (mem_join in_bk_Ppzdds_5 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T15:47:10+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 4, ал. 3 от ПЗР на ППЗДДС препраща към чл. 92 от ППЗДДС, която е отменена с ДВ, бр. 6 от 2010 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 4(3) of the Transitional and Final Provisions of ППЗДДС cites Art. 92 of ППЗДДС, which has been repealed by State Gazette No. 6/2010. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -319354,7 +319251,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319458,7 +319355,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319576,7 +319473,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319694,7 +319591,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319798,93 +319695,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 36, ал. 10 от ППЗДДС препраща към чл. 36, ал. 5 от ППЗДДС. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 36, ал. 6 (от 12.08.2008, ДВ, бр. 71 от 2008 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 36(10) of ППЗДДС cites Art. 36(5) of ППЗДДС. When the reference was enacted, a different text stood there; after renumbering it is now Art. 36(6) of ППЗДДС (since 2008-08-12, State Gazette No. 71/2008). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "ppzdds-chl-51a-al-8--r1",
-      "act": "ppzdds",
-      "reference": "ppzdds-chl-51a-al-8--r1",
-      "src": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 51,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 51а, ал. 8 от ППЗДДС",
-        "slug": "chl-51a/al-8"
-      },
-      "tgt": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 58,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 58, ал. 7 от ППЗДДС",
-        "slug": "chl-58/al-7"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2008-12-13"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=12849",
-          "sha256": "b16ef7813d3de16868f5a8f5393afc7bd706e4cdf6a2009150b7518f4043f145",
-          "quote": "по чл. 58, ал. 7",
-          "fact": "чл. 51а, ал. 8 от ППЗДДС препраща към чл. 58, ал. 7 от ППЗДДС"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=2549",
-          "sha256": "8df22322856813af34facc654fe781c91cc8392350250e3964e24eabe7e20b79",
-          "fact": "чл. 58, ал. 7 от ППЗДДС не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Ppzdds",
-        "theorem": "Corpus.Ppzdds.f_ppzdds_chl_51a_al_8__r1",
-        "statement": "check corpus r_ppzdds_chl_51a_al_8__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_ppzdds_chl_51a_al_8__r1 = some (ymd 2008 12 13)",
-        "source": "/-- чл. 51а, ал. 8 от ППЗДДС → чл. 58, ал. 7 от ППЗДДС -/\ndef r_ppzdds_chl_51a_al_8__r1 : Reference :=\n  ⟨⟨9, [.art 51 1 0, .para 8 0 0]⟩, ⟨9, [.art 58 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2008 12 13), none⟩, none⟩\ntheorem f_ppzdds_chl_51a_al_8__r1 : check corpus r_ppzdds_chl_51a_al_8__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (9000029696, g9000029696)) (mem_join in_bk_Ppzdds_3 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_ppzdds_chl_51a_al_8__r1_blame : firstBreak corpus r_ppzdds_chl_51a_al_8__r1 = some (ymd 2008 12 13) :=\n  (firstBreak_member parts_ok parts_asc (p := (9000029696, g9000029696)) (mem_join in_bk_Ppzdds_3 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T15:47:10+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 51а, ал. 8 от ППЗДДС препраща към чл. 58, ал. 7 от ППЗДДС, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 51а(8) of ППЗДДС cites Art. 58(7) of ППЗДДС, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -319977,7 +319793,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320087,7 +319903,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320185,7 +320001,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320289,7 +320105,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320400,7 +320216,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320504,99 +320320,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 73, ал. 8 от ППЗДДС препраща към чл. 96, ал. 9 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 73(8) of ППЗДДС cites Art. 96(9) of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "ppzdds-chl-49a-al-2-t-2--r1",
-      "act": "ppzdds",
-      "reference": "ppzdds-chl-49a-al-2-t-2--r1",
-      "src": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 49,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 49а, ал. 2, т. 2 от ППЗДДС",
-        "slug": "chl-49a/al-2/t-2"
-      },
-      "tgt": {
-        "act": "dopk",
-        "path": [
-          {
-            "t": "art",
-            "n": 167,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 167а, т. 4 от ДОПК",
-        "slug": "chl-167a/t-4"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2021-05-01"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=133582",
-          "sha256": "d627f2901a40872fc84aa7f45589999e2d5938839e8da007301b03b42165e086",
-          "quote": "по чл. 167а, т. 4",
-          "fact": "чл. 49а, ал. 2, т. 2 от ППЗДДС препраща към чл. 167а, т. 4 от ДОПК"
-        },
-        {
-          "source": "derived",
-          "url": "https://web.archive.org/web/20220620234202id_/https://nra.bg/wps/wcm/connect/nra.bg25863/15dccc3f-e06f-45a8-89af-1f6154566d47/%D0%94%D0%9E%D0%9F%D0%9A_2021.doc?MOD=AJPERES&CACHEID=ROOTWORKSPACE.Z18_PPGAHG8009LJC0QTR5C2HH30I6-15dccc3f-e06f-45a8-89af-1f6154566d47-nSQn0gI",
-          "sha256": "706fa5af4d347ef98c7e57e34ae8504218ed873ce9f02ae9ccb355b44d197753",
-          "fact": "чл. 167а, т. 4 от ДОПК не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Ppzdds",
-        "theorem": "Corpus.Ppzdds.f_ppzdds_chl_49a_al_2_t_2__r1",
-        "statement": "check corpus r_ppzdds_chl_49a_al_2_t_2__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_ppzdds_chl_49a_al_2_t_2__r1 = some (ymd 2021 5 1)",
-        "source": "/-- чл. 49а, ал. 2, т. 2 от ППЗДДС → чл. 167а, т. 4 от ДОПК -/\ndef r_ppzdds_chl_49a_al_2_t_2__r1 : Reference :=\n  ⟨⟨9, [.art 49 1 0, .para 2 0 0, .item 2 0 0]⟩, ⟨2, [.art 167 1 0, .item 4 0 0]⟩, .explicit, ⟨(ymd 2021 5 1), none⟩, none⟩\ntheorem f_ppzdds_chl_49a_al_2_t_2__r1 : check corpus r_ppzdds_chl_49a_al_2_t_2__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_ppzdds_chl_49a_al_2_t_2__r1_blame : firstBreak corpus r_ppzdds_chl_49a_al_2_t_2__r1 = some (ymd 2021 5 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T15:47:10+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 49а, ал. 2, т. 2 от ППЗДДС препраща към чл. 167а, т. 4 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 49а(2), item 2 of ППЗДДС cites Art. 167а, item 4 of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -320695,7 +320424,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320793,7 +320522,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320891,7 +320620,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320989,7 +320718,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -321070,7 +320799,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:47:10+00:00",
+        "checked": "2026-12-14T16:00:28+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

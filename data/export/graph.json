@@ -53248,7 +53248,7 @@
       "id": "zdds/chl-117/al-2",
       "act": "zdds",
       "label": "чл. 117, ал. 2 от ЗДДС",
-      "inDegree": 20
+      "inDegree": 21
     },
     {
       "id": "ppzdds/chl-9/al-5",
@@ -53266,7 +53266,7 @@
       "id": "ppzdds/chl-117/al-2",
       "act": "ppzdds",
       "label": "чл. 117, ал. 2 от ППЗДДС",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "ppzdds/chl-10/al-2",
@@ -54826,7 +54826,7 @@
       "id": "ppzdds/chl-66/al-2",
       "act": "ppzdds",
       "label": "чл. 66, ал. 2 от ППЗДДС",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "ppzdds/chl-66/al-3",
@@ -55864,7 +55864,7 @@
       "id": "ppzdds/chl-91",
       "act": "ppzdds",
       "label": "чл. 91 от ППЗДДС",
-      "inDegree": 1
+      "inDegree": 0
     },
     {
       "id": "zdds/chl-143/al-3",
@@ -56815,12 +56815,6 @@
       "inDegree": 1
     },
     {
-      "id": "ppzdds/chl-92",
-      "act": "ppzdds",
-      "label": "чл. 92 от ППЗДДС",
-      "inDegree": 1
-    },
-    {
       "id": "ppzdds/pzr/par-4/al-4",
       "act": "ppzdds",
       "label": "§ 4, ал. 4 от ПЗР на ППЗДДС",
@@ -57286,6 +57280,12 @@
       "id": "ppzdds/pzr/par-17/al-1",
       "act": "ppzdds",
       "label": "§ 17, ал. 1 от ПЗР на ППЗДДС",
+      "inDegree": 1
+    },
+    {
+      "id": "zdds/chl-66/al-2",
+      "act": "zdds",
+      "label": "чл. 66, ал. 2 от ЗДДС",
       "inDegree": 1
     },
     {
@@ -58036,7 +58036,7 @@
       "id": "zdds/chl-58/al-7",
       "act": "zdds",
       "label": "чл. 58, ал. 7 от ЗДДС",
-      "inDegree": 4
+      "inDegree": 5
     },
     {
       "id": "ppzdds/chl-51a/al-2",
@@ -58120,12 +58120,6 @@
       "id": "ppzdds/chl-51a/al-8",
       "act": "ppzdds",
       "label": "чл. 51а, ал. 8 от ППЗДДС",
-      "inDegree": 1
-    },
-    {
-      "id": "ppzdds/chl-58/al-7",
-      "act": "ppzdds",
-      "label": "чл. 58, ал. 7 от ППЗДДС",
       "inDegree": 1
     },
     {
@@ -60712,7 +60706,7 @@
       "id": "zdds/chl-167a/t-4",
       "act": "zdds",
       "label": "чл. 167а, т. 4 от ЗДДС",
-      "inDegree": 1
+      "inDegree": 2
     },
     {
       "id": "ppzdds/chl-49a/al-2/t-1",
@@ -60731,12 +60725,6 @@
       "act": "ppzdds",
       "label": "чл. 49а, ал. 2, т. 2 от ППЗДДС",
       "inDegree": 0
-    },
-    {
-      "id": "dopk/chl-167a/t-4",
-      "act": "dopk",
-      "label": "чл. 167а, т. 4 от ДОПК",
-      "inDegree": 1
     },
     {
       "id": "ppzdds/chl-49a/al-3",
@@ -78749,12 +78737,6 @@
       "act": "zdds",
       "label": "чл. 58 от ЗДДС",
       "inDegree": 1
-    },
-    {
-      "id": "zdds/chl-66/al-2",
-      "act": "zdds",
-      "label": "чл. 66, ал. 2 от ЗДДС",
-      "inDegree": 0
     },
     {
       "id": "zdds/chl-66/al-1",
@@ -213001,23 +212983,6 @@
       }
     },
     {
-      "source": "ppzdds/pzr/par-4/al-3",
-      "target": "ppzdds/chl-91",
-      "status": "ok",
-      "live": {
-        "from": "2007-01-01"
-      }
-    },
-    {
-      "source": "ppzdds/pzr/par-4/al-3",
-      "target": "ppzdds/chl-92",
-      "status": "defect",
-      "finding": "ppzdds-pzr-par-4-al-3--r3",
-      "live": {
-        "from": "2007-01-01"
-      }
-    },
-    {
       "source": "ppzdds/pzr/par-4/al-4",
       "target": "zdds/pzr/par-4/al-5",
       "status": "ok",
@@ -213675,7 +213640,7 @@
     },
     {
       "source": "ppzdds/pzr/par-17/al-1",
-      "target": "ppzdds/chl-66/al-2",
+      "target": "zdds/chl-66/al-2",
       "status": "ok",
       "live": {
         "from": "2006-12-19"
@@ -214889,9 +214854,8 @@
     },
     {
       "source": "ppzdds/chl-51a/al-8",
-      "target": "ppzdds/chl-58/al-7",
-      "status": "defect",
-      "finding": "ppzdds-chl-51a-al-8--r1",
+      "target": "zdds/chl-58/al-7",
+      "status": "ok",
       "live": {
         "from": "2008-12-13"
       }
@@ -217310,7 +217274,7 @@
     },
     {
       "source": "ppzdds/chl-111a/al-1",
-      "target": "ppzdds/chl-117/al-2",
+      "target": "zdds/chl-117/al-2",
       "status": "ok",
       "live": {
         "from": "2016-01-29"
@@ -219024,9 +218988,8 @@
     },
     {
       "source": "ppzdds/chl-49a/al-2/t-2",
-      "target": "dopk/chl-167a/t-4",
-      "status": "defect",
-      "finding": "ppzdds-chl-49a-al-2-t-2--r1",
+      "target": "zdds/chl-167a/t-4",
+      "status": "ok",
       "live": {
         "from": "2019-07-01"
       }

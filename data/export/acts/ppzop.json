@@ -110029,7 +110029,7 @@
         "slug": "chl-40/al-2/t-5"
       },
       "tgt": {
-        "act": "tz",
+        "act": "zop",
         "path": [
           {
             "t": "art",
@@ -110038,7 +110038,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 256 от ТЗ",
+        "label": "чл. 256 от ЗОП",
         "slug": "chl-256"
       },
       "kind": "explicit",

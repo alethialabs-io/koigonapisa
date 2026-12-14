@@ -31,6 +31,7 @@ export async function SiteFooter() {
           <Link href="/danni" className="hover:text-text-primary">{nav("data")}</Link>
           <Link href="/pokritie" className="hover:text-text-primary">{nav("coverage")}</Link>
           <Link href="/popravki" className="hover:text-text-primary">{nav("corrections")}</Link>
+          <Link href="/komisii" className="hover:text-text-primary">{nav("committees")}</Link>
           <Link href="/za-ai" className="hover:text-text-primary">{nav("ai")}</Link>
           <Link href="/pregled" className="hover:text-text-primary">{nav("review")}</Link>
           <Link href="/vklyuchete-se" className="hover:text-text-primary">{nav("join")}</Link>

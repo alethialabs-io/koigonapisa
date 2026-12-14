@@ -37,4 +37,14 @@ describe("cross-act findings", () => {
     expect(r, "НПК → ЗМВР чл. 142, ал. 1, т. 1").toBeDefined();
     expect(zmvr.units.some((u) => u.slug === "chl-142/al-1/t-1")).toBe(true);
   });
+
+  it("КСО's citation of the grounds for ending a civil service resolves to ЗДСл's own provision", () => {
+    const kso = getAct("kso")!;
+    const zdsl = getAct("zdsl")!;
+    expect(zdsl, "ЗДСл is in the corpus").toBeDefined();
+    // чл. 54б, ал. 3 "… чл. 103, ал. 1, т. 1, 2 и 5, чл. 105, … от Закона за държавния служител"
+    const r = kso.references.find((x) => x.tgt.act === "zdsl" && x.tgt.slug === "chl-105");
+    expect(r, "КСО → ЗДСл чл. 105").toBeDefined();
+    expect(zdsl.units.some((u) => u.slug === "chl-105")).toBe(true);
+  });
 });

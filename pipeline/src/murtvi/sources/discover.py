@@ -173,6 +173,39 @@ def locate(
     return loc
 
 
+def locate_all(
+    fetcher: Fetcher,
+    issue: NoteIssue,
+    index: dict[tuple[int, int], list[Any]],
+    *,
+    genitive: str,
+) -> list[Located]:
+    """Every law of the issue that amends the act (#120): the one :func:`locate` finds,
+    then every other law of the Народно събрание in the issue's ДВ table of contents whose
+    text names the act ("В Закона за … (обн., …)"). ДВ бр. 60/2012 amends ЗДвП in the ЗИД на
+    ЗДвП and in the ЗИД на Закона за горите (§ 83 on ПЗР § 12а)."""
+    first = locate(fetcher, issue, index, genitive=genitive)
+    if first.id_obj is None:
+        return [first]
+    out = [first] if first.id_mat is not None else []
+    _, toc = dv.fetch_issue(fetcher, first.id_obj)
+    for m in toc.materials:
+        if m.id_mat == first.id_mat or not m.issuer.startswith("Народно събрание"):
+            continue
+        if not m.title.startswith("Закон ") or re.match(
+            r"^Закон\s+за\s+(?:ратифициране|денонсиране)", m.title
+        ):
+            continue
+        _, mat = dv.fetch_material(fetcher, m.id_mat)
+        if (mat.issue_number, int((mat.issue_date or "0")[:4])) != (issue.number, issue.year):
+            continue
+        own = genitive.lower() in _norm_title(m.title)
+        if own or names_act("\n".join(mat.lines), genitive):
+            out.append(Located(issue, title=m.title, id_obj=first.id_obj, id_mat=m.id_mat,
+                               note="another law of the same issue"))  # fmt: skip
+    return out or [first]
+
+
 def _scan_issue(
     fetcher: Fetcher, loc: Located, id_obj: int, genitive: str, *, max_materials: int
 ) -> Located:
@@ -199,4 +232,12 @@ def _scan_issue(
     return loc
 
 
-__all__ = ["Located", "NoteIssue", "acronym", "locate", "names_act", "parse_history_note"]
+__all__ = [
+    "Located",
+    "NoteIssue",
+    "acronym",
+    "locate",
+    "locate_all",
+    "names_act",
+    "parse_history_note",
+]

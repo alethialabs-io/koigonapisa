@@ -456,17 +456,18 @@ def discover_cmd(
                 f"      # бр. {i.number}/{i.year}: Constitutional Court ruling (not an amendment)"
             )
             continue
-        loc = discover.locate(fx, i, index, genitive=gen)
-        if loc.id_mat is None:
+        for loc in discover.locate_all(fx, i, index, genitive=gen):
+            if loc.id_mat is None:
+                typer.echo(
+                    f"      # бр. {i.number}/{i.year}: UNRESOLVED ({loc.note}; tried {loc.tried})"
+                )
+                continue
+            r = loc.recipe()
             typer.echo(
-                f"      # бр. {i.number}/{i.year}: UNRESOLVED ({loc.note}; tried {loc.tried})"
+                f"      - {{idMat: {r['idMat']}, idObj: {r['idObj']}, "
+                f"parliament: {r['parliament']},"
+                f' short: {r["short"]},\n         act: "{r["act"]}"}}'
             )
-            continue
-        r = loc.recipe()
-        typer.echo(
-            f"      - {{idMat: {r['idMat']}, idObj: {r['idObj']}, parliament: {r['parliament']},"
-            f' short: {r["short"]},\n         act: "{r["act"]}"}}'
-        )
 
 
 @app.command("certify")

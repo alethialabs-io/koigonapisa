@@ -38,7 +38,14 @@ from murtvi.amend.instructions import (
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
-from murtvi.legal.paths import format_path, letter_text, parse_citation, parse_slug, path_slug
+from murtvi.legal.paths import (
+    format_path,
+    is_subletter,
+    letter_text,
+    parse_citation,
+    parse_slug,
+    path_slug,
+)
 from murtvi.model import (
     Act,
     ActSummary,
@@ -1331,7 +1338,8 @@ def build_references(
         last = path[-1]
         # the подбуква before „вв“ is „бб“
         k = last.n - 1
-        prev = by_slug.get(path_slug((*path[:-1], Segment(t=last.t, n=k, s=k if last.s else 0))))
+        before = Segment(t=last.t, n=k, s=k if is_subletter(last) else 0)
+        prev = by_slug.get(path_slug((*path[:-1], before)))
         if prev is None:
             return None
         v = next(

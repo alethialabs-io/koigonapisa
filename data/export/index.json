@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T04:53:54Z",
+  "generatedAt": "2026-12-14T05:23:52Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -111,6 +111,33 @@
           "proven": 0,
           "probable": 0,
           "signal": 0
+        }
+      }
+    },
+    {
+      "slug": "kt",
+      "kind": "kodeks",
+      "title": "Кодекс на труда",
+      "short": "КТ",
+      "promulgated": {
+        "year": 1986,
+        "number": 26,
+        "date": "1986-04-01"
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 99,
+        "date": "2026-10-30"
+      },
+      "status": "in-force",
+      "consolidation": "complete",
+      "health": {
+        "score": 99.9,
+        "references": 888,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
+          "signal": 6
         }
       }
     },
@@ -457,10 +484,10 @@
     }
   ],
   "totals": {
-    "acts": 16,
-    "references": 15801,
+    "acts": 17,
+    "references": 16689,
     "proven": 0,
     "probable": 39,
-    "signal": 69
+    "signal": 75
   }
 }

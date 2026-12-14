@@ -24,7 +24,7 @@ export function openApi(siteUrl: string, demo: boolean) {
       "/api/v1/acts/{slug}.json": {
         get: {
           operationId: "getAct",
-          summary: "Full act: units with versions, references, findings, ДВ timeline",
+          summary: "Full act: units with versions, references (each with its kernel-checked verdict on asOf, or why it has none), findings, ДВ timeline",
           parameters: [{ name: "slug", in: "path", required: true, schema: schema("ActSlug") }],
           responses: { "200": json(schema("Act"), "Act"), "404": { description: "Unknown act" } },
         },

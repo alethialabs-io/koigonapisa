@@ -110,6 +110,14 @@ _BEFORE_ACT_RE = re.compile(
 #: words, never the citing act.
 #: "в чл. 299 от този договор" (ЗДДС, § 1, т. 2 от ДР): "this" treaty, directive or
 #: regulation is one the sentence named, never the citing act.
+#: "т. 1, буква „а“ и т. 3, буква „а“ от раздел I на приложение № 1 от Кодекса за
+#: застраховането" (ЗДДФЛ, § 1, т. 14 ДР): points of an annex, whatever act it belongs to;
+#: annexes are not units of the act
+_OF_ANNEX_RE = re.compile(
+    r"\s*,?\s*(?:от|на|в|към)\s+(?:(?:раздел|част)\s+[IVXLCDM\d]+[А-Яа-я]?\s*,?\s+(?:от|на|към)\s+)?"
+    r"(?:приложение|приложения)(?:\s+№\s*\d+[а-я]?)?"
+    r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
+)
 _THIS_OTHER_RE = re.compile(
     r"\s*,?\s*(?:от|на)\s+(?:този|тази|това|настоящия|настоящата|настоящото)\s+"
     r"(?:договор|директива|регламент|конвенция|споразумение|протокол)\b",
@@ -388,6 +396,9 @@ def extract_refs(
                 end = mskip.end()
         tail = _act_tail(text, end, registry, act)
         target_act, act_text, is_self = act, None, False
+        if tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
+            target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
+            tail = (target_act, act_text, mx.end(), False)
         if tail is not None:
             target_act, act_text, end, is_self = tail
         elif (mto := _THIS_OTHER_RE.match(text, end)) is not None:

@@ -88,7 +88,9 @@ _RESTORE_RE = re.compile(r"възстановен", re.I)
 #: "обявен(а/о) за противоконституцион(ен/на/но)", with "в частта „…“" before or after
 _VOID_RE = re.compile(
     r"(?P<part>в\s+частта\b[^()]*?)?обявен\w*\s+за\s+противоконституцион\w*"
-    r"(?P<part2>\s+в\s+частта)?",
+    # "обявена за противоконституционна от КС на РБ, бр. 91 от 2010 г. в частта „…“" (ЗДСл
+    # чл. 61, ал. 2, the МО's APIS text): the ruling named before "в частта"
+    r"(?P<part2>(?:\s+(?:от|с)\s+[^()„“\"]{0,60}?)?\s+в\s+частта)?",
     re.I,
 )
 #: the words a ruling voids, quoted right after "в частта" ("в частта относно думите „…“")
@@ -722,6 +724,92 @@ _APIS_HTML_HEADS = frozenset({
 _APIS_HTML_UNITS = frozenset({"Article", "FinalEdictsArticle"})
 _SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
+#: A heading designator on a block of its own, with its notes: "Раздел VIIa", "Глава
+#: втора (Изм. - ДВ, бр. 95 от 2003 г.)".
+_LAYOUT_HEAD_RE = re.compile(r"^(?:Част|ЧАСТ|Дял|ДЯЛ|Глава|Раздел)\s+\S+(?:\s+\([^()]*\))*$")
+#: The publisher's own lines, not law: "Двуезична версия на документа: BG-EN", "Анотирана
+#: съдебна практика (8)".
+_LAYOUT_JUNK_RE = re.compile(
+    r"^(?:Двуезична версия на документа\b|Анотирана съдебна практика(?: \(\d+\))?$)"
+)
+#: A block that is a consolidator's note and nothing else ("(Загл. изм. - ДВ, бр. 24 …)").
+_LAYOUT_NOTE_RE = re.compile(r"^\([^()]*ДВ[^()]*\)$")
+
+
+def word_pdf_layout_text(text: str) -> str:
+    """One provision per line from ``pdftotext -layout`` output of a consolidated text that
+    Word printed to PDF with a blank line between paragraphs (the ЗДСл of the Министерство
+    на отбраната, mod.bg, 2021).
+
+    Each paragraph is one block between blank lines (a page break continues it). Word does
+    not hyphenate: a line that ends in a letter and "-" ends with a compound's own hyphen
+    ("най-" + "ниската"), which plain ``pdftotext`` would drop; ``-layout`` keeps it. A
+    heading's designator and its title, set as two blocks, become one line ("Глава първа
+    ОБЩИ ПОЛОЖЕНИЯ"), and so do a zone title and the act it belongs to ("ПРЕХОДНИ И
+    ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ" + "към Закона за …"), as in the other seeds."""
+    blocks: list[str] = []
+    cur: list[str] = []
+
+    def flush() -> None:
+        if cur:
+            joined = cur[0]
+            for nxt in cur[1:]:
+                joined += nxt if re.search(r"[А-Яа-я]-$", joined) else " " + nxt
+            blocks.append(joined)
+            cur.clear()
+
+    for raw in [*text.splitlines(), ""]:
+        page = raw.startswith("\f")
+        line = re.sub(r"\s+", " ", raw.replace("\f", "")).strip()
+        if page and cur and line:
+            # a page break with no blank line before it: the paragraph runs on unless the
+            # new page starts a provision or a heading, or the page ended on a short line
+            # that closes a sentence ("Предмет" / "Чл. 1. …"; "… служител." / "Чл. 5. …")
+            starts = bool(_BBOX_START_RE.match(line) or _LAYOUT_HEAD_RE.match(line))
+            closed = bool(re.search(r"[.;:]$", cur[-1])) and len(cur[-1]) < 90
+            if starts or closed:
+                flush()
+        if line:
+            cur.append(line)
+            continue
+        flush()
+    out: list[str] = []
+    # after a heading's designator: 1 = its notes or title may follow, 2 = only its notes
+    heading = 0
+    for b in blocks:
+        if _LAYOUT_JUNK_RE.match(b):
+            continue
+        if out and not heading and re.match(r"^[а-я]", b) and not re.match(r"^[а-я]{1,2}\)\s", b):
+            # no provision starts in lower case but a letter ("а) "): the block runs on from
+            # the one before, across a page break that left a blank line ("… на основната" /
+            # "заплата, …") or after its unit's notes
+            out[-1] += " " + b
+            continue
+        if out and not heading and not (_BBOX_START_RE.match(b) or _LAYOUT_HEAD_RE.match(b)):
+            clean, ns = strip_notes(out[-1])
+            # not a repealed unit's notes ("Чл. 26. (Отм. - …)." / "Задължение за …", the
+            # next article's heading)
+            if (ns and _BARE_RE.match(clean.strip()) and not ns[-1].repealed
+                    and not out[-1].endswith(").")):  # fmt: skip
+                # "(2) (Нова - …; обявена за противоконституционна …)" / "При прекратяване …":
+                # a long note set apart from its unit's text
+                out[-1] += " " + b
+                continue
+        if heading and (_LAYOUT_NOTE_RE.match(b) or heading == 1):
+            # "Глава десета" / "(Изм. и доп. - …)" / "КОНТРОЛ" / "(Загл. изм. - …)"
+            if not _LAYOUT_NOTE_RE.match(b):
+                heading = 2
+            out[-1] += " " + b
+            continue
+        if out and re.match(r"^към\s", b) and parse_zone(out[-1]) is not None:
+            out[-1] += " " + b
+            heading = 0
+            continue
+        heading = 1 if _LAYOUT_HEAD_RE.match(b) else 0
+        # "Раздел VIIa" with a Latin "a": ДВ writes the Cyrillic letter
+        out.append(re.sub(r"\b([IVXL]+)a\b", "\\1а", b) if heading else b)
+    return "\n".join(out) + "\n"
+
 
 def apis_html_text(raw: bytes) -> str:
     """One provision per line from an APIS HTML export (the consolidated texts the
@@ -825,4 +913,5 @@ __all__ = [
     "strip_notes",
     "unwrap_apis_pdf_text",
     "unwrap_pdf_text",
+    "word_pdf_layout_text",
 ]

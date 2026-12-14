@@ -329,3 +329,14 @@ acts:
       number: 53
       verified: true
       evidence: "ДВ бр. 53/2014 (27.06.2014), idMat=86030 — the promulgated text; history note in ДВ бр. 108/2026, idMat=247729, § 36"
+
+  - slug: zdsl
+    kind: zakon
+    title: Закон за държавния служител
+    short: ЗДСл
+    forms: [Закона за държавния служител]
+    promulgated:
+      year: 1999
+      number: 67
+      verified: true
+      evidence: "ДВ бр. 67/1999 (27.07.1999), idObj=5092 — the issue PDF (УКАЗ № 235); history note in ДВ бр. 78/2026, idMat=245592"

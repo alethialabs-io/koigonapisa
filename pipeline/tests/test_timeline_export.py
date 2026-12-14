@@ -649,6 +649,18 @@ def test_amendments_of_an_earlier_code_are_spent() -> None:
     assert _OTHER_ACT_LEAD_RE.match(
         "В дял III и IV от Кодекса на труда от 1951 г. се правят следните изменения:"
     )
+    # ЗДСл, ПЗР § 11: the history note of the amended act holds ";"
+    assert _OTHER_ACT_LEAD_RE.match(
+        "В чл. 41 от Закона за здравното осигуряване (обн., ДВ, бр. 70 от 1998 г.; изм., бр. 93 "
+        "и 153 от 1998 г.) се правят следните изменения и допълнения:"
+    )
+    # ЗДСл, ПЗР § 15, ЗМВР, ПЗР § 71: a decree
+    from murtvi.parse.amending import _CTX_ACT_RE
+
+    assert _CTX_ACT_RE.match(
+        "В Указ № 2472 за административно-правното обслужване на населението (обн., ДВ, бр. 61 "
+        "от 1985 г.) се правят следните изменения и допълнения:"
+    )
 
 
 def test_a_unit_in_force_for_no_day_is_not_a_unit() -> None:

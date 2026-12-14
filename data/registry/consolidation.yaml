@@ -3588,3 +3588,94 @@ acts:
         not a provision of ЗМВР: no step. After бр. 108/2026 (#121): the issues to бр.
         111/2026 (11.12.2026, the latest) name no law that amends ЗМВР; КС Решения № 14, 15
         and 17/2026 (бр. 92, 96, 99/2026) cite it and void nothing of it.
+
+  zdsl:
+    # Seed (under the rules of #122). Rule 1 first: the act (ДВ бр. 67/1999, idObj=5092, УКАЗ
+    # № 235) is on dv.parliament.bg only as the PDF of the issue (idFileAtt=192189), and that
+    # PDF has a usable text layer, as do бр. 1/2000 (idFileAtt=148448) and бр. 45/2002
+    # (idFileAtt=131186). But three amending issues of 2001 have none: бр. 25/2001
+    # (idFileAtt=136081), 99/2001 (139566) and 110/2001 (142387) are PageMaker PDFs whose
+    # fonts carry no Unicode map, as ДВ бр. 1/2001 (ЗУТ): of 515 950, 485 848 and 951 430
+    # characters pdftotext gives, 840, 6 037 and 3 439 are Cyrillic letters, and the
+    # amending laws cannot be found in them. ДВ cannot carry the text through 2001, so ЗДСл
+    # starts from a consolidated text (rule 2). No ministry is responsible for the act (it
+    # belongs to the administration of the Council of Ministers, which publishes no
+    # consolidated text on gov.bg, iisda.government.bg or ipa.government.bg), and the
+    # Ministry of Justice (mjs.bg) does not publish it. Of the official-domain copies, the
+    # earliest after 2001 is the Министерство на отбраната's (through бр. 109/2020), so ДВ
+    # carries the 2023–2026 amendments. Every ДВ amendment text from 2003 to the seed was
+    # checked against it, and every issue after it was read (see complete).
+    seed:
+      url: "https://www.mod.bg/doc/zakoni/20211011_ZDSl.pdf"
+      original: "https://www.mod.bg/doc/zakoni/20211011_ZDSl.pdf"
+      publisher: "Министерство на отбраната"
+      origin: >-
+        Consolidated text published by the Министерство на отбраната on its own site
+        (mod.bg, "Закони"), headed "Двуезична версия на документа: BG-EN" (the English half is
+        not in the file). Rendered by APIS: the history line ("Обн., ДВ, бр. 67 от 27.07.1999
+        г., в сила от 28.08.1999 г., изм., …") and the notes ("(Изм. - ДВ, бр. 95 от 2003
+        г.)") are in the APIS layout of the МИИ's ТЗ print, and the publisher's "Анотирана
+        съдебна практика (N)" lines follow some articles. Saved to PDF by Microsoft Word 2013
+        (CreationDate 2021-10-11), with a blank line between paragraphs and no hyphenation.
+        Read by murtvi.parse.seed.word_pdf_layout_text from pdftotext -layout (which keeps a
+        compound's hyphen at a line end, "най-" + "ниската", that plain pdftotext drops): one
+        paragraph per block; a heading's designator, notes and title are joined ("Глава
+        десета (Изм. и доп. - …) КОНТРОЛ (Загл. изм. - …)"); "Раздел VIIa" gets the Cyrillic
+        "а"; the "Анотирана съдебна практика" lines and the bilingual header are dropped. A
+        block in lower case continues the one before (a page break leaves a blank line), and
+        a unit's long notes set apart from its text are joined to it. Structure check: 169
+        articles; the алинеи, points and letters of every article and § are numbered without
+        a gap or a repeat on 2021-01-01 and on 2026-12-14.
+      captured: "2021-10-11"
+      fetched: "2026-12-14"
+      sha256: 4a6dfa40fe3a98f00fba013bd7667e27c17df5e732aef223bc9ac8b21d9cbf8d
+      format: "application/pdf"
+      converter: "pdftotext 26.09.0 -layout, then murtvi.parse.seed.word_pdf_layout_text"
+      text: seeds/zdsl.txt
+      textSha256: 7200e2c2941ff16f3656c3d1e0e70393547c221783d840ab233cc1e6542173a9
+      through: {year: 2020, number: 109}
+      # бр. 109/2020 (22.12.2020) is in force on promulgation; no "в сила от" in the seed's
+      # notes is later
+      inForce: "2020-12-22"
+    base: {}
+    amendments:
+      # бр. 84/2023
+      - {idMat: 199935, idObj: 11359, parliament: 164884, short: ЗПК,
+         act: "Закон за противодействие на корупцията"}
+      # бр. 85/2023
+      - {idMat: 199995, idObj: 11360, parliament: 164801, short: ЗИД на КТ,
+         act: "Закон за изменение и допълнение на Кодекса на труда"}
+      # бр. 16/2026
+      - {idMat: 241044, idObj: 12381, parliament: 166794, short: ЗИД на ЗСП,
+         act: "Закон за изменение и допълнение на Закона за Сметната палата"}
+      # бр. 51/2026
+      - {idMat: 243769, idObj: 12559, parliament: 166967, short: ЗПКСЛЗПД,
+         act: "Закон за противодействие на корупцията сред лица, заемащи публични длъжности"}
+      # бр. 69/2026
+      - {idMat: 245041, idObj: 12606, parliament: 167157, short: ЗДБРБГ,
+         act: "Закон за държавния бюджет на Република България за 2026 г."}
+      # бр. 78/2026
+      - {idMat: 245592, idObj: 12659, parliament: 167217, short: ЗИД на ЗДСл,
+         act: "Закон за изменение и допълнение на Закона за държавния служител"}
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        History note of ЗДСл in ДВ бр. 78/2026 (idMat=245592, ЗИД на ЗДСл): 63 issues from бр.
+        1/2000 to бр. 69/2026, with КС Решения № 12/2010 (бр. 91/2010), № 5/2016 (бр. 38/2016)
+        and № 3/2019 (бр. 23/2019), plus бр. 78/2026 itself. The seed's history line has the
+        same issues to бр. 109/2020. Checked against ДВ (#122, rule 3): in the 54 issues of
+        2003–2020 every law and code of the Народно събрание and every КС act (every page of
+        each issue's contents) was searched for the act's name followed by "(обн." / "(ДВ":
+        53 materials amend ЗДСл, one in each issue except бр. 91/2010 (КС Решение № 12/2010,
+        which the seed notes: чл. 61, ал. 2 voided in part, the words struck; § 8а of the ПЗР
+        voided). The 53 give ЗДСл 704 texts: 496 are in the seed word for word, 186 are in
+        units a later material changed, and 22 differ: 17 are the 2003 chapter on control and
+        the 2003 ДР § 1 (бр. 95/2003, §§ 65–66), whose every article the seed notes as amended
+        later (бр. 24/2006, 43/2008, 77/2010; ДР § 1 repealed by бр. 94/2008 and enacted anew);
+        2 are the minister's name of бр. 24/2006, § 35, renamed again later; 2 are чл. 51а and
+        64а of бр. 28/2020, § 13, to which бр. 44/2020 added words everywhere; 1 is "Раздел
+        VIIa", which ДВ бр. 38/2012 types with a Latin "a". None is a seed error. After the
+        seed (rule 4, #121): every law of the Народно събрание and every КС act in the 498
+        issues from бр. 110/2020 to бр. 63/2025 and the 163 from бр. 64/2025 to бр. 111/2026
+        (11.12.2026, the latest) was read: 6 amend ЗДСл (бр. 84 and 85/2023, 16, 51, 69 and
+        78/2026), the note's issues after бр. 109/2020.

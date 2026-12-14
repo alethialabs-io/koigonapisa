@@ -638,3 +638,22 @@ def test_amendments_of_an_earlier_code_are_spent() -> None:
     assert _OTHER_ACT_LEAD_RE.match(
         "В дял III и IV от Кодекса на труда от 1951 г. се правят следните изменения:"
     )
+
+
+def test_a_unit_in_force_for_no_day_is_not_a_unit() -> None:
+    # ЗКПО чл. 182, т. 1–3 (бр. 105/2006, in force 1.01.2007) became ал. 1, т. 1–3 by
+    # бр. 110/2007, § 39, also in force from 1.01.2007: the old points never applied
+    from murtvi.amend.engine import Node
+    from murtvi.timeline import History, Snap, Source, _versions
+
+    src = Source("zkpo", "Закон", "ЗКПО", DvIssue(year=2006, number=105, date="2006-12-22"),
+                 "u", "0" * 64, 3005)  # fmt: skip
+    old = Node(parse_slug("chl-182/t-1"), "извършват дейност")
+    new = Node(parse_slug("chl-182/al-1/t-1"), "извършват дейност")
+    snaps = [
+        ("2007-01-01", {"chl-182/t-1": Snap(old)}),
+        ("2007-01-01", {"chl-182/al-1/t-1": Snap(new)}),
+        ("2008-01-01", {"chl-182/al-1/t-1": Snap(new)}),
+    ]
+    got = _versions(snaps, History(sources={"zkpo": src}), src)
+    assert list(got) == ["chl-182/al-1/t-1"]

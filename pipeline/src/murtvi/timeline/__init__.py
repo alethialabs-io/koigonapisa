@@ -285,6 +285,12 @@ def _versions(
             # created and changed on one day: the pending period is the creating act's
             recs[0] = VersionRec(recs[0].start, recs[0].stop, recs[0].status, recs[0].node,
                                  recs[0].published, recs[0].source, pending_from=orig)  # fmt: skip
+        if not recs:
+            # in force for no day at all: ЗКПО чл. 182, т. 1–3 (бр. 105/2006, in force
+            # 1.01.2007) became ал. 1, т. 1–3 by бр. 110/2007, § 39, in force from 1.01.2007
+            # too. Not a unit of the act's history.
+            del out[slug]
+            continue
         _pending(recs)
         out[slug] = recs
     return out

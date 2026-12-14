@@ -245,6 +245,20 @@ def test_payload_parser_places_units_under_anchor() -> None:
     assert art[0].heading == "Временни мерки" and path_slug(art[1].path) == "chl-34a/al-1"
 
 
+def test_a_numbered_list_inside_a_point_is_its_text() -> None:
+    # ЗКПО ДР § 1, ДВ бр. 94/2010, § 22, т. 3: "64. „Юрисдикции …“ са: / 1. … / 2. …"
+    nodes = parse_payload(
+        ["„63. „Норми“ са размерите.", "64. „Юрисдикции“ са:", "1. Андора;",
+         "2. държави без спогодба.“"],
+        P("dr/par-1"),
+    )  # fmt: skip
+    assert [path_slug(n.path) for n in nodes] == ["dr/par-1/t-63", "dr/par-1/t-64"]
+    assert nodes[1].text == "„Юрисдикции“ са: 1. Андора; 2. държави без спогодба."
+    # a list under an алинея is still its points
+    al = parse_payload(["„(2) Лицата са:", "1. първите;", "2. вторите.“"], P("chl-5"))
+    assert [path_slug(n.path) for n in al] == ["chl-5/al-2", "chl-5/al-2/t-1", "chl-5/al-2/t-2"]
+
+
 # --------------------------------------------------------------------------- properties
 
 

@@ -167,6 +167,9 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     item: Path | None = None
     pending: str | None = None
     chap: Path = ()
+    #: the last number of a list nested in a т. ("64. „Юрисдикции …“ са: / 1. … / 2. …",
+    #: ЗКПО ДР § 1, ДВ бр. 94/2010, § 22): its lines are the point's own text
+    nested = 0
     for i, line in enumerate(body):
         nxt = body[i + 1] if i + 1 < len(body) else ""
         if m := _ART_RE.match(line):
@@ -198,7 +201,15 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
             para = (*parent, Segment(t="para", n=int(m.group(1)), s=_sfx(m.group(2))))
             item = None
             nodes.append(PNode(para, m.group(3)))
+        elif (m := _ITEM_RE.match(line)) and item is not None and nodes and (
+            int(m.group(1)) == nested + 1
+            and (nested or (item[-1].n > 1 and nodes[-1].path == item
+                            and nodes[-1].text.rstrip().endswith(":")))
+        ):  # fmt: skip
+            nested = int(m.group(1))
+            nodes[-1].text = f"{nodes[-1].text} {line}".strip()
         elif m := _ITEM_RE.match(line):
+            nested = 0
             parent = para or art or anchor
             item = (*parent, Segment(t="item", n=int(m.group(1)), s=_sfx(m.group(2))))
             nodes.append(PNode(item, m.group(3)))

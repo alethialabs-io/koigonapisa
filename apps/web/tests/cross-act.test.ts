@@ -27,4 +27,14 @@ describe("cross-act findings", () => {
     expect(toZp.map((r) => r.tgt.slug)).toContain("chl-10/al-2");
     expect(units.has("chl-10/al-2")).toBe(true);
   });
+
+  it("НПК's citation of the police authorities in ЗМВР resolves to ЗМВР's own provision", () => {
+    const npk = getAct("npk")!;
+    const zmvr = getAct("zmvr")!;
+    expect(zmvr, "ЗМВР is in the corpus").toBeDefined();
+    // чл. 194, ал. 1, т. 2 "… по чл. 142, ал. 1, т. 1 от Закона за Министерството на вътрешните работи"
+    const r = npk.references.find((x) => x.tgt.act === "zmvr" && x.tgt.slug === "chl-142/al-1/t-1");
+    expect(r, "НПК → ЗМВР чл. 142, ал. 1, т. 1").toBeDefined();
+    expect(zmvr.units.some((u) => u.slug === "chl-142/al-1/t-1")).toBe(true);
+  });
 });

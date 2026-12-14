@@ -7,6 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyButton } from "@/components/copy-button";
 import { DayLink, DayScope } from "@/components/day";
 import { FindingDayNote } from "@/components/finding-day";
+import { FindingOpinionsSection } from "@/components/finding-opinions";
 import { FindingPanel } from "@/components/inspector";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
@@ -15,6 +16,7 @@ import { prerenderedFindings } from "@/lib/render-budget";
 import { findReference, getAct, getAllFindings, getFinding, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import { findingMarkdown, findingUrl } from "@/lib/markdown";
+import { opinionsFor } from "@/lib/opinions";
 import { plainFinding } from "@/lib/plain";
 import { TIER_LABEL, type Lang } from "@/lib/trust";
 import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
@@ -65,6 +67,8 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
   const hrefs = targetHrefs([f, { tgt: f.src }]);
   const md = findingMarkdown(f, lang, { demo: index.demo });
   const plain = plainFinding(f, lang);
+  const opinions = opinionsFor(f.id);
+  const reviewHref = `/pregled?target=${encodeURIComponent(f.id)}`;
   const citation =
     lang === "bg"
       ? `„${f.src.label} → ${f.tgt.label}“, ${TIER_LABEL[f.tier].bg}, koigonapisa.bg, ${f.asOf}, ${findingUrl(lang, f.id)}`
@@ -111,7 +115,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           <CopyButton text={citation} label={t("copyCitation")} done={t("copied")} failed={t("copyFailed")} />
           <a className="mc-link ml-2 text-[13px]" href={`/api/v1/findings/${f.id}.json`}>{t("json")}</a>
           <a className="mc-link text-[13px]" href={localePath(lang, `/nahodka/${f.id}.md`)}>{t("markdown")}</a>
-          <Link className="mc-link text-[13px]" href={`/pregled?target=${encodeURIComponent(f.id)}`}>{tr("action")}</Link>
+          <Link className="mc-link text-[13px]" href={reviewHref}>{tr("action")}</Link>
           <a className="mc-link text-[13px]" href={localePath(lang, `/nahodka/${f.id}/opengraph-image`)} download={`murtvi-${f.id}.png`}>
             {t("downloadCard")}
           </a>
@@ -155,6 +159,24 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           </dl>
           <FindingPanel f={f} lang={lang} />
         </div>
+
+        <FindingOpinionsSection
+          data={opinions}
+          reviewHref={reviewHref}
+          Link={Link}
+          labels={{
+            title: tr("opinions.title"),
+            counts: tr("opinions.counts", opinions.counts),
+            none: tr("opinions.none"),
+            give: tr("opinions.give"),
+            note: tr("opinions.note"),
+            method: tr("opinions.method"),
+            conflict: tr("opinions.conflict"),
+            issue: (number) => tr("opinions.issue", { number }),
+            verdict: (v) => tr(v),
+            role: (r) => tr(`roles.${r}` as "roles.other"),
+          }}
+        />
       </Container>
       <Scrubber stops={stopsForActs(relatedActs(act))} lang={lang} labels={scrubberLabels(ts)} />
     </DayScope>

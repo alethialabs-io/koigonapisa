@@ -1,0 +1,4 @@
+{
+  "about": "Opinions from the open review form (/pregled), per finding, as given. Written by scripts/collect-reviews.py from the public GitHub issues labelled legal-review. Not blind; not counted towards precision or κ (review/README.md §7).",
+  "findings": {}
+}

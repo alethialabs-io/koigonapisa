@@ -95,6 +95,21 @@ Emails and conflict declarations are not published.
   correction, and confirmed findings can be added to the next round's sample.
 - A review closed as *not planned* (a test, spam or a withdrawn submission) is not credited.
 
+The form asks the three questions of §2, requires a reason for `no` and `dispute`, and takes a
+role and a conflict-of-interest declaration (§1). The issue says only *that* a conflict was
+declared; the declaration's text and the email go to the team privately. Each issue carries a
+machine-readable block after the marker `<!-- koigonapisa:review v1 -->`. To collect them:
+
+```
+python3 scripts/collect-reviews.py   # needs the gh CLI, signed in
+```
+
+This writes `review/rounds/public/answers.jsonl` (one line per finding review: reviewer
+`H-<issue number>`, `role: "open"`, the profession in `profession`, the issue URL among the
+sources) and `data/reviews/opinions.json`, which the finding pages show as „Мнения на юристи“.
+Commit both; the site never calls GitHub for them. These answers are not blind: keep them out of
+`murtvi review score` for a round.
+
 ## 8. Files of a round
 
 ```

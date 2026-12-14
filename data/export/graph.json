@@ -169130,8 +169130,7 @@
     {
       "source": "kso/pzr/par-6a",
       "target": "kso/chl-91",
-      "status": "defect",
-      "finding": "kso-pzr-par-6a--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08"
       }
@@ -169315,8 +169314,7 @@
     {
       "source": "kso/pzr/par-7d",
       "target": "kso/chl-127/al-3",
-      "status": "defect",
-      "finding": "kso-pzr-par-7d--r2",
+      "status": "ok",
       "live": {
         "from": "2025-07-08"
       }
@@ -169764,8 +169762,7 @@
     {
       "source": "kso/pzr/par-9/al-6",
       "target": "kso/pzr/par-9/al-4/t-2",
-      "status": "defect",
-      "finding": "kso-pzr-par-9-al-6--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08"
       }
@@ -170086,8 +170083,7 @@
     {
       "source": "kso/pzr/par-22h",
       "target": "kso/chl-4/al-1/t-9",
-      "status": "defect",
-      "finding": "kso-pzr-par-22h--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08"
       }

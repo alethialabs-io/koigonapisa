@@ -22,7 +22,7 @@
       "references": 3825,
       "findings": {
         "proven": 0,
-        "probable": 29,
+        "probable": 25,
         "signal": 17
       }
     }
@@ -582445,7 +582445,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582526,7 +582526,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582619,7 +582619,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582706,7 +582706,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -582916,7 +582916,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583126,7 +583126,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583230,7 +583230,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583311,7 +583311,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583392,7 +583392,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583599,7 +583599,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584097,7 +584097,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584665,7 +584665,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584769,7 +584769,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584873,7 +584873,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585135,7 +585135,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585356,7 +585356,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585441,7 +585441,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585526,7 +585526,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585611,7 +585611,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585696,7 +585696,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585781,7 +585781,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585866,7 +585866,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585951,253 +585951,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 4б, ал. 7 от ПЗР на КСО препраща към § 4а, ал. 10 от ПЗР на КСО, която е обявена за противоконституционна (Консолидиран текст (Министерство на труда и социалната политика), към ДВ бр. 54/2025, ДВ, бр. 54 от 2025 г.) и не се прилага. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 4б(7) of the Transitional and Final Provisions of КСО cites § 4а(10) of the Transitional and Final Provisions of КСО, which has been declared unconstitutional (Консолидиран текст (Министерство на труда и социалната политика), към ДВ бр. 54/2025, State Gazette No. 54/2025) and does not apply. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-pzr-par-6a--r1",
-      "act": "kso",
-      "reference": "kso-pzr-par-6a--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "sec",
-            "n": 6,
-            "s": 1,
-            "sup": 0,
-            "zone": "pzr"
-          }
-        ],
-        "label": "§ 6а от ПЗР на КСО",
-        "slug": "pzr/par-6a"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 91,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 91 от КСО",
-        "slug": "chl-91"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2012,
-            "number": 89,
-            "date": "2012-11-13"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 91",
-          "fact": "§ 6а от ПЗР на КСО препраща към чл. 91 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_pzr_par_6a__r1",
-        "statement": "check corpus r_kso_pzr_par_6a__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_6a__r1 = some (ymd 2025 7 8)",
-        "source": "/-- § 6а от ПЗР на КСО → чл. 91 от КСО -/\ndef r_kso_pzr_par_6a__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 6 1 0]⟩, ⟨5, [.art 91 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 1076⟩\ntheorem f_kso_pzr_par_6a__r1 : check corpus r_kso_pzr_par_6a__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000046592, g5000046592)) (mem_join in_bk_Kso_5 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_6a__r1_blame : firstBreak corpus r_kso_pzr_par_6a__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000046592, g5000046592)) (mem_join in_bk_Kso_5 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:29:19+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 6а от ПЗР на КСО препраща към чл. 91 от КСО, която е отменена с ДВ, бр. 89 от 2012 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 6а of the Transitional and Final Provisions of КСО cites Art. 91 of КСО, which has been repealed by State Gazette No. 89/2012 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-pzr-par-7d--r2",
-      "act": "kso",
-      "reference": "kso-pzr-par-7d--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "sec",
-            "n": 7,
-            "s": 5,
-            "sup": 0,
-            "zone": "pzr"
-          }
-        ],
-        "label": "§ 7д от ПЗР на КСО",
-        "slug": "pzr/par-7d"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 127,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 127, ал. 3 от КСО",
-        "slug": "chl-127/al-3"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2015,
-            "number": 61,
-            "date": "2015-08-11"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "ал. 3 на чл. 127",
-          "fact": "§ 7д от ПЗР на КСО препраща към чл. 127, ал. 3 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_pzr_par_7d__r2",
-        "statement": "check corpus r_kso_pzr_par_7d__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_7d__r2 = some (ymd 2025 7 8)",
-        "source": "/-- § 7д от ПЗР на КСО → чл. 127, ал. 3 от КСО -/\ndef r_kso_pzr_par_7d__r2 : Reference :=\n  ⟨⟨5, [.sec .pzr 7 5 0]⟩, ⟨5, [.art 127 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 2032⟩\ntheorem f_kso_pzr_par_7d__r2 : check corpus r_kso_pzr_par_7d__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000065024, g5000065024)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_7d__r2_blame : firstBreak corpus r_kso_pzr_par_7d__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000065024, g5000065024)) (mem_join in_bk_Kso_7s2 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:29:19+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 7д от ПЗР на КСО препраща към чл. 127, ал. 3 от КСО, която е отменена с ДВ, бр. 61 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 7д of the Transitional and Final Provisions of КСО cites Art. 127(3) of КСО, which has been repealed by State Gazette No. 61/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-pzr-par-9-al-6--r1",
-      "act": "kso",
-      "reference": "kso-pzr-par-9-al-6--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "sec",
-            "n": 9,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 9, ал. 6 от ПЗР на КСО",
-        "slug": "pzr/par-9/al-6"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "sec",
-            "n": 9,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 9, ал. 4, т. 2 от ПЗР на КСО",
-        "slug": "pzr/par-9/al-4/t-2"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2010,
-            "number": 100,
-            "date": "2010-12-21"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "ал. 4, т. 2",
-          "fact": "§ 9, ал. 6 от ПЗР на КСО препраща към § 9, ал. 4, т. 2 от ПЗР на КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_pzr_par_9_al_6__r1",
-        "statement": "check corpus r_kso_pzr_par_9_al_6__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_9_al_6__r1 = some (ymd 2025 7 8)",
-        "source": "/-- § 9, ал. 6 от ПЗР на КСО → § 9, ал. 4, т. 2 от ПЗР на КСО -/\ndef r_kso_pzr_par_9_al_6__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 9 0 0, .para 6 0 0]⟩, ⟨5, [.sec .pzr 9 0 0, .para 4 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, none⟩\ntheorem f_kso_pzr_par_9_al_6__r1 : check corpus r_kso_pzr_par_9_al_6__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5203604608, g5203604608)) (mem_join in_bk_Kso_24854 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_9_al_6__r1_blame : firstBreak corpus r_kso_pzr_par_9_al_6__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5203604608, g5203604608)) (mem_join in_bk_Kso_24854 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:29:19+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 9, ал. 6 от ПЗР на КСО препраща към § 9, ал. 4, т. 2 от ПЗР на КСО, която е отменена с ДВ, бр. 100 от 2010 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 9(6) of the Transitional and Final Provisions of КСО cites § 9(4), item 2 of the Transitional and Final Provisions of КСО, which has been repealed by State Gazette No. 100/2010 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -586276,96 +586035,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 9а от ПЗР на КСО препраща към чл. 20, ал. 2, т. 9 от КСО, която е отменена с ДВ, бр. 106 от 2013 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 9а of the Transitional and Final Provisions of КСО cites Art. 20(2), item 9 of КСО, which has been repealed by State Gazette No. 106/2013 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-pzr-par-22h--r1",
-      "act": "kso",
-      "reference": "kso-pzr-par-22h--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "sec",
-            "n": 22,
-            "s": 22,
-            "sup": 0,
-            "zone": "pzr"
-          }
-        ],
-        "label": "§ 22х от ПЗР на КСО",
-        "slug": "pzr/par-22h"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 4, ал. 1, т. 9 от КСО",
-        "slug": "chl-4/al-1/t-9"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2018,
-            "number": 102,
-            "date": "2018-12-11"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 4, ал. 1, т. 9",
-          "fact": "§ 22х от ПЗР на КСО препраща към чл. 4, ал. 1, т. 9 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_pzr_par_22h__r1",
-        "statement": "check corpus r_kso_pzr_par_22h__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_22h__r1 = some (ymd 2025 7 8)",
-        "source": "/-- § 22х от ПЗР на КСО → чл. 4, ал. 1, т. 9 от КСО -/\ndef r_kso_pzr_par_22h__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 22 22 0]⟩, ⟨5, [.art 4 0 0, .para 1 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 51⟩\ntheorem f_kso_pzr_par_22h__r1 : check corpus r_kso_pzr_par_22h__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000002048, g5000002048)) (mem_join in_bk_Kso_0 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_22h__r1_blame : firstBreak corpus r_kso_pzr_par_22h__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000002048, g5000002048)) (mem_join in_bk_Kso_0 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:29:19+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 22х от ПЗР на КСО препраща към чл. 4, ал. 1, т. 9 от КСО, която е отменена с ДВ, бр. 102 от 2018 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 22х of the Transitional and Final Provisions of КСО cites Art. 4(1), item 9 of КСО, which has been repealed by State Gazette No. 102/2018 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -586444,7 +586119,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:29:19+00:00",
+        "checked": "2026-12-14T14:39:53+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

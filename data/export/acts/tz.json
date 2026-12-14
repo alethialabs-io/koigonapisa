@@ -21,7 +21,7 @@
       "references": 1490,
       "findings": {
         "proven": 0,
-        "probable": 3,
+        "probable": 2,
         "signal": 0
       }
     }
@@ -171502,13 +171502,7 @@
         "path": [
           {
             "t": "art",
-            "n": 119,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
+            "n": 115,
             "s": 0,
             "sup": 0
           },
@@ -171519,8 +171513,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 119, ал. 1, т. 1 от ТЗ",
-        "slug": "chl-119/al-1/t-1"
+        "label": "чл. 115, т. 1 от ТЗ",
+        "slug": "chl-115/t-1"
       },
       "kind": "explicit",
       "quote": "по точки 1, 2, 3, 4",
@@ -171529,7 +171523,7 @@
       "live": {
         "from": "2026-07-31"
       },
-      "intended": 438
+      "intended": 417
     },
     {
       "id": "tz-chl-119-al-2--r2",
@@ -171557,13 +171551,7 @@
         "path": [
           {
             "t": "art",
-            "n": 119,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
+            "n": 115,
             "s": 0,
             "sup": 0
           },
@@ -171574,8 +171562,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 119, ал. 1, т. 2 от ТЗ",
-        "slug": "chl-119/al-1/t-2"
+        "label": "чл. 115, т. 2 от ТЗ",
+        "slug": "chl-115/t-2"
       },
       "kind": "explicit",
       "quote": "по точки 1, 2, 3, 4",
@@ -171584,7 +171572,7 @@
       "live": {
         "from": "2026-07-31"
       },
-      "intended": 439
+      "intended": 418
     },
     {
       "id": "tz-chl-119-al-2--r3",
@@ -171612,13 +171600,7 @@
         "path": [
           {
             "t": "art",
-            "n": 119,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
+            "n": 115,
             "s": 0,
             "sup": 0
           },
@@ -171629,8 +171611,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 119, ал. 1, т. 3 от ТЗ",
-        "slug": "chl-119/al-1/t-3"
+        "label": "чл. 115, т. 3 от ТЗ",
+        "slug": "chl-115/t-3"
       },
       "kind": "explicit",
       "quote": "по точки 1, 2, 3, 4",
@@ -171639,7 +171621,7 @@
       "live": {
         "from": "2026-07-31"
       },
-      "intended": 440
+      "intended": 419
     },
     {
       "id": "tz-chl-119-al-2--r4",
@@ -171667,13 +171649,7 @@
         "path": [
           {
             "t": "art",
-            "n": 119,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
+            "n": 115,
             "s": 0,
             "sup": 0
           },
@@ -171684,8 +171660,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 119, ал. 1, т. 4 от ТЗ",
-        "slug": "chl-119/al-1/t-4"
+        "label": "чл. 115, т. 4 от ТЗ",
+        "slug": "chl-115/t-4"
       },
       "kind": "explicit",
       "quote": "по точки 1, 2, 3, 4",
@@ -171694,7 +171670,7 @@
       "live": {
         "from": "2026-07-31"
       },
-      "intended": 441
+      "intended": 420
     },
     {
       "id": "tz-chl-119-al-2--r5",
@@ -239249,101 +239225,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 47, ал. 5 от ТЗ препраща към чл. 4 от ТЗ, която е отменена с ДВ, бр. 38 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 47(5) of ТЗ cites Art. 4 of ТЗ, which has been repealed by State Gazette No. 38/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "tz-chl-119-al-2--r3",
-      "act": "tz",
-      "reference": "tz-chl-119-al-2--r3",
-      "src": {
-        "act": "tz",
-        "path": [
-          {
-            "t": "art",
-            "n": 119,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 119, ал. 2 от ТЗ",
-        "slug": "chl-119/al-2"
-      },
-      "tgt": {
-        "act": "tz",
-        "path": [
-          {
-            "t": "art",
-            "n": 119,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 119, ал. 1, т. 3 от ТЗ",
-        "slug": "chl-119/al-1/t-3"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2026-07-31",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2009,
-            "number": 82,
-            "date": "2009-10-16"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mi.government.bg/file/2011/08/targovski_zakon_31.07.2026.pdf",
-          "sha256": "6cc00b16ddf9b2b6cc7b107e588f32e91c80027aba1b457f6a822252555896d6",
-          "quote": "по точки 1, 2, 3, 4",
-          "fact": "чл. 119, ал. 2 от ТЗ препраща към чл. 119, ал. 1, т. 3 от ТЗ"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Tz",
-        "theorem": "Corpus.Tz.f_tz_chl_119_al_2__r3",
-        "statement": "check corpus r_tz_chl_119_al_2__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_tz_chl_119_al_2__r3 = some (ymd 2026 7 31)",
-        "source": "/-- чл. 119, ал. 2 от ТЗ → чл. 119, ал. 1, т. 3 от ТЗ -/\ndef r_tz_chl_119_al_2__r3 : Reference :=\n  ⟨⟨11, [.art 119 0 0, .para 2 0 0]⟩, ⟨11, [.art 119 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, some 440⟩\ntheorem f_tz_chl_119_al_2__r3 : check corpus r_tz_chl_119_al_2__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000060928, g11000060928)) (mem_join in_bk_Tz_7 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_119_al_2__r3_blame : firstBreak corpus r_tz_chl_119_al_2__r3 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000060928, g11000060928)) (mem_join in_bk_Tz_7 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:15:48+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 119, ал. 2 от ТЗ препраща към чл. 119, ал. 1, т. 3 от ТЗ, която е отменена с ДВ, бр. 82 от 2009 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 119(2) of ТЗ cites Art. 119(1), item 3 of ТЗ, which has been repealed by State Gazette No. 82/2009 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -239413,7 +239300,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

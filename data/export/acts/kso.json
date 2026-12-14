@@ -18,11 +18,11 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.4,
-      "references": 3833,
+      "score": 99.5,
+      "references": 3825,
       "findings": {
         "proven": 0,
-        "probable": 33,
+        "probable": 29,
         "signal": 17
       }
     }
@@ -303158,123 +303158,13 @@
         "slug": "chl-69a"
       },
       "kind": "explicit",
-      "quote": "по чл. 69а – 20,8",
+      "quote": "по чл. 69а",
       "start": 82,
-      "end": 99,
+      "end": 92,
       "live": {
         "from": "2025-07-08"
       },
       "intended": 896
-    },
-    {
-      "id": "kso-chl-6-al-1-t-1-b-a--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 1, т. 1, б. „а“ от КСО",
-        "slug": "chl-6/al-1/t-1/b-a"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 20,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 20 от КСО",
-        "slug": "chl-20"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 20,8",
-      "start": 82,
-      "end": 99,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 338
-    },
-    {
-      "id": "kso-chl-6-al-1-t-1-b-a--r3",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 1, т. 1, б. „а“ от КСО",
-        "slug": "chl-6/al-1/t-1/b-a"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 8 от КСО",
-        "slug": "chl-8"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 20,8",
-      "start": 82,
-      "end": 99,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 213
     },
     {
       "id": "kso-chl-6-al-1-t-1-b-b--r1",
@@ -303427,123 +303317,13 @@
         "slug": "chl-69a"
       },
       "kind": "explicit",
-      "quote": "по чл. 69а – 15,8",
+      "quote": "по чл. 69а",
       "start": 82,
-      "end": 99,
+      "end": 92,
       "live": {
         "from": "2025-07-08"
       },
       "intended": 896
-    },
-    {
-      "id": "kso-chl-6-al-1-t-2-b-a--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 1, т. 2, б. „а“ от КСО",
-        "slug": "chl-6/al-1/t-2/b-a"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 15,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 15 от КСО",
-        "slug": "chl-15"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 15,8",
-      "start": 82,
-      "end": 99,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 318
-    },
-    {
-      "id": "kso-chl-6-al-1-t-2-b-a--r3",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 1, т. 2, б. „а“ от КСО",
-        "slug": "chl-6/al-1/t-2/b-a"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 8 от КСО",
-        "slug": "chl-8"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 15,8",
-      "start": 82,
-      "end": 99,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 213
     },
     {
       "id": "kso-chl-6-al-1-t-2-b-b--r1",
@@ -304258,123 +304038,13 @@
         "slug": "chl-69a"
       },
       "kind": "explicit",
-      "quote": "по чл. 69а – 12,9",
+      "quote": "по чл. 69а",
       "start": 111,
-      "end": 128,
+      "end": 121,
       "live": {
         "from": "2025-07-08"
       },
       "intended": 896
-    },
-    {
-      "id": "kso-chl-6-al-3-t-8-b-b--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 3, т. 8, б. „б“ от КСО",
-        "slug": "chl-6/al-3/t-8/b-b"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 12,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 12 от КСО",
-        "slug": "chl-12"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 12,9",
-      "start": 111,
-      "end": 128,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 280
-    },
-    {
-      "id": "kso-chl-6-al-3-t-8-b-b--r3",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 3, т. 8, б. „б“ от КСО",
-        "slug": "chl-6/al-3/t-8/b-b"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 9 от КСО",
-        "slug": "chl-9"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 12,9",
-      "start": 111,
-      "end": 128,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 220
     },
     {
       "id": "kso-chl-6-al-3-t-9-b-b--r1",
@@ -304423,123 +304093,13 @@
         "slug": "chl-69a"
       },
       "kind": "explicit",
-      "quote": "по чл. 69а – 10,1",
+      "quote": "по чл. 69а",
       "start": 111,
-      "end": 128,
+      "end": 121,
       "live": {
         "from": "2025-07-08"
       },
       "intended": 896
-    },
-    {
-      "id": "kso-chl-6-al-3-t-9-b-b--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 3, т. 9, б. „б“ от КСО",
-        "slug": "chl-6/al-3/t-9/b-b"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 10,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 10 от КСО",
-        "slug": "chl-10"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 10,1",
-      "start": 111,
-      "end": 128,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 256
-    },
-    {
-      "id": "kso-chl-6-al-3-t-9-b-b--r3",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 3, т. 9, б. „б“ от КСО",
-        "slug": "chl-6/al-3/t-9/b-b"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 1 от КСО",
-        "slug": "chl-1"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 69а – 10,1",
-      "start": 111,
-      "end": 128,
-      "live": {
-        "from": "2025-07-08"
-      },
-      "intended": 1
     },
     {
       "id": "kso-chl-6-al-3-t-10--r1",
@@ -307690,12 +307250,12 @@
           {
             "t": "item",
             "n": 10,
-            "s": 9,
+            "s": 0,
             "sup": 0
           }
         ],
-        "label": "чл. 4, ал. 1, т. 10и от КСО",
-        "slug": "chl-4/al-1/t-10i"
+        "label": "чл. 4, ал. 1, т. 10 от КСО",
+        "slug": "chl-4/al-1/t-10"
       },
       "kind": "explicit",
       "quote": "по чл. 4, ал. 1, т. 5 и 10и",
@@ -307703,7 +307263,8 @@
       "end": 160,
       "live": {
         "from": "2025-07-08"
-      }
+      },
+      "intended": 52
     },
     {
       "id": "kso-chl-9-al-1-t-2--r3",
@@ -460599,20 +460160,8 @@
         "slug": "chl-343v/al-1/t-3"
       },
       "tgt": {
-        "act": "kso",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "item",
             "n": 1,
@@ -460620,8 +460169,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 343в, ал. 1, т. 1 от КСО",
-        "slug": "chl-343v/al-1/t-1"
+        "label": "т. 1 от приложение № 1 към Кодекса за застраховането",
+        "slug": "t-1"
       },
       "kind": "explicit",
       "quote": "по т. 1",
@@ -460629,8 +460178,7 @@
       "end": 61,
       "live": {
         "from": "2025-07-08"
-      },
-      "intended": 3864
+      }
     },
     {
       "id": "kso-chl-343v-al-1-t-3--r2",
@@ -460660,26 +460208,8 @@
         "slug": "chl-343v/al-1/t-3"
       },
       "tgt": {
-        "act": "kso",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "letter",
             "n": 2,
@@ -460687,8 +460217,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 343в, ал. 1, т. 3, б. „б“ от КСО",
-        "slug": "chl-343v/al-1/t-3/b-b"
+        "label": "б. „б“ от приложение № 1 към Кодекса за застраховането",
+        "slug": "b-b"
       },
       "kind": "explicit",
       "quote": "буква „б“",
@@ -460879,20 +460409,8 @@
         "slug": "chl-343v/al-2/t-3"
       },
       "tgt": {
-        "act": "kso",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "item",
             "n": 1,
@@ -460900,8 +460418,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 343в, ал. 2, т. 1 от КСО",
-        "slug": "chl-343v/al-2/t-1"
+        "label": "т. 1 от приложение № 1 към Кодекса за застраховането",
+        "slug": "t-1"
       },
       "kind": "explicit",
       "quote": "по т. 1",
@@ -460909,8 +460427,7 @@
       "end": 61,
       "live": {
         "from": "2025-07-08"
-      },
-      "intended": 3868
+      }
     },
     {
       "id": "kso-chl-343v-al-2-t-3--r2",
@@ -460940,26 +460457,8 @@
         "slug": "chl-343v/al-2/t-3"
       },
       "tgt": {
-        "act": "kso",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "letter",
             "n": 2,
@@ -460967,8 +460466,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 343в, ал. 2, т. 3, б. „б“ от КСО",
-        "slug": "chl-343v/al-2/t-3/b-b"
+        "label": "б. „б“ от приложение № 1 към Кодекса за застраховането",
+        "slug": "b-b"
       },
       "kind": "explicit",
       "quote": "буква „б“",
@@ -582874,188 +582373,6 @@
   ],
   "findings": [
     {
-      "id": "kso-chl-6-al-1-t-2-b-a--r2",
-      "act": "kso",
-      "reference": "kso-chl-6-al-1-t-2-b-a--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 6, ал. 1, т. 2, б. „а“ от КСО",
-        "slug": "chl-6/al-1/t-2/b-a"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 15,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 15 от КСО",
-        "slug": "chl-15"
-      },
-      "kind": "repealed",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "repealed",
-          "dv": {
-            "year": 2004,
-            "number": 70,
-            "date": "2004-08-10"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 69а – 15,8",
-          "fact": "чл. 6, ал. 1, т. 2, б. „а“ от КСО препраща към чл. 15 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_6_al_1_t_2_b_a__r2",
-        "statement": "check corpus r_kso_chl_6_al_1_t_2_b_a__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_6_al_1_t_2_b_a__r2 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 6, ал. 1, т. 2, б. „а“ от КСО → чл. 15 от КСО -/\ndef r_kso_chl_6_al_1_t_2_b_a__r2 : Reference :=\n  ⟨⟨5, [.art 6 0 0, .para 1 0 0, .item 2 0 0, .letter 1]⟩, ⟨5, [.art 15 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 318⟩\ntheorem f_kso_chl_6_al_1_t_2_b_a__r2 : check corpus r_kso_chl_6_al_1_t_2_b_a__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000007680, g5000007680)) (mem_join in_bk_Kso_0 (List.mem_of_getElem? (i := 26) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_6_al_1_t_2_b_a__r2_blame : firstBreak corpus r_kso_chl_6_al_1_t_2_b_a__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000007680, g5000007680)) (mem_join in_bk_Kso_0 (List.mem_of_getElem? (i := 26) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:15:48+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 6, ал. 1, т. 2, б. „а“ от КСО препраща към чл. 15 от КСО, която е отменена с ДВ, бр. 70 от 2004 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 6(1), item 2, letter „а“ of КСО cites Art. 15 of КСО, which has been repealed by State Gazette No. 70/2004 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-chl-9-al-1-t-2--r2",
-      "act": "kso",
-      "reference": "kso-chl-9-al-1-t-2--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 9, ал. 1, т. 2 от КСО",
-        "slug": "chl-9/al-1/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 10,
-            "s": 9,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 4, ал. 1, т. 10и от КСО",
-        "slug": "chl-4/al-1/t-10i"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08"
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 4, ал. 1, т. 5 и 10и",
-          "fact": "чл. 9, ал. 1, т. 2 от КСО препраща към чл. 4, ал. 1, т. 10и от КСО"
-        },
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "fact": "чл. 4, ал. 1, т. 10и от КСО не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_9_al_1_t_2__r2",
-        "statement": "check corpus r_kso_chl_9_al_1_t_2__r2 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_kso_chl_9_al_1_t_2__r2 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 9, ал. 1, т. 2 от КСО → чл. 4, ал. 1, т. 10и от КСО -/\ndef r_kso_chl_9_al_1_t_2__r2 : Reference :=\n  ⟨⟨5, [.art 9 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 4 0 0, .para 1 0 0, .item 10 9 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, none⟩\ntheorem f_kso_chl_9_al_1_t_2__r2 : check corpus r_kso_chl_9_al_1_t_2__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000002048, g5000002048)) (mem_join in_bk_Kso_0 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_9_al_1_t_2__r2_blame : firstBreak corpus r_kso_chl_9_al_1_t_2__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000002048, g5000002048)) (mem_join in_bk_Kso_0 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:15:48+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 9, ал. 1, т. 2 от КСО препраща към чл. 4, ал. 1, т. 10и от КСО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 9(1), item 2 of КСО cites Art. 4(1), item 10и of КСО, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
       "id": "kso-chl-54b-al-3--r1",
       "act": "kso",
       "reference": "kso-chl-54b-al-3--r1",
@@ -583128,7 +582445,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583209,7 +582526,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583302,7 +582619,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583389,7 +582706,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583599,7 +582916,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583809,7 +583126,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583913,7 +583230,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -583994,7 +583311,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584075,210 +583392,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 287, ал. 2 от КСО препраща към чл. 325, т. 2 от КТ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 287(2) of КСО cites Art. 325, item 2 of КТ, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-chl-343v-al-1-t-3--r2",
-      "act": "kso",
-      "reference": "kso-chl-343v-al-1-t-3--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 343в, ал. 1, т. 3 от КСО",
-        "slug": "chl-343v/al-1/t-3"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 343в, ал. 1, т. 3, б. „б“ от КСО",
-        "slug": "chl-343v/al-1/t-3/b-b"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08"
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "буква „б“",
-          "fact": "чл. 343в, ал. 1, т. 3 от КСО препраща към чл. 343в, ал. 1, т. 3, б. „б“ от КСО"
-        },
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "fact": "чл. 343в, ал. 1, т. 3, б. „б“ от КСО не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_343v_al_1_t_3__r2",
-        "statement": "check corpus r_kso_chl_343v_al_1_t_3__r2 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_kso_chl_343v_al_1_t_3__r2 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 343в, ал. 1, т. 3 от КСО → чл. 343в, ал. 1, т. 3, б. „б“ от КСО -/\ndef r_kso_chl_343v_al_1_t_3__r2 : Reference :=\n  ⟨⟨5, [.art 343 3 0, .para 1 0 0, .item 3 0 0]⟩, ⟨5, [.art 343 3 0, .para 1 0 0, .item 3 0 0, .letter 2]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, none⟩\ntheorem f_kso_chl_343v_al_1_t_3__r2 : check corpus r_kso_chl_343v_al_1_t_3__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000175640, g5000175640)) (mem_join in_bk_Kso_21 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_343v_al_1_t_3__r2_blame : firstBreak corpus r_kso_chl_343v_al_1_t_3__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000175640, g5000175640)) (mem_join in_bk_Kso_21 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:15:48+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 343в, ал. 1, т. 3 от КСО препраща към чл. 343в, ал. 1, т. 3, б. „б“ от КСО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 343в(1), item 3 of КСО cites Art. 343в(1), item 3, letter „б“ of КСО, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "kso-chl-343v-al-2-t-3--r2",
-      "act": "kso",
-      "reference": "kso-chl-343v-al-2-t-3--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 343в, ал. 2, т. 3 от КСО",
-        "slug": "chl-343v/al-2/t-3"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 343в, ал. 2, т. 3, б. „б“ от КСО",
-        "slug": "chl-343v/al-2/t-3/b-b"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2025-07-08"
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "буква „б“",
-          "fact": "чл. 343в, ал. 2, т. 3 от КСО препраща към чл. 343в, ал. 2, т. 3, б. „б“ от КСО"
-        },
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "fact": "чл. 343в, ал. 2, т. 3, б. „б“ от КСО не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_343v_al_2_t_3__r2",
-        "statement": "check corpus r_kso_chl_343v_al_2_t_3__r2 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_kso_chl_343v_al_2_t_3__r2 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 343в, ал. 2, т. 3 от КСО → чл. 343в, ал. 2, т. 3, б. „б“ от КСО -/\ndef r_kso_chl_343v_al_2_t_3__r2 : Reference :=\n  ⟨⟨5, [.art 343 3 0, .para 2 0 0, .item 3 0 0]⟩, ⟨5, [.art 343 3 0, .para 2 0 0, .item 3 0 0, .letter 2]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, none⟩\ntheorem f_kso_chl_343v_al_2_t_3__r2 : check corpus r_kso_chl_343v_al_2_t_3__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000175640, g5000175640)) (mem_join in_bk_Kso_21 (List.mem_of_getElem? (i := 12) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_343v_al_2_t_3__r2_blame : firstBreak corpus r_kso_chl_343v_al_2_t_3__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000175640, g5000175640)) (mem_join in_bk_Kso_21 (List.mem_of_getElem? (i := 12) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T14:15:48+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 343в, ал. 2, т. 3 от КСО препраща към чл. 343в, ал. 2, т. 3, б. „б“ от КСО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 343в(2), item 3 of КСО cites Art. 343в(2), item 3, letter „б“ of КСО, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -584480,7 +583599,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -584978,7 +584097,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585546,7 +584665,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585650,7 +584769,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -585754,7 +584873,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586016,7 +585135,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586237,7 +585356,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586322,7 +585441,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586407,7 +585526,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586492,7 +585611,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586577,7 +585696,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586662,7 +585781,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586747,7 +585866,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586832,7 +585951,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586904,7 +586023,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -586982,7 +586101,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -587073,7 +586192,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -587157,7 +586276,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -587241,7 +586360,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -587325,7 +586444,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T14:15:48+00:00",
+        "checked": "2026-12-14T14:29:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

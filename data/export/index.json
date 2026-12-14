@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:55:26Z",
+  "generatedAt": "2026-12-14T14:28:41Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -133,11 +133,11 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.4,
-        "references": 3833,
+        "score": 99.5,
+        "references": 3825,
         "findings": {
           "proven": 0,
-          "probable": 33,
+          "probable": 29,
           "signal": 17
         }
       }
@@ -305,7 +305,7 @@
         "references": 1490,
         "findings": {
           "proven": 0,
-          "probable": 3,
+          "probable": 2,
           "signal": 0
         }
       }
@@ -625,9 +625,9 @@
   ],
   "totals": {
     "acts": 22,
-    "references": 26672,
+    "references": 26664,
     "proven": 0,
-    "probable": 82,
+    "probable": 77,
     "signal": 107
   }
 }

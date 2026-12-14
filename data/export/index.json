@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:00:40Z",
+  "generatedAt": "2026-12-14T23:44:52Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -828,21 +828,21 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.7,
-        "references": 383,
+        "score": 99.1,
+        "references": 362,
         "findings": {
           "proven": 0,
-          "probable": 1,
+          "probable": 4,
           "signal": 2
         }
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 335,
-        "ok": 318,
+        "checked": 323,
+        "ok": 303,
         "inactive": 14,
-        "defect": 3,
-        "outOfScope": 69,
+        "defect": 6,
+        "outOfScope": 60,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdslRefs0"
@@ -851,9 +851,9 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 404,
-        "inScope": 335,
-        "outside": 27,
+        "extracted": 383,
+        "inScope": 323,
+        "outside": 18,
         "wholeAct": 42,
         "steps": 59,
         "failedSteps": 2,
@@ -1402,14 +1402,14 @@
   ],
   "totals": {
     "acts": 26,
-    "references": 30434,
+    "references": 30413,
     "proven": 0,
-    "probable": 76,
+    "probable": 79,
     "signal": 91,
-    "extracted": 43582,
-    "inScope": 39011,
-    "checked": 39011,
-    "outside": 2276,
+    "extracted": 43561,
+    "inScope": 38999,
+    "checked": 38999,
+    "outside": 2267,
     "wholeAct": 2295,
     "steps": 13731,
     "failedSteps": 536,

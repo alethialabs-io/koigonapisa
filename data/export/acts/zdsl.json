@@ -18,21 +18,21 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.7,
-      "references": 383,
+      "score": 99.1,
+      "references": 362,
       "findings": {
         "proven": 0,
-        "probable": 1,
+        "probable": 4,
         "signal": 2
       }
     },
     "kernel": {
       "asOf": "2026-12-14",
-      "checked": 335,
-      "ok": 318,
+      "checked": 323,
+      "ok": 303,
       "inactive": 14,
-      "defect": 3,
-      "outOfScope": 69,
+      "defect": 6,
+      "outOfScope": 60,
       "unchecked": 0,
       "modules": [
         "Corpus.ZdslRefs0"
@@ -41,9 +41,9 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 404,
-      "inScope": 335,
-      "outside": 27,
+      "extracted": 383,
+      "inScope": 323,
+      "outside": 18,
       "wholeAct": 42,
       "steps": 59,
       "failedSteps": 2,
@@ -2257,17 +2257,18 @@
             "from": "2020-12-22"
           },
           "published": "2020-12-22",
-          "status": "live",
+          "status": "voided",
           "cause": {
-            "type": "seed",
+            "type": "ks-voided",
             "dv": {
-              "year": 2020,
-              "number": 109,
-              "date": "2020-12-22"
-            }
+              "year": 2019,
+              "number": 23,
+              "date": "2019-03-19"
+            },
+            "ruling": "Консолидиран текст (Министерство на отбраната), към ДВ бр. 109/2020"
           },
-          "text": "(нова – ДВ, бр. 103 от 2018 г., в сила от 1.01.2019 г.; обявена за противоконституционна от КС на РБ, бр. 23 от 2019 г., в редакция след промените, осъществени с § 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г. (обн., ДВ, бр. 103 от 13.12.2018 г., в сила от 1.01.2019 г.) е упражнило правото си на пенсия по чл. 68, 68а, 69 или 69б от Кодекса за социално осигуряване, освен при условията на чл. 15, ал. 1, чл. 81в, ал. 6 и чл. 84а.",
-          "textSha256": "bae4ebce7e78e6c5becc60f79c8feea917d16c4f4dce9b44c0c1e4028b5ed229",
+          "text": "е упражнило правото си на пенсия по чл. 68, 68а, 69 или 69б от Кодекса за социално осигуряване, освен при условията на чл. 15, ал. 1, чл. 81в, ал. 6 и чл. 84а.",
+          "textSha256": "44077c9e27398fb22224ce0572702e6e9247604a7371b9121e4bf97c9d246701",
           "consolidation": "derived",
           "lineage": 49
         }
@@ -23388,17 +23389,18 @@
             "from": "2020-12-22"
           },
           "published": "2020-12-22",
-          "status": "live",
+          "status": "voided",
           "cause": {
-            "type": "seed",
+            "type": "ks-voided",
             "dv": {
-              "year": 2020,
-              "number": 109,
-              "date": "2020-12-22"
-            }
+              "year": 2019,
+              "number": 23,
+              "date": "2019-03-19"
+            },
+            "ruling": "Консолидиран текст (Министерство на отбраната), към ДВ бр. 109/2020"
           },
-          "text": "(изм. – ДВ, бр. 103 от 2018 г., в сила от 1.01.2019 г.; обявена за противоконституционна от КС на РБ, бр. 23 от 2019 г., в редакция след промените, осъществени с § 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г. (обн., ДВ, бр. 103 от 13.12.2018 г., в сила от 1.01.2019 г.) държавен служител, който е заемал същата длъжност до прекратяване на служебното му правоотношение на основание чл. 103, ал. 1, т. 4 или на основание чл. 106, ал. 1, т. 5;",
-          "textSha256": "644d258eeadc08b19e2c6bd0cafd1c3211a0538d2930a96a58ba399620c73ffa",
+          "text": "държавен служител, който е заемал същата длъжност до прекратяване на служебното му правоотношение на основание чл. 103, ал. 1, т. 4 или на основание чл. 106, ал. 1, т. 5;",
+          "textSha256": "20dc6299eebf755df6204e59c9b93a84386de2573f3d99a4f3dfbd35d32438c7",
           "consolidation": "derived",
           "lineage": 526
         }
@@ -28368,17 +28370,18 @@
             "from": "2020-12-22"
           },
           "published": "2020-12-22",
-          "status": "live",
+          "status": "voided",
           "cause": {
-            "type": "seed",
+            "type": "ks-voided",
             "dv": {
-              "year": 2020,
-              "number": 109,
-              "date": "2020-12-22"
-            }
+              "year": 2019,
+              "number": 23,
+              "date": "2019-03-19"
+            },
+            "ruling": "Консолидиран текст (Министерство на отбраната), към ДВ бр. 109/2020"
           },
-          "text": "(доп. – ДВ, бр. 103 от 2018 г., в сила от 1.01.2019 г.; обявена за противоконституционна от КС на РБ, бр. 23 от 2019 г., в редакция след промените, осъществени с § 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г. (обн., ДВ, бр. 103 от 13.12.2018 г., в сила от 1.01.2019 г.) поради несъвместимост в случаите по чл. 7, ал. 2; когато несъвместимостта е по чл. 7, ал. 2, т. 1, органът по назначаването прекратява служебното правоотношение с един от двамата държавни служители по своя преценка; когато несъвместимостта е по чл. 7, ал. 2, т. 8, служебното правоотношение се прекратява с едномесечно предизвестие;",
-          "textSha256": "81019b9f36f3bb4205f5edc8de577eb8876d145a8d9e3b528aaf5d6c0cee4ef4",
+          "text": "поради несъвместимост в случаите по чл. 7, ал. 2; когато несъвместимостта е по чл. 7, ал. 2, т. 1, органът по назначаването прекратява служебното правоотношение с един от двамата държавни служители по своя преценка; когато несъвместимостта е по чл. 7, ал. 2, т. 8, служебното правоотношение се прекратява с едномесечно предизвестие;",
+          "textSha256": "cd6e97582f0f035b346181b9a650a5f078bec8779ee459d029cd04cf833ded94",
           "consolidation": "derived",
           "lineage": 648
         }
@@ -40241,569 +40244,6 @@
       }
     },
     {
-      "id": "zdsl-chl-7-al-2-t-8--r1",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 1 от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-1"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r2",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 2 от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-2"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r3",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 3, б. „а“ от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-3/b-a"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r4",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 68,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 68 от КСО",
-        "slug": "chl-68"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 68, 68а, 69 или 69б от Кодекса за социално осигуряване",
-      "start": 351,
-      "end": 412,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v5000034816_16_0",
-        "index": 0,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r5",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 68,
-            "s": 1,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 68а от КСО",
-        "slug": "chl-68a"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 68, 68а, 69 или 69б от Кодекса за социално осигуряване",
-      "start": 351,
-      "end": 412,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v5000034824_16_0",
-        "index": 2,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r6",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 69,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 69 от КСО",
-        "slug": "chl-69"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 68, 68а, 69 или 69б от Кодекса за социално осигуряване",
-      "start": 351,
-      "end": 412,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v5000035328_16_0",
-        "index": 0,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r7",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 69,
-            "s": 2,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 69б от КСО",
-        "slug": "chl-69b"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 68, 68а, 69 или 69б от Кодекса за социално осигуряване",
-      "start": 351,
-      "end": 412,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v5000035344_16_0",
-        "index": 0,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r8",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 15,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 15, ал. 1 от ЗДСл",
-        "slug": "chl-15/al-1"
-      },
-      "kind": "explicit",
-      "quote": "при условията на чл. 15, ал. 1, чл. 81в, ал. 6 и чл. 84а",
-      "start": 420,
-      "end": 476,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 150,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000007680_16_0",
-        "index": 2,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r9",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 81,
-            "s": 3,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 81в, ал. 6 от ЗДСл",
-        "slug": "chl-81v/al-6"
-      },
-      "kind": "explicit",
-      "quote": "при условията на чл. 15, ал. 1, чл. 81в, ал. 6 и чл. 84а",
-      "start": 420,
-      "end": 476,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 498,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000041496_16_0",
-        "index": 1,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-7-al-2-t-8--r10",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 84,
-            "s": 1,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 84а от ЗДСл",
-        "slug": "chl-84a"
-      },
-      "kind": "explicit",
-      "quote": "при условията на чл. 15, ал. 1, чл. 81в, ал. 6 и чл. 84а",
-      "start": 420,
-      "end": 476,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 524,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 2,
-        "verdict": "ok"
-      }
-    },
-    {
       "id": "zdsl-chl-7-al-3--r1",
       "src": {
         "act": "zdsl",
@@ -40906,7 +40346,7 @@
       "intended": 41,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 7,
+        "index": 4,
         "verdict": "ok"
       }
     },
@@ -43039,7 +42479,7 @@
       "intended": 42,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 4,
+        "index": 1,
         "verdict": "inactive"
       }
     },
@@ -43099,7 +42539,7 @@
       "intended": 42,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 5,
+        "index": 2,
         "verdict": "ok"
       }
     },
@@ -44565,7 +44005,7 @@
       "intended": 41,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 6,
+        "index": 3,
         "verdict": "ok"
       }
     },
@@ -50441,7 +49881,7 @@
       "intended": 152,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000007680_16_0",
-        "index": 4,
+        "index": 3,
         "verdict": "ok"
       }
     },
@@ -51385,315 +50825,6 @@
       }
     },
     {
-      "id": "zdsl-chl-84a-al-1-t-1--r1",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 84,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
-        "slug": "chl-84a/al-1/t-1"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 1 от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-1"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-84a-al-1-t-1--r2",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 84,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
-        "slug": "chl-84a/al-1/t-1"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 2 от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-2"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-84a-al-1-t-1--r3",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 84,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
-        "slug": "chl-84a/al-1/t-1"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 3, б. „а“ от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-3/b-a"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-84a-al-1-t-1--r4",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 84,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
-        "slug": "chl-84a/al-1/t-1"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "kind": "explicit",
-      "quote": "на основание чл. 103, ал. 1, т. 4",
-      "start": 416,
-      "end": 449,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 648,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000052736_16_0",
-        "index": 5,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-84a-al-1-t-1--r5",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 84,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
-        "slug": "chl-84a/al-1/t-1"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 106,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 106, ал. 1, т. 5 от ЗДСл",
-        "slug": "chl-106/al-1/t-5"
-      },
-      "kind": "explicit",
-      "quote": "на основание чл. 106, ал. 1, т. 5",
-      "start": 454,
-      "end": 487,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 670,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000054272_16_0",
-        "index": 7,
-        "verdict": "ok"
-      }
-    },
-    {
       "id": "zdsl-chl-84a-al-1-t-2--r1",
       "src": {
         "act": "zdsl",
@@ -51809,7 +50940,7 @@
       "intended": 527,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 3,
+        "index": 2,
         "verdict": "ok"
       }
     },
@@ -51863,7 +50994,7 @@
       "intended": 525,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 4,
+        "index": 3,
         "verdict": "ok"
       }
     },
@@ -51923,8 +51054,8 @@
       "intended": 526,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 5,
-        "verdict": "ok"
+        "index": 4,
+        "verdict": "defect:voided"
       }
     },
     {
@@ -51983,7 +51114,7 @@
       "intended": 525,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 6,
+        "index": 5,
         "verdict": "ok"
       }
     },
@@ -52049,7 +51180,7 @@
       "intended": 527,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 7,
+        "index": 6,
         "verdict": "ok"
       }
     },
@@ -52109,8 +51240,8 @@
       "intended": 526,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 8,
-        "verdict": "ok"
+        "index": 7,
+        "verdict": "defect:voided"
       }
     },
     {
@@ -52223,7 +51354,7 @@
       "intended": 527,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000043016_16_0",
-        "index": 9,
+        "index": 8,
         "verdict": "ok"
       }
     },
@@ -53154,375 +52285,6 @@
       }
     },
     {
-      "id": "zdsl-chl-103-al-1-t-4--r1",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 1 от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-1"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-103-al-1-t-4--r2",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 2 от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-2"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-103-al-1-t-4--r3",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "sec",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "letter",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 14, т. 3, б. „а“ от Закона за държавния бюджет на Република България за 2019 г",
-        "slug": "par-14/t-3/b-a"
-      },
-      "kind": "explicit",
-      "quote": "§ 14, т. 1, 2 и т. 3, буква „а“ от Закона за държавния бюджет на Република България за 2019 г",
-      "start": 162,
-      "end": 255,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "zdsl-chl-103-al-1-t-4--r4",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2 от ЗДСл",
-        "slug": "chl-7/al-2"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 7, ал. 2",
-      "start": 351,
-      "end": 366,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 41,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 0,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-103-al-1-t-4--r5",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 1 от ЗДСл",
-        "slug": "chl-7/al-2/t-1"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 7, ал. 2, т. 1",
-      "start": 394,
-      "end": 415,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 42,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 1,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdsl-chl-103-al-1-t-4--r6",
-      "src": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 103,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
-        "slug": "chl-103/al-1/t-4"
-      },
-      "tgt": {
-        "act": "zdsl",
-        "path": [
-          {
-            "t": "art",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 8,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 7, ал. 2, т. 8 от ЗДСл",
-        "slug": "chl-7/al-2/t-8"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 7, ал. 2, т. 8",
-      "start": 560,
-      "end": 581,
-      "live": {
-        "from": "2020-12-22"
-      },
-      "intended": 49,
-      "kernel": {
-        "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 2,
-        "verdict": "ok"
-      }
-    },
-    {
       "id": "zdsl-chl-104-al-2--r1",
       "src": {
         "act": "zdsl",
@@ -53579,7 +52341,7 @@
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000052736_16_0",
         "index": 0,
-        "verdict": "ok"
+        "verdict": "defect:voided"
       }
     },
     {
@@ -54320,7 +53082,7 @@
       "intended": 33,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 3,
+        "index": 0,
         "verdict": "ok"
       }
     },
@@ -57255,7 +56017,7 @@
       "intended": 33,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 8,
+        "index": 5,
         "verdict": "ok"
       }
     },
@@ -57452,7 +56214,7 @@
       "intended": 33,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000003584_16_0",
-        "index": 9,
+        "index": 6,
         "verdict": "ok"
       }
     },
@@ -59904,7 +58666,7 @@
       "intended": 149,
       "kernel": {
         "theorem": "Corpus.ZdslRefs0.v16000007680_16_0",
-        "index": 3,
+        "index": 2,
         "verdict": "ok"
       }
     },
@@ -60941,6 +59703,294 @@
   ],
   "findings": [
     {
+      "id": "zdsl-chl-84a-al-4--r1",
+      "act": "zdsl",
+      "reference": "zdsl-chl-84a-al-4--r1",
+      "src": {
+        "act": "zdsl",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84а, ал. 4 от ЗДСл",
+        "slug": "chl-84a/al-4"
+      },
+      "tgt": {
+        "act": "zdsl",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
+        "slug": "chl-84a/al-1/t-1"
+      },
+      "kind": "ks-voided",
+      "tier": "probable",
+      "asOf": "2026-12-14",
+      "brokenSince": {
+        "date": "2020-12-22",
+        "cause": {
+          "type": "ks-voided",
+          "dv": {
+            "year": 2019,
+            "number": 23,
+            "date": "2019-03-19"
+          },
+          "ruling": "Консолидиран текст (Министерство на отбраната), към ДВ бр. 109/2020"
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://www.mod.bg/doc/zakoni/20211011_ZDSl.pdf",
+          "sha256": "4a6dfa40fe3a98f00fba013bd7667e27c17df5e732aef223bc9ac8b21d9cbf8d",
+          "quote": "по ал. 1, т. 1",
+          "fact": "чл. 84а, ал. 4 от ЗДСл препраща към чл. 84а, ал. 1, т. 1 от ЗДСл"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Zdsl",
+        "theorem": "Corpus.Zdsl.f_zdsl_chl_84a_al_4__r1",
+        "statement": "check corpus r_zdsl_chl_84a_al_4__r1 (ymd 2026 12 14) = .defect .voided\nfirstBreak corpus r_zdsl_chl_84a_al_4__r1 = some (ymd 2020 12 22)",
+        "source": "/-- чл. 84а, ал. 4 от ЗДСл → чл. 84а, ал. 1, т. 1 от ЗДСл -/\ndef r_zdsl_chl_84a_al_4__r1 : Reference :=\n  ⟨⟨16, [.art 84 1 0, .para 4 0 0]⟩, ⟨16, [.art 84 1 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2020 12 22), none⟩, some 526⟩\ntheorem f_zdsl_chl_84a_al_4__r1 : check corpus r_zdsl_chl_84a_al_4__r1 (ymd 2026 12 14) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (16000043016, g16000043016)) (mem_join in_bk_Zdsl_5 (List.mem_of_getElem? (i := 9) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdsl_chl_84a_al_4__r1_blame : firstBreak corpus r_zdsl_chl_84a_al_4__r1 = some (ymd 2020 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000043016, g16000043016)) (mem_join in_bk_Zdsl_5 (List.mem_of_getElem? (i := 9) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T23:51:27+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "чл. 84а, ал. 4 от ЗДСл препраща към чл. 84а, ал. 1, т. 1 от ЗДСл, която е обявена за противоконституционна и не се прилага. Текстът към 22.12.2020 е взет от официален консолидиран текст (Министерство на отбраната, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 84а(4) of ЗДСл cites Art. 84а(1), item 1 of ЗДСл, which has been declared unconstitutional and does not apply. The text as of 2020-12-22 comes from an official consolidated text (Министерство на отбраната, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2016-07-22"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
+    },
+    {
+      "id": "zdsl-chl-84a-al-5--r1",
+      "act": "zdsl",
+      "reference": "zdsl-chl-84a-al-5--r1",
+      "src": {
+        "act": "zdsl",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84а, ал. 5 от ЗДСл",
+        "slug": "chl-84a/al-5"
+      },
+      "tgt": {
+        "act": "zdsl",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84а, ал. 1, т. 1 от ЗДСл",
+        "slug": "chl-84a/al-1/t-1"
+      },
+      "kind": "ks-voided",
+      "tier": "probable",
+      "asOf": "2026-12-14",
+      "brokenSince": {
+        "date": "2020-12-22",
+        "cause": {
+          "type": "ks-voided",
+          "dv": {
+            "year": 2019,
+            "number": 23,
+            "date": "2019-03-19"
+          },
+          "ruling": "Консолидиран текст (Министерство на отбраната), към ДВ бр. 109/2020"
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://www.mod.bg/doc/zakoni/20211011_ZDSl.pdf",
+          "sha256": "4a6dfa40fe3a98f00fba013bd7667e27c17df5e732aef223bc9ac8b21d9cbf8d",
+          "quote": "по ал. 1, т. 1",
+          "fact": "чл. 84а, ал. 5 от ЗДСл препраща към чл. 84а, ал. 1, т. 1 от ЗДСл"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Zdsl",
+        "theorem": "Corpus.Zdsl.f_zdsl_chl_84a_al_5__r1",
+        "statement": "check corpus r_zdsl_chl_84a_al_5__r1 (ymd 2026 12 14) = .defect .voided\nfirstBreak corpus r_zdsl_chl_84a_al_5__r1 = some (ymd 2020 12 22)",
+        "source": "/-- чл. 84а, ал. 5 от ЗДСл → чл. 84а, ал. 1, т. 1 от ЗДСл -/\ndef r_zdsl_chl_84a_al_5__r1 : Reference :=\n  ⟨⟨16, [.art 84 1 0, .para 5 0 0]⟩, ⟨16, [.art 84 1 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2020 12 22), none⟩, some 526⟩\ntheorem f_zdsl_chl_84a_al_5__r1 : check corpus r_zdsl_chl_84a_al_5__r1 (ymd 2026 12 14) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (16000043016, g16000043016)) (mem_join in_bk_Zdsl_5 (List.mem_of_getElem? (i := 9) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdsl_chl_84a_al_5__r1_blame : firstBreak corpus r_zdsl_chl_84a_al_5__r1 = some (ymd 2020 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000043016, g16000043016)) (mem_join in_bk_Zdsl_5 (List.mem_of_getElem? (i := 9) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T23:51:27+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "чл. 84а, ал. 5 от ЗДСл препраща към чл. 84а, ал. 1, т. 1 от ЗДСл, която е обявена за противоконституционна и не се прилага. Текстът към 22.12.2020 е взет от официален консолидиран текст (Министерство на отбраната, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 84а(5) of ЗДСл cites Art. 84а(1), item 1 of ЗДСл, which has been declared unconstitutional and does not apply. The text as of 2020-12-22 comes from an official consolidated text (Министерство на отбраната, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2016-07-22"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
+    },
+    {
+      "id": "zdsl-chl-104-al-2--r1",
+      "act": "zdsl",
+      "reference": "zdsl-chl-104-al-2--r1",
+      "src": {
+        "act": "zdsl",
+        "path": [
+          {
+            "t": "art",
+            "n": 104,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 104, ал. 2 от ЗДСл",
+        "slug": "chl-104/al-2"
+      },
+      "tgt": {
+        "act": "zdsl",
+        "path": [
+          {
+            "t": "art",
+            "n": 103,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 103, ал. 1, т. 4 от ЗДСл",
+        "slug": "chl-103/al-1/t-4"
+      },
+      "kind": "ks-voided",
+      "tier": "probable",
+      "asOf": "2026-12-14",
+      "brokenSince": {
+        "date": "2020-12-22",
+        "cause": {
+          "type": "ks-voided",
+          "dv": {
+            "year": 2019,
+            "number": 23,
+            "date": "2019-03-19"
+          },
+          "ruling": "Консолидиран текст (Министерство на отбраната), към ДВ бр. 109/2020"
+        }
+      },
+      "anchors": [
+        {
+          "source": "derived",
+          "url": "https://www.mod.bg/doc/zakoni/20211011_ZDSl.pdf",
+          "sha256": "4a6dfa40fe3a98f00fba013bd7667e27c17df5e732aef223bc9ac8b21d9cbf8d",
+          "quote": "по чл. 103, ал. 1, т. 4",
+          "fact": "чл. 104, ал. 2 от ЗДСл препраща към чл. 103, ал. 1, т. 4 от ЗДСл"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Zdsl",
+        "theorem": "Corpus.Zdsl.f_zdsl_chl_104_al_2__r1",
+        "statement": "check corpus r_zdsl_chl_104_al_2__r1 (ymd 2026 12 14) = .defect .voided\nfirstBreak corpus r_zdsl_chl_104_al_2__r1 = some (ymd 2020 12 22)",
+        "source": "/-- чл. 104, ал. 2 от ЗДСл → чл. 103, ал. 1, т. 4 от ЗДСл -/\ndef r_zdsl_chl_104_al_2__r1 : Reference :=\n  ⟨⟨16, [.art 104 0 0, .para 2 0 0]⟩, ⟨16, [.art 103 0 0, .para 1 0 0, .item 4 0 0]⟩, .explicit, ⟨(ymd 2020 12 22), none⟩, some 648⟩\ntheorem f_zdsl_chl_104_al_2__r1 : check corpus r_zdsl_chl_104_al_2__r1 (ymd 2026 12 14) = .defect .voided :=\n  (check_member parts_ok parts_asc (p := (16000052736, g16000052736)) (mem_join in_bk_Zdsl_6 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdsl_chl_104_al_2__r1_blame : firstBreak corpus r_zdsl_chl_104_al_2__r1 = some (ymd 2020 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (16000052736, g16000052736)) (mem_join in_bk_Zdsl_6 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-14T23:51:27+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "чл. 104, ал. 2 от ЗДСл препраща към чл. 103, ал. 1, т. 4 от ЗДСл, която е обявена за противоконституционна и не се прилага. Текстът към 22.12.2020 е взет от официален консолидиран текст (Министерство на отбраната, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 104(2) of ЗДСл cites Art. 103(1), item 4 of ЗДСл, which has been declared unconstitutional and does not apply. The text as of 2020-12-22 comes from an official consolidated text (Министерство на отбраната, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2012-05-18"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
+    },
+    {
       "id": "zdsl-pzr-par-2-al-3--r3",
       "act": "zdsl",
       "reference": "zdsl-pzr-par-2-al-3--r3",
@@ -61037,7 +60087,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:33:24+00:00",
+        "checked": "2026-12-14T23:51:27+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -61149,7 +60199,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:33:24+00:00",
+        "checked": "2026-12-14T23:51:27+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -61234,7 +60284,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:33:24+00:00",
+        "checked": "2026-12-14T23:51:27+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

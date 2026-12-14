@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T08:42:23Z",
+  "generatedAt": "2026-12-14T09:26:11Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -313,6 +313,35 @@
       }
     },
     {
+      "slug": "zdfl",
+      "kind": "zakon",
+      "title": "Закон за данъците върху доходите на физическите лица",
+      "short": "ЗДДФЛ",
+      "promulgated": {
+        "year": 2006,
+        "number": 95,
+        "date": "2006-11-24",
+        "idObj": 344
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 110,
+        "date": "2026-12-08",
+        "idObj": 12761
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.7,
+        "references": 910,
+        "findings": {
+          "proven": 0,
+          "probable": 3,
+          "signal": 2
+        }
+      }
+    },
+    {
       "slug": "zdvp",
       "kind": "zakon",
       "title": "Закон за движението по пътищата",
@@ -513,10 +542,10 @@
     }
   ],
   "totals": {
-    "acts": 18,
-    "references": 18816,
+    "acts": 19,
+    "references": 19726,
     "proven": 0,
-    "probable": 44,
-    "signal": 84
+    "probable": 47,
+    "signal": 86
   }
 }

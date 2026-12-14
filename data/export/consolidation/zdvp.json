@@ -2967,32 +2967,6 @@
       "inForce": "2002-04-26",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
-        "unit": "§ 60, т. 4",
-        "targets": [
-          {
-            "slug": "chl-171/t-5/b-b",
-            "label": "чл. 171, т. 5, б. „б“"
-          }
-        ],
-        "note": "words instruction not understood",
-        "raw": "В т. 5, буква „б“ след думите „паркирано в нарушение на правилата за движение“ съюзът „и“ се заличава и се добавя „на места, обозначени с неподвижен пътен знак, предупреждаващ за принудително преместване на паркирано превозно средство, както и когато“."
-      },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
-      "touched": [
-        "chl-171/t-5/b-b"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zdvp-2002-43",
-      "dv": "бр. 43/2002",
-      "url": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=131184&allowCache=true&openDirectly=false",
-      "instruction": "§ 60",
-      "inForce": "2002-04-26",
-      "inForceRule": "от деня на обнародването",
-      "op": {
         "kind": "insert",
         "unit": "§ 60, т. 5",
         "targets": [
@@ -32161,10 +32135,13 @@
         ],
         "raw": "Досегашният текст става ал. 1 и в нея т. 2 се отменя."
       },
-      "ok": false,
-      "reason": "chl-102 already has paragraphs",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-102/al-1"
+        "chl-102",
+        "chl-102/al-1",
+        "chl-102/al-1/t-1",
+        "chl-102/al-1/t-2"
       ],
       "warnings": []
     },
@@ -38463,7 +38440,7 @@
         "chl-91/al-3"
       ],
       "warnings": [
-        "7 occurrences of „и“ in chl-91/al-3; all changed"
+        "7 occurrences of „и“ in chl-91/al-3; the first changed"
       ]
     },
     {
@@ -38489,32 +38466,6 @@
       },
       "ok": true,
       "reason": null,
-      "touched": [
-        "chl-91/al-3"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zdvp-2025-64",
-      "dv": "бр. 64/2025",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236331",
-      "instruction": "§ 22",
-      "inForce": "2025-09-06",
-      "inForceRule": "1 месеца след обнародването",
-      "op": {
-        "kind": "unparsed",
-        "unit": "§ 22, т. 1",
-        "targets": [
-          {
-            "slug": "chl-91/al-3",
-            "label": "чл. 91, ал. 3"
-          }
-        ],
-        "note": "words instruction not understood",
-        "raw": "В ал. 3 след думата „средства“ се добавя „собственост“, след думите „Националното тол управление при Агенция „Пътна инфраструктура“, определени от председателя на управителния съвет на агенцията“ съюзът „и“ се заличава, а след думите „структури на Държавната комисия по сигурността на информацията, определени от председателя на комисията“ се добавя „структури на Държавна агенция „Технически операции“, определени от председателя на агенцията и“."
-      },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
       "touched": [
         "chl-91/al-3"
       ],
@@ -42344,7 +42295,7 @@
         "chl-167a/al-7"
       ],
       "warnings": [
-        "4 occurrences of „и“ in chl-167a/al-7; all changed"
+        "4 occurrences of „и“ in chl-167a/al-7; the first changed"
       ]
     },
     {
@@ -42396,32 +42347,6 @@
       },
       "ok": true,
       "reason": null,
-      "touched": [
-        "chl-167a/al-7"
-      ],
-      "warnings": []
-    },
-    {
-      "source": "zid-zdvp-2025-64",
-      "dv": "бр. 64/2025",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236331",
-      "instruction": "§ 67",
-      "inForce": "2025-09-06",
-      "inForceRule": "1 месеца след обнародването",
-      "op": {
-        "kind": "unparsed",
-        "unit": "§ 67, т. 10",
-        "targets": [
-          {
-            "slug": "chl-167a/al-7",
-            "label": "чл. 167а, ал. 7"
-          }
-        ],
-        "note": "words instruction not understood",
-        "raw": "В ал. 7 след думите „информационната система по ал. 4“ съюзът „и“ се заличава и се поставя запетая, след думите „Министерството на вътрешните работи“ се добавя „и Изпълнителна агенция „Автомобилна администрация“, а накрая се добавя „и министъра на транспорта и съобщенията“."
-      },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
       "touched": [
         "chl-167a/al-7"
       ],

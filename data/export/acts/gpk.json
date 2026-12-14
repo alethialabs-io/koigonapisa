@@ -229055,7 +229055,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092160_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -229102,7 +229102,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092672_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -236222,7 +236222,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000009728_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000009728_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -236810,7 +236810,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092160_3_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -236863,7 +236863,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092672_3_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -237391,7 +237391,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092160_3_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -237438,7 +237438,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092672_3_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -239917,7 +239917,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v20000004608_3_0",
+        "theorem": "Corpus.GpkRefs1.v21000004608_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -240568,7 +240568,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000081920_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000081920_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -240622,7 +240622,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000088576_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000088576_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -241456,7 +241456,7 @@
         "to": "2017-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092160_3_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -241504,7 +241504,7 @@
         "to": "2017-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092672_3_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -242101,7 +242101,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092160_3_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -242149,7 +242149,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092672_3_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -242736,7 +242736,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092160_3_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -242783,7 +242783,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000092672_3_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -245239,7 +245239,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000023040_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000023040_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -245281,7 +245281,7 @@
         "to": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000023040_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000023040_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -245323,7 +245323,7 @@
         "to": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000025088_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000025088_3_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -247416,7 +247416,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000094720_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000094720_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -270799,7 +270799,7 @@
         "to": "2018-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v20000168448_3_0",
+        "theorem": "Corpus.GpkRefs1.v21000168448_3_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -270853,7 +270853,7 @@
         "to": "2018-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v20000168448_3_0",
+        "theorem": "Corpus.GpkRefs1.v21000168448_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -273440,7 +273440,7 @@
         "from": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000023040_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000023040_3_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -273487,7 +273487,7 @@
         "from": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000025088_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000025088_3_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -279578,7 +279578,7 @@
         "from": "2021-06-30"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v20000184376_3_0",
+        "theorem": "Corpus.GpkRefs1.v21000184376_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -286918,7 +286918,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000081920_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000081920_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -286977,7 +286977,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v22000088576_3_0",
+        "theorem": "Corpus.GpkRefs1.v23000088576_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -291561,7 +291561,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

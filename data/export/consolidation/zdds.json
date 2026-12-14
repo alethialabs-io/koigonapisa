@@ -50583,8 +50583,34 @@
             "label": "чл. 126, ал. 10"
           }
         ],
+        "sentence": "второ",
+        "raw": "В ал. 10 в изречение първо думата „писмено“ и изречение второ се заличават."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-126/al-10"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-zdds-2026-110",
+      "dv": "бр. 110/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248036",
+      "instruction": "§ 44",
+      "inForce": "2028-07-01",
+      "inForceRule": "от 2028-07-01",
+      "op": {
+        "kind": "delete-words",
+        "unit": "§ 44, т. 5",
+        "targets": [
+          {
+            "slug": "chl-126/al-10",
+            "label": "чл. 126, ал. 10"
+          }
+        ],
         "old": "писмено",
-        "sentence": "първо",
         "raw": "В ал. 10 в изречение първо думата „писмено“ и изречение второ се заличават."
       },
       "ok": true,

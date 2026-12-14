@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-14",
-      "checked": 2797,
-      "ok": 1729,
-      "inactive": 1049,
+      "checked": 2801,
+      "ok": 1731,
+      "inactive": 1051,
       "defect": 19,
-      "outOfScope": 135,
+      "outOfScope": 131,
       "unchecked": 0,
       "modules": [
         "Corpus.ZopRefs0",
@@ -44,8 +44,8 @@
     },
     "coverage": {
       "extracted": 2932,
-      "inScope": 2797,
-      "outside": 84,
+      "inScope": 2801,
+      "outside": 80,
       "wholeAct": 51,
       "steps": 845,
       "failedSteps": 14,
@@ -360639,7 +360639,7 @@
         "slug": "chl-14/al-9"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zp",
         "path": [
           {
             "t": "art",
@@ -360654,7 +360654,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 10, ал. 14 от Закона за пътищата",
+        "label": "чл. 10, ал. 14 от ЗП",
         "slug": "chl-10/al-14"
       },
       "kind": "explicit",
@@ -360666,7 +360666,9 @@
         "to": "2023-12-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZopRefs1.v20000005120_19_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -360691,7 +360693,7 @@
         "slug": "chl-14/al-9"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zp",
         "path": [
           {
             "t": "art",
@@ -360706,7 +360708,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 10, ал. 15 от Закона за пътищата",
+        "label": "чл. 10, ал. 15 от ЗП",
         "slug": "chl-10/al-15"
       },
       "kind": "explicit",
@@ -360718,7 +360720,9 @@
         "to": "2023-12-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZopRefs1.v20000005120_19_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
@@ -382739,7 +382743,7 @@
         "slug": "chl-14/al-10"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zp",
         "path": [
           {
             "t": "art",
@@ -382754,7 +382758,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 10, ал. 14 от Закона за пътищата",
+        "label": "чл. 10, ал. 14 от ЗП",
         "slug": "chl-10/al-14"
       },
       "kind": "explicit",
@@ -382765,7 +382769,9 @@
         "from": "2023-12-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZopRefs1.v20000005120_19_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -382790,7 +382796,7 @@
         "slug": "chl-14/al-10"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zp",
         "path": [
           {
             "t": "art",
@@ -382805,7 +382811,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 10, ал. 15 от Закона за пътищата",
+        "label": "чл. 10, ал. 15 от ЗП",
         "slug": "chl-10/al-15"
       },
       "kind": "explicit",
@@ -382816,7 +382822,9 @@
         "from": "2023-12-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZopRefs1.v20000005120_19_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -390623,7 +390631,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -390713,7 +390721,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -390803,7 +390811,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -390893,7 +390901,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -390983,7 +390991,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391073,7 +391081,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391163,7 +391171,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391253,7 +391261,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391343,7 +391351,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391433,7 +391441,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391523,7 +391531,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391613,7 +391621,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391703,7 +391711,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391793,7 +391801,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -391899,7 +391907,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -392022,7 +392030,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -392127,7 +392135,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -392214,7 +392222,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:52:45+00:00",
+        "checked": "2026-12-14T21:13:15+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

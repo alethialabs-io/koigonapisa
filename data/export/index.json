@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:49:52Z",
+  "generatedAt": "2026-12-14T20:31:51Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -76,7 +76,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2158,
+        "references": 2161,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -85,9 +85,9 @@
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 2090,
-        "ok": 1933,
-        "inactive": 151,
+        "checked": 2100,
+        "ok": 1936,
+        "inactive": 158,
         "defect": 6,
         "outOfScope": 232,
         "unchecked": 0,
@@ -99,12 +99,12 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2322,
-        "inScope": 2090,
+        "extracted": 2332,
+        "inScope": 2100,
         "outside": 70,
         "wholeAct": 162,
-        "steps": 304,
-        "failedSteps": 4,
+        "steps": 305,
+        "failedSteps": 3,
         "failedAnnexSteps": 0,
         "signalRanges": 1,
         "deliberate": 1
@@ -748,7 +748,7 @@
         "inScope": 3871,
         "outside": 188,
         "wholeAct": 394,
-        "steps": 1588,
+        "steps": 1589,
         "failedSteps": 17,
         "failedAnnexSteps": 10,
         "signalRanges": 3,
@@ -830,7 +830,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 1188,
+        "references": 1189,
         "findings": {
           "proven": 0,
           "probable": 1,
@@ -839,11 +839,11 @@
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 1345,
-        "ok": 876,
-        "inactive": 467,
+        "checked": 1513,
+        "ok": 983,
+        "inactive": 528,
         "defect": 2,
-        "outOfScope": 441,
+        "outOfScope": 281,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdvpRefs0"
@@ -852,12 +852,12 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1786,
-        "inScope": 1345,
-        "outside": 333,
-        "wholeAct": 108,
+        "extracted": 1794,
+        "inScope": 1513,
+        "outside": 163,
+        "wholeAct": 118,
         "steps": 1582,
-        "failedSteps": 47,
+        "failedSteps": 45,
         "failedAnnexSteps": 6,
         "signalRanges": 1,
         "deliberate": 0
@@ -912,7 +912,7 @@
         "outside": 182,
         "wholeAct": 118,
         "steps": 1081,
-        "failedSteps": 34,
+        "failedSteps": 33,
         "failedAnnexSteps": 17,
         "signalRanges": 2,
         "deliberate": 1
@@ -1000,11 +1000,11 @@
       },
       "kernel": {
         "asOf": "2026-12-14",
-        "checked": 2797,
-        "ok": 1729,
-        "inactive": 1049,
+        "checked": 2801,
+        "ok": 1731,
+        "inactive": 1051,
         "defect": 19,
-        "outOfScope": 135,
+        "outOfScope": 131,
         "unchecked": 0,
         "modules": [
           "Corpus.ZopRefs0",
@@ -1015,14 +1015,68 @@
       },
       "coverage": {
         "extracted": 2932,
-        "inScope": 2797,
-        "outside": 84,
+        "inScope": 2801,
+        "outside": 80,
         "wholeAct": 51,
         "steps": 845,
         "failedSteps": 14,
         "failedAnnexSteps": 1,
         "signalRanges": 2,
         "deliberate": 1
+      }
+    },
+    {
+      "slug": "zp",
+      "kind": "zakon",
+      "title": "Закон за пътищата",
+      "short": "ЗП",
+      "promulgated": {
+        "year": 2000,
+        "number": 26,
+        "date": "2000-03-29",
+        "idObj": 4144
+      },
+      "lastAmended": {
+        "year": 2025,
+        "number": 64,
+        "date": "2025-08-05",
+        "idObj": 12059
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 100.0,
+        "references": 367,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
+          "signal": 0
+        }
+      },
+      "kernel": {
+        "asOf": "2026-12-14",
+        "checked": 609,
+        "ok": 322,
+        "inactive": 287,
+        "defect": 0,
+        "outOfScope": 79,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZpRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 688,
+        "inScope": 609,
+        "outside": 19,
+        "wholeAct": 60,
+        "steps": 605,
+        "failedSteps": 11,
+        "failedAnnexSteps": 8,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -1240,18 +1294,18 @@
     }
   ],
   "totals": {
-    "acts": 23,
-    "references": 28418,
+    "acts": 24,
+    "references": 28789,
     "proven": 0,
     "probable": 72,
     "signal": 88,
-    "extracted": 40690,
-    "inScope": 36262,
-    "checked": 36262,
-    "outside": 2396,
-    "wholeAct": 2032,
-    "steps": 12350,
-    "failedSteps": 523,
+    "extracted": 41396,
+    "inScope": 37053,
+    "checked": 37053,
+    "outside": 2241,
+    "wholeAct": 2102,
+    "steps": 12957,
+    "failedSteps": 530,
     "signalRanges": 45,
     "deliberate": 21
   }

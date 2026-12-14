@@ -31,7 +31,7 @@ export const Zone = z.enum(["dr", "pr", "zr", "pzr", "pdr"]);
 
 export const Segment = z
   .object({
-    t: z.enum(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec"]),
+    t: z.enum(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec", "annex"]),
     n: z.number().int().min(0),
     s: z.number().int().min(0).optional(),
     zone: Zone.optional(),

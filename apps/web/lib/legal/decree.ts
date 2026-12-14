@@ -528,7 +528,7 @@ export function strippedReading(r: DecreeReading): DecreeReading {
   return { ...r, dates: r.dates.map(({ iso, kind, strong }) => ({ iso, kind, context: "", ...(strong ? { strong } : {}) })) };
 }
 
-const SEG_TYPES = new Set(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec"]);
+const SEG_TYPES = new Set(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec", "annex"]);
 const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr"]);
 const str = (v: unknown, max: number) => typeof v === "string" && v.length <= max;
 const int = (v: unknown, max: number) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max;

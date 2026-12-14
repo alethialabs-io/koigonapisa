@@ -3039,6 +3039,9 @@ acts:
     # own amending правилници, which have no parliament.bg entries. Issues: the history
     # note of бр. 54/2024; each issue's material from the ДВ issue list (broeveList.faces)
     # and its table of contents, all pages, the material page's issue number checked.
+    # Annexes (forms, tables and file layouts of the declarations) are not consolidated:
+    # their amending steps are logged as not modelled and their units marked partial.
+    annexes: not-modelled
     base: {idMat: 2549, idObj: 325, parliament: null}
     amendments:
       # бр. 101/2006

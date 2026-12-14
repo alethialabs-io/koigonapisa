@@ -53,6 +53,7 @@ export default async function CoveragePage({ params }: { params: Params }) {
                 <td className="py-3 pr-4">
                   <Link href={`/akt/${r.slug}`} className="mc-link font-medium">{r.short}</Link>
                   <span className="block text-[12.5px] text-text-secondary">{r.title}</span>
+                  {r.annexesNotModelled ? <span className="mt-1 block text-[12px] text-text-tertiary">{t("annexesNotModelled")}</span> : null}
                 </td>
                 <td className="py-3 pr-4">
                   {r.source === "dv" ? (

@@ -468,12 +468,38 @@ class ActState:
             handler = _HANDLERS.get(op.kind)
             if handler is None:
                 raise StepError(f"op kind '{op.kind}' cannot be applied")
-            handler(self, self._resolved(op, step), change, step)
+            handler(self, self._resolved(self._zoned(op), step), change, step)
         except StepError as e:
             step.ok = False
             step.reason = str(e)
             self.mark_partial(op, change, step)
         return step
+
+    def _zoned(self, op: AmendOp) -> AmendOp:
+        """ "В § 1 се правят …" in an amending правилник (ДВ бр. 3/2007, § 11, ППЗДДС): a §
+        named without its zone is that of the one zone that has it."""
+
+        def fill(p: Path, zone: str | None = None) -> Path:
+            if not p or p[0].t != "sec" or p[0].zone is not None:
+                return p
+            if zone is None:
+                zones = {
+                    n.path[0].zone
+                    for n in self.nodes.values()
+                    if len(n.path) == 1 and n.path[0].t == "sec" and n.path[0].zone
+                    and (n.path[0].n, n.path[0].s) == (p[0].n, p[0].s)
+                }  # fmt: skip
+                if len(zones) != 1:
+                    return p
+                zone = zones.pop()
+            return (p[0].model_copy(update={"zone": zone}), *p[1:])
+
+        targets = [fill(t) for t in op.targets]
+        z = next((t[0].zone for t in targets if t and t[0].t == "sec"), None)
+        to = [fill(t, z) for t in op.to]
+        if targets == list(op.targets) and to == list(op.to):
+            return op
+        return replace(op, targets=targets, to=to)
 
     def _resolved(self, op: AmendOp, step: Step) -> AmendOp:
         """Targets as they exist: an elided ал. ("В чл. 6, т. 1" where only ал. 1 has
@@ -1493,13 +1519,15 @@ class ActState:
         if (
             len(op.targets) == 1
             and len(op.to) == 1
-            and op.to[0][:-1] == op.targets[0]
             and op.to[0][-1].t == "para"
+            and (op.to[0][:-1] == op.targets[0] or len(op.to[0]) == 1)
+            and op.targets[0][-1].t in ("art", "sec")
             and re.search(r"[Дд]осегашни(?:ят|я)\s+текст", op.raw)
         ):
             # "Досегашният текст на чл. 26 става ал. 1" (ДВ бр. 39/2008, § 6, ППЗДДС): the
             # article names itself; its text, not the article, becomes ал. 1
-            self._text_to_para(replace(op, targets=[]), change, step)
+            dst = op.to[0] if len(op.to[0]) > 1 else (*op.targets[0], *op.to[0])
+            self._text_to_para(replace(op, targets=[], to=[dst]), change, step)
             return
         if not op.targets or len(op.targets) != len(op.to):
             raise StepError(f"cannot pair {len(op.targets)} old with {len(op.to)} new numbers")

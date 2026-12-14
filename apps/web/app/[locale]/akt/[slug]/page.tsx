@@ -9,7 +9,7 @@ import { DayLink, DayScope } from "@/components/day";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
-import { getAct, getActs, getIndex } from "@/lib/data";
+import { getAct, getActs, getConsolidation, getIndex } from "@/lib/data";
 import { SITE_URL, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { effectiveDays, slimAct } from "@/lib/slim";
@@ -111,6 +111,11 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
             <dd className="mt-1">{tacts(s.consolidation)}</dd>
           </div>
         </dl>
+        {getConsolidation(slug)?.annexes === "not-modelled" ? (
+          <p role="note" className="mt-5 max-w-3xl border-l-2 border-border-strong pl-3 text-[13px] text-text-secondary">
+            {t("annexesNotModelled")}
+          </p>
+        ) : null}
         <p className="mt-5 flex flex-wrap gap-4 text-[13px] text-text-secondary">
           <a className="mc-link" href={`/api/v1/acts/${slug}.json`}>{t("json")}</a>
           <a className="mc-link" href={localePath(lang, `/akt/${slug}.md`)}>Markdown</a>

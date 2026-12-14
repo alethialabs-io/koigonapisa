@@ -137,7 +137,8 @@
     "score": "of 100",
     "labyrinth": "Labyrinth: median {median} · p90 {p90} · max depth {max}",
     "unitsChanged": "Touched: {units}",
-    "json": "JSON"
+    "json": "JSON",
+    "annexesNotModelled": "This act's annexes (forms, tables, file layouts) are not consolidated. Their text here is as promulgated and does not reflect later amendments; do not rely on it as current."
   },
   "inspector": {
     "eyebrow": "Proof inspector",
@@ -644,7 +645,8 @@
     "next": "Next for checking fines",
     "nextText": "Ordered by how often they appear in penalty decrees (our estimate, not a measurement). Corrections welcome.",
     "toChecker": "Check a penalty decree",
-    "total": "Total, {count} acts"
+    "total": "Total, {count} acts",
+    "annexesNotModelled": "Annexes (forms, tables, file layouts) are not consolidated: their text is shown as promulgated, without later amendments."
   },
   "changes": {
     "eyebrow": "Amendments",

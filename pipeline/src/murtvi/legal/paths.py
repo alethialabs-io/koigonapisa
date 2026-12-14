@@ -609,7 +609,9 @@ def format_targets(targets: Iterable[Target]) -> str:
 # --------------------------------------------------------------------------- headings
 
 _HEADING_RE = re.compile(r"^(част|дял|глава|раздел)\s+(.*)$", re.IGNORECASE | re.DOTALL)
-_QUOTED_SUFFIX_RE = re.compile(r"^[„\"“]([а-я])[“\"”](?![а-яА-Я])\s*", re.IGNORECASE)
+#: "Глава седемнадесета „а“ПРЕДОСТАВЯНЕ …" (ДВ бр. 70/2016, ППЗДДС): a title in capitals may
+#: follow the suffix without a space; a lower-case letter may not
+_QUOTED_SUFFIX_RE = re.compile(r"^[„\"“]([а-я])[“\"”](?-i:(?![а-я]))\s*", re.IGNORECASE)
 _DIGITS_RE = re.compile(r"^(\d+)([а-я])?(?![а-яА-Я\d])\s*", re.IGNORECASE)
 #: "раздел Xa" (ДВ бр. 62/2024, § 25): a Latin "a" after a Latin numeral is the letter а
 _ROMAN_RE = re.compile(r"^([IVXLCDMІХ]+)([а-яa])?(?![a-zA-Zа-яА-Я\d])\s*")

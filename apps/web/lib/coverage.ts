@@ -15,6 +15,8 @@ export interface ConsolidationFile {
   complete?: { through?: string; evidence?: string };
   seed?: { publisher?: string; original?: string; url?: string; through?: { year: number; number: number } };
   baseInForce?: string;
+  /** "not-modelled": the act's annexes are not consolidated (ППЗДДС, #28). */
+  annexes?: string;
   steps?: unknown[];
 }
 
@@ -27,6 +29,8 @@ export interface CoveredRow {
   promulgated?: { year: number; number: number };
   seed?: { publisher?: string; through?: { year: number; number: number }; url?: string };
   completeThrough?: string;
+  /** The act's annexes (forms, tables, file layouts) are not consolidated. */
+  annexesNotModelled?: boolean;
   steps: number;
   findings: number;
 }
@@ -41,6 +45,7 @@ export function coveredRow(s: ActSummary, c: ConsolidationFile | undefined): Cov
     ...(s.promulgated ? { promulgated: { year: s.promulgated.year, number: s.promulgated.number } } : {}),
     ...(c?.seed ? { seed: { publisher: c.seed.publisher, through: c.seed.through, url: c.seed.original ?? c.seed.url } } : {}),
     ...(c?.complete?.through ? { completeThrough: c.complete.through } : {}),
+    ...(c?.annexes === "not-modelled" ? { annexesNotModelled: true } : {}),
     steps: c?.steps?.length ?? 0,
     findings: f ? f.proven + f.probable + f.signal : 0,
   };

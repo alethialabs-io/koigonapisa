@@ -695,3 +695,21 @@ def test_a_unit_the_text_calls_repealed_is_cited_on_purpose() -> None:
     cit2 = cit.model_copy(update={"versions": [cit.versions[0].model_copy(update={"text": text2})]})
     r2 = ref("чл. 91", "chl-91").model_copy(update={"start": text2.find("чл. 91")})
     assert not _kept_on_purpose("dangling", r2, **{**kw, "src_unit": cit2})
+
+
+def test_annex_steps_are_scoped_for_acts_whose_annexes_are_not_modelled(tmp_path: Any) -> None:
+    # ППЗДДС (#28): forms, tables and file layouts are not consolidated
+    from murtvi.export.build import is_annex_op, load_recipes
+    from murtvi.parse.amending import AmendOp
+
+    assert is_annex_op(AmendOp("replace-words", "§ 15", "В приложение № 10 към чл. 113, ал. 2 "
+                               "в колона 12 думите „к.12“ се заменят с „к.11“."))  # fmt: skip
+    assert is_annex_op(AmendOp("replace", "§ 1", "", targets=[parse_slug("pril-10/t-5")]))
+    body = "В чл. 28, ал. 1 думите „а“ се заменят с „б“."
+    assert not is_annex_op(
+        AmendOp("replace-words", "§ 3", body, targets=[parse_slug("chl-28/al-1")])
+    )
+    p = tmp_path / "consolidation.yaml"
+    p.write_text("acts:\n  x:\n    annexes: not-modelled\n    base: {}\n    amendments: []\n",
+                 encoding="utf-8")  # fmt: skip
+    assert load_recipes(p)["x"].annexes == "not-modelled"

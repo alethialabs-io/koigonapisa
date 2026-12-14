@@ -604,3 +604,32 @@ def test_abbreviation_deleted_from_a_slashed_list() -> None:
     s = st_.apply(AmendOp("delete-words", "§ 20", "съкращението „ДЕЛК“ се заличава",
                           targets=[P("chl-1")], old="ДЕЛК"), ch())  # fmt: skip
     assert s.ok and st_.nodes["chl-1"].text == "Копие на решение на ТЕЛК/НЕЛК."
+
+
+def test_ppzdds_zoneless_section_and_article_text_to_paragraph() -> None:
+    # ППЗДДС: "§ 11. В § 1 се правят … 1. Досегашният текст става ал. 1." (ДВ бр. 3/2007)
+    # names the ДР § 1 without its zone; "Досегашният текст на чл. 54 става ал. 1." (бр.
+    # 39/2008, § 17) gives the new number without the article
+    lines = [
+        "ПРАВИЛНИК", "за прилагане",
+        "Чл. 54. Регистрирано лице начислява данъка.",
+        "Допълнителни разпоредби",
+        "§ 1. Лицата се идентифицират с номер.",
+    ]  # fmt: skip
+    st_ = ActState.from_parsed(parse_structure(lines)[0], "base")
+    steps = apply_group(
+        st_,
+        [
+            (AmendOp("renumber", "§ 11, т. 1", "Досегашният текст става ал. 1.",
+                     targets=[], to=[(Segment(t="sec", n=1), Segment(t="para", n=1))]), ch(1)),
+            (AmendOp("insert", "§ 11, т. 2", "Създава се ал. 2:",
+                     targets=[(Segment(t="sec", n=1), Segment(t="para", n=2))],
+                     payload=["„(2) Нова алинея.“"]), ch(1)),
+            (AmendOp("renumber", "§ 17, т. 2", "Досегашният текст на чл. 54 става ал. 1.",
+                     targets=[P("chl-54")], to=[(Segment(t="para", n=1),)]), ch(2)),
+        ],
+    )  # fmt: skip
+    assert all(s.ok for s in steps), [s.reason for s in steps]
+    assert st_.live(P("dr/par-1/al-1")) is not None and st_.live(P("dr/par-1/al-2")) is not None
+    assert st_.live(P("chl-54")) is not None
+    assert st_.get(P("chl-54/al-1")).text == "Регистрирано лице начислява данъка."  # type: ignore[union-attr]

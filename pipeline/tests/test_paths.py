@@ -303,3 +303,12 @@ def test_a_superscript_on_bare_digits_is_not_part_of_the_number() -> None:
     # the stacked-suffix convention is unchanged
     s = parse_citation("чл. 143я8, ал. 1")
     assert s is not None and format_path(s.targets[0].start) == "чл. 143я8, ал. 1"
+
+
+def test_heading_suffix_then_title_in_capitals() -> None:
+    # ДВ бр. 70/2016 (ППЗДДС): "Глава седемнадесета „а“ПРЕДОСТАВЯНЕ …", no space
+    from murtvi.legal.paths import parse_heading
+
+    got = parse_heading("Глава седемнадесета „а“ПРЕДОСТАВЯНЕ, ОСВОБОЖДАВАНЕ")
+    assert got is not None and (got[0].n, got[0].s) == (17, 1)
+    assert got[1] == "ПРЕДОСТАВЯНЕ, ОСВОБОЖДАВАНЕ"

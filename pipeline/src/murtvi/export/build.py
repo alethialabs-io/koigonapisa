@@ -130,6 +130,9 @@ class Recipe:
     seed: dict[str, Any] | None = None
     #: Original promulgation (needed when the act starts from a seed).
     promulgated: dict[str, Any] | None = None
+    #: "not-modelled": the act's annexes (forms, tables, file layouts) are not consolidated;
+    #: their amending steps are logged, their units are marked partial (ППЗДДС, #28)
+    annexes: str | None = None
 
 
 def load_recipes(path: FsPath | None = None) -> dict[str, Recipe]:
@@ -143,6 +146,7 @@ def load_recipes(path: FsPath | None = None) -> dict[str, Recipe]:
             dict(d.get("complete") or {}),
             d.get("seed"),
             d.get("promulgated"),
+            d.get("annexes"),
         )
         for slug, d in (raw.get("acts") or {}).items()
     }
@@ -248,9 +252,15 @@ class Consolidated:
 
     def step_log(self) -> list[dict[str, Any]]:
         out = []
+        not_modelled = self.recipe is not None and self.recipe.annexes == "not-modelled"
         for g, s in self.history.steps:
+            scope = "annex" if is_annex_op(s.op) else "body"
+            reason = s.reason
+            if not s.ok and scope == "annex" and not_modelled:
+                reason = f"annex table/form not modelled: {reason}"
             out.append(
                 {
+                    "scope": scope,
                     "source": g.source.id,
                     "dv": f"бр. {g.source.dv.number}/{g.source.dv.year}",
                     "url": g.source.url,
@@ -259,7 +269,7 @@ class Consolidated:
                     "inForceRule": g.rule,
                     "op": s.op.to_json(),
                     "ok": s.ok,
-                    "reason": s.reason,
+                    "reason": reason,
                     "touched": s.touched,
                     "warnings": s.warnings,
                 }
@@ -1202,6 +1212,20 @@ def _version(rec: VersionRec, short_of: dict[str, str]) -> Version:
     )
 
 
+#: An amending step on an annex: its target is an annex unit, or its words name an annex, a
+#: table, a column, a file or a form section ("В приложение № 10 …", "в колона 12 …")
+_ANNEX_WORDS_RE = re.compile(
+    r"[Пп]риложени[ея]|таблица|таблицата|колона|колони|файл|секция|раздел\s+„[^“]*“\s+на\s+файла"
+)
+
+
+def is_annex_op(op: Any) -> bool:
+    """Whether an amending step edits an annex (forms, tables, file layouts)."""
+    if any(t and t[0].t == "annex" for t in (op.targets or [])):
+        return True
+    return bool(_ANNEX_WORDS_RE.search(op.raw or ""))
+
+
 def build_units(c: Consolidated) -> list[Unit]:
     st = c.history.final
     assert st is not None
@@ -1229,6 +1253,12 @@ def build_units(c: Consolidated) -> list[Unit]:
                 versions=[_version(r, short_of) for r in recs],
             )
         )
+    if c.recipe is not None and c.recipe.annexes == "not-modelled":
+        # an annex whose amendments are not applied is not a consolidated text
+        for u in units:
+            if u.path and u.path[0].t == "annex":
+                for v in u.versions:
+                    v.consolidation = "partial"
     return units
 
 
@@ -2262,6 +2292,7 @@ def export(
                 "asOf": as_of,
                 "complete": c.recipe.complete,
                 **({"seed": c.recipe.seed} if c.recipe.seed else {}),
+                **({"annexes": c.recipe.annexes} if c.recipe.annexes else {}),
                 "baseInForce": c.history.base_in_force,
                 "steps": c.step_log(),
             },

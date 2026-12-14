@@ -24,8 +24,8 @@ Rulings that reject a petition ("Отхвърля искането …") change 
 
 A ruling of the Supreme Administrative Court that annuls provisions of a regulation
 ("Отменя разпоредбата на чл. 87а … от Правилника …") is read the same way. It takes
-effect when the ruling becomes final (АПК чл. 194), before ДВ publishes it; the export dates it on the day of
-publication, the latest such day ДВ gives.
+effect when the ruling becomes final (АПК чл. 194), before ДВ publishes it; the export dates
+it on the day of publication, the latest such day ДВ gives.
 """
 
 from __future__ import annotations
@@ -56,6 +56,8 @@ _VAS_RE = re.compile(r"по\s+административно\s+дело\s+№")
 def is_vas_ruling(lines: list[str]) -> bool:
     """A ВАС ruling, by its title line (a КС ruling is "по конституционно дело")."""
     return any(_VAS_RE.search(x) for x in lines[:3])
+
+
 #: "… от Закона за медиацията и на чл. 78а …": where the previous act's list ends.
 _OTHER_ACT_RE = re.compile(r"\s+(?:от|на)\s+(?:Закона|Кодекса|[А-Я][а-я]+ия\s)[^,;]*?\s+и\s+на\s+")
 _PART_RE = re.compile(r"в\s+частта|думите|думата|изречение|текста\s+„", re.I)

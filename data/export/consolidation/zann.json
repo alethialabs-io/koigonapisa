@@ -3,7 +3,7 @@
   "asOf": "2026-12-14",
   "complete": {
     "through": "2026-12-11",
-    "evidence": "History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): the issues up to бр. 64/2025 are exactly the seed's own history (which adds бр. 89/1998, a postponement), then бр. 115/2025 (ЗИД на НК) and бр. 17/2026 itself; both found with `murtvi discover`. After бр. 17/2026, every law of the 51st and 52nd Народно събрание (parliament.bg, A_ns_id 61 and 62) published in ДВ up to бр. 109/2026, ratifications excepted (52 laws), was read on parliament.bg: none amends ЗАНН (4 only refer to it). Laws missing from parliament.bg's lists would be missed. КС: the only ruling on ЗАНН in the court's index (fetched 2026-12-10) after the seed, Решение № 12/2025 on чл. 79б, ал. 2, rejects the request."
+    "evidence": "History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): the issues up to бр. 64/2025 are exactly the seed's own history (which adds бр. 89/1998, a postponement), then бр. 115/2025 (ЗИД на НК) and бр. 17/2026 itself; both found with `murtvi discover`. Checked against ДВ itself (#121): every one of the 162 issues from бр. 65/2025 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each issue's contents, and every law of the Народно събрание in them (164 laws, 47 of them ratifications) and every Constitutional Court act (37) was searched for the act's name. 11 laws name ЗАНН: бр. 115/2025 (§ 7) and 17/2026 (§ 27) amend it, the rest only refer to it. КС: 4 acts name ЗАНН; none voids a provision (Решение № 12/2025, бр. 104/2025, rejects on чл. 79б, ал. 2)."
   },
   "seed": {
     "url": "https://www.rta.government.bg/upload/15543/zann.pdf",

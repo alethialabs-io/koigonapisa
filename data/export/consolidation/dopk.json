@@ -2,8 +2,8 @@
   "act": "dopk",
   "asOf": "2026-12-14",
   "complete": {
-    "through": "2026-09-15",
-    "evidence": "History note of ДВ бр. 85/2026 (idMat=245886), the issues after the seed's бр. 105/2020: бр. 25, 56, 100, 102/2022; 8, 66, 80, 84, 102, 106/2023; 36, 70, 82/2024; 26, 49, 54, 63, 65/2025; 16, 17, 30, 51, 67, 69/2026; and бр. 85/2026 itself. Each issue's material was found with `murtvi discover` (parliament.bg → ДВ TOC → material, issue number checked on the material page). One material per issue: a second law in the same issue that also amends ДОПК would be missed. Not applied: бр. 28/2020 (ЗМДВИП, § 29 suspends ДОПК deadlines during the emergency; no textual amendment, and the seed does not list it). Later amendments made through the ПЗР of other acts after бр. 85/2026 are not detected."
+    "through": "2026-12-11",
+    "evidence": "History note of ДВ бр. 110/2026 (§ 55 of idMat=248012), the issues after the seed's бр. 105/2020: бр. 25, 56, 100, 102/2022; 8, 66, 80, 84, 102, 106/2023; 36, 70, 82/2024; 26, 49, 54, 63, 65/2025; 16, 17, 30, 51, 67, 69, 85/2026; and бр. 110/2026 itself. Checked against ДВ itself (#121): every one of the 665 issues from бр. 106/2020 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each issue's contents (materiali.faces shows 30 materials a page; 20 issues have more), and every law of the Народно събрание in them (603 laws, 155 of them ratifications) and every Constitutional Court act (156) was searched for the act's name. 69 laws name ДОПК: the 27 materials above amend its text; 6 amend only the transitional provisions of earlier amending laws, not a provision of ДОПК (бр. 23/2021 § 32, 17/2022 § 8, 100/2022 on § 59–60 of the ЗИД of бр. 105/2020; бр. 18/2022 § 13, 52/2022 § 29, 110/2026 ЗИД на ЗДДС § 104 on § 9 of the ЗИД of бр. 98/2013, a ЗДДС term; бр. 16/2024 § 9 on § 8 of the ЗИ of бр. 106/2023, a ЗОЗЗ procedure); the rest only refer to it. КС: of the 6 rulings that name ДОПК, none voids a provision (Решение № 13/2025, бр. 106/2025, rejects on чл. 129, ал. 6; Решение № 3/2025, бр. 37/2025, voids words of the ЗОЗЗ that § 7 of the ЗИ of бр. 106/2023 wrote). Not applied: бр. 28/2020 (ЗМДВИП, § 29 suspends ДОПК deadlines during the emergency; no textual amendment, and the seed does not list it)."
   },
   "seed": {
     "url": "https://web.archive.org/web/20220620234202id_/https://nra.bg/wps/wcm/connect/nra.bg25863/15dccc3f-e06f-45a8-89af-1f6154566d47/%D0%94%D0%9E%D0%9F%D0%9A_2021.doc?MOD=AJPERES&CACHEID=ROOTWORKSPACE.Z18_PPGAHG8009LJC0QTR5C2HH30I6-15dccc3f-e06f-45a8-89af-1f6154566d47-nSQn0gI",
@@ -9907,6 +9907,92 @@
       "reason": null,
       "touched": [
         "chl-278z"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zkpo-2026-110",
+      "dv": "бр. 110/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248012",
+      "instruction": "§ 55",
+      "inForce": "2027-01-01",
+      "inForceRule": "от 2027-01-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 55, т. 1, б. „а“",
+        "act": "Данъчно-осигурителния процесуален кодекс",
+        "targets": [
+          {
+            "slug": "chl-143z/al-20/t-1",
+            "label": "чл. 143з, ал. 20, т. 1"
+          }
+        ],
+        "old": "предприятие",
+        "new": "образувание",
+        "note": "lead text",
+        "raw": "В текста преди т. 1 думата „предприятие“ се заменя с „образувание“;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-143z/al-20"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zkpo-2026-110",
+      "dv": "бр. 110/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248012",
+      "instruction": "§ 55",
+      "inForce": "2027-01-01",
+      "inForceRule": "от 2027-01-01",
+      "op": {
+        "kind": "insert-words",
+        "unit": "§ 55, т. 1, б. „б“",
+        "act": "Данъчно-осигурителния процесуален кодекс",
+        "targets": [
+          {
+            "slug": "chl-143z/al-20/t-2/b-b",
+            "label": "чл. 143з, ал. 20, т. 2, б. „б“"
+          }
+        ],
+        "new": "или на голяма национална група предприятия",
+        "anchor": "на МГП",
+        "note": "след",
+        "raw": "В т. 2, буква „б“ след думите „на МГП“ се добавя „или на голяма национална група предприятия“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-143z/al-20/t-2/b-b"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "zid-zkpo-2026-110",
+      "dv": "бр. 110/2026",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248012",
+      "instruction": "§ 55",
+      "inForce": "2027-01-01",
+      "inForceRule": "от 2027-01-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 55, т. 2",
+        "act": "Данъчно-осигурителния процесуален кодекс",
+        "targets": [
+          {
+            "slug": "chl-143z/al-27",
+            "label": "чл. 143з, ал. 27"
+          }
+        ],
+        "old": "предприятие",
+        "new": "образувание",
+        "raw": "В ал. 27 думата „предприятие“ се заменя с „образувание“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-143z/al-27"
       ],
       "warnings": []
     }

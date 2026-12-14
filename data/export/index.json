@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T05:23:52Z",
+  "generatedAt": "2026-12-14T07:09:30Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -43,9 +43,9 @@
       },
       "lastAmended": {
         "year": 2026,
-        "number": 85,
-        "date": "2026-09-15",
-        "idObj": 12643
+        "number": 110,
+        "date": "2026-12-08",
+        "idObj": 12761
       },
       "status": "in-force",
       "consolidation": "partial",

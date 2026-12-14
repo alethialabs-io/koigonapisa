@@ -2,8 +2,8 @@
   "act": "zna",
   "asOf": "2026-12-14",
   "complete": {
-    "through": "2026-12-13",
-    "evidence": "The seed's history line: бр. 27/1973, 65/1995, 55/2003, 46/2007, 34/2016, 30/2026. Checked against ДВ: the 20 ops of бр. 34/2016 (idMat=103215, ЗИД на ЗНА) and § 6 of бр. 30/2026 (idMat=242221, found by reading every law of the issue: parliament.bg does not list it as amending ЗНА) appear in the seed. After бр. 30/2026, every law of the 51st and 52nd Народно събрание published in ДВ up to бр. 109/2026 was read on parliament.bg: none amends ЗНА (3 only refer to it). КС: no ruling on ЗНА in the court's index (fetched 2026-12-13)."
+    "through": "2026-12-11",
+    "evidence": "The seed's history line: бр. 27/1973, 65/1995, 55/2003, 46/2007, 34/2016, 30/2026. Checked against ДВ: the 20 ops of бр. 34/2016 (idMat=103215, ЗИД на ЗНА) and § 6 of бр. 30/2026 (idMat=242221, found by reading every law of the issue: parliament.bg does not list it as amending ЗНА) appear in the seed. After бр. 30/2026 (#121): every one of the 81 issues from бр. 31/2026 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each issue's contents, and every law of the Народно събрание in them (72 laws, 20 of them ratifications) and every Constitutional Court act (21) was searched for the act's name: 3 laws name ЗНА and none amends it. КС: 8 acts name ЗНА only in their reasons; none voids a provision, and the court's index (fetched 2026-12-13) has no ruling on ЗНА."
   },
   "seed": {
     "url": "https://mjs.bg/home/normdoc/2127837184",

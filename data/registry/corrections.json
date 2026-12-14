@@ -51,7 +51,7 @@
       "date": "2026-12-14",
       "area": "findings",
       "act": null,
-      "wrong": "A citation of a point written before its article gained алинеи was shown as dangling or absent: КСО чл. 287, ал. 2 and чл. 54б, ал. 3 („чл. 325, т. 1/2“ КТ, whose text ДВ бр. 7/2012 made ал. 1), ТЗ чл. 674, ал. 2 („чл. 677, т. 8“) and ППЗДДС ПЗР § 3, ал. 3 („§ 1, т. 1“ ДР, made ал. 1 by ДВ бр. 3/2007). It is now read through ал. 1, or through the one алинея that has the point.",
+      "wrong": "A citation of a point written before its article gained алинеи was shown as dangling or absent: КСО чл. 287, ал. 2 and чл. 54б, ал. 3 („чл. 325, т. 1/2“ КТ, whose text ДВ бр. 7/2012 made ал. 1), ТЗ чл. 674, ал. 2 („чл. 677, т. 8“) and ППЗДДС ПЗР § 3, ал. 3 („§ 1, т. 1“ ДР, made ал. 1 by ДВ бр. 3/2007); also ЗДвП чл. 183, ал. 1, т. 5 („чл. 80, т. 1“, made ал. 1 by ДВ бр. 64/2025). It is now read through ал. 1, or through the one алинея that has the point.",
       "fix": "03af23d",
       "test": "pipeline/tests/test_review_r1.py :: test_a_point_cited_before_its_article_gained_paragraphs"
     },
@@ -69,7 +69,7 @@
       "date": "2026-12-14",
       "area": "findings",
       "act": null,
-      "wrong": "Units left out when their parent was rewritten („… се изменя така:“) were shown as repealed. They are absent, and the finding names the rewrite. Cases: ЗДДС ПЗР § 15б (ДВ бр. 107/2014), СК чл. 106, ал. 3 (ДВ бр. 106/2023), ЗОП ПЗР § 29, т. 5, б. „б“ (ДВ бр. 86/2018), ППЗДДС чл. 73, ал. 8 and чл. 74, ал. 2, т. 1 (ЗДДС чл. 96, ДВ бр. 115/2025).",
+      "wrong": "Units left out when their parent was rewritten („… се изменя така:“) were shown as repealed. They are absent, and the finding names the rewrite. Cases: ЗДДС ПЗР § 15б (ДВ бр. 107/2014), СК чл. 106, ал. 3 (ДВ бр. 106/2023), ЗОП ПЗР § 29, т. 5, б. „б“ (ДВ бр. 86/2018), ППЗДДС чл. 73, ал. 8 and 9, чл. 74, ал. 2, т. 1 and чл. 77а, ал. 1 (ЗДДС чл. 96, ДВ бр. 115/2025); also СК чл. 106, ал. 1, т. 1 (СК чл. 82, ДВ бр. 106/2023) and ЗСВ ПЗР § 30, ал. 5, т. 1 (ЗСВ чл. 385, ДВ бр. 33/2009).",
       "fix": "03af23d",
       "test": "pipeline/tests/test_timeline_export.py :: test_points_a_replacement_leaves_out_are_absent_not_repealed"
     },

@@ -138,7 +138,7 @@ RE_CONJ_COMMA = _rx(
 #: conjunction that follows X, not every "или" of the unit.
 RE_CONJ_DELETE = _rx(
     r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза)\s+(?P<old>" + _Q
-    + r")\s+се\s+заличава"
+    + r")\s+се\s+заличава(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
 )  # fmt: skip
 #: "съюзът „и“ след думите „X“ се заменя със запетая" (ДВ бр. 1/2011, § 51): the same.
 RE_CONJ_COMMA_AFTER = _rx(
@@ -875,8 +875,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         if not free(m):
             continue
         consumed.append(m.span())
-        kw_del: dict[str, Any] = {"old": _unquote(m.group("old")),
-                                  "near": _unquote(m.group("anchor"))}  # fmt: skip
+        a = _unquote(m.group("anchor"))
+        if m.group("comma"):
+            # "… съюзът „и“ се заличава и се поставя запетая" (ДВ бр. 64/2025, § 67, ЗДвП)
+            found.append((m.start(), m.end(), "replace-words",
+                          {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
+            continue
+        kw_del: dict[str, Any] = {"old": _unquote(m.group("old")), "near": a}
         found.append((m.start(), m.end(), "delete-words", kw_del))
     for m in RE_CONJ_COMMA_AFTER.finditer(rest):
         if not free(m):

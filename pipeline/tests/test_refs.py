@@ -418,3 +418,16 @@ def test_a_point_of_the_citing_definitions_list(registry):
                       exists=lambda p: path_slug(p) in have)  # fmt: skip
     assert "dr/par-1/t-134a" in [path_slug(r.path) for r in rs]
     assert "chl-260h1/t-134a" not in [path_slug(r.path) for r in rs]
+
+
+def test_points_of_an_annex_are_not_units_of_the_act(registry):
+    """ЗДДФЛ, § 1, т. 14 ДР: "посочена в т. 1, буква „а“ и т. 3, буква „а“ от раздел I на
+    приложение № 1 от Кодекса за застраховането"; чл. 40, ал. 4: "дейностите, посочени в
+    раздел I, т. 1 и 2 на приложението". Neither cites the act's own points."""
+    for text in (
+        "застраховка, посочена в т. 1, буква „а“ и т. 3, буква „а“ от раздел I на приложение"
+        " № 1 от Кодекса за застраховането;",
+        "с изключение на дейностите, посочени в раздел I, т. 1 и 2 на приложението, данъкът",
+    ):
+        rs = refs(text, registry, src=parse_slug("chl-40/al-4"), act="zdfl")
+        assert rs and all(r.act == UNRESOLVED for r in rs), [(r.act, r.quote) for r in rs]

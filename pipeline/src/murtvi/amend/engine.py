@@ -1424,8 +1424,15 @@ class ActState:
             r"(„(?:[^„“]|„[^„“]*“)*“)",
             op.raw,
         ) or re.search(r"изречени[ея]\s+[\w\s,]+?:\s*(„(?:[^„“]|„[^„“]*“)*“)", op.raw)
+        m2 = re.search(r"изречени[ея]\s+[\w\s,]+?:\s*„(.*)“\W*$", op.raw) if m is None else None
         if m is not None:
             new = m.group(1)[1:-1].strip()
+        elif m2 is not None and m2.group(1).count("„") == m2.group(1).count("“") + 1:
+            # "… на Национална агенция „Пътна инфраструктура.“" (ДВ бр. 69/2008, § 35, ЗДвП
+            # чл. 167, ал. 3): the inner quote closes after the final mark; it closes before
+            new = re.sub(r"([.;])$", r"“\1", m2.group(1).strip())
+            if new.count("„") != new.count("“"):
+                new += "“"
         elif len(op.payload) == 1 and re.match(r"„.*“\W*$", op.payload[0].strip()):
             line = op.payload[0].strip()
             new = line[1 : line.rindex("“")].strip()
@@ -1435,10 +1442,12 @@ class ActState:
         starts = [0, *(x.end() for x in _SPLIT_RE.finditer(n.text))]
         if op.sentence == "последно" or k == len(starts) + 1:
             n.text = _tidy(n.text + " " + new)
-        elif k == len(starts) + 2:
+        elif k == len(starts) + 2 and not n.text.rstrip().endswith(":"):
             # "В ал. 9 се създава изречение четвърто" (ДВ бр. 63/2025, § 2, ЗП чл. 10), in
             # force before the law that creates изречение трето (бр. 64/2025, § 110, in force
-            # later): the sentence goes last; the later one is put before it in its turn
+            # later): the sentence goes last; the later one is put before it in its turn.
+            # Not after a lead-in ("… на две от следните условия:", ЗКПО ДР § 1, т. 64):
+            # there the sentence follows the points, which the text cannot place
             step.warnings.append(f"{n.slug} has {len(starts)} sentences; sentence {k} added last")
             n.text = _tidy(n.text + " " + new)
         elif 1 <= k <= len(starts):

@@ -21,6 +21,11 @@ note ``ks-voided-words``) and the rest of the provision stays in force; anything
 reported as ``unparsed`` and never applied silently. The qualifier may come before the
 act's name or after it ("чл. 240а, ал. 7 от Наказателния кодекс (обн. …) в частта …").
 Rulings that reject a petition ("Отхвърля искането …") change nothing.
+
+A ruling of the Supreme Administrative Court that annuls provisions of a regulation
+("Отменя разпоредбата на чл. 87а … от Правилника …") is read the same way. It takes
+effect when the ruling becomes final (АПК чл. 194), before ДВ publishes it; the export dates it on the day of
+publication, the latest such day ДВ gives.
 """
 
 from __future__ import annotations
@@ -38,9 +43,19 @@ _OPERATIVE_RE = re.compile(
     re.S,
 )
 _VOIDS_RE = re.compile(
-    r"Обявява\s+за\s+противоконституцион\w*\s+(?P<what>.*?)(?=Обявява|Отхвърля|Прекратява|$)",
+    r"(?:Обявява\s+за\s+противоконституцион\w*|Отменя(?=\s+(?:разпоредб|чл\.|§)))\s+"
+    r"(?P<what>.*?)(?=Обявява|Отхвърля|Отменя|Прекратява|Оставя|Решението\s+(?:може|подлежи)|$)",
     re.S,
 )
+#: A ruling of the Supreme Administrative Court on a regulation ("Решение № 10037 от 1
+#: юли 2019 г. по административно дело № 10108 от 2017 г.", ДВ бр. 57/2020): "Отменя
+#: разпоредбата на чл. 87а … от Правилника …" annuls the provision (АПК чл. 193, ал. 1).
+_VAS_RE = re.compile(r"по\s+административно\s+дело\s+№")
+
+
+def is_vas_ruling(lines: list[str]) -> bool:
+    """A ВАС ruling, by its title line (a КС ruling is "по конституционно дело")."""
+    return any(_VAS_RE.search(x) for x in lines[:3])
 #: "… от Закона за медиацията и на чл. 78а …": where the previous act's list ends.
 _OTHER_ACT_RE = re.compile(r"\s+(?:от|на)\s+(?:Закона|Кодекса|[А-Я][а-я]+ия\s)[^,;]*?\s+и\s+на\s+")
 _PART_RE = re.compile(r"в\s+частта|думите|думата|изречение|текста\s+„", re.I)

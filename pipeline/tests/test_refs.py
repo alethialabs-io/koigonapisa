@@ -31,6 +31,7 @@ def test_registry_covers_the_slice(registry):
         "kt",
         "nk",
         "npk",
+        "ppzdds",
         "ppzop",
         "sk",
         "zann",

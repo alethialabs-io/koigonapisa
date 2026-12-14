@@ -83,7 +83,7 @@ from murtvi.parse.amending import (
     extract_in_force,
 )
 from murtvi.parse.dvpdf import denominate_leva
-from murtvi.parse.ks import ks_ops
+from murtvi.parse.ks import is_vas_ruling, ks_ops
 from murtvi.parse.normalize import normalize_inline
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
@@ -865,7 +865,9 @@ def postponements(
 #: Постановление № 30 … (ДВ, бр. 17 от 2019 г.): В § 4 от преходните и заключителните
 #: разпоредби думите „т. 27, буква „в“ да се четат „т. 27, буква „г“." (ДВ бр. 20/2019)
 _CORRECTION_RE = re.compile(
-    r"\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)\s*:\s*"
+    r"\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)"
+    # "… (ДВ, бр. 15 от 2012 г.) се прави следната поправка: В § 20 думите …" (ДВ бр. 16/2012)
+    r"(?:\s+се\s+прав(?:и|ят)\s+следн\w+\s+поправк\w+)?\s*:\s*"
     r"В\s+§\s*(?P<sec>\d+[а-я]?)\b[^„]*?думите\s+„(?P<old>.+?)\s+да\s+се\s+четат\s+„(?P<new>.+?)\.?\s*$"
 )
 
@@ -968,6 +970,12 @@ def consolidate_sources(
             kops = [_ks_amending(o, am_lines, seen) for o in ks_ops(am_lines, names)]
             located = [Located(o, ins, ins) for o in kops]
             kgroups = build_groups(src, located, [], order0=i * 100_000)
+            if is_vas_ruling(am_lines):
+                # АПК чл. 194: annulled from the day the ruling became final, which ДВ does
+                # not print; it publishes final rulings only, so its date is the bound used
+                for g in kgroups:
+                    g.in_force = src.promulgated
+                    g.rule = "АПК чл. 194: от влизането в сила на решението (ДВ, обнародване)"
             for g in kgroups:
                 # a voided point not yet in force is voided on the day it would enter into
                 # force (бр. 64/2025, § 45, т. 3: чл. 147, ал. 9а from 7.05.2026)

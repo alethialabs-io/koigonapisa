@@ -249,7 +249,11 @@ acts:
     short: ППЗДДС
     forms: [Правилника за прилагане на Закона за данък върху добавената стойност]
     basis: zdds
-    promulgated: {year: 2006, number: 76, verified: false}
+    promulgated:
+      year: 2006
+      number: 76
+      verified: true
+      evidence: "ДВ бр. 76/2006 (15.09.2006), idMat=2549 — the promulgated text; history note in ДВ бр. 54/2024, idMat=219200"
 
   - slug: ppzop
     kind: pravilnik

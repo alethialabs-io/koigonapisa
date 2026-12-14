@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 1446,
+      "references": 1449,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -31,7 +31,7 @@
       "ok": 1392,
       "inactive": 0,
       "defect": 8,
-      "outOfScope": 46,
+      "outOfScope": 49,
       "unchecked": 0,
       "modules": [
         "Corpus.NkRefs0",
@@ -41,10 +41,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1446,
+      "extracted": 1449,
       "inScope": 1400,
       "outside": 10,
-      "wholeAct": 36,
+      "wholeAct": 39,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -120144,6 +120144,44 @@
       }
     },
     {
+      "id": "nk-chl-59-al-2--r2",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 59,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 59, ал. 2 от НК",
+        "slug": "chl-59/al-2"
+      },
+      "tgt": {
+        "act": "zmvr",
+        "path": [],
+        "label": "ЗМВР",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за Министерството на вътрешните работи",
+      "start": 150,
+      "end": 195,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "nk-chl-59-al-3--r1",
       "src": {
         "act": "nk",
@@ -162497,6 +162535,44 @@
         "slug": "chl-274a/al-1"
       },
       "tgt": {
+        "act": "zmvr",
+        "path": [],
+        "label": "ЗМВР",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за Министерството на вътрешните работи",
+      "start": 80,
+      "end": 125,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "nk-chl-274a-al-1--r2",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 274,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 274а, ал. 1 от НК",
+        "slug": "chl-274a/al-1"
+      },
+      "tgt": {
         "act": "zsv",
         "path": [],
         "label": "ЗСВ",
@@ -162569,6 +162645,44 @@
     },
     {
       "id": "nk-chl-274a-al-3--r1",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 274,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 274а, ал. 3 от НК",
+        "slug": "chl-274a/al-3"
+      },
+      "tgt": {
+        "act": "zmvr",
+        "path": [],
+        "label": "ЗМВР",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за Министерството на вътрешните работи",
+      "start": 150,
+      "end": 195,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "nk-chl-274a-al-3--r2",
       "src": {
         "act": "nk",
         "path": [
@@ -193226,7 +193340,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193322,7 +193436,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193412,7 +193526,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193502,7 +193616,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193598,7 +193712,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193694,7 +193808,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193784,7 +193898,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193886,7 +194000,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T21:32:23+00:00",
+        "checked": "2026-12-14T22:44:19+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -164,10 +164,15 @@ acts:
     title: Закон за данъците върху доходите на физическите лица
     short: ЗДДФЛ
     aliases: [ЗДФЛ]
-    forms: [Закона за данъците върху доходите на физическите лица]
+    # "Закона за данъците върху доходите на физически лица": so printed in ДВ бр. 74/2016 (ЗИД на ЗЮЛНЦ, § 35)
+    forms: [Закона за данъците върху доходите на физическите лица, Закона за данъците върху доходите на физически лица]
     predecessors:
       - {title: Закон за облагане доходите на физическите лица, short: ЗОДФЛ, note: "отм. с ЗДДФЛ"}
-    promulgated: {year: 2006, number: 95, verified: false}
+    promulgated:
+      year: 2006
+      number: 95
+      verified: true
+      evidence: "ДВ бр. 95/2006 (24.11.2006), idMat=2858 — the promulgated text; history note in ДВ бр. 110/2026, idMat=247995"
 
   - slug: zop
     kind: zakon

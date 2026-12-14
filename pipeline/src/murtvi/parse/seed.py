@@ -511,7 +511,11 @@ _BBOX_WORD_RE = re.compile(r"<word [^>]*>([^<]*)</word>")
 _BBOX_BOX_RE = re.compile(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"')
 #: Page furniture of an APIS print ("Информационна система АПИС", its URL, "стр. 3 от 247").
 _APIS_FURNITURE_RE = re.compile(
-    r"^(?:Информационна система АПИС|https?://web\.apis\.bg/?|стр\.\s*\d+\s+от\s+\d+)$"
+    r"^(?:Информационна система АПИС|https?://web\.apis\.bg/?|стр\.\s*\d+\s+от\s+\d+|"
+    # a Ciela print (МРРБ's ЗУТ): 'Източник: Правно-информационни системи "Сиела"', the date
+    r"Източник:\s*Правно-информационни системи\s*[\"„]?Сиела[\"“]?|\d{2}\.\d{2}\.\d{4}\s*г\.|"
+    # the rule Ciela draws before the closing formula ("Законът е приет …")
+    r"-{5,})$"
 )
 #: An editor's note of the publisher: "(**) (Бел. ред. - …", "(*) Бел. ред. - …".
 _APIS_EDITOR_ANY_RE = re.compile(r"^\(\*+\)\s*\(?\s*Бел\.\s*ред\.")
@@ -543,6 +547,7 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
 
     Page furniture and the publisher's editor's notes are dropped."""
     rows: list[tuple[float, float, float, str]] = []  # x0, x1, height, text
+    last_y0 = -1.0
     for m in _BBOX_LINE_RE.finditer(xhtml):
         x0, y0, x1, y1 = (float(m.group(k)) for k in range(1, 5))
         text, last_x1 = "", None
@@ -560,18 +565,30 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
             last_x1 = wx1
         if not text or _APIS_FURNITURE_RE.match(text):
             continue
+        if rows and abs(y0 - last_y0) < 1.0 and x0 > rows[-1][1]:
+            # one printed line that pdftotext split at wide justification gaps
+            r0 = rows[-1]
+            rows[-1] = (r0[0], x1, r0[2], r0[3] + " " + text)
+            continue
+        last_y0 = y0
         rows.append((x0, x1, y1 - y0, text))
     if not rows:
         raise ValueError("seed: no lines in the -bbox-layout output")
     body_h = max({round(h) for *_, h, _ in rows}, key=lambda h: sum(round(r[2]) == h for r in rows))
     right = max(x1 for _, x1, h, _ in rows if round(h) == body_h)
+    body = [r for r in rows if round(r[2]) == body_h]
+    left = min(x0 for x0, *_ in body)
+    indent = left + 20  # a line that starts further right is indented (or centred)
+    # Ciela's print indents every provision; APIS's indents articles only
+    starts = [r for r in body if _BBOX_START_RE.match(cyrillic_start(r[3]))]
+    indent_all = sum(r[0] < indent for r in starts) < 0.02 * max(1, len(starts))
     out: list[str] = []
     kinds: list[str] = []  # per out line: "big", "head" (designator only so far), "body"
     prev: tuple[float, float, float, str] | None = None
     in_editor = False
     for row in rows:
         x0, x1, h, text = row
-        big = h > body_h * 1.3
+        big = h > body_h * 1.04
         text = _APIS_STAR_RE.sub("", text).strip()
         if not text:
             continue
@@ -579,7 +596,7 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
             in_editor = True
             continue
         if in_editor:
-            if not (big or x0 > 80 or _BBOX_START_RE.match(cyrillic_start(text))):
+            if not (big or x0 > indent or _BBOX_START_RE.match(cyrillic_start(text))):
                 continue
             in_editor = False
             prev = None
@@ -590,8 +607,8 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
             else:
                 out.append(text)
                 kinds.append("big")
-        elif prev is None or x0 > 80:
-            if re.match(r"^\d+[а-я]?\.\s", text) and _in_zone(out):
+        elif prev is None or x0 > indent:
+            if not indent_all and re.match(r"^\d+[а-я]?\.\s", text) and _in_zone(out):
                 # "10. (Предишен § 5 - …)": a point is never indented; the § sign is missing
                 text = "§ " + text
             if out and open_paren:
@@ -605,6 +622,8 @@ def apis_pdf_bbox_text(xhtml: str) -> str:
             start = bool(_BBOX_START_RE.match(cyrillic_start(text)))
             if kinds[-1] == "big" or open_paren:
                 joins = open_paren or text.startswith("(")
+            elif indent_all:
+                joins = True
             elif re.match(r"^към\s", text) and parse_zone(ptext) is not None:
                 joins = True  # "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ" / "към Закона за …"
             elif start:

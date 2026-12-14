@@ -7,6 +7,8 @@ The lines below are the boxes of real lines of the МИИ print of the Търг�
 
 from __future__ import annotations
 
+import re
+
 from murtvi.parse.seed import apis_pdf_bbox_text, read_seed
 from murtvi.parse.structure import parse_structure
 
@@ -206,3 +208,53 @@ def test_subsection_heading_on_two_lines() -> None:
     assert " ".join(al3.text_lines) == "Изпълнителният директор публикува списък."
     art = next(u for u in act.units if u.slug == "chl-142d")
     assert art.heading == "Общи правила за комплексна проверка"
+
+
+def _at(y: float, line: str) -> str:
+    """The same line on baseline y (its words too)."""
+    return re.sub(
+        r'y(Min|Max)="([\d.]+)"',
+        lambda m: f'y{m.group(1)}="{float(m.group(2)) - 100 + y:.3f}"',
+        line,
+    )
+
+
+def test_bbox_ciela_layout() -> None:
+    # МРРБ's ЗУТ (a Ciela print): every provision is indented, a point too
+    src = 'Източник: Правно-информационни системи "Сиела"'
+    rows = [
+        (132.1, 462.9, 13.4, "ЗАКОН ЗА УСТРОЙСТВО НА ТЕРИТОРИЯТА"),
+        (
+            36.0,
+            559.0,
+            10.9,
+            "Обн. ДВ. бр.1 от 2 януари 2001г., изм. ДВ. бр.41 от 24 април 2001г., изм.",
+        ),
+        (36.0, 124.1, 10.7, "ДВ. бр.99 от 30 октомври 2026г."),
+        (36.0, 260.8, 9.1, src),
+        (504.9, 559.0, 9.1, "07.12.2026 г."),
+        (262.3, 332.7, 11.6, "Част първа."),
+        (136.9, 458.1, 11.6, "ОСНОВИ НА УСТРОЙСТВОТО НА ТЕРИТОРИЯТА"),
+        (93.8, 558.8, 10.9, "Чл. 1. (1) Територията на Република България е национално"),
+        (36.0, 559.0, 10.9, "богатство и се урежда със закон, който определя ограниченията по"),
+        (36.0, 185.3, 10.9, "т. 2 и 3:"),
+        (93.8, 300.0, 10.9, "1. първо;"),
+        (93.8, 300.0, 10.9, "2. второ."),
+        (93.8, 110.0, 10.9, "(2)"),
+        (121.6, 559.0, 10.9, "Разделен ред"),  # the same printed line, split by pdftotext
+        (93.8, 300.0, 10.9, "§ 31. Законът влиза в сила от 31 март 2001 г."),
+        (36.0, 200.0, 10.9, "-------------------------"),
+        (93.8, 300.0, 10.9, "Законът е приет от ХХХVIII Народно събрание."),
+    ]
+    out, y = [], 100.0
+    for x0, x1, h, text in rows:
+        if text != "Разделен ред":
+            y += 20
+        out.append(_at(y, _line(x0, x1, h, text)))
+    lines = apis_pdf_bbox_text("<doc>" + _page(*out) + "</doc>").splitlines()
+    assert not any("Сиела" in x or x == "07.12.2026 г." or x.startswith("---") for x in lines)
+    assert "Част първа. ОСНОВИ НА УСТРОЙСТВОТО НА ТЕРИТОРИЯТА" in lines
+    art = next(x for x in lines if x.startswith("Чл. 1."))
+    assert art.endswith("ограниченията по т. 2 и 3:")  # "т. 2 и 3:" is no point
+    assert "1. първо;" in lines and "2. второ." in lines
+    assert "(2) Разделен ред" in lines

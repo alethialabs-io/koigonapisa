@@ -1229,7 +1229,7 @@ acts:
       # already; no earlier text of those two алинеи is published, so the seed is taken as in
       # force from the day бр. 69 was published, and those two алинеи show their 2027 text
       # from then on. Every other "в сила от" in the seed is earlier (бр. 55/2026, no
-      # in-force clause: 19.06.2026).
+      # in-force clause: 20.06.2026).
       inForce: "2026-07-31"
     base: {}
     amendments: []
@@ -1266,6 +1266,77 @@ acts:
         Решение № 12/2026 (бр. 70/2026) names ТЗ only in its reasons; it voids words of the
         Закон за административното регулиране на икономическите дейности, свързани с нефт
         и продукти от нефтен произход.
+
+  zut:
+    # Seed (issue #24, under the rules of #122). Rule 1 first: the act (ДВ бр. 1/2001) is on
+    # dv.parliament.bg only as the PDF of the issue (idFileAtt=135827, sha256 93a08683…65c3,
+    # PageMaker 6.52). Unlike ДВ бр. 20/1999 (ЗДвП), its body text has no usable text layer:
+    # the TimesBG fonts carry a custom encoding without a Unicode map, so pdftotext gives
+    # control characters (no Cyrillic letter on any body page; only the contents, set in
+    # another font, decodes). ДВ cannot give the base, so ЗУТ starts from the consolidated
+    # text of the responsible ministry, the Министерство на регионалното развитие и
+    # благоустройството, on its own site. The PDF and the text are pinned by sha256.
+    seed:
+      url: "https://www.mrrb.bg/static/media/ups/articles/attachments/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%20%D0%97%D0%90%20%D0%A3%D0%A1%D0%A2%D0%A0%D0%9E%D0%99%D0%A1%D0%A2%D0%92%D0%9E%20%D0%9D%D0%90%20%D0%A2%D0%95%D0%A0%D0%98%D0%A2%D0%9E%D0%A0%D0%98%D0%AF%D0%A2%D0%90404d99449f7014bb86bacc9ae1b83abc.pdf"
+      original: "https://www.mrrb.bg/bg/zakon-za-ustrojstvo-na-teritoriyata-84665/"
+      publisher: "Министерство на регионалното развитие и благоустройството"
+      origin: >-
+        Consolidated text published by the МРРБ on its own site ("Нормативни актове →
+        Закони", page pinned). Rendered by Ciela: every page carries "Източник:
+        Правно-информационни системи "Сиела"" and the print date 07.12.2026; the history
+        line and the notes are in the lex.bg layout ("Обн. ДВ. бр.1 от 2 януари 2001г.").
+        The PDF was made by iText 7.1.6 (CreationDate 2026-12-07). Read from the line boxes
+        by murtvi.parse.seed.apis_pdf_bbox_text: Ciela indents every provision, so each
+        indented line starts one, headings are set in a larger type, and the furniture is
+        dropped. Structure check: 285 articles; the алинеи, points and letters of every
+        article are numbered without a gap or a repeat (б. „й“ is not used); ДР § 5 has no
+        т. 85, as in ДВ (бр. 20/2021, § 3 creates т. 86 after т. 84). In ПР § 17 the note
+        "(В сила от 02.01.2001 г.)" stays before "(1)", so its ал. 1 is read as the §'s own
+        text. The word stream equals plain pdftotext's except for the furniture, 78 line-end
+        hyphens that pdftotext drops ("най-малко") and Ciela's rule before the closing
+        formula.
+      captured: "2026-12-07"
+      fetched: "2026-12-14"
+      sha256: 5acf229807a7dc5d8a2a3f43f340c527efbee36860afabd34da3c3a288c3b200
+      format: "application/pdf"
+      converter: "pdftotext 26.09.0 -bbox-layout, then murtvi.parse.seed.apis_pdf_bbox_text"
+      text: seeds/zut.txt
+      textSha256: 29ee416c5e1e4e4f55d845de936a2ba5bcb8fc3148c6de352d86ed29ee742135
+      through: {year: 2026, number: 99}
+      # бр. 99/2026 (ЗИД на ЗОБВВПИ, § 33: ДР § 5а; no in-force clause) is in force three
+      # days after promulgation (ЗНА чл. 40, ал. 1); every "в сила от" in the seed is earlier
+      inForce: "2026-11-03"
+    base: {}
+    amendments: []
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        History note of ЗУТ in ДВ бр. 99/2026 (idMat=246672, § 33): 110 issues, бр. 1/2001 to
+        бр. 87/2025, with КС Решения № 14/2020 (бр. 92/2020) and № 17/2021 (бр. 94/2021). The
+        seed's history line has the same issues except бр. 80/2006 and 53/2007, and adds бр.
+        107/2020 (ЗИД на ЗМСМА, which amends ЗУТ; the ДВ note omits it) and бр. 99/2026.
+        Checked against ДВ (#122, rule 3): the 108 issues of 2003–2026 (the note's, бр.
+        107/2020 and бр. 99/2026) were found on the ДВ issue list (pinned) and every law and
+        code of the Народно събрание and every КС act in them (405 materials, every page of
+        each issue's contents) was searched for the act's name followed by "(обн." / "(ДВ":
+        108 materials amend ЗУТ (two in бр. 88/2005, 6/2009, 32/2012, 41/2019 and 21/2021).
+        бр. 80/2006 and 53/2007 (ЗИ на Закона за търговския регистър) and бр. 101/2019 (ЗИ на
+        Закона за социалните услуги) only move the in-force dates of laws that amend ЗУТ. The
+        108 materials give ЗУТ 2652 texts: 1720 are in the seed word for word, 850 are in
+        units a later material changed, and 82 differ: 19 sit on a seed line whose note names
+        a later issue; 12 are a last point or letter that ДВ closes with a full stop and the
+        seed with a semicolon, because a later law added the next one (e.g. чл. 147, ал. 1,
+        т. 17 → т. 18 by бр. 35/2025); 46 differ only by the checker's quotes, spaces or the
+        instruction's closing punctuation; 3 are ДВ's own typing (a Latin "e" and "ob", "ù"
+        for "й"); 1 is a text the checker split (ЗР § 24а). 1 differs from ДВ: бр. 35/2025
+        ends the new чл. 137, ал. 1, т. 5, б. „з“ with a full stop although т. 6 follows, the
+        seed with a semicolon. None is a seed error. КС: Решения № 14/2020 (чл. 208, ал. 1 in
+        part, чл. 215, ал. 6) and № 17/2021 (чл. 148, ал. 16, чл. 178, ал. 3, т. 5 in part)
+        are in the seed's notes. After бр. 99/2026 (#121): every one of the 12 issues from
+        бр. 100/2026 to бр. 111/2026 (11.12.2026, the latest) was read, every page of each
+        issue's contents, and every law of the Народно събрание and every КС act in them (35
+        materials) was searched for the act's name: 1 law names ЗУТ (бр. 110/2026, ЗИД на
+        ЗДДС) and does not amend it.
 
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are

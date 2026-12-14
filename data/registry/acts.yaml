@@ -198,7 +198,11 @@ acts:
     forms: [Закона за устройство на територията]
     predecessors:
       - {title: Закон за териториално и селищно устройство, short: ЗТСУ, note: "отм. със ЗУТ"}
-    promulgated: {year: 2001, number: 1, verified: false}
+    promulgated:
+      year: 2001
+      number: 1
+      verified: true
+      evidence: "ДВ бр. 99/2026, idMat=246672 — history note of the ЗИД на ЗОБВВПИ; the issue PDF (idFileAtt=135827) has no usable text layer"
 
   - slug: kso
     kind: kodeks

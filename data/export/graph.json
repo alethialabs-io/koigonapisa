@@ -19549,9 +19549,9 @@
       "inDegree": 0
     },
     {
-      "id": "konstitutsiya/chl-150/al-1/t-3",
+      "id": "konstitutsiya/chl-149/al-1/t-3",
       "act": "konstitutsiya",
-      "label": "чл. 150, ал. 1, т. 3 от КРБ",
+      "label": "чл. 149, ал. 1, т. 3 от КРБ",
       "inDegree": 1
     },
     {
@@ -96380,9 +96380,8 @@
     },
     {
       "source": "konstitutsiya/chl-150/al-1",
-      "target": "konstitutsiya/chl-150/al-1/t-3",
-      "status": "defect",
-      "finding": "konstitutsiya-chl-150-al-1--r1",
+      "target": "konstitutsiya/chl-149/al-1/t-3",
+      "status": "ok",
       "live": {
         "from": "2024-08-10"
       }

@@ -17,11 +17,11 @@
     "status": "in-force",
     "consolidation": "complete",
     "health": {
-      "score": 98.5,
+      "score": 100.0,
       "references": 47,
       "findings": {
         "proven": 0,
-        "probable": 1,
+        "probable": 0,
         "signal": 0
       }
     }
@@ -27898,7 +27898,7 @@
         "path": [
           {
             "t": "art",
-            "n": 150,
+            "n": 149,
             "s": 0,
             "sup": 0
           },
@@ -27915,16 +27915,17 @@
             "sup": 0
           }
         ],
-        "label": "чл. 150, ал. 1, т. 3 от КРБ",
-        "slug": "chl-150/al-1/t-3"
+        "label": "чл. 149, ал. 1, т. 3 от КРБ",
+        "slug": "chl-149/al-1/t-3"
       },
       "kind": "explicit",
-      "quote": "по т. 3 на ал. 1",
+      "quote": "по т. 3 на ал. 1 от предходния член",
       "start": 227,
-      "end": 243,
+      "end": 262,
       "live": {
         "from": "2024-08-10"
-      }
+      },
+      "intended": 605
     },
     {
       "id": "konstitutsiya-chl-158-t-4--r1",
@@ -28399,93 +28400,5 @@
       "intended": 357
     }
   ],
-  "findings": [
-    {
-      "id": "konstitutsiya-chl-150-al-1--r1",
-      "act": "konstitutsiya",
-      "reference": "konstitutsiya-chl-150-al-1--r1",
-      "src": {
-        "act": "konstitutsiya",
-        "path": [
-          {
-            "t": "art",
-            "n": 150,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 150, ал. 1 от КРБ",
-        "slug": "chl-150/al-1"
-      },
-      "tgt": {
-        "act": "konstitutsiya",
-        "path": [
-          {
-            "t": "art",
-            "n": 150,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 150, ал. 1, т. 3 от КРБ",
-        "slug": "chl-150/al-1/t-3"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2024-08-10"
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.parliament.bg/api/v1/nav/bg/const",
-          "sha256": "0547082a0b2159e287e5dd3bdb80346081f5a5badda3b81c1be76e5ea32a1198",
-          "quote": "по т. 3 на ал. 1",
-          "fact": "чл. 150, ал. 1 от КРБ препраща към чл. 150, ал. 1, т. 3 от КРБ"
-        },
-        {
-          "source": "derived",
-          "url": "https://www.parliament.bg/api/v1/nav/bg/const",
-          "sha256": "0547082a0b2159e287e5dd3bdb80346081f5a5badda3b81c1be76e5ea32a1198",
-          "fact": "чл. 150, ал. 1, т. 3 от КРБ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Konstitutsiya",
-        "theorem": "Corpus.Konstitutsiya.f_konstitutsiya_chl_150_al_1__r1",
-        "statement": "check corpus r_konstitutsiya_chl_150_al_1__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_konstitutsiya_chl_150_al_1__r1 = some (ymd 2024 8 10)",
-        "source": "/-- чл. 150, ал. 1 от КРБ → чл. 150, ал. 1, т. 3 от КРБ -/\ndef r_konstitutsiya_chl_150_al_1__r1 : Reference :=\n  ⟨⟨4, [.art 150 0 0, .para 1 0 0]⟩, ⟨4, [.art 150 0 0, .para 1 0 0, .item 3 0 0]⟩, .explicit, ⟨(ymd 2024 8 10), none⟩, none⟩\ntheorem f_konstitutsiya_chl_150_al_1__r1 : check corpus r_konstitutsiya_chl_150_al_1__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (4000076800, g4000076800)) (mem_join in_bk_Konstitutsiya_9 (List.mem_of_getElem? (i := 6) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_konstitutsiya_chl_150_al_1__r1_blame : firstBreak corpus r_konstitutsiya_chl_150_al_1__r1 = some (ymd 2024 8 10) :=\n  (firstBreak_member parts_ok parts_asc (p := (4000076800, g4000076800)) (mem_join in_bk_Konstitutsiya_9 (List.mem_of_getElem? (i := 6) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T04:01:30+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 150, ал. 1 от КРБ препраща към чл. 150, ал. 1, т. 3 от КРБ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 10.08.2024 е взет от официален консолидиран текст (Народно събрание, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 150(1) of КРБ cites Art. 150(1), item 3 of КРБ, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2024-08-10 comes from an official consolidated text (Народно събрание, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    }
-  ]
+  "findings": []
 }

@@ -657,3 +657,41 @@ def test_a_unit_in_force_for_no_day_is_not_a_unit() -> None:
     ]
     got = _versions(snaps, History(sources={"zkpo": src}), src)
     assert list(got) == ["chl-182/al-1/t-1"]
+
+
+def test_a_unit_the_text_calls_repealed_is_cited_on_purpose() -> None:
+    # КСО ПЗР § 6а: "Пенсиите за особени заслуги, отпуснати до 31 декември 2012 г. по
+    # отменения чл. 91 продължават да се изплащат в размерите, определени към тази дата
+    # по досегашния ред."
+    from murtvi.export.build import _kept_on_purpose
+    from murtvi.model import Reference, Unit
+
+    text = (
+        "Пенсиите за особени заслуги, отпуснати до 31 декември 2012 г. по отменения чл. 91 "
+        "продължават да се изплащат в размерите, определени към тази дата по досегашния ред."
+    )
+    cit = Unit.model_validate({
+        "slug": "pzr/par-6a", "path": [s.model_dump() for s in parse_slug("pzr/par-6a")],
+        "label": "§ 6а", "versions": [{"span": {"from": "2025-07-08"}, "status": "live",
+                                       "cause": {"type": "seed"}, "text": text}],
+    })  # fmt: skip
+
+    def ref(quote: str, tgt: str) -> Reference:
+        return Reference.model_validate({
+            "id": "r", "kind": "explicit", "quote": quote, "start": text.find(quote),
+            "live": {"from": "2025-07-08"},
+            "src": {"act": "kso", "path": [s.model_dump() for s in parse_slug("pzr/par-6a")],
+                    "label": "§ 6а", "slug": "pzr/par-6a"},
+            "tgt": {"act": "kso", "path": [s.model_dump() for s in parse_slug(tgt)],
+                    "label": tgt, "slug": tgt},
+        })  # fmt: skip
+
+    kw: dict[str, Any] = {"broken": "2025-07-08", "as_of": "2026-12-14", "tgt_unit": None,
+          "tgt_v": None, "src_unit": cit, "units": [cit]}  # fmt: skip
+    for kind in ("repealed", "dangling", "misdirected", "ks-voided"):
+        assert _kept_on_purpose(kind, ref("чл. 91", "chl-91"), **kw)
+    # a citation the text does not call repealed stays a finding
+    text2 = "по чл. 91 продължават"
+    cit2 = cit.model_copy(update={"versions": [cit.versions[0].model_copy(update={"text": text2})]})
+    r2 = ref("чл. 91", "chl-91").model_copy(update={"start": text2.find("чл. 91")})
+    assert not _kept_on_purpose("dangling", r2, **{**kw, "src_unit": cit2})

@@ -1583,6 +1583,23 @@ def _enacted(c: Consolidated, r: Reference, by_slug: dict[str, Unit]) -> str:
     return c.promulgated.date or r.live.from_
 
 
+#: "по отменения чл. 91", "на отменената ал. 3 на чл. 127", "отменените т. 2 и 3": the
+#: text itself names the unit as repealed
+_REPEALED_ADJ_RE = re.compile(r"\bотменен(?:ия|ият|ата|ото|ите|а|о|и)?\s*$", re.IGNORECASE)
+
+
+def _named_as_repealed(r: Reference, src_unit: Unit) -> bool:
+    """The citing text calls the cited unit repealed ("по отменения чл. 91", КСО ПЗР § 6а):
+    it names a repealed unit on purpose, so no kind of finding applies."""
+    if r.start is None:
+        return False
+    for v in src_unit.versions:
+        text = v.text or ""
+        if r.quote and text[r.start : r.start + len(r.quote)] == r.quote:
+            return bool(_REPEALED_ADJ_RE.search(text[max(0, r.start - 30) : r.start]))
+    return False
+
+
 def _kept_on_purpose(
     kind: str,
     r: Reference,
@@ -1603,6 +1620,8 @@ def _kept_on_purpose(
       an act that also amends the citing article (КС Решение № 11/2024 voids ГПК чл. 78а;
       ДВ бр. 55/2025 creates a new чл. 78а on the same costs in § 3 and amends чл. 329,
       ал. 1 in § 11, so чл. 329, ал. 2 cites the successor)."""
+    if src_unit is not None and _named_as_repealed(r, src_unit):
+        return True
     if kind == "repealed" and broken and src_unit is not None:
         by = _by_act(tgt_v)
         return by is not None and any(

@@ -507,3 +507,18 @@ def test_and_or_in_a_citation_list(registry):
         ("zdds", "chl-157a"),
     }
     assert all(text[r.start : r.end] == r.quote for r in rs)
+
+
+def test_implementing_regulation_cites_its_law_and_the_repealed_regulation(registry):
+    have = {"chl-79", "chl-79/al-2", "chl-91", "chl-92"}
+    ex = lambda p: path_slug(p) in have  # noqa: E731
+    # ППЗДДС чл. 79, ал. 2, т. 1: the правилник has no чл. 141; ЗДДС does
+    rs = extract_refs("доставка на стоки като посредник в тристранна операция по чл. 141;",
+                      act="ppzdds", src=parse_path("чл. 79, ал. 2, т. 1"), registry=registry,
+                      exists=ex)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-141")]
+    # ППЗДДС ПЗР § 4, ал. 3: the articles of the repealed правилник, not this one's
+    rs = extract_refs("регламентирани в чл. 91 и 92 и в приложение № 10 от отменения правилник",
+                      act="ppzdds", src=parse_path("§ 4, ал. 3 от ПЗР"), registry=registry,
+                      exists=ex)  # fmt: skip
+    assert all(r.act != "ppzdds" for r in rs)

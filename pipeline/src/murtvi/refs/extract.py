@@ -98,6 +98,9 @@ _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|�
 #: share its title; never the citing act, and not in the registry.
 _FORMER_ACT_RE = re.compile(
     r"(?:отменения|отменената|отмененото|отменените|досегашния|предишния)\s+[А-Я][^,;.()]*"
+    # "в чл. 91 и 92 и в приложение № 10 от отменения правилник" (ППЗДДС ПЗР § 4, ал. 3)
+    r"|(?:отменения|отменената|отмененото|досегашния|предишния)\s+"
+    r"(?:правилник|закон|кодекс|наредба|указ)\b[^,;.()]*"
 )
 #: "от действуващия Наказателен кодекс" (ЗАНН, § 2 of 1969): the act in force, named
 #: after an adjective, as against "отменения" above.
@@ -135,6 +138,11 @@ _RATE_AFTER_DASH_RE = re.compile(r"(?<=[–-] )\d+,\d+(?=\s*(?:на\s+сто|%|�
 _LATER_ANNEX_RE = re.compile(
     r"(?:(?!чл\.|член|;|\.\s)(?:[^;„“()]|„[^“]{0,60}“)){0,90}?\s(?:от|на|към)\s+"
     r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*)"
+)
+_LATER_FORMER_RE = re.compile(
+    r"(?:(?!чл\.|член|;|\.\s|\bот\s+(?!отмен))[^;]){0,90}?\sот\s+"
+    r"(?P<former>(?:отменения|отменената|отмененото|досегашния|предишния)\s+"
+    r"(?:правилник|закон|кодекс|наредба|указ)\b[^,;.()]*)"
 )
 _THIS_OTHER_RE = re.compile(
     r"\s*,?\s*(?:от|на)\s+(?:този|тази|това|настоящия|настоящата|настоящото)\s+"
@@ -454,6 +462,11 @@ def extract_refs(
         if tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
             tail = (target_act, act_text, mx.end(), False)
+        elif tail is None and (mf := _LATER_FORMER_RE.match(text, end)) is not None:
+            # "в чл. 91 и 92 и в приложение № 10 от отменения правилник" (ППЗДДС ПЗР § 4,
+            # ал. 3): the units of the repealed act named at the end of the list
+            target_act, act_text = UNRESOLVED, mf.group("former")
+            tail = (target_act, act_text, end, False)
         elif tail is None and (ml := _LATER_ANNEX_RE.match(text, end)) is not None:
             # "по т. 1, раздел I, буква „б“ – „анюитети“, от приложение № 1 към Кодекса за
             # застраховането" (КСО чл. 343в, ал. 1, т. 3): the annex is named after the parts
@@ -687,6 +700,19 @@ def extract_refs(
                     prev_same = (*rel[-1], *p)
                     continue
                 path = _complete(src, p) if same_act and tail is None else p
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and path
+                    and path[0].t == "art"
+                    and not exists(path[:1])
+                    and (basis := next((a.basis for a in registry.acts if a.slug == act), None))
+                ):
+                    # "като посредник в тристранна операция по чл. 141" (ППЗДДС чл. 79, ал. 2,
+                    # т. 1): an article the правилник never had is its law's
+                    out.append(RefMatch(start, end, text[start:end], kind, basis, None, p))
+                    continue
                 if (
                     exists is not None
                     and same_act

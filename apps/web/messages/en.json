@@ -732,7 +732,7 @@
     "copyFailed": "Failed",
     "digest": "What changed (Markdown)",
     "none": "No broken references found.",
-    "signals": "and {count, plural, one {# signal} other {# signals}} not yet checked",
+    "signals": "{count, plural, one {and # signal not yet checked} other {and # signals not yet checked}}",
     "footer": "Information, not legal advice. A „probable“ finding was found automatically and has not been checked by a lawyer; nothing becomes „Proven“ without legal review. What each tier means: /metodologia."
   }
 }

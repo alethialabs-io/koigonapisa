@@ -633,3 +633,30 @@ def test_ppzdds_zoneless_section_and_article_text_to_paragraph() -> None:
     assert st_.live(P("dr/par-1/al-1")) is not None and st_.live(P("dr/par-1/al-2")) is not None
     assert st_.live(P("chl-54")) is not None
     assert st_.get(P("chl-54/al-1")).text == "Регистрирано лице начислява данъка."  # type: ignore[union-attr]
+
+
+def test_an_articles_designator_printed_before_the_paragraphs_an_op_names() -> None:
+    # ДВ бр. 20/2013, § 9, т. 2 (ППЗДДС чл. 79а): "Алинеи 1 – 13 се изменят така: „Чл. 79а. (1)
+    # В случаите по чл. 113, ал. 11 …“"; ДВ бр. 16/2007, § 3 (чл. 28): "1. Създава се нова ал.
+    # 1: „Чл. 28. (1) За доказване на доставка …“". The paragraphs are the new text.
+    st_ = ActState.from_parsed(parse_structure([
+        "ЗАКОН", "за примерните препратки",
+        "Чл. 1. (1) Старо едно.", "(2) Старо две:", "1. стара точка;", "2. друга.",
+        "Чл. 2. (1) Втора.",
+    ])[0], "base")  # fmt: skip
+
+    def op(kind: OpKind, targets: list[str], raw: str, payload: list[str]) -> AmendOp:
+        return AmendOp(kind=kind, unit="§ 9", targets=[P(t) for t in targets], raw=raw,
+                       payload=payload)  # fmt: skip
+
+    rewrite = op("replace", ["chl-1/al-1", "chl-1/al-2"], "Алинеи 1 и 2 се изменят така:",
+                 ["„Чл. 1. (1) Ново едно.", "(2) Ново две:", "1. нова точка.“"])  # fmt: skip
+    (s,) = apply_group(st_, [(rewrite, ch(9))])
+    assert s.ok, s.reason
+    assert st_.nodes["chl-1/al-2/t-1"].text == "нова точка."
+    assert "chl-1/al-2/t-2" not in st_.nodes  # left out: gone with the old text
+    assert st_.nodes["chl-1"].status == "live"
+    new = op("insert", ["chl-2/al-2"], "Създава се ал. 2:", ["„Чл. 2. (2) Нова.“"])
+    (s,) = apply_group(st_, [(new, ch(3))])
+    assert s.ok, s.reason
+    assert st_.nodes["chl-2/al-2"].text == "Нова."

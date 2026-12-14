@@ -114,6 +114,8 @@ def order_key(path: Path) -> tuple[tuple[int, int, int, int, int], ...]:
     return tuple(out)
 
 
+#: "1000 до 10 000 лв.", "500 лева": an amount in leva, a range or one sum
+_LEVA_AMOUNT_RE = re.compile(r"(?:\d[\d ]*(?:,\d+)?\s+до\s+)?\d[\d ]*(?:,\d+)?\s*(?:лв\.|лева\b)")
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
@@ -162,6 +164,24 @@ def strip_outer_quotes(lines: list[str]) -> list[str]:
             k = mp.start() if mp else len(out[-1])
             out[-1] = out[-1][:k] + "“" + out[-1][k:]
     return [x.strip() for x in out if x.strip()]
+
+
+def _drop_bare_parent(pnodes: list[PNode], anchor: Path, targets: list[Path]) -> list[PNode]:
+    """ "2. Алинеи 1 – 13 се изменят така: „Чл. 79а. (1) В случаите по чл. 113, ал. 11 …“"
+    (ДВ бр. 20/2013, § 9, ППЗДДС); "1. Създава се нова ал. 1: „Чл. 28. (1) За доказване …“"
+    (ДВ бр. 16/2007, § 3): the article's designator printed before the paragraphs the op
+    names, with no text of its own. The paragraphs are the new text; the article stays."""
+    if (
+        len(pnodes) > 1
+        and anchor
+        and pnodes[0].path == anchor
+        and not pnodes[0].text.strip()
+        and pnodes[0].heading is None
+        and targets
+        and all(t[:-1] == anchor for t in targets)
+    ):
+        return pnodes[1:]
+    return pnodes
 
 
 def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> list[PNode]:
@@ -714,6 +734,13 @@ class ActState:
 
             op = replace(op, old=unspace(op.old), new=unspace(op.new), anchor=unspace(op.anchor))
         scope = self._scope(op)
+        if op.note == "amount" and op.old is None:
+            # the change of a fine's amount alone, ahead of the rest of the new text
+            # (export.build.split_partial): the one amount in leva the unit names
+            found = {m.group(0) for n in scope for m in _LEVA_AMOUNT_RE.finditer(n.text)}
+            if len(found) != 1:
+                raise StepError(f"not one amount in leva to change: {sorted(found)}")
+            op = replace(op, old=found.pop())
         to_end = op.kind == "delete-words" and op.note == "to end"
         needle = op.anchor if op.kind == "insert-words" or to_end else op.old
         if op.kind in ("append-words", "prepend-words"):
@@ -1227,6 +1254,7 @@ class ActState:
         if len(pnodes) >= 1 and pnodes[0].path == () and len(op.targets) == 1:
             # bare wording: the whole text of the target, its children dropped
             pnodes = [PNode(op.targets[0], " ".join(p.text for p in pnodes), None)]
+        pnodes = _drop_bare_parent(pnodes, anchor, op.targets)
         tset = {path_slug(t) for t in op.targets}
         roots = [
             p for p in pnodes if not any(is_prefix(t, p.path) and t != p.path for t in op.targets)
@@ -1247,9 +1275,12 @@ class ActState:
                 elif n.status == "live":
                     # "Алинея 1 се изменя така: „(1) Пълно осиновяване се допуска, когато
                     # …“" (СК чл. 82, ДВ бр. 106/2023, § 6): the points the new text leaves
-                    # out are repealed by the replacement (#115)
-                    n.status = "repealed"
-                    self._touch(n, change, step, "repealed")
+                    # out are gone with the old text. They were not repealed ("… се
+                    # отменя"): the unit is absent from that day, its last version closed by
+                    # this step, and the rewrite of its parent says why (#115, review r1)
+                    del self.nodes[slug]
+                    if slug not in step.touched:
+                        step.touched.append(slug)
             for p in pnodes:
                 if not is_prefix(t, p.path):
                     continue
@@ -1435,7 +1466,7 @@ class ActState:
         zone = op.targets[0][0].zone if op.targets[0] else None
         if zone is not None and payload and parse_zone(payload[0].lstrip("„").strip()):
             payload = ["„" + payload[1].lstrip("„"), *payload[2:]] if len(payload) > 1 else []
-        pnodes = parse_payload(payload, anchor, zone)
+        pnodes = _drop_bare_parent(parse_payload(payload, anchor, zone), anchor, op.targets)
         if any(p.path == () for p in pnodes):
             raise StepError("new text has no designator")
         roots = [
@@ -1531,7 +1562,22 @@ class ActState:
         ]
         if not before:
             return None
-        return max(before, key=lambda n: order_key(n.path)).parent
+        parent = max(before, key=lambda n: order_key(n.path)).parent
+        # "§ 34 относно … глава тридесет и четвърта „н“, раздели I и II" (ЗИД на ЗКПО, ДВ
+        # бр. 110/2026, § 56): раздел III stands from the clause's day with no articles; its
+        # чл. 260я40 – 260я55 come a year later and go into it, not into раздел II
+        p = self.nodes.get(parent or "")
+        if p is not None and _is_heading(p) and p.path:
+            last = p.path[-1]
+            empty = [
+                h for h in self.nodes.values()
+                if _is_heading(h) and h.status == "live" and h.parent == p.parent and h.path
+                and h.path[-1].t == last.t and order_key(h.path) > order_key(p.path)
+                and not any(n.parent == h.slug for n in self.nodes.values())
+            ]  # fmt: skip
+            if empty:
+                return min(empty, key=lambda h: order_key(h.path)).slug
+        return parent
 
     def _renumber(self, op: AmendOp, change: Change, step: Step) -> None:
         if not op.targets and len(op.to) == 1 and re.search(r"текст", op.raw):

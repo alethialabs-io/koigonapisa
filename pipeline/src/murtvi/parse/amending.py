@@ -832,12 +832,24 @@ def _punctuation_as_words(text: str) -> str:
     return text
 
 
-_ABOUT_AT_RE = regex.compile(r"\s+относно\s+(?=чл\.|член)")
+#: "относно чл. 360о – 360т"; "§ 34 относно глава тридесет и четвърта „м“ и глава тридесет и
+#: четвърта „н“, раздели I и II" (ЗИД на ЗКПО, ДВ бр. 110/2026, § 56)
+_ABOUT_AT_RE = regex.compile(r"\s+относно\s+(?=чл\.|член|глава\s|раздел\s)")
 _ABOUT_END_RE = regex.compile(
     r"(?:,\s*(?:и\s+)?|\s+и\s+)(?:§|параграф)|,\s*(?:който|която|което|които)\s"
     r"|\s+влиза(?:т)?\s+в\s+сила|,\s*с\s+изключение|$"
 )
 _ABOUT_END_POINT_RE = regex.compile(r"(?:,\s*(?:и\s+)?|\s+и\s+)(?=т\.\s*\d)")
+
+
+#: An in-force clause on part of what a unit changes: "буква „а“ по отношение на промяната
+#: на размера на глобата от лева в евро, буква „б“ …" (ДВ бр. 27/2026, § 197). The words run
+#: to the next unit of the list, or the end of the clause.
+PARTIAL_NOTE = "по отношение на"
+_PARTIAL_RE = regex.compile(
+    r"\s+по\s+отношение\s+на\s+(?P<what>.+?)"
+    r"(?=,\s*(?:и\s+)?(?:т\.|§|чл\.|ал\.|параграф|буква|б\.)|\s+и\s+(?:т\.|§|чл\.|буква|б\.)|$)"
+)
 
 
 def about_spans(clause: str) -> list[tuple[int, int]]:
@@ -1276,12 +1288,28 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # "т. 6 – относно част втора на приложение № 2 към глава деветнадесета „а“, и т. 7"
         # (ДВ бр. 104/2013, § 5), "§ 18, т. 2 в частта относно „…“" (бр. 24/2019, § 45): the
         # words narrow the unit before them and name no unit of their own
+        # "§ 30 в частта относно чл. 123и3, ал. 1 и 2" (ДВ бр. 27/2026, § 197) names articles:
+        # an "относно" span, read by export.build.split_by_clauses; not stripped here
         clause = regex.sub(
-            r"\s*(?:[–-]\s*|\bв\s+частта\s+)относно\s.*?"
-            r"(?=,\s*(?:и\s+)?(?:т\.|§|чл\.|ал\.|параграф|буква)|\s+и\s+(?:т\.|§|чл\.)|$)",
+            r"\s*(?:[–-]\s*|\bв\s+частта\s+)относно\s(?!\s*(?:чл\.|член))"
+            r".*?(?=,\s*(?:и\s+)?(?:т\.|§|чл\.|ал\.|параграф|буква)|\s+и\s+(?:т\.|§|чл\.)|$)",
             "",
             clause,
         )
+        clause = regex.sub(r"\bв\s+частта\s+(?=относно\s+(?:чл\.|член))", "", clause)
+        # "§ 170, т. 1, буква „а“ по отношение на промяната на размера на глобата от лева в
+        # евро, буква „б“ по отношение на …, буква „г“ и т. 2 – 8" (ДВ бр. 27/2026, § 197):
+        # the words narrow the unit before them to part of what it changes; the list goes on.
+        # Each narrowed unit gets a clause of its own, its note the words (split_partial)
+        partial: list[tuple[int, str]] = []
+        while (mp := _PARTIAL_RE.search(clause)) is not None:
+            partial.append((mp.start(), " ".join(mp.group("what").split())))
+            clause = clause[: mp.start()] + clause[mp.end() :]
+        narrowed: list[tuple[Path, str]] = []
+        for at, what in partial:
+            before = _citations(clause[:at])
+            if before and not before[-1].is_range:
+                narrowed.append((before[-1].start, what))
         # "т. 6, и т. 7": a serial comma, the list goes on
         clause = regex.sub(
             r",\s+и\s+(?=(?:т\.|ал\.|буква|б\.)\s*\d|(?:буква|б\.)\s*„)", " и ", clause
@@ -1322,9 +1350,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         for hm in regex.finditer(r"(?<!\w)(?:глава|раздел|част|дял)\s", clause, regex.I):
             if (h := parse_heading(clause[hm.start() :])) is not None:
                 heads.append((h[0],))
+        whole = [p for p in heads + _expand(tg) if all(p != nq for nq, _ in narrowed)]
         o = AmendOp(kind="set-in-force", unit=unit, raw=text, act=None,
-                    targets=heads + _expand(tg), in_force=iso, in_force_rule=rule)  # fmt: skip
+                    targets=whole, in_force=iso, in_force_rule=rule)  # fmt: skip
         ops.append(o)
+        for nq, what in narrowed:
+            ops.append(AmendOp(kind="set-in-force", unit=unit, raw=text, act=None, targets=[nq],
+                               in_force=iso, in_force_rule=rule,
+                               note=f"{PARTIAL_NOTE} {what}"))  # fmt: skip
 
     # "Навсякъде в закона означенията на единиците за измерване „км/ч“, „кг“, „куб. см“,
     # „т“, „км/час“ и „мм“ се заменят съответно с „km/h“, „kg“, „cm3“, „t“, „km/h“ и „mm“"

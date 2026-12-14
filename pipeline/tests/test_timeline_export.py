@@ -486,9 +486,13 @@ def test_a_break_the_legislator_made_knowingly_is_no_finding() -> None:
     assert not _kept_on_purpose("misdirected", r, **{**kw, "units": [a78, al2]})
 
 
-def test_points_a_replacement_leaves_out_are_repealed_by_it(registry: Registry) -> None:
+def test_points_a_replacement_leaves_out_are_absent_not_repealed(registry: Registry) -> None:
     # СК чл. 82, ДВ бр. 106/2023, § 6: "Алинея 1 се изменя така: „(1) Пълно осиновяване се
-    # допуска, когато …“" — т. 1 and 2 of the old ал. 1 go with that op (#115)
+    # допуска, когато …“" — т. 1 and 2 of the old ал. 1 go with the old text. They were not
+    # repealed ("… се отменя"): absent from that day, the rewrite their cause (#115, review
+    # r1: СК чл. 106, ал. 3; ЗДДС § 15б; ЗОП § 29, т. 5, б. „б“; ЗДДС чл. 96, ДВ бр. 115/2025)
+    from murtvi.export.build import build_act
+
     base = ["ЗАКОН", "за примерните препратки",
             "Чл. 1. (1) Допуска се, когато:", "1. едно, и", "2. друго.", "(2) Втора.",
             "Чл. 2. Срокът по чл. 1, ал. 1, т. 1 е 7 дни.",
@@ -505,8 +509,15 @@ def test_points_a_replacement_leaves_out_are_repealed_by_it(registry: Registry) 
     )  # fmt: skip
     for slug in ("chl-1/al-1/t-1", "chl-1/al-1/t-2"):
         last = c.history.versions[slug][-1]
-        assert (last.start, last.stop, last.status) == ("2023-07-01", None, "repealed")
+        assert (last.stop, last.status) == ("2023-07-01", "live")
     assert c.history.versions["chl-1/al-2"][-1].status == "live"
+    act = build_act(c, registry, "2026-12-10")
+    f = next(f for f in act.findings if f.tgt.slug == "chl-1/al-1/t-1")
+    assert f.kind == "absent"
+    assert f.brokenSince is not None and f.brokenSince.date == "2023-07-01"
+    assert f.brokenSince.cause is not None and f.brokenSince.cause.by is not None
+    assert f.brokenSince.cause.by.act == "zid-zpp-2023-50"
+    assert "Не е отменена изрично" in f.explanation.bg
 
 
 def test_a_reference_into_another_act_of_the_corpus_is_judged(registry: Registry) -> None:

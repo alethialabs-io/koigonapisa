@@ -153,6 +153,16 @@ _THIS_OTHER_RE = re.compile(
     re.IGNORECASE,
 )
 _ANAPHOR_RE = re.compile(r"\s*,?\s*от\s+(?:него|нея|тях)\b")
+#: A redirect rule addressed to other acts: "Препращането във всички нормативни актове към
+#: чл. 207, ал. 1 … от действуващия Наказателен кодекс, се заменя с препращане към чл. 31
+#: …" (ЗАНН, § 2 ДР). What it redirects from are citations in those acts, not of this one.
+_REDIRECT_RE = re.compile(
+    r"\b(?:[Пп]репращан(?:е|ето|ия|ията)|[Пп]репратк(?:а|ата|и|ите)|[Пп]озоваван(?:е|ето|ия|ията))"
+    r"\b(?P<from>(?:[^.;]|\.(?!\s+[А-Я]|\s*$))*?)\bсе\s+(?:заменя|заменят|счита|считат)\b"
+)
+#: A parenthetical aside after a citation, the list of articles going on after it: "по чл.
+#: 6, ал. 3 (включително …), чл. 7, ал. 4 и чл. 9, ал. 3 от закона"
+_ASIDE_IN_LIST_RE = re.compile(r"\s*\([^()]{1,120}\)\s*(?:,|\bи\b|\bили\b)\s*(?=чл\.|член\b)")
 _EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
 #: "по чл. 387, ал. 3, предложение първо, 388, ал. 1 и 391" (НК чл. 396): after a
@@ -427,8 +437,12 @@ def extract_refs(
     #: the article last cited from another act, with that act
     last_other_art: tuple[Segment, str, str | None] | None = None
     covered: list[tuple[int, int]] = []
+    redirected = [m.span("from") for m in _REDIRECT_RE.finditer(text)]
     pos = 0
     while (k := _KW_START.search(text, pos)) is not None:
+        if any(a <= k.start() < b for a, b in redirected):
+            pos = next(b for a, b in redirected if a <= k.start() < b)
+            continue
         cm = parse_citation(text, k.start())
         if cm is None or (
             is_subletter(cm.targets[0].start[0])
@@ -545,6 +559,19 @@ def extract_refs(
             # т. 2): an article the правилник never had is its law's, before any act named
             # further on
             target_act, act_text = basis, None
+            tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t == "art"
+            and (ma := _ASIDE_IN_LIST_RE.match(text, end)) is not None
+            and (ahead := _next_act(text, ma.end(), registry, act)) is not None
+        ):
+            # "доставчик на стоки и услуги по чл. 6, ал. 3 (включително за безвъзмездни
+            # вътреобщностни доставки), чл. 7, ал. 4 и чл. 9, ал. 3 от закона" (ППЗДДС чл. 81,
+            # ал. 1, т. 3): an aside inside a list of articles; the act that closes the list
+            # is the act of each of its members
+            target_act, act_text = ahead
             tail = (target_act, act_text, end, False)
         if tail is None and exists is not None:
             # "производства по чл. 126, ал. 2, чл. 127а, и чл. 130, ал. 3 от Семейния
@@ -924,6 +951,8 @@ def extract_refs(
                     prev_same, prev_same_at = path, start
         covered.append((start, end))
         pos = end
+
+    covered += redirected  # nor are the acts named there, as wholes
 
     def free(a: int, b: int) -> bool:
         return all(b <= x or a >= y for x, y in covered)

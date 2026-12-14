@@ -1062,6 +1062,11 @@ acts:
       through: {year: 2024, number: 66}
       # КС Решение № 13/2024 is in force three days after its promulgation (чл. 151, ал. 2)
       inForce: "2024-08-10"
+      # The units the ЗИД of бр. 106/2023 created and Решение № 13/2024 (бр. 66/2024) voided
+      # before the seed, which prints the text the ruling restored: ЗСВ ПЗР § 31 (ДВ бр.
+      # 18/2024) cites чл. 130б, ал. 2, т. 2 and ал. 3, т. 2 of the 2023 text (review r1)
+      voidedBefore:
+        - {amending: 202060, ruling: 223760}
     base: {}
     amendments: []
     complete:
@@ -3123,8 +3128,29 @@ acts:
       - {idMat: 156949, idObj: 10378, parliament: null, short: ПИД на ППЗДДС,
          act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}
       # бр. 59/2022
-      - {idMat: 175010, idObj: 10879, parliament: null, short: ПИД на ППЗДДС,
-         act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}
+      - idMat: 175010
+        idObj: 10879
+        parliament: null
+        short: ПИД на ППЗДДС
+        act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"
+        reads:
+          # The ДВ page drops „Приложение №“ (and „95, ал.“) from three lead-ins (C-2026-018)
+          - line: "§ 42.18 към чл.3 се изменя така:"
+            as: "§ 42. Приложение № 18 към чл. 95, ал. 3 се изменя така:"
+            reason: >-
+              The new text that follows opens „Приложение № 18 към чл. 95, ал. 3“, and § 40, 41
+              and 45 – 47 replace the other annexes the same way; „към чл.3“ is the tail of „чл.
+              95, ал. 3“. Read as written, the step replaced чл. 3 with the form.
+          - line: "§ 43.21 се отменя."
+            as: "§ 43. Приложение № 21 се отменя."
+            reason: >-
+              Between the annexes of § 42 (№ 18) and § 44 (№ 30); № 21 is the certificate of
+              the old чл. 109, ал. 2, which § 29 rewrites without it.
+          - line: "§ 44.30 към чл.4 се изменя така:"
+            as: "§ 44. Приложение № 30 към чл. 95, ал. 4 се изменя така:"
+            reason: >-
+              The new text that follows opens „Приложение № 30 към чл. 95, ал. 4“. Read as
+              written, the step replaced чл. 4 with the form.
       # бр. 55/2023
       - {idMat: 196638, idObj: 11265, parliament: null, short: ПИД на ППЗДДС,
          act: "Правилник за изменение и допълнение на Правилника за прилагане на Закона за данък върху добавената стойност"}

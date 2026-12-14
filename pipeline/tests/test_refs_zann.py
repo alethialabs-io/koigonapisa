@@ -28,17 +28,31 @@ def test_letter_of_an_earlier_paragraph(registry: Registry) -> None:
     assert got == [("zann", "chl-47/al-1/b-a")]
 
 
-def test_act_named_after_current(registry: Registry) -> None:
-    # § 2 (1969): "отменения" is the old code (not ours), "действуващия" the НК in force
+def test_a_redirect_rule_for_other_acts_cites_only_its_new_target(registry: Registry) -> None:
+    # § 2 ДР (1969): a rule addressed to other acts. The units it redirects from (чл. 207 of
+    # the old НК, чл. 271 of the НК then in force) are what those acts cite, not references
+    # of ЗАНН; чл. 31 and 32 of this law, which it redirects to, are (review r1)
     text = (
         "Препращането във всички нормативни актове към чл. 207, ал. 1 и чл. 207, ал. 3 от "
         "отменения Наказателен кодекс, съответно към чл. 271, ал. 1 и чл. 271, ал. 3 от "
         "действуващия Наказателен кодекс, се заменя с препращане към чл. 31, съответно чл. 32 "
         "от този закон."
     )
-    got = _refs(text, "dr/par-2", registry)
-    assert ("nk", "chl-271/al-1") in got and ("nk", "chl-271/al-3") in got
-    assert ("zann", "chl-31") in got and ("zann", "chl-32") in got
+    assert _refs(text, "dr/par-2", registry) == [("zann", "chl-31"), ("zann", "chl-32")]
+    # "препратките към чл. 5 се считат за препратки към чл. 6": the same shape
+    got = _refs("Препратките в други закони към чл. 47 се считат за препратки към чл. 31.",
+                "dr/par-3", registry)  # fmt: skip
+    assert got == [("zann", "chl-31")]
+
+
+def test_act_named_after_current(registry: Registry) -> None:
+    # "отменения" is the old code (not ours), "действуващия" the НК in force
+    text = (
+        "Наказва се по чл. 207, ал. 1 от отменения Наказателен кодекс, съответно по чл. 271, "
+        "ал. 1 от действуващия Наказателен кодекс."
+    )
+    got = _refs(text, "dr/par-3", registry)
+    assert ("nk", "chl-271/al-1") in got
     assert all(a == UNRESOLVED for a, s in got if s.startswith("chl-207"))
     assert not any(a == "zann" and s.startswith("chl-271") for a, s in got)
 

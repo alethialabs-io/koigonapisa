@@ -550,6 +550,27 @@ def test_ppzdds_law_before_an_act_named_further_on(registry):
     assert ("zdds", "chl-96/al-10") in [(r.act, path_slug(r.path)) for r in rs]
 
 
+def test_an_aside_inside_a_list_keeps_the_act_that_closes_it(registry):
+    # ППЗДДС чл. 81, ал. 1, т. 3 (ДВ бр. 101/2006, § 21): "от закона" closes the whole list,
+    # the aside after чл. 6, ал. 3 included; the правилник's own чл. 6, ал. 3 existed then
+    text = (
+        "когато лицето е доставчик на стоки и услуги по чл. 6, ал. 3 (включително за "
+        "безвъзмездни вътреобщностни доставки), чл. 7, ал. 4 и чл. 9, ал. 3 от закона;"
+    )
+    rs = extract_refs(text, act="ppzdds", src=parse_path("чл. 81, ал. 1, т. 3"),
+                      registry=registry, exists=lambda p: True)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [
+        ("zdds", "chl-6/al-3"),
+        ("zdds", "chl-7/al-4"),
+        ("zdds", "chl-9/al-3"),
+    ]
+    # an aside with no list after it leaves the citation the citing act's
+    rs = extract_refs("по чл. 6, ал. 3 (включително за безвъзмездни доставки) се прилага чл. 9 "
+                      "от закона", act="ppzdds", src=parse_path("чл. 81, ал. 1, т. 3"),
+                      registry=registry, exists=lambda p: True)  # fmt: skip
+    assert (rs[0].act, path_slug(rs[0].path)) == ("ppzdds", "chl-6/al-3")
+
+
 def test_regulation_alineya_its_own_article_never_had_is_the_laws(registry):
     # the правилник's чл. 96 has ал. 1–3, its чл. 99 ал. 1–6, never an ал. 7 or 10
     own = {"chl-96", "chl-96/al-1", "chl-99", "chl-99/al-1", "chl-74", "chl-73"}

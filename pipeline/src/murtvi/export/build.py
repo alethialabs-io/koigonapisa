@@ -452,6 +452,10 @@ _NAMES_CRIMES_RE = re.compile(r"престъплени\w*\s+(?:\S+\s+){0,3}?по
 _CLAUSE_ABOUT_RE = re.compile(r"\bотносно\s+(?P<what>(?:чл\.|член).+?)(?:,\s*(?:който|които)\s|$)")
 _ART_LINE_RE = re.compile(r"(?:„)?Чл\.\s*(\d+)([а-я]?)\.")
 _PARA_LINE_RE = re.compile(r"„?\((\d+[а-я]?)\)")
+#: ", с изключение на разпоредбите на чл. 151, ал. 5, 6, 7 и 9" after an "относно" span
+_EXCEPT_RE = re.compile(
+    r",\s*с\s+изключение\s+на\s+(?:разпоредбите\s+на\s+)?(?P<what>(?:чл\.|член)[^;]+)"
+)
 
 
 def split_by_clauses(
@@ -462,8 +466,8 @@ def split_by_clauses(
     параграф 194 относно чл. 360в, ал. 2, чл. 360ж, чл. 360з, ал. 1 и чл. 360м, които
     влизат в сила три години след обнародването", ДВ бр. 62/2016, § 229): those articles,
     or paragraphs, are created on their own date; the rest of the § on the § date."""
-    #: (the unit "относно" qualifies, the units it names, their date)
-    about: list[tuple[Path, list[Path], tuple[str, str]]] = []
+    #: (the unit "относно" qualifies, the units it names, their date, the units excepted)
+    about: list[tuple[Path, list[Path], tuple[str, str], list[Path]]] = []
     others: list[AmendOp] = []
     for c in clauses:
         # each "относно" qualifies the unit named right before it: "параграф 194 относно чл.
@@ -474,7 +478,8 @@ def split_by_clauses(
         # …" (ЗИД на ЗОП, ДВ бр. 86/2018, § 141, т. 4); its units run to the next § named
         qualified: list[Path] = []
         prev = 0
-        for a, b in about_spans(c.raw):
+        spans = about_spans(c.raw)
+        for i, (a, b) in enumerate(spans):
             before = _citations(c.raw[prev:a])
             q = before[-1].start if before and not before[-1].is_range else ()
             what = c.raw[a:b].strip().removeprefix("относно")
@@ -482,7 +487,10 @@ def split_by_clauses(
             if not q or q[0].t != "sec" or not any(t == q for t in c.targets):
                 continue
             date = in_force_date(promulgated, c.in_force_rule, c.in_force)
-            about.append((q, _units_of(what), date))
+            # the exception after "… влизат в сила от …", before the next "относно"
+            nxt = spans[i + 1][0] if i + 1 < len(spans) else len(c.raw)
+            exc = _EXCEPT_RE.search(c.raw, b, nxt)
+            about.append((q, _units_of(what), date, _units_of(exc["what"]) if exc else []))
             qualified.append(q)
         rest_targets = [t for t in c.targets if t not in qualified]
         if not qualified:
@@ -493,8 +501,21 @@ def split_by_clauses(
         return located
     out: list[Located] = []
     for loc in located:
-        spec = [(u, d) for q, units, d in about if _names(q, loc.instruction.path)
+        spec = [(u, d) for q, units, d, _ in about if _names(q, loc.instruction.path)
                 for u in units]  # fmt: skip
+        if loc.op.kind == "insert":
+            # "§ 20 относно чл. 151 влизат в сила от 19 януари 2013 г., с изключение на
+            # разпоредбите на чл. 151, ал. 5, 6, 7 и 9" (ДВ бр. 54/2010, § 38) on "Създават се
+            # ал. 5 – 9": the clause speaks of the new paragraphs, so ал. 8 takes its date (#106)
+            gone = {path_slug(x) for q, _, _, exc in about for x in exc}
+            spec += [
+                (t, d)
+                for q, units, d, exc in about
+                if exc and _names(q, loc.instruction.path)
+                for t in loc.op.targets
+                if len(t) > 1 and t[-1].t == "para" and path_slug(t) not in gone
+                and any(len(u) < len(t) and t[: len(u)] == u for u in units)
+            ]  # fmt: skip
         if not spec:
             out.append(loc)
             continue

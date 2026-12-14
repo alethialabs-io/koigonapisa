@@ -622,6 +622,30 @@ def test_in_force_clause_on_a_paragraph_an_instruction_creates() -> None:
     assert dates == {("chl-147/al-7",): "2010-07-20", ("chl-147/al-8",): "2011-01-01"}
 
 
+def test_in_force_clause_with_an_exception_on_paragraphs_an_op_adds() -> None:
+    """ "§ 38. Разпоредбите на § 19 относно чл. 150а и § 20 относно чл. 151 влизат в сила от
+    19 януари 2013 г., с изключение на разпоредбите на чл. 151, ал. 5, 6, 7 и 9" (ДВ бр.
+    54/2010, ЗДвП), where § 20 creates ал. 5 – 9: ал. 8 takes the 2013 date (#106)."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.export.build import split_by_clauses
+
+    lines = ["ЗАКОН", "за изменение и допълнение на Закона за проба",
+             "§ 19. Създава се чл. 150а:", "„Чл. 150а. Нов.“",
+             "§ 20. В чл. 151 се правят следните изменения и допълнения:",
+             "1. Алинея 1 се изменя така:", "„(1) Първа.“", "2. Създават се ал. 5 – 9:",
+             "„(5) Пета.", "(6) Шеста.", "(7) Седма.", "(8) Осма.", "(9) Девета.“",
+             "Преходни и заключителни разпоредби",
+             "§ 38. Разпоредбите на § 19 относно чл. 150а и § 20 относно чл. 151 влизат в сила "
+             "от 19 януари 2013 г., с изключение на разпоредбите на чл. 151, ал. 5, 6, 7 и "
+             "9."]  # fmt: skip
+    located, clauses = ops_for_act(split_instructions(lines), own=True, target_title="Закон за "
+                                   "проба", target_genitive="Закона за проба")  # fmt: skip
+    got = split_by_clauses(located, [c.op for c in clauses], "2010-07-16")
+    dates = {path_slug(t): x.in_force[0] for x in got if x.in_force for t in x.op.targets}
+    assert dates["chl-150a"] == dates["chl-151/al-1"] == dates["chl-151/al-8"] == "2013-01-19"
+    assert {dates[f"chl-151/al-{k}"] for k in (5, 6, 7, 9)} == {"2010-07-20"}
+
+
 # --- НПК (#16) ---
 
 

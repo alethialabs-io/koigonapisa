@@ -89,6 +89,9 @@ class AmendOp:
     #: „данни“ се поставя запетая, а думата „проект“ се заменя …"): of several occurrences,
     #: the one after them is meant.
     near: str | None = None
+    #: Lettered ranges among the targets ("чл. 388с – 388ч"): (first, last), whose
+    #: members the engine reads off the act (#33)
+    ranges: list[tuple[Path, Path]] = field(default_factory=list)
 
     def to_json(self) -> dict[str, Any]:
         def p(path: Path) -> dict[str, str]:
@@ -524,10 +527,18 @@ def _sentence_deletes_last(ops: list[AmendOp], first: int) -> None:
         k += 1
 
 
+#: Lettered ranges seen while one instruction is read ("чл. 388с – 388ч"): their members
+#: are the units the target act has between the ends, known only to the engine (#33).
+_LETTERED: list[tuple[Path, Path]] = []
+
+
 def _expand(targets: list[Target]) -> list[Path]:
     out: list[Path] = []
     for t in targets:
-        out.extend(t.expand())
+        got = t.expand()
+        if t.end is not None and got == [t.start, t.end]:
+            _LETTERED.append((t.start, t.end))
+        out.extend(got)
     return out
 
 
@@ -745,6 +756,22 @@ def about_spans(clause: str) -> list[tuple[int, int]]:
 
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
+    """Classify one § / точка / буква of an amending act."""
+    _LETTERED.clear()
+    ops, out = _classify_text(text, ctx, unit=unit, payload=payload,
+                              in_supplementary=in_supplementary)  # fmt: skip
+    for o in ops:
+        for a, b in _LETTERED:
+            ta = next((t for t in o.targets if t[len(t) - len(a) :] == a), None)
+            tb = next((t for t in o.targets if t[len(t) - len(b) :] == b), None)
+            if ta is not None and tb is not None and ta[:-1] == tb[:-1]:
+                o.ranges.append((ta, tb))
+    _LETTERED.clear()
+    return ops, out
+
+
+def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
+                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
     if ctx.annex or _ANNEX_CTX_RE.match(text):

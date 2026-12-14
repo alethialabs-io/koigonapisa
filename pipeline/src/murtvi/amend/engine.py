@@ -433,12 +433,31 @@ class ActState:
         т. 1" becomes the lead-in of т. 1's parent."""
         if op.kind in ("insert", "renumber"):
             return op
+        if op.ranges:
+            op = replace(op, targets=self._range_members(op), ranges=[])
         lead = bool(op.note and "lead text" in op.note)
         out: list[Path] = []
         for t in op.targets:
             r = self._resolve(t, step)
             out.append(r[:-1] if lead and len(r) > 1 else r)
         return replace(op, targets=out)
+
+    def _range_members(self, op: AmendOp) -> list[Path]:
+        """The targets, each lettered range („чл. 388с – 388ч“) filled with the units the
+        act has between its ends, in order (#33)."""
+        out = list(op.targets)
+        for a, b in op.ranges:
+            lo, hi = (a[-1].n, a[-1].s), (b[-1].n, b[-1].s)
+            inner = sorted(
+                (n.path for n in self.nodes.values()
+                 if len(n.path) == len(a) and n.path[:-1] == a[:-1] and n.path[-1].t == a[-1].t
+                 and lo < (n.path[-1].n, n.path[-1].s) < hi),
+                key=lambda p: (p[-1].n, p[-1].s),
+            )  # fmt: skip
+            if a in out:
+                k = out.index(a) + 1
+                out[k:k] = [p for p in inner if p not in out]
+        return out
 
     def _resolve(self, t: Path, step: Step) -> Path:
         if self.get(t) is not None:

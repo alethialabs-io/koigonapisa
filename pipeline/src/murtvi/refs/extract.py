@@ -515,7 +515,28 @@ def extract_refs(
         # чл. 175б, ал. 2, т. 2): points the citing алинея lacks, after "ал. N" of the same
         # article earlier in the sentence, are that алинея's — all of them, as one citation
         under: Path | None = None
-        expanded = [p for t in cm.targets for p in t.expand()]
+
+        own_act = same_act and tail is None
+
+        def members(t: Target, own: bool = own_act) -> list[Path]:
+            # "чл. 388с – 388ч" (#33): the units this act has between the ends
+            got = t.expand()
+            if not (own and exists is not None and t.end is not None
+                    and got == [t.start, t.end]) or t.start[:-1] != t.end[:-1]:  # fmt: skip
+                return got
+            a, b = t.start[-1], t.end[-1]
+            if a.t != b.t or b.n - a.n > 60:
+                return got
+            inner = [
+                (*t.start[:-1], Segment(t=a.t, n=n, s=k, zone=a.zone))
+                for n in range(a.n, b.n + 1)
+                for k in range(31)
+                if (a.n, a.s) < (n, k) < (b.n, b.s)
+            ]
+            assert exists is not None
+            return [t.start, *[x for x in inner if exists(_complete(src, x))], t.end]
+
+        expanded = [p for t in cm.targets for p in members(t)]
         if (
             same_act
             and tail is None
@@ -532,7 +553,7 @@ def extract_refs(
         ):
             under = prev_same
         for t in cm.targets:
-            for p in t.expand():
+            for p in members(t):
                 if under is not None:
                     out.append(
                         RefMatch(start, end, text[start:end], kind, act, None, _complete(under, p))

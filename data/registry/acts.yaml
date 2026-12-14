@@ -50,7 +50,11 @@ acts:
     title: Закон за задълженията и договорите
     short: ЗЗД
     forms: [Закона за задълженията и договорите]
-    promulgated: {year: 1950, number: 275, verified: false}
+    promulgated:
+      year: 1950
+      number: 275
+      verified: true
+      evidence: "ДВ бр. 102/2020, idMat=153952 — history note of the ЗД на ЗЗД"
 
   - slug: tz
     kind: zakon

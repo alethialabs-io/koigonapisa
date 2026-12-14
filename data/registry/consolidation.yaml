@@ -1047,6 +1047,60 @@ acts:
       inForce: "2024-08-10"
     base: {}
     amendments: []
+  zzd:
+    # Seed (issue #12). The act (ДВ бр. 275/1950) and its amendments up to 1990 predate
+    # the ДВ archive, so ЗЗД starts from the consolidated text the Ministry of Justice
+    # publishes on its own site (a ministry publishing an act of its domain, #34; as for НК
+    # and ЗНА), current through ДВ бр. 35/2021 (КС Решение № 4/2021). Nothing amends ЗЗД
+    # after it (see complete). The HTML and the text are pinned by sha256. The 1950 layout
+    # (алинеи without numbers, "I." / "1." headings) is read by murtvi.parse.seed.old_layout.
+    seed:
+      url: "https://mjs.bg/home/normdoc/2121934337"
+      original: "https://mjs.bg/home/normdoc/2121934337"
+      publisher: "Министерство на правосъдието"
+      origin: >-
+        Consolidated text served by the Ministry of Justice at mjs.bg ("Нормативни актове →
+        Закони"; also at justice.government.bg/home/normdoc/2121934337), in the same HTML
+        export layout as the НК and ЗНА seeds (body id "LatestEditionRepealed", history
+        line "Попр. ДВ. бр.2 от 5 Декември 1950г., обн. ДВ. бр.275 …"; the page declares an
+        xmlns:ciela namespace and the site's script renders these pages with a function
+        named PutCiela, so the export is from a commercial database's software, as the
+        manifests of НК and ЗНА say of theirs). Converted by
+        murtvi.parse.seed.apis_html_text.
+      captured: "2026-12-14"
+      fetched: "2026-12-14"
+      sha256: b4257078662e0fbc84e41e6b4668603aed9affa8402c406be292952ecc842fd8
+      format: "text/html"
+      converter: "murtvi.parse.seed.apis_html_text (lxml 6.2.1)"
+      text: seeds/zzd.txt
+      textSha256: 1569f3fe2d1ff4c4c396563c6bf075298fea9300ba6fddd0c0b5901dec42af89
+      layout: "1950"
+      through: {year: 2021, number: 35}
+      # бр. 35/2021 prints КС Решение № 4/2021 on § 2 of the ПЗР of the ЗД на ЗЗД (бр.
+      # 102/2020), not a provision of ЗЗД; that law is in force six months after its
+      # promulgation (its § 3): 2.06.2021, the latest "в сила от" in the seed's notes
+      inForce: "2021-06-02"
+    base: {}
+    amendments: []
+    complete:
+      through: "2026-12-14"
+      evidence: >-
+        The seed's history line: бр. 275/1950 … 50/2008, 96/2017, 42/2018, 102/2020,
+        35/2021. Checked against ДВ: every text that the ДВ archive's amending materials
+        give ЗЗД (72 texts in 10 materials: бр. 19/2003 idMat=101659, 42/2005 idMat=292,
+        43/2005 idMat=298, 36/2006 idMat=1746, 59/2007 idMat=3951, 92/2007 idMat=4394,
+        50/2008 idMat=5259, 96/2017 idMat=120044, 42/2018 idMat=126432, 102/2020
+        idMat=153952) is in the seed, or was repealed or replaced by a later one (Част трета
+        of 2003, repealed by the КМЧП in 2005; the words of 2006 in чл. 136, т. 2, replaced
+        in 2017); the pre-2009 issues were found on the ДВ issue list (broeveList.faces),
+        not on parliament.bg. Spelling aside ("прекъсването й" in ДВ, "ѝ" in the seed),
+        the texts are equal. After бр. 35/2021, every law of the 45th–52nd Народно събрание
+        (parliament.bg, A_ns_id 55–62) published in ДВ up to бр. 109/2026, ratifications
+        excepted (388 laws), was read on parliament.bg: none amends ЗЗД (8 only refer to
+        it). КС (constcourt.bg index, fetched 2026-12-10): the only ruling on ЗЗД, Решение
+        № 4/2021, is on § 2 of the ПЗР of the ЗД на ЗЗД, which the seed prints and the
+        seed reader cuts as the amending law's own provisions.
+
   zna:
     # Seed (issue #11). The act (ДВ бр. 27/1973) and its amendments of 1995 and 2003 are
     # not in the ДВ HTML archive. ЗНА starts from the Ministry of Justice's consolidated text

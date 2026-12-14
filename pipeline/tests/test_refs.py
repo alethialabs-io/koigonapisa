@@ -37,6 +37,7 @@ def test_registry_covers_the_slice(registry):
         "zop",
         "zna",
         "zsv",
+        "zzd",
         "zzlpspoin",
     }
     assert registry.get("gpk").promulgated.number == 59  # type: ignore[union-attr]
@@ -269,6 +270,24 @@ def test_units_named_relative_to_another(registry):
     assert got("Спорове за компетентност по т. 3 на ал. 1 от предходния член се", "chl-381") == [
         "chl-380/al-1/t-3"
     ]
+
+
+def test_a_unit_named_before_its_article(registry):
+    # ЗЗД (1950): "след вземанията по т. 6 на чл. 136" (чл. 137), "съгласно ал. 3 на чл. 244"
+    # (чл. 253); the points of чл. 136 are in its (unnumbered) first алинея
+    units = {"chl-136", "chl-136/al-1", "chl-136/al-1/t-6", "chl-136/al-2", "chl-244/al-3"}
+
+    def got(text, src):
+        refs = extract_refs(text, act="zzd", src=parse_slug(src), registry=registry,
+                            exists=lambda p: path_slug(p) in units)  # fmt: skip
+        return [(r.act, path_slug(r.path)) for r in refs]
+
+    assert got("се изплаща след вземанията по т. 6 на чл. 136.", "chl-137/al-1") == [
+        ("zzd", "chl-136/al-1/t-6")
+    ]
+    assert got("отговаря съгласно ал. 3 на чл. 244.", "chl-253/al-1") == [("zzd", "chl-244/al-3")]
+    # an article followed by its own алинея, or by another act, is not this form
+    assert got("по т. 6 на чл. 136, ал. 1", "chl-137/al-2")[-1] == ("zzd", "chl-136/al-1")
 
 
 def test_units_of_another_act_named_in_the_sentence(registry):

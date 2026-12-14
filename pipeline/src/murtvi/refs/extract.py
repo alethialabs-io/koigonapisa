@@ -234,7 +234,10 @@ _REL_AFTER_RE = re.compile(
     r"\s+(?:на|от)\s+(?:(?:предходн(?:ия|ата))\s+(?P<unit>член|алинея)\b|"
     r"(?:алинеи|алинея|ал\.)\s*(?P<paras>\d+[а-я]?(?:\s*(?:,|и)\s*\d+[а-я]?)*)\b"
     # "по т. 3 на ал. 1 от предходния член" (Конституция чл. 150, ал. 1)
-    r"(?P<prev>\s+(?:на|от)\s+предходния\s+член\b)?)"
+    r"(?P<prev>\s+(?:на|от)\s+предходния\s+член\b)?|"
+    # "след вземанията по т. 6 на чл. 136", "съгласно ал. 3 на чл. 244" (ЗЗД, 1950)
+    r"(?:чл\.|член)\s*(?P<art>\d+)(?P<art_s>[а-я])?(?![а-я\d])(?!\s*,?\s*(?:ал\.|т\.|б\.|буква|алинея|точка))"
+    r"(?!\s+(?:от|на)\s+(?:[А-Я]|същ)))"
 )
 #: "Ако деецът след деянието по предходния член …, наказанието е:" (НК чл. 343а, ал. 1)
 PREVIOUS_ARTICLE_RE = re.compile(r"\b(?:по|на)\s+предходния\s+член\b")
@@ -255,6 +258,9 @@ def previous_article(art: Segment, exists: Callable[[Path], bool]) -> Path | Non
 def _relative_bases(
     m: re.Match[str], src: Path, exists: Callable[[Path], bool] | None
 ) -> list[Path]:
+    if m.group("art"):
+        s = letter_index(m.group("art_s")) if m.group("art_s") else 0
+        return [(Segment(t="art", n=int(m.group("art")), s=s),)]
     if not src or src[0].t != "art":
         return []
     art = src[0]
@@ -568,7 +574,18 @@ def extract_refs(
                     continue
                 if rel:
                     for b in rel:
-                        out.append(RefMatch(start, end, text[start:end], kind, act, None, (*b, *p)))
+                        got = (*b, *p)
+                        if (
+                            exists is not None
+                            and not exists(got)
+                            and len(b) == 1
+                            and p[0].t == "item"
+                        ):
+                            # "по т. 6 на чл. 136" where ал. 1 of чл. 136 holds the points
+                            alts = {c for k in range(1, 30)
+                                    if exists(c := (b[0], Segment(t="para", n=k), *p))}  # fmt: skip
+                            got = alts.pop() if len(alts) == 1 else got
+                        out.append(RefMatch(start, end, text[start:end], kind, act, None, got))
                     prev_same = (*rel[-1], *p)
                     continue
                 path = _complete(src, p) if same_act and tail is None else p

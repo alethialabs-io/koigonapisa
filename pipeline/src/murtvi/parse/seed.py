@@ -51,7 +51,8 @@ _HIST_ITEM_RE = re.compile(
 )
 #: APIS form: "Обн., ДВ, бр. 92 от 28.11.1969 г., изм., бр. 54 от 11.07.1978 г., …"
 _HIST_APIS_ITEM_RE = re.compile(r"бр\.\s*(\d+)\s+от\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s*г")
-_HIST_LINE_RE = re.compile(r"^(?:Обн\.|обн\.),?\s*ДВ")
+#: ЗЗД's history line opens with its correction: "Попр. ДВ. бр.2 от 5 Декември 1950г., обн. …"
+_HIST_LINE_RE = re.compile(r"^(?:Обн\.|обн\.|Попр\.),?\s*ДВ")
 #: Start of the transitional provisions of an amending act appended by the consolidator.
 _FOREIGN_ZONE_RE = re.compile(r"разпоредби\s+(?:КЪМ|към)\s+\S", re.I)
 _JUNK_RE = re.compile(r"^(?:PAGE|NUMPAGES)\s+\\\*|^\s*$")
@@ -209,13 +210,146 @@ def parse_history(line: str) -> list[DvIssue]:
     return out
 
 
-def read_seed(text: str, *, type_word: str) -> SeedDoc:
+# --------------------------------------------------------------------------- 1950 layout
+
+#: ЗЗД (1950) heads its divisions "I. ОСНОВНИ ПРАВИЛА" / "1. ДОГОВОРИ" / "А) СКЛЮЧВАНЕ …"
+_OLD_ROMAN_HEAD_RE = re.compile(r"^([IVXL]+)\.\s*(\S.*)$")
+_OLD_ARABIC_HEAD_RE = re.compile(r"^(\d+)\.\s+(\S.*)$")
+_OLD_LETTER_HEAD_RE = re.compile(r"^[А-Я]\)\s+\S")
+_OLD_PART_RE = re.compile(r"^(?:ОБЩА|ОСОБЕНА)\s+ЧАСТ$|^ЧАСТ\s+\S+")
+_OLD_ART_RE = re.compile(r"^Чл\.\s*\d+[а-я]?\.\s*")
+#: Consolidator notes at the start of a paragraph, kept in place ("(Изм. - ДВ, …)")
+_OLD_LEAD_NOTES_RE = re.compile(r"^(?:\((?!Ал\.)[^()]*?ДВ[^()]*\)\s*)*")
+#: "(Ал. 2 изм. - ДВ, бр. 12 от 1993 г.)", "(Ал. 3 и 4 отм. - …)", "(Ал. 2, 3, 4, 5, зал. - …)"
+_OLD_AL_NOTE_RE = re.compile(
+    r"^\(Ал\.\s*((?:\d+[а-я]?(?:\s*,\s*|\s+и\s+)?)+?),?\s+"
+    r"(изм|доп|отм|зал|нова|нов)\.?\s*((?:-|–)\s*ДВ[^()]*)\)\s*"
+)
+_OLD_ITEM_RE = re.compile(r"^(?:\d+[а-я]?\.|[а-я]\))\s")
+
+
+def _upper(s: str) -> bool:
+    letters = re.sub(r"[^А-Яа-яA-Za-z]", "", s)
+    return bool(letters) and letters == letters.upper()
+
+
+def old_layout(text: str) -> str:
+    """A 1950 act's consolidated text in the shape of a modern ДВ text (ЗЗД, #12).
+
+    ЗЗД does not number its алинеи: each paragraph of an article is one, and laws cite
+    them by count ("чл. 19, ал. 3"); a point ("1. …", "а) …") belongs to the paragraph
+    before it. Where an article has several paragraphs they get "(1)", "(2)", …, counted
+    as the consolidator's notes count them ("(Ал. 2 отм. - ДВ, …)", which becomes "(2)
+    (Отм. - ДВ, …)"); a note that disagrees with the count is an error. An article that
+    already numbers its алинеи (one added by a modern law) is left alone.
+
+    Headings: "ОБЩА ЧАСТ" / "ОСОБЕНА ЧАСТ" / "ЧАСТ ТРЕТА" are parts, "I. …" chapters,
+    "1. …" sections of the chapter, in capitals; "А) …" stays a line before the article
+    it heads. In the closing provisions, the 1950 amendments of other acts ("ИЗМЕНЕНИЯ НА
+    ДРУГИ ЗАКОНИ", §§ 1 – 3: new articles of the Закон за гражданското съдопроизводство
+    and the Закон за привилегиите и ипотеките, printed without quotes) are not provisions
+    of this act and are left out; "ПРЕХОДНИ ПРАВИЛА" is the transitional zone (§§ 4 – 7).
+    """
+    out: list[str] = []
+    art: list[str] = []
+    skipping = False
+
+    def flush() -> None:
+        if art:
+            out.extend(_number_alineas(art))
+            art.clear()
+
+    for line in text.splitlines():
+        s = line.strip()
+        bare = _NOTE_RE.sub(" ", s).strip()
+        if s == "ИЗМЕНЕНИЯ НА ДРУГИ ЗАКОНИ":
+            flush()
+            skipping = True
+            continue
+        if s == "ПРЕХОДНИ ПРАВИЛА":
+            flush()
+            skipping = False
+            out.append("Преходни разпоредби")
+            continue
+        if skipping:
+            continue
+        if _OLD_ART_RE.match(s):
+            flush()
+            art.append(s)
+            continue
+        if _upper(bare) and (
+            _OLD_PART_RE.match(bare)
+            or _OLD_ROMAN_HEAD_RE.match(bare)
+            or _OLD_ARABIC_HEAD_RE.match(bare)
+            or _OLD_LETTER_HEAD_RE.match(bare)
+        ):
+            flush()
+            if m := _OLD_ROMAN_HEAD_RE.match(s):
+                s = f"Глава {m.group(1)} {m.group(2)}"
+            elif m := _OLD_ARABIC_HEAD_RE.match(s):
+                s = f"Раздел {m.group(1)} {m.group(2)}"
+            out.append(s)
+            continue
+        if art and not parse_zone(bare) and not _FOREIGN_ZONE_RE.search(s):
+            art.append(s)
+            continue
+        flush()
+        out.append(s)
+    flush()
+    return "\n".join(out) + "\n"
+
+
+def _number_alineas(art: list[str]) -> list[str]:
+    head = _OLD_ART_RE.match(art[0])
+    assert head is not None
+    first = art[0][head.end() :]
+    lead = _OLD_LEAD_NOTES_RE.match(first)
+    rest = first[lead.end() :] if lead else first
+    numbered = re.compile(r"^\(\d+[а-я]?\)\s")
+    if numbered.match(rest) or any(numbered.match(x) for x in art[1:]):
+        return art  # numbered by a modern law
+    paras: list[list[str]] = [[art[0]]]
+    for x in art[1:]:
+        if _OLD_ITEM_RE.match(x) or (_NOTE_RE.fullmatch(x) and not _OLD_AL_NOTE_RE.match(x)):
+            paras[-1].append(x)
+        elif (m := _OLD_AL_NOTE_RE.match(x)) and len(re.findall(r"\d+", m.group(1))) > 1:
+            for _ in re.findall(r"\d+", m.group(1)):
+                paras.append([x])  # one repealed алинея per number, same note
+        else:
+            paras.append([x])
+    if len(paras) == 1 and not _OLD_AL_NOTE_RE.match(rest):
+        return art
+    out: list[str] = []
+    for k, para in enumerate(paras, start=1):
+        line = para[0]
+        if k == 1:
+            pre = art[0][: head.end() + (lead.end() if lead else 0)]
+            body = line[len(pre) :]
+        else:
+            pre, body = "", line
+        if m := _OLD_AL_NOTE_RE.match(body):
+            nums = [int(n) for n in re.findall(r"\d+", m.group(1))]
+            if k not in nums:
+                names = ", ".join(map(str, nums))
+                raise ValueError(f"seed: note names ал. {names}, but it is ал. {k}: {line[:80]!r}")
+            verb = {"нов": "Нова", "нова": "Нова"}.get(m.group(2), m.group(2).capitalize() + ".")
+            body = f"({verb} {m.group(3)}) " + body[m.end() :]
+        out.append(f"{pre}({k}) {body}".rstrip())
+        out.extend(para[1:])
+    return out
+
+
+def read_seed(text: str, *, type_word: str, layout: str | None = None) -> SeedDoc:
     """Clean a seed's plain text (one paragraph per line)."""
     lines: list[str] = [type_word]
     history: list[DvIssue] = []
     notes: dict[int, list[SeedNote]] = {}
     leftovers: list[str] = []
     started = False
+    if layout == "1950":
+        text = old_layout(text)
+    elif layout is not None:
+        raise ValueError(f"seed: unknown layout {layout!r}")
     raw_lines = text.splitlines()
     dropped = 0
     for k, raw in enumerate(raw_lines):
@@ -454,6 +588,7 @@ __all__ = [
     "SeedDoc",
     "SeedNote",
     "apis_html_text",
+    "old_layout",
     "parliament_nav_text",
     "parse_history",
     "read_note",

@@ -131,6 +131,8 @@ _ART_RE = re.compile(
     r"(?:\.\s*|\s+(?=\(1\)))(.*)$"
 )
 _ART_SOLE_RE = re.compile(r"^Член\s+единствен\.\s*(.*)$")
+#: "Параграф единствен. …" (ЗЗД, заключителна разпоредба of ДВ бр. 50/2008): § 1 of its zone
+_SEC_SOLE_RE = re.compile(r"^Параграф\s+единствен\.\s*(.*)$")
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 # The space after "1." / "а)" is sometimes missing in ДВ HTML ("1.пълнотата …").
@@ -170,6 +172,7 @@ def _is_unit_start(line: str) -> bool:
     return bool(
         _ART_RE.match(line)
         or _ART_SOLE_RE.match(line)
+        or _SEC_SOLE_RE.match(line)
         or _SEC_RE.match(line)
         or _PARA_RE.match(line)
         or _ITEM_RE.match(line)
@@ -440,6 +443,8 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             b.top_unit(seg, m.group(4), i)
         elif m := _ART_SOLE_RE.match(line):
             b.top_unit(Segment(t="art", n=1), m.group(1), i)
+        elif m := _SEC_SOLE_RE.match(line):
+            b.top_unit(Segment(t="sec", n=1, zone=b.zone), m.group(1), i)
         elif m := _SEC_RE.match(line):
             seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)), sup=_sup(m.group(3)),
                           zone=b.zone)  # fmt: skip

@@ -579,6 +579,17 @@ def test_an_article_of_another_act_amended_by_this_one_is_spent(registry: Regist
     from murtvi.export.build import _OTHER_ACT_LEAD_RE
 
     assert _OTHER_ACT_LEAD_RE.match("Член 271 от Наказателния кодекс се изменя, както следва:")
+    # ЗНА of 1973, § 4
+    assert _OTHER_ACT_LEAD_RE.match("Член 2 от Закона за задълженията и договорите се отменява.")
+
+
+def test_a_commencement_that_repeals_other_acts_is_spent() -> None:
+    # ЗЗД, ПР § 4: "… и отменява: 1. Закона за задълженията и договорите. 2. Търговския
+    # закон, с изключение на чл. 14 – 26, …": the articles of the repealed acts
+    from murtvi.export.build import _REPEALS_ACTS_RE
+
+    assert _REPEALS_ACTS_RE.match("Настоящият закон влиза в сила от 1 януари 1951 г. и отменява:")
+    assert not _REPEALS_ACTS_RE.match("Законът влиза в сила от 1 януари 2027 г.")
 
 
 def test_a_seeded_acts_unchanged_words_date_from_its_promulgation() -> None:

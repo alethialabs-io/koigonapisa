@@ -275,7 +275,7 @@ def load_seed(spec: dict[str, Any], kind: str) -> tuple[Source, SeedDoc]:
     text = path.read_text(encoding="utf-8")
     if (got := sha256_text(text)) != spec["textSha256"]:
         raise ValueError(f"seed {path}: sha256 {got} != recorded {spec['textSha256']}")
-    doc = read_seed(text, type_word=_TYPE_WORD.get(kind, "ЗАКОН"))
+    doc = read_seed(text, type_word=_TYPE_WORD.get(kind, "ЗАКОН"), layout=spec.get("layout"))
     last = doc.last
     want = spec.get("through") or {}
     if want and (last.year, last.number) != (want.get("year"), want.get("number")):
@@ -1398,6 +1398,17 @@ _OTHER_ACT_LEAD_RE = re.compile(
     r"^(?:Във|В)\s+(?:Закона|Кодекса|Указа|Наредбата|Правилника)\s+за\s+[^:;.()]{3,200}:"
     # "§ 3. Член 271 от Наказателния кодекс се изменя, както следва: …" (ЗАНН of 1969)
     r"|^(?:Член|Чл\.)\s+\d+[а-я]?\s+от\s+[А-Я][^():;]{3,120}?\s+се\s+(?:изменя|допълва)"
+    # "§ 4. Член 2 от Закона за задълженията и договорите се отменява." (ЗНА of 1973)
+    r"|^(?:Член|Чл\.)\s+\d+[а-я]?\s+от\s+[А-Я][^():;]{3,120}?\s+се\s+отменя(?:ва)?\b"
+)
+
+
+#: "§ 4. Настоящият закон влиза в сила от 1 януари 1951 г. и отменява: 1. Закона за
+#: задълженията и договорите. 2. Търговския закон, с изключение на чл. 14 – 26, …" (ЗЗД, ПР):
+#: its points name the acts it repealed and their articles, never this act's
+_REPEALS_ACTS_RE = re.compile(
+    r"^(?:Законът|Кодексът|Този закон|Настоящият закон|Този кодекс|Настоящият кодекс)"
+    r"\s+влиза\s+в\s+сила\b[^:]{0,200}?\bи\s+отменя(?:ва)?\s*:"
 )
 
 
@@ -1411,7 +1422,11 @@ def _amending_units(c: Consolidated) -> set[str]:
         if (
             len(n.path) == 1
             and n.path[0].t == "sec"
-            and (_CTX_ACT_RE.match(n.text) or _OTHER_ACT_LEAD_RE.match(n.text))
+            and (
+                _CTX_ACT_RE.match(n.text)
+                or _OTHER_ACT_LEAD_RE.match(n.text)
+                or _REPEALS_ACTS_RE.match(n.text)
+            )
         ):
             out.add(slug)
     return {s for s in c.history.versions if any(s == o or s.startswith(o + "/") for o in out)}

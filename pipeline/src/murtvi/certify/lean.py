@@ -65,8 +65,9 @@ def unit_key(act: str, path: Iterable[Segment]) -> sem.UnitKey:
 
 def lean_seg(k: sem.SegKey) -> str:
     t, n, s, sup, zone = k
-    if t in ("part", "division", "chapter", "section"):
-        # "част четвърта „а“" (ЗДДС, ДВ бр. 96/2019): a part may carry a suffix too
+    if t in ("part", "division", "chapter", "section", "annex"):
+        # "част четвърта „а“" (ЗДДС, ДВ бр. 96/2019): a part may carry a suffix too; an
+        # annex is `.annex n s` (the sole unnumbered "Приложение" is `.annex 0 0`)
         return f".{t} {n} {s}"
     if t == "letter":
         # a подбуква („бб“) is `.letter 2 2`; a plain буква keeps the short form

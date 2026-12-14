@@ -23,7 +23,15 @@ from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from murtvi.legal.alphabet import letter_index
-from murtvi.legal.paths import RANK, ZONES, parse_heading, parse_slug, parse_zone, path_slug
+from murtvi.legal.paths import (
+    RANK,
+    ZONES,
+    in_annex,
+    parse_heading,
+    parse_slug,
+    parse_zone,
+    path_slug,
+)
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
 from murtvi.parse.structure import SUBLETTER_RE, ParsedAct, bare_title, cyrillic_letter
@@ -92,13 +100,16 @@ def is_prefix(prefix: Path, path: Path) -> bool:
 
 
 _ZONE_ORDER: dict[Zone | None, int] = {None: 0, **{z: i + 1 for i, z in enumerate(ZONES)}}
+#: Annexes follow the act's last zone.
+_ANNEX_ORDER = len(ZONES) + 1
 
 
 def order_key(path: Path) -> tuple[tuple[int, int, int, int, int], ...]:
-    """Document order: body, then ДР/ПР/ЗР/ПЗР/ПДР; within a level by number."""
+    """Document order: body, then ДР/ПР/ЗР/ПЗР/ПДР, then the annexes; within a level by
+    number."""
     out = []
     for i, s in enumerate(path):
-        z = _ZONE_ORDER.get(s.zone, 0) if s.t == "sec" else 0
+        z = _ZONE_ORDER.get(s.zone, 0) if s.t == "sec" else _ANNEX_ORDER if s.t == "annex" else 0
         out.append((z if i == 0 else 0, RANK[s.t], s.n, s.s, s.sup))
     return tuple(out)
 
@@ -231,7 +242,13 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
             # a раздел sits inside its глава (base slugs "glava-56/razdel-1"): nest it
             # under the глава this payload opened, or under the anchor's глава
             hp: Path = (h[0],)
-            if h[0].t == "section":
+            if in_annex(anchor):
+                # "„Част трета / 1. Зърно …“" for an annex (ДВ бр. 18/2020, § 63, т. 2): a
+                # part of the annex, and the points after it are its own
+                up = art if art is not None and in_annex(art) else anchor
+                hp = (*[s for s in up if RANK[s.t] < RANK[h[0].t]], h[0])
+                art, para, item, letter = hp, None, None, None
+            elif h[0].t == "section":
                 ch = chap or tuple(s for s in anchor[:1] if s.t == "chapter")
                 hp = (*ch, h[0])
             elif h[0].t == "chapter":
@@ -672,6 +689,19 @@ class ActState:
         # one occurrence once, though two targets reach it (ЗВЕРБ § 37, т. 16 named ЗДДС чл.
         # 152, ал. 5, т. 1 twice: its lead-in and the point)
         hits = list({(n.slug, i): (n, i) for n, i in self._occurrences(scope, needle, op)}.values())
+        if (
+            not hits
+            and not op.heading
+            and op.targets
+            and all(len(t) == 1 and t[0].t == "annex" for t in op.targets)
+        ):
+            # "В приложение № 10 думите „чл. 115“ се заменят с „чл. 72, ал. 4“" (ДВ бр.
+            # 86/2018, § 128 on ЗОП): the words are in what the annex is attached to, its
+            # title "Приложение № 10 към чл. 115"
+            titled = replace(op, heading=True)
+            if hits := self._occurrences(scope, needle, titled):
+                step.warnings.append(f"„{needle}“ is in the title of the annex")
+                op = titled
         if not hits and needle[:1].islower() and (op.kind in ("insert-words", "replace-words")
                                                   or to_end):  # fmt: skip
             # "В ал. 5 след думата „разрешението“ се добавя „по ал. 3“" in "Разрешението се
@@ -1627,7 +1657,9 @@ def _inside_put(n: Node, i: int, needle: str, put: list[tuple[str, int, str]]) -
 
 
 def _is_heading(n: Node) -> bool:
-    return bool(n.path) and RANK[n.path[-1].t] < 0
+    """A heading of the act's body (част … раздел), placed before its first article. An
+    annex and the части and раздели inside it nest by path and sort as units."""
+    return bool(n.path) and RANK[n.path[-1].t] < 0 and n.path[0].t != "annex"
 
 
 def _heading_chain(st: ActState, slug: str) -> list[Node]:

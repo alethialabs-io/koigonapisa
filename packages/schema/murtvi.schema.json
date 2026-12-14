@@ -41,7 +41,7 @@
       ]
     },
     "Segment": {
-      "description": "One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the Bulgarian alphabet (а=1, б=2, …), so чл. 12а = {t:'art', n:12, s:1}. For 'letter' (буква), n is the letter's index. A подбуква (\"аа)\") is a 'letter' segment under its буква with s set to its second letter: подбуква „гг“ = {t:'letter', n:4, s:4}, slug b-gg.",
+      "description": "One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the Bulgarian alphabet (а=1, б=2, …), so чл. 12а = {t:'art', n:12, s:1}. For 'letter' (буква), n is the letter's index. A подбуква (\"аа)\") is a 'letter' segment under its буква with s set to its second letter: подбуква „гг“ = {t:'letter', n:4, s:4}, slug b-gg. An 'annex' (приложение) is a top-level unit after the act's provisions: Приложение № 1 = {t:'annex', n:1}, slug pril-1; a sole unnumbered Приложение has n 0, slug pril. Inside an annex the path nests fully (annex, част, раздел, точка, буква); a раздел designated by a letter alone (раздел „Б“) is {t:'section', n:0, s:2}, slug razdel-b.",
       "type": "object",
       "required": [
         "t",
@@ -59,7 +59,8 @@
             "para",
             "item",
             "letter",
-            "sec"
+            "sec",
+            "annex"
           ]
         },
         "n": {

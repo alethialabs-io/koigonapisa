@@ -5,11 +5,23 @@
  * Structural paths of Bulgarian legal provisions: the segment model from the schema,
  * the URL slug grammar (`chl-12a/al-3/t-2/b-v`) and the Bulgarian citation form
  * (`чл. 12а, ал. 3, т. 2, б. „в“`). A подбуква („гг“) is a letter segment under its буква with
- * both its letters, `{ t: "letter", n: 4, s: 4 }`: slug `b-gg`, label `б. „гг“`. Pure and dependency-free so the demo-data
- * generator can run it under plain Node type stripping.
+ * both its letters, `{ t: "letter", n: 4, s: 4 }`: slug `b-gg`, label `б. „гг“`. An annex (приложение) is a
+ * top-level step `{ t: "annex", n: 1 }` (slug `pril-1`, label `Приложение № 1`; the sole unnumbered one has n 0,
+ * slug `pril`); inside it a раздел designated by its letter alone is `{ t: "section", n: 0, s: 2 }` (slug `razdel-b`,
+ * label `раздел „Б“`). Pure and dependency-free so the demo-data generator can run it under plain Node type stripping.
  */
 
-export type SegmentType = "part" | "division" | "chapter" | "section" | "art" | "para" | "item" | "letter" | "sec";
+export type SegmentType =
+  | "part"
+  | "division"
+  | "chapter"
+  | "section"
+  | "art"
+  | "para"
+  | "item"
+  | "letter"
+  | "sec"
+  | "annex";
 export type Zone = "dr" | "pr" | "zr" | "pzr" | "pdr";
 
 export interface Seg {
@@ -46,6 +58,7 @@ const SLUG_PREFIX: Record<SegmentType, string> = {
   item: "t",
   letter: "b",
   sec: "par",
+  annex: "pril",
 };
 
 const LABEL_PREFIX: Record<SegmentType, string> = {
@@ -58,6 +71,7 @@ const LABEL_PREFIX: Record<SegmentType, string> = {
   item: "т.",
   letter: "б.",
   sec: "§",
+  annex: "Приложение",
 };
 
 export const ZONE_LABEL: Record<Zone, string> = {
@@ -108,6 +122,8 @@ function letterStep(token: string): Seg | null {
 export function segmentSlug(seg: Seg): string {
   const prefix = SLUG_PREFIX[seg.t];
   if (seg.t === "letter") return `${prefix}-${latinOf(seg.n)}${seg.s ? latinOf(seg.s) : ""}`;
+  if (seg.t === "annex" && !seg.n) return prefix; // the sole annex, "Приложение" without a number
+  if (lettered(seg)) return `${prefix}-${latinOf(seg.s!)}`; // раздел „Б“: razdel-b
   const suffix = seg.s ? latinOf(seg.s) + (seg.sup ? String(seg.sup) : "") : seg.sup ? `_${seg.sup}` : "";
   return `${prefix}-${seg.n}${suffix}`;
 }
@@ -119,6 +135,13 @@ export function pathSlug(path: Seg[]): string {
 
 // chl-143ya1 (canonical) and chl-143ya-1 (older form) both read as чл. 143я¹; par-1-dr (older form)
 // as dr/par-1.
+/** A част or раздел of an annex designated by its letter alone (раздел „Б“ = section 0/2). */
+function lettered(seg: Seg): boolean {
+  return (seg.t === "part" || seg.t === "section") && seg.n === 0 && !!seg.s;
+}
+
+const LETTERED_STEP_RE = /^(chast|razdel)-([a-z]+)$/;
+
 const STEP_RE = /^([a-z]+)-(\d+)([a-z]*)(\d*)(?:-(\d+)|_(\d+))?(?:-([a-z]+))?$/;
 const LETTER_STEP_RE = /^b-([a-z]+)$/;
 
@@ -131,6 +154,18 @@ export function parsePathSlug(slug: string): Seg[] | null {
     if (ZONES.includes(step as Zone)) {
       if (zone) return null;
       zone = step as Zone;
+      continue;
+    }
+    if (step === "pril") {
+      if (zone) return null;
+      out.push({ t: "annex", n: 0 });
+      continue;
+    }
+    const head = LETTERED_STEP_RE.exec(step);
+    if (head) {
+      const s = indexOfLatin(head[2]!);
+      if (!s || zone) return null;
+      out.push({ t: head[1] === "chast" ? "part" : "section", n: 0, s });
       continue;
     }
     const letter = LETTER_STEP_RE.exec(step);
@@ -182,6 +217,9 @@ export function superscript(n: number): string {
 /** One segment in Bulgarian citation form: `чл. 12а`, `б. „в“`, `б. „гг“` (a подбуква), `§ 1`. */
 export function segmentLabel(seg: Seg): string {
   if (seg.t === "letter") return `б. „${letterOf(seg.n)}${seg.s ? letterOf(seg.s) : ""}“`;
+  if (seg.t === "annex" && !seg.n) return LABEL_PREFIX.annex;
+  if (seg.t === "annex") return `${LABEL_PREFIX.annex} № ${seg.n}${seg.s ? letterOf(seg.s) : ""}`;
+  if (lettered(seg)) return `${LABEL_PREFIX[seg.t]} „${letterOf(seg.s!).toUpperCase()}“`;
   const suffix = (seg.s ? letterOf(seg.s) : "") + (seg.sup ? superscript(seg.sup) : "");
   return `${LABEL_PREFIX[seg.t]} ${seg.n}${suffix}`;
 }

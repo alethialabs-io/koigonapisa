@@ -183,8 +183,9 @@ def test_sentence_repeal_annex_and_sole_paragraph() -> None:
     _apply(st, "В чл. 201, ал. 2 изречение второ се отменя.")
     assert st.nodes["chl-201/al-2"].status == "live"
     assert st.nodes["chl-201/al-2"].text == "Първо изречение."
+    # ДВ бр. 86/2018, § 129 (ЗОП): the annex, never the ал. 5 it is attached to (#32)
     ops, _ = classify_text("Приложение № 11 към чл. 71, ал. 5 се отменя.", _Ctx(), unit="§ 129")
-    assert [(o.kind, o.targets) for o in ops] == [("unparsed", [])]
+    assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [("repeal", ["pril-11"])]
     ins = split_instructions(["ЗАКОН", "за допълнение на Закона за проба",
                               "Параграф единствен. В чл. 1 се създава ал. 3:"])  # fmt: skip
     assert [path_slug(i.path) for i in ins] == ["par-1"]
@@ -1079,13 +1080,20 @@ def test_section_title_quoted_in_its_heading() -> None:
     assert st.nodes["glava-9/razdel-2a"].heading == "Конкурс за повишаване в длъжност"
 
 
-def test_instructions_on_an_annex_are_never_units_of_the_act() -> None:
+def test_instructions_on_an_annex_are_units_of_the_annex() -> None:
     """ "В приложение № 2 към глава деветнадесета „а“ се създава част трета:" (ДВ бр.
-    18/2020, § 63, т. 2) is no "част трета" of ЗДДС; so are the points under such a context."""
+    18/2020, § 63, т. 2) is no "част трета" of ЗДДС but of its приложение № 2; so are the
+    points under such a context. "В приложенията" names no one annex: still not applied."""
     ops, sub = classify_text("В приложение № 2 към глава деветнадесета „а“ се създава част трета:",
                              _Ctx(), payload=["„Част трета", "1. Зърно.“"])  # fmt: skip
-    assert [(o.kind, o.note, o.targets) for o in ops] == [("unparsed", "annex", [])]
+    assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [
+        ("insert", ["pril-2/chast-3"])
+    ]
     ops, _ = classify_text("В т. 3 думата „отпадъци“ се заменя с „стоки“.", sub)
+    assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [
+        ("replace-words", ["pril-2/t-3"])
+    ]
+    ops, sub = classify_text("В приложенията думата „отпадъци“ се заменя с „стоки“.", _Ctx())
     assert [(o.kind, o.note) for o in ops] == [("unparsed", "annex")]
 
 

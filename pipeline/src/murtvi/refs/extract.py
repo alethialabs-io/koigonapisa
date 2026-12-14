@@ -31,6 +31,7 @@ from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import (
     Target,
     format_path,
+    in_annex,
     is_subletter,
     parse_citation,
     path_slug,
@@ -168,6 +169,10 @@ def _complete(src: Path, cited: Path) -> Path:
         return (cited[0].model_copy(update={"zone": src[0].zone}), *cited[1:])
     if r <= 0:
         return cited
+    if in_annex(src):
+        # "… разходи по т. 5" (ППЗОП, приложение № 1, т. 1): a point of the annex; its
+        # paths nest fully, through its части and раздели
+        return (*[s for s in src if seg_rank(s) < r], *cited)
     prefix = [s for s in src if 0 <= seg_rank(s) < r]
     if not prefix:
         return cited
@@ -746,6 +751,10 @@ def extract_refs(
                     }
                     if len(alts) == 1:
                         path = alts.pop()
+                if same_act and in_annex(path) and len(src) == 1 and path != p:
+                    # "… т. 6, 9 и 11" in the text of an annex read as one unit (ЗОП,
+                    # приложение № 5, a table): points of it we do not have, not missing ones
+                    continue
                 out.append(RefMatch(start, end, text[start:end], kind, target_act, act_text, path))
                 if same_act:
                     prev_same, prev_same_at = path, start

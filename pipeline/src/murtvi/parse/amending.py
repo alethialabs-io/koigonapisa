@@ -37,9 +37,12 @@ from typing import Any, Literal
 import regex
 
 from murtvi.legal.paths import (
+    ANNEX_RE,
     ZONE_PHRASE,
     Target,
+    annex_segment,
     format_path,
+    in_annex,
     parse_citation,
     parse_heading,
     path_slug,
@@ -494,10 +497,14 @@ def _heading_path(text: str) -> Path:
 
 
 def _merge(ctx: Path, local: Path) -> Path:
-    """Attach a relative path under a context path ("В чл. 121" + "ал. 2")."""
+    """Attach a relative path under a context path ("В чл. 121" + "ал. 2"). Inside an
+    annex the path nests fully: "В приложението … в част I" + "раздел „Б“" + "буква „ц“"
+    is the буква of that раздел of that част (ДВ бр. 88/2023, § 30)."""
     if not local:
         return ctx
     r = seg_rank(local[0])
+    if in_annex(ctx) and not in_annex(local):
+        return (*[s for s in ctx if seg_rank(s) < r], *local)
     if r >= 0:
         keep = [s for s in ctx if 0 <= seg_rank(s) < r]
     else:
@@ -560,8 +567,7 @@ class _Ctx:
     stacked: bool = False
     #: All units an enumerated context names ("В т. 4 и 9 думата …"); ``path`` is the last.
     many: tuple[Path, ...] = ()
-    #: The context is an annex ("В приложение № 2 към глава деветнадесета „а“ …"), which
-    #: our paths do not model.
+    #: The context is an annex we cannot name ("В приложенията …"); a named one is a path.
     annex: bool = False
     #: The context is a point whose own text holds a numbered list, and the instruction
     #: below it names one of that list's points ("1. В т. 29: … б) точка 4 се изменя така",
@@ -569,7 +575,75 @@ class _Ctx:
     inner: bool = False
 
 
-_ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложение(?:\s*№\s*\d+[а-я]?)?\b", regex.I)
+_ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложени", regex.I)
+#: What an annex is attached to: "към закона", "към чл. 3, ал. 1 и 3", "към глава
+#: деветнадесета „а“"; it names the annex, no unit inside it.
+_ANNEX_OF_ACT_RE = regex.compile(r"\s+към\s+(?:закона|кодекса|правилника|наредбата)\b", regex.I)
+_ANNEX_OF_RE = regex.compile(r"\s+към\s+", regex.I)
+#: "ал. 1 т. 3" without the comma: the deeper designator is no longer the citation the annex
+#: is attached to ("В приложение № 20 към чл. 187, ал. 1 т. 3 се изменя така:", ДВ бр.
+#: 86/2018, § 130 on ЗОП: т. 3 of the annex)
+_COMMALESS_TAIL_RE = regex.compile(r"(?<=\d[а-я]?)\s+(?=(?:т|б)\.\s*[\dа-я„])")
+_IN_HEADING_RE = regex.compile(r"\s*,?\s*(?:(?:във|в)\s+)?(?=(?:част|раздел)\s)", regex.I)
+
+
+def _annex_of_end(text: str, pos: int) -> int | None:
+    """The end of what the annex named before ``pos`` is attached to ("към чл. 3, ал. 1 и
+    3"), ``pos`` itself when nothing is named, ``None`` when it cannot be read."""
+    if (mo := _ANNEX_OF_ACT_RE.match(text, pos)) is not None:
+        return mo.end()
+    if (mo := _ANNEX_OF_RE.match(text, pos)) is None:
+        return pos
+    if (cm := parse_citation(text, mo.end())) is not None:
+        cut = _COMMALESS_TAIL_RE.search(text, mo.end(), cm.end)
+        return cut.start() if cut is not None else cm.end
+    if (h := parse_heading(text[mo.end() :])) is not None:
+        return len(text) - len(h[1]) if h[1] else len(text)
+    return None
+
+
+def _annexes(subject: str) -> list[Path]:
+    """ "Приложение № 1 към чл. 100, т. 1 и приложение № 2 към чл. 100, т. 3 и чл. 108,
+    ал. 2, т. 1" (ДВ бр. 69/2008, § 6, т. 5 on ЗКПО): the annexes a subject names whole;
+    ``[]`` when it names anything else."""
+    out: list[Path] = []
+    pos, text = 0, subject.strip()
+    while pos < len(text):
+        if out and (sep := regex.match(r"\s*(?:,\s*(?:и\s+)?|\s+и\s+)", text[pos:])) is not None:
+            pos += sep.end()
+        ma = ANNEX_RE.match(text, pos)
+        if ma is None:
+            return []
+        out.append((annex_segment(ma),))
+        end = _annex_of_end(text, ma.end())
+        if end is None:
+            return []
+        pos = end
+    return out
+
+
+def _read_annex(text: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
+    """ "В приложението към закона в част I …" (ДВ бр. 88/2023, § 30 on ЗЗЛПСПОИН) / "В
+    приложение № 4 към чл. 66, ал. 2, т. 4 и 5 …": the annex, and the част or раздел of it
+    named next, as the context path; ``None`` when no single annex is named."""
+    mv = _ANNEX_CTX_RE.match(text)
+    if mv is None:
+        return None
+    ma = ANNEX_RE.match(text, mv.end() - len("приложени"))
+    if ma is None:
+        return None
+    path: Path = (annex_segment(ma),)
+    pos = _annex_of_end(text, ma.end())
+    if pos is None:
+        return None
+    while (mi := _IN_HEADING_RE.match(text, pos)) is not None:
+        h = parse_heading(text[mi.end() :])
+        if h is None or h[0].t not in ("part", "section"):
+            break
+        path = _merge(path, (h[0],))
+        pos = len(text) - len(h[1]) if h[1] else len(text)
+    rest = text[pos:].strip(" ,")
+    return _Ctx(ctx.act, path, None, ctx.stacked, inner=False), rest
 
 
 def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
@@ -630,7 +704,10 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         return ctx, rest
     if (h := parse_heading(body)) is not None:
         seg, tail = h
-        ctx = _Ctx(ctx.act, (seg,), ctx.zone, ctx.stacked)
+        # "1. В раздел „Б“ се създава буква „ц“:" under "В приложението … в част I": the
+        # раздел of that част of the annex (ДВ бр. 88/2023, § 30)
+        path = _merge(ctx.path, (seg,)) if in_annex(ctx.path) else (seg,)
+        ctx = _Ctx(ctx.act, path, ctx.zone, ctx.stacked)
         return ctx, tail
     return ctx, rest
 
@@ -803,9 +880,9 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                    in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
-    if ctx.annex or _ANNEX_CTX_RE.match(text):
-        # "В приложение № 2 към глава деветнадесета „а“ се създава част трета:" (ДВ бр.
-        # 18/2020, § 63, т. 2): never a unit of the act; so the points under it
+    annex = _read_annex(text, ctx) if not ctx.annex else None
+    if annex is None and (ctx.annex or _ANNEX_CTX_RE.match(text)):
+        # "В приложенията …": no one annex named; so the points under it
         ctx = replace(ctx, annex=True)
         return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
     # "В чл. 60, ал. 1 и 3, чл. 88, ал. 4 навсякъде, чл. 89, ал. 1, … думите „републиканския
@@ -814,7 +891,15 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     mid = regex.search(r"(?<=\d[а-я]?)\s+навсякъде\s*,\s*(?=(?:чл|ал|т)\.\s*\d)", text)
     if mid is not None:
         text = f"{text[: mid.start()]}, {text[mid.end() :]}"
-    ctx, rest = _read_context(text, ctx)
+    if annex is not None:
+        # "В приложението към закона в част I се правят следните допълнения:" (ДВ бр.
+        # 88/2023, § 30): the annex, and the part of it named, is the context
+        ctx, rest = annex
+        if (mi := regex.match(r"^(?:във|в)\s+", rest, regex.I)) is not None:
+            ctx, rest = _read_context("В " + rest[mi.end() :], ctx)
+    else:
+        ctx, rest = _read_context(text, ctx)
+    rest = regex.sub(r"\bбувка\b", "буква", rest)  # "се създава бувка „г“" (ДВ бр. 88/2023, § 30)
     rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
     rest = _close_nested(rest)
     rest = _punctuation_as_words(rest)
@@ -1064,6 +1149,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 hps: list[Path] = [
                     (*ch, h[0]) if h[0].t == "section" else (h[0],) for h in headings
                 ]
+                if in_annex(ctx.path):
+                    # "В приложение № 2 към глава деветнадесета „а“ се създава част трета:"
+                    # (ДВ бр. 18/2020, § 63, т. 2): a част of the annex
+                    hps = [_merge(ctx.path, (h[0],)) for h in headings]
                 paths = [*hps, *paths]
             kw: dict[str, Any] = {"payload": payload, "note": None if paths else what.strip()}
             # a раздел with no глава named: the engine nests it in the глава of the article
@@ -1082,12 +1171,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             continue
         consumed.append(m.span())
         subject = m.group("subject")
-        if regex.match(r"\s*(?:в\s+)?приложени[ея]\b", subject, regex.I):
-            # "Приложение № 11 към чл. 71, ал. 5 се отменя": an annex, which our paths do
-            # not model; never the unit it is attached to
-            found.append(
-                (m.start("subject"), m.end(), "unparsed", {"targets": [], "note": "annex"})
-            )
+        if regex.match(r"\s*(?:в\s+)?приложени", subject, regex.I):
+            # "Приложение № 11 към чл. 71, ал. 5 се отменя" (ДВ бр. 86/2018, § 129 on ЗОП):
+            # the annex, never the unit it is attached to; anything else named in it
+            # ("Приложение № 1, т. 3 се отменя") is not read
+            whole = _annexes(subject)
+            kw_annex: dict[str, Any] = {"targets": whole} if whole else {"note": "annex"}
+            found.append((m.start("subject"), m.end(), "repeal" if whole else "unparsed",
+                          {"targets": [], **kw_annex}))  # fmt: skip
             continue
         local = _citations(subject)
         kw_rep: dict[str, Any] = {"targets": _resolve(ctx, local)} if local else {}
@@ -1339,12 +1430,23 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         is_context_only = text.rstrip().endswith(":") and (
             rest != text or regex.search(r"се\s+правят\s+следните", text) is not None
         )
+        if annex is not None and rest.strip(" :"):
+            # "В приложение № 4 към чл. 137, т. 3 накрая се добавя нов ред:" (ДВ бр.
+            # 108/2007, § 35, т. 4 on ЗКПО): an edit we do not read, not a context
+            is_context_only = False
         if is_context_only or implied or regex.search(r"се\s+правят\s+следните", rest):
             pass
         elif in_supplementary and ctx.act is None:
             op("provision")
         else:
             op("unparsed", targets=here)
+    if annex is not None:
+        for o in ops:
+            if o.kind == "replace" and any(len(t) == 1 for t in o.targets):
+                # "В приложение № 1 към чл. 32, ал. 1 наименованието на колона 2 се изменя
+                # така: „Код по КН“." (ДВ бр. 14/2022, § 47 on ЗДДС): something inside the
+                # annex we do not name, never the whole annex
+                o.kind, o.targets, o.note = "unparsed", [], "annex"
     # "7. Досегашната ал. 6 става ал. 7 и в нея:" — its points (а), б), …) speak of ал. 7
     ren = [o for o in ops if o.kind == "renumber" and len(o.to) == 1]
     if ren and regex.search(

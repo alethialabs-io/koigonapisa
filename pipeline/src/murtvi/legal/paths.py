@@ -9,12 +9,15 @@ Label forms (``format_path`` output, all accepted by ``parse_path``)::
     § 5а от ПЗР                         sec 5/1 in zone pzr
     § 1, т. 5 от ДР
     глава тридесет и трета „б“, раздел II
+    Приложение № 2, т. 3, б. „а“          annex 2 → item 3 → letter 1
+    Приложение, част първа, раздел „Б“    the sole annex → part 1 → раздел „Б“ (section 0/2)
 
 Citation forms (``parse_citation``): enumerations "ал. 1 и 3", "т. 1, 2 и 5",
 ranges "чл. 5–8", several branches "чл. 388т, ал. 3 и чл. 388х, ал. 2".
 
 Slug form (``path_slug``): ``chl-12a/al-3/t-2/b-v``, ``pzr/par-5a``,
-``glava-33b/razdel-2``, ``dr/par-1/t-2/b-a/b-gg``. Suffix letters use the official
+``glava-33b/razdel-2``, ``dr/par-1/t-2/b-a/b-gg``,
+``pril-2/t-3/b-a``, ``pril/chast-1/razdel-b``. Suffix letters use the official
 transliteration with the reversible escape documented in :mod:`murtvi.legal.alphabet`.
 """
 
@@ -100,11 +103,13 @@ _SLUG_KW: dict[SegType, str] = {
     "item": "t",
     "letter": "b",
     "sec": "par",
+    "annex": "pril",
 }
 _KW_SLUG: dict[str, SegType] = {v: k for k, v in _SLUG_KW.items()}
 
 #: Nesting rank of reference-level segments (art and sec are both top level).
 RANK: dict[SegType, int] = {
+    "annex": -5,
     "part": -4,
     "division": -3,
     "chapter": -2,
@@ -117,6 +122,15 @@ RANK: dict[SegType, int] = {
 }
 #: A подбуква ("аа)") nests under its буква.
 SUBLETTER_RANK = 4
+
+#: Headings that an annex may designate by a letter alone ("раздел „Б“", n = 0).
+_LETTERED_HEADINGS = ("part", "section")
+
+
+def in_annex(path: Sequence[Segment]) -> bool:
+    """A path inside an annex (приложение). Its paths nest fully: the part, раздел, точка
+    and буква of an annex are numbered within the unit above them, not act-wide."""
+    return bool(path) and path[0].t == "annex"
 
 
 def is_subletter(seg: Segment) -> bool:
@@ -141,6 +155,11 @@ def format_segment(seg: Segment) -> str:
     suf = suffix_text(seg.s) + (sup if seg.s else "".join(_SUP_DIGITS[int(c)] for c in sup))
     if seg.t in _UNIT_KW:
         return f"{_UNIT_KW[seg.t]} {seg.n}{suf}"
+    if seg.t == "annex":
+        return "Приложение" + (f" № {seg.n}{suf}" if seg.n else "")
+    if seg.t in _LETTERED_HEADINGS and seg.n == 0 and seg.s:
+        # "раздел „Б“" (ДВ бр. 88/2023, § 30 on the annex of ЗЗЛПСПОИН): a letter alone
+        return f"{_HEADING_KW[seg.t]} „{suffix_text(seg.s).upper()}“"
     if seg.t == "letter":
         return f"б. „{letter_text(seg)}“"
     if seg.t == "chapter":
@@ -173,6 +192,10 @@ def format_path(path: Sequence[Segment], *, zone_style: str = "short") -> str:
 def segment_slug(seg: Segment) -> str:
     if seg.t == "letter":
         return f"b-{suffix_slug(seg.n)}{suffix_slug(seg.s)}"  # подбуква „гг“: b-gg
+    if seg.t == "annex" and seg.n == 0:
+        return "pril"  # the sole annex, "Приложение" without a number
+    if seg.t in _LETTERED_HEADINGS and seg.n == 0 and seg.s:
+        return f"{_SLUG_KW[seg.t]}-{suffix_slug(seg.s)}"  # раздел „Б“: razdel-b
     if seg.sup and not seg.s:
         return f"{_SLUG_KW[seg.t]}-{seg.n}_{seg.sup}"  # чл. 143¹¹ (no letter): chl-143_11
     return f"{_SLUG_KW[seg.t]}-{seg.n}{suffix_slug(seg.s)}{seg.sup or ''}"
@@ -202,6 +225,9 @@ def parse_slug(slug: str) -> Path:
         if token in ZONES:
             zone = token
             continue
+        if token == "pril":
+            out.append(Segment(t="annex", n=0))
+            continue
         b = _SLUG_BARE_SUP_RE.match(token)
         if b and b.group(1) in _KW_SLUG and _KW_SLUG[b.group(1)] not in ("letter", "sec"):
             out.append(Segment(t=_KW_SLUG[b.group(1)], n=int(b.group(2)), sup=int(b.group(3))))
@@ -215,6 +241,9 @@ def parse_slug(slug: str) -> Path:
                 raise ValueError(f"bad letter token {token!r}")
             n, s = _letter_slug(m.group(3))
             out.append(Segment(t="letter", n=n, s=s))
+            continue
+        if m.group(2) is None and t in _LETTERED_HEADINGS and m.group(3) and not m.group(4):
+            out.append(Segment(t=t, n=0, s=parse_suffix_slug(m.group(3))))  # razdel-b
             continue
         if m.group(2) is None:
             raise ValueError(f"missing number in {token!r}")
@@ -632,6 +661,11 @@ def parse_heading(text: str) -> tuple[Segment, str] | None:
     if n is None and (md := _DIGITS_RE.match(rest)):
         n, rest = int(md.group(1)), rest[md.end() :]
         s = letter_index(md.group(2).lower()) if md.group(2) else 0
+    if n is None and kind in _LETTERED_HEADINGS and (mq := _QUOTED_SUFFIX_RE.match(rest)):
+        # "В раздел „Б“ се създава буква „ц“" (ДВ бр. 88/2023, § 30, т. 1): a раздел of an
+        # annex designated by its letter alone
+        seg = Segment(t=kind, n=0, s=letter_index(mq.group(1).lower()))
+        return seg, rest[mq.end() :].strip()
     if n is None:
         words = rest.split(" ")
         parsed = parse_ordinal_prefix(words)
@@ -643,6 +677,19 @@ def parse_heading(text: str) -> tuple[Segment, str] | None:
         s = letter_index(mq.group(1).lower())
         rest = rest[mq.end() :]
     return Segment(t=kind, n=n, s=s), rest.strip()
+
+
+# --------------------------------------------------------------------------- annexes
+
+#: "Приложение № 1", "приложение № 5а", "Приложението" (the sole annex): the designation of
+#: an annex, without what it is attached to ("към чл. 3, ал. 1").
+ANNEX_RE = re.compile(r"[Пп]риложение(?:то)?(?:\s*№\s*(?P<n>\d+)(?P<s>[а-я])?)?(?![а-яА-Я\d])")
+
+
+def annex_segment(m: re.Match[str]) -> Segment:
+    """The annex segment of a match of :data:`ANNEX_RE`: n = 0 for an unnumbered one."""
+    n, s = m.group("n"), m.group("s")
+    return Segment(t="annex", n=int(n) if n else 0, s=letter_index(s) if s else 0)
 
 
 # --------------------------------------------------------------------------- labels
@@ -659,6 +706,9 @@ def parse_path(label: str) -> Path:
         return ()
     heads: list[Segment] = []
     parts = text.split(", ")
+    if parts and (ma := ANNEX_RE.fullmatch(parts[0])) is not None:
+        heads.append(annex_segment(ma))
+        parts.pop(0)
     while parts and (h := parse_heading(parts[0])) is not None:
         seg, rest = h
         if rest:
@@ -677,6 +727,7 @@ def parse_path(label: str) -> Path:
 
 
 __all__ = [
+    "ANNEX_RE",
     "RANK",
     "SUBLETTER_RANK",
     "ZONES",
@@ -685,9 +736,11 @@ __all__ = [
     "ZONE_TITLE",
     "CitationMatch",
     "Target",
+    "annex_segment",
     "format_path",
     "format_segment",
     "format_targets",
+    "in_annex",
     "is_subletter",
     "letter_text",
     "parse_citation",

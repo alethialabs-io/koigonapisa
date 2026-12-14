@@ -89,6 +89,21 @@ describe("path slugs and labels round-trip", () => {
     expect(pathLabel([...sub], "ЗДДС")).toBe("§ 1, т. 2, б. „а“, б. „гг“ от ДР на ЗДДС");
     expect(parseCitation("§ 1, т. 2, б. „а“, подбуква „гг“ от ДР на ЗПП", ACTS)?.path).toEqual([...sub]);
   });
+
+  // ЗЗЛПСПОИН, ДВ бр. 88/2023, § 30, т. 1: "В приложението към закона в част I … В раздел „Б“ се
+  // създава буква „ц“" — a sole annex (n 0), its част I, its раздел „Б“ (a letter alone), as the
+  // pipeline writes it (#32)
+  const annex = [{ t: "annex", n: 0 }, { t: "part", n: 1 }, { t: "section", n: 0, s: 2 }, { t: "letter", n: 23 }] as const;
+
+  it("an annex: slug, label and citation", () => {
+    expect(pathSlug([...annex])).toBe("pril/chast-1/razdel-b/b-ts");
+    expect(parsePathSlug("pril/chast-1/razdel-b/b-ts")).toEqual([...annex]);
+    expect(pathLabel([{ t: "annex", n: 0 }, { t: "section", n: 0, s: 2 }])).toBe("Приложение, раздел „Б“");
+    expect(pathSlug([{ t: "annex", n: 20 }, { t: "item", n: 3 }])).toBe("pril-20/t-3");
+    expect(parsePathSlug("pril-20/t-3")).toEqual([{ t: "annex", n: 20 }, { t: "item", n: 3 }]);
+    expect(pathLabel([{ t: "annex", n: 20 }, { t: "item", n: 3 }], "ЗПП")).toBe("Приложение № 20, т. 3 от ЗПП");
+    expect(parseCitation("приложение № 20, т. 3 от ЗПП", ACTS)?.path).toEqual([{ t: "annex", n: 20 }, { t: "item", n: 3 }]);
+    expect(parseCitation("приложението към ЗПП", ACTS)?.path).toEqual([{ t: "annex", n: 0 }]);  });
 });
 
 describe("superscripts on stacked suffixes", () => {

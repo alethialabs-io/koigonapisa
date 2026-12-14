@@ -23,7 +23,11 @@ Bulgarian alphabet (а = 1, б = 2, …), `0` for none: чл. 12а = `.art 12 1`
 superscript on a stacked suffix: чл. 143я¹ = `.art 143 30 1`.
 For `.letter c` (буква), `c` is the letter's index: б. „в“ = `.letter 3`. A подбуква sits
 under its letter as `.letter c s`, `c` and `s` the indices of its two letters: подбуква
-„бб“ = `.letter 2 2`, so б. „а“, подб. „бб“ = `[.letter 1, .letter 2 2]`. -/
+„бб“ = `.letter 2 2`, so б. „а“, подб. „бб“ = `[.letter 1, .letter 2 2]`.
+An annex (приложение) is a top-level step after the act's provisions: Приложение № 1 =
+`.annex 1`, a sole unnumbered Приложение `.annex 0`. Inside it a path nests fully
+(`[.annex 0, .part 1, .section 0 2, .letter 23]`: Приложение, част I, раздел „Б“, б. „ц“; a
+раздел designated by its letter alone has number 0). -/
 inductive Seg where
   | part     (n : Nat) (s : Nat := 0)                     -- Част (част четвърта „а“ = `.part 4 1`)
   | division (n : Nat) (s : Nat := 0)                     -- Дял
@@ -34,6 +38,7 @@ inductive Seg where
   | item     (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- Точка
   | letter   (c : Nat) (s : Nat := 0)                     -- Буква (подбуква „бб“ = `.letter 2 2`)
   | sec      (z : Zone) (n : Nat) (s : Nat := 0) (sup : Nat := 0)  -- § in a supplementary zone
+  | annex    (n : Nat) (s : Nat := 0)                     -- Приложение (№ n; 0: the sole one)
   deriving DecidableEq, Repr
 
 abbrev Path := List Seg

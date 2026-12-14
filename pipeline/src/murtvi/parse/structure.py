@@ -15,8 +15,10 @@ recognizes:
 * supplementary zones (ДР / ПР / ЗР / ПЗР / ПДР headings) with "§ N[а]." units;
 * quoted blocks („…“ spanning lines after a line that ends with ":"), which in
   an amending act are the *new text* and must not become units of the ЗИД;
-* the closing formula ("Законът е приет …", signatures) and annexes
-  ("Приложение № N …"), which are kept aside, not parsed into units.
+* the closing formula ("Законът е приет …", signatures), kept aside;
+* annexes ("Приложение № N към чл. X …"), each a top-level unit after the act's
+  provisions with its части, раздели, точки and букви nested under it (an amending
+  act's annexes are kept aside).
 """
 
 from __future__ import annotations
@@ -26,7 +28,16 @@ import re
 from dataclasses import dataclass, field
 
 from murtvi.legal.alphabet import letter_index
-from murtvi.legal.paths import RANK, format_path, parse_heading, parse_zone, path_slug
+from murtvi.legal.paths import (
+    ANNEX_RE,
+    RANK,
+    annex_segment,
+    format_path,
+    parse_heading,
+    parse_zone,
+    path_slug,
+    seg_rank,
+)
 from murtvi.model import (
     ActKind,
     Cause,
@@ -71,6 +82,7 @@ class ParsedUnit:
 class Annex:
     title: str
     lines: list[str] = field(default_factory=list)
+    line: int = 0  # index of the title line in Material.lines
 
 
 @dataclass
@@ -388,7 +400,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
 
         if mode in ("closing", "annex"):
             if _ANNEX_RE.match(line):
-                act.annexes.append(Annex(title=line))
+                act.annexes.append(Annex(title=line, line=i))
                 mode = "annex"
             elif mode == "annex" and act.annexes:
                 act.annexes[-1].lines.append(line)
@@ -404,7 +416,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             continue
         if _ANNEX_RE.match(line):
             mode = "annex"
-            act.annexes.append(Annex(title=line))
+            act.annexes.append(Annex(title=line, line=i))
             i += 1
             continue
 
@@ -504,7 +516,118 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
         if bal > 0 and last_line_open and act.units:
             quote_depth, quote_owner = bal, b.deepest()
         i += 1
+    for act in acts:
+        last = act.annexes[-1].lines if act.annexes else []
+        if last and re.fullmatch(r"\d{1,5}", last[-1]):
+            # "… (ОВ, L 178, 28.6.2013 г., стр. 66). / 597" (ДВ бр. 11/2023, the end of
+            # ЗЗЛПСПОИН): the number ДВ gives the material, printed after its last line, is
+            # no annex text
+            act.closing.append(last.pop())
+        if act.amending:
+            continue  # an amending act's annexes are not units of the act it amends
+        taken = {u.slug for u in act.units}
+        for x in act.annexes:
+            units = annex_units(x)
+            if units and units[0].slug not in taken:
+                act.units.extend(units)
+                taken.update(u.slug for u in units)
     return acts
+
+
+# --------------------------------------------------------------------------- annexes
+
+#: "Б. Член 3, ал. 1, т. 1, буква „б“ – финансови услуги …" (ЗЗЛПСПОИН, приложение, част I):
+#: a раздел of an annex designated by a capital letter, which ДВ sometimes types in Latin
+#: ("A. Член 3, ал. 1, т. 1, буква „а“ – обществени поръчки:")
+_ANNEX_SECTION_RE = re.compile(r"^([А-ЯABEKMHOPCTX])\.\s+(\S.*)$")
+_LATIN_CAPITALS = str.maketrans("ABEKMHOPCTX", "АВЕКМНОРСТХ")
+
+
+def annex_units(annex: Annex) -> list[ParsedUnit]:
+    """An annex as units: the annex itself, then its части and раздели (headings, each
+    with the lines under it as its text), точки "1." and букви "а)", nested by path
+    (``pril/chast-1/razdel-b/b-kh``).
+
+    Where that reading is not a list (a table, a form: points out of order, one designator
+    twice), the annex is a single unit holding all its lines.
+    """
+    ma = ANNEX_RE.match(annex.title)
+    if ma is None:
+        return []
+    root = ParsedUnit(path=(annex_segment(ma),), line=annex.line)
+    root.heading = annex.title[ma.end() :].strip() or None
+    units = [root]
+    heads: list[ParsedUnit] = []  # open части / раздели, outermost first
+    item: ParsedUnit | None = None
+    letter: ParsedUnit | None = None
+    sub: ParsedUnit | None = None
+
+    def add(seg: Segment, parent: ParsedUnit, text: str, k: int) -> ParsedUnit:
+        u = ParsedUnit(path=(*parent.path, seg), parent=parent.slug, line=annex.line + 1 + k)
+        if text:
+            u.text_lines.append(text)
+        units.append(u)
+        return u
+
+    for k, line in enumerate(annex.lines):
+        h = parse_heading(line)
+        ms = _ANNEX_SECTION_RE.match(line)
+        if h is not None and h[0].t not in ("part", "section"):
+            h = None
+        if h is None and ms is not None:
+            ch = ms.group(1).translate(_LATIN_CAPITALS)
+            h = (Segment(t="section", n=0, s=letter_index(ch.lower())), ms.group(2))
+        if h is not None:
+            seg, title = h
+            while heads and seg_rank(heads[-1].path[-1]) >= seg_rank(seg):
+                heads.pop()
+            u = add(seg, heads[-1] if heads else root, "", k)
+            u.heading = bare_title(title) or None
+            heads.append(u)
+            item = letter = sub = None
+        elif m := _ITEM_RE.match(line):
+            seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
+            item = add(seg, heads[-1] if heads else root, m.group(3), k)
+            letter = sub = None
+        elif m := _LETTER_RE.match(cyrillic_letter(line)):
+            seg = Segment(t="letter", n=letter_index(m.group(1)))
+            letter = add(seg, item or (heads[-1] if heads else root), m.group(2), k)
+            sub = None
+        elif letter is not None and (m := SUBLETTER_RE.match(line)):
+            i = letter_index(m.group(1))
+            sub = add(Segment(t="letter", n=i, s=i), letter, m.group(2), k)
+        else:
+            (sub or letter or item or (heads[-1] if heads else root)).text_lines.append(line)
+    if _is_list(units):
+        return units
+    root.text_lines = list(annex.lines)
+    return [root]
+
+
+def _is_list(units: list[ParsedUnit]) -> bool:
+    """Every designator once, and the points and letters under each unit in order from
+    the first ("1.", "2." …; "а)", "б)" …)."""
+    if len({u.slug for u in units}) != len(units):
+        return False
+    last: dict[tuple[str | None, str], Segment] = {}
+    for u in units[1:]:
+        seg = u.path[-1]
+        if seg.t not in ("item", "letter"):
+            continue
+        key = (u.parent, "sub" if seg.s and seg.t == "letter" else seg.t)
+        prev = last.get(key)
+        if seg.t == "item":
+            ok = (
+                (seg.n == 1 and not seg.s)
+                if prev is None
+                else ((seg.n, seg.s) > (prev.n, prev.s) and seg.n <= prev.n + 1)
+            )
+        else:  # a буква or подбуква: а, б, … (аа, бб, …) in order
+            ok = (seg.n == 1) if prev is None else seg.n > prev.n
+        if not ok:
+            return False
+        last[key] = seg
+    return True
 
 
 # --------------------------------------------------------------------------- export

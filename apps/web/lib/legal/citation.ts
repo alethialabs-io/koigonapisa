@@ -30,6 +30,8 @@ const SUP = "[⁰¹²³⁴⁵⁶⁷⁸⁹]";
 // or a superscript straight on the number, as ДВ prints чл. 166¹ (ЗДвП) and чл. 143¹¹ (ДОПК, a typo).
 const NUM = `(\\d+)(?:(${L})(?:\\^?(\\d+)|(${SUP}+))?|(${SUP}+))?(?!${L}|\\d|${SUP})`;
 const SEGMENT_PATTERNS: { t: Seg["t"]; re: RegExp }[] = [
+  // „Приложение № 2“; „приложението“ (an act's sole annex) is annex 0
+  { t: "annex", re: new RegExp(`^приложение(?:то)?(?:\\s*№\\s*${NUM})?(?!${L})`, "iu") },
   { t: "art", re: new RegExp(`^(?:чл\\.?|член)\\s*${NUM}`, "iu") },
   { t: "para", re: new RegExp(`^(?:ал\\.?|алинея)\\s*${NUM}`, "iu") },
   { t: "item", re: new RegExp(`^(?:т\\.|точка)\\s*${NUM}`, "iu") },
@@ -122,6 +124,7 @@ export function parseSegment(rest: string): { seg: Seg; len: number } | null {
       if (!n) return null;
       return { seg: m[2] ? { t, n, s: n } : { t, n }, len: m[0].length };
     }
+    if (t === "annex" && !m[1]) return { seg: { t, n: 0 }, len: m[0].length };
     return { seg: numbered(t, m), len: m[0].length };
   }
   return null;

@@ -64,9 +64,20 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           grep -E "findings|wrote" ../export.log >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Restore the kernel build (unchanged buckets are not rebuilt, #6)
+        uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-${{ github.run_id }}
+          restore-keys: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-
       - name: Certify the export
         working-directory: pipeline
         run: uv run murtvi certify ../data/export --write
+      - name: Save the kernel build
+        uses: actions/cache/save@v4
+        with:
+          path: kernel/.lake
+          key: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-${{ github.run_id }}
       - name: Save the raw store
         if: always()
         uses: actions/cache/save@v4
@@ -96,9 +107,20 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: astral-sh/setup-uv@v5
+      - name: Restore the kernel build (unchanged buckets are not rebuilt, #6)
+        uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-${{ github.run_id }}
+          restore-keys: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-
       - name: Certify the export (one theorem per finding, kernel-checked)
         working-directory: pipeline
         run: uv run murtvi certify ../data/export --write
+      - name: Save the kernel build
+        uses: actions/cache/save@v4
+        with:
+          path: kernel/.lake
+          key: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-${{ github.run_id }}
       - name: Push the certified export back
         run: |
           if git diff --quiet -- data/export; then echo "already certified"; exit 0; fi

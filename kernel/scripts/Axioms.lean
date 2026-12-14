@@ -10,3 +10,7 @@ import Murtvi
 #print axioms Murtvi.firstBreak_parts
 #print axioms Murtvi.timeline_at
 #print axioms Murtvi.timeline_parts
+#print axioms Murtvi.buckets_ok
+#print axioms Murtvi.buckets_asc
+#print axioms Murtvi.buckets_wf
+#print axioms Murtvi.mem_join

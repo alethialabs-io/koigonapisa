@@ -82,9 +82,10 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
         text=True, check=False,
     )  # fmt: skip
     print(f"certify: lake build {time.monotonic() - t0:.0f} s for {len(mods)} modules")
-    for line in r.stdout.splitlines():
-        if re.search(r"Built Corpus\.\S+.*\(\d", line):
-            print("certify:", line.strip())
+    built = [ln for ln in r.stdout.splitlines() if re.search(r"Built Corpus\.\S+.*\(\d", ln)]
+    for line in built:
+        print("certify:", line.strip())
+    print(f"certify: {len(built)} of {len(mods)} modules built, the rest reused from the cache")
     if mrss := re.search(r"Maximum resident set size \(kbytes\): (\d+)", r.stderr):
         print(f"certify: peak memory {int(mrss.group(1)) / 1024 / 1024:.2f} GB")
     if r.returncode != 0:

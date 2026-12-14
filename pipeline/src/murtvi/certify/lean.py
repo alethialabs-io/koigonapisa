@@ -4,8 +4,15 @@
 
 Layout written under ``out`` (a Lake library root, normally ``kernel/Corpus``):
 
-- ``Facts.lean``: the corpus (act and unit records) and ``asOf``
+- ``Acts.lean``: the act records
+- ``<Act>B<n>.lean``: one *bucket* per run of neighbouring articles of an act: its unit
+  records grouped by article, the bucket's own facts (``bucketOk``) and, per unit, its
+  timeline over the bucket's group. An unchanged bucket keeps its source, so Lake reuses
+  its build (#6).
+- ``Facts.lean``: the corpus (the buckets joined), its facts from the buckets' facts, and
+  ``asOf``
 - ``<Act>.lean``: per act, one ``Reference`` and theorem(s) per finding
+- ``<Act>Tl<n>.lean``: per unit, its timeline stated about the whole corpus
 
 Every theorem is closed by ``decide +kernel``: the decision procedure is evaluated by the
 kernel itself (no elaborator ``whnf``, so real corpora of hundreds of records stay within
@@ -148,8 +155,8 @@ def _fallback_lineage(act: str, unit_slug: str) -> int:
 
 GROUP_CHUNK = 60
 """Records per generated definition: keeps every term shallow for the elaborator."""
-PARTS_CHUNK = 100
-"""Groups per chunk of the group index."""
+BUCKET_SPAN = 8192
+"""Top-level segment codes per bucket: 16 articles (``Seg.code`` = (n·64 + s)·8 + sup)."""
 TIMELINES_PER_MODULE = 500
 """Timeline theorems per generated module, so Lake checks them in parallel."""
 
@@ -173,18 +180,25 @@ def unit_key_code(ids: dict[str, int], k: sem.UnitKey) -> int:
 
 @dataclass
 class Groups:
-    """Records grouped by ``unitKey``, keys ascending (checked once by the kernel)."""
+    """Records grouped by ``unitKey``, keys ascending, cut into buckets of neighbouring
+    articles of one act (each checked once by the kernel, in its own module)."""
 
     keys: list[int]
     records: dict[int, list[sem.Rec]]
+    buckets: list[tuple[str, list[int]]] = field(default_factory=list)  # (name, keys)
+
+    def __post_init__(self) -> None:
+        self._where: dict[int, tuple[int, int]] = {}
+        for j, (_, ks) in enumerate(self.buckets):
+            for m, k in enumerate(ks):
+                self._where[k] = (j, m)
 
     def member(self, k: int) -> str:
         """Lean proof that group ``k`` is in ``parts``: two short indexed lookups."""
-        i = self.keys.index(k)
-        c, m = divmod(i, PARTS_CHUNK)
+        j, m = self._where[k]
         return (
-            f"(List.mem_flatten.mpr ⟨p_{c}, List.mem_of_getElem? (i := {c}) rfl, "
-            f"List.mem_of_getElem? (i := {m}) rfl⟩)"
+            f"(mem_join (bs := buckets) (b := {self.buckets[j][0]}) "
+            f"(List.mem_of_getElem? (i := {j}) rfl) (List.mem_of_getElem? (i := {m}) rfl))"
         )
 
     def restrict(self, lemma: str, k: int) -> str:
@@ -195,11 +209,49 @@ class Groups:
         return f"{lemma}_absent parts_ok (by decide +kernel)"
 
 
+BUCKET_RECORDS = 600
+"""A run of articles with more records than this is cut further, between articles, into
+buckets of at most about this many records (one module stays small; the cut moves only
+when that run changes)."""
+
+
+def bucket_of(k: int) -> tuple[int, int]:
+    """The run of articles of a group key: its act and ``Seg.code // BUCKET_SPAN``."""
+    act, code = divmod(k, 1000000000)
+    return act, code // BUCKET_SPAN
+
+
 def group(corpus: sem.Corpus, ids: dict[str, int]) -> Groups:
     recs: dict[int, list[sem.Rec]] = {}
     for v in corpus.records:
         recs.setdefault(unit_key_code(ids, v.unit), []).append(v)
-    return Groups(sorted(recs), recs)
+    keys = sorted(recs)
+    slug = {i: s for s, i in ids.items()}
+    runs: dict[tuple[int, int], list[int]] = {}
+    for k in keys:
+        runs.setdefault(bucket_of(k), []).append(k)
+    buckets: list[tuple[str, list[int]]] = []
+    for (act, n), ks in runs.items():  # in key order
+        name = f"bk_{pascal(slug.get(act, 'x'))}_{n}"
+        if sum(len(recs[k]) for k in ks) <= BUCKET_RECORDS * 4 // 3:
+            buckets.append((name, ks))
+            continue
+        cut: list[list[int]] = [[]]
+        size = 0
+        for k in ks:  # a group (one article and its lettered siblings' codes) is never cut
+            if cut[-1] and size + len(recs[k]) > BUCKET_RECORDS:
+                cut.append([])
+                size = 0
+            cut[-1].append(k)
+            size += len(recs[k])
+        buckets += [(f"{name}s{i}", c) for i, c in enumerate(cut)]
+    return Groups(keys, recs, buckets)
+
+
+def bucket_module(name: str) -> str:
+    """``bk_Zdds_12`` → ``ZddsB12``."""
+    _, act, n = name.split("_")
+    return f"{act}B{n}"
 
 
 def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted:
@@ -214,28 +266,68 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
         act = ids.get(k[0], 0)  # 0 = act outside the corpus
         return f"⟨{act}, [{', '.join(lean_seg(s) for s in k[1])}]⟩"
 
+    em.files[out / "Acts.lean"] = "\n".join(
+        [
+            "-- GENERATED by `murtvi certify`. Do not edit.",
+            "import Murtvi",
+            f"namespace {lib}",
+            "open Murtvi Murtvi.Date",
+            "",
+            *(f"-- act {i} = {s}" for s, i in ids.items()),
+            "",
+            "def acts : List ActRecord := [",
+            ",\n".join(
+                f"    ⟨{ids[a.act]}, {lean_span(a.span)}, .{a.status}⟩" for a in corpus.acts
+            ),
+            "  ]",
+            "",
+            f"end {lib}",
+            "",
+        ]
+    )
+    local: dict[int, list[str]] = {}  # group key -> per-unit timeline theorems (in its bucket)
+    for a in acts:
+        emit_timelines(em, a, corpus=corpus, gr=gr, ids=ids, uid=uid, out=out, lib=lib, local=local)
+    for name, ks in gr.buckets:
+        em.files[out / f"{bucket_module(name)}.lean"] = "\n".join(
+            [
+                "-- GENERATED by `murtvi certify`. Do not edit.",
+                f"import {lib}.Acts",
+                f"namespace {lib}",
+                "open Murtvi Murtvi.Date",
+                "",
+                *group_defs(gr, ks, uid),
+                f"/-- Groups {ks[0]} … {ks[-1]}, with their own facts. -/",
+                f"noncomputable def {name} : Bucket acts :=",
+                f"  ⟨[{', '.join(f'({k}, g{k})' for k in ks)}], by decide +kernel⟩",
+                "",
+                *(t for k in ks for t in local.get(k, [])),
+                f"end {lib}",
+                "",
+            ]
+        )
     lines = [
         "-- GENERATED by `murtvi certify`. Do not edit.",
         "import Murtvi",
+        f"import {lib}.Acts",
+        *(f"import {lib}.{bucket_module(name)}" for name, _ in gr.buckets),
         f"namespace {lib}",
         "open Murtvi Murtvi.Date",
         "set_option maxRecDepth 8192",
         "",
-        *(f"-- act {i} = {s}" for s, i in ids.items()),
-        "",
-        "def acts : List ActRecord := [",
-        ",\n".join(f"    ⟨{ids[a.act]}, {lean_span(a.span)}, .{a.status}⟩" for a in corpus.acts),
+        "/-- Unit records grouped by act and article (`unitKey`), one definition per group, in",
+        "buckets of neighbouring articles, so every proof evaluates only the cited unit's own",
+        "group (`check_member`, `firstBreak_member`, `timeline_member`). -/",
+        "noncomputable def buckets : List (Bucket acts) := [",
+        ",\n".join(f"    {name}" for name, _ in gr.buckets),
         "  ]",
-        "",
-        "/-- Unit records grouped by act and article (`unitKey`), one definition per group, so",
-        "every proof evaluates only the cited unit's own group (`check_member`,",
-        "`firstBreak_member`, `timeline_member`). -/",
-        *group_defs(gr, uid),
+        "noncomputable def parts : KParts Nat := Bucket.join buckets",
         "noncomputable def corpus : Corpus := Corpus.ofKParts acts parts",
         "",
-        "theorem parts_ok : KParts.ok unitKey parts = true := by decide +kernel",
-        "theorem parts_asc : ascending (parts.map (·.1)) = true := by decide +kernel",
-        "theorem corpus_wf : corpus.WF := wf_of_wfB (by decide +kernel)",
+        "theorem parts_ok : KParts.ok unitKey parts = true := buckets_ok buckets",
+        "theorem parts_asc : ascending (parts.map (·.1)) = true :=",
+        "  buckets_asc buckets (by decide +kernel)",
+        "theorem corpus_wf : corpus.WF := buckets_wf buckets",
         "",
         f"/-- The day the findings are stated for: {as_of}. -/",
         f"def asOf : Nat := {lean_date(d)}",
@@ -328,13 +420,12 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
             }
         body += [f"end {lib}.{mod}", ""]
         em.files[out / f"{mod}.lean"] = "\n".join(body)
-        emit_timelines(em, a, corpus=corpus, gr=gr, ids=ids, uid=uid, out=out, lib=lib, mod=mod)
     return em
 
 
-def group_defs(gr: Groups, uid: Any) -> list[str]:
+def group_defs(gr: Groups, keys: list[int], uid: Any) -> list[str]:
     out: list[str] = []
-    for k in gr.keys:
+    for k in keys:
         rs = gr.records[k]
         names = []
         for j in range(0, len(rs), GROUP_CHUNK):
@@ -348,16 +439,6 @@ def group_defs(gr: Groups, uid: Any) -> list[str]:
                 "]",
             ]
         out += [f"noncomputable def g{k} : List Record := {' ++ '.join(names)}", ""]
-    chunks = []
-    for c in range(0, len(gr.keys), PARTS_CHUNK):
-        chunks.append(f"p_{c // PARTS_CHUNK}")
-        entries = ", ".join(f"({k}, g{k})" for k in gr.keys[c : c + PARTS_CHUNK])
-        out += [f"noncomputable def {chunks[-1]} : KParts Nat := [{entries}]", ""]
-    out += [
-        f"noncomputable def chunks : List (KParts Nat) := [{', '.join(chunks)}]",
-        "noncomputable def parts : KParts Nat := chunks.flatten",
-        "",
-    ]
     return out
 
 
@@ -375,10 +456,13 @@ def emit_timelines(
     uid: Any,
     out: Path,
     lib: str,
-    mod: str,
+    local: dict[int, list[str]],
 ) -> None:
-    """One theorem per unit: its verdict on every day, as a table (`timeline_at`)."""
+    """One theorem per unit: its verdict on every day, as a table (`timeline_at`). The
+    table is decided over the unit's group in its bucket (``tl<key>_<i>``, rebuilt only
+    when the bucket changes); the published theorem restates it about the whole corpus."""
     slug = a.summary.slug
+    mod = pascal(slug)
     rows: list[dict[str, Any]] = []
     blocks: list[list[str]] = []
     for u in a.units:
@@ -391,12 +475,14 @@ def emit_timelines(
         table = [(b, sem.check(sub, probe, b)) for b in [0, *sem.breakpoints(sub, probe)]]
         n = len(rows)
         lit = ", ".join(f"({b}, {lean_verdict(v)})" for b, v in table)
-        blocks.append(
-            [
-                f"theorem t{n} : timeline corpus (probe {uid(key)}) = [{lit}] :=",
-                f"  ({gr.restrict('timeline', k)}).trans (by decide +kernel)",
-            ]
-        )
+        stmt = f"(probe {uid(key)}) = [{lit}]"
+        if k in gr.records:
+            tl = f"tl{k}_{len(local.setdefault(k, []))}"
+            local[k].append(f"theorem {tl} : timeline ⟨acts, g{k}⟩ {stmt} := by decide +kernel\n")
+            proof = f"  ({gr.restrict('timeline', k)}).trans {tl}"
+        else:
+            proof = f"  ({gr.restrict('timeline', k)}).trans (by decide +kernel)"
+        blocks.append([f"theorem t{n} : timeline corpus {stmt} :=", proof])
         rows.append({"unit": u.slug, "table": table})
     for c in range(0, len(blocks), TIMELINES_PER_MODULE):
         tm = f"{mod}Tl{c // TIMELINES_PER_MODULE}"

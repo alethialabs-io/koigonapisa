@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Mirror a data release to the Hugging Face Hub as the CC0 dataset alethialabs/koigonapisa (#57):
+# Parquet tables for the Dataset Viewer, the dataset card, and the release files unchanged.
+# Runs after every successful release-data run on a data-v* tag, or by hand for any tag.
+name: mirror-hf
+on:
+  workflow_run:
+    workflows: [release-data]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. data-v2026.12.14"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: mirror-hf
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'data-v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.event.workflow_run.head_branch }}
+      HF_REPO: alethialabs/koigonapisa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Fetch the release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "hf/releases/$TAG"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D "hf/releases/$TAG"
+          (cd "hf/releases/$TAG" && sha256sum -c SHA256SUMS)
+      - name: Lay out the dataset
+        run: |
+          uv run --no-project --with pyarrow python scripts/hf-dataset.py \
+            "hf/releases/$TAG/koigonapisa-$TAG.sqlite.gz" docs/DATASET.md "$TAG" hf
+      - name: Upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "$HF_TOKEN" || { echo "HF_TOKEN is not set"; exit 1; }
+          uvx --from huggingface_hub hf upload "$HF_REPO" hf . --repo-type dataset \
+            --commit-message "Release $TAG"

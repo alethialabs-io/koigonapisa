@@ -38,7 +38,8 @@ def make(tmp_path, calls: list[str]) -> Fetcher:
                 **html, "set-cookie": "JSESSIONID=abc; Path=/DVWeb"})  # fmt: skip
         # the next page exists only in the session of the GET that served page 1
         assert "JSESSIONID=abc" in request.headers.get("cookie", "")
-        assert b"material_form%3Anext_" in request.content and VS.encode() in request.content
+        assert b"material_form%3AchP" in request.content and VS.encode() in request.content
+        assert b"selectPage=2" in request.content and request.url.params["idObj"] == "7"
         return httpx.Response(200, content=page(range(31, 33), 32), headers=html)
 
     c = PoliteClient(transport=httpx.MockTransport(handler), sleep=lambda s: None,

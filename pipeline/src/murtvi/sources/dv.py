@@ -290,18 +290,19 @@ def fetch_issue(fetcher: Fetcher, id_obj: int) -> tuple[Fetched, IssueToc]:
     return f, parse_issue_toc(decode_html(f.content, f.content_type))
 
 
-TOC_URL = f"{BASE}/materiali.faces"
+TOC_PAGE_SIZE = 30
 _VIEWSTATE_RE = re.compile(
     r'name="javax\.faces\.ViewState" id="javax\.faces\.ViewState" value="([^"]*)"'
 )
 
 
-def toc_next_page_body(page: str) -> bytes | None:
-    """The form a browser posts for "Следваща" on a contents page, or ``None`` when the page
-    has no ViewState. The ViewState is the same on every request for a view (observed
-    2026-12-14), so the body, and with it the manifest key of the next page, is
-    reproducible from the stored page."""
-    m = _VIEWSTATE_RE.findall(page)
+def toc_page_body(page1: str, number: int) -> bytes | None:
+    """The form a browser posts to show page ``number`` of an issue's contents (the page
+    selector), or ``None`` when page 1 has no ViewState. The ViewState of the view is the
+    same on every request (observed 2026-12-14), so the body is reproducible from the
+    stored page 1. It is posted to :func:`issue_url`, so the manifest key (URL, body)
+    names the issue and the page."""
+    m = _VIEWSTATE_RE.findall(page1)
     if not m:
         return None
     return urlencode(
@@ -310,7 +311,9 @@ def toc_next_page_body(page: str) -> bytes | None:
             "material_form:not_first": "1",
             "material_form_SUBMIT": "1",
             "material_form:_link_hidden_": "",
-            "material_form:_idcl": "material_form:next_",
+            "material_form:_idcl": "material_form:chP",
+            "material_form:selectPageTop": str(number),
+            "material_form:selectPage": str(number),
             "javax.faces.ViewState": m[-1],
         }
     ).encode()
@@ -320,50 +323,48 @@ def fetch_issue_all(fetcher: Fetcher, id_obj: int) -> tuple[list[Fetched], Issue
     """Every material of an issue's contents, on every page.
 
     ``materiali.faces`` lists 30 materials a page; "Намерени резултати" gives the total.
-    The later pages are JSF postbacks ("Следваща") within the session of the GET that
-    served page 1. They are read from the store when every page is there; otherwise page
-    1 is fetched again in a new session and the pages after it are posted in it. Every
-    page is pinned in the manifest like any other response."""
+    The later pages are JSF postbacks within the session of the GET that served page 1.
+    They are read from the store when every page is there; otherwise page 1 is fetched
+    again in a new session and the later pages are posted in it. Every page is pinned in
+    the manifest like any other response."""
     first, toc = fetch_issue(fetcher, id_obj)
     total = toc.result_count or 0
     if len(toc.materials) >= total:
         return [first], toc
+    n_pages = -(-total // TOC_PAGE_SIZE)
+    url = issue_url(id_obj)
 
-    def walk(
-        page1: Fetched, post: Callable[[bytes], Fetched | None]
-    ) -> tuple[list[Fetched], list[TocMaterial]] | None:
-        pages, mats = (
-            [page1],
-            list(parse_issue_toc(decode_html(page1.content, page1.content_type)).materials),
-        )
-        seen = {m.id_mat for m in mats}
-        while len(mats) < total:
-            body = toc_next_page_body(decode_html(pages[-1].content, pages[-1].content_type))
-            if body is None:
-                break
-            f = post(body)
-            if f is None:
+    def walk(page1: Fetched, post: Callable[[bytes], Fetched | None]) -> list[Fetched] | None:
+        html1 = decode_html(page1.content, page1.content_type)
+        pages = [page1]
+        for number in range(2, n_pages + 1):
+            body = toc_page_body(html1, number)
+            got = post(body) if body is not None else None
+            if got is None:
                 return None
-            new = [m for m in parse_issue_toc(decode_html(f.content, f.content_type)).materials
-                   if m.id_mat not in seen]  # fmt: skip
-            pages.append(f)
-            if not new:
-                break
-            mats += new
-            seen.update(m.id_mat for m in new)
-        return pages, mats
+            pages.append(got)
+        return pages
 
-    got = walk(first, lambda body: fetcher.cached("POST", TOC_URL, body))
-    if got is None:
+    pages = walk(first, lambda body: fetcher.cached("POST", url, body))
+    if pages is None:
         session = httpx.Cookies()
-        live = fetcher.fetch("GET", issue_url(id_obj), session=session)
-        got = walk(
+        live = fetcher.fetch("GET", url, session=session)
+        pages = walk(
             live,
-            lambda body: fetcher.fetch("POST", TOC_URL, body=body, session=session,
-                                       content_type="application/x-www-form-urlencoded"),
+            lambda body: fetcher.fetch(
+                "POST", url, body=body, session=session,
+                content_type="application/x-www-form-urlencoded",
+            ),
         )  # fmt: skip
-        assert got is not None
-    pages, mats = got
+        if pages is None:
+            raise ValueError(f"idObj={id_obj}: contents page 1 has no ViewState")
+    mats: list[TocMaterial] = []
+    seen: set[int] = set()
+    for f in pages:
+        for m in parse_issue_toc(decode_html(f.content, f.content_type)).materials:
+            if m.id_mat not in seen:
+                seen.add(m.id_mat)
+                mats.append(m)
     return pages, IssueToc(materials=mats, header_unreliable=toc.header_unreliable,
                            result_count=toc.result_count)  # fmt: skip
 

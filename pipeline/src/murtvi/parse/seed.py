@@ -179,6 +179,14 @@ def strip_notes(line: str) -> tuple[str, list[SeedNote]]:
         notes.append(read_note(m.group(0).strip()[1:-1]))
         return " "
 
+    if line.count("(") > line.count(")"):
+        # "8. (нова – ДВ, …; обявена за противоконституционна от КС на РБ, бр. 23 от 2019 г.,
+        # в редакция след промените, осъществени с § 14 … от Закона за държавния бюджет …
+        # (обн., ДВ, бр. 103 от 13.12.2018 г., в сила от 1.01.2019 г.) е упражнило …" (ЗДСл,
+        # the МО's APIS text): the note never closes; it ends with the act it names
+        line = re.sub(
+            r"(\(\s*" + _NOTE_HEAD + r"[^()]*\([^()]*\))(?=\s)", r"\1)", line, count=1, flags=re.I
+        )
     out = _NOTE_RE.sub(take, line)
     out = re.sub(r"\s{2,}", " ", out).strip()
     # "Глава седемнадесета „а“ . ОБЩИ" after a note was cut out of the heading

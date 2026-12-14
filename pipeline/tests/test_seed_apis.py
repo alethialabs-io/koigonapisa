@@ -207,3 +207,16 @@ def test_a_ruling_named_before_the_words_it_voids() -> None:
         'от 2010 г. в частта "за текущата календарна година")'
     )
     assert not n.voided and n.voided_words == "за текущата календарна година"
+
+
+def test_a_note_that_never_closes_ends_with_the_act_it_names() -> None:
+    """ЗДСл чл. 7, ал. 2, т. 8 in the МО's APIS text: the note's own ")" is missing."""
+    clean, notes = strip_notes(
+        "8. (нова – ДВ, бр. 103 от 2018 г., в сила от 1.01.2019 г.; обявена за "
+        "противоконституционна от КС на РБ, бр. 23 от 2019 г., в редакция след промените, "
+        'осъществени с § 14, т. 1, 2 и т. 3, буква "а" от Закона за държавния бюджет на '
+        "Република България за 2019 г. (обн., ДВ, бр. 103 от 13.12.2018 г., в сила от "
+        "1.01.2019 г.) е упражнило правото си на пенсия"
+    )
+    assert clean == "8. е упражнило правото си на пенсия"
+    assert [(n.voided, n.issue) for n in notes] == [(True, (2019, 23))]

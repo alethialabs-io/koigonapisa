@@ -307,8 +307,18 @@
       "pressText": "Free to use (CC0). The numbers on the cards update with every data release.",
       "pressLogos": "Logo",
       "pressShots": "Screenshots (PNG)",
-      "shot": {"home": "Home", "act": "An act", "ranking": "Ranking", "reader": "Text on a date", "labyrinth": "Labyrinth", "decree-check": "Decree check"},
-      "shotSize": {"desktop": "desktop", "phone": "phone"},
+      "shot": {
+        "home": "Home",
+        "act": "An act",
+        "ranking": "Ranking",
+        "reader": "Text on a date",
+        "labyrinth": "Labyrinth",
+        "decree-check": "Decree check"
+      },
+      "shotSize": {
+        "desktop": "desktop",
+        "phone": "phone"
+      },
       "pressCards": "Share cards",
       "pressCardHome": "Home page",
       "pressCardAct": "Example: ГПК",
@@ -606,7 +616,10 @@
     "homeCta": "Check a decree",
     "copyLink": "Copy a link to this check",
     "permalink": "Link to this check",
-    "fromLink": "This check was opened from a link. The link holds only the cited provisions and the dates, not the decree's text."
+    "fromLink": "This check was opened from a link. The link holds only the cited provisions and the dates, not the decree's text.",
+    "decreeNo": "Penalty decree No. {no}",
+    "decreeNoLabel": "Decree number (optional)",
+    "decreeNoHint": "Only for the printout and the copied text. Not in the link, never sent anywhere."
   },
   "coverage": {
     "eyebrow": "Coverage",

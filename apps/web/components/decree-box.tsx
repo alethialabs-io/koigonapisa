@@ -184,8 +184,8 @@ function laterLine(x: LaterVerdict, t: ReturnType<typeof useTranslations>, tc: R
 }
 
 /** The plain-text report, for pasting into an objection or a letter to a lawyer. */
-function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang, acts: ActName[], seeds: Record<string, string> = {}): string {
-  const lines = [t("reportTitle"), t("checkedOn", { date: formatDate(r.date, lang) }), ""];
+function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: ReturnType<typeof useTranslations>, lang: Lang, acts: ActName[], seeds: Record<string, string> = {}, decreeNo = ""): string {
+  const lines = [t("reportTitle"), ...(decreeNo ? [t("decreeNo", { no: decreeNo })] : []), t("checkedOn", { date: formatDate(r.date, lang) }), ""];
   for (const l of r.links) {
     const res = l.result;
     let line = `• ${linkLabel(l)}: `;
@@ -302,6 +302,8 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
 export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds = {} }: { result: DecreeResult; lang: Lang; demo?: boolean; onDate?: (d: string) => void; acts?: ActName[]; seeds?: Record<string, string> }) {
   const t = useTranslations("decree");
   const tc = useTranslations("check");
+  // printed-only: kept in this component, never in the permalink, storage or a request (#50 W12)
+  const [decreeNo, setDecreeNo] = useState("");
   if (result.type === "empty") return <p className="text-[13px] text-text-secondary">{t("empty")}</p>;
   if (result.type === "bad-date") return <p className="text-[13px] text-text-secondary">{t("badDate")}</p>;
   if (result.type === "no-citations") {
@@ -316,10 +318,12 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds 
   const r = result;
   const source = r.dateSource === "given" ? t("dateGiven") : r.dateSource === "found" ? t("dateFound") : r.dateSource === "guessed" ? t("dateGuessed") : t("dateToday");
   const lean = r.links.map((l) => (l.result.type === "verdict" ? l.result.kernel?.lean : undefined)).find(Boolean);
+  const no = decreeNo.trim();
   return (
     <article className="mc-panel p-5 print:border-0 print:p-0" aria-labelledby="decree-result-h">
       <header className="mb-4 hidden border-b border-border pb-3 print:block">
         <p className="text-[18px] font-medium">{t("reportTitle")}</p>
+        {no ? <p className="mt-1 text-[14px]">{t("decreeNo", { no })}</p> : null}
         <p className="mt-1 font-mono text-[11px] text-text-secondary">
           {t("printedFrom", { date: formatDate(new Date().toISOString().slice(0, 10), lang) })} · {t("dataAsOf", { date: formatDate(r.asOf, lang) })}
           {lean ? ` · Lean ${lean}` : ""}
@@ -369,8 +373,20 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds 
           <span className="hidden print:inline">{SITE_URL}{localePath(lang, "/pokritie")}</span>
         </p>
       ) : null}
+      <label className="mt-4 block max-w-sm text-[13px] print:hidden">
+        <span className="text-text-secondary">{t("decreeNoLabel")}</span>
+        <input
+          type="text"
+          value={decreeNo}
+          onChange={(e) => setDecreeNo(e.target.value.slice(0, 80))}
+          autoComplete="off"
+          spellCheck={false}
+          className="vx-clamp mt-1 block h-9 w-full border border-input bg-transparent px-3 font-mono text-[13px]"
+        />
+        <span className="mt-1 block text-[12px] text-text-tertiary">{t("decreeNoHint")}</span>
+      </label>
       <div className="mt-4 flex flex-wrap gap-3 print:hidden">
-        <CopyButton text={reportText(r, t, tc, lang, acts, seeds)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
+        <CopyButton text={reportText(r, t, tc, lang, acts, seeds, no)} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
         <CopyButton text={`${SITE_URL}${localePath(lang, "/proveri/np")}#${decreeFragment(r)}`} label={t("copyLink")} done={t("copied")} failed={t("copyFailed")} />
         <button
           type="button"

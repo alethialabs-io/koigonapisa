@@ -120,3 +120,34 @@ murtvi review score review/rounds/1/sample.jsonl review/rounds/1/answers.jsonl >
 `answers.jsonl` holds one answer per line: `{"item": "f:…", "reviewer": "R07", "verdict":
 "confirm", "role": "first|second|adjudicator", "conflict": false}`. Reviewer ids are pseudonyms,
 and the key mapping them to names stays private.
+
+## 9. Lawyer rounds (from round 2)
+
+Adopted from the peer projects (docs/PEERS.md §"What we adopt"). No peer project has put
+lawyers on its findings; these rules make our rounds measurable and hard to game.
+
+- **Reviewers.** At least two named lawyers per round: one with legislative drafting experience
+  (a ministry or parliamentary legal department, or the Законодателен съвет) and one practitioner
+  (адвокат, юрисконсулт or magistrate). Students review only under a qualified reviewer.
+- **Questions.** The three in §2. Then, for each item:
+  4. **Deliberate:** does the text refer to the repealed or missing unit on purpose
+     (transitional, historical, or dealing with its consequences)?
+  5. **Redirect:** does a redirect clause („препратките към … се считат за препратки към …“)
+     save the reference?
+  6. **Fix:** should a drafter fix it, and with what wording? (Optional, free text.)
+  Every answer quotes the phrase it rests on.
+- **Sample.** Stratified by kind and by timing class (ended after source / born broken). The goal
+  is about 73 items per kind, which gives ±5 points at 95% precision, with a minimum of 25. Every
+  finding is reviewed for kinds with fewer than 25. The sample also holds 60 references judged in
+  order. The sample also mixes in **seeded controls**: 10 sound references and 10 with a planted
+  defect, unmarked. A reviewer who misses more than 2 controls is not scored.
+- **Signed verdicts.** A reviewer signs the SHA-256 of their answer file (a detached SSH or GPG
+  signature, or a qualified electronic signature). The signature and the digest are published with
+  the round. Agents can verify signatures; they cannot make them.
+- **Agreement.** We publish κ between the two lawyers (target ≥ 0.7) and κ between each lawyer and
+  our verdict. A third lawyer adjudicates disagreements, and the disagreement stays in the report.
+- **Use.** A kind whose lawyer-measured precision, by the Wilson lower bound, is at least 98%
+  qualifies for Доказано (docs/METHODOLOGY.md §4). A kind below that stays Вероятно. A kind below
+  90% is reported as a count only, until it is fixed and re-measured.
+- **AI rounds** (rounds 0 and 1) run first, to remove errors before lawyers' time is spent. They
+  never count towards Доказано.

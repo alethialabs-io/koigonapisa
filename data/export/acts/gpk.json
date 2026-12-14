@@ -40,6 +40,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 1396,
+      "inScope": 1147,
+      "outside": 213,
+      "wholeAct": 36,
+      "steps": 593,
+      "failedSteps": 2,
+      "failedAnnexSteps": 0,
+      "signalRanges": 1,
+      "deliberate": 1
     }
   },
   "timeline": [
@@ -291550,12 +291561,64 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 47, ал. 7 от ГПК препраща към чл. 47, ал. 4 от ГПК, която е отменена с ДВ, бр. 86 от 2017 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („ал. 1 - 5“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 47(7) of ГПК cites Art. 47(4) of ГПК, which has been repealed by State Gazette No. 86/2017. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („ал. 1 - 5“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2009-06-09"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-47/al-7@16-25"
+    }
+  ],
+  "deliberate": [
+    {
+      "reference": "gpk-chl-329-al-2--r3",
+      "src": {
+        "act": "gpk",
+        "path": [
+          {
+            "t": "art",
+            "n": 329,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 329, ал. 2 от ГПК",
+        "slug": "chl-329/al-2"
+      },
+      "tgt": {
+        "act": "gpk",
+        "path": [
+          {
+            "t": "art",
+            "n": 78,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 78а от ГПК",
+        "slug": "chl-78a"
+      },
+      "quote": "по реда на чл. 78 и 78а",
+      "kind": "misdirected",
+      "rule": "recreated-together",
+      "brokenSince": "2024-07-09",
+      "reason": {
+        "bg": "Цитираната разпоредба е създадена отново под същия номер с акт, който изменя и цитиращия член: препратката сочи новия текст умишлено.",
+        "en": "The cited provision was created again under the same number by an act that also amends the citing article: the reference means the new text on purpose."
       }
     }
   ]

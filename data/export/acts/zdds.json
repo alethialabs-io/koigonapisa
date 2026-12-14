@@ -41,6 +41,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 4453,
+      "inScope": 3871,
+      "outside": 188,
+      "wholeAct": 394,
+      "steps": 1588,
+      "failedSteps": 17,
+      "failedAnnexSteps": 10,
+      "signalRanges": 3,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -570608,13 +570619,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 168, ал. 8 от ЗДДС препраща към чл. 114, ал. 1, т. 6 от ЗДДС, която е отменена с ДВ, бр. 95 от 2009 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 114, ал. 1, т. 3 - 15“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 168(8) of ЗДДС cites Art. 114(1), item 6 of ЗДДС, which has been repealed by State Gazette No. 95/2009. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 114, ал. 1, т. 3 - 15“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-168/al-8@147-175"
     },
     {
       "id": "zdds-chl-21-al-5-t-2-b-m--r8",
@@ -570736,13 +570754,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „л““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „м“ of ЗДДС cites Art. 21(5), item 2, letter „з“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „л““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2010-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-21/al-5/t-2/b-m@77-95"
     },
     {
       "id": "zdds-chl-21-al-5-t-2-b-m--r9",
@@ -570864,13 +570889,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „л““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „м“ of ЗДДС cites Art. 21(5), item 2, letter „и“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „л““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2010-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-21/al-5/t-2/b-m@77-95"
     },
     {
       "id": "zdds-chl-21-al-5-t-2-b-m--r10",
@@ -570992,13 +571024,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „л““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „м“ of ЗДДС cites Art. 21(5), item 2, letter „к“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „л““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2010-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-21/al-5/t-2/b-m@77-95"
     },
     {
       "id": "zdds-chl-21-al-5-t-2-b-n--r8",
@@ -571120,13 +571159,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „м““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „н“ of ЗДДС cites Art. 21(5), item 2, letter „з“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „м““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2010-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-21/al-5/t-2/b-n@109-127"
     },
     {
       "id": "zdds-chl-21-al-5-t-2-b-n--r9",
@@ -571248,13 +571294,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „м““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „н“ of ЗДДС cites Art. 21(5), item 2, letter „и“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „м““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2010-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-21/al-5/t-2/b-n@109-127"
     },
     {
       "id": "zdds-chl-21-al-5-t-2-b-n--r10",
@@ -571376,13 +571429,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС препраща към чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС, която е отменена с ДВ, бр. 105 от 2014 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „м““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 21(5), item 2, letter „н“ of ЗДДС cites Art. 21(5), item 2, letter „к“ of ЗДДС, which has been repealed by State Gazette No. 105/2014. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „м““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2010-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-21/al-5/t-2/b-n@109-127"
     },
     {
       "id": "zdds-pzr-par-15b--r3",
@@ -571476,13 +571536,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 15б от ПЗР на ЗДДС препраща към чл. 118, ал. 7 от ЗДДС, която е отменена с ДВ, бр. 95 от 2015 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 15б of the Transitional and Final Provisions of ЗДДС cites Art. 118(7) of ЗДДС, which has been repealed by State Gazette No. 95/2015. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2013-03-08"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zdds-pzr-par-15b--r5",
@@ -571582,13 +571648,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 15б от ПЗР на ЗДДС препраща към чл. 118, ал. 9, т. 1 от ЗДДС, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2015, когато ДВ, бр. 107 от 2014 г. дава нов текст на чл. 118, ал. 9, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 15б of the Transitional and Final Provisions of ЗДДС cites Art. 118(9), item 1 of ЗДДС, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2015-01-01, when State Gazette No. 107/2014 gave Art. 118(9) of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2013-03-08"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     }
-  ]
+  ],
+  "deliberate": []
 }

@@ -40,6 +40,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 5528,
+      "inScope": 4853,
+      "outside": 472,
+      "wholeAct": 203,
+      "steps": 624,
+      "failedSteps": 12,
+      "failedAnnexSteps": 0,
+      "signalRanges": 1,
+      "deliberate": 16
     }
   },
   "timeline": [
@@ -606132,13 +606143,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 122а, ал. 1, т. 7 от КСО препраща към чл. 121д, ал. 2, т. 2 от КСО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 122а(1), item 7 of КСО cites Art. 121д(2), item 2 of КСО, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2021-03-05"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "kso-chl-192b-al-8--r3",
@@ -606219,13 +606236,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 192б, ал. 8 от КСО препраща към чл. 192б, ал. 5, т. 2 от КСО, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 192б(8) of КСО cites Art. 192б(5), item 2 of КСО, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2021-03-05"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "kso-chl-193-al-11--r19",
@@ -606317,13 +606340,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 193, ал. 11 от КСО препраща към чл. 180в от КСО, която е отменена с ДВ, бр. 27 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 193(11) of КСО cites Art. 180в of КСО, which has been repealed by State Gazette No. 27/2026. The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "1999-12-17"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "kso-chl-193a-al-7--r18",
@@ -606415,13 +606444,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 193а, ал. 7 от КСО препраща към чл. 180в от КСО, която е отменена с ДВ, бр. 27 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 193а(7) of КСО cites Art. 180в of КСО, which has been repealed by State Gazette No. 27/2026. The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2021-03-05"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "kso-chl-249-al-4-t-2--r11",
@@ -606519,13 +606554,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 180в от КСО, която е отменена с ДВ, бр. 27 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 249(4), item 2 of КСО cites Art. 180в of КСО, which has been repealed by State Gazette No. 27/2026. The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2006-07-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "kso-chl-351-al-1-t-2--r8",
@@ -606608,13 +606649,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 123в, ал. 3 от КСО, която е отменена с ДВ, бр. 92 от 2017 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 2 of КСО cites Art. 123в(3) of КСО, which has been repealed by State Gazette No. 92/2017 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2026-03-21"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-351/al-1/t-2@3-1307"
     },
     {
       "id": "kso-chl-351-al-1-t-2--r38",
@@ -606697,13 +606745,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 123и, ал. 2 от КСО, която е отменена с ДВ, бр. 92 от 2017 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 351(1), item 2 of КСО cites Art. 123и(2) of КСО, which has been repealed by State Gazette No. 92/2017 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2026-03-21"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-351/al-1/t-2@3-1307"
     },
     {
       "id": "kso-chl-351g-al-2-t-4--r2",
@@ -606821,13 +606876,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 351г, ал. 2, т. 4 от КСО препраща към чл. 214а, ал. 9 от КСО, която е обнародвана, но още не е влязла в сила. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 351г(2), item 4 of КСО cites Art. 214а(9) of КСО, which is promulgated but not yet in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2026-03-21"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "kso-dr-par-1-al-1-t-11--r7",
@@ -606906,13 +606967,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 1, ал. 1, т. 11 от ДР на КСО препраща към § 5 от ПЗР на КСО, която е отменена с ДВ, бр. 61 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 1(1), item 11 of the Additional Provisions of КСО cites § 5 of the Transitional and Final Provisions of КСО, which has been repealed by State Gazette No. 61/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2015-12-15"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "kso-pzr-par-9a--r1",
@@ -606990,13 +607057,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 9а от ПЗР на КСО препраща към чл. 20, ал. 2, т. 9 от КСО, която е отменена с ДВ, бр. 106 от 2013 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 9а of the Transitional and Final Provisions of КСО cites Art. 20(2), item 9 of КСО, which has been repealed by State Gazette No. 106/2013 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2005-12-27"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "kso-pzr-par-23-t-2--r2",
@@ -607074,12 +607147,797 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 23, т. 2 от ПЗР на КСО препраща към чл. 64, ал. 4 от КСО, която е отменена с ДВ, бр. 112 от 2004 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 23, item 2 of the Transitional and Final Provisions of КСО cites Art. 64(4) of КСО, which has been repealed by State Gazette No. 112/2004 (per a note in the seed text). The reference leads to no provision in force. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "1999-12-17"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
+    }
+  ],
+  "deliberate": [
+    {
+      "reference": "kso-chl-193-al-11--r10",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 193,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 193, ал. 11 от КСО",
+        "slug": "chl-193/al-11"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 177,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 177б от КСО",
+        "slug": "chl-177b"
+      },
+      "quote": "чл. 175, чл. 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в",
+      "kind": "pending",
+      "rule": "no-overlap",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Цитиращият текст престава да действа, преди цитираната разпоредба да влезе в сила: думите никога не са я имали предвид.",
+        "en": "The citing text ceases before the cited provision enters into force: the words never meant it."
+      }
+    },
+    {
+      "reference": "kso-chl-193-al-11--r11",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 193,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 193, ал. 11 от КСО",
+        "slug": "chl-193/al-11"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 177,
+            "s": 3,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 177в от КСО",
+        "slug": "chl-177v"
+      },
+      "quote": "чл. 175, чл. 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в",
+      "kind": "pending",
+      "rule": "no-overlap",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Цитиращият текст престава да действа, преди цитираната разпоредба да влезе в сила: думите никога не са я имали предвид.",
+        "en": "The citing text ceases before the cited provision enters into force: the words never meant it."
+      }
+    },
+    {
+      "reference": "kso-chl-193a-al-7--r9",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 193,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 193а, ал. 7 от КСО",
+        "slug": "chl-193a/al-7"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 177,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 177б от КСО",
+        "slug": "chl-177b"
+      },
+      "quote": "чл. 175, 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в",
+      "kind": "pending",
+      "rule": "no-overlap",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Цитиращият текст престава да действа, преди цитираната разпоредба да влезе в сила: думите никога не са я имали предвид.",
+        "en": "The citing text ceases before the cited provision enters into force: the words never meant it."
+      }
+    },
+    {
+      "reference": "kso-chl-193a-al-7--r10",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 193,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 193а, ал. 7 от КСО",
+        "slug": "chl-193a/al-7"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 177,
+            "s": 3,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 177в от КСО",
+        "slug": "chl-177v"
+      },
+      "quote": "чл. 175, 175а, чл. 176, ал. 1, 3 и 4, чл. 177 – 178, чл. 179 – 180а и чл. 180в",
+      "kind": "pending",
+      "rule": "no-overlap",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Цитиращият текст престава да действа, преди цитираната разпоредба да влезе в сила: думите никога не са я имали предвид.",
+        "en": "The citing text ceases before the cited provision enters into force: the words never meant it."
+      }
+    },
+    {
+      "reference": "kso-chl-351-al-1-t-2--r97",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 351,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 351, ал. 1, т. 2 от КСО",
+        "slug": "chl-351/al-1/t-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 180,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 180в, ал. 1 от КСО",
+        "slug": "chl-180v/al-1"
+      },
+      "quote": "чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7",
+      "kind": "repealed",
+      "rule": "repealed-together",
+      "brokenSince": "2026-03-21",
+      "reason": {
+        "bg": "Актът, който отменя цитираната разпоредба, изменя от същия ден и цитиращия текст: законодателят е видял препратката и я е оставил.",
+        "en": "The act that repeals the cited provision amends the citing text from the same day: the legislator saw the reference and left it."
+      }
+    },
+    {
+      "reference": "kso-chl-351-al-1-t-2--r98",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 351,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 351, ал. 1, т. 2 от КСО",
+        "slug": "chl-351/al-1/t-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 180,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 180в, ал. 2 от КСО",
+        "slug": "chl-180v/al-2"
+      },
+      "quote": "чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7",
+      "kind": "repealed",
+      "rule": "repealed-together",
+      "brokenSince": "2026-03-21",
+      "reason": {
+        "bg": "Актът, който отменя цитираната разпоредба, изменя от същия ден и цитиращия текст: законодателят е видял препратката и я е оставил.",
+        "en": "The act that repeals the cited provision amends the citing text from the same day: the legislator saw the reference and left it."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-4b-al-1--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4б, ал. 1 от ПЗР на КСО",
+        "slug": "pzr/par-4b/al-1"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4а, ал. 9 от ПЗР на КСО",
+        "slug": "pzr/par-4a/al-9"
+      },
+      "quote": "на основание § 4а, ал. 9",
+      "kind": "ks-voided",
+      "rule": "transitional-after-break",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена за противоконституционна: написана е, за да уреди последиците от това.",
+        "en": "A transitional provision enacted after the cited provision was repealed or declared unconstitutional: it was written to settle what follows from that."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-4b-al-2--r6",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4б, ал. 2 от ПЗР на КСО",
+        "slug": "pzr/par-4b/al-2"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4а, ал. 1 от ПЗР на КСО",
+        "slug": "pzr/par-4a/al-1"
+      },
+      "quote": "на основание § 4а, ал. 1",
+      "kind": "ks-voided",
+      "rule": "transitional-after-break",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена за противоконституционна: написана е, за да уреди последиците от това.",
+        "en": "A transitional provision enacted after the cited provision was repealed or declared unconstitutional: it was written to settle what follows from that."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-4b-al-3--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4б, ал. 3 от ПЗР на КСО",
+        "slug": "pzr/par-4b/al-3"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4а, ал. 1 от ПЗР на КСО",
+        "slug": "pzr/par-4a/al-1"
+      },
+      "quote": "на основание § 4а, ал. 1",
+      "kind": "ks-voided",
+      "rule": "transitional-after-break",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена за противоконституционна: написана е, за да уреди последиците от това.",
+        "en": "A transitional provision enacted after the cited provision was repealed or declared unconstitutional: it was written to settle what follows from that."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-4b-al-4--r5",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4б, ал. 4 от ПЗР на КСО",
+        "slug": "pzr/par-4b/al-4"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4а, ал. 1 от ПЗР на КСО",
+        "slug": "pzr/par-4a/al-1"
+      },
+      "quote": "на основание § 4а, ал. 1",
+      "kind": "ks-voided",
+      "rule": "transitional-after-break",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена за противоконституционна: написана е, за да уреди последиците от това.",
+        "en": "A transitional provision enacted after the cited provision was repealed or declared unconstitutional: it was written to settle what follows from that."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-4b-al-5--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4б, ал. 5 от ПЗР на КСО",
+        "slug": "pzr/par-4b/al-5"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4а, ал. 1 от ПЗР на КСО",
+        "slug": "pzr/par-4a/al-1"
+      },
+      "quote": "на основание § 4а, ал. 1",
+      "kind": "ks-voided",
+      "rule": "transitional-after-break",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена за противоконституционна: написана е, за да уреди последиците от това.",
+        "en": "A transitional provision enacted after the cited provision was repealed or declared unconstitutional: it was written to settle what follows from that."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-4b-al-7--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4б, ал. 7 от ПЗР на КСО",
+        "slug": "pzr/par-4b/al-7"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 4,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 10,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 4а, ал. 10 от ПЗР на КСО",
+        "slug": "pzr/par-4a/al-10"
+      },
+      "quote": "на основание § 4а, ал. 10",
+      "kind": "ks-voided",
+      "rule": "transitional-after-break",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Преходна разпоредба, приета след като цитираната разпоредба е отменена или обявена за противоконституционна: написана е, за да уреди последиците от това.",
+        "en": "A transitional provision enacted after the cited provision was repealed or declared unconstitutional: it was written to settle what follows from that."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-6a--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 6,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 6а от ПЗР на КСО",
+        "slug": "pzr/par-6a"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 91,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 91 от КСО",
+        "slug": "chl-91"
+      },
+      "quote": "чл. 91",
+      "kind": "repealed",
+      "rule": "named-repealed",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Текстът сам нарича цитираната разпоредба отменена („по отменения …“): препраща към нея умишлено, за да уреди последиците от отмяната.",
+        "en": "The text itself calls the cited provision repealed („по отменения …“): it cites it on purpose, to settle what follows from the repeal."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-7d--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 7,
+            "s": 5,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 7д от ПЗР на КСО",
+        "slug": "pzr/par-7d"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 127,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 127, ал. 3 от КСО",
+        "slug": "chl-127/al-3"
+      },
+      "quote": "ал. 3 на чл. 127",
+      "kind": "repealed",
+      "rule": "named-repealed",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Текстът сам нарича цитираната разпоредба отменена („по отменения …“): препраща към нея умишлено, за да уреди последиците от отмяната.",
+        "en": "The text itself calls the cited provision repealed („по отменения …“): it cites it on purpose, to settle what follows from the repeal."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-9-al-6--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 9,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 9, ал. 6 от ПЗР на КСО",
+        "slug": "pzr/par-9/al-6"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 9,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 9, ал. 4, т. 2 от ПЗР на КСО",
+        "slug": "pzr/par-9/al-4/t-2"
+      },
+      "quote": "ал. 4, т. 2",
+      "kind": "repealed",
+      "rule": "named-repealed",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Текстът сам нарича цитираната разпоредба отменена („по отменения …“): препраща към нея умишлено, за да уреди последиците от отмяната.",
+        "en": "The text itself calls the cited provision repealed („по отменения …“): it cites it on purpose, to settle what follows from the repeal."
+      }
+    },
+    {
+      "reference": "kso-pzr-par-22h--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 22,
+            "s": 22,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 22х от ПЗР на КСО",
+        "slug": "pzr/par-22h"
+      },
+      "tgt": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 4, ал. 1, т. 9 от КСО",
+        "slug": "chl-4/al-1/t-9"
+      },
+      "quote": "чл. 4, ал. 1, т. 9",
+      "kind": "repealed",
+      "rule": "named-repealed",
+      "brokenSince": "2025-07-08",
+      "reason": {
+        "bg": "Текстът сам нарича цитираната разпоредба отменена („по отменения …“): препраща към нея умишлено, за да уреди последиците от отмяната.",
+        "en": "The text itself calls the cited provision repealed („по отменения …“): it cites it on purpose, to settle what follows from the repeal."
       }
     }
   ]

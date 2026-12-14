@@ -40,6 +40,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 2060,
+      "inScope": 1598,
+      "outside": 298,
+      "wholeAct": 164,
+      "steps": 660,
+      "failedSteps": 6,
+      "failedAnnexSteps": 3,
+      "signalRanges": 2,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -222660,13 +222671,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 10 от ПЗР на ЗДДФЛ препраща към чл. 59, ал. 1 от ЗДДФЛ, която е отменена с ДВ, бр. 113 от 2007 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 10 of the Transitional and Final Provisions of ЗДДФЛ cites Art. 59(1) of ЗДДФЛ, which has been repealed by State Gazette No. 113/2007. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zdfl-chl-22v-al-8--r5",
@@ -222765,13 +222782,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 22в, ал. 8 от ЗДДФЛ препраща към чл. 22в, ал. 5 от ЗДДФЛ, която е отменена с ДВ, бр. 98 от 2018 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 22в(8) of ЗДДФЛ cites Art. 22в(5) of ЗДДФЛ, which has been repealed by State Gazette No. 98/2018. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2015-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-22v/al-8@28-40"
     },
     {
       "id": "zdfl-chl-22g-al-7--r5",
@@ -222870,13 +222894,21 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 22г, ал. 7 от ЗДДФЛ препраща към чл. 22г, ал. 5 от ЗДДФЛ. Когато препратката е приета, там е стоял друг текст (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 22г(7) of ЗДДФЛ cites Art. 22г(5) of ЗДДФЛ. When the reference was enacted, a different text stood there (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2015-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference",
+      "range": "chl-22g/al-7@28-40"
     }
-  ]
+  ],
+  "deliberate": []
 }

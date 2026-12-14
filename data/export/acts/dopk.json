@@ -40,6 +40,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 2322,
+      "inScope": 2090,
+      "outside": 70,
+      "wholeAct": 162,
+      "steps": 304,
+      "failedSteps": 4,
+      "failedAnnexSteps": 0,
+      "signalRanges": 1,
+      "deliberate": 1
     }
   },
   "timeline": [
@@ -341805,13 +341816,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 142г, ал. 1 от ДОПК препраща към § 1а, т. 39, б. „ж“ от ДР на ДОПК. Когато препратката е приета, там е стоял друг текст; след преномериране той е § 1а, т. 39, б. „з“ от ДР (от 01.01.2026, ДВ, бр. 85 от 2026 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 142г(1) of ДОПК cites § 1а, item 39, letter „ж“ of the Additional Provisions of ДОПК. When the reference was enacted, a different text stood there; after renumbering it is now § 1а, item 39, letter „з“ of the Additional Provisions of ДОПК (since 2026-01-01, State Gazette No. 85/2026). The reference probably needs updating. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2015-12-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "dopk-chl-143ya10-al-11--r5",
@@ -341909,13 +341926,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 143я10, ал. 11 от ДОПК препраща към чл. 143я10, ал. 5 от ДОПК, която е отменена с ДВ, бр. 85 от 2026 г.. Препратката не води до действаща разпоредба. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 10“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 143я10(11) of ДОПК cites Art. 143я10(5) of ДОПК, which has been repealed by State Gazette No. 85/2026. The reference leads to no provision in force. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 10“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2023-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-143ya10/al-11@69-82"
     },
     {
       "id": "dopk-chl-278d-al-1--r2",
@@ -341990,13 +342014,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 143¹¹, ал. 1 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(1) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2023-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "dopk-chl-278d-al-1--r3",
@@ -342071,13 +342101,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 278д, ал. 1 от ДОПК препраща към чл. 143¹¹, ал. 4 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 278д(1) of ДОПК cites Art. 14311(4) of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2023-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "dopk-chl-142ya7-al-6--r1",
@@ -342158,12 +342194,76 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 142я7, ал. 6 от ДОПК препраща към чл. 142, ал. 2, т. 2 от ДОПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 01.05.2021 е взет от официален консолидиран текст (НАП, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 142я7(6) of ДОПК cites Art. 142(2), item 2 of ДОПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2021-05-01 comes from an official consolidated text (НАП, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2026-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
+    }
+  ],
+  "deliberate": [
+    {
+      "reference": "dopk-pzr-par-6-al-1--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "sec",
+            "n": 6,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 6, ал. 1 от ПЗР на ДОПК",
+        "slug": "pzr/par-6/al-1"
+      },
+      "tgt": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 6,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 6а, ал. 1, т. 1 от ЗДДС",
+        "slug": "chl-6a/al-1/t-1"
+      },
+      "quote": "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената стойност",
+      "kind": "dangling",
+      "rule": "predecessor-act",
+      "brokenSince": "2021-05-01",
+      "reason": {
+        "bg": "Цитиращите думи са по-стари от цитирания акт: те назовават акта със същото заглавие, действал тогава (предшественика му), който не е в корпуса.",
+        "en": "The citing words are older than the cited act: they name the act of that title then in force (its predecessor), which is not in the corpus."
       }
     }
   ]

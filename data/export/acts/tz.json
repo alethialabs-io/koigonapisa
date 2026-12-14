@@ -39,6 +39,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 1490,
+      "inScope": 1313,
+      "outside": 108,
+      "wholeAct": 69,
+      "steps": 0,
+      "failedSteps": 0,
+      "failedAnnexSteps": 0,
+      "signalRanges": 0,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -246336,13 +246347,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 47, ал. 5 от ТЗ препраща към чл. 4 от ТЗ, която е отменена с ДВ, бр. 38 от 2006 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 47(5) of ТЗ cites Art. 4 of ТЗ, which has been repealed by State Gazette No. 38/2006 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2006-05-09"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "tz-chl-262r-al-2--r1",
@@ -246411,13 +246428,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 262р, ал. 2 от ТЗ препраща към чл. 488а от ГПК, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Текстът към 31.07.2026 е взет от официален консолидиран текст (Министерство на икономиката и индустрията, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 262р(2) of ТЗ cites Art. 488а of ГПК, but no such provision exists in any version of the act rebuilt from the State Gazette. The text as of 2026-07-31 comes from an official consolidated text (Министерство на икономиката и индустрията, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2003-06-27"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     }
-  ]
+  ],
+  "deliberate": []
 }

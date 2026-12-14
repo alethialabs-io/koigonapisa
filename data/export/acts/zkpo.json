@@ -41,6 +41,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 2782,
+      "inScope": 2482,
+      "outside": 182,
+      "wholeAct": 118,
+      "steps": 1081,
+      "failedSteps": 34,
+      "failedAnnexSteps": 17,
+      "signalRanges": 2,
+      "deliberate": 1
     }
   },
   "timeline": [
@@ -444899,13 +444910,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 43, ал. 7 от ЗКПО препраща към чл. 43, ал. 3 от ЗКПО. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 43, ал. 4 (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на ал. 1 - 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 43(7) of ЗКПО cites Art. 43(3) of ЗКПО. When the reference was enacted, a different text stood there; after renumbering it is now Art. 43(4) of ЗКПО (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на ал. 1 - 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference",
+      "range": "chl-43/al-7@60-80"
     },
     {
       "id": "zkpo-chl-43-al-7--r4",
@@ -445017,13 +445035,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 43, ал. 7 от ЗКПО препраща към чл. 43, ал. 4 от ЗКПО. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 43, ал. 5 (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на ал. 1 - 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 43(7) of ЗКПО cites Art. 43(4) of ЗКПО. When the reference was enacted, a different text stood there; after renumbering it is now Art. 43(5) of ЗКПО (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на ал. 1 - 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference",
+      "range": "chl-43/al-7@60-80"
     },
     {
       "id": "zkpo-chl-43-al-7--r5",
@@ -445135,13 +445160,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 43, ал. 7 от ЗКПО препраща към чл. 43, ал. 5 от ЗКПО. Когато препратката е приета, там е стоял друг текст (от 01.01.2019, ДВ, бр. 98 от 2018 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на ал. 1 - 6“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 43(7) of ЗКПО cites Art. 43(5) of ЗКПО. When the reference was enacted, a different text stood there (since 2019-01-01, State Gazette No. 98/2018). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на ал. 1 - 6“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference",
+      "range": "chl-43/al-7@60-80"
     },
     {
       "id": "zkpo-pzr-par-25--r1",
@@ -445228,13 +445260,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 25 от ПЗР на ЗКПО препраща към чл. 187 от ЗКПО, която е отменена с ДВ, бр. 94 от 2010 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 25 of the Transitional and Final Provisions of ЗКПО cites Art. 187 of ЗКПО, which has been repealed by State Gazette No. 94/2010. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zkpo-pzr-par-28-al-2--r1",
@@ -445334,13 +445372,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 28, ал. 2 от ПЗР на ЗКПО препраща към чл. 92, ал. 5 от ЗКПО, която е отменена с ДВ, бр. 97 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 28(2) of the Transitional and Final Provisions of ЗКПО cites Art. 92(5) of ЗКПО, which has been repealed by State Gazette No. 97/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zkpo-dr-par-1-t-65--r4",
@@ -445412,13 +445456,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 1, т. 65 от ДР на ЗКПО препраща към чл. 303 от НК, която е отменена с ДВ, бр. 74 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 20.06.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 301 – 307 от Наказателния кодекс“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 1, item 65 of the Additional Provisions of ЗКПО cites Art. 303 of НК, which has been repealed by State Gazette No. 74/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-06-20 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 301 – 307 от Наказателния кодекс“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2013-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "dr/par-1/t-65@54-93"
     },
     {
       "id": "zkpo-chl-260ya39-al-3--r1",
@@ -445487,12 +445538,58 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 260я39, ал. 3 от ЗКПО препраща към чл. 260я41, ал. 4 от ЗКПО, която е обнародвана, но още не е влязла в сила. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 260я39(3) of ЗКПО cites Art. 260я41(4) of ЗКПО, which is promulgated but not yet in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2026-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
+    }
+  ],
+  "deliberate": [
+    {
+      "reference": "zkpo-pzr-par-31--r3",
+      "src": {
+        "act": "zkpo",
+        "path": [
+          {
+            "t": "sec",
+            "n": 31,
+            "s": 0,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 31 от ПЗР на ЗКПО",
+        "slug": "pzr/par-31"
+      },
+      "tgt": {
+        "act": "zkpo",
+        "path": [
+          {
+            "t": "art",
+            "n": 109,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 109 от ЗКПО",
+        "slug": "chl-109"
+      },
+      "quote": "чл. 109",
+      "kind": "repealed",
+      "rule": "named-repealed",
+      "brokenSince": "2009-01-01",
+      "reason": {
+        "bg": "Текстът сам нарича цитираната разпоредба отменена („по отменения …“): препраща към нея умишлено, за да уреди последиците от отмяната.",
+        "en": "The text itself calls the cited provision repealed („по отменения …“): it cites it on purpose, to settle what follows from the repeal."
       }
     }
   ]

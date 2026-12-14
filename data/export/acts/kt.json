@@ -38,6 +38,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 892,
+      "inScope": 794,
+      "outside": 39,
+      "wholeAct": 59,
+      "steps": 0,
+      "failedSteps": 0,
+      "failedAnnexSteps": 0,
+      "signalRanges": 3,
+      "deliberate": 1
     }
   },
   "timeline": [
@@ -140262,13 +140273,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 163, ал. 14 от КТ препраща към чл. 163, ал. 2 от КТ, която е отменена с ДВ, бр. 25 от 2001 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 12“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 163(14) of КТ cites Art. 163(2) of КТ, which has been repealed by State Gazette No. 25/2001 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 12“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2018-04-03"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-163/al-14@22-35"
     },
     {
       "id": "kt-chl-163-al-14--r6",
@@ -140345,13 +140363,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 163, ал. 14 от КТ препраща към чл. 163, ал. 6 от КТ, която е отменена с ДВ, бр. 30 от 2018 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 12“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 163(14) of КТ cites Art. 163(6) of КТ, which has been repealed by State Gazette No. 30/2018 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 12“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2018-04-03"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-163/al-14@22-35"
     },
     {
       "id": "kt-chl-163-al-14--r9",
@@ -140428,13 +140453,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 163, ал. 14 от КТ препраща към чл. 163, ал. 9 от КТ, която е отменена с ДВ, бр. 30 от 2018 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 12“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 163(14) of КТ cites Art. 163(9) of КТ, which has been repealed by State Gazette No. 30/2018 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 12“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2018-04-03"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-163/al-14@22-35"
     },
     {
       "id": "kt-chl-163-al-14--r11",
@@ -140511,13 +140543,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 163, ал. 14 от КТ препраща към чл. 163, ал. 11 от КТ, която е отменена с ДВ, бр. 30 от 2018 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 12“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 163(14) of КТ cites Art. 163(11) of КТ, which has been repealed by State Gazette No. 30/2018 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 12“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2018-04-03"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-163/al-14@22-35"
     },
     {
       "id": "kt-chl-167b-al-6--r7",
@@ -140588,13 +140627,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 167б, ал. 6 от КТ препраща към чл. 165 от КТ, която е отменена с ДВ, бр. 54 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 163 -167а“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 167б(6) of КТ cites Art. 165 of КТ, which has been repealed by State Gazette No. 54/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 163 -167а“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2012-01-24"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-167b/al-6@157-173"
     },
     {
       "id": "kt-chl-354-al-2--r4",
@@ -140677,12 +140723,65 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 354, ал. 2 от КТ препраща към чл. 354, ал. 1, т. 4 от КТ, която е отменена с ДВ, бр. 107 от 2020 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на правосъдието, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („ал. 1, т. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 354(2) of КТ cites Art. 354(1), item 4 of КТ, which has been repealed by State Gazette No. 107/2020 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на правосъдието, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („ал. 1, т. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2010-02-23"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-354/al-2@16-31"
+    }
+  ],
+  "deliberate": [
+    {
+      "reference": "kt-zr-par-10--r1",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "sec",
+            "n": 10,
+            "s": 0,
+            "sup": 0,
+            "zone": "zr"
+          }
+        ],
+        "label": "§ 10 от ЗР на КТ",
+        "slug": "zr/par-10"
+      },
+      "tgt": {
+        "act": "gpk",
+        "path": [
+          {
+            "t": "art",
+            "n": 20,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 20, ал. 2 от ГПК",
+        "slug": "chl-20/al-2"
+      },
+      "quote": "чл. 20, ал. 2 от Гражданския процесуален кодекс",
+      "kind": "dangling",
+      "rule": "predecessor-act",
+      "brokenSince": "2026-11-03",
+      "reason": {
+        "bg": "Цитиращите думи са по-стари от цитирания акт: те назовават акта със същото заглавие, действал тогава (предшественика му), който не е в корпуса.",
+        "en": "The citing words are older than the cited act: they name the act of that title then in force (its predecessor), which is not in the corpus."
       }
     }
   ]

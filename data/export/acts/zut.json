@@ -38,6 +38,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 1550,
+      "inScope": 1334,
+      "outside": 97,
+      "wholeAct": 119,
+      "steps": 0,
+      "failedSteps": 0,
+      "failedAnnexSteps": 0,
+      "signalRanges": 1,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -179584,13 +179595,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 9 от ЗУТ, която е отменена с ДВ, бр. 101 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 9 of ЗУТ, which has been repealed by State Gazette No. 101/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2025-10-17"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-147/al-6@44-71"
     },
     {
       "id": "zut-chl-147-al-6--r11",
@@ -179673,13 +179691,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 11 от ЗУТ, която е отменена с ДВ, бр. 61 от 2007 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 11 of ЗУТ, which has been repealed by State Gazette No. 61/2007 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2025-10-17"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-147/al-6@44-71"
     },
     {
       "id": "zut-chl-147-al-6--r12",
@@ -179762,13 +179787,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 12 от ЗУТ, която е отменена с ДВ, бр. 101 от 2015 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 12 of ЗУТ, which has been repealed by State Gazette No. 101/2015 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2025-10-17"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-147/al-6@44-71"
     },
     {
       "id": "zut-chl-147-al-6--r13",
@@ -179851,13 +179883,21 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 147, ал. 6 от ЗУТ препраща към чл. 147, ал. 1, т. 13 от ЗУТ, която е отменена с ДВ, бр. 65 от 2003 г. (по бележка в seed текста). Препратката не води до действаща разпоредба. Текстът към 03.11.2026 е взет от официален консолидиран текст (Министерство на регионалното развитие и благоустройството, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 15 и т. 17“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 147(6) of ЗУТ cites Art. 147(1), item 13 of ЗУТ, which has been repealed by State Gazette No. 65/2003 (per a note in the seed text). The reference leads to no provision in force. The text as of 2026-11-03 comes from an official consolidated text (Министерство на регионалното развитие и благоустройството, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 15 и т. 17“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2025-10-17"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-147/al-6@44-71"
     }
-  ]
+  ],
+  "deliberate": []
 }

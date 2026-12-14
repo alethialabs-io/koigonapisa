@@ -41,6 +41,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 2875,
+      "inScope": 2729,
+      "outside": 59,
+      "wholeAct": 87,
+      "steps": 1197,
+      "failedSteps": 364,
+      "failedAnnexSteps": 338,
+      "signalRanges": 1,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -329646,13 +329657,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 74, ал. 2, т. 1 от ППЗДДС препраща към чл. 96, ал. 10 от ЗДДС, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2026, когато ДВ, бр. 115 от 2025 г. дава нов текст на чл. 96, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 74(2), item 1 of ППЗДДС cites Art. 96(10) of ЗДДС, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2026-01-01, when State Gazette No. 115/2025 gave Art. 96 of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2020-03-20"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "ppzdds-chl-75-al-1--r1",
@@ -329750,13 +329767,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 75, ал. 1 от ППЗДДС препраща към чл. 104, ал. 1 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 75(1) of ППЗДДС cites Art. 104(1) of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-75-al-1--r2",
@@ -329854,13 +329877,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 75, ал. 1 от ППЗДДС препраща към чл. 104, ал. 2 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 75(1) of ППЗДДС cites Art. 104(2) of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-77-al-2-t-5--r1",
@@ -329964,13 +329993,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 77, ал. 2, т. 5 от ППЗДДС препраща към чл. 104, ал. 1 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 77(2), item 5 of ППЗДДС cites Art. 104(1) of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2017-03-21"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-77-al-2-t-5--r2",
@@ -330074,13 +330109,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 77, ал. 2, т. 5 от ППЗДДС препраща към чл. 104, ал. 2 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 77(2), item 5 of ППЗДДС cites Art. 104(2) of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2017-03-21"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-103-al-1--r2",
@@ -330155,13 +330196,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 103, ал. 1 от ППЗДДС препраща към чл. 103, ал. 101 от ППЗДДС, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Част от фактите са непълни: стъпка от консолидацията не е приложена. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 103(1) of ППЗДДС cites Art. 103(101) of ППЗДДС, but no such provision exists in any version of the act rebuilt from the State Gazette. Some facts are partial: a consolidation step could not be applied. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2007-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "ppzdds-pzr-par-19-al-3--r4",
@@ -330260,13 +330307,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 19, ал. 3 от ПЗР на ППЗДДС препраща към чл. 39, ал. 6 от ППЗДДС, която е отменена с ДВ, бр. 39 от 2008 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 39, ал. 4 - 7 на този правилник“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 19(3) of the Transitional and Final Provisions of ППЗДДС cites Art. 39(6) of ППЗДДС, which has been repealed by State Gazette No. 39/2008. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на чл. 39, ал. 4 - 7 на този правилник“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2006-12-19"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "pzr/par-19/al-3@115-161"
     },
     {
       "id": "ppzdds-pzr-par-19-al-3--r5",
@@ -330365,13 +330419,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 19, ал. 3 от ПЗР на ППЗДДС препраща към чл. 39, ал. 7 от ППЗДДС, която е отменена с ДВ, бр. 39 от 2008 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 19(3) of the Transitional and Final Provisions of ППЗДДС cites Art. 39(7) of ППЗДДС, which has been repealed by State Gazette No. 39/2008. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2006-12-19"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-36-al-9--r3",
@@ -330469,13 +330529,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 36, ал. 9 от ППЗДДС препраща към чл. 36, ал. 5 от ППЗДДС. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 36, ал. 6 (от 12.08.2008, ДВ, бр. 71 от 2008 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 36(9) of ППЗДДС cites Art. 36(5) of ППЗДДС. When the reference was enacted, a different text stood there; after renumbering it is now Art. 36(6) of ППЗДДС (since 2008-08-12, State Gazette No. 71/2008). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2008-08-12"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "ppzdds-chl-36-al-9--r4",
@@ -330587,13 +330653,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 36, ал. 9 от ППЗДДС препраща към чл. 36, ал. 6 от ППЗДДС. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 36, ал. 7 (от 12.08.2008, ДВ, бр. 71 от 2008 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 36(9) of ППЗДДС cites Art. 36(6) of ППЗДДС. When the reference was enacted, a different text stood there; after renumbering it is now Art. 36(7) of ППЗДДС (since 2008-08-12, State Gazette No. 71/2008). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2008-08-12"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "ppzdds-chl-36-al-9--r5",
@@ -330705,13 +330777,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 36, ал. 9 от ППЗДДС препраща към чл. 36, ал. 7 от ППЗДДС. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 36, ал. 8 (от 12.08.2008, ДВ, бр. 71 от 2008 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 36(9) of ППЗДДС cites Art. 36(7) of ППЗДДС. When the reference was enacted, a different text stood there; after renumbering it is now Art. 36(8) of ППЗДДС (since 2008-08-12, State Gazette No. 71/2008). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2008-08-12"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "ppzdds-chl-36-al-10--r1",
@@ -330809,13 +330887,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 36, ал. 10 от ППЗДДС препраща към чл. 36, ал. 5 от ППЗДДС. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 36, ал. 6 (от 12.08.2008, ДВ, бр. 71 от 2008 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 36(10) of ППЗДДС cites Art. 36(5) of ППЗДДС. When the reference was enacted, a different text stood there; after renumbering it is now Art. 36(6) of ППЗДДС (since 2008-08-12, State Gazette No. 71/2008). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2008-08-12"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "ppzdds-chl-73-al-5--r21",
@@ -330907,13 +330991,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 73, ал. 5 от ППЗДДС препраща към чл. 97 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 73(5) of ППЗДДС cites Art. 97 of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2021-07-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-104v-al-3--r2",
@@ -331005,13 +331095,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 104в, ал. 3 от ППЗДДС препраща към чл. 97 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 104в(3) of ППЗДДС cites Art. 97 of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2014-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-77a-al-1--r7",
@@ -331109,13 +331205,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 77а, ал. 1 от ППЗДДС препраща към чл. 96, ал. 9 от ЗДДС, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2026, когато ДВ, бр. 115 от 2025 г. дава нов текст на чл. 96, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 77а(1) of ППЗДДС cites Art. 96(9) of ЗДДС, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2026-01-01, when State Gazette No. 115/2025 gave Art. 96 of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-07-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "ppzdds-chl-73-al-8--r3",
@@ -331213,13 +331315,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 73, ал. 8 от ППЗДДС препраща към чл. 96, ал. 9 от ЗДДС, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2026, когато ДВ, бр. 115 от 2025 г. дава нов текст на чл. 96, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 73(8) of ППЗДДС cites Art. 96(9) of ЗДДС, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2026-01-01, when State Gazette No. 115/2025 gave Art. 96 of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2021-07-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "ppzdds-chl-73-al-9--r1",
@@ -331317,13 +331425,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 73, ал. 9 от ППЗДДС препраща към чл. 96, ал. 9 от ЗДДС, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2026, когато ДВ, бр. 115 от 2025 г. дава нов текст на чл. 96, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 73(9) of ППЗДДС cites Art. 96(9) of ЗДДС, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2026-01-01, when State Gazette No. 115/2025 gave Art. 96 of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-07-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "ppzdds-chl-73-al-10--r13",
@@ -331415,13 +331529,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 73, ал. 10 от ППЗДДС препраща към чл. 97 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 73(10) of ППЗДДС cites Art. 97 of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-07-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-112-al-6--r10",
@@ -331513,13 +331633,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 112, ал. 6 от ППЗДДС препраща към чл. 97 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 112(6) of ППЗДДС cites Art. 97 of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2023-06-27"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-113-al-19--r5",
@@ -331611,13 +331737,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 113, ал. 19 от ППЗДДС препраща към чл. 97 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 113(19) of ППЗДДС cites Art. 97 of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-07-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "ppzdds-chl-67b-al-4--r3",
@@ -331692,13 +331824,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 67б, ал. 4 от ППЗДДС препраща към чл. 113, ал. 22 от ППЗДДС, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Част от фактите са непълни: стъпка от консолидацията не е приложена. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 67б(4) of ППЗДДС cites Art. 113(22) of ППЗДДС, but no such provision exists in any version of the act rebuilt from the State Gazette. Some facts are partial: a consolidation step could not be applied. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2022-07-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     }
-  ]
+  ],
+  "deliberate": []
 }

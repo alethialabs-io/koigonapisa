@@ -40,6 +40,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 460,
+      "inScope": 407,
+      "outside": 22,
+      "wholeAct": 31,
+      "steps": 162,
+      "failedSteps": 6,
+      "failedAnnexSteps": 0,
+      "signalRanges": 0,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -78933,13 +78944,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 106(1), item 1 of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2009-10-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "sk-chl-106-al-3--r1",
@@ -79043,13 +79060,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 106(3) of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2009-10-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "sk-chl-130-al-5--r1",
@@ -79147,13 +79170,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 130, ал. 5 от СК препраща към чл. 6, ал. 4 от СК, която е отменена с ДВ, бр. 106 от 2023 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 130(5) of СК cites Art. 6(4) of СК, which has been repealed by State Gazette No. 106/2023. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2009-10-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     }
-  ]
+  ],
+  "deliberate": []
 }

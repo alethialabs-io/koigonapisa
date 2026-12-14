@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:57:03Z",
+  "generatedAt": "2026-12-14T19:49:52Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -43,6 +43,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 570,
+        "inScope": 478,
+        "outside": 16,
+        "wholeAct": 76,
+        "steps": 303,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -86,6 +97,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 2322,
+        "inScope": 2090,
+        "outside": 70,
+        "wholeAct": 162,
+        "steps": 304,
+        "failedSteps": 4,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
+        "deliberate": 1
       }
     },
     {
@@ -129,6 +151,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1396,
+        "inScope": 1147,
+        "outside": 213,
+        "wholeAct": 36,
+        "steps": 593,
+        "failedSteps": 2,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
+        "deliberate": 1
       }
     },
     {
@@ -170,6 +203,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 47,
+        "inScope": 47,
+        "outside": 0,
+        "wholeAct": 0,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -213,6 +257,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 5528,
+        "inScope": 4853,
+        "outside": 472,
+        "wholeAct": 203,
+        "steps": 624,
+        "failedSteps": 12,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
+        "deliberate": 16
       }
     },
     {
@@ -254,6 +309,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 892,
+        "inScope": 794,
+        "outside": 39,
+        "wholeAct": 59,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 3,
+        "deliberate": 1
       }
     },
     {
@@ -296,6 +362,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1446,
+        "inScope": 1400,
+        "outside": 10,
+        "wholeAct": 36,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 6,
+        "deliberate": 0
       }
     },
     {
@@ -341,6 +418,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 3650,
+        "inScope": 3494,
+        "outside": 55,
+        "wholeAct": 101,
+        "steps": 1036,
+        "failedSteps": 3,
+        "failedAnnexSteps": 0,
+        "signalRanges": 3,
+        "deliberate": 0
       }
     },
     {
@@ -385,6 +473,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 2875,
+        "inScope": 2729,
+        "outside": 59,
+        "wholeAct": 87,
+        "steps": 1197,
+        "failedSteps": 364,
+        "failedAnnexSteps": 338,
+        "signalRanges": 1,
+        "deliberate": 0
       }
     },
     {
@@ -428,6 +527,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1381,
+        "inScope": 1336,
+        "outside": 25,
+        "wholeAct": 20,
+        "steps": 503,
+        "failedSteps": 7,
+        "failedAnnexSteps": 4,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -471,6 +581,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 460,
+        "inScope": 407,
+        "outside": 22,
+        "wholeAct": 31,
+        "steps": 162,
+        "failedSteps": 6,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -513,6 +634,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1490,
+        "inScope": 1313,
+        "outside": 108,
+        "wholeAct": 69,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -555,6 +687,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 636,
+        "inScope": 577,
+        "outside": 23,
+        "wholeAct": 36,
+        "steps": 4,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
+        "deliberate": 0
       }
     },
     {
@@ -599,6 +742,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 4453,
+        "inScope": 3871,
+        "outside": 188,
+        "wholeAct": 394,
+        "steps": 1588,
+        "failedSteps": 17,
+        "failedAnnexSteps": 10,
+        "signalRanges": 3,
+        "deliberate": 0
       }
     },
     {
@@ -642,6 +796,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 2060,
+        "inScope": 1598,
+        "outside": 298,
+        "wholeAct": 164,
+        "steps": 660,
+        "failedSteps": 6,
+        "failedAnnexSteps": 3,
+        "signalRanges": 2,
+        "deliberate": 0
       }
     },
     {
@@ -685,6 +850,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1786,
+        "inScope": 1345,
+        "outside": 333,
+        "wholeAct": 108,
+        "steps": 1582,
+        "failedSteps": 47,
+        "failedAnnexSteps": 6,
+        "signalRanges": 1,
+        "deliberate": 0
       }
     },
     {
@@ -729,6 +905,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 2782,
+        "inScope": 2482,
+        "outside": 182,
+        "wholeAct": 118,
+        "steps": 1081,
+        "failedSteps": 34,
+        "failedAnnexSteps": 17,
+        "signalRanges": 2,
+        "deliberate": 1
       }
     },
     {
@@ -770,6 +957,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 62,
+        "inScope": 44,
+        "outside": 0,
+        "wholeAct": 18,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -814,6 +1012,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 2932,
+        "inScope": 2797,
+        "outside": 84,
+        "wholeAct": 51,
+        "steps": 845,
+        "failedSteps": 14,
+        "failedAnnexSteps": 1,
+        "signalRanges": 2,
+        "deliberate": 1
       }
     },
     {
@@ -858,6 +1067,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 2089,
+        "inScope": 1913,
+        "outside": 89,
+        "wholeAct": 87,
+        "steps": 1796,
+        "failedSteps": 6,
+        "failedAnnexSteps": 0,
+        "signalRanges": 17,
+        "deliberate": 0
       }
     },
     {
@@ -899,6 +1119,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1550,
+        "inScope": 1334,
+        "outside": 97,
+        "wholeAct": 119,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
+        "deliberate": 0
       }
     },
     {
@@ -940,6 +1171,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 37,
+        "inScope": 33,
+        "outside": 0,
+        "wholeAct": 4,
+        "steps": 0,
+        "failedSteps": 0,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     },
     {
@@ -983,6 +1225,17 @@
         ],
         "lemma": "Murtvi.ok_of_map",
         "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 246,
+        "inScope": 180,
+        "outside": 13,
+        "wholeAct": 53,
+        "steps": 72,
+        "failedSteps": 1,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
       }
     }
   ],
@@ -991,6 +1244,15 @@
     "references": 28418,
     "proven": 0,
     "probable": 72,
-    "signal": 88
+    "signal": 88,
+    "extracted": 40690,
+    "inScope": 36262,
+    "checked": 36262,
+    "outside": 2396,
+    "wholeAct": 2032,
+    "steps": 12350,
+    "failedSteps": 523,
+    "signalRanges": 45,
+    "deliberate": 21
   }
 }

@@ -38,6 +38,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 47,
+      "inScope": 47,
+      "outside": 0,
+      "wholeAct": 0,
+      "steps": 0,
+      "failedSteps": 0,
+      "failedAnnexSteps": 0,
+      "signalRanges": 0,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -28729,5 +28740,6 @@
       }
     }
   ],
-  "findings": []
+  "findings": [],
+  "deliberate": []
 }

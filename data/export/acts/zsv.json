@@ -41,6 +41,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 2089,
+      "inScope": 1913,
+      "outside": 89,
+      "wholeAct": 87,
+      "steps": 1796,
+      "failedSteps": 6,
+      "failedAnnexSteps": 0,
+      "signalRanges": 17,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -421917,13 +421928,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 52 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 52 of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2016-08-09"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-52@123-144"
     },
     {
       "id": "zsv-chl-52--r11",
@@ -422015,13 +422033,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 52 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 52 of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2016-08-09"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-52@123-144"
     },
     {
       "id": "zsv-chl-183-al-4--r9",
@@ -422125,13 +422150,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 183, ал. 4 от ЗСВ препраща към чл. 183, ал. 2, т. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 2, т. 1 – 8“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 183(4) of ЗСВ cites Art. 183(2), item 3 of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 2, т. 1 – 8“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2020-02-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-183/al-4@9-27"
     },
     {
       "id": "zsv-chl-183-al-4--r13",
@@ -422235,13 +422267,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 183, ал. 4 от ЗСВ препраща към чл. 183, ал. 2, т. 7 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 2, т. 1 – 8“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 183(4) of ЗСВ cites Art. 183(2), item 7 of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 2, т. 1 – 8“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2020-02-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-183/al-4@9-27"
     },
     {
       "id": "zsv-chl-201-al-2--r1",
@@ -422321,13 +422360,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 201, ал. 2 от ЗСВ препраща към чл. 209а от ЗСВ, която е обявена за противоконституционна (Решение № 10 от 15 ноември 2011 г. по конституционно дело № 6 от 2011 г., ДВ, бр. 93 от 2011 г.) и не се прилага. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 201(2) of ЗСВ cites Art. 209а of ЗСВ, which has been declared unconstitutional (Решение № 10 от 15 ноември 2011 г. по конституционно дело № 6 от 2011 г., State Gazette No. 93/2011) and does not apply. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-chl-314-al-5--r19",
@@ -422419,13 +422464,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 314, ал. 5 от ЗСВ препраща към чл. 321 от ЗСВ, която е отменена с ДВ, бр. 62 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 316 – 322“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 314(5) of ЗСВ cites Art. 321 of ЗСВ, which has been repealed by State Gazette No. 62/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на чл. 316 – 322“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2020-02-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-314/al-5@197-221"
     },
     {
       "id": "zsv-chl-355-al-7--r8",
@@ -422523,13 +422575,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 355, ал. 7 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 355(7) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-355/al-7@84-105"
     },
     {
       "id": "zsv-chl-355-al-7--r11",
@@ -422627,13 +422686,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 355, ал. 7 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 355(7) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-355/al-7@84-105"
     },
     {
       "id": "zsv-chl-356-al-7--r8",
@@ -422731,13 +422797,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 356, ал. 7 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 356(7) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-356/al-7@101-122"
     },
     {
       "id": "zsv-chl-356-al-7--r11",
@@ -422835,13 +422908,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 356, ал. 7 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 356(7) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-356/al-7@101-122"
     },
     {
       "id": "zsv-chl-372-al-2--r3",
@@ -422945,13 +423025,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 372, ал. 2 от ЗСВ препраща към чл. 372, ал. 1, т. 2 от ЗСВ, която е отменена с ДВ, бр. 62 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1, т. 1 – 4“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 372(2) of ЗСВ cites Art. 372(1), item 2 of ЗСВ, which has been repealed by State Gazette No. 62/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1, т. 1 – 4“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-372/al-2@11-29"
     },
     {
       "id": "zsv-chl-375-al-3--r8",
@@ -423049,13 +423136,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 375, ал. 3 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 375(3) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2012-07-07"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-375/al-3@118-139"
     },
     {
       "id": "zsv-chl-375-al-3--r11",
@@ -423153,13 +423247,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 375, ал. 3 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 375(3) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2012-07-07"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-375/al-3@118-139"
     },
     {
       "id": "zsv-pzr-par-2-al-1--r1",
@@ -423252,13 +423353,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 2, ал. 1 от ПЗР на ЗСВ препраща към чл. 21 от ЗСВ, която е отменена с ДВ, бр. 28 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 2(1) of the Transitional and Final Provisions of ЗСВ cites Art. 21 of ЗСВ, which has been repealed by State Gazette No. 28/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-2-al-1--r2",
@@ -423357,13 +423464,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 2, ал. 1 от ПЗР на ЗСВ препраща към чл. 23, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 50 от 2012 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 2(1) of the Transitional and Final Provisions of ЗСВ cites Art. 23(3) of ЗСВ, which has been repealed by State Gazette No. 50/2012. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-2-al-2--r1",
@@ -423456,13 +423569,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 2, ал. 2 от ПЗР на ЗСВ препраща към чл. 21 от ЗСВ, която е отменена с ДВ, бр. 28 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 2(2) of the Transitional and Final Provisions of ЗСВ cites Art. 21 of ЗСВ, which has been repealed by State Gazette No. 28/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-2-al-2--r2",
@@ -423561,13 +423680,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 2, ал. 2 от ПЗР на ЗСВ препраща към чл. 23, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 50 от 2012 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 2(2) of the Transitional and Final Provisions of ЗСВ cites Art. 23(3) of ЗСВ, which has been repealed by State Gazette No. 50/2012. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-3-al-1--r1",
@@ -423666,13 +423791,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 3, ал. 1 от ПЗР на ЗСВ препраща към чл. 23, ал. 1 от ЗСВ, която е отменена с ДВ, бр. 28 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 3(1) of the Transitional and Final Provisions of ЗСВ cites Art. 23(1) of ЗСВ, which has been repealed by State Gazette No. 28/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-3-al-1--r2",
@@ -423771,13 +423902,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 3, ал. 1 от ПЗР на ЗСВ препраща към чл. 23, ал. 2 от ЗСВ, която е отменена с ДВ, бр. 28 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 3(1) of the Transitional and Final Provisions of ЗСВ cites Art. 23(2) of ЗСВ, which has been repealed by State Gazette No. 28/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-8--r2",
@@ -423870,13 +424007,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 8 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 164, ал. 4 (от 04.01.2011, ДВ, бр. 1 от 2011 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 8 of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ. When the reference was enacted, a different text stood there; after renumbering it is now Art. 164(4) of ЗСВ (since 2011-01-04, State Gazette No. 1/2011). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "zsv-pzr-par-8--r3",
@@ -423983,13 +424126,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 8 от ПЗР на ЗСВ препраща към чл. 164, ал. 4 от ЗСВ. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 164, ал. 5 (от 04.01.2011, ДВ, бр. 1 от 2011 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 8 of the Transitional and Final Provisions of ЗСВ cites Art. 164(4) of ЗСВ. When the reference was enacted, a different text stood there; after renumbering it is now Art. 164(5) of ЗСВ (since 2011-01-04, State Gazette No. 1/2011). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "zsv-pzr-par-11-al-1--r8",
@@ -424088,13 +424237,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 11, ал. 1 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(1) of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "pzr/par-11/al-1@19-40"
     },
     {
       "id": "zsv-pzr-par-11-al-1--r11",
@@ -424193,13 +424349,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 11, ал. 1 от ПЗР на ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(1) of the Transitional and Final Provisions of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "pzr/par-11/al-1@19-40"
     },
     {
       "id": "zsv-pzr-par-11-al-2--r8",
@@ -424298,13 +424461,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 11, ал. 2 от ПЗР на ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(2) of the Transitional and Final Provisions of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "pzr/par-11/al-2@19-40"
     },
     {
       "id": "zsv-pzr-par-11-al-2--r11",
@@ -424403,13 +424573,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 11, ал. 2 от ПЗР на ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "§ 11(2) of the Transitional and Final Provisions of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "pzr/par-11/al-2@19-40"
     },
     {
       "id": "zsv-pzr-par-30-al-5-t-1--r1",
@@ -424514,13 +424691,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 30, ал. 5, т. 1 от ПЗР на ЗСВ препраща към чл. 385, ал. 5 от ЗСВ, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 04.05.2009, когато ДВ, бр. 33 от 2009 г. дава нов текст на чл. 385, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 30(5), item 1 of the Transitional and Final Provisions of ЗСВ cites Art. 385(5) of ЗСВ, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2009-05-04, when State Gazette No. 33/2009 gave Art. 385 of ЗСВ a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     },
     {
       "id": "zsv-pzr-par-30-al-5-t-2--r1",
@@ -424625,13 +424808,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 30, ал. 5, т. 2 от ПЗР на ЗСВ препраща към чл. 386, ал. 1 от ЗСВ. Когато препратката е приета, там е стоял друг текст (от 04.05.2009, ДВ, бр. 33 от 2009 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 30(5), item 2 of the Transitional and Final Provisions of ЗСВ cites Art. 386(1) of ЗСВ. When the reference was enacted, a different text stood there (since 2009-05-04, State Gazette No. 33/2009). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2007-08-11"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "zsv-chl-164-al-8--r3",
@@ -424729,13 +424918,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 164, ал. 8 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(8) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2012-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-164/al-8@8-20"
     },
     {
       "id": "zsv-chl-164-al-8--r6",
@@ -424833,13 +425029,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 164, ал. 8 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(8) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2012-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-164/al-8@8-20"
     },
     {
       "id": "zsv-chl-164-al-9--r10",
@@ -424937,13 +425140,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 164, ал. 9 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(9) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2016-08-09"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-164/al-9@8-20"
     },
     {
       "id": "zsv-chl-164-al-9--r13",
@@ -425041,13 +425251,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 164, ал. 9 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(9) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2016-08-09"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-164/al-9@8-20"
     },
     {
       "id": "zsv-chl-164-al-10--r3",
@@ -425145,13 +425362,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 164, ал. 10 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(10) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-164/al-10@8-20"
     },
     {
       "id": "zsv-chl-164-al-10--r6",
@@ -425249,13 +425473,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 164, ал. 10 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 164(10) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-164/al-10@8-20"
     },
     {
       "id": "zsv-chl-357-al-10--r3",
@@ -425353,13 +425584,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 357, ал. 10 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 357(10) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-357/al-10@144-165"
     },
     {
       "id": "zsv-chl-357-al-10--r6",
@@ -425457,13 +425695,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 357, ал. 10 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 357(10) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2011-01-04"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-357/al-10@144-165"
     },
     {
       "id": "zsv-chl-258a-al-6--r3",
@@ -425561,13 +425806,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 258а, ал. 6 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 258а(6) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2012-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-258a/al-6@63-84"
     },
     {
       "id": "zsv-chl-258a-al-6--r6",
@@ -425665,13 +425917,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 258а, ал. 6 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 258а(6) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2012-01-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-258a/al-6@63-84"
     },
     {
       "id": "zsv-chl-28-al-1--r20",
@@ -425769,13 +426028,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 28, ал. 1 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 28(1) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-04-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-28/al-1@332-353"
     },
     {
       "id": "zsv-chl-28-al-1--r23",
@@ -425873,13 +426139,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 28, ал. 1 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 28(1) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-04-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-28/al-1@332-353"
     },
     {
       "id": "zsv-chl-360z-al-5--r1",
@@ -425978,13 +426251,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 360з, ал. 5 от ЗСВ препраща към чл. 360з, ал. 3 от ЗСВ. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 360з, ал. 4 (от 01.07.2025, ДВ, бр. 11 от 2023 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 360з(5) of ЗСВ cites Art. 360з(3) of ЗСВ. When the reference was enacted, a different text stood there; after renumbering it is now Art. 360з(4) of ЗСВ (since 2025-07-01, State Gazette No. 11/2023). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2025-07-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "zsv-chl-195-al-4--r4",
@@ -426082,13 +426361,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 195, ал. 4 от ЗСВ препраща към чл. 164, ал. 3 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 195(4) of ЗСВ cites Art. 164(3) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-04-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-195/al-4@549-570"
     },
     {
       "id": "zsv-chl-195-al-4--r7",
@@ -426186,13 +426472,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 195, ал. 4 от ЗСВ препраща към чл. 164, ал. 6 от ЗСВ, която е отменена с ДВ, бр. 32 от 2022 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по чл. 164, ал. 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 195(4) of ЗСВ cites Art. 164(6) of ЗСВ, which has been repealed by State Gazette No. 32/2022. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по чл. 164, ал. 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "ended-after-source",
+        "enacted": "2022-04-26"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-195/al-4@549-570"
     },
     {
       "id": "zsv-chl-143-al-8--r4",
@@ -426290,13 +426583,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 143, ал. 8 от ЗСВ препраща към чл. 143, ал. 4 от ЗСВ, която е отменена с ДВ, бр. 62 от 2016 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („Алинеи 1 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
         "en": "Art. 143(8) of ЗСВ cites Art. 143(4) of ЗСВ, which has been repealed by State Gazette No. 62/2016. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („Алинеи 1 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2020-12-08"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive",
+      "range": "chl-143/al-8@0-12"
     },
     {
       "id": "zsv-pzr-par-31-al-1--r2",
@@ -426387,13 +426687,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 31, ал. 1 от ПЗР на ЗСВ препраща към чл. 130б, ал. 2, т. 2 от КРБ, която е обявена за противоконституционна (Консолидиран текст (Народно събрание), към ДВ бр. 66/2024, ДВ, бр. 66 от 2024 г.) и не се прилага. Текстът към 10.08.2024 е взет от официален консолидиран текст (Народно събрание, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 31(1) of the Transitional and Final Provisions of ЗСВ cites Art. 130б(2), item 2 of КРБ, which has been declared unconstitutional (Консолидиран текст (Народно събрание), към ДВ бр. 66/2024, State Gazette No. 66/2024) and does not apply. The text as of 2024-08-10 comes from an official consolidated text (Народно събрание, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2024-03-05"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-pzr-par-31-al-1--r3",
@@ -426484,13 +426790,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 31, ал. 1 от ПЗР на ЗСВ препраща към чл. 130б, ал. 3, т. 2 от КРБ, която е обявена за противоконституционна (Консолидиран текст (Народно събрание), към ДВ бр. 66/2024, ДВ, бр. 66 от 2024 г.) и не се прилага. Текстът към 10.08.2024 е взет от официален консолидиран текст (Народно събрание, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 31(1) of the Transitional and Final Provisions of ЗСВ cites Art. 130б(3), item 2 of КРБ, which has been declared unconstitutional (Консолидиран текст (Народно събрание), към ДВ бр. 66/2024, State Gazette No. 66/2024) and does not apply. The text as of 2024-08-10 comes from an official consolidated text (Народно събрание, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "before-coverage",
+        "enacted": "2024-03-05"
+      },
+      "basis": "proved",
+      "lexifinaKind": "refToInactive"
     },
     {
       "id": "zsv-chl-360z-al-10--r1",
@@ -426603,13 +426915,19 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 360з, ал. 10 от ЗСВ препраща към чл. 360з, ал. 7 от ЗСВ. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 360з, ал. 8 (от 01.07.2025, ДВ, бр. 11 от 2023 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 360з(10) of ЗСВ cites Art. 360з(7) of ЗСВ. When the reference was enacted, a different text stood there; after renumbering it is now Art. 360з(8) of ЗСВ (since 2025-07-01, State Gazette No. 11/2023). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2025-07-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "zsv-chl-360z-al-10--r2",
@@ -426722,13 +427040,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 360з, ал. 10 от ЗСВ препраща към чл. 360з, ал. 8 от ЗСВ. Когато препратката е приета, там е стоял друг текст; след преномериране той е чл. 360з, ал. 9 (от 01.07.2025, ДВ, бр. 11 от 2023 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 360з(10) of ЗСВ cites Art. 360з(8) of ЗСВ. When the reference was enacted, a different text stood there; after renumbering it is now Art. 360з(9) of ЗСВ (since 2025-07-01, State Gazette No. 11/2023). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2025-07-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     }
-  ]
+  ],
+  "deliberate": []
 }

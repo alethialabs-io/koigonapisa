@@ -40,6 +40,17 @@
       ],
       "lemma": "Murtvi.ok_of_map",
       "leanVersion": "4.36.0"
+    },
+    "coverage": {
+      "extracted": 246,
+      "inScope": 180,
+      "outside": 13,
+      "wholeAct": 53,
+      "steps": 72,
+      "failedSteps": 1,
+      "failedAnnexSteps": 0,
+      "signalRanges": 0,
+      "deliberate": 0
     }
   },
   "timeline": [
@@ -52897,13 +52908,20 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T19:23:11+00:00",
+        "checked": "2026-12-14T19:52:45+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "§ 9 от ЗР на ЗЗЛПСПОИН препраща към чл. 19, ал. 1, т. 3 от ЗЗЛПСПОИН, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "§ 9 of the Final Provisions of ЗЗЛПСПОИН cites Art. 19(1), item 3 of ЗЗЛПСПОИН, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2023-05-03"
+      },
+      "basis": "proved",
+      "lexifinaKind": "danglingRef"
     }
-  ]
+  ],
+  "deliberate": []
 }

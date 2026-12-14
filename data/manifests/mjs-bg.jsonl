@@ -1,2 +1,3 @@
 {"url":"https://mjs.bg/home/normdoc/2121934337","method":"GET","body_sha256":null,"fetched_at":"2026-12-14T04:14:26Z","status":200,"content_type":"text/html; charset=utf-8","sha256":"b4257078662e0fbc84e41e6b4668603aed9affa8402c406be292952ecc842fd8","size":505315}
 {"url":"https://mjs.bg/home/normdoc/1594373121","method":"GET","body_sha256":null,"fetched_at":"2026-12-14T04:33:10Z","status":200,"content_type":"text/html; charset=utf-8","sha256":"c30414b120861acce1cfee7aab7543da44e06b16670df5cf67de3cfcf4340597","size":1565767}
+{"url":"https://mjs.bg/","method":"GET","body_sha256":null,"fetched_at":"2026-12-14T21:58:07Z","status":200,"content_type":"text/html; charset=utf-8","sha256":"272c1fadeb1f1499f7f69d199b1af0a300e50f087d0fe04fd7fd4b24386e406b","size":45439}

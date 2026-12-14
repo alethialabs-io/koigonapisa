@@ -127,6 +127,7 @@ _OF_ANNEX_RE = re.compile(
     r"(?:приложение|приложения)(?:\s+№\s*\d+[а-я]?)?"
     r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
 )
+_AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|ал\.|т\.))")
 _RATE_AFTER_DASH_RE = re.compile(r"(?<=[–-] )\d+,\d+(?=\s*(?:на\s+сто|%|процент))")
 #: An annex of another act named a few words after the citation, the words between being
 #: the annex's own parts and titles ("…, раздел I, буква „б“ – „анюитети“, от приложение № 1
@@ -206,6 +207,12 @@ def _act_tail(
     at = m.end()
     if ms := _SELF_RE.match(text, at):
         return self_slug, ms.group(0), ms.end(), True
+    if (mb := _BASIS_LAW_RE.match(text, at)) is not None:
+        # "по чл. 79, ал. 8 от закона" in a правилник (ППЗДДС чл. 67, ал. 1): the law it
+        # implements, the registry's basis
+        basis = next((a.basis for a in registry.acts if a.slug == self_slug), None)
+        if basis:
+            return basis, mb.group(0), mb.end(), False
     if mf := _FORMER_ACT_RE.match(text, at):
         return UNRESOLVED, mf.group(0).strip(), at + len(mf.group(0).rstrip()), False
     if (mc := _CURRENT_ACT_RE.match(text, at)) and (nm := registry.match_at(text, mc.end())):
@@ -224,6 +231,10 @@ def _act_tail(
 
 
 _ACT_YEAR_RE = re.compile(r"\s+от\s+(\d{4})\s+г\.")
+#: "закона" in lower case after a citation, in an act made under a law ("правилник за
+#: прилагане"): "по чл. 176в, ал. 7 от закона за освобождаване …" is that law's article
+#: (an act's own name starts with a capital, "от Закона за …")
+_BASIS_LAW_RE = re.compile(r"закона(?![\w-])")
 _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
 #: "по досегашния ред": a transitional provision on the order before this act
 _OLD_ORDER_RE = re.compile(r"\bпо\s+досегашния\s+ред\b", re.IGNORECASE)
@@ -368,9 +379,12 @@ def extract_refs(
     the bare "т. 3" continues "ал. 1" rather than the citing unit, when only that
     reading names a real unit.
     """
+    original = text
     # "за лицата по чл. 69а – 15,8 на сто" (КСО чл. 6, ал. 1, т. 2, б. „а“): a rate after a
     # dash is no range end; masked, offsets kept
     text = _RATE_AFTER_DASH_RE.sub(lambda m: "#" * len(m.group(0)), text)
+    # "по чл. 154 и/или 156 и/или 157а от закона" (ППЗДДС чл. 113, ал. 19): a list
+    text = _AND_OR_RE.sub(lambda m: m.group(0).replace("и/или", "и    "), text)
     out: list[RefMatch] = []
     prev_same: Path | None = None
     prev_same_at = 0
@@ -820,6 +834,8 @@ def extract_refs(
             out.append(RefMatch(nm.start, nm.end, nm.text, "explicit", nm.slug, nm.text, ()))
             covered.append((nm.start, nm.end))
     out.sort(key=lambda r: (r.start, r.end))
+    if text != original:  # quotes are the act's own words, not the masked ones
+        out = [replace(r, quote=original[r.start : r.end]) for r in out]
     return out
 
 

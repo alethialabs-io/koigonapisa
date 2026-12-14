@@ -488,3 +488,22 @@ def test_conjunction_glued_to_a_point(registry):
                       exists=lambda p: path_slug(p) in have)  # fmt: skip
     got = {path_slug(r.path) for r in rs}
     assert "chl-4/al-1/t-10" in got and "chl-4/al-1/t-10i" not in got
+
+
+def test_the_law_of_an_implementing_regulation(registry):
+    # ППЗДДС чл. 67, ал. 1: "В случаите на чл. 79, ал. 8 от закона …" is ЗДДС, its basis
+    rs = extract_refs("В случаите на чл. 79, ал. 8 от закона регистрираното лице има право",
+                      act="ppzdds", src=parse_path("чл. 67, ал. 1"), registry=registry)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-79/al-8")]
+
+
+def test_and_or_in_a_citation_list(registry):
+    # ППЗДДС чл. 113, ал. 19: "по чл. 154, 156 и/или 157а от закона" are all ЗДДС's
+    text = "по чл. 154, 156 и/или 157а от закона, отразява данните"
+    rs = extract_refs(text, act="ppzdds", src=parse_path("чл. 113, ал. 19"), registry=registry)
+    assert {(r.act, path_slug(r.path)) for r in rs} == {
+        ("zdds", "chl-154"),
+        ("zdds", "chl-156"),
+        ("zdds", "chl-157a"),
+    }
+    assert all(text[r.start : r.end] == r.quote for r in rs)

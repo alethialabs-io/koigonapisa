@@ -479,22 +479,43 @@ class ActState:
         """ "В § 1 се правят …" in an amending правилник (ДВ бр. 3/2007, § 11, ППЗДДС): a §
         named without its zone is that of the one zone that has it."""
 
+        def zones_of(n: int, s: int) -> set[str]:
+            return {
+                x.path[0].zone
+                for x in self.nodes.values()
+                if len(x.path) == 1 and x.path[0].t == "sec" and x.path[0].zone
+                and (x.path[0].n, x.path[0].s) == (n, s)
+            }  # fmt: skip
+
         def fill(p: Path, zone: str | None = None) -> Path:
             if not p or p[0].t != "sec" or p[0].zone is not None:
                 return p
             if zone is None:
-                zones = {
-                    n.path[0].zone
-                    for n in self.nodes.values()
-                    if len(n.path) == 1 and n.path[0].t == "sec" and n.path[0].zone
-                    and (n.path[0].n, n.path[0].s) == (p[0].n, p[0].s)
-                }  # fmt: skip
+                zones = zones_of(p[0].n, p[0].s)
+                if not zones and op.kind == "insert" and len(p) == 1:
+                    # "Създават се параграфи 13 – 21" (ДВ бр. 101/2006, § 50, ППЗДДС): new §§
+                    # follow the § before them, in its zone
+                    zones = zones_of(p[0].n - 1, 0) if p[0].s == 0 else zones_of(p[0].n, 0)
                 if len(zones) != 1:
                     return p
                 zone = zones.pop()
             return (p[0].model_copy(update={"zone": zone}), *p[1:])
 
-        targets = [fill(t) for t in op.targets]
+        targets: list[Path] = []
+        for t in op.targets:
+            got = fill(t)
+            if (
+                got is t
+                and op.kind == "insert"
+                and targets
+                and t
+                and t[0].t == "sec"
+                and targets[-1]
+                and targets[-1][0].t == "sec"
+                and targets[-1][0].zone
+            ):
+                got = fill(t, targets[-1][0].zone)  # the next of the new §§, the same zone
+            targets.append(got)
         z = next((t[0].zone for t in targets if t and t[0].t == "sec"), None)
         to = [fill(t, z) for t in op.to]
         if targets == list(op.targets) and to == list(op.to):

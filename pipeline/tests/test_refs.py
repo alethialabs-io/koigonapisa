@@ -265,6 +265,10 @@ def test_units_named_relative_to_another(registry):
     assert got("ако деянието по ал. 1 на предходния член е извършвано", "chl-381") == [
         "chl-380/al-1"
     ]
+    # "Спорове за компетентност по т. 3 на ал. 1 от предходния член" (Конституция чл. 150)
+    assert got("Спорове за компетентност по т. 3 на ал. 1 от предходния член се", "chl-381") == [
+        "chl-380/al-1/t-3"
+    ]
 
 
 def test_units_of_another_act_named_in_the_sentence(registry):

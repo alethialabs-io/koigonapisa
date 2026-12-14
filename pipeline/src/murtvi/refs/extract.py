@@ -232,7 +232,9 @@ def _next_act(
 #: алинея", "по ал. 1 на предходния член", "по букви „а“ и „б“ на алинеи 3 и 4" (НК)
 _REL_AFTER_RE = re.compile(
     r"\s+(?:на|от)\s+(?:(?:предходн(?:ия|ата))\s+(?P<unit>член|алинея)\b|"
-    r"(?:алинеи|алинея|ал\.)\s*(?P<paras>\d+[а-я]?(?:\s*(?:,|и)\s*\d+[а-я]?)*)\b)"
+    r"(?:алинеи|алинея|ал\.)\s*(?P<paras>\d+[а-я]?(?:\s*(?:,|и)\s*\d+[а-я]?)*)\b"
+    # "по т. 3 на ал. 1 от предходния член" (Конституция чл. 150, ал. 1)
+    r"(?P<prev>\s+(?:на|от)\s+предходния\s+член\b)?)"
 )
 #: "Ако деецът след деянието по предходния член …, наказанието е:" (НК чл. 343а, ал. 1)
 PREVIOUS_ARTICLE_RE = re.compile(r"\b(?:по|на)\s+предходния\s+член\b")
@@ -256,6 +258,11 @@ def _relative_bases(
     if not src or src[0].t != "art":
         return []
     art = src[0]
+    if m.group("prev"):
+        got = previous_article(art, exists) if exists is not None else None
+        if got is None:
+            return []
+        art = got[0]
     if m.group("paras"):
         nums = re.findall(r"(\d+)([а-я]?)", m.group("paras"))
         return [(art, Segment(t="para", n=int(n), s=letter_index(x) if x else 0)) for n, x in nums]

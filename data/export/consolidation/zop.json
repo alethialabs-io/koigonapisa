@@ -6387,6 +6387,8 @@
       "touched": [
         "chl-116/al-1/t-4/b-a",
         "chl-116/al-1/t-4/b-b",
+        "chl-116/al-1/t-4/b-b/b-aa",
+        "chl-116/al-1/t-4/b-b/b-bb",
         "chl-116/al-1/t-4"
       ],
       "warnings": []

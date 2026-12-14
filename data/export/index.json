@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:37:24Z",
+  "generatedAt": "2026-12-14T11:54:34Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -51,7 +51,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2151,
+        "references": 2154,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -331,7 +331,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2760,
+        "references": 2764,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -418,7 +418,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 2127,
+        "references": 2131,
         "findings": {
           "proven": 0,
           "probable": 5,
@@ -570,7 +570,7 @@
   ],
   "totals": {
     "acts": 20,
-    "references": 21215,
+    "references": 21226,
     "proven": 0,
     "probable": 47,
     "signal": 86

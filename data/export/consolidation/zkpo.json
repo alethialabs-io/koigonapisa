@@ -1884,21 +1884,23 @@
       "inForce": "2008-01-01",
       "inForceRule": "от 2008-01-01",
       "op": {
-        "kind": "unparsed",
+        "kind": "replace",
         "unit": "§ 17, т. 1",
         "targets": [
           {
-            "slug": "chl-51/al-1/t-1/b-g",
-            "label": "чл. 51, ал. 1, т. 1, б. „г“"
+            "slug": "chl-51/al-1/t-1/b-g/b-bb",
+            "label": "чл. 51, ал. 1, т. 1, б. „г“, б. „бб“"
           }
         ],
-        "note": "subletter (not modelled)",
+        "payload": [
+          "„бб) седемстотин лева;“."
+        ],
         "raw": "В т. 1, буква „г“ подбуква „бб“ се изменя така:"
       },
-      "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-51/al-1/t-1/b-g"
+        "chl-51/al-1/t-1/b-g/b-bb"
       ],
       "warnings": []
     },
@@ -3136,7 +3138,11 @@
       "touched": [
         "dr/par-1/t-5",
         "dr/par-1/t-5/b-a",
-        "dr/par-1/t-5/b-b"
+        "dr/par-1/t-5/b-b",
+        "dr/par-1/t-5/b-b/b-aa",
+        "dr/par-1/t-5/b-b/b-bb",
+        "dr/par-1/t-5/b-b/b-vv",
+        "dr/par-1/t-5/b-b/b-gg"
       ],
       "warnings": []
     },
@@ -15407,6 +15413,8 @@
         "chl-189/t-1",
         "chl-189/t-1/b-a",
         "chl-189/t-1/b-b",
+        "chl-189/t-1/b-b/b-aa",
+        "chl-189/t-1/b-b/b-bb",
         "chl-189/t-1/b-v",
         "chl-189/t-2",
         "chl-189/t-2/b-a",
@@ -15423,6 +15431,10 @@
         "chl-189/t-3/b-e",
         "chl-189/t-3/b-zh",
         "chl-189/t-3/b-z",
+        "chl-189/t-3/b-z/b-aa",
+        "chl-189/t-3/b-z/b-bb",
+        "chl-189/t-3/b-z/b-vv",
+        "chl-189/t-3/b-z/b-gg",
         "chl-189/t-3/b-i",
         "chl-189/t-3/b-k",
         "chl-189/t-4",
@@ -21731,8 +21743,8 @@
         "unit": "§ 4, т. 2, б. „а“",
         "targets": [
           {
-            "slug": "chl-189/t-1/b-b",
-            "label": "чл. 189, т. 1, б. „б“"
+            "slug": "chl-189/t-1/b-b/b-aa",
+            "label": "чл. 189, т. 1, б. „б“, б. „аа“"
           }
         ],
         "old": "т. 61 от Насоките за регионалната помощ за периода 2014 – 2020 г.",
@@ -21742,7 +21754,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-189/t-1/b-b"
+        "chl-189/t-1/b-b/b-aa"
       ],
       "warnings": []
     },
@@ -21758,8 +21770,8 @@
         "unit": "§ 4, т. 2, б. „а“",
         "targets": [
           {
-            "slug": "chl-189/t-1/b-b",
-            "label": "чл. 189, т. 1, б. „б“"
+            "slug": "chl-189/t-1/b-b/b-aa",
+            "label": "чл. 189, т. 1, б. „б“, б. „аа“"
           }
         ],
         "old": "т. 121 от Насоките за регионалната помощ за периода 2014 – 2020 г.",
@@ -21769,7 +21781,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-189/t-1/b-b"
+        "chl-189/t-1/b-b/b-aa"
       ],
       "warnings": []
     },
@@ -22493,8 +22505,8 @@
         "act": "Закона за корпоративното подоходно облагане",
         "targets": [
           {
-            "slug": "chl-189/t-1/b-b",
-            "label": "чл. 189, т. 1, б. „б“"
+            "slug": "chl-189/t-1/b-b/b-aa",
+            "label": "чл. 189, т. 1, б. „б“, б. „аа“"
           }
         ],
         "old": "т. 117",
@@ -22504,7 +22516,7 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "chl-189/t-1/b-b"
+        "chl-189/t-1/b-b/b-aa"
       ],
       "warnings": []
     },
@@ -25180,6 +25192,8 @@
         "chl-260n/al-1/t-1/b-d",
         "chl-260n/al-1/t-2",
         "chl-260n/al-1/t-2/b-a",
+        "chl-260n/al-1/t-2/b-a/b-aa",
+        "chl-260n/al-1/t-2/b-a/b-bb",
         "chl-260n/al-1/t-2/b-b",
         "chl-260n/al-1/t-3",
         "chl-260n/al-1/t-3/b-a",
@@ -25499,6 +25513,9 @@
         "chl-260ya8/al-1/t-1/b-a",
         "chl-260ya8/al-1/t-1/b-b",
         "chl-260ya8/al-1/t-1/b-v",
+        "chl-260ya8/al-1/t-1/b-v/b-aa",
+        "chl-260ya8/al-1/t-1/b-v/b-bb",
+        "chl-260ya8/al-1/t-1/b-v/b-vv",
         "chl-260ya8/al-1/t-1/b-g",
         "chl-260ya8/al-1/t-1/b-d",
         "chl-260ya8/al-1/t-2",
@@ -26184,6 +26201,8 @@
         "dr/par-1/t-127",
         "dr/par-1/t-127/b-a",
         "dr/par-1/t-127/b-b",
+        "dr/par-1/t-127/b-b/b-aa",
+        "dr/par-1/t-127/b-b/b-bb",
         "dr/par-1/t-127/b-v",
         "dr/par-1/t-127/b-g",
         "dr/par-1/t-128",
@@ -26192,9 +26211,14 @@
         "dr/par-1/t-128/b-v",
         "dr/par-1/t-129",
         "dr/par-1/t-129/b-a",
+        "dr/par-1/t-129/b-a/b-aa",
+        "dr/par-1/t-129/b-a/b-bb",
         "dr/par-1/t-129/b-b",
         "dr/par-1/t-129/b-v",
         "dr/par-1/t-129/b-g",
+        "dr/par-1/t-129/b-g/b-aa",
+        "dr/par-1/t-129/b-g/b-bb",
+        "dr/par-1/t-129/b-g/b-vv",
         "dr/par-1/t-129/b-d",
         "dr/par-1/t-129/b-e",
         "dr/par-1/t-130",
@@ -26246,6 +26270,8 @@
         "dr/par-1/t-148",
         "dr/par-1/t-149",
         "dr/par-1/t-149/b-a",
+        "dr/par-1/t-149/b-a/b-aa",
+        "dr/par-1/t-149/b-a/b-bb",
         "dr/par-1/t-149/b-b",
         "dr/par-1/t-150",
         "dr/par-1/t-151",
@@ -26257,6 +26283,9 @@
         "dr/par-1/t-153/b-b",
         "dr/par-1/t-153/b-v",
         "dr/par-1/t-153/b-g",
+        "dr/par-1/t-153/b-g/b-aa",
+        "dr/par-1/t-153/b-g/b-bb",
+        "dr/par-1/t-153/b-g/b-vv",
         "dr/par-1/t-154",
         "dr/par-1/t-154/b-a",
         "dr/par-1/t-154/b-b",
@@ -28794,6 +28823,8 @@
         "chl-260ya2/al-3/t-1/b-a",
         "chl-260ya2/al-3/t-1/b-b",
         "chl-260ya2/al-3/t-1/b-v",
+        "chl-260ya2/al-3/t-1/b-v/b-aa",
+        "chl-260ya2/al-3/t-1/b-v/b-bb",
         "chl-260ya2/al-3/t-2",
         "chl-260ya2/al-3/t-2/b-a",
         "chl-260ya2/al-3/t-2/b-b"
@@ -29330,7 +29361,9 @@
       "reason": null,
       "touched": [
         "chl-260ya22/t-2/b-g",
-        "chl-260ya22/t-2/b-d"
+        "chl-260ya22/t-2/b-d",
+        "chl-260ya22/t-2/b-d/b-aa",
+        "chl-260ya22/t-2/b-d/b-bb"
       ],
       "warnings": []
     },
@@ -29415,6 +29448,8 @@
         "chl-260ya22/t-7",
         "chl-260ya22/t-7/b-a",
         "chl-260ya22/t-7/b-b",
+        "chl-260ya22/t-7/b-b/b-aa",
+        "chl-260ya22/t-7/b-b/b-bb",
         "chl-260ya22/t-8",
         "chl-260ya22/t-9"
       ],
@@ -33166,6 +33201,8 @@
         "chl-260ya44/t-3/b-a",
         "chl-260ya44/t-3/b-b",
         "chl-260ya44/t-3/b-v",
+        "chl-260ya44/t-3/b-v/b-aa",
+        "chl-260ya44/t-3/b-v/b-bb",
         "chl-260ya44/t-4",
         "chl-260ya45",
         "chl-260ya45/al-1",
@@ -33341,18 +33378,18 @@
         "unit": "§ 2",
         "targets": [
           {
-            "slug": "chl-51/al-1/t-1/b-g",
-            "label": "чл. 51, ал. 1, т. 1, б. „г“"
+            "slug": "chl-51/al-1/t-1/b-g/b-bb",
+            "label": "чл. 51, ал. 1, т. 1, б. „г“, б. „бб“"
           }
         ],
         "old": "седемстотин лева",
         "new": "хиляда евро",
         "raw": "В чл. 51, ал. 1, т. 1, буква „г“, подбуква „бб“ думите „седемстотин лева“ се заменят с „хиляда евро“."
       },
-      "ok": false,
-      "reason": "text not found: „седемстотин лева“",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-51/al-1/t-1/b-g"
+        "chl-51/al-1/t-1/b-g/b-bb"
       ],
       "warnings": []
     },

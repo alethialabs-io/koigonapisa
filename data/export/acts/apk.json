@@ -151788,13 +151788,13 @@
         "module": "Corpus.Apk",
         "theorem": "Corpus.Apk.f_apk_chl_137_al_5__r5",
         "statement": "check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23)",
-        "source": "/-- чл. 137, ал. 5 от АПК → чл. 137, ал. 3 от АПК -/\ndef r_apk_chl_137_al_5__r5 : Reference :=\n  ⟨⟨1, [.art 137 0 0, .para 5 0 0]⟩, ⟨1, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2021 2 23), none⟩, some 575⟩\ntheorem f_apk_chl_137_al_5__r5 : check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (1000070144, g1000070144)) (mem_join (bs := buckets) (b := bk_Apk_8) (List.mem_of_getElem? (i := 8) rfl) (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_apk_chl_137_al_5__r5_blame : firstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000070144, g1000070144)) (mem_join (bs := buckets) (b := bk_Apk_8) (List.mem_of_getElem? (i := 8) rfl) (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 137, ал. 5 от АПК → чл. 137, ал. 3 от АПК -/\ndef r_apk_chl_137_al_5__r5 : Reference :=\n  ⟨⟨1, [.art 137 0 0, .para 5 0 0]⟩, ⟨1, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2021 2 23), none⟩, some 575⟩\ntheorem f_apk_chl_137_al_5__r5 : check corpus r_apk_chl_137_al_5__r5 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (1000070144, g1000070144)) (mem_join in_bk_Apk_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_apk_chl_137_al_5__r5_blame : firstBreak corpus r_apk_chl_137_al_5__r5 = some (ymd 2021 2 23) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000070144, g1000070144)) (mem_join in_bk_Apk_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T03:11:30+00:00",
+        "checked": "2026-12-14T03:27:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -151887,13 +151887,13 @@
         "module": "Corpus.Apk",
         "theorem": "Corpus.Apk.f_apk_pzr_par_5__r1",
         "statement": "check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11)",
-        "source": "/-- § 5 от ПЗР на АПК → чл. 260, ал. 1 от АПК -/\ndef r_apk_pzr_par_5__r1 : Reference :=\n  ⟨⟨1, [.sec .pzr 5 0 0]⟩, ⟨1, [.art 260 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2006 7 12), none⟩, some 989⟩\ntheorem f_apk_pzr_par_5__r1 : check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (1000133120, g1000133120)) (mem_join (bs := buckets) (b := bk_Apk_16) (List.mem_of_getElem? (i := 16) rfl) (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_apk_pzr_par_5__r1_blame : firstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000133120, g1000133120)) (mem_join (bs := buckets) (b := bk_Apk_16) (List.mem_of_getElem? (i := 16) rfl) (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 5 от ПЗР на АПК → чл. 260, ал. 1 от АПК -/\ndef r_apk_pzr_par_5__r1 : Reference :=\n  ⟨⟨1, [.sec .pzr 5 0 0]⟩, ⟨1, [.art 260 0 0, .para 1 0 0]⟩, .explicit, ⟨(ymd 2006 7 12), none⟩, some 989⟩\ntheorem f_apk_pzr_par_5__r1 : check corpus r_apk_pzr_par_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (1000133120, g1000133120)) (mem_join in_bk_Apk_16 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_apk_pzr_par_5__r1_blame : firstBreak corpus r_apk_pzr_par_5__r1 = some (ymd 2007 8 11) :=\n  (firstBreak_member parts_ok parts_asc (p := (1000133120, g1000133120)) (mem_join in_bk_Apk_16 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T03:11:30+00:00",
+        "checked": "2026-12-14T03:27:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

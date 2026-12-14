@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:31:51Z",
+  "generatedAt": "2026-12-14T21:30:19Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -857,7 +857,7 @@
         "outside": 163,
         "wholeAct": 118,
         "steps": 1582,
-        "failedSteps": 45,
+        "failedSteps": 42,
         "failedAnnexSteps": 6,
         "signalRanges": 1,
         "deliberate": 0
@@ -912,7 +912,7 @@
         "outside": 182,
         "wholeAct": 118,
         "steps": 1081,
-        "failedSteps": 33,
+        "failedSteps": 34,
         "failedAnnexSteps": 17,
         "signalRanges": 2,
         "deliberate": 1
@@ -1305,7 +1305,7 @@
     "outside": 2241,
     "wholeAct": 2102,
     "steps": 12957,
-    "failedSteps": 530,
+    "failedSteps": 528,
     "signalRanges": 45,
     "deliberate": 21
   }

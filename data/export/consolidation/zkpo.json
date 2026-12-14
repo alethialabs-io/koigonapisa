@@ -21864,14 +21864,12 @@
         "sentence": "трето",
         "raw": "В § 1, т. 64 от допълнителните разпоредби се създава изречение трето: „Юрисдикции с преференциален данъчен режим са и държавите/териториите, включени в Списъка на Европейския съюз на юрисдикциите, неоказващи съдействие за данъчни цели.“"
       },
-      "ok": true,
-      "reason": null,
+      "ok": false,
+      "reason": "dr/par-1/t-64 has 1 sentences; cannot create sentence 3",
       "touched": [
         "dr/par-1/t-64"
       ],
-      "warnings": [
-        "dr/par-1/t-64 has 1 sentences; sentence 3 added last"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",

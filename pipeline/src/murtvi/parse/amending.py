@@ -554,6 +554,10 @@ class _Ctx:
     #: The context is an annex ("В приложение № 2 към глава деветнадесета „а“ …"), which
     #: our paths do not model.
     annex: bool = False
+    #: The context is a point whose own text holds a numbered list, and the instruction
+    #: below it names one of that list's points ("1. В т. 29: … б) точка 4 се изменя така",
+    #: ДВ бр. 99/2022, § 5 on ЗКПО ДР § 1, т. 29): not the т. 4 beside т. 29.
+    inner: bool = False
 
 
 _ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложение(?:\s*№\s*\d+[а-я]?)?\b", regex.I)
@@ -561,7 +565,8 @@ _ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложение(?:\s*№\s
 
 def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     """Strip a leading "В <act> (обн. …)" / "В чл. X, ал. Y" / "В <zone>" context."""
-    ctx = _Ctx(inherited.act, inherited.path, inherited.zone, inherited.stacked, inherited.many)
+    ctx = _Ctx(inherited.act, inherited.path, inherited.zone, inherited.stacked, inherited.many,
+               inner=inherited.inner)  # fmt: skip
     rest = text
     if m := _CTX_ACT_RE.match(rest):
         ctx = _Ctx(act=" ".join(m.group("act").split()), path=(), zone=None, stacked=False)
@@ -624,6 +629,13 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
 def _resolve(ctx: _Ctx, targets: list[Target]) -> list[Path]:
     """Context-complete target paths. Ranges with lettered ends ("чл. 388с – 388ч")
     cannot be enumerated without the target act and yield their two endpoints."""
+    if ctx.inner and ctx.path and ctx.path[-1].t == "item":
+        return [
+            (*ctx.path, *p)
+            if p and p[0].t == "item"
+            else _merge(ctx.path, _apply_zone(p, ctx.zone))
+            for p in _expand(targets)
+        ]
     return [_merge(ctx.path, _apply_zone(p, ctx.zone)) for p in _expand(targets)]
 
 
@@ -767,6 +779,14 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             if ta is not None and tb is not None and ta[:-1] == tb[:-1]:
                 o.ranges.append((ta, tb))
     _LETTERED.clear()
+    if (
+        out.path
+        and out.path[-1].t == "item"
+        and text.rstrip().endswith(":")
+        and regex.match(r"^(?:Във|В)\s+т\.\s*\d+[а-я]?\s*:$", text.strip())
+    ):
+        # "В т. 29:" heads instructions on the points of т. 29's own list
+        out = replace(out, inner=True)
     return ops, out
 
 

@@ -216,3 +216,17 @@ def test_append_words_named_as_words():
     assert [(o.kind, o.new, o.sentence) for o in ops] == [
         ("append-words", "на осиновяващия с детето", "четвърто")
     ]
+
+
+def test_points_of_a_list_inside_a_point() -> None:
+    # ДВ бр. 99/2022, § 5 on ЗКПО ДР § 1: "1. В т. 29: а) в текста преди т. 1 думите … б)
+    # точка 4 се изменя така": т. 1 and т. 4 of т. 29's own list, not § 1, т. 4
+    from murtvi.legal.paths import parse_path
+
+    _, sub = classify_text("В т. 29:", _Ctx(path=parse_path("§ 1 от ДР")))
+    ops, _ = classify_text("точка 4 се изменя така:", sub, payload=["„4. основна промяна.“"])
+    assert [format_path(t) for o in ops for t in o.targets] == ["§ 1, т. 29, т. 4 от ДР"]
+    ops, _ = classify_text(
+        "В т. 30 думите „а“ се заменят с „б“.", _Ctx(path=parse_path("§ 1 от ДР"))
+    )
+    assert [format_path(t) for o in ops for t in o.targets] == ["§ 1, т. 30 от ДР"]

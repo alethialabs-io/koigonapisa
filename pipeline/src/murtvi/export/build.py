@@ -17,6 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from pathlib import Path as FsPath
 from typing import Any, Literal
@@ -1305,9 +1306,28 @@ def _slug_at(by_lineage: dict[int, list[tuple[str, str, str | None]]], lineage: 
 
 
 def build_references(
-    c: Consolidated, units: list[Unit], registry: Registry
+    c: Consolidated, units: list[Unit], registry: Registry, law: list[Unit] | None = None
 ) -> tuple[list[Reference], dict[str, VersionRec]]:
+    """``law`` are the units of the law a правилник implements, when rebuilt in the same
+    run: an алинея its own article never had is read against them."""
     by_slug = {u.slug: u for u in units}
+    law_slug = {u.slug: u for u in law or []}
+
+    def law_has(day: str) -> Callable[[Path], bool] | None:
+        if not law_slug:
+            return None
+
+        def has(p: Path) -> bool:
+            u = law_slug.get(path_slug(p))
+            return u is not None and any(
+                v.status in ("live", "pending")
+                and v.span.from_ <= day
+                and (v.span.to is None or day < v.span.to)
+                for v in u.versions
+            )
+
+        return has
+
     by_lineage: dict[int, list[tuple[str, str, str | None]]] = {}
     for u in units:
         for v in u.versions:
@@ -1420,6 +1440,7 @@ def build_references(
                 bases=lead_bases(rec.node.path, rec.start),
                 sibling=sibling_act(rec.node.path, rec.start),
                 names_crimes=names_crimes,
+                basis_has=law_has(rec.start),
             ):
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])
@@ -2106,9 +2127,11 @@ class Prepared:
                    references=self.refs, findings=[])  # fmt: skip
 
 
-def prepare_act(c: Consolidated, registry: Registry, as_of: str) -> Prepared:
+def prepare_act(
+    c: Consolidated, registry: Registry, as_of: str, law: list[Unit] | None = None
+) -> Prepared:
     units = build_units(c)
-    refs, origin = build_references(c, units, registry)
+    refs, origin = build_references(c, units, registry, law)
     last = max((s.dv for s in c.history.sources.values()), key=lambda d: d.date)
     status = "in-force" if c.history.base_in_force <= as_of else "pending"
     summary = ActSummary(
@@ -2285,7 +2308,11 @@ def export(
         if slug not in recipes:
             raise KeyError(f"no consolidation recipe for '{slug}' in consolidation.yaml")
         c = consolidate(slug, fetcher, registry, recipes[slug])
-        prepared.append(prepare_act(c, registry, as_of))
+        # a правилник after its law in the list reads its law's units (the full list
+        # orders every law before its правилник)
+        basis = next((a.basis for a in registry.acts if a.slug == slug), None)
+        law = next((p.units for p in prepared if p.c.slug == basis), None)
+        prepared.append(prepare_act(c, registry, as_of, law))
     complete_seeded(prepared)
     # #112: every act's references are judged against all the acts rebuilt in this run
     corpus = lean.build_corpus([p.act() for p in prepared])

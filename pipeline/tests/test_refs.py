@@ -548,3 +548,47 @@ def test_ppzdds_law_before_an_act_named_further_on(registry):
                       src=parse_path("чл. 74, ал. 2, т. 1"), registry=registry,
                       exists=lambda p: False)  # fmt: skip
     assert ("zdds", "chl-96/al-10") in [(r.act, path_slug(r.path)) for r in rs]
+
+
+def test_regulation_alineya_its_own_article_never_had_is_the_laws(registry):
+    # the правилник's чл. 96 has ал. 1–3, its чл. 99 ал. 1–6, never an ал. 7 or 10
+    own = {"chl-96", "chl-96/al-1", "chl-99", "chl-99/al-1", "chl-74", "chl-73"}
+    ex = lambda p: path_slug(p) in own  # noqa: E731
+    law = {"chl-99/al-7", "chl-96/al-10"}
+    has = lambda p: path_slug(p) in law  # noqa: E731
+    # ППЗДДС чл. 73, ал. 2 (ДВ бр. 25/2020)
+    text = ("Всички данъчно задължени лица и данъчно незадължени юридически лица, различни от "
+            "лицата по чл. 99, ал. 7, които извършват вътреобщностно придобиване на стоки, са "
+            "длъжни:")  # fmt: skip
+
+    def got(b):
+        rs = extract_refs(text, act="ppzdds", src=parse_path("чл. 73, ал. 2"),
+                          registry=registry, exists=ex, basis_has=b)  # fmt: skip
+        return [(r.act, path_slug(r.path)) for r in rs]
+
+    assert got(has) == [("zdds", "chl-99/al-7")]
+    # neither act has it on the day: the правилник's own, a finding
+    assert got(lambda p: False) == [("ppzdds", "chl-99/al-7")]
+    # ППЗДДС чл. 74, ал. 2, т. 1 (ДВ бр. 25/2020): "чл. 96, ал. 1" reads as the правилник's
+    # own, which has it; its "ал. 10" only the law's чл. 96 has
+    text = ("справка за облагаемия оборот по месеци, за последните 12 месеца преди текущия - за "
+            "регистрация по чл. 96, ал. 1, включително и с оборот, формиран по реда на ал. 10, "
+            "чл. 100, ал. 1 и чл. 132а от закона, а когато оборотът е достигнат за период не "
+            "по-дълъг от два последователни месеца, включително текущия, в справката се включва "
+            "и облагаемият оборот за текущия месец до датата, на която е достигнат оборотът по "
+            "чл. 96, ал. 1 от закона;")  # fmt: skip
+    rs = extract_refs(text, act="ppzdds", src=parse_path("чл. 74, ал. 2, т. 1"),
+                      registry=registry, exists=ex, basis_has=has)  # fmt: skip
+    assert ("zdds", "chl-96/al-10") in [(r.act, path_slug(r.path)) for r in rs]
+    assert not any(path_slug(r.path) == "al-10" for r in rs)
+    rs = extract_refs(text, act="ppzdds", src=parse_path("чл. 74, ал. 2, т. 1"),
+                      registry=registry, exists=ex, basis_has=lambda p: False)  # fmt: skip
+    assert ("zdds", "chl-96/al-10") not in [(r.act, path_slug(r.path)) for r in rs]
+
+
+def test_regulation_point_under_an_alineya_it_never_had(registry):
+    own = {"chl-99", "chl-99/al-1"}
+    rs = extract_refs("лицата по чл. 99, ал. 7, т. 2", act="ppzdds", src=parse_path("чл. 5"),
+                      registry=registry, exists=lambda p: path_slug(p) in own,
+                      basis_has=lambda p: path_slug(p) == "chl-99/al-7/t-2")  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-99/al-7/t-2")]

@@ -370,6 +370,7 @@ def extract_refs(
     bases: tuple[Path, ...] = (),
     names_crimes: Callable[[Path], bool] | None = None,
     sibling: tuple[str, str | None] | None = None,
+    basis_has: Callable[[Path], bool] | None = None,
 ) -> list[RefMatch]:
     """All references in one unit's normalized text, in order of appearance.
 
@@ -389,8 +390,29 @@ def extract_refs(
     elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
     the bare "т. 3" continues "ал. 1" rather than the citing unit, when only that
     reading names a real unit.
+
+    ``basis_has`` (optional) tells whether the law a правилник implements has a unit on
+    the day of the citing text. "чл. 99, ал. 7" of a правилник whose own чл. 99 never had
+    an ал. 7 is the law's, when the law's чл. 99 has one that day.
     """
     original = text
+    basis = next((a.basis for a in registry.acts if a.slug == act), None)
+
+    def law_para(path: Path) -> bool:
+        """An алинея (or a точка under it) the правилник's own article never had, which
+        its law's article of that number has on the citation's day."""
+        return (
+            basis is not None
+            and exists is not None
+            and basis_has is not None
+            and len(path) >= 2
+            and path[0].t == "art"
+            and path[1].t == "para"
+            and exists(path[:1])
+            and not exists(path[:2])
+            and basis_has(path)
+        )
+
     # "за лицата по чл. 69а – 15,8 на сто" (КСО чл. 6, ал. 1, т. 2, б. „а“): a rate after a
     # dash is no range end; masked, offsets kept
     text = _RATE_AFTER_DASH_RE.sub(lambda m: "#" * len(m.group(0)), text)
@@ -466,11 +488,7 @@ def extract_refs(
         if tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
             tail = (target_act, act_text, mx.end(), False)
-        elif (
-            tail is None
-            and _LATER_BASIS_RE.match(text, end) is not None
-            and (basis := next((a.basis for a in registry.acts if a.slug == act), None))
-        ):
+        elif tail is None and _LATER_BASIS_RE.match(text, end) is not None and basis:
             # "Количествените прагове по чл. 58, ал. 7 за непенливо вино и бира от закона са:"
             # (ППЗДДС чл. 51а, ал. 8): "от закона" a few words on
             target_act, act_text = basis, "закона"
@@ -521,7 +539,7 @@ def extract_refs(
             and cm.targets[0].start
             and cm.targets[0].start[0].t == "art"
             and not exists(cm.targets[0].start[:1])
-            and (basis := next((a.basis for a in registry.acts if a.slug == act), None))
+            and basis
         ):
             # "по чл. 167а, т. 4 – по реда на чл. 87, ал. 11 от ДОПК" (ППЗДДС чл. 49а, ал. 2,
             # т. 2): an article the правилник never had is its law's, before any act named
@@ -734,12 +752,31 @@ def extract_refs(
                     and p
                     and p[0].t == "para"
                     and art_before is not None
-                    and target_act == act_before
+                    and (
+                        target_act == act_before
+                        # "по чл. 96, ал. 1, включително и с оборот, формиран по реда на ал.
+                        # 10, чл. 100, ал. 1 и чл. 132а от закона" (ППЗДДС чл. 74, ал. 2, т.
+                        # 1): the article was read as the правилник's own, but its ал. 10 is
+                        # only the law's
+                        or (
+                            target_act == basis and act_before == act and law_para((art_before, *p))
+                        )
+                    )
                 ):
-                    # "по чл. 96, ал. 1, … по реда на ал. 10, чл. 100, ал. 1 и чл. 132а от
-                    # закона" (ППЗДДС чл. 74, ал. 2, т. 1): a bare алинея of another act is of
-                    # the article cited last
+                    # a bare алинея of another act is of the article cited last
                     path = (art_before, *p)
+                if (
+                    same_act
+                    and tail is None
+                    and p
+                    and p[0].t == "art"
+                    and basis is not None
+                    and law_para(path)
+                ):
+                    # "лицата по чл. 99, ал. 7" (ППЗДДС чл. 73, ал. 2): the правилник's чл. 99
+                    # never had an ал. 7; the law's has
+                    out.append(RefMatch(start, end, text[start:end], kind, basis, None, path))
+                    continue
                 if (
                     exists is not None
                     and same_act
@@ -747,7 +784,7 @@ def extract_refs(
                     and path
                     and path[0].t == "art"
                     and not exists(path[:1])
-                    and (basis := next((a.basis for a in registry.acts if a.slug == act), None))
+                    and basis
                 ):
                     # "като посредник в тристранна операция по чл. 141" (ППЗДДС чл. 79, ал. 2,
                     # т. 1): an article the правилник never had is its law's

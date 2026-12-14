@@ -55465,10 +55465,10 @@
       "inDegree": 1
     },
     {
-      "id": "ppzdds/chl-141",
-      "act": "ppzdds",
-      "label": "чл. 141 от ППЗДДС",
-      "inDegree": 1
+      "id": "zdds/chl-141",
+      "act": "zdds",
+      "label": "чл. 141 от ЗДДС",
+      "inDegree": 2
     },
     {
       "id": "ppzdds/chl-79/al-2/t-2",
@@ -57244,12 +57244,6 @@
       "id": "zdds/chl-73/al-5",
       "act": "zdds",
       "label": "чл. 73, ал. 5 от ЗДДС",
-      "inDegree": 1
-    },
-    {
-      "id": "ppzdds/chl-68",
-      "act": "ppzdds",
-      "label": "чл. 68 от ППЗДДС",
       "inDegree": 1
     },
     {
@@ -79745,12 +79739,6 @@
       "act": "zdds",
       "label": "чл. 114, ал. 3 от ЗДДС",
       "inDegree": 0
-    },
-    {
-      "id": "zdds/chl-141",
-      "act": "zdds",
-      "label": "чл. 141 от ЗДДС",
-      "inDegree": 1
     },
     {
       "id": "zdds/chl-114/al-5",
@@ -211091,9 +211079,8 @@
     },
     {
       "source": "ppzdds/chl-79/al-2/t-1",
-      "target": "ppzdds/chl-141",
-      "status": "defect",
-      "finding": "ppzdds-chl-79-al-2-t-1--r3",
+      "target": "zdds/chl-141",
+      "status": "ok",
       "live": {
         "from": "2013-02-28"
       }
@@ -213649,14 +213636,6 @@
     {
       "source": "ppzdds/pzr/par-13",
       "target": "zdds/chl-73/al-5",
-      "status": "ok",
-      "live": {
-        "from": "2006-12-19"
-      }
-    },
-    {
-      "source": "ppzdds/pzr/par-13",
-      "target": "ppzdds/chl-68",
       "status": "ok",
       "live": {
         "from": "2006-12-19"

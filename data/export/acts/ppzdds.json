@@ -20,10 +20,10 @@
     "consolidation": "partial",
     "health": {
       "score": 99.0,
-      "references": 1974,
+      "references": 1973,
       "findings": {
         "proven": 0,
-        "probable": 29,
+        "probable": 28,
         "signal": 1
       }
     }
@@ -210908,7 +210908,7 @@
         "slug": "chl-79/al-2/t-1"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -210917,7 +210917,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 28с от ППЗДДС",
+        "label": "чл. 28с от ЗДДС",
         "slug": "chl-28s"
       },
       "kind": "explicit",
@@ -210957,7 +210957,7 @@
         "slug": "chl-79/al-2/t-1"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -210966,7 +210966,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 141 от ППЗДДС",
+        "label": "чл. 141 от ЗДДС",
         "slug": "chl-141"
       },
       "kind": "explicit",
@@ -211006,7 +211006,7 @@
         "slug": "chl-79/al-2/t-1"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -211015,7 +211015,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 141 от ППЗДДС",
+        "label": "чл. 141 от ЗДДС",
         "slug": "chl-141"
       },
       "kind": "explicit",
@@ -211891,7 +211891,7 @@
         "slug": "chl-79/al-2/t-2"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "zdds",
         "path": [
           {
             "t": "art",
@@ -211900,7 +211900,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 156 от ППЗДДС",
+        "label": "чл. 156 от ЗДДС",
         "slug": "chl-156"
       },
       "kind": "explicit",
@@ -241528,7 +241528,7 @@
         "slug": "pzr/par-13"
       },
       "tgt": {
-        "act": "ppzdds",
+        "act": "unresolved",
         "path": [
           {
             "t": "art",
@@ -241537,43 +241537,12 @@
             "sup": 0
           }
         ],
-        "label": "чл. 68 от ППЗДДС",
+        "label": "чл. 68 от отменения правилник за прилагане на Закона за данък върху добавената стойност",
         "slug": "chl-68"
       },
       "kind": "explicit",
-      "quote": "чл. 68",
+      "quote": "чл. 68 от отменения правилник за прилагане на Закона за данък върху добавената стойност",
       "start": 107,
-      "end": 113,
-      "live": {
-        "from": "2006-12-19"
-      },
-      "intended": 411
-    },
-    {
-      "id": "ppzdds-pzr-par-13--r3",
-      "src": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "sec",
-            "n": 13,
-            "s": 0,
-            "sup": 0,
-            "zone": "pzr"
-          }
-        ],
-        "label": "§ 13 от ПЗР на ППЗДДС",
-        "slug": "pzr/par-13"
-      },
-      "tgt": {
-        "act": "zdds",
-        "path": [],
-        "label": "ЗДДС",
-        "slug": ""
-      },
-      "kind": "explicit",
-      "quote": "Закона за данък върху добавената стойност",
-      "start": 153,
       "end": 194,
       "live": {
         "from": "2006-12-19"
@@ -318312,7 +318281,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318393,7 +318362,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318497,7 +318466,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318601,7 +318570,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318711,7 +318680,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -318821,93 +318790,12 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
         "bg": "чл. 77, ал. 2, т. 5 от ППЗДДС препраща към чл. 104, ал. 2 от ЗДДС, която е отменена с ДВ, бр. 115 от 2025 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
         "en": "Art. 77(2), item 5 of ППЗДДС cites Art. 104(2) of ЗДДС, which has been repealed by State Gazette No. 115/2025. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      }
-    },
-    {
-      "id": "ppzdds-chl-79-al-2-t-1--r3",
-      "act": "ppzdds",
-      "reference": "ppzdds-chl-79-al-2-t-1--r3",
-      "src": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 79,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 79, ал. 2, т. 1 от ППЗДДС",
-        "slug": "chl-79/al-2/t-1"
-      },
-      "tgt": {
-        "act": "ppzdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 141,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 141 от ППЗДДС",
-        "slug": "chl-141"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-14",
-      "brokenSince": {
-        "date": "2013-02-28"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=73749",
-          "sha256": "2084ce3e0b4f526c5ec63bfa5082a39449d4ebc2cd88f6bce85a78e2d20bde61",
-          "quote": "чл. 141",
-          "fact": "чл. 79, ал. 2, т. 1 от ППЗДДС препраща към чл. 141 от ППЗДДС"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=2549",
-          "sha256": "8df22322856813af34facc654fe781c91cc8392350250e3964e24eabe7e20b79",
-          "fact": "чл. 141 от ППЗДДС не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Ppzdds",
-        "theorem": "Corpus.Ppzdds.f_ppzdds_chl_79_al_2_t_1__r3",
-        "statement": "check corpus r_ppzdds_chl_79_al_2_t_1__r3 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_ppzdds_chl_79_al_2_t_1__r3 = some (ymd 2013 2 28)",
-        "source": "/-- чл. 79, ал. 2, т. 1 от ППЗДДС → чл. 141 от ППЗДДС -/\ndef r_ppzdds_chl_79_al_2_t_1__r3 : Reference :=\n  ⟨⟨9, [.art 79 0 0, .para 2 0 0, .item 1 0 0]⟩, ⟨9, [.art 141 0 0]⟩, .explicit, ⟨(ymd 2013 2 28), none⟩, none⟩\ntheorem f_ppzdds_chl_79_al_2_t_1__r3 : check corpus r_ppzdds_chl_79_al_2_t_1__r3 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_ppzdds_chl_79_al_2_t_1__r3_blame : firstBreak corpus r_ppzdds_chl_79_al_2_t_1__r3 = some (ymd 2013 2 28) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-14T15:36:43+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 79, ал. 2, т. 1 от ППЗДДС препраща към чл. 141 от ППЗДДС, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 79(2), item 1 of ППЗДДС cites Art. 141 of ППЗДДС, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       }
     },
     {
@@ -319012,7 +318900,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319093,7 +318981,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319170,7 +319058,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319269,7 +319157,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319466,7 +319354,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319570,7 +319458,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319688,7 +319576,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319806,7 +319694,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319910,7 +319798,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -319991,7 +319879,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320089,7 +319977,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320199,7 +320087,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320297,7 +320185,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320401,7 +320289,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320512,7 +320400,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320616,7 +320504,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320703,7 +320591,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320807,7 +320695,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -320905,7 +320793,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -321003,7 +320891,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -321101,7 +320989,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -321182,7 +321070,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T15:36:43+00:00",
+        "checked": "2026-12-14T15:47:10+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

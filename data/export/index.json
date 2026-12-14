@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:10:55Z",
+  "generatedAt": "2026-12-14T15:46:31Z",
   "asOf": "2026-12-14",
   "demo": false,
   "acts": [
@@ -246,10 +246,10 @@
       "consolidation": "partial",
       "health": {
         "score": 99.0,
-        "references": 1974,
+        "references": 1973,
         "findings": {
           "proven": 0,
-          "probable": 29,
+          "probable": 28,
           "signal": 1
         }
       }
@@ -654,9 +654,9 @@
   ],
   "totals": {
     "acts": 23,
-    "references": 28647,
+    "references": 28646,
     "proven": 0,
-    "probable": 102,
+    "probable": 101,
     "signal": 108
   }
 }

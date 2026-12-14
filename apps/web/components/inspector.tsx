@@ -9,7 +9,8 @@ import { formatCause, formatDate } from "@/lib/format";
 import { latinLookalikes } from "@/lib/legal/homoglyph";
 import { splitRuns } from "@/lib/legal/highlight";
 import { findingActiveAt, referenceStateAt, versionAt, type RefState } from "@/lib/legal/timeline";
-import { trustBoundary, type Lang } from "@/lib/trust";
+import { kernelOkOn, refKernel } from "@/lib/legal/ref-kernel";
+import { kernelVerdictWord, refTrustBoundary, trustBoundary, type Lang } from "@/lib/trust";
 import { DayLink, useDay } from "./day";
 import { StateMark, TierMark } from "./marks";
 
@@ -44,7 +45,7 @@ function ProvisionText({ unit, props, day }: { unit: Unit; props: InspectorProps
     refs.map((r) => ({
       quote: r.quote,
       hint: r.start !== undefined && r.end !== undefined ? { start: r.start, end: r.end } : undefined,
-      mark: { ref: r, ...referenceStateAt(r, props.findings, props.targets[key(r.tgt)], day) },
+      mark: { ref: r, ...referenceStateAt(r, props.findings, props.targets[key(r.tgt)], day), scope: refKernel(r, "").kind === "out-of-scope" },
     })),
   );
   return (
@@ -58,16 +59,18 @@ function ProvisionText({ unit, props, day }: { unit: Unit; props: InspectorProps
         <p className="mc-text mt-2">
           {runs.map((run, i) => {
             if (!run.mark) return <span key={i}>{run.text}</span>;
-            const { ref, state, finding } = run.mark;
+            const { ref, state, finding, scope } = run.mark;
+            // out of scope: judged by nothing, so never drawn or titled as in order
+            const shown = !finding && scope ? "scope" : state;
             const href = finding ? `/nahodka/${finding.id}` : props.targetHref[key(ref.tgt)];
-            const title = `${ref.tgt.label} — ${ts(state)}`;
-            const cls = `mc-ref mc-ref--${state}`;
+            const title = `${ref.tgt.label} — ${shown === "scope" ? ts("outOfScope") : ts(state)}`;
+            const cls = `mc-ref mc-ref--${shown}`;
             return href ? (
-              <DayLink key={i} href={href} className={cls} title={title} data-ref-state={state}>
+              <DayLink key={i} href={href} className={cls} title={title} data-ref-state={shown}>
                 {run.text}
               </DayLink>
             ) : (
-              <span key={i} className={cls} title={title} data-ref-state={state}>
+              <span key={i} className={cls} title={title} data-ref-state={shown}>
                 {run.text}
               </span>
             );
@@ -180,7 +183,7 @@ export function FindingPanel({ f, lang }: { f: Finding; lang: Lang }) {
 
 /** Proof Inspector: provision text on the selected day (left), proofs and trust boundary (right). */
 export function Inspector(props: InspectorProps) {
-  const { day } = useDay();
+  const { day, asOf } = useDay();
   const t = useTranslations("inspector");
   const ts = useTranslations("status");
   const lang = props.lang;
@@ -212,6 +215,9 @@ export function Inspector(props: InspectorProps) {
           <span>
             <span className="mc-ref mc-ref--signal">чл.</span> {t("legendSignal")}
           </span>
+          <span>
+            <span className="mc-ref mc-ref--scope">чл.</span> {t("legendScope")}
+          </span>
         </div>
 
         <h2 className="mt-10 text-[15px]">{t("references")}</h2>
@@ -221,6 +227,11 @@ export function Inspector(props: InspectorProps) {
               const live = r.live.from <= day && (!r.live.to || day < r.live.to);
               const st = referenceStateAt(r, props.findings, props.targets[key(r.tgt)], day);
               const href = props.targetHref[key(r.tgt)];
+              const k = refKernel(r, asOf);
+              const tb = refTrustBoundary(k, lang);
+              const scope = k.kind === "out-of-scope" && !st.finding;
+              // what Lean proved about it on asOf, when that is not what the finding already says
+              const leanNote = k.kind === "checked" && k.asOf === day && !st.finding ? k : undefined;
               return (
                 <li key={r.id} className={`flex flex-wrap items-center justify-between gap-2 py-2 text-[13px] ${live ? "" : "opacity-50"}`}>
                   <span>
@@ -237,7 +248,22 @@ export function Inspector(props: InspectorProps) {
                     <span className="font-mono text-[11px] text-text-tertiary">
                       {formatDate(r.live.from, lang)} – {r.live.to ? formatDate(r.live.to, lang) : "…"}
                     </span>
-                    {live ? <StateMark state={st.state} label={ts(st.state)} /> : null}
+                    {live && scope ? (
+                      <span className="text-[12px] text-text-tertiary" title={`${tb.proves} ${tb.doesNotProve}`}>
+                        {ts("outOfScope")}
+                      </span>
+                    ) : live ? (
+                      <StateMark state={st.state} label={ts(st.state)} />
+                    ) : null}
+                    {live && leanNote ? (
+                      <span
+                        className="font-mono text-[10.5px] text-text-tertiary"
+                        title={`${tb.proves} ${tb.doesNotProve}`}
+                        data-kernel-verdict={leanNote.verdict}
+                      >
+                        {leanNote.verdict === "ok" ? t("leanOk") : t("leanVerdict", { verdict: kernelVerdictWord(leanNote.verdict, lang) })}
+                      </span>
+                    ) : null}
                   </span>
                 </li>
               );
@@ -246,6 +272,9 @@ export function Inspector(props: InspectorProps) {
         ) : (
           <p className="mt-2 text-[13px] text-text-tertiary">{t("noReferences")}</p>
         )}
+        {props.references.some((r) => kernelOkOn(refKernel(r, asOf), day)) ? (
+          <p className="mt-3 text-[12.5px] text-text-secondary">{t("leanRefsNote", { date: formatDate(asOf, lang) })}</p>
+        ) : null}
 
         <h2 className="mt-10 text-[15px]">{t("versions")}</h2>
         {[unit, ...children].map((u) => (

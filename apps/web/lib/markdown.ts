@@ -7,10 +7,11 @@
  * self-contained: claim, tier, trust boundary, sources, permalink.
  */
 
-import type { Act, Finding, Index, Unit } from "@murtvi/schema";
+import type { Act, Finding, Index, Reference, Unit } from "@murtvi/schema";
 import { SITE_URL, formatCause, formatDate, formatDv, localePath } from "./format";
+import { refKernel } from "./legal/ref-kernel";
 import { versionAt } from "./legal/timeline";
-import { TIER_DEFINITION, TIER_LABEL, VERDICT, trustBoundary, type Lang } from "./trust";
+import { TIER_DEFINITION, TIER_LABEL, VERDICT, kernelVerdictWord, trustBoundary, type Lang } from "./trust";
 
 const DEMO_NOTE: Record<Lang, string> = {
   bg: "> **Демонстрационни данни — измислени актове.** Нищо тук не е твърдение за действащото българско право.",
@@ -58,6 +59,14 @@ export function findingMarkdown(f: Finding, lang: Lang, opts: { demo?: boolean; 
     }
   }
   return lines.join("\n");
+}
+
+/** What the kernel established about a reference, after its line in a Markdown twin. */
+export function refKernelNote(r: Reference, lang: Lang, asOf: string): string {
+  const k = refKernel(r, asOf);
+  if (k.kind === "out-of-scope") return lang === "bg" ? " · извън обхвата, не е проверена" : " · out of scope, not checked";
+  if (k.kind === "unchecked") return "";
+  return ` · Lean ${asOf}: ${kernelVerdictWord(k.verdict, lang)} (\`${k.theorem}\` [${k.index}])`;
 }
 
 function unitText(unit: Unit, day: string): string | undefined {
@@ -117,7 +126,7 @@ export function provisionMarkdown(act: Act, unit: Unit, lang: Lang, opts: { demo
   const refs = act.references.filter((r) => r.src.slug === unit.slug || r.src.slug.startsWith(`${unit.slug}/`));
   if (refs.length) {
     out.push("", `## ${L ? "Препратки" : "References"}`, "");
-    for (const r of refs) out.push(`- „${r.quote}“ → ${r.tgt.label} (${r.kind}; ${r.live.from} – ${r.live.to ?? "…"})`);
+    for (const r of refs) out.push(`- „${r.quote}“ → ${r.tgt.label} (${r.kind}; ${r.live.from} – ${r.live.to ?? "…"})${refKernelNote(r, lang, opts.asOf)}`);
   }
   const findings = act.findings.filter((f) => f.src.slug === unit.slug || f.src.slug.startsWith(`${unit.slug}/`));
   for (const f of findings) out.push("", findingMarkdown(f, lang, { heading: 2 }));

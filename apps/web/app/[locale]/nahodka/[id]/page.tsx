@@ -18,7 +18,7 @@ import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import { findingMarkdown, findingUrl } from "@/lib/markdown";
 import { opinionsFor } from "@/lib/opinions";
 import { plainFinding } from "@/lib/plain";
-import { TIER_LABEL, type Lang } from "@/lib/trust";
+import { TIER_LABEL, kernelVerdictWord, type Lang } from "@/lib/trust";
 import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
@@ -149,6 +149,17 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
               <dt className="vx-eyebrow">{t("asOf")}</dt>
               <dd className="mt-1 font-mono tabular">{formatDate(f.asOf, lang)}</dd>
             </div>
+            {ref?.kernel?.theorem ? (
+              <div>
+                <dt className="vx-eyebrow">{t("verdictList")}</dt>
+                <dd className="mt-1 text-[13px] text-text-secondary">
+                  {kernelVerdictWord(ref.kernel.verdict ?? "", lang)}{" "}
+                  <code className="font-mono text-[11.5px]">
+                    {ref.kernel.theorem} [{ref.kernel.index}]
+                  </code>
+                </dd>
+              </div>
+            ) : null}
             <div>
               <dt className="vx-eyebrow">{t("citation")}</dt>
               <dd className="mt-1 text-[13px] text-text-secondary">{citation}</dd>

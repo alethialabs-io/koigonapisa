@@ -7,6 +7,7 @@
  */
 
 import type { DefectKind, Finding, Tier } from "@murtvi/schema";
+import type { RefKernelState } from "./legal/ref-kernel";
 
 export type Lang = "bg" | "en";
 
@@ -89,6 +90,76 @@ export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang, proved =
     : {
         proves: `Lean proves: given these facts, the rule returns "${v}".`,
         doesNotProve: "Lean does not prove: that the facts were read correctly. That is checked against the sources (link to ДВ) and by human review (κ = …).",
+      };
+}
+
+/** The kernel's defect names (`defect:<kind>` in the export) as the site's defect kinds. */
+const LEAN_KIND: Record<string, DefectKind> = {
+  actRepealed: "act-repealed",
+  dangling: "dangling",
+  repealed: "repealed",
+  voided: "ks-voided",
+  pending: "pending",
+  absent: "absent",
+  misdirected: "misdirected",
+};
+
+/** A kernel verdict ("ok", "inactive", "defect:<kind>") in words. */
+export function kernelVerdictWord(verdict: string, lang: Lang): string {
+  if (verdict === "ok") return lang === "bg" ? "в ред" : "in order";
+  if (verdict === "inactive") return lang === "bg" ? "цитиращият текст не е в сила" : "the citing text is not in force";
+  const kind = LEAN_KIND[verdict.replace(/^defect:/, "")];
+  return kind ? VERDICT[kind][lang] : verdict;
+}
+
+/**
+ * The boundary for one reference of the corpus, from what the kernel established about it
+ * (`refKernel`). "In order" is said with Lean only for a reference the kernel checked, on the day
+ * it was checked; a reference judged by nothing is out of scope, never in order.
+ */
+export function refTrustBoundary(state: RefKernelState, lang: Lang): TrustBoundary {
+  if (state.kind === "out-of-scope") {
+    const why =
+      state.scope === "outside"
+        ? lang === "bg" ? "цитираният акт не е в корпуса" : "the cited act is not in the corpus"
+        : lang === "bg" ? "цитира се актът като цяло" : "it cites the act as a whole";
+    return lang === "bg"
+      ? {
+          proves: `Lean доказва: нищо. Препратката е извън обхвата: ${why}.`,
+          doesNotProve: "Lean не доказва: че препратката е в ред. Не сме проверили накъде води; проверете източника.",
+        }
+      : {
+          proves: `Lean proves: nothing. The reference is out of scope: ${why}.`,
+          doesNotProve: "Lean does not prove: that the reference is in order. We did not check where it leads; check the source.",
+        };
+  }
+  if (state.kind === "unchecked") {
+    return lang === "bg"
+      ? {
+          proves: "Lean доказва: нищо за тази препратка. Тя е изчислена по същото правило, но без проверена теорема.",
+          doesNotProve: "Lean не доказва: че препратката е в ред. Проверете източника в ДВ.",
+        }
+      : {
+          proves: "Lean proves: nothing about this reference. It was computed by the same rule, but no theorem was checked.",
+          doesNotProve: "Lean does not prove: that the reference is in order. Check the ДВ source.",
+        };
+  }
+  const v = kernelVerdictWord(state.verdict, lang);
+  const thm = `${state.theorem} [${state.index}]`;
+  const meaning =
+    state.verdict === "ok"
+      ? lang === "bg"
+        ? ": никой дефект по спецификацията не е налице и цитираната разпоредба има действаща редакция (Murtvi.ok_of_map)"
+        : ": no defect of the specification holds, and the cited provision has a version in force (Murtvi.ok_of_map)"
+      : "";
+  return lang === "bg"
+    ? {
+        proves: `Lean доказва: при записаните факти правилото дава „${v}“ за тази препратка на ${state.asOf}${meaning}. Теорема ${thm}.`,
+        doesNotProve: "Lean не доказва: че фактите са прочетени вярно от ДВ, нито че препратката е разчетена вярно (кои думи към коя разпоредба водят). Тях проверяват източниците и човешкият преглед.",
+      }
+    : {
+        proves: `Lean proves: given the recorded facts, the rule returns “${v}” for this reference on ${state.asOf}${meaning}. Theorem ${thm}.`,
+        doesNotProve: "Lean does not prove: that the facts were read correctly from ДВ, or that the citation was read correctly (which words lead to which provision). Those are checked against the sources and by human review.",
       };
 }
 

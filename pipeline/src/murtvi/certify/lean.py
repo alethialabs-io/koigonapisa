@@ -13,6 +13,9 @@ Layout written under ``out`` (a Lake library root, normally ``kernel/Corpus``):
   ``asOf``
 - ``<Act>.lean``: per act, one ``Reference`` and theorem(s) per finding
 - ``<Act>Tl<n>.lean``: per unit, its timeline stated about the whole corpus
+- ``<Bucket>R.lean`` (``RefsAbsent.lean``): every reference in scope, in verdict lists by
+  cited group, decided over the group alone; ``<Act>Refs<n>.lean`` restates each list
+  about the whole corpus (``emit_refs``)
 
 Every theorem is closed by ``decide +kernel``: the decision procedure is evaluated by the
 kernel itself (no elaborator ``whnf``, so real corpora of hundreds of records stay within

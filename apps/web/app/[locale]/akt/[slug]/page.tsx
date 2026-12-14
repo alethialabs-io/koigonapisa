@@ -10,7 +10,7 @@ import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
 import { getAct, getActs, getConsolidation, getIndex } from "@/lib/data";
-import { SITE_URL, formatDv, localePath } from "@/lib/format";
+import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { effectiveDays, slimAct } from "@/lib/slim";
 import { actTitle, relatedActs, scrubberLabels, stopsForActs, targetsFor } from "@/lib/view";
@@ -52,6 +52,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const index = getIndex();
   const s = act.summary;
   const h = s.health;
+  const k = s.kernel;
   const targets = targetsFor(act.findings);
   const stops = stopsForActs(relatedActs(act));
   const statusLabel = s.status === "repealed" ? t("repealed") : s.status === "pending" ? t("pendingAct") : t("inForce");
@@ -137,6 +138,13 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
                 <span className="text-text-tertiary">{t("score")}</span>
               </p>
               <p className="mt-2 text-[13px] text-text-secondary">{t("references", { count: h.references })}</p>
+              {k ? (
+                <div className="mt-2 space-y-1 text-[12.5px] text-text-secondary" data-kernel-checked={k.checked}>
+                  <p>{t("kernel", { checked: k.checked, date: formatDate(k.asOf, lang), ok: k.ok, defect: k.defect, inactive: k.inactive })}</p>
+                  {k.outOfScope ? <p>{t("kernelScope", { count: k.outOfScope })}</p> : null}
+                  {k.unchecked ? <p>{t("kernelUnchecked", { count: k.unchecked })}</p> : null}
+                </div>
+              ) : null}
               <ul className="mt-4 space-y-2">
                 {(["proven", "probable", "signal"] as const).map((tier) => (
                   <li key={tier} className="flex items-center justify-between">

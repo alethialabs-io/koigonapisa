@@ -89,6 +89,12 @@ pre {
   text-decoration-style: dotted;
   text-decoration-thickness: 2px;
 }
+/* out of scope: judged by nothing, so drawn apart from "ok" */
+.mc-ref--scope {
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--border-strong);
+}
 .mc-ref:hover,
 .mc-ref:focus-visible {
   background: var(--surface-muted);

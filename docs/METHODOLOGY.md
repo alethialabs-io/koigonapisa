@@ -45,6 +45,10 @@ When several hold at once, the most fundamental is reported, in the order shown.
 
 **Proved by the kernel, per finding:** for the extracted facts, the checker returns this defect on this day, and the reference first broke on this day. Each finding links to its theorem, and the `#print axioms` audit lists only Lean's three standard axioms.
 
+**Proved by the kernel, for every reference in scope:** its verdict on the data date. References are proved in *verdict lists*, up to 60 at a time: `refs.map (fun r => check corpus r asOf) = [.ok, .ok, .inactive, …]`, and each reference records its theorem and its place in the list (`kernel` in the export). An `ok` entry means, through `ok_of_map`, that on that day no defect of the definitions above holds for the reference and the cited provision has a version in force. Only such a reference is shown as „в ред“ with Lean behind it. References with findings are in the lists too, with their defect, proved a second time. A few references the rule judges defective have no finding, because the pipeline keeps them on purpose (the legislator repealed the citation together with its target, or the words name an act the corpus does not hold): their kernel verdict is recorded as it is, and they are not shown as in order by Lean.
+
+**Out of scope, judged by nothing:** a reference to an act outside the corpus, or to an act as a whole („този закон“). It is neither checked nor counted as in order; the site and the export say „извън обхвата“.
+
 **Not proved by Lean:** that the facts were read correctly from Държавен вестник. That covers:
 - that the parser found the right reference;
 - that a phrase like „думите … се заменят“ was applied to the right text;

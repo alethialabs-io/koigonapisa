@@ -54,7 +54,8 @@
     "repealed": "Repealed",
     "voided": "Declared unconstitutional",
     "pending": "Not yet in force",
-    "absent": "No version"
+    "absent": "No version",
+    "outOfScope": "Out of scope"
   },
   "kind": {
     "dangling": "Nonexistent target",
@@ -127,6 +128,9 @@
     "findingsOnDay": "Findings as of {date}",
     "noFindings": "No findings on this date.",
     "references": "{count} references",
+    "kernel": "The Lean kernel checked the verdict of {checked} references as of {date}: {ok} in order, {defect} defective, {inactive} whose citing text is not in force.",
+    "kernelScope": "{count} references are out of scope (they cite an act outside the corpus, or an act as a whole): they are not checked and not counted as in order.",
+    "kernelUnchecked": "{count} references in scope have no checked theorem.",
     "promulgated": "Promulgated",
     "lastAmended": "Last amended",
     "status": "Status",
@@ -151,6 +155,10 @@
     "legendOk": "solid underline: leads to a provision in force",
     "legendDefect": "dashed: defective reference",
     "legendSignal": "dotted: signal",
+    "legendScope": "thin grey: out of scope, not checked",
+    "leanOk": "Lean: in order",
+    "leanVerdict": "Lean: {verdict}",
+    "leanRefsNote": "“Lean: in order” means the Lean kernel checked that, given the recorded facts, the rule returns “in order” for the reference as of {date}. The theorem is in the tooltip. Lean does not check how the text was read, that is, which words lead to which provision.",
     "proof": "Proof",
     "theorem": "Theorem",
     "source": "Lean source",
@@ -213,6 +221,7 @@
     "kind": "Kind",
     "tier": "Tier",
     "asOf": "As of",
+    "verdictList": "The kernel's verdict on this date (verdict list)",
     "brokenSince": "Broken since",
     "blame": "Broken by {dv}",
     "blameDate": "in force from {date}",

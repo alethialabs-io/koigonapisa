@@ -246,7 +246,7 @@ def _renames(acts: list[Act]) -> None:
     # promulgation in the index, the most often seen title is the act, the others misprints.
     by_key: dict[str, list[Act]] = defaultdict(list)
     for a in acts:
-        if a.base and not a.renamed_to and not a.repealed and not a.misprint_of:
+        if not a.renamed_to and not a.repealed and not a.misprint_of:
             by_key[a.key].append(a)
     for group in by_key.values():
         if len(group) < 2:

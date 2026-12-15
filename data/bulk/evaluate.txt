@@ -1,0 +1,34 @@
+totals: {'acts': 30, 'tp': 1056, 'fn': 33, 'fp': 7, 'precision': 0.9934, 'recall': 0.9697}
+totals with amending laws of amending laws: {'tp': 1072, 'fn': 17, 'fp': 15, 'precision': 0.9862, 'recall': 0.9844}
+zzlpspoin  curated   4 generated   4 tp   4 fn  0 fp  0 base = unresolved 0
+dopk       curated  27 generated  27 tp  27 fn  0 fp  0 base seed unresolved 3
+apk        curated  30 generated  27 tp  27 fn  3 fp  0 base = unresolved 0
+gpk        curated  58 generated  58 tp  57 fn  1 fp  1 base = unresolved 4
+zop        curated  32 generated  31 tp  31 fn  1 fp  0 base = unresolved 0
+ppzop      act not found in the index
+zdvp       curated 116 generated 114 tp 112 fn  4 fp  2 base ≠ unresolved 9
+zann       curated   2 generated   2 tp   2 fn  0 fp  0 base seed unresolved 26
+nk         curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 53
+konstitutsiya curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 0
+zzd        curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 15
+kt         curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 34
+tz         curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 31
+zut        curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 15
+kso        curated   9 generated   9 tp   9 fn  0 fp  0 base seed unresolved 20
+zna        curated   0 generated   0 tp   0 fn  0 fp  0 base seed unresolved 1
+sk         curated  17 generated  16 tp  16 fn  1 fp  0 base = unresolved 1
+zsv        curated  90 generated  89 tp  87 fn  3 fp  2 base = unresolved 1
+npk        curated  75 generated  74 tp  74 fn  1 fp  0 base = unresolved 1
+zdds       curated  81 generated  79 tp  78 fn  3 fp  1 base = unresolved 4
+zkpo       curated  89 generated  81 tp  81 fn  8 fp  0 base = unresolved 4
+zdfl       curated  82 generated  78 tp  78 fn  4 fp  0 base = unresolved 3
+ppzdds     act not found in the index
+zp         curated  62 generated  61 tp  61 fn  1 fp  0 base ≠ unresolved 8
+zmvr       curated  45 generated  45 tp  45 fn  0 fp  0 base = unresolved 0
+zdsl       curated   6 generated   6 tp   6 fn  0 fp  0 base seed unresolved 7
+zovsrb     curated  60 generated  59 tp  59 fn  1 fp  0 base = unresolved 1
+kz         curated  44 generated  45 tp  44 fn  0 fp  1 base = unresolved 2
+zzdet      curated  46 generated  45 tp  45 fn  1 fp  0 base ≠ unresolved 3
+zkfn       curated  76 generated  76 tp  76 fn  0 fp  0 base ≠ unresolved 1
+zpfi       curated  35 generated  34 tp  34 fn  1 fp  0 base = unresolved 1
+zikrsmp    curated   3 generated   3 tp   3 fn  0 fp  0 base = unresolved 0

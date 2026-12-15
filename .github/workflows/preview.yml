@@ -87,6 +87,7 @@ jobs:
             for (const [name, path] of pages) {
               const r = await page.goto(site + path, { waitUntil: "networkidle" });
               await page.waitForTimeout(1200);
+              await page.screenshot({ path: `${name}-${size}-top.png` });
               await page.screenshot({ path: `${name}-${size}.png`, fullPage: true });
               const status = r ? r.status() : 0;
               if (status >= 400) failed++;

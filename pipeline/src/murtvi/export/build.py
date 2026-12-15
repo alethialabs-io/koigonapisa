@@ -1235,6 +1235,7 @@ def consolidate_sources(
     if base_act is None:
         raise ValueError(f"{slug}: no base act in {base_src.url}")
     promulgated = base_src.dv
+    base_later: dict[str, str] = {}
     unknown = (recipe.base.get("unknown") if recipe else None) or None
     if unknown is not None:
         state = ActState(unknown_base=True, unknown_source=base_src.id)
@@ -1255,6 +1256,14 @@ def consolidate_sources(
             # adopting decree's clause dates the act it adopts
             base_clauses = extract_in_force(decree)
         base_in_force, _ = resolve_in_force(base_src.promulgated, base_clauses, ())
+        # "… с изключение на чл. 48 – 52, които влизат в сила от 1 януари 2017 г." (ЗСч, ДВ
+        # бр. 95/2015, § 29): units of the base itself in force on a later day
+        for c in base_clauses:
+            day, _ = in_force_date(base_src.promulgated, c.in_force_rule, c.in_force)
+            if c.targets and day > base_in_force:
+                for t in c.targets:
+                    if t and path_slug(t) in state.nodes:
+                        base_later[path_slug(t)] = max(day, base_later.get(path_slug(t), day))
     amendments = apply_corrections(amendments)
     groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
@@ -1355,7 +1364,7 @@ def consolidate_sources(
     groups = defer_to_pending(groups)
     if unknown is not None:
         state = assume_units(state, base_src, base_in_force, groups)
-    hist = run(state, base_src, base_in_force, groups)
+    hist = run(state, base_src, base_in_force, groups, base_later)
     return Consolidated(
         slug,
         short,

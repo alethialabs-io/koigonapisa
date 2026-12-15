@@ -1224,6 +1224,17 @@ class ActState:
             if keep and len(keep) < len(hits):
                 step.warnings.append(f"„{needle}“ inside words edited by the same instruction kept")
                 hits = keep
+        if op.kind == "insert-words" and len(hits) > 1:
+            # "В чл. 76, ал. 1 след думите „финансов одит“ се добавя „или ангажимент …“" in
+            # "… независим финансов одит … по реда на Закона за независимия финансов одит"
+            # (ДВ бр. 72/2024, § 27, ЗСч): words inside the title of a cited act are not the
+            # anchor; бр. 79/2024, § 124, т. 3 quotes that title in ал. 1 unchanged
+            bare = [
+                (n, i) for n, i in hits if not _IN_ACT_TITLE_RE.search(n.text[max(0, i - 90) : i])
+            ]
+            if bare and len(bare) < len(hits):
+                step.warnings.append(f"„{needle}“ inside the title of a cited act left unchanged")
+                hits = bare
         if op.kind == "insert-words" and op.new == "," and len(hits) > 1:
             # "след думата „договаряне“ се поставя запетая, а думите „или процедура на
             # договаряне …“ се заменят с …" (ДВ бр. 86/2018, § 48): one comma, after the
@@ -1442,7 +1453,10 @@ class ActState:
                 sep = (". " if re.search(r"поставя\s+точка\s+и\s+се", op.raw)
                        else ", " if re.search(r"поставя\s+запетая", op.raw) else " ")  # fmt: skip
                 h = h.rstrip(".") if sep == ". " else h
-                n.heading = _tidy(new + " " + h if op.kind == "prepend-words" else h + sep + new)
+                # words added to a heading set in capitals are set in capitals too ("НЕЗАВИСИМ
+                # ФИНАНСОВ ОДИТ" + „и ангажименти …“, ДВ бр. 72/2024, § 7, ЗСч глава пета)
+                add = new.upper() if _capitals(h) else new
+                n.heading = _tidy(add + " " + h if op.kind == "prepend-words" else h + sep + add)
                 self._touch(n, change, step)
                 continue
             text = n.text
@@ -2331,6 +2345,10 @@ class ActState:
 _BARE_DESIGNATOR_RE = re.compile(r"^(?:ал|т)\.\s*\d+[а-я]?$")
 #: … and the citation it can sit in ("чл. 39, ал. 2", "ал. 1, т. 3").
 _QUALIFIED_RE = re.compile(r"(?:чл|§|ал)\.\s*\d+[а-я]?\d*,\s*$")
+#: The words just before an anchor open the title of a cited act: "… Закона за независимия ".
+_IN_ACT_TITLE_RE = re.compile(
+    r"\b(?:Закона?|Законът|Кодекса?|Кодексът|Наредбата|Правилника)\s+за\s+(?:[а-я]+\s+){0,8}$"
+)
 
 
 #: A designator that opens an item of a list ("глава осма", "раздел III", "чл. 220").

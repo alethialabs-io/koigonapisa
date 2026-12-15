@@ -815,6 +815,20 @@ class ActState:
             return t
         if (h := self._nested_heading(t)) is not None:
             return h
+        if (
+            len(t) == 2
+            and t[0].t == "art"
+            and (t[1].t, t[1].n, t[1].s) == ("para", 1, 0)
+            and self.live(t[:1]) is not None
+            and not any(
+                len(n.path) > 1 and n.path[0] == t[0] and n.path[1].t == "para"
+                for n in self.nodes.values()
+            )
+        ):
+            # "В чл. 89, ал. 1 изречение първо се изменя така: …" (ДВ бр. 33/2016, § 26, ЗБН),
+            # where чл. 89 has no алинеи: its text is the one алинея the law means
+            step.warnings.append(f"{path_slug(t)} read as {path_slug(t[:1])} (no алинеи)")
+            return t[:1]
         for i in range(1, len(t)):
             if t[i].t == "item" and t[i - 1].t in ("art", "sec"):
                 head = t[:i]

@@ -1477,6 +1477,11 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
             return replace(loc, op=replace(
                 loc.op,
                 everywhere=bool(ov.get("everywhere", loc.op.everywhere)),
+                # "Досегашната т. 6 става т. 7" where another law had just created a т. 7
+                # (ДВ бр. 62/2015, § 11, ЗБН ДР § 1): the units as the later laws number them
+                targets=[parse_slug(x) for x in ov["targets"]] if "targets" in ov
+                else loc.op.targets,
+                to=[parse_slug(x) for x in ov["to"]] if "to" in ov else loc.op.to,
                 anchor=ov.get("anchor", loc.op.anchor),
                 old=ov.get("old", loc.op.old),
                 new=ov.get("new", loc.op.new),

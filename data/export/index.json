@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:46:42Z",
+  "generatedAt": "2026-12-15T03:40:14Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -1503,7 +1503,7 @@
         "outside": 77,
         "wholeAct": 65,
         "steps": 462,
-        "failedSteps": 11,
+        "failedSteps": 8,
         "failedAnnexSteps": 0,
         "signalRanges": 0,
         "deliberate": 0
@@ -1576,7 +1576,7 @@
     "outside": 2837,
     "wholeAct": 2781,
     "steps": 15987,
-    "failedSteps": 565,
+    "failedSteps": 562,
     "signalRanges": 50,
     "deliberate": 22
   }

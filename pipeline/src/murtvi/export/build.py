@@ -3203,12 +3203,26 @@ def _touched_by_failed(c: Consolidated) -> tuple[bool, set[str]]:
     return anywhere, slugs
 
 
+#: Whether a finding that involves an automatic act may stay „Вероятно“ at all. Off since the
+#: precision sample of 2026-12-15 (docs/SCALE.md: seed 20261215, 40 automatic „Вероятно“
+#: findings, 7 confirmed against ДВ): every such finding is „За проверка“ until a sample
+#: shows at least 90 % precision.
+AUTOMATIC_PROBABLE = False
+
+_AUTOMATIC_BG = (
+    "Препратката засяга автоматично сглобен акт, затова находката е най-много „За проверка“."
+)
+_AUTOMATIC_EN = (
+    "The reference involves an automatically assembled act, so this is at most a signal."
+)
+
+
 def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
     """METHODOLOGY §4 for automatic acts (docs/SCALE.md): a finding that involves an automatic
-    act (citing or cited) is at most „За проверка“ (signal); it may stay „Вероятно“ (probable)
-    only when no amendment step failed for the citing or the cited unit or a parent of either,
-    and the automatic act's history has no issue left unresolved; it is never „Потвърдено от
-    юрист“ (proven). Returns how many findings were lowered."""
+    act (citing or cited) is at most „За проверка“ (signal). With ``AUTOMATIC_PROBABLE`` it may
+    stay „Вероятно“ (probable) when no amendment step failed for the citing or the cited unit
+    or a parent of either, and the automatic act's history has no issue left unresolved. It is
+    never „Потвърдено от юрист“ (proven). Returns how many findings were lowered."""
     auto = {s for s, p in by_slug.items() if p.summary.curation == "automatic"}
     touched = {s: _touched_by_failed(by_slug[s].c) for s in auto}
 
@@ -3227,7 +3241,7 @@ def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
     for f in a.findings:
         if not {f.src.act, f.tgt.act} & auto:
             continue
-        ok = (
+        ok = AUTOMATIC_PROBABLE and (
             clean(f.src.act, f.src.slug)
             and clean(f.tgt.act, f.tgt.slug)
             and settled(f.src.act)
@@ -3238,6 +3252,9 @@ def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
             tier = "probable"
         if tier == "probable" and not ok:
             tier = "signal"
+        if not AUTOMATIC_PROBABLE:
+            f.explanation.bg = f.explanation.bg.replace(_UNREVIEWED_BG, _AUTOMATIC_BG)
+            f.explanation.en = f.explanation.en.replace(_UNREVIEWED_EN, _AUTOMATIC_EN)
         if tier != f.tier:
             f.tier = tier
             lowered += 1

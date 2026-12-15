@@ -55,10 +55,24 @@ def test_too_many_failed_steps_hold_an_automatic_act_back(
     }]  # fmt: skip
 
 
+def test_every_automatic_finding_is_a_signal(
+    registry: Registry, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # the precision sample of 2026-12-15 (docs/SCALE.md) was far below 90 %
+    monkeypatch.setattr(build, "HOLD_BACK_FAILED", 1.0)
+    judge_all([automatic(registry)], out=tmp_path, as_of="2026-12-15")
+    assert set(tiers(tmp_path).values()) == {"signal"}
+    a = json.loads((tmp_path / "acts" / "zpp.json").read_text(encoding="utf-8"))
+    assert all(f["explanation"]["bg"].endswith("най-много „За проверка“.") for f in a["findings"])
+    index = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
+    assert index["totalsAutomatic"]["probable"] == 0
+
+
 def test_a_failed_step_on_a_unit_lowers_its_findings(
     registry: Registry, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(build, "HOLD_BACK_FAILED", 1.0)
+    monkeypatch.setattr(build, "AUTOMATIC_PROBABLE", True)
     judge_all([automatic(registry)], out=tmp_path, as_of="2026-12-15")
     # чл. 8 had a step fail; чл. 6 and the чл. 9 it cites did not (чл. 7's names no parent)
     assert tiers(tmp_path) == {"chl-6>chl-9": "probable", "chl-8>chl-10": "signal"}

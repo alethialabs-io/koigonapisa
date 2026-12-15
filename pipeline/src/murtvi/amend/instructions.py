@@ -20,7 +20,7 @@ from murtvi.legal.alphabet import index_letter, letter_index
 from murtvi.legal.paths import parse_heading, parse_zone
 from murtvi.model import Path, Segment, Zone
 from murtvi.parse.amending import AmendOp, _Ctx, classify_text, follow_new_unit
-from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance
+from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance, _split_run_ins
 
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
 #: "Параграф единствен. В чл. 13, ал. 1 …" (a one-§ law, ДВ бр. 34/2016): § 1.
@@ -122,6 +122,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     Article bodies of non-amending acts (a new law whose ПЗР amends ours) are skipped:
     only § units carry amendments.
     """
+    lines = _split_run_ins(lines)
     tops: list[Instruction] = []
     stack: list[Instruction] = []  # sec, item, letter, subletter
     zone: Zone | None = None

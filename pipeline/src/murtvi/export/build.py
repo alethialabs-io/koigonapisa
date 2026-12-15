@@ -1430,6 +1430,9 @@ def _version(rec: VersionRec, short_of: dict[str, str]) -> Version:
 #: table, a column, a file or a form section ("В приложение № 10 …", "в колона 12 …")
 _ANNEX_WORDS_RE = re.compile(
     r"[Пп]риложени[ея]|таблица|таблицата|колона|колони|файл|секция|раздел\s+„[^“]*“\s+на\s+файла"
+    # the rows and Roman-numbered points of a tariff: "В т. I се създава ред 35а:", "В раздел
+    # IV се създава т. XI:" (ДВ бр. 101/2018, § 99; бр. 15/2018, § 16; ЗКФН приложение)
+    r"|\b[Рр]ед(?:ове|а)?\s+\d|\b(?:т\.|[Тт]очка)\s*[IVX]+[а-я]?\b"
 )
 
 
@@ -1770,13 +1773,15 @@ _REPEALS_ACTS_RE = re.compile(
 def _amending_units(c: Consolidated) -> set[str]:
     """§§ of the act that amend *other* acts ("В Закона за … (обн., …) се правят …")
     and everything under them. Their citations point into the amended act and they
-    are spent once in force, so they carry no live references of this act."""
+    are spent once in force, so they carry no live references of this act. The lead may
+    be an алинея of the §: "§ 9. (1) В Закона за застраховането (обн., …) се правят
+    следните изменения: …" (ЗКФН, ПЗР, ДВ бр. 8/2003); then that алинея alone."""
     out: set[str] = set()
     for slug, recs in c.history.versions.items():
         n = recs[-1].node
         if (
-            len(n.path) == 1
-            and n.path[0].t == "sec"
+            n.path[0].t == "sec"
+            and (len(n.path) == 1 or (len(n.path) == 2 and n.path[1].t == "para"))
             and (
                 _CTX_ACT_RE.match(n.text)
                 or _OTHER_ACT_LEAD_RE.match(n.text)

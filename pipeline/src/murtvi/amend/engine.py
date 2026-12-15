@@ -1679,6 +1679,29 @@ class ActState:
             return
         if not op.targets or len(op.targets) != len(op.to):
             raise StepError(f"cannot pair {len(op.targets)} old with {len(op.to)} new numbers")
+        if (
+            len(op.targets) == 1
+            and re.search(r"[Дд]осегашн\w+\s+(?:ал|т)\.\s*\d+[а-я]?\s+„\(отм\.", op.raw)
+            and self.live(op.targets[0]) is not None
+        ):
+            # "в чл. 4 досегашната ал. 4 „(отм., ДВ, бр. 112 от 2003 г.)“ става ал. 6: „…“" (ДВ
+            # бр. 103/2017, § 37, ЗКФН), where a law in force the same day (бр. 95/2017, § 3)
+            # had put a live алинея in ал. 4: the repealed one it names is gone; the live one
+            # does not move
+            raise StepError(f"{path_slug(op.targets[0])} is live; the repealed one named is gone")
+        named = re.search(
+            r"[Дд]осегашн\w+\s+(?:ал|т)\.\s*\d+[а-я]?\s+„(?:\(\d+[а-я]?\)|\d+[а-я]?\.)\s*"
+            r"(?P<q>[^„“]{12,})",
+            op.raw,
+        )
+        if len(op.targets) == 1 and named and (n := self.live(op.targets[0])) is not None:
+            # "Досегашната т. 13 „13. пред министъра на финансите, относно …“ става т. 14"
+            # (ДВ бр. 8/2023, § 12, ЗКФН чл. 25, ал. 1), where two laws of 2022 each created a
+            # т. 13: the words quoted say which; another т. 13 does not move
+            want, have = _fold(named["q"][:40]), _fold((n.text or "")[:40])
+            k = min(len(want), len(have), 30)
+            if k >= 12 and want[:k] != have[:k]:
+                raise StepError(f"{path_slug(op.targets[0])} is not the unit quoted")
         moving: list[tuple[Path, Path, list[Node]]] = []
         for src, dst in zip(op.targets, op.to, strict=True):
             if self.live(src) is None:
@@ -1823,7 +1846,14 @@ def _comma_to_conj(text: str, i: int, needle: str, op: AmendOp) -> bool:
         # a list item ("факс", "чл. 211"), not a clause: "наричано по-нататък „акредитирана
         # организация“, вписано в Централния регистър …, и получило" (СК, ДВ бр. 74/2016)
         # keeps the comma that closes "наричано …"
-        item = "," not in needle and len(needle.split()) <= 4
+        # The names of acts in a list are items however long: "думите „Закона за
+        # допълнително доброволно пенсионно осигуряване и Закона за … заетостта“ се
+        # заличават" in "…, Закона за здравното осигуряване, Закона за допълнително … и на
+        # подзаконовите …" (ДВ бр. 67/2003, § 121, ЗКФН чл. 19, ал. 2, т. 1); ДВ later
+        # quotes the list's end without the comma: „… с финансови инструменти и“ (бр.
+        # 43/2010, § 15)
+        named = re.match(r"(?:Закона|Кодекса|Регламент)\s", needle) is not None
+        item = "," not in needle and (len(needle.split()) <= 4 or named)
         return item and re.match(r"\s+(?:и|или)\s", text[i + len(needle) :]) is not None
     return False
 
@@ -1917,6 +1947,18 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # 151а …", which бр. 14/2022, § 41 left without the comma: one comma the text lacks
     for m in re.finditer(r",(?= )", needle):
         out.append((needle[: m.start()] + needle[m.end() :], op.new, "a comma the text lacks"))
+    # "думите „Регламент (ЕС) 2017/1129 и Регламент (ЕС) 2017/2402“ се заменят …" (ДВ бр.
+    # 16/2022, § 39, ЗКФН чл. 15, ал. 1, т. 6) in "Регламент (ЕС) 2017/1129 Регламент (ЕС)
+    # 2017/2402", which бр. 21/2021, § 14 put in with neither comma nor "и": the conjunction
+    # between two named acts the text lacks
+    for m in re.finditer(r"(?<=\d) и (?=(?:Регламент|Директива|Закона|Кодекса)\b)", needle):
+        out.append((needle[: m.start()] + " " + needle[m.end() :], op.new,
+                    "a conjunction the text lacks"))  # fmt: skip
+    # "думите „както и на Регламент 1060/2009, съгласно чл. 23 от него,“ се заменят с …" (ДВ
+    # бр. 103/2012, § 82, ЗКФН чл. 19, ал. 2, т. 1), where the words end the point: "… чл. 23
+    # от него;" — the comma the quote ends with is not in the text
+    if needle.endswith(",") and len(needle) > 1 and "запетая" not in op.raw:
+        out.append((needle[:-1], op.new, "a trailing comma the text lacks"))
     # "„държавата членка-домакин“" in "държавата членка – домакин" (бр. 102/2022, § 4)
     dashed = re.sub(r"(?<=[а-я])-(?=[а-я])", " – ", needle)
     if dashed != needle and needle.count("-") == 1:

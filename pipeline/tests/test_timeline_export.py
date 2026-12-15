@@ -425,6 +425,10 @@ def test_lead_in_on_the_previous_article_and_sections_amending_other_acts(
         "а) по ал. 3, буква „а“ – глоба;", "б) по ал. 3, буква „б“ – пробация.",
         "ПРЕХОДНИ РАЗПОРЕДБИ", "§ 1. В Закона за горите:",
         "1. В чл. 52, ал. 2 думите „а“ се заличават.",
+        # ЗКФН, ПЗР § 9 (ДВ бр. 8/2003): the lead in the §'s first алинея
+        "§ 1а. (1) В Закона за застраховането (обн., ДВ, бр. 86 от 1996 г.) се правят следните "
+        "изменения:",
+        "1. Членове 17б, 17в и 18 се отменят.",
         "§ 2. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
     ]  # fmt: skip
     c = consolidate_sources(
@@ -733,6 +737,9 @@ def test_annex_steps_are_scoped_for_acts_whose_annexes_are_not_modelled(tmp_path
     row = AmendOp("unparsed", "§ 22, т. 1", "Ред „Дата на съставяне: …“ се изменя така: „…“.")
     assert not is_annex_op(row)
     assert is_annex_op(row, ["§ 22. В приложения № 13 и 19 се правят следните изменения:"])
+    # ЗКФН's tariff (ДВ бр. 101/2018, § 99; бр. 15/2018, § 16): its rows and Roman points
+    assert is_annex_op(AmendOp("insert", "§ 99, т. 6", "В т. I се създава ред 35а:"))
+    assert is_annex_op(AmendOp("insert", "§ 16, т. 12", "В раздел IV се създава т. XI:"))
     body = "В чл. 28, ал. 1 думите „а“ се заменят с „б“."
     assert not is_annex_op(
         AmendOp("replace-words", "§ 3", body, targets=[parse_slug("chl-28/al-1")])

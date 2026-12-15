@@ -246,11 +246,12 @@ RE_PREPEND_WORDS = _rx(
 #: "след думите „изцяло с лично имущество“ се поставя точка и текстът докрая се заличава"
 #: (ДВ бр. 100/2010, § 2): the unit's text ends after the words, with that mark if one is
 #: put ("В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;", ДВ бр.
-#: 43/2002, § 71: the unit's own final mark stays).
+#: 43/2002, § 71: the unit's own final mark stays; "В т. 10 след думите „Регламент (ЕС) №
+#: 345/2013“ текстът се заличава.", ДВ бр. 95/2017, § 7, ЗКФН чл. 12, ал. 1, without "до края").
 RE_TRUNCATE = _rx(
     r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:се\s+поставя\s+"
     r"(?P<p>точка\s+и\s+запетая|точка|запетая|двоеточие)\s+и\s+)?текстът\s+"
-    r"(?:докрая|до\s+края)\s+се\s+заличава"
+    r"(?:(?:докрая|до\s+края)\s+)?се\s+заличава"
 )
 _TRUNCATE_MARK = {"точка": ".", "точка и запетая": ";", "запетая": ",", "двоеточие": ":"}
 _MARK_OF = {"точката": ".", "точката и запетаята": ";", "запетаята": ",", "двоеточието": ":"}
@@ -917,9 +918,23 @@ def about_spans(clause: str) -> list[tuple[int, int]]:
     return out
 
 
+_STRAY_AND_RE = regex.compile(r"(след\s+(?:думите|думата)\s+„[^„“]*“)\s+и\s+(се\s+добавя)")
+_WORD_NUMBER_RE = regex.compile(
+    r"(?<![а-яА-Я])((?:[Тт]очк|[Аа]лине|[Чч]лен|[Пп]араграф)[а-я]{0,2})(?=\d)"
+)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
+    # "дд) точка14 се отменя;" (ДВ бр. 67/2003, § 121, ЗКФН чл. 17, ал. 1): the word and the
+    # number typed together still name т. 14, not the алинея around it
+    q = text.find("„")
+    head, tail = (text, "") if q < 0 else (text[:q], text[q:])
+    text = _WORD_NUMBER_RE.sub(r"\1 ", head) + tail
+    # "а след думите „Регламент 1060/2009“ и се добавя „както и в …“" (ДВ бр. 103/2012, §
+    # 82, ЗКФН чл. 15, ал. 1, т. 15): a stray "и" before the verb
+    text = _STRAY_AND_RE.sub(r"\1 \2", text)
     _LETTERED.clear()
     ops, out = _classify_text(text, ctx, unit=unit, payload=payload,
                               in_supplementary=in_supplementary)  # fmt: skip
@@ -1607,19 +1622,24 @@ def classify_act(act: ParsedAct) -> list[AmendOp]:
 def follow_new_unit(ops: list[AmendOp], before: list[AmendOp] | None) -> None:
     """ "2. В ал. 4 се създава нова т. 8: „…“ 3. Досегашната т. 8 става т. 9." (ДВ бр.
     110/2026, § 12 of the ЗИД на ЗДДФЛ): the old т. 8 that makes room for the new one is
-    the т. 8 of ал. 4, which the previous item of the same § named."""
+    the т. 8 of ал. 4, which the previous item of the same § named; so with a list: "а) в
+    ал. 1 се създава нова т. 10: „…“ б) досегашните т. 10 и 11 стават съответно т. 11 и 12."
+    (ДВ бр. 64/2020, § 47, ЗКФН чл. 25)."""
     if not before:
         return
     for o in ops:
-        if o.kind != "renumber" or len(o.targets) != 1 or len(o.to) != 1:
+        if o.kind != "renumber" or not o.targets or len(o.targets) != len(o.to):
             continue
         new = [t for b in before if b.kind == "insert" and b.act == o.act for t in b.targets]
-        src, dst = o.targets[0], o.to[0]
-        if len(src) != len(dst) or src[:-1] != dst[:-1]:
+        src = o.targets[0]
+        parent = src[:-1]
+        if any(len(a) != len(src) or a[:-1] != parent or b[:-1] != parent
+               for a, b in zip(o.targets, o.to, strict=True)):  # fmt: skip
             continue
         for t in new:
-            if len(t) > len(src) and t[-1] == src[-1] and t[: len(src) - 1] == src[:-1]:
-                o.targets, o.to = [(*t[:-1], src[-1])], [(*t[:-1], dst[-1])]
+            if len(t) > len(src) and t[-1] == src[-1] and t[: len(src) - 1] == parent:
+                o.targets = [(*t[:-1], a[-1]) for a in o.targets]
+                o.to = [(*t[:-1], b[-1]) for b in o.to]
                 break
 
 

@@ -89,13 +89,18 @@ _ZONE = (
 )
 #: A line that starts a new paragraph in the issue.
 _START_RE = re.compile(
-    r"^(?:Чл\.\s*\d|\(\d+[а-я]?\)\s|\d+[а-я]?\.\s|[а-я]\)\s|§\s*\d|Глава\s|Раздел\s|"
+    r"^(?:Чл\.\s*\d|\(\d+[а-я]?\)\s|\d+[а-я]?\.\s|[а-я]\)\s|§\s*\d|"
+    # "Глава трета, раздел I от Закона за администра-" (ДВ бр. 8/2003, ЗКФН чл. 15, ал. 3,
+    # at a page break) continues a sentence: a heading names no more than itself
+    r"(?:Глава|Раздел)\s(?!\S+,)|"
     r"Приложение\s|Законът\s+е\s+приет|Председател\s+на\s+Народното|" + _ZONE + ")"
 )
 #: An abbreviation that a wrapped number continues ("по чл. 5, ал." + "2. …").
 _ABBREV_END_RE = re.compile(r"(?:\b(?:чл|ал|т|бр|б|изр|г|ст|№)\.?|№)\s*$")
 #: A short line in sentence case with no closing mark: an article's heading.
 _ARTICLE_HEADING_RE = re.compile(r"^[А-Я][^.;:]{2,120}[^.;:,\s-]$")
+#: a paragraph's last sentence and, run on after it, the next article's heading
+_HEAD_AT_END_RE = re.compile(r"^(?P<body>.*[.;:]“?)\s+(?P<head>[А-Я][^.;:„“]{2,160}(?:„[^“]*“)?)$")
 _UPPER_RE = re.compile(r"^[А-ЯЁIVXХ0-9„“”\"\s,.;:–—-]+$")
 
 
@@ -213,6 +218,18 @@ def pdf_material_lines(text: str, *, start: str, end: str) -> list[str]:
     # the 1999 typesetting sets a dash closed up ("категория М—мотопеди"); later ДВ
     # materials, which amend this text, print it spaced ("категория М – мотопеди")
     out = [re.sub(r"\s{2,}", " ", re.sub(r"\s*—\s*", " – ", x)).strip() for x in out]
+    # "… се обнародват в „Държавен вестник“. Правомощия на заместник-председателя, …" /
+    # "Чл. 17. …" (ДВ бр. 8/2003, ЗКФН, at a column break): the heading of the next article
+    # runs on after the last sentence; a paragraph ends with its mark, so what follows it
+    # is the heading
+    split: list[str] = []
+    for k, x in enumerate(out):
+        m = _HEAD_AT_END_RE.match(x)
+        if m and k + 1 < len(out) and re.match(r"^Чл\.\s*\d", out[k + 1]):
+            split += [m["body"], m["head"]]
+            continue
+        split.append(x)
+    out = split
     # Word-HTML materials set an amendment's quoted new text on lines of its own
     # ("Създава се ал. 2:" / "„(2) …“"); the issue runs it on after the colon
     return [y for x in out for y in _split_new_text(x)]

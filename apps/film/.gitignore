@@ -1,0 +1,4 @@
+node_modules
+out/
+# generated from data/export by scripts/facts.mjs
+src/film.json

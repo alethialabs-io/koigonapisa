@@ -67,6 +67,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Container>
       </section>
 
+      {/* The film (apps/film, rendered by .github/workflows/render-film.yml). Not autoplay. */}
+      <section className="border-b border-border">
+        <Container className="py-12 md:py-16">
+          <div className="relative aspect-video overflow-hidden border border-border bg-[#050505]">
+            <video
+              src="/film/film.mp4"
+              poster="/film/film-poster.jpg"
+              width={1920}
+              height={1080}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={t("film.label")}
+              className="block h-full w-full"
+            >
+              <track kind="captions" src="/film/film.bg.vtt" srcLang="bg" label={t("film.captions")} />
+            </video>
+          </div>
+        </Container>
+      </section>
+
       <section aria-labelledby="np-h" className="border-b border-border">
         <Container className="grid gap-6 py-12 md:grid-cols-[3fr_2fr] md:items-center">
           <div>

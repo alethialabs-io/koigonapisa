@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# The home-page film (#134): renders apps/film with Remotion from the data/export of the branch it
+# runs on, and commits film.mp4, film-poster.jpg and film.bg.vtt to apps/web/public/film/ on that
+# branch. Stills of every beat are the run's artifact. A push by this workflow does not start other
+# workflows: push a commit of your own afterwards to get web CI.
+name: render-film
+on:
+  workflow_dispatch:
+    inputs:
+      crf:
+        description: "h264 CRF (higher is smaller)"
+        default: "26"
+      address:
+        description: "Address on the last card"
+        default: "koigonapisa.bg"
+  # Temporary, until this workflow is on main (workflow_dispatch needs it there): render on pushes
+  # to the film branch. Removed again after the first render.
+  push:
+    branches: [home-film]
+    paths: ["apps/film/**", ".github/workflows/render-film.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: render-film-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CRF: ${{ inputs.crf || '26' }}
+      FILM_ADDRESS: ${{ inputs.address || 'koigonapisa.bg' }}
+      OUT: ${{ github.workspace }}/apps/web/public/film
+      MAX_BYTES: "8000000"
+    defaults:
+      run:
+        working-directory: apps/film
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: apps/film/pnpm-lock.yaml
+      - name: Install (standalone, outside the workspace)
+        run: pnpm install --ignore-workspace --frozen-lockfile
+      - name: Facts from data/export, and captions
+        run: node scripts/facts.mjs --vtt "$OUT/film.bg.vtt"
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm exec remotion browser ensure
+      - name: Bundle once
+        run: pnpm exec remotion bundle src/index.ts --out-dir=out/bundle
+      - name: Render the film
+        run: pnpm exec remotion render out/bundle Film "$OUT/film.mp4" --codec=h264 --crf="$CRF" --x264-preset=slow --pixel-format=yuv420p --muted
+      - name: Poster
+        run: pnpm exec remotion still out/bundle Poster "$OUT/film-poster.jpg" --image-format=jpeg --jpeg-quality=85
+      - name: Stills of every beat (artifact)
+        run: |
+          mkdir -p out/stills
+          for f in 90 330 555 810 1300 1500; do
+            pnpm exec remotion still out/bundle Film "out/stills/film-$f.png" --frame=$f
+          done
+      - name: Check size and length
+        run: |
+          bytes=$(stat -c %s "$OUT/film.mp4")
+          pnpm exec remotion ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=nw=1 "$OUT/film.mp4" | tee out/probe.txt
+          echo "film.mp4: $bytes bytes; poster: $(stat -c %s "$OUT/film-poster.jpg") bytes" | tee -a out/probe.txt
+          if [ "$bytes" -gt "$MAX_BYTES" ]; then echo "::error::film.mp4 is $bytes bytes, over $MAX_BYTES; raise the CRF"; exit 1; fi
+          { echo "### Film"; echo; echo '```'; cat out/probe.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ github.run_id }}
+          path: |
+            apps/film/out/stills/*.png
+            apps/film/out/probe.txt
+            apps/web/public/film/*
+      - name: Commit to the branch
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/public/film
+          if git diff --cached --quiet; then echo "film unchanged"; exit 0; fi
+          as_of=$(node -p "require('./apps/film/src/film.json').asOf")
+          git commit -m "film: render from the export of ${as_of} (run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

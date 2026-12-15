@@ -310,7 +310,7 @@ def test_zdvp_extractor_other_acts() -> None:
     # (чл. 143, ал. 10): the article just cited from the КЗ, which ЗДвП does not have
     got = refs("от Гаранционния фонд по чл. 574, ал. 11 от Кодекса за застраховането. "
                "Регистрацията се възстановява по реда на чл. 574, ал. 6.")  # fmt: skip
-    assert [g[0] for g in got] == [UNRESOLVED, UNRESOLVED]
+    assert [g[0] for g in got] == ["kz", "kz"]
 
 
 def test_zdvp_dropped_outer_quotes() -> None:

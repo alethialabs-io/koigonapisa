@@ -355,3 +355,15 @@ acts:
       number: 35
       verified: true
       evidence: "ДВ бр. 35/2009 (12.05.2009), idMat=20303 — the promulgated text; history note in ДВ бр. 55/2026, idMat=243857"
+  - slug: kz
+    kind: kodeks
+    title: Кодекс за застраховането
+    short: КЗ
+    forms: [Кодекса за застраховането, Кодексът за застраховането]
+    predecessors:
+      - {title: Кодекс за застраховането (2005), note: "обн. ДВ бр. 103/2005; отм. с КЗ от 2015 г.; same title"}
+    promulgated:
+      year: 2015
+      number: 102
+      verified: true
+      evidence: "ДВ бр. 102/2015 (29.12.2015), idMat=99637 — the promulgated text; history note in ДВ бр. 97/2026, idMat=246630"

@@ -83,3 +83,32 @@ def test_a_whole_rate_after_a_dash_ends_no_range(registry: Registry) -> None:
     # ЗДДС чл. 14а, ал. 6: "по ал. 5, т. 1 – 3 на стока" is a range; "на стока" is no rate
     got = _refs("по ал. 1, т. 1 – 3 на стока, се счита", "chl-47/al-2", registry)
     assert [s for _, s in got] == ["chl-47/al-1/t-1", "chl-47/al-1/t-2", "chl-47/al-1/t-3"]
+
+
+def test_kz_readings(registry: Registry) -> None:
+    # КЗ чл. 638, ал. 2: an amount after a dash ends no range
+    got = _refs(
+        "наказанието по ал. 1, т. 1 е 800 лв., а по ал. 1, т. 2 – 4000 лв.", "chl-47/al-2", registry
+    )
+    assert [s for _, s in got] == ["chl-47/al-1/t-1", "chl-47/al-1/t-2"]
+    got = _refs("за нарушения по ал. 2, т. 2 – 20 000 до 10 000 000 лв.", "chl-47/al-1", registry)
+    assert [s for _, s in got] == ["chl-47/al-2/t-2"]
+    # КЗ чл. 16, т. 4: points of the act's own annex
+    got = _refs(
+        "рискове по т. 10 – 15, раздел ІІ, буква „А“ от приложение № 1, освен ако",
+        "chl-47/al-1",
+        registry,
+    )
+    assert {a for a, _ in got} == {UNRESOLVED}
+    # КЗ чл. 458, ал. 1: "от същия раздел" of an annex
+    got = _refs("по т. 1, 2 или 3 от същия раздел и по-специално", "chl-47/al-1", registry)
+    assert {a for a, _ in got} == {UNRESOLVED}
+    # КЗ чл. 31, ал. 3, т. 4: "съответно ал. 3" is of the article cited before
+    got = _refs(
+        "по чл. 31, ал. 2, т. 1, съответно ал. 3, т. 1 и 6 – за лицата", "chl-47/al-1", registry
+    )
+    assert [s for _, s in got] == ["chl-31/al-2/t-1", "chl-31/al-3/t-1", "chl-31/al-3/t-6"]
+    # КЗ чл. 622, ал. 2: the articles excepted are the named act's
+    got = _refs("прилагат се разпоредбите на Търговския закон, с изключение на чл. 607, 608 и 743.",
+                "chl-47/al-1", registry)  # fmt: skip
+    assert got[1:] == [("tz", "chl-607"), ("tz", "chl-608"), ("tz", "chl-743")]

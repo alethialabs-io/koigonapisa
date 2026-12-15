@@ -92,6 +92,7 @@ _ACT_NAMED_BEFORE_RE = re.compile(
     r"\b(?:по|на|от|в|съгласно)\s+(?P<name>(?:Указа|Закона|Наредбата|Правилника)\s+за\s+[^,;.()]+)"
 )
 #: "от същия закон" names the act cited just before.
+_SAME_SECTION_RE = re.compile(r"\s*,?\s*(?:от|на)\s+същия\s+раздел\b")
 _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
                           r"правилник|акт|регламент|директива)\b", re.IGNORECASE)  # fmt: skip
 #: "от отменения Граждански процесуален кодекс": the act this one replaced, which may
@@ -130,15 +131,30 @@ _OF_ANNEX_RE = re.compile(
     r"(?:приложение|приложения)(?:\s+№\s*\d+[а-я]?)?"
     r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
 )
+_RESPECTIVELY_RE = re.compile(r"(?<=[\dа-я],)\s*съответно(?=\s+(?:ал\.|т\.)\s*\d)")
 _AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|ал\.|т\.))")
-#: "по т. 3 – 70 на сто за сметка на бюджета" (ЗОВСРБ чл. 226д, ал. 2, т. 1): a whole rate too
-_RATE_AFTER_DASH_RE = re.compile(r"(?<=[–-] )\d+(?:,\d+)?(?=\s*(?:на\s+сто(?![а-я])|%|процент))")
+#: "по т. 3 – 70 на сто за сметка на бюджета" (ЗОВСРБ чл. 226д, ал. 2, т. 1), "а по ал. 1, т. 2
+#: – 4000 лв." (КЗ чл. 638, ал. 2): a whole rate or an amount too
+_RATE_AFTER_DASH_RE = re.compile(
+    r"(?<=[–-] )\d+(?:[ \u00a0]\d{3})*(?:,\d+)?"
+    # "по ал. 2, т. 2 – 20 000 до 10 000 000 лв." (КЗ чл. 646а, ал. 3, т. 4): a range of amounts
+    r"(?=(?:\s+до\s+\d+(?:[ \u00a0]\d{3})*(?:,\d+)?)?\s*(?:на\s+сто|%|процент|лв\.|лева|евро))"
+)
 #: An annex of another act named a few words after the citation, the words between being
 #: the annex's own parts and titles ("…, раздел I, буква „б“ – „анюитети“, от приложение № 1
 #: към Кодекса за застраховането"): no other article is cited in between
 _LATER_ANNEX_RE = re.compile(
     r"(?:(?!чл\.|член|;|\.\s)(?:[^;„“()]|„[^“]{0,60}“)){0,90}?\s(?:от|на|към)\s+"
-    r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*)"
+    r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*"
+    # "по т. 10 – 15, раздел ІІ, буква „А“ от приложение № 1, освен …" (КЗ чл. 16, т. 4): the
+    # act's own annex, named after its parts
+    r"|приложение\s+№\s*\d+[а-я]?(?=\s*[,;.]|\s+(?:към|от)\s+(?:този|настоящия)\b|\s+(?![А-Я])))"
+)
+#: "прилагат се разпоредбите на Търговския закон, с изключение на чл. 607, 608, … и 743" (КЗ
+#: чл. 622, ал. 2): the articles excepted are the named act's
+_EXCEPT_OF_ACT_RE = re.compile(
+    r"(?:разпоредбите|правилата)\s+на\s+(?P<name>[А-Я][^,;:()]{2,120}?)\s*,?\s+"
+    r"с\s+изключение\s+на\s+(?=чл\.|член|$)"
 )
 _LATER_BASIS_RE = re.compile(
     r"(?:(?!чл\.|ал\.|т\.|;|\.\s|\bот\s|\bпо\s)[^;]){1,40}?\sот\s+закона(?![\w-])"
@@ -429,6 +445,9 @@ def extract_refs(
     text = _RATE_AFTER_DASH_RE.sub(lambda m: "#" * len(m.group(0)), text)
     # "по чл. 154 и/или 156 и/или 157а от закона" (ППЗДДС чл. 113, ал. 19): a list
     text = _AND_OR_RE.sub(lambda m: m.group(0).replace("и/или", "и    "), text)
+    # "по чл. 69, ал. 2, т. 1, съответно ал. 3, т. 1 и 6" (КЗ чл. 31, ал. 3, т. 4): the
+    # алинея after "съответно" is of the article cited before; masked, offsets kept
+    text = _RESPECTIVELY_RE.sub(lambda m: " " * len(m.group(0)), text)
     out: list[RefMatch] = []
     prev_same: Path | None = None
     prev_same_at = 0
@@ -524,6 +543,12 @@ def extract_refs(
             target_act, act_text = UNRESOLVED, mto.group(0).strip(" ,")
             end = mto.end()
             tail = (target_act, act_text, end, False)
+        elif (msr := _SAME_SECTION_RE.match(text, end)) is not None:
+            # "по т. 1, 2 или 3 от същия раздел" (КЗ чл. 458, ал. 1, after "раздел I от
+            # приложение № 1"): points of an annex's section, not units of the act
+            target_act, act_text = UNRESOLVED, msr.group(0).strip(" ,")
+            end = msr.end()
+            tail = (target_act, act_text, end, False)
         elif (man := _ANAPHOR_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, man.group(0).strip(" ,")
             end = man.end()
@@ -548,6 +573,15 @@ def extract_refs(
         if md is not None and tail is None:
             target_act, act_text = UNRESOLVED, text[k.start() : end] + " (двойна буква)"
             tail = (target_act, act_text, end, False)
+        if tail is None and cm.targets[0].start and cm.targets[0].start[0].t == "art":
+            before = text[_sentence_start(text, k.start()) : k.start()]
+            excepts = list(_EXCEPT_OF_ACT_RE.finditer(before))
+            mex = excepts[-1] if excepts else None
+            if mex is not None and not re.search(r"\b(?:този|настоящия)\b|;", before[mex.end() :]):
+                other = registry.resolve(mex.group("name"))
+                if other is not None and other != act:
+                    target_act, act_text = other, mex.group("name")
+                    tail = (target_act, act_text, end, False)
         if (
             tail is None
             and exists is not None

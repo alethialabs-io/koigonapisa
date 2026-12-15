@@ -266,7 +266,9 @@ RE_DELETE_SENTENCE = _rx(
 )
 #: "В чл. 167, ал. 3 изречения второ и трето се заличават." (ДВ бр. 49/2018, § 4)
 RE_DELETE_SENTENCES = _rx(
-    r"изречения\s+(?P<a>първо|второ|трето|четвърто|пето|шесто)\s+и\s+"
+    # "изречения второ, трето и четвърто се заличават" (ДВ бр. 85/2023, § 87, КЗ)
+    r"изречения\s+(?P<a>(?:(?:първо|второ|трето|четвърто|пето|шесто),\s+)*"
+    r"(?:първо|второ|трето|четвърто|пето|шесто))\s+и\s+"
     r"(?P<b>второ|трето|четвърто|пето|шесто|последно)\s+се\s+заличават\b"
 )
 #: "Наименованието на глава трета се изменя така:", "Заглавието на чл. 5 се изменя така:".
@@ -1160,7 +1162,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             continue
         consumed.append(m.span())
         # the later sentence first, so the earlier one keeps its number
-        for w in (m.group("b"), m.group("a")):
+        words = [*regex.split(r",\s+", m.group("a")), m.group("b")]
+        for w in reversed(words):
             found.append((m.start(), m.end(), "delete-words", {"sentence": w.lower()}))
     implied = False
     for m in RE_RENUMBER.finditer(rest):

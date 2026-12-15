@@ -276,3 +276,11 @@ def test_a_decree_named_as_the_amended_act() -> None:
         "г.; изм., бр. 36 от 1979 г.) в чл. 1 ал. 5 се изменя така:"
     )
     assert m is not None and m["act"].startswith("Указ № 904")
+
+
+def test_a_list_of_sentences_deleted() -> None:
+    # ДВ бр. 85/2023, § 87 (КЗ): the later sentences first, so the earlier keep their numbers
+    ops, _ = classify_text("В ал. 1 изречения второ, трето и четвърто се заличават;", _Ctx())
+    assert [(o.kind, o.sentence) for o in ops] == [
+        ("delete-words", "четвърто"), ("delete-words", "трето"), ("delete-words", "второ")
+    ]  # fmt: skip

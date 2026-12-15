@@ -32543,11 +32543,14 @@
         "raw": "В чл. 30, ал. 1 се създава нова т. 11:"
       },
       "ok": false,
-      "reason": "chl-30/al-1/t-11 already exists",
+      "reason": "numbering clash never resolved: chl-30/al-1/t-11 is also kz-2015-102's chl-30/al-1/t-11 (from 2016-01-01)",
       "touched": [
         "chl-30/al-1/t-11"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-30/al-1/t-11 created, but chl-30/al-1/t-10 does not exist",
+        "numbering clash: chl-30/al-1/t-11 is also kz-2015-102's chl-30/al-1/t-11 (from 2016-01-01); kept aside until a later law numbers it"
+      ]
     },
     {
       "scope": "body",

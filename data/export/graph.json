@@ -249501,7 +249501,8 @@
     {
       "source": "kz/chl-304/al-5",
       "target": "zkfn/chl-30/al-1/t-11",
-      "status": "ok",
+      "status": "defect",
+      "finding": "kz-chl-304-al-5--r4",
       "live": {
         "from": "2025-08-01"
       }

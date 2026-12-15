@@ -23,16 +23,16 @@
       "references": 4147,
       "findings": {
         "proven": 0,
-        "probable": 5,
+        "probable": 6,
         "signal": 6
       }
     },
     "kernel": {
       "asOf": "2026-12-15",
       "checked": 3857,
-      "ok": 3456,
+      "ok": 3455,
       "inactive": 390,
-      "defect": 11,
+      "defect": 12,
       "outOfScope": 790,
       "unchecked": 0,
       "modules": [
@@ -353779,6 +353779,41 @@
           "consolidation": "partial",
           "lineage": 5055
         }
+      ],
+      "parallel": [
+        {
+          "span": {
+            "from": "2025-08-01"
+          },
+          "published": "2025-08-01",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2025,
+              "number": 63,
+              "date": "2025-08-01",
+              "idObj": 12058
+            },
+            "by": {
+              "act": "zid-kz-2025-63",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 90,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 90 от ЗИД на КЗ (ДВ, бр. 63 от 2025 г.)",
+              "slug": "par-90"
+            }
+          },
+          "text": "„Идентификационен код на правния субект“ е международен 20-знаков буквено-цифрен код, който позволява уникална идентификация на юридическите лица, участващи на световните финансови пазари.",
+          "textSha256": "a5e83faacfefe20d38568d472a89f3bcfdf4346b1f5ba3d1a626bbe5a5c3f769",
+          "consolidation": "derived",
+          "lineage": 5271
+        }
       ]
     },
     {
@@ -376324,6 +376359,41 @@
           "textSha256": "5b73db6a182a5acb083adc291fa384be46aee641a3b49313ecb764aab3fed876",
           "consolidation": "partial",
           "lineage": 5056
+        }
+      ],
+      "parallel": [
+        {
+          "span": {
+            "from": "2025-08-01"
+          },
+          "published": "2025-08-01",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2025,
+              "number": 63,
+              "date": "2025-08-01",
+              "idObj": 12058
+            },
+            "by": {
+              "act": "zid-kz-2025-63",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 90,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 90 от ЗИД на КЗ (ДВ, бр. 63 от 2025 г.)",
+              "slug": "par-90"
+            }
+          },
+          "text": "Директива (ЕС) 2021/2118 на Европейския парламент и на Съвета от 24 ноември 2021 г. за изменение на Директива 2009/103/ЕО относно застраховката „Гражданска отговорност“ при използването на моторни превозни средства и за контрол върху задължението за сключване на такава застраховка (OB, L 430/ 1 от 2 декември 2021 г.).",
+          "textSha256": "df6cfc02ae7c2cff2838fdb24cdb7e981eccb3a99d73a135ab03dac01ab053c4",
+          "consolidation": "derived",
+          "lineage": 5273
         }
       ]
     },
@@ -577898,7 +577968,7 @@
       "kernel": {
         "theorem": "Corpus.KzRefs2.v19000015360_7_0",
         "index": 15,
-        "verdict": "ok"
+        "verdict": "defect:ambiguous"
       }
     },
     {
@@ -623770,7 +623840,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623857,7 +623927,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623961,7 +624031,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624044,7 +624114,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624128,7 +624198,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624212,7 +624282,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624296,7 +624366,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624425,7 +624495,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624530,7 +624600,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624543,6 +624613,130 @@
       },
       "basis": "proved",
       "lexifinaKind": "refToInactive"
+    },
+    {
+      "id": "kz-chl-304-al-5--r4",
+      "act": "kz",
+      "reference": "kz-chl-304-al-5--r4",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 304,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 304, ал. 5 от КЗ",
+        "slug": "chl-304/al-5"
+      },
+      "tgt": {
+        "act": "zkfn",
+        "path": [
+          {
+            "t": "art",
+            "n": 30,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 30, ал. 1, т. 11 от ЗКФН",
+        "slug": "chl-30/al-1/t-11"
+      },
+      "kind": "ambiguous",
+      "tier": "probable",
+      "asOf": "2026-12-15",
+      "brokenSince": {
+        "date": "2025-08-01",
+        "cause": {
+          "type": "amended",
+          "dv": {
+            "year": 2025,
+            "number": 63,
+            "date": "2025-08-01",
+            "idObj": 12058
+          },
+          "by": {
+            "act": "zid-kz-2025-63",
+            "path": [
+              {
+                "t": "sec",
+                "n": 98,
+                "s": 0,
+                "sup": 0,
+                "zone": "pzr"
+              }
+            ],
+            "label": "§ 98 от ЗИД на КЗ (ДВ, бр. 63 от 2025 г.)",
+            "slug": "pzr/par-98"
+          }
+        }
+      },
+      "anchors": [
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236329",
+          "sha256": "c8b27f4fc01e9fb4aac6d51658b1a3bcb2e19899304e86d8d44aa43d6b6a23bb",
+          "quote": "по чл. 30, ал. 1, т. 11 от Закона за Комисията за финансов надзор",
+          "fact": "чл. 304, ал. 5 от КЗ препраща към чл. 30, ал. 1, т. 11 от ЗКФН"
+        },
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99637",
+          "sha256": "d17180b3550c22004ef8b77c334a9d8c0268214865107a4c201f2421130de2de",
+          "quote": "Досегашните т. 10, 11, 12, 13, 14 и 15 стават съответно т. 11, 12, 13, 14, 15 и 16.",
+          "fact": "чл. 30, ал. 1, т. 11 от ЗКФН: създадена с ДВ, бр. 102 от 2015 г., в сила от 2016-01-01: „схеми със специална цел за алтернативно прехвърляне на застрахователен риск;“"
+        },
+        {
+          "source": "dv",
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236329",
+          "sha256": "c8b27f4fc01e9fb4aac6d51658b1a3bcb2e19899304e86d8d44aa43d6b6a23bb",
+          "quote": "В чл. 30, ал. 1 се създава нова т. 11:",
+          "fact": "чл. 30, ал. 1, т. 11 от ЗКФН: създадена с ДВ, бр. 63 от 2025 г., в сила от 2025-08-01: „организациите за провеждане на професионално обучение на служители на застрахователни брокери;“"
+        }
+      ],
+      "proof": {
+        "module": "Corpus.Kz",
+        "theorem": "Corpus.Kz.f_kz_chl_304_al_5__r4",
+        "statement": "check corpus r_kz_chl_304_al_5__r4 (ymd 2026 12 15) = .defect .ambiguous\nfirstBreak corpus r_kz_chl_304_al_5__r4 = some (ymd 2025 8 1)",
+        "source": "/-- чл. 304, ал. 5 от КЗ → чл. 30, ал. 1, т. 11 от ЗКФН -/\ndef r_kz_chl_304_al_5__r4 : Reference :=\n  ⟨⟨7, [.art 304 0 0, .para 5 0 0]⟩, ⟨19, [.art 30 0 0, .para 1 0 0, .item 11 0 0]⟩, .explicit, ⟨(ymd 2025 8 1), none⟩, none⟩\ntheorem f_kz_chl_304_al_5__r4 : check corpus r_kz_chl_304_al_5__r4 (ymd 2026 12 15) = .defect .ambiguous :=\n  (check_member parts_ok parts_asc (p := (19000015360, g19000015360)) (mem_join in_bk_Zkfn_1s2 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kz_chl_304_al_5__r4_blame : firstBreak corpus r_kz_chl_304_al_5__r4 = some (ymd 2025 8 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (19000015360, g19000015360)) (mem_join in_bk_Zkfn_1s2 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "checked": "2026-12-15T09:18:07+00:00",
+        "leanVersion": "4.36.0"
+      },
+      "explanation": {
+        "bg": "чл. 304, ал. 5 от КЗ препраща към чл. 30, ал. 1, т. 11 от ЗКФН, но в сила са две разпоредби с този номер: създадената с ДВ, бр. 102 от 2015 г. („схеми със специална цел за алтернативно прехвърляне на застрахователен риск;…“) и създадената с ДВ, бр. 63 от 2025 г. („организациите за провеждане на професионално обучение на служители на застрахователни брок…“). Два закона са дали номера на свои разпоредби (колизия в номерацията в ДВ); препратката не казва коя от двете има предвид. Част от фактите са непълни: стъпка от консолидацията не е приложена. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 304(5) of КЗ cites Art. 30(1), item 11 of ЗКФН, but two provisions in force hold that number: the one created by State Gazette No. 102/2015 (“схеми със специална цел за алтернативно прехвърляне на застрахователен риск;…”) and the one created by State Gazette No. 63/2025 (“организациите за провеждане на професионално обучение на служители на застрахователни брок…”). Two laws gave the number to provisions of their own (a numbering clash in ДВ); the reference does not say which one it means. Some facts are partial: a consolidation step could not be applied. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+      },
+      "timing": {
+        "case": "born-broken",
+        "enacted": "2025-08-01"
+      },
+      "basis": "proved",
+      "lexifinaKind": "wrongReference"
     },
     {
       "id": "kz-chl-323i-al-1-t-3--r5",
@@ -624646,7 +624840,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624763,7 +624957,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

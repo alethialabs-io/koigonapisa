@@ -224411,6 +224411,75 @@
           "consolidation": "partial",
           "lineage": 4584
         }
+      ],
+      "parallel": [
+        {
+          "span": {
+            "from": "2026-03-17",
+            "to": "2027-01-01"
+          },
+          "published": "2026-03-17",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2026,
+              "number": 27,
+              "date": "2026-03-17",
+              "idObj": 12441
+            },
+            "by": {
+              "act": "zid-kso-2026-27",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 149,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 149 от ЗИД на КСО (ДВ, бр. 27 от 2026 г.)",
+              "slug": "par-149"
+            }
+          },
+          "text": "Пенсионноосигурителното дружество информира осигурените лица и предприятията осигурители за направените изменения и допълнения в инвестиционната политика на фонда в 7-дневен срок от промяната:",
+          "textSha256": "88b9ad2e351d812c6b1acfe890e4250acf32385024cea4790eb1fa57812e6756",
+          "consolidation": "derived",
+          "lineage": 5168
+        },
+        {
+          "span": {
+            "from": "2027-01-01"
+          },
+          "published": "2026-03-17",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2026,
+              "number": 27,
+              "date": "2026-03-17",
+              "idObj": 12441
+            },
+            "by": {
+              "act": "zid-kso-2026-27",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 149,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 149 от ЗИД на КСО (ДВ, бр. 27 от 2026 г.)",
+              "slug": "par-149"
+            }
+          },
+          "text": "Пенсионноосигурителното дружество информира осигурените лица и предприятията осигурители за направените изменения и допълнения в инвестиционната политика на фонда в 7-дневен срок от промяната:",
+          "textSha256": "88b9ad2e351d812c6b1acfe890e4250acf32385024cea4790eb1fa57812e6756",
+          "consolidation": "derived",
+          "lineage": 5168
+        }
       ]
     },
     {
@@ -224507,6 +224576,75 @@
           "consolidation": "derived",
           "lineage": 4585
         }
+      ],
+      "parallel": [
+        {
+          "span": {
+            "from": "2026-03-17",
+            "to": "2027-01-01"
+          },
+          "published": "2026-03-17",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2026,
+              "number": 27,
+              "date": "2026-03-17",
+              "idObj": 12441
+            },
+            "by": {
+              "act": "zid-kso-2026-27",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 149,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 149 от ЗИД на КСО (ДВ, бр. 27 от 2026 г.)",
+              "slug": "par-149"
+            }
+          },
+          "text": "чрез съобщение, публикувано на страницата си в интернет;",
+          "textSha256": "c49d1f309c660c4f76897868040f1ec5083afce52c41e56be6da03ebeb459212",
+          "consolidation": "derived",
+          "lineage": 5169
+        },
+        {
+          "span": {
+            "from": "2027-01-01"
+          },
+          "published": "2026-03-17",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2026,
+              "number": 27,
+              "date": "2026-03-17",
+              "idObj": 12441
+            },
+            "by": {
+              "act": "zid-kso-2026-27",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 149,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 149 от ЗИД на КСО (ДВ, бр. 27 от 2026 г.)",
+              "slug": "par-149"
+            }
+          },
+          "text": "чрез съобщение, публикувано на страницата си в интернет;",
+          "textSha256": "c49d1f309c660c4f76897868040f1ec5083afce52c41e56be6da03ebeb459212",
+          "consolidation": "derived",
+          "lineage": 5169
+        }
       ]
     },
     {
@@ -224602,6 +224740,75 @@
           "textSha256": "e2070a80802b9a76803ca50479a65807f99ea5218558c965bd2a356f942a0694",
           "consolidation": "derived",
           "lineage": 4586
+        }
+      ],
+      "parallel": [
+        {
+          "span": {
+            "from": "2026-03-17",
+            "to": "2027-01-01"
+          },
+          "published": "2026-03-17",
+          "status": "pending",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2026,
+              "number": 27,
+              "date": "2026-03-17",
+              "idObj": 12441
+            },
+            "by": {
+              "act": "zid-kso-2026-27",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 149,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 149 от ЗИД на КСО (ДВ, бр. 27 от 2026 г.)",
+              "slug": "par-149"
+            }
+          },
+          "text": "чрез съобщение по електронна поща до всяко лице и предприятие осигурител, което е заявило желанието си да бъде уведомявано за промените в този документ.",
+          "textSha256": "b2ddf6419eb2f588054434ada5d0584fe1632ff10c2d5023374ae6d7f66cb610",
+          "consolidation": "derived",
+          "lineage": 5170
+        },
+        {
+          "span": {
+            "from": "2027-01-01"
+          },
+          "published": "2026-03-17",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2026,
+              "number": 27,
+              "date": "2026-03-17",
+              "idObj": 12441
+            },
+            "by": {
+              "act": "zid-kso-2026-27",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 149,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 149 от ЗИД на КСО (ДВ, бр. 27 от 2026 г.)",
+              "slug": "par-149"
+            }
+          },
+          "text": "чрез съобщение по електронна поща до всяко лице и предприятие осигурител, което е заявило желанието си да бъде уведомявано за промените в този документ.",
+          "textSha256": "b2ddf6419eb2f588054434ada5d0584fe1632ff10c2d5023374ae6d7f66cb610",
+          "consolidation": "derived",
+          "lineage": 5170
         }
       ]
     },
@@ -607915,7 +608122,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608008,7 +608215,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608112,7 +608319,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608216,7 +608423,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608326,7 +608533,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608421,7 +608628,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608517,7 +608724,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608648,7 +608855,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608739,7 +608946,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608829,7 +609036,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608919,7 +609126,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:45:02+00:00",
+        "checked": "2026-12-15T09:18:07+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

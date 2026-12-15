@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T07:39:21Z",
+  "generatedAt": "2026-12-15T08:38:35Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -346,16 +346,16 @@
         "references": 4147,
         "findings": {
           "proven": 0,
-          "probable": 5,
+          "probable": 6,
           "signal": 6
         }
       },
       "kernel": {
         "asOf": "2026-12-15",
         "checked": 3857,
-        "ok": 3456,
+        "ok": 3455,
         "inactive": 390,
-        "defect": 11,
+        "defect": 12,
         "outOfScope": 790,
         "unchecked": 0,
         "modules": [
@@ -1677,7 +1677,7 @@
     "acts": 31,
     "references": 40582,
     "proven": 0,
-    "probable": 102,
+    "probable": 103,
     "signal": 105,
     "extracted": 60111,
     "inScope": 51580,

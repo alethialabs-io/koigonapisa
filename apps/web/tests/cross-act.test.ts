@@ -110,4 +110,16 @@ describe("cross-act findings", () => {
     const t48 = zkfn.units.find((x) => x.slug === "chl-13/al-1/t-48")!;
     expect(t48.versions.at(-1)!.text ?? "").toContain("Регламент (ЕС) 2020/852");
   });
+
+  it("КСО's citations of the markets act resolve to ЗПФИ's own provisions", () => {
+    const kso = getAct("kso")!;
+    const zpfi = getAct("zpfi")!;
+    expect(zpfi, "ЗПФИ is in the corpus").toBeDefined();
+    // чл. 123г¹ "… чл. 65, ал. 1, т. 7, чл. 69, ал. 2 … от Закона за пазарите на финансови инструменти"
+    const r = kso.references.find((x) => x.tgt.act === "zpfi" && x.tgt.slug === "chl-65/al-1/t-7");
+    expect(r, "КСО → ЗПФИ чл. 65, ал. 1, т. 7").toBeDefined();
+    expect(zpfi.units.some((u) => u.slug === "chl-65/al-1/t-7")).toBe(true);
+    // its дялове nest in their части, as the promulgated text has them (ДВ бр. 64/2020 on)
+    expect(zpfi.units.some((u) => u.slug === "chast-2/dyal-6")).toBe(true);
+  });
 });

@@ -60,4 +60,14 @@ describe("cross-act findings", () => {
     expect(r, "КСО → ЗОВСРБ чл. 230").toBeDefined();
     expect(zovsrb.units.some((u) => u.slug === "chl-230")).toBe(true);
   });
+
+  it("ЗДвП's citations of the insurance fines resolve to КЗ's own provisions", () => {
+    const zdvp = getAct("zdvp")!;
+    const kz = getAct("kz")!;
+    expect(kz, "КЗ is in the corpus").toBeDefined();
+    // "по чл. 638, ал. 4 или 6 от Кодекса за застраховането" (чл. 167а, ал. 4 and others)
+    const r = zdvp.references.find((x) => x.tgt.act === "kz" && x.tgt.slug === "chl-638/al-4");
+    expect(r, "ЗДвП → КЗ чл. 638, ал. 4").toBeDefined();
+    expect(kz.units.some((u) => u.slug === "chl-638/al-4")).toBe(true);
+  });
 });

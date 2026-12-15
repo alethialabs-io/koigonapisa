@@ -4621,3 +4621,29 @@ acts:
         бр. 94/2019 (ЗИД на ЗМИП, ЗИД на ЗОДОВ), 25/2022 (ЗПО, ЗИД на ЗПФИ) and 84/2023 (ЗИД
         на ЗМИП, ЗПК); none outside the note. After бр. 104/2026 (#121): no law in бр.
         105–111/2026 (11.12.2026, the latest) amends ЗПФИ.
+  zikrsmp:
+    # Rebuilt from ДВ alone (#122, rule 1): the law (ДВ бр. 57/2006) and every amendment are in
+    # the ДВ HTML archive. Materials: every law of the Народно събрание and every КС act of the
+    # issues of the history note of бр. 93/2017 (see complete).
+    base: {idMat: 2202, idObj: 306, parliament: null}
+    amendments:
+      # бр. 26/2011
+      - {idMat: 46850, idObj: 2601, parliament: 9868, short: ЗИД на ЗИКРСМП,
+         act: "Закон за изменение и допълнение на Закона за информиране и консултиране с работниците и служителите в многонационални предприятия, групи предприятия и европейски дружества"}
+      # бр. 82/2011: § 7 of the ЗР of the ЗИД на КТ
+      - {idMat: 57510, idObj: 2788, parliament: 13661, short: ЗИД на КТ,
+         act: "Закон за изменение и допълнение на Кодекса на труда"}
+      # бр. 93/2017: § 20 of the ЗР of the ЗИД на КТК
+      - {idMat: 119834, idObj: 7519, parliament: 77753, short: ЗИД на КТК,
+         act: "Закон за изменение и допълнение на Кодекса на търговското корабоплаване"}
+    complete:
+      through: "2026-12-11"
+      evidence: >-
+        History note of ЗИКРСМП in ДВ бр. 93/2017 (idMat=119834, § 20 of the ЗИД на КТК): бр. 26
+        and 82/2011, plus бр. 93/2017 itself. Every law of the Народно събрание and every КС act
+        of those issues (every page of their contents) was searched for the act's name followed
+        by "(обн." / "(ДВ": one material in each. After бр. 93/2017 (#121): every law and КС act
+        of all 991 issues from бр. 94/2017 to бр. 111/2026 (11.12.2026, the latest) was read the
+        same way; none amends the act (the ЗИД на ТЗ of бр. 82/2024 only cites it). The
+        responsible ministry's consolidated text (mlsp.government.bg, made 30.09.2021) lists the
+        same amendments: бр. 26 and 82/2011, бр. 93/2017.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:38:35Z",
+  "generatedAt": "2026-12-15T10:14:37Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -289,7 +289,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.9,
-        "references": 896,
+        "references": 897,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -302,7 +302,7 @@
         "ok": 792,
         "inactive": 0,
         "defect": 7,
-        "outOfScope": 97,
+        "outOfScope": 98,
         "unchecked": 0,
         "modules": [
           "Corpus.KtRefs0"
@@ -311,10 +311,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 896,
+        "extracted": 897,
         "inScope": 799,
         "outside": 34,
-        "wholeAct": 63,
+        "wholeAct": 64,
         "steps": 0,
         "failedSteps": 0,
         "failedAnnexSteps": 0,
@@ -678,11 +678,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 1317,
-        "ok": 1315,
+        "checked": 1348,
+        "ok": 1346,
         "inactive": 0,
         "defect": 2,
-        "outOfScope": 174,
+        "outOfScope": 143,
         "unchecked": 0,
         "modules": [
           "Corpus.TzRefs0",
@@ -693,8 +693,8 @@
       },
       "coverage": {
         "extracted": 1491,
-        "inScope": 1317,
-        "outside": 104,
+        "inScope": 1348,
+        "outside": 73,
         "wholeAct": 70,
         "steps": 0,
         "failedSteps": 0,
@@ -969,6 +969,60 @@
         "failedSteps": 38,
         "failedAnnexSteps": 10,
         "signalRanges": 1,
+        "deliberate": 0
+      }
+    },
+    {
+      "slug": "zikrsmp",
+      "kind": "zakon",
+      "title": "Закон за информиране и консултиране с работниците и служителите в многонационални предприятия, групи предприятия и европейски дружества",
+      "short": "ЗИКРСМП",
+      "promulgated": {
+        "year": 2006,
+        "number": 57,
+        "date": "2006-07-14",
+        "idObj": 306
+      },
+      "lastAmended": {
+        "year": 2017,
+        "number": 93,
+        "date": "2017-11-21",
+        "idObj": 7519
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 100.0,
+        "references": 282,
+        "findings": {
+          "proven": 0,
+          "probable": 0,
+          "signal": 0
+        }
+      },
+      "kernel": {
+        "asOf": "2026-12-15",
+        "checked": 315,
+        "ok": 268,
+        "inactive": 47,
+        "defect": 0,
+        "outOfScope": 18,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZikrsmpRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 333,
+        "inScope": 315,
+        "outside": 6,
+        "wholeAct": 12,
+        "steps": 43,
+        "failedSteps": 1,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
         "deliberate": 0
       }
     },
@@ -1674,18 +1728,18 @@
     }
   ],
   "totals": {
-    "acts": 31,
-    "references": 40582,
+    "acts": 32,
+    "references": 40865,
     "proven": 0,
     "probable": 103,
     "signal": 105,
-    "extracted": 60111,
-    "inScope": 51580,
-    "checked": 51580,
-    "outside": 5372,
-    "wholeAct": 3159,
-    "steps": 18183,
-    "failedSteps": 781,
+    "extracted": 60445,
+    "inScope": 51926,
+    "checked": 51926,
+    "outside": 5347,
+    "wholeAct": 3172,
+    "steps": 18226,
+    "failedSteps": 782,
     "signalRanges": 53,
     "deliberate": 24
   }

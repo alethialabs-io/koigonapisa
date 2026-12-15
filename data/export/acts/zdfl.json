@@ -118335,7 +118335,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000119808_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -118401,7 +118401,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000119808_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -118467,7 +118467,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000119808_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -118533,7 +118533,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000119808_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -118675,7 +118675,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000115200_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -118747,7 +118747,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000115200_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -118819,7 +118819,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000146432_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000146432_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -118891,7 +118891,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000146432_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000146432_16_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -119033,7 +119033,7 @@
         "to": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000114688_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000114688_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -119105,7 +119105,7 @@
         "to": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000146432_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000146432_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -119177,7 +119177,7 @@
         "to": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000146432_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000146432_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -119318,7 +119318,7 @@
         "from": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000114688_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000114688_16_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -119389,7 +119389,7 @@
         "from": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000146432_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000146432_16_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -119460,7 +119460,7 @@
         "from": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000146432_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000146432_16_0",
         "index": 3,
         "verdict": "defect:repealed"
       }
@@ -119525,7 +119525,7 @@
         "from": "2020-08-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000092672_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000092672_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -119711,7 +119711,7 @@
         "to": "2008-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -119777,7 +119777,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -119843,7 +119843,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000119808_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -119909,7 +119909,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000140800_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000140800_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -119975,7 +119975,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -120041,7 +120041,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000114688_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000114688_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120107,7 +120107,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000152576_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000152576_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120273,7 +120273,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000092672_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000092672_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -120389,7 +120389,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000107016_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000107016_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120537,7 +120537,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000122880_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000122880_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120591,7 +120591,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000107520_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000107520_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -120651,7 +120651,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000122880_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000122880_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -120705,7 +120705,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000107520_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000107520_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -120817,7 +120817,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000155136_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000155136_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -120871,7 +120871,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000107520_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000107520_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -120983,7 +120983,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000115736_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000115736_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -121037,7 +121037,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000152584_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000152584_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -121091,7 +121091,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000107520_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000107520_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -121202,7 +121202,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000115736_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000115736_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -121255,7 +121255,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000152584_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000152584_16_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -121308,7 +121308,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000095232_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000095232_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -121899,7 +121899,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000120320_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000120320_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -121953,7 +121953,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000121344_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000121344_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122007,7 +122007,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000122368_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000122368_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122067,7 +122067,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 8,
         "verdict": "inactive"
       }
@@ -122121,7 +122121,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000129024_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000129024_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -122175,7 +122175,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000071200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000071200_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122241,7 +122241,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000071216_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000071216_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122307,7 +122307,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000071216_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000071216_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -122367,7 +122367,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000080392_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000080392_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122421,7 +122421,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000096376_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000096376_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -123375,7 +123375,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000120320_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000120320_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -123429,7 +123429,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000121344_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000121344_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -123483,7 +123483,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000122368_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000122368_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -123543,7 +123543,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 9,
         "verdict": "inactive"
       }
@@ -123597,7 +123597,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000129024_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000129024_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123651,7 +123651,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000115200_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123711,7 +123711,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000141824_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123765,7 +123765,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000181248_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -124719,7 +124719,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000120320_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000120320_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -124773,7 +124773,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000121344_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000121344_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -124827,7 +124827,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000122368_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000122368_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -124887,7 +124887,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 10,
         "verdict": "inactive"
       }
@@ -124941,7 +124941,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000129024_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000129024_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -125105,7 +125105,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000115200_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -125165,7 +125165,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000141824_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -125219,7 +125219,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000181248_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -126173,7 +126173,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000116224_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000116224_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -126227,7 +126227,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000117248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000117248_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -126281,7 +126281,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000118784_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000118784_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -126341,7 +126341,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 11,
         "verdict": "inactive"
       }
@@ -126395,7 +126395,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000129024_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000129024_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126559,7 +126559,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000115200_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126619,7 +126619,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000141824_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126673,7 +126673,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000181248_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -127627,7 +127627,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000116224_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000116224_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127681,7 +127681,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000117248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000117248_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127735,7 +127735,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000118784_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000118784_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -127795,7 +127795,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 7,
         "verdict": "inactive"
       }
@@ -127849,7 +127849,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000129024_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000129024_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -128013,7 +128013,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000115200_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -128073,7 +128073,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000141824_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -128127,7 +128127,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000181248_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -129072,7 +129072,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000116224_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000116224_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129125,7 +129125,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000117248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000117248_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129178,7 +129178,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000118784_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000118784_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129237,7 +129237,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -129296,7 +129296,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129355,7 +129355,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -129414,7 +129414,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -129473,7 +129473,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -129532,7 +129532,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -129591,7 +129591,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000119808_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000119808_16_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -129644,7 +129644,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000120832_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000120832_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -129805,7 +129805,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000115200_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129864,7 +129864,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000141824_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129917,7 +129917,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v28000181248_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -130677,7 +130677,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000125440_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000125440_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -130737,7 +130737,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -130797,7 +130797,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000125440_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000125440_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -130857,7 +130857,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -130969,7 +130969,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000159744_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000159744_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -131029,7 +131029,7 @@
         "to": "2010-02-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 6,
         "verdict": "inactive"
       }
@@ -131141,7 +131141,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000115776_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000115776_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -131195,7 +131195,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000152584_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000152584_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -131255,7 +131255,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000104448_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -131366,7 +131366,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000115776_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000115776_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -131419,7 +131419,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v24000152584_16_0",
+        "theorem": "Corpus.ZdflRefs0.v25000152584_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -131478,7 +131478,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v21000093184_16_0",
+        "theorem": "Corpus.ZdflRefs0.v22000093184_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -167956,7 +167956,7 @@
         "from": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000082944_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000082944_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -170633,7 +170633,7 @@
         "to": "2018-02-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000037376_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000037376_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -170694,7 +170694,7 @@
         "to": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000077824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000077824_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -170755,7 +170755,7 @@
         "to": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000077824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000077824_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -171575,7 +171575,7 @@
         "to": "2009-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v30000015872_16_0",
+        "theorem": "Corpus.ZdflRefs0.v31000015872_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -178306,7 +178306,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000082944_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000082944_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -183108,7 +183108,7 @@
         "to": "2014-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000096784_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000096784_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -196541,7 +196541,7 @@
         "from": "2013-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000027136_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000027136_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -198404,7 +198404,7 @@
         "to": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000082944_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000082944_16_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -199158,7 +199158,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000082944_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000082944_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -205173,7 +205173,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205227,7 +205227,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20050000512_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21050000512_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205280,7 +205280,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000111104_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000111104_16_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205339,7 +205339,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000104448_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000104448_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -209691,7 +209691,7 @@
         "to": "2021-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000111104_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000111104_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -218103,7 +218103,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20050000512_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21050000512_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -218158,7 +218158,7 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20050000512_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21050000512_16_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -223495,7 +223495,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v20000107016_16_0",
+        "theorem": "Corpus.ZdflRefs0.v21000107016_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -223870,13 +223870,13 @@
         "module": "Corpus.Zdfl",
         "theorem": "Corpus.Zdfl.f_zdfl_chl_24_al_2_t_1_b_g__r17",
         "statement": "check corpus r_zdfl_chl_24_al_2_t_1_b_g__r17 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdfl_chl_24_al_2_t_1_b_g__r17 = some (ymd 2020 8 1)",
-        "source": "/-- чл. 24, ал. 2, т. 1, б. „г“ от ЗДДФЛ → чл. 286, ал. 1, т. 2 от ЗОВСРБ -/\ndef r_zdfl_chl_24_al_2_t_1_b_g__r17 : Reference :=\n  ⟨⟨16, [.art 24 0 0, .para 2 0 0, .item 1 0 0, .letter 4]⟩, ⟨24, [.art 286 0 0, .para 1 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2020 8 1), none⟩, none⟩\ntheorem f_zdfl_chl_24_al_2_t_1_b_g__r17 : check corpus r_zdfl_chl_24_al_2_t_1_b_g__r17 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (24000146432, g24000146432)) (mem_join in_bk_Zovsrb_17 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdfl_chl_24_al_2_t_1_b_g__r17_blame : firstBreak corpus r_zdfl_chl_24_al_2_t_1_b_g__r17 = some (ymd 2020 8 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (24000146432, g24000146432)) (mem_join in_bk_Zovsrb_17 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- чл. 24, ал. 2, т. 1, б. „г“ от ЗДДФЛ → чл. 286, ал. 1, т. 2 от ЗОВСРБ -/\ndef r_zdfl_chl_24_al_2_t_1_b_g__r17 : Reference :=\n  ⟨⟨16, [.art 24 0 0, .para 2 0 0, .item 1 0 0, .letter 4]⟩, ⟨25, [.art 286 0 0, .para 1 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2020 8 1), none⟩, none⟩\ntheorem f_zdfl_chl_24_al_2_t_1_b_g__r17 : check corpus r_zdfl_chl_24_al_2_t_1_b_g__r17 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (25000146432, g25000146432)) (mem_join in_bk_Zovsrb_17 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdfl_chl_24_al_2_t_1_b_g__r17_blame : firstBreak corpus r_zdfl_chl_24_al_2_t_1_b_g__r17 = some (ymd 2020 8 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (25000146432, g25000146432)) (mem_join in_bk_Zovsrb_17 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -223981,7 +223981,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -224092,7 +224092,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -224204,7 +224204,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -89,4 +89,14 @@ describe("cross-act findings", () => {
     expect(al7.versions.at(-1)!.text ?? "").toContain("от 500 до 1000 лв.");
     expect(al7.versions.at(-1)!.text ?? "").toContain("от 1000 до 2000 лв.");
   });
+
+  it("КЗ's citations of the supervisor's registers resolve to ЗКФН's own provision", () => {
+    const kz = getAct("kz")!;
+    const zkfn = getAct("zkfn")!;
+    expect(zkfn, "ЗКФН is in the corpus").toBeDefined();
+    // чл. 318, ал. 1 "в регистъра по чл. 30, ал. 1, т. 12 от Закона за Комисията за финансов надзор"
+    const r = kz.references.find((x) => x.tgt.act === "zkfn" && x.tgt.slug === "chl-30/al-1/t-12");
+    expect(r, "КЗ → ЗКФН чл. 30, ал. 1, т. 12").toBeDefined();
+    expect(zkfn.units.some((u) => u.slug === "chl-30/al-1/t-12")).toBe(true);
+  });
 });

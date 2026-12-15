@@ -342,3 +342,14 @@ def test_and_or_is_no_slash_form() -> None:
     assert _SLASH_FORM_RE.search("чл. 154, 156 и/или 157а") is None
     assert _slash_form("общински/те служби", 1) == "общинските служби"
     assert _slash_form("ръководителя/ят на", 1) == "ръководителят на"
+
+
+def test_full_stop_after_added_quoted_name() -> None:
+    # ДВ бр. 15/2012, § 4 (ППЗДДС чл. 73, ал. 4): "се добавят думите „буква „а“.“" adds
+    # „буква „а“" mid-sentence; the full stop closes the instruction
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "В чл. 73, ал. 4 след думите „ чл. 107, т. 3“ се добавят думите „буква „а“.“", _Ctx()
+    )
+    assert [(o.kind, o.new) for o in ops] == [("insert-words", "буква „а“")]

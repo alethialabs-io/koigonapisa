@@ -1121,8 +1121,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         if not free(m):
             continue
         consumed.append(m.span())
+        # "след думите „чл. 107, т. 3“ се добавят думите „буква „а“.“" (ДВ бр. 15/2012, § 4,
+        # ППЗДДС чл. 73, ал. 4): the full stop after a quoted name closes the instruction,
+        # not the added words, which go mid-sentence
+        new_w = regex.sub(r"(?<=“)\.$", "", _unquote(m.group("new")))
         found.append((m.start(), m.end(), "insert-words",
-                      {"anchor": _unquote(m.group("anchor")), "new": _unquote(m.group("new")),
+                      {"anchor": _unquote(m.group("anchor")), "new": new_w,
                        "note": m.group("pos").lower()}))  # fmt: skip
     if not consumed and (mx := RE_INSERT_WORDS_LOOSE.search(rest)):
         consumed.append(mx.span())

@@ -8,7 +8,7 @@ import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { COMMITTEES } from "@/lib/committees";
 import { committeeLists, committeeMarkdown } from "@/lib/committee-list";
-import { getActs, getIndex } from "@/lib/data";
+import { getActsLight, getIndex } from "@/lib/data";
 import { formatDate, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 
@@ -29,7 +29,7 @@ export default async function CommitteesPage({ params }: { params: Params }) {
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
   const { asOf } = getIndex();
-  const lists = committeeLists(getActs());
+  const lists = committeeLists(getActsLight());
   return (
     <Container className="py-14">
       <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>

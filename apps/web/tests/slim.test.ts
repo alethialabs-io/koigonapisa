@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { getActs } from "@/lib/data";
+import { actSlugs, getAct } from "@/lib/data";
 import { versionAt } from "@/lib/legal/timeline";
 import { effectiveDays, slimAct } from "@/lib/slim";
 
 describe("slim act for the front page", () => {
-  for (const act of getActs()) {
-    it(`${act.summary.slug}: same article statuses and timeline days, a fraction of the bytes`, () => {
+  for (const slug of actSlugs()) {
+    it(`${slug}: same article statuses and timeline days, a fraction of the bytes`, () => {
+      const act = getAct(slug)!;
       const slim = slimAct(act);
       const full = new Map(act.units.map((u) => [u.slug, u]));
       const days = [...new Set(act.units.flatMap((u) => u.versions.map((v) => v.span.from)))].sort();

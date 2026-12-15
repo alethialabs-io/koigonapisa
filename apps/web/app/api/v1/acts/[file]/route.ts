@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { getAct, getActs } from "@/lib/data";
+import { actSlugs, getAct } from "@/lib/data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getActs().map((a) => ({ file: `${a.summary.slug}.json` }));
+  return actSlugs().map((slug) => ({ file: `${slug}.json` }));
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {

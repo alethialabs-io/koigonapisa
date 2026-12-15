@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckBox } from "@/components/check-box";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/marks";
-import { getActs, getIndex, getTimelines, knownFrom } from "@/lib/data";
+import { getDataset, getIndex } from "@/lib/data";
 import { localePath } from "@/lib/format";
 import { checkCitation, todayInSofia } from "@/lib/legal/check";
 import type { Lang } from "@/lib/trust";
@@ -34,7 +34,7 @@ export default async function CheckPage({ params, searchParams }: { params: Para
   const t = await getTranslations("check");
   const td = await getTranslations("decree");
   const index = getIndex();
-  const result = checkCitation({ index, acts: getActs(), timelines: getTimelines, knownFrom }, q, den, todayInSofia());
+  const result = checkCitation(getDataset(), q, den, todayInSofia());
   return (
     <Container className="py-14">
       <h1 id="check-h" className="text-[length:var(--text-display-sm)]">{t("title")}</h1>

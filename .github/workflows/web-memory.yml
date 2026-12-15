@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Peak memory of the site's data layer (#137): the old loader (every act kept) against lib/data.ts
+# (light layer, LRU of full acts, search on disk), on the certified export and on a synthetic
+# export of seven copies of it (~240 acts). Numbers go to the job summary. Measures, never deploys.
+name: web-memory
+on:
+  workflow_dispatch:
+  push:
+    paths: ["apps/web/lib/data.ts", "apps/web/lib/catalog.ts", "apps/web/lib/search-disk.ts", "apps/web/lib/lru.ts", "apps/web/bench/memory.ts", "apps/web/bench/scale-export.mjs", ".github/workflows/web-memory.yml"]
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter web...
+      - name: Measure
+        working-directory: apps/web
+        env:
+          NODE_OPTIONS: --max-old-space-size=12288
+        run: |
+          set -o pipefail
+          run() { # label, data dir, mode
+            MURTVI_DATA_DIR="$2" MURTVI_CACHE_DIR="$RUNNER_TEMP/cache" npx -y jiti@2.7.0 bench/memory.ts "$3" | tee -a "$RUNNER_TEMP/memory.jsonl" \
+              | jq -r --arg l "$1" '"| \($l) | \(.acts) | \(.maxRssMB) | \(.rssMB) | \(.heapUsedMB) | \(.seconds) | \(.checksum) |"' >> "$RUNNER_TEMP/rows.md" \
+              || echo "| $1 | – | failed | | | | |" >> "$RUNNER_TEMP/rows.md"
+          }
+          real=../../data/export
+          run "before (every act kept)" $real before
+          run "after, cold cache" $real after
+          run "after, warm cache" $real after
+          node bench/scale-export.mjs $real "$RUNNER_TEMP/x7" 7
+          run "after ×7, cold cache" "$RUNNER_TEMP/x7" after
+          run "after ×7, warm cache" "$RUNNER_TEMP/x7" after
+          run "before ×7 (every act kept)" "$RUNNER_TEMP/x7" before
+          {
+            echo "### Data layer memory"
+            echo
+            echo "| run | acts | peak RSS MB | RSS at end MB | heap used MB | s | checksum |"
+            echo "|---|---|---|---|---|---|---|"
+            cat "$RUNNER_TEMP/rows.md"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { getActs, getIndex, getTimelines, knownFrom } from "@/lib/data";
+import { getDataset, getIndex } from "@/lib/data";
 import { checkCitation, todayInSofia } from "@/lib/legal/check";
 import { checkTrustBoundary } from "@/lib/trust";
 import { LIMITS, limited } from "@/lib/rate-limit";
@@ -19,7 +19,7 @@ export const GET = limited(LIMITS.check, async (req: Request) => {
   const q = (url.searchParams.get("q") ?? "").slice(0, MAX_INPUT);
   const date = url.searchParams.get("date") ?? url.searchParams.get("den") ?? undefined;
   const index = getIndex();
-  const result = checkCitation({ index, acts: getActs(), timelines: getTimelines, knownFrom }, q, date, todayInSofia());
+  const result = checkCitation(getDataset(), q, date, todayInSofia());
   const trustBoundary =
     result.type === "verdict"
       ? Object.fromEntries((["bg", "en"] as const).map((l) => {

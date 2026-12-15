@@ -4,7 +4,7 @@
 import type { Finding } from "@murtvi/schema";
 import { describe, expect, it } from "vitest";
 import { actHeadline, allDeliberate, indexHeadline, onePerRange, signalRanges, timingText } from "@/lib/buckets";
-import { getActs, getIndex } from "@/lib/data";
+import { eachAct, getActsLight, getIndex } from "@/lib/data";
 
 const base: Omit<Finding, "id" | "tier"> = {
   act: "zpp",
@@ -29,8 +29,7 @@ describe("headline counts (docs/PEERS.md C)", () => {
     const index = getIndex();
     const head = indexHeadline(index);
     expect(head.defects).toBe(index.totals.proven + index.totals.probable);
-    const acts = getActs();
-    for (const a of acts) {
+    for (const a of eachAct()) {
       const h = actHeadline(a.summary);
       if (!a.summary.coverage) continue;
       expect(h.signals).toBe(signalRanges(a.findings));
@@ -46,7 +45,7 @@ describe("headline counts (docs/PEERS.md C)", () => {
         if (v) expect(v.startsWith("defect:")).toBe(true);
       }
     }
-    if (index.totals.deliberate !== undefined) expect(allDeliberate(acts)).toHaveLength(index.totals.deliberate);
+    if (index.totals.deliberate !== undefined) expect(allDeliberate(getActsLight())).toHaveLength(index.totals.deliberate);
   });
 });
 
@@ -61,7 +60,7 @@ describe("timing in plain words (docs/PEERS.md B)", () => {
   });
 
   it("gives every finding of a certified export a timing case, a basis and a Lexifina kind", () => {
-    const all = getActs().flatMap((a) => a.findings);
+    const all = getActsLight().flatMap((a) => a.findings);
     if (!all.some((x) => x.timing)) return; // an export from before these fields
     for (const x of all) {
       expect(x.timing).toBeDefined();

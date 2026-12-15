@@ -4,7 +4,7 @@
 /** Cyrillic look-alikes inside Latin words, for display only (#117). */
 
 import { describe, expect, it } from "vitest";
-import { getActs } from "@/lib/data";
+import { eachAct } from "@/lib/data";
 import { latinLookalikes } from "@/lib/legal/homoglyph";
 import { splitRuns } from "@/lib/legal/highlight";
 
@@ -28,7 +28,7 @@ describe("latinLookalikes", () => {
 
   // every text of the corpus (30 acts): past vitest's 5 s default on CI
   it("keeps every text's length, so reference offsets hold", { timeout: 30_000 }, () => {
-    for (const act of getActs())
+    for (const act of eachAct())
       for (const u of act.units)
         for (const v of u.versions) if (v.text) expect(latinLookalikes(v.text).length).toBe(v.text.length);
   });

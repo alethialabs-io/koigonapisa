@@ -28,7 +28,7 @@ export interface DigestEntry {
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Every entry dated on or after `since` (all when omitted), newest first, at most `limit`. */
-export function digestEntries(acts: Act[], lang: Lang, opts: { since?: string; limit?: number; only?: Set<string> } = {}): DigestEntry[] {
+export function digestEntries(acts: Pick<Act, "summary" | "timeline" | "findings">[], lang: Lang, opts: { since?: string; limit?: number; only?: Set<string> } = {}): DigestEntry[] {
   const L = lang === "bg";
   const out: DigestEntry[] = [];
   for (const act of acts) {

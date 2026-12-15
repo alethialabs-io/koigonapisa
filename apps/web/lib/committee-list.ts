@@ -24,7 +24,7 @@ const byBroken = (a: Finding, b: Finding) =>
   (a.brokenSince?.date ?? "9999").localeCompare(b.brokenSince?.date ?? "9999") || a.id.localeCompare(b.id);
 
 /** One list per committee, in the registry's order; signals are counted (each range once), not listed. */
-export function committeeLists(acts: Act[]): CommitteeList[] {
+export function committeeLists(acts: Pick<Act, "summary" | "findings">[]): CommitteeList[] {
   return Object.entries(COMMITTEES.committees).map(([id, c]) => {
     const mine = actsOfCommittee(id);
     const rows = acts

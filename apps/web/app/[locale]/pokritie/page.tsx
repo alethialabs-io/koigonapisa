@@ -7,7 +7,7 @@ import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { DELIBERATE_RULE, allDeliberate, indexHeadline } from "@/lib/buckets";
 import { DCOLS, coveredRow, denominatorRow, FINE_QUEUE } from "@/lib/coverage";
-import { getActs, getConsolidation, getIndex } from "@/lib/data";
+import { getActsLight, getConsolidation, getIndex } from "@/lib/data";
 import { formatDate, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 
@@ -34,7 +34,7 @@ export default async function CoveragePage({ params }: { params: Params }) {
   const dens = index.acts.map(denominatorRow).sort((x, y) => x.short.localeCompare(y.short, "bg"));
   const tot = index.totals;
   const head = indexHeadline(index);
-  const deliberate = allDeliberate(getActs());
+  const deliberate = allDeliberate(getActsLight());
   const n = (v?: number) => (v === undefined ? "—" : v.toLocaleString("bg-BG"));
   return (
     <Container className="py-14">

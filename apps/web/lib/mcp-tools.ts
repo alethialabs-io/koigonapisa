@@ -6,23 +6,26 @@
  * that contains a finding carries its tier and the trust-boundary sentence (BLUEPRINT §4.2).
  */
 
-import type { Act, Finding, Index, Unit } from "@murtvi/schema";
+import type { Act, Finding, Unit } from "@murtvi/schema";
+import { fullAct, type CheckDataset } from "./legal/check";
 import { parseCitation, type ActName } from "./legal/citation";
 import { checkDecree, checkReading, readDecree } from "./legal/decree";
-import type { KernelIndex } from "./legal/kernel-timeline";
 import { parsePathSlug, pathSlug, samePath, type Seg } from "./legal/path";
 import { findingActiveAt, isIsoDate, referenceLiveAt, versionAt } from "./legal/timeline";
 import { SITE_URL } from "./format";
-import { search, searchIndex } from "./search";
+import { search, searchIndex, type SearchIndex } from "./search";
 import { findingUrl, unitUrl } from "./markdown";
 import { TIER_DEFINITION, TIER_LABEL, trustSentence } from "./trust";
 
-export interface Dataset {
-  index: Index;
-  acts: Act[];
-  timelines?: (act: string) => KernelIndex | undefined;
-  /** A seeded act's first known day (#110). */
-  knownFrom?: (act: string) => string | undefined;
+/**
+ * The dataset the tools read: every act's light entry in `acts`, the full act from `act` (see
+ * {@link CheckDataset}). Tests may pass full acts alone; then the rest is derived from them.
+ */
+export interface Dataset extends CheckDataset {
+  /** Span and status of a cited unit, for whether a finding holds on a day. */
+  target?: (act: string, slug: string) => Pick<Unit, "versions"> | undefined;
+  /** The full-text index; without it, one is built in memory from the full acts. */
+  search?: () => SearchIndex;
 }
 
 const DEMO_NOTICE = "DEMO DATA: every act in this dataset is fictional. Do not present any of it as Bulgarian law.";
@@ -32,11 +35,17 @@ function envelope<T extends object>(ds: Dataset, body: T) {
 }
 
 function actOf(ds: Dataset, slug: string): Act | undefined {
-  return ds.acts.find((a) => a.summary.slug === slug);
+  return ds.acts.some((a) => a.summary.slug === slug) ? fullAct(ds, slug) : undefined;
 }
 
-function unitOf(ds: Dataset, act: string, slug: string): Unit | undefined {
-  return actOf(ds, act)?.units.find((u) => u.slug === slug);
+function unitOf(ds: Dataset, act: string, slug: string): Pick<Unit, "versions"> | undefined {
+  return ds.target ? ds.target(act, slug) : actOf(ds, act)?.units.find((u) => u.slug === slug);
+}
+
+function searchOf(ds: Dataset): SearchIndex {
+  if (ds.search) return ds.search();
+  // Full acts passed alone keep their array, so the in-memory index is built once.
+  return searchIndex(ds.act ? ds.acts.map((a) => fullAct(ds, a.summary.slug)!) : (ds.acts as Act[]), ds.index.asOf);
 }
 
 function refOf(ds: Dataset, id: string) {
@@ -139,7 +148,7 @@ export function toolSearch(ds: Dataset, query: string, limit = 10) {
     }
   }
   // Provisions: the stemmed full-text index (all versions), with citation jumps first.
-  const found = search(searchIndex(ds.acts, ds.index.asOf), query, 200);
+  const found = search(searchOf(ds), query, 200);
   if (found.jump) {
     results.unshift({ type: "provision", id: `${found.jump.act}/${found.jump.slug}`, title: found.jump.label, url: unitUrl("bg", found.jump.act, found.jump.slug) });
   }
@@ -164,7 +173,7 @@ export function toolGetAct(ds: Dataset, slug: string, date?: string) {
 }
 
 export function toolGetProvision(ds: Dataset, actSlug: string, path: string, date?: string) {
-  const act = actOf(ds, actSlug) ?? ds.acts.find((a) => a.summary.short.toLowerCase() === actSlug.toLowerCase());
+  const act = actOf(ds, actSlug) ?? actOf(ds, ds.acts.find((a) => a.summary.short.toLowerCase() === actSlug.toLowerCase())?.summary.slug ?? "");
   if (!act) return envelope(ds, { error: `Unknown act '${actSlug}'.` });
   const segs = pathFrom(path);
   if (!segs) return envelope(ds, { error: `Cannot read path '${path}'. Use a slug like 'chl-5/al-1' or a citation like 'чл. 5, ал. 1'.` });

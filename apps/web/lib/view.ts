@@ -2,32 +2,34 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Act, Finding, Reference, Unit, UnitRef } from "@murtvi/schema";
-import { getAct, getActs, getAllFindings, getIndex, hasAct } from "./data";
-import { scrubberStops, type Stop } from "./legal/timeline";
+import { skeletonUnit } from "./catalog";
+import { actSlugs, getAct, getActLight, getActsLight, getAllFindings, getFindingTarget, getIndex, getSkeleton, hasAct, type ActLight } from "./data";
+import { scrubberStops, type Stop, type StopSource } from "./legal/timeline";
 import type { Lang } from "./trust";
 
 const key = (r: { act: string; slug: string }) => `${r.act}/${r.slug}`;
 
-/** Versions of every cited unit in the dataset, keyed `act/slug`, for client-side day logic. */
 /**
  * The target units that decide whether findings hold on a day, keyed `act/slug`. Only what
  * {@link findingActiveAt} reads (span and status of each version) goes to the client: a
  * target's full versions (ДВ data, lineage, text) would multiply the page's payload.
- * Pass findings: a reference without a finding is "ok" whatever its target says.
+ * Pass findings: a reference without a finding is "ok" whatever its target says. The targets of
+ * findings are kept in memory (lib/data.ts); any other unit is read from its act's unit list.
  */
 export function targetsFor(items: { tgt: UnitRef }[]): Record<string, Pick<Unit, "versions">> {
   const out: Record<string, Pick<Unit, "versions">> = {};
-  const bySlug = new Map<string, Map<string, Unit>>();
   for (const { tgt } of items) {
     const k = key(tgt);
     if (k in out) continue;
-    const act = getAct(tgt.act);
-    if (!act) continue;
-    let units = bySlug.get(tgt.act);
-    if (!units) bySlug.set(tgt.act, (units = new Map(act.units.map((x) => [x.slug, x]))));
+    const known = getFindingTarget(k);
+    if (known) {
+      out[k] = known;
+      continue;
+    }
+    const sk = getSkeleton(tgt.act);
     // A whole-act reference (slug "") follows the act's first provision; act-level repeal repeals all.
-    const u = tgt.slug ? units.get(tgt.slug) : act.units.find((x) => x.path.at(-1)?.t === "art");
-    if (u) out[k] = { versions: u.versions.map(({ span, status }) => ({ span, status }) as Unit["versions"][number]) };
+    const u = sk && skeletonUnit(sk, tgt.slug);
+    if (u) out[k] = { versions: u.versions as Unit["versions"] };
   }
   return out;
 }
@@ -35,27 +37,33 @@ export function targetsFor(items: { tgt: UnitRef }[]): Record<string, Pick<Unit,
 /** Page paths of cited units we publish, keyed `act/slug`. */
 export function targetHrefs(items: { tgt: UnitRef }[]): Record<string, string> {
   const out: Record<string, string> = {};
+  const slugs = new Map<string, Set<string>>();
   for (const { tgt } of items) {
     if (!hasAct(tgt.act)) continue;
-    const exists = !tgt.slug || getAct(tgt.act)!.units.some((u) => u.slug === tgt.slug);
+    let units = slugs.get(tgt.act);
+    if (tgt.slug && !units) slugs.set(tgt.act, (units = new Set(getSkeleton(tgt.act)!.units.map((u) => u.slug))));
+    const exists = !tgt.slug || units!.has(tgt.slug);
     if (exists) out[key(tgt)] = tgt.slug ? `/akt/${tgt.act}/${tgt.slug}` : `/akt/${tgt.act}`;
   }
   return out;
 }
 
+/** An act's light entry as the scrubber reads it. */
+const stopSource = (a: ActLight): StopSource => ({ timeline: a.timeline, findings: a.findings, units: [{ versions: a.changes }] });
+
 /** Stops for an act page: its own timeline plus the issues that broke its references. */
-export function stopsForActs(acts: Act[]): Stop[] {
+export function stopsForActs(acts: StopSource[]): Stop[] {
   return scrubberStops(acts, getIndex().asOf);
 }
 
 export function allStops(): Stop[] {
-  return scrubberStops(getActs(), getIndex().asOf);
+  return scrubberStops(getActsLight().map(stopSource), getIndex().asOf);
 }
 
 /** Acts whose units a set of references and findings cite, so their changes become stops too. */
-export function relatedActs(act: Act): Act[] {
+export function relatedActs(act: Act): StopSource[] {
   const slugs = new Set([act.summary.slug, ...act.references.map((r) => r.tgt.act)]);
-  return [...slugs].map((s) => getAct(s)).filter((a): a is Act => Boolean(a));
+  return [...slugs].map((s) => (s === act.summary.slug ? act : getActLight(s) && stopSource(getActLight(s)!))).filter((a): a is StopSource => Boolean(a));
 }
 
 export function unitsUnder(act: Act, slug: string): Unit[] {
@@ -98,7 +106,8 @@ export function scrubberLabels(t: ((k: string) => string) & { raw: (k: string) =
 export function checkExample(): string | undefined {
   const f = getAllFindings().find((x) => hasAct(x.tgt.act) && x.tgt.path.length > 0);
   if (f) return f.tgt.label;
-  const a = getActs()[0];
+  const first = actSlugs()[0];
+  const a = first ? getAct(first) : undefined;
   const art = a?.units.find((u) => u.path.length === 1 && u.path[0]!.t === "art");
   return a && art ? `${art.label} от ${a.summary.short}` : undefined;
 }

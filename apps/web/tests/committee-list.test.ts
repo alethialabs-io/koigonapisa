@@ -4,10 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { COMMITTEES } from "@/lib/committees";
 import { committeeLists, committeeMarkdown } from "@/lib/committee-list";
-import { getActs } from "@/lib/data";
+import { getActsLight } from "@/lib/data";
 
 describe("committee cleanup lists (#70)", () => {
-  const acts = getActs();
+  const acts = getActsLight();
   const lists = committeeLists(acts);
 
   it("covers every committee, and every act exactly once", () => {

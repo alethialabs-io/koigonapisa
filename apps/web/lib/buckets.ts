@@ -83,6 +83,6 @@ export const DELIBERATE_RULE: Record<DeliberateRule, { bg: string; en: string }>
 };
 
 /** Every act's deliberate references, with the act they belong to. */
-export function allDeliberate(acts: Act[]): (Deliberate & { act: string; short: string })[] {
+export function allDeliberate(acts: Pick<Act, "summary" | "deliberate">[]): (Deliberate & { act: string; short: string })[] {
   return acts.flatMap((a) => (a.deliberate ?? []).map((d) => ({ ...d, act: a.summary.slug, short: a.summary.short })));
 }

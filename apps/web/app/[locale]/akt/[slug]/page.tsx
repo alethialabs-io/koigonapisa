@@ -10,14 +10,14 @@ import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
 import { DELIBERATE_RULE, actHeadline } from "@/lib/buckets";
-import { getAct, getActs, getConsolidation, getIndex } from "@/lib/data";
+import { actSlugs, getAct, getConsolidation, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { effectiveDays, slimAct } from "@/lib/slim";
 import { actTitle, relatedActs, scrubberLabels, stopsForActs, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
-  return getActs().map((a) => ({ slug: a.summary.slug }));
+  return actSlugs().map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;

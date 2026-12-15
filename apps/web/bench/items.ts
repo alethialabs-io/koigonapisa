@@ -10,7 +10,7 @@
  */
 
 import type { Act, Unit } from "@murtvi/schema";
-import { checkCitation, type CheckDataset } from "../lib/legal/check";
+import { checkCitation, fullAct, type CheckDataset } from "../lib/legal/check";
 import { pathLabel, type Seg } from "../lib/legal/path";
 
 export type Status = "in_force" | "repealed" | "voided" | "never_existed";
@@ -75,7 +75,8 @@ function candidates(act: Act, asOf: string, cls: Status): { path: Seg[]; date: s
 export function buildItems(ds: CheckDataset, opts: { perClass: number; seed: number }): BenchItem[] {
   const asOf = ds.index.asOf;
   const items: BenchItem[] = [];
-  for (const act of ds.acts) {
+  for (const { summary } of ds.acts) {
+    const act = fullAct(ds, summary.slug)!;
     const short = act.summary.short;
     for (const cls of ["in_force", "repealed", "voided", "never_existed"] as Status[]) {
       const r = rng(opts.seed ^ [...`${act.summary.slug}:${cls}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));

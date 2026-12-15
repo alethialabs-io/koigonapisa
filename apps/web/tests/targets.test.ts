@@ -4,13 +4,14 @@
 /** targetsFor sends only span and status; every finding must read the same on every day. */
 
 import { describe, expect, it } from "vitest";
-import { getAct, getActs, getIndex } from "@/lib/data";
+import { actSlugs, getAct, getIndex } from "@/lib/data";
 import { findingActiveAt } from "@/lib/legal/timeline";
 import { targetsFor } from "@/lib/view";
 
 describe("slim targets", () => {
-  for (const act of getActs()) {
-    it(`${act.summary.slug}: every finding holds on the same days as with full units`, () => {
+  for (const slug of actSlugs()) {
+    it(`${slug}: every finding holds on the same days as with full units`, () => {
+      const act = getAct(slug)!;
       const targets = targetsFor(act.findings);
       const refs = new Map(act.references.map((r) => [r.id, r]));
       for (const f of act.findings) {

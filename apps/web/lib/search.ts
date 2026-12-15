@@ -7,10 +7,11 @@
  * (articles, plurals, final vowels), so „договорите“, „договора“ and „договор“ meet. A query that
  * reads as a citation („чл. 45 ЗЗД“) jumps straight to the provision.
  *
- * The index is built once per dataset, in memory. Pure apart from that cache.
+ * The index is built once per dataset: in memory here (tests, small datasets), or on disk by
+ * lib/search-disk.ts for the site. Pure apart from the in-memory cache.
  */
 
-import type { Act } from "@murtvi/schema";
+import type { Act, Unit } from "@murtvi/schema";
 import { parseCitation, type ActName } from "./legal/citation";
 import { pathLabel, pathSlug, samePath } from "./legal/path";
 import { latinLookalikes } from "./legal/homoglyph";
@@ -56,7 +57,8 @@ export function queryTerms(q: string): string[] {
   return [...new Set(words.filter((t) => t.length > 1 || /\d/.test(t)).map(stem))];
 }
 
-interface Doc {
+/** One provision as the index keeps it: what a hit shows, and every text it ever had. */
+export interface SearchDoc {
   act: string;
   short: string;
   slug: string;
@@ -68,31 +70,48 @@ interface Doc {
   texts: string[];
 }
 
+/**
+ * What {@link search} reads: postings per stemmed term (doc id → weight, ids ascending), the
+ * documents, the covered acts and, for a citation jump, an act's units. Built in memory by
+ * {@link searchIndex}, or read from disk by lib/search-disk.ts so the texts stay out of memory.
+ */
 export interface SearchIndex {
-  docs: Doc[];
-  postings: Map<string, Map<number, number>>;
+  /** Number of documents. */
+  size: number;
+  postings(term: string): Map<number, number> | undefined;
+  doc(id: number): SearchDoc;
   acts: ActName[];
-  all: Act[];
+  units(act: string): Pick<Unit, "slug" | "label" | "path">[] | undefined;
 }
+
+/** A provision's document and its term weights (heading words count three times). */
+export function searchDoc(a: Pick<Act, "summary">, u: Unit, asOf: string): { doc: SearchDoc; weights: Map<string, number> } {
+  const texts = [...new Set(u.versions.map((v) => v.text).filter((t): t is string => !!t).map(latinLookalikes))];
+  const now = versionAt(u, asOf)?.text;
+  const current = now ? latinLookalikes(now) : undefined;
+  const doc: SearchDoc = { act: a.summary.slug, short: a.summary.short, slug: u.slug, label: u.label, ...(u.heading ? { heading: u.heading } : {}), ...(current ? { current } : {}), texts };
+  const weights = new Map<string, number>();
+  for (const t of terms(texts.join(" "))) weights.set(t, (weights.get(t) ?? 0) + 1);
+  for (const t of terms(u.heading ?? "")) weights.set(t, (weights.get(t) ?? 0) + 3);
+  return { doc, weights };
+}
+
+/** Whether a unit is a document of the index (the act's root is not). */
+export const searchable = (u: Pick<Unit, "path">) => u.path.length > 0;
 
 let cached: { key: object; index: SearchIndex } | undefined;
 
-/** Build (or reuse) the index for a dataset; `key` identifies the dataset (its acts array). */
+/** Build (or reuse) an in-memory index for a dataset; `key` identifies the dataset (its acts array). */
 export function searchIndex(acts: Act[], asOf: string): SearchIndex {
   if (cached && cached.key === acts) return cached.index;
-  const docs: Doc[] = [];
+  const docs: SearchDoc[] = [];
   const postings = new Map<string, Map<number, number>>();
   for (const a of acts) {
     for (const u of a.units) {
-      if (u.path.length === 0) continue;
-      const texts = [...new Set(u.versions.map((v) => v.text).filter((t): t is string => !!t).map(latinLookalikes))];
+      if (!searchable(u)) continue;
       const id = docs.length;
-      const now = versionAt(u, asOf)?.text;
-      const current = now ? latinLookalikes(now) : undefined;
-      docs.push({ act: a.summary.slug, short: a.summary.short, slug: u.slug, label: u.label, ...(u.heading ? { heading: u.heading } : {}), ...(current ? { current } : {}), texts });
-      const weights = new Map<string, number>();
-      for (const t of terms(texts.join(" "))) weights.set(t, (weights.get(t) ?? 0) + 1);
-      for (const t of terms(u.heading ?? "")) weights.set(t, (weights.get(t) ?? 0) + 3);
+      const { doc, weights } = searchDoc(a, u, asOf);
+      docs.push(doc);
       for (const [t, w] of weights) {
         let p = postings.get(t);
         if (!p) postings.set(t, (p = new Map()));
@@ -100,7 +119,13 @@ export function searchIndex(acts: Act[], asOf: string): SearchIndex {
       }
     }
   }
-  const index = { docs, postings, acts: acts.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title })), all: acts };
+  const index: SearchIndex = {
+    size: docs.length,
+    postings: (t) => postings.get(t),
+    doc: (id) => docs[id]!,
+    acts: acts.map((a) => ({ slug: a.summary.slug, short: a.summary.short, title: a.summary.title })),
+    units: (slug) => acts.find((a) => a.summary.slug === slug)?.units,
+  };
   cached = { key: acts, index };
   return index;
 }
@@ -150,19 +175,19 @@ export function search(index: SearchIndex, query: string, limit = 20, offset = 0
 
   const cited = parseCitation(q, index.acts);
   if (cited?.act) {
-    const act = index.all.find((a) => a.summary.slug === cited.act)!;
-    const unit = act.units.find((u) => u.path.length > 0 && samePath(u.path, cited.path));
+    const short = index.acts.find((a) => a.slug === cited.act)?.short ?? cited.act.toUpperCase();
+    const unit = index.units(cited.act)?.find((u) => u.path.length > 0 && samePath(u.path, cited.path));
     out.jump = unit
-      ? { act: act.summary.slug, slug: unit.slug, label: `${unit.label} от ${act.summary.short}` }
-      : { act: act.summary.slug, slug: pathSlug(cited.path), label: pathLabel(cited.path, act.summary.short) };
+      ? { act: cited.act, slug: unit.slug, label: `${unit.label} от ${short}` }
+      : { act: cited.act, slug: pathSlug(cited.path), label: pathLabel(cited.path, short) };
   }
 
   // A citation is answered by the jump; its numbers would only match noise in the text.
   if (cited?.act) return out;
   const qterms = queryTerms(q);
   if (qterms.length === 0) return out;
-  const n = index.docs.length;
-  const lists = qterms.map((t) => index.postings.get(t)).filter((l): l is Map<number, number> => !!l);
+  const n = index.size;
+  const lists = qterms.map((t) => index.postings(t)).filter((l): l is Map<number, number> => !!l);
   const idf = (l: Map<number, number>) => Math.log(1 + n / l.size);
   let scores: [number, number][] = [];
   if (lists.length === qterms.length) {
@@ -194,7 +219,7 @@ export function search(index: SearchIndex, query: string, limit = 20, offset = 0
   out.total = scores.length;
   const set = new Set(qterms);
   for (const [id, score] of scores.slice(offset, offset + limit)) {
-    const d = index.docs[id]!;
+    const d = index.doc(id);
     const curTerms = new Set(terms(`${d.current ?? ""} ${d.heading ?? ""}`));
     const inCurrent = !!d.current && qterms.some((t) => curTerms.has(t)) && (out.partial || qterms.every((t) => curTerms.has(t)));
     const text = inCurrent ? d.current! : (d.texts.find((x) => terms(x).some((t) => set.has(t))) ?? d.current ?? "");

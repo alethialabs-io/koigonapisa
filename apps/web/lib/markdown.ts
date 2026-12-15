@@ -144,7 +144,7 @@ export function provisionMarkdown(act: Act, unit: Unit, lang: Lang, opts: { demo
 const TIERS = ["proven", "probable", "signal"] as const;
 
 /** /llms.txt — project summary, tiers, links to every act and the API. */
-export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}): string {
+export function llmsTxt(index: Index, acts: Pick<Act, "summary" | "findings">[], opts: { full?: boolean } = {}): string {
   const out: string[] = [];
   out.push("# koigonapisa.bg", "");
   out.push(

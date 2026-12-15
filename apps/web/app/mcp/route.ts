@@ -4,7 +4,7 @@
 import { createMcpHandler } from "mcp-handler";
 import { LIMITS, limited } from "@/lib/rate-limit";
 import { z } from "zod";
-import { getActs, getIndex, getTimelines, knownFrom } from "@/lib/data";
+import { getDataset, getTimelines, knownFrom } from "@/lib/data";
 import { todayInSofia } from "@/lib/legal/check";
 import {
   toolGetAct,
@@ -21,7 +21,7 @@ import {
 /** Read-only MCP server over Streamable HTTP at /mcp. No auth: the data is CC0. */
 export const dynamic = "force-dynamic";
 
-const dataset = (): Dataset => ({ index: getIndex(), acts: getActs() });
+const dataset = (): Dataset => getDataset();
 const result = (value: object) => ({
   content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }],
   structuredContent: value as Record<string, unknown>,

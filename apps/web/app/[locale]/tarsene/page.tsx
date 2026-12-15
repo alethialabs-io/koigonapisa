@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
-import { getActs, getIndex } from "@/lib/data";
+import { getSearchIndex } from "@/lib/data";
 import { localePath } from "@/lib/format";
-import { search, searchIndex } from "@/lib/search";
+import { search } from "@/lib/search";
 import type { Lang } from "@/lib/trust";
 
 type Params = Promise<{ locale: string }>;
@@ -30,8 +30,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
   const q = one(sp.q).slice(0, 200);
   const page = Math.max(1, Number(one(sp.str)) || 1);
   const t = await getTranslations("search");
-  const index = getIndex();
-  const r = q ? search(searchIndex(getActs(), index.asOf), q, PAGE, (page - 1) * PAGE) : undefined;
+  const r = q ? search(getSearchIndex(), q, PAGE, (page - 1) * PAGE) : undefined;
   const pages = r ? Math.ceil(r.total / PAGE) : 0;
   const pageHref = (n: number) => `/tarsene?${new URLSearchParams({ q, ...(n > 1 ? { str: String(n) } : {}) })}`;
   return (

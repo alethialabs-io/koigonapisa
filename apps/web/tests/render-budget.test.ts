@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { getActs, getAllFindings } from "@/lib/data";
+import { actSlugs, getAllFindings } from "@/lib/data";
 import { PRERENDER_FINDINGS, prerenderedFindings, prerenderedRoutes, ROUTE_BUDGET } from "@/lib/render-budget";
 import type { Finding } from "@murtvi/schema";
 
@@ -15,7 +15,7 @@ describe("render budget", () => {
   });
 
   it("the current corpus is within the route budget", () => {
-    expect(prerenderedRoutes(getActs().length, getAllFindings().length)).toBeLessThanOrEqual(ROUTE_BUDGET);
+    expect(prerenderedRoutes(actSlugs().length, getAllFindings().length)).toBeLessThanOrEqual(ROUTE_BUDGET);
   });
 
   it("a corpus of 400 laws with 10 000 findings is too (the build grows with acts, not findings)", () => {

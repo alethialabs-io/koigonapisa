@@ -18,7 +18,7 @@
 
 import type { DvIssue } from "@murtvi/schema";
 import { parseBare, parseSegment, parseZone, type ActName } from "./citation";
-import { actNames, checkParsed, checkUnit, type CheckDataset, type CheckResult, type CheckVerdict } from "./check";
+import { actNames, checkParsed, checkUnit, fullAct, type CheckDataset, type CheckResult, type CheckVerdict } from "./check";
 import type { Seg, SegmentType } from "./path";
 import { isIsoDate } from "./timeline";
 
@@ -616,7 +616,7 @@ export function checkReading(ds: CheckDataset, reading: DecreeReading, date: str
     const result = checkParsed(ds, c.raw, parsed, d);
     const later: LaterVerdict[] = [];
     if (result.type === "verdict") {
-      const covered = ds.acts.find((a) => a.summary.slug === result.act.slug)!;
+      const covered = fullAct(ds, result.act.slug)!;
       for (const [when, day] of [["decree", decreeDate], ["today", today]] as const) {
         if (!day || day <= d || later.some((l) => l.date === day)) continue;
         const then = checkUnit(covered, result.path, day);

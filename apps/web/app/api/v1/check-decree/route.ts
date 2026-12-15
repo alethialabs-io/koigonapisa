@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alethia Labs
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { getActs, getIndex, getTimelines, knownFrom } from "@/lib/data";
+import { getDataset, getIndex } from "@/lib/data";
 import { todayInSofia } from "@/lib/legal/check";
 import { checkDecree, checkReading, MAX_DECREE_CHARS, parseReading } from "@/lib/legal/decree";
 import { LIMITS, limited } from "@/lib/rate-limit";
@@ -28,7 +28,7 @@ export const POST = limited(LIMITS.checkDecree, async (req: Request) => {
     return Response.json({ error: "`date`, when given, must be YYYY-MM-DD." }, { status: 400, headers: NO_STORE });
   }
   const index = getIndex();
-  const ds = { index, acts: getActs(), timelines: getTimelines, knownFrom };
+  const ds = getDataset();
   let result;
   if (reading !== undefined) {
     // The site's own form: the browser read the decree; only citations and dates arrive.

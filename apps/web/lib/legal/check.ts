@@ -18,10 +18,17 @@ import { parseCitation, type ActName, type ParsedCitation } from "./citation";
 import { pathLabel, pathSlug, samePath, type Seg, type Zone } from "./path";
 import { kernelVerdictAt, type KernelIndex } from "./kernel-timeline";
 import { findingActiveAt, inSpan, isIsoDate, versionAt } from "./timeline";
+import type { ActCore } from "../catalog";
 
 export interface CheckDataset {
   index: Index;
-  acts: Act[];
+  /**
+   * Every covered act: summary, timeline, findings and (at least) the references its findings
+   * name. A full {@link Act} is one; the site passes light entries (lib/catalog.ts) and `act`.
+   */
+  acts: ActCore[];
+  /** The full act, units included; when absent, `acts` must hold full acts. */
+  act?: (slug: string) => Act | undefined;
   /** Kernel-checked unit timelines per act, when certify produced them. */
   timelines?: (act: string) => KernelIndex | undefined;
   /**
@@ -125,6 +132,14 @@ export function dvIssueUrl(dv: DvIssue): string | undefined {
 /** Today's calendar date in Sofia, as YYYY-MM-DD. */
 export function todayInSofia(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sofia", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+/** The full act of a covered slug: from `ds.act`, or from `ds.acts` when they are full acts. */
+export function fullAct(ds: Pick<CheckDataset, "acts" | "act">, slug: string): Act | undefined {
+  if (ds.act) return ds.act(slug);
+  const a = ds.acts.find((x) => x.summary.slug === slug);
+  if (a && !("units" in a)) throw new Error(`dataset acts are light entries: pass act() to read ${slug}`);
+  return a as Act | undefined;
 }
 
 export function coveredActs(ds: CheckDataset): CoveredAct[] {
@@ -251,7 +266,7 @@ export function checkParsed(ds: CheckDataset, text: string, parsed: ParsedCitati
     if (!parsed.actText) return { type: "no-act", input: text, label: pathLabel(parsed.path), covered };
     return { type: "uncovered", input: text, actText: parsed.actText, label: pathLabel(parsed.path), covered };
   }
-  const act = ds.acts.find((a) => a.summary.slug === parsed.act)!;
+  const act = fullAct(ds, parsed.act)!;
   const actInfo = covered.find((a) => a.slug === act.summary.slug)!;
   const short = act.summary.short;
 

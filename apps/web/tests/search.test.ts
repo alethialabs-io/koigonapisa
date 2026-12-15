@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Act, Index } from "@murtvi/schema";
 import { describe, expect, it } from "vitest";
+import { getSearchIndex } from "@/lib/data";
 import { search, searchIndex, stem } from "@/lib/search";
 import { demoDataset, REPO } from "./helpers";
 
@@ -71,6 +72,13 @@ describe.skipIf(!existsSync(real))("search on the real corpus", () => {
     const r = search(idx, "срок за обжалване на наказателно постановление");
     expect(r.total).toBeGreaterThan(0);
     expect(search(idx, "медиация несъществуващадумаху").partial).toBe(true);
+  });
+
+  it("the site's index on disk answers exactly as the one in memory", () => {
+    const disk = getSearchIndex();
+    expect(disk.size).toBe(idx.size);
+    for (const q of ["обжалване", "наказателно постановление", "срок за обжалване на наказателно постановление", "медиация несъществуващадумаху", "чл. 78а от ГПК", "данъчна ревизия"])
+      expect(search(disk, q, 50, 10), q).toEqual(search(idx, q, 50, 10));
   });
 
   it("finds a term across inflections in the real ГПК", () => {

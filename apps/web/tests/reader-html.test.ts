@@ -4,7 +4,7 @@
 /** The reader's article body as one HTML string (#42). */
 
 import { describe, expect, it } from "vitest";
-import { getAct, getActs, getIndex } from "@/lib/data";
+import { actSlugs, getAct, getIndex } from "@/lib/data";
 import { versionAt } from "@/lib/legal/timeline";
 import { esc, PAGE_UNITS, readerHrefOf, readerHtml, readerPages, shownUnits } from "@/lib/reader-html";
 
@@ -15,9 +15,9 @@ describe("reader html", () => {
     expect(esc(`a<b>&'c'"`)).toBe(`a&lt;b&gt;&amp;&#39;c&#39;"`);
   });
 
-  for (const act of getActs()) {
-    const slug = act.summary.slug;
+  for (const slug of actSlugs()) {
     it(`${slug}: one paragraph or heading per unit shown, every reference marked, well-formed`, () => {
+      const act = getAct(slug)!;
       const asOf = getIndex().asOf;
       const html = readerHtml(act, { day: asOf, prefix: "", slug, labels }, asOf);
       const shown = act.units.filter((u) => {
@@ -47,8 +47,9 @@ describe("reader html", () => {
     expect(past).toContain(`href='/en/akt/gpk/chl-1?den=2010-01-01'`);
   });
 
-  for (const act of getActs()) {
-    it(`${act.summary.slug}: pages cover the text in order, each starting at a heading or a new zone`, () => {
+  for (const slug of actSlugs()) {
+    it(`${slug}: pages cover the text in order, each starting at a heading or a new zone`, () => {
+      const act = getAct(slug)!;
       const shown = shownUnits(act, getIndex().asOf);
       const pages = readerPages(shown);
       expect(pages[0]!.start).toBe(0);

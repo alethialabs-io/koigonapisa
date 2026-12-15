@@ -93,7 +93,20 @@ const sameIssue = (a: DvIssue, b: DvIssue) => a.year === b.year && a.number === 
  * force), plus in-force dates no issue covers (deferred provisions), plus the dates findings
  * broke, plus the evaluation date.
  */
-export function scrubberStops(acts: Pick<Act, "timeline" | "units" | "findings">[], asOf: string): Stop[] {
+/** What {@link scrubberStops} reads of a version: its start day and the ДВ issue behind it. */
+export interface StopVersion {
+  span: { from: string };
+  cause: { dv?: DvIssue };
+}
+
+/** What {@link scrubberStops} reads of an act; a full act is one. */
+export interface StopSource {
+  timeline: Pick<Act["timeline"][number], "dv">[];
+  units: { versions: StopVersion[] }[];
+  findings: Pick<Act["findings"][number], "brokenSince">[];
+}
+
+export function scrubberStops(acts: StopSource[], asOf: string): Stop[] {
   const versions = acts.flatMap((a) => a.units.flatMap((u) => u.versions));
   const byDay = new Map<string, Stop>();
   const put = (stop: Stop) => {

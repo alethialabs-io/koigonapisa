@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DecreeBox } from "@/components/decree-box";
 import { Container } from "@/components/marks";
-import { getActs, getIndex, knownFrom } from "@/lib/data";
+import { getActsLight, getIndex, knownFrom } from "@/lib/data";
 import { actNames } from "@/lib/legal/check";
 import { localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
@@ -46,9 +46,9 @@ export default async function DecreePage({ params }: { params: Params }) {
         <DecreeBox
           lang={locale as Lang}
           demo={getIndex().demo}
-          acts={actNames({ index: getIndex(), acts: getActs() })}
+          acts={actNames({ index: getIndex(), acts: getActsLight() })}
           seeds={Object.fromEntries(
-            getActs().flatMap((a) => {
+            getActsLight().flatMap((a) => {
               const k = knownFrom(a.summary.slug);
               return k ? [[a.summary.slug, k]] : [];
             }),

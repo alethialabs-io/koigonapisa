@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:20:24Z",
+  "generatedAt": "2026-12-15T05:31:40Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -343,7 +343,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 4146,
+        "references": 4147,
         "findings": {
           "proven": 0,
           "probable": 5,
@@ -356,7 +356,7 @@
         "ok": 3453,
         "inactive": 386,
         "defect": 11,
-        "outOfScope": 796,
+        "outOfScope": 797,
         "unchecked": 0,
         "modules": [
           "Corpus.KzRefs0",
@@ -367,10 +367,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 4646,
+        "extracted": 4647,
         "inScope": 3850,
         "outside": 552,
-        "wholeAct": 244,
+        "wholeAct": 245,
         "steps": 903,
         "failedSteps": 13,
         "failedAnnexSteps": 1,
@@ -992,21 +992,21 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.8,
-        "references": 503,
+        "score": 99.9,
+        "references": 530,
         "findings": {
           "proven": 0,
           "probable": 1,
-          "signal": 3
+          "signal": 0
         }
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 647,
-        "ok": 177,
-        "inactive": 466,
-        "defect": 4,
-        "outOfScope": 511,
+        "checked": 652,
+        "ok": 184,
+        "inactive": 467,
+        "defect": 1,
+        "outOfScope": 532,
         "unchecked": 0,
         "modules": [
           "Corpus.ZkfnRefs0"
@@ -1015,14 +1015,14 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1158,
-        "inScope": 647,
-        "outside": 389,
+        "extracted": 1184,
+        "inScope": 652,
+        "outside": 410,
         "wholeAct": 122,
         "steps": 1090,
-        "failedSteps": 206,
+        "failedSteps": 190,
         "failedAnnexSteps": 163,
-        "signalRanges": 1,
+        "signalRanges": 0,
         "deliberate": 0
       }
     },
@@ -1620,18 +1620,18 @@
   ],
   "totals": {
     "acts": 30,
-    "references": 35950,
+    "references": 35978,
     "proven": 0,
     "probable": 93,
-    "signal": 101,
-    "extracted": 50953,
-    "inScope": 44903,
-    "checked": 44903,
-    "outside": 3143,
-    "wholeAct": 2907,
+    "signal": 98,
+    "extracted": 50980,
+    "inScope": 44908,
+    "checked": 44908,
+    "outside": 3164,
+    "wholeAct": 2908,
     "steps": 17077,
-    "failedSteps": 765,
-    "signalRanges": 51,
+    "failedSteps": 749,
+    "signalRanges": 50,
     "deliberate": 22
   }
 }

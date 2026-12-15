@@ -26243,12 +26243,14 @@
         "raw": "Създават се т. 58 и 59:"
       },
       "ok": false,
-      "reason": "dr/par-1/t-58 already exists",
+      "reason": "numbering clash never resolved: dr/par-1/t-58 is also zpk-2025-54's dr/par-1/t-58 (from 2025-07-08)",
       "touched": [
-        "dr/par-1/t-58",
-        "dr/par-1"
+        "dr/par-1/t-59",
+        "dr/par-1/t-58"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: dr/par-1/t-58 is also zpk-2025-54's dr/par-1/t-58 (from 2025-07-08); kept aside until a later law numbers it"
+      ]
     },
     {
       "scope": "body",
@@ -26273,11 +26275,13 @@
         "raw": "В § 7, ал. 1 се създава т. 13:"
       },
       "ok": false,
-      "reason": "dr/par-7/al-1/t-13 already exists",
+      "reason": "numbering clash never resolved: dr/par-7/al-1/t-13 is also zpk-2025-54's dr/par-7/al-1/t-13 (from 2025-07-08)",
       "touched": [
         "dr/par-7/al-1/t-13"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: dr/par-7/al-1/t-13 is also zpk-2025-54's dr/par-7/al-1/t-13 (from 2025-07-08); kept aside until a later law numbers it"
+      ]
     },
     {
       "scope": "body",

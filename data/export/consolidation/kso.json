@@ -18814,11 +18814,13 @@
         "raw": "Създава се ал. 2:"
       },
       "ok": false,
-      "reason": "chl-251v/al-2 already exists",
+      "reason": "numbering clash never resolved: chl-251v/al-2 is also zid-zpptsk-2026-104's chl-251v/al-2 (from 2026-03-14)",
       "touched": [
         "chl-251v/al-2"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-251v/al-2 is also zid-zpptsk-2026-104's chl-251v/al-2 (from 2026-03-14); kept aside until a later law numbers it"
+      ]
     },
     {
       "scope": "body",

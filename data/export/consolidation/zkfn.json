@@ -17751,15 +17751,19 @@
             "label": "чл. 4, ал. 6"
           }
         ],
+        "payload": [
+          "„(6) Обстоятелствата по ал. 2, т. 1 се установяват служебно от администрацията на Народното събрание.“"
+        ],
         "raw": "В Закона за Комисията за финансов надзор (обн., ДВ, бр. 8 от 2003 г.; изм., бр. 31, 67 и 112 от 2003 г., бр. 85 от 2004 г., бр. 39, 103 и 105 от 2005 г., бр. 30, 56, 59 и 84 от 2006 г., бр. 52, 97 и 109 от 2007 г., бр. 67 от 2008 г., бр. 24 и 42 от 2009 г., бр. 43 и 97 от 2010 г., бр. 77 от 2011 г., бр. 21, 38, 60, 102 и 103 от 2012 г., бр. 15 и 109 от 2013 г., бр. 34, 62 и 102 от 2015 г., бр. 42 и 76 от 2016 г.; Решение № 10 на Конституционния съд от 2017 г. – бр. 57 от 2017 г.; изм., бр. 62, 92 и 95 от 2017 г.) в чл. 4 досегашната ал. 4 „(отм., ДВ, бр. 112 от 2003 г.)“ става ал. 6:"
       },
-      "ok": false,
-      "reason": "chl-4/al-4 is live; the repealed one named is gone",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-4/al-4",
-        "chl-4"
+        "chl-4/al-6"
       ],
-      "warnings": []
+      "warnings": [
+        "chl-4/al-4 is live; the repealed one named is gone: its new text goes in as chl-4/al-6"
+      ]
     },
     {
       "scope": "body",
@@ -20310,10 +20314,10 @@
         "new": "ал. 3",
         "raw": "В чл. 4, ал. 6 думите „ал. 2“ се заменят с „ал. 3“."
       },
-      "ok": false,
-      "reason": "target chl-4/al-6 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-4"
+        "chl-4/al-6"
       ],
       "warnings": []
     },
@@ -27729,12 +27733,15 @@
         ],
         "raw": "В ал. 1 се създава т. 13:"
       },
-      "ok": false,
-      "reason": "chl-25/al-1/t-13 already exists",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-25/al-1/t-13"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-25/al-1/t-13 is also zid-zpfi-2022-25's chl-25/al-1/t-13 (from 2022-03-29); kept aside until a later law numbers it",
+        "numbered chl-25/al-1/t-14 by zid-zpfi-2023-8"
+      ]
     },
     {
       "scope": "body",
@@ -27759,12 +27766,15 @@
         ],
         "raw": "Създава се ал. 12:"
       },
-      "ok": false,
-      "reason": "chl-25/al-12 already exists",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-25/al-12"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-25/al-12 is also zid-zpfi-2022-25's chl-25/al-12 (from 2022-03-29); kept aside until a later law numbers it",
+        "numbered chl-25/al-13 by zid-zpfi-2023-8"
+      ]
     },
     {
       "scope": "body",
@@ -28419,13 +28429,14 @@
         ],
         "raw": "Досегашната т. 13 „13. пред министъра на финансите, относно сключените сделки с държавни ценни книжа;“ става т. 14;"
       },
-      "ok": false,
-      "reason": "chl-25/al-1/t-13 is not the unit quoted",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-25/al-1/t-13",
-        "chl-25/al-1"
+        "chl-25/al-1/t-14"
       ],
-      "warnings": []
+      "warnings": [
+        "the unit kept aside (chl-25/al-1/t-13 is also zid-zpfi-2022-25's chl-25/al-1/t-13 (from 2022-03-29)) takes chl-25/al-1/t-14"
+      ]
     },
     {
       "scope": "body",
@@ -28491,13 +28502,14 @@
         ],
         "raw": "Досегашната ал. 12 „(12) Информацията, представляваща професионална тайна, предоставена от комисията по реда на ал. 4 и 6, може да бъде разкривана пред органите по ал. 1, т. 1 на съответната държава членка или трета държава само след изрично писмено съгласие на комисията.“ става ал. 13;"
       },
-      "ok": false,
-      "reason": "chl-25/al-12 is not the unit quoted",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-25/al-12",
-        "chl-25"
+        "chl-25/al-13"
       ],
-      "warnings": []
+      "warnings": [
+        "the unit kept aside (chl-25/al-12 is also zid-zpfi-2022-25's chl-25/al-12 (from 2022-03-29)) takes chl-25/al-13"
+      ]
     },
     {
       "scope": "body",
@@ -30302,13 +30314,17 @@
         ],
         "raw": "В чл. 13, ал. 1 се създават т. 44 – 46:"
       },
-      "ok": false,
-      "reason": "chl-13/al-1/t-44 already exists",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-13/al-1/t-44",
-        "chl-13/al-1"
+        "chl-13/al-1/t-45",
+        "chl-13/al-1/t-46",
+        "chl-13/al-1/t-44"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-13/al-1/t-44 is also zid-zmip-2023-84's chl-13/al-1/t-44 (from 2023-10-10); kept aside until a later law numbers it",
+        "numbered chl-13/al-1/t-48 by zid-zpptsk-2025-67"
+      ]
     },
     {
       "scope": "body",
@@ -30470,9 +30486,7 @@
       "touched": [
         "chl-13/al-1/t-47"
       ],
-      "warnings": [
-        "chl-13/al-1/t-47 created, but chl-13/al-1/t-46 does not exist"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",
@@ -32386,13 +32400,16 @@
         ],
         "raw": "Създават се т. 29 и 30:"
       },
-      "ok": false,
-      "reason": "chl-12/al-1/t-29 already exists",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-12/al-1/t-29",
-        "chl-12/al-1"
+        "chl-12/al-1/t-30",
+        "chl-12/al-1/t-29"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-12/al-1/t-29 is also zidppu-2025-31's chl-12/al-1/t-29 (from 2025-06-28); kept aside until a later law numbers it",
+        "numbered chl-12/al-1/t-30 by zid-zpptsk-2025-67"
+      ]
     },
     {
       "scope": "body",
@@ -32420,13 +32437,14 @@
         ],
         "raw": "Досегашната т. 44 „44. по предложение на ресорния заместник-председател упражнява правомощията на компетентен орган по чл. 5 – 7 от Регламент (ЕС) 2020/852“ става т. 47;"
       },
-      "ok": false,
-      "reason": "chl-13/al-1/t-44 is not the unit quoted",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-13/al-1/t-44",
         "chl-13/al-1/t-47"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-13/al-1/t-47 is also zidppu-2025-31's chl-13/al-1/t-47 (from 2025-06-28); kept aside until a later law numbers it"
+      ]
     },
     {
       "scope": "body",
@@ -32461,13 +32479,17 @@
         ],
         "raw": "Създават се т. 24 – 26:"
       },
-      "ok": false,
-      "reason": "chl-15/al-1/t-24 already exists",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-15/al-1/t-24",
-        "chl-15/al-1"
+        "chl-15/al-1/t-25",
+        "chl-15/al-1/t-26",
+        "chl-15/al-1/t-24"
       ],
-      "warnings": []
+      "warnings": [
+        "numbering clash: chl-15/al-1/t-24 is also zidppu-2025-31's chl-15/al-1/t-24 (from 2025-06-28); kept aside until a later law numbers it",
+        "numbered chl-15/al-1/t-25 by zid-zpptsk-2025-67"
+      ]
     },
     {
       "scope": "body",
@@ -32621,80 +32643,6 @@
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
         "kind": "renumber",
-        "unit": "§ 13, т. 2, б. „а“",
-        "act": "Закона за Комисията за финансов надзор",
-        "targets": [
-          {
-            "slug": "chl-12/al-1/t-29/b-v",
-            "label": "чл. 12, ал. 1, т. 29, б. „в“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-g",
-            "label": "чл. 12, ал. 1, т. 29, б. „г“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-d",
-            "label": "чл. 12, ал. 1, т. 29, б. „д“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-e",
-            "label": "чл. 12, ал. 1, т. 29, б. „е“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-zh",
-            "label": "чл. 12, ал. 1, т. 29, б. „ж“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-i",
-            "label": "чл. 12, ал. 1, т. 29, б. „и“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-k",
-            "label": "чл. 12, ал. 1, т. 29, б. „к“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-l",
-            "label": "чл. 12, ал. 1, т. 29, б. „л“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-m",
-            "label": "чл. 12, ал. 1, т. 29, б. „м“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-o",
-            "label": "чл. 12, ал. 1, т. 29, б. „о“"
-          },
-          {
-            "slug": "chl-12/al-1/t-29/b-p",
-            "label": "чл. 12, ал. 1, т. 29, б. „п“"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-12/al-1/t-30",
-            "label": "чл. 12, ал. 1, т. 30"
-          }
-        ],
-        "raw": "Досегашната т. 29 „29. е компетентен орган по прилагането на Регламент (ЕС) 2022/2554 по отношение на лицата, посочени в чл. 46, букви „в“ – „ж“, „и“ – „м“, „о“ и „п“ от същия регламент;“ става т. 30;"
-      },
-      "ok": false,
-      "reason": "cannot pair 11 old with 1 new numbers",
-      "touched": [
-        "chl-12/al-1/t-29",
-        "chl-12/al-1"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-zpptsk-2025-67",
-      "dv": "бр. 67/2025",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236529",
-      "instruction": "§ 13",
-      "inForce": "2025-08-19",
-      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
-      "op": {
-        "kind": "renumber",
         "unit": "§ 13, т. 2, б. „б“",
         "act": "Закона за Комисията за финансов надзор",
         "targets": [
@@ -32711,10 +32659,10 @@
         ],
         "raw": "Досегашната т. 30 става т. 31;"
       },
-      "ok": false,
-      "reason": "chl-12/al-1/t-30 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-12/al-1"
+        "chl-12/al-1/t-31"
       ],
       "warnings": []
     },
@@ -32746,9 +32694,7 @@
       "touched": [
         "chl-12/al-1/t-32"
       ],
-      "warnings": [
-        "chl-12/al-1/t-32 created, but chl-12/al-1/t-31 does not exist"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",
@@ -32942,72 +32888,6 @@
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
         "kind": "renumber",
-        "unit": "§ 13, т. 4, б. „г“",
-        "act": "Закона за Комисията за финансов надзор",
-        "targets": [
-          {
-            "slug": "chl-15/al-1/t-24/b-v",
-            "label": "чл. 15, ал. 1, т. 24, б. „в“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-g",
-            "label": "чл. 15, ал. 1, т. 24, б. „г“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-d",
-            "label": "чл. 15, ал. 1, т. 24, б. „д“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-e",
-            "label": "чл. 15, ал. 1, т. 24, б. „е“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-zh",
-            "label": "чл. 15, ал. 1, т. 24, б. „ж“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-i",
-            "label": "чл. 15, ал. 1, т. 24, б. „и“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-y",
-            "label": "чл. 15, ал. 1, т. 24, б. „й“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-o",
-            "label": "чл. 15, ал. 1, т. 24, б. „о“"
-          },
-          {
-            "slug": "chl-15/al-1/t-24/b-p",
-            "label": "чл. 15, ал. 1, т. 24, б. „п“"
-          }
-        ],
-        "to": [
-          {
-            "slug": "chl-15/al-1/t-25",
-            "label": "чл. 15, ал. 1, т. 25"
-          }
-        ],
-        "raw": "Досегашната т. 24 „24. упражнява правомощията на компетентен орган по Регламент (ЕС) 2022/2554 по отношение на лицата, посочени в чл. 46, букви „в“ – „ж“, „и“, „й“, „о“ и „п“ от същия регламент, които не са предоставени в изричната компетентност на комисията;“ става т. 25;"
-      },
-      "ok": false,
-      "reason": "cannot pair 9 old with 1 new numbers",
-      "touched": [
-        "chl-15/al-1/t-24",
-        "chl-15/al-1"
-      ],
-      "warnings": []
-    },
-    {
-      "scope": "body",
-      "source": "zid-zpptsk-2025-67",
-      "dv": "бр. 67/2025",
-      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236529",
-      "instruction": "§ 13",
-      "inForce": "2025-08-19",
-      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
-      "op": {
-        "kind": "renumber",
         "unit": "§ 13, т. 4, б. „д“",
         "act": "Закона за Комисията за финансов надзор",
         "targets": [
@@ -33032,10 +32912,11 @@
         ],
         "raw": "Досегашните т. 25 и 26 стават съответно т. 26 и 27;"
       },
-      "ok": false,
-      "reason": "chl-15/al-1/t-25 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-15/al-1"
+        "chl-15/al-1/t-26",
+        "chl-15/al-1/t-27"
       ],
       "warnings": []
     },
@@ -33067,9 +32948,7 @@
       "touched": [
         "chl-15/al-1/t-28"
       ],
-      "warnings": [
-        "chl-15/al-1/t-28 created, but chl-15/al-1/t-27 does not exist"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",
@@ -33148,6 +33027,41 @@
       "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
       "op": {
         "kind": "renumber",
+        "unit": "§ 13, т. 2, б. „а“",
+        "act": "Закона за Комисията за финансов надзор",
+        "targets": [
+          {
+            "slug": "chl-12/al-1/t-29",
+            "label": "чл. 12, ал. 1, т. 29"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-12/al-1/t-30",
+            "label": "чл. 12, ал. 1, т. 30"
+          }
+        ],
+        "raw": "Досегашната т. 29 „29. е компетентен орган по прилагането на Регламент (ЕС) 2022/2554 по отношение на лицата, посочени в чл. 46, букви „в“ – „ж“, „и“ – „м“, „о“ и „п“ от същия регламент;“ става т. 30;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-12/al-1/t-30"
+      ],
+      "warnings": [
+        "the unit kept aside (chl-12/al-1/t-29 is also zidppu-2025-31's chl-12/al-1/t-29 (from 2025-06-28)) takes chl-12/al-1/t-30"
+      ]
+    },
+    {
+      "scope": "body",
+      "source": "zid-zpptsk-2025-67",
+      "dv": "бр. 67/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236529",
+      "instruction": "§ 13",
+      "inForce": "2025-08-19",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "renumber",
         "unit": "§ 13, т. 3, б. „а“",
         "act": "Закона за Комисията за финансов надзор",
         "targets": [
@@ -33169,7 +33083,44 @@
       "touched": [
         "chl-13/al-1/t-48"
       ],
-      "warnings": []
+      "warnings": [
+        "the unit kept aside (chl-13/al-1/t-47 is also zidppu-2025-31's chl-13/al-1/t-47 (from 2025-06-28)) takes chl-13/al-1/t-48"
+      ]
+    },
+    {
+      "scope": "body",
+      "source": "zid-zpptsk-2025-67",
+      "dv": "бр. 67/2025",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236529",
+      "instruction": "§ 13",
+      "inForce": "2025-08-19",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "renumber",
+        "unit": "§ 13, т. 4, б. „г“",
+        "act": "Закона за Комисията за финансов надзор",
+        "targets": [
+          {
+            "slug": "chl-15/al-1/t-24",
+            "label": "чл. 15, ал. 1, т. 24"
+          }
+        ],
+        "to": [
+          {
+            "slug": "chl-15/al-1/t-25",
+            "label": "чл. 15, ал. 1, т. 25"
+          }
+        ],
+        "raw": "Досегашната т. 24 „24. упражнява правомощията на компетентен орган по Регламент (ЕС) 2022/2554 по отношение на лицата, посочени в чл. 46, букви „в“ – „ж“, „и“, „й“, „о“ и „п“ от същия регламент, които не са предоставени в изричната компетентност на комисията;“ става т. 25;"
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-15/al-1/t-25"
+      ],
+      "warnings": [
+        "the unit kept aside (chl-15/al-1/t-24 is also zidppu-2025-31's chl-15/al-1/t-24 (from 2025-06-28)) takes chl-15/al-1/t-25"
+      ]
     },
     {
       "scope": "body",
@@ -33509,35 +33460,17 @@
         "everywhere": true,
         "raw": "В т. 21 – 53 навсякъде думата „комисията“ се заменя с „Комисията“;"
       },
-      "ok": false,
-      "reason": "target chl-13/al-1/t-45 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-13/al-1/t-21",
         "chl-13/al-1/t-22",
-        "chl-13/al-1/t-23",
         "chl-13/al-1/t-24",
-        "chl-13/al-1/t-25",
         "chl-13/al-1/t-26",
         "chl-13/al-1/t-27",
         "chl-13/al-1/t-28",
-        "chl-13/al-1/t-29",
-        "chl-13/al-1/t-30",
-        "chl-13/al-1/t-31",
-        "chl-13/al-1/t-32",
-        "chl-13/al-1/t-33",
-        "chl-13/al-1/t-34",
-        "chl-13/al-1/t-35",
-        "chl-13/al-1/t-36",
-        "chl-13/al-1/t-37",
-        "chl-13/al-1/t-38",
-        "chl-13/al-1/t-39",
-        "chl-13/al-1/t-40",
         "chl-13/al-1/t-41",
-        "chl-13/al-1/t-42",
-        "chl-13/al-1/t-43",
-        "chl-13/al-1/t-44",
-        "chl-13/al-1",
-        "chl-13/al-1/t-48",
+        "chl-13/al-1/t-46",
         "chl-13/al-1/t-49",
         "chl-13/al-1/t-50",
         "chl-13/al-1/t-51",
@@ -33944,21 +33877,15 @@
         "everywhere": true,
         "raw": "В ал. 3 – 15 навсякъде думата „комисията“ се заменя с „Комисията“."
       },
-      "ok": false,
-      "reason": "target chl-25/al-13 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-25/al-3",
-        "chl-25/al-4",
-        "chl-25/al-5",
-        "chl-25/al-6",
-        "chl-25/al-7",
-        "chl-25/al-8",
+        "chl-25/al-6/t-2",
         "chl-25/al-9",
         "chl-25/al-10",
         "chl-25/al-11",
-        "chl-25/al-12",
-        "chl-25",
-        "chl-25/al-14",
+        "chl-25/al-13",
         "chl-25/al-15"
       ],
       "warnings": []
@@ -34011,18 +33938,6 @@
         "chl-12/al-1/t-16",
         "chl-12/al-1/t-23",
         "chl-12/al-1/t-27",
-        "chl-13/al-1/t-21",
-        "chl-13/al-1/t-22",
-        "chl-13/al-1/t-24",
-        "chl-13/al-1/t-26",
-        "chl-13/al-1/t-27",
-        "chl-13/al-1/t-28",
-        "chl-13/al-1/t-41",
-        "chl-13/al-1/t-49",
-        "chl-13/al-1/t-50",
-        "chl-13/al-1/t-51",
-        "chl-13/al-1/t-52",
-        "chl-13/al-1/t-53",
         "chl-14/al-1",
         "chl-14/al-2",
         "chl-14/al-3",
@@ -34041,6 +33956,8 @@
         "chl-15/al-1/t-21",
         "chl-15/al-1/t-23",
         "chl-15/al-1/t-24",
+        "chl-15/al-1/t-25",
+        "chl-15/al-1/t-26",
         "chl-15/al-3",
         "chl-16/al-1/t-9",
         "chl-16/al-1/t-10",
@@ -34094,12 +34011,6 @@
         "chl-24/al-4",
         "chl-24/al-5",
         "chl-24/al-5/t-3",
-        "chl-25/al-3",
-        "chl-25/al-6/t-2",
-        "chl-25/al-9",
-        "chl-25/al-10",
-        "chl-25/al-11",
-        "chl-25/al-15",
         "chl-25a/al-1",
         "chl-25a/al-2",
         "chl-25a/al-3",
@@ -34669,9 +34580,7 @@
       "touched": [
         "chl-25/al-1/t-15"
       ],
-      "warnings": [
-        "chl-25/al-1/t-15 created, but chl-25/al-1/t-14 does not exist"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",

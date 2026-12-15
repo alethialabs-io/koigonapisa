@@ -99,4 +99,15 @@ describe("cross-act findings", () => {
     expect(r, "КЗ → ЗКФН чл. 30, ал. 1, т. 12").toBeDefined();
     expect(zkfn.units.some((u) => u.slug === "chl-30/al-1/t-12")).toBe(true);
   });
+
+  it("ЗКФН чл. 13, ал. 1 has т. 44 – 54 after the numbering clashes of 2023 and 2025", () => {
+    const zkfn = getAct("zkfn")!;
+    // бр. 84 and 85/2023 both create т. 44; бр. 54/2025 and 67/2025 move the second to т. 48
+    for (let n = 44; n <= 54; n++) {
+      const u = zkfn.units.find((x) => x.slug === `chl-13/al-1/t-${n}`);
+      expect(u?.versions.at(-1)?.status, `т. ${n}`).toBe("live");
+    }
+    const t48 = zkfn.units.find((x) => x.slug === "chl-13/al-1/t-48")!;
+    expect(t48.versions.at(-1)!.text ?? "").toContain("Регламент (ЕС) 2020/852");
+  });
 });

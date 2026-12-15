@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Alethia Labs
 # SPDX-License-Identifier: Apache-2.0
-"""Bulk ingestion: every law in force, without a human writing the recipe (issue #… M7).
+"""Bulk ingestion: every law in force, without a human writing the recipe (#137, milestone M7).
 
 Kept apart from the curated pipeline on purpose: nothing here changes how a curated act is
 consolidated. The modules read official sources through the same polite, cache-first

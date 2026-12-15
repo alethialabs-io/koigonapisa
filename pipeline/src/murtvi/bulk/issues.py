@@ -83,23 +83,32 @@ def page_body(page1: str, number: int) -> bytes:
 
 
 def crawl(fetcher: Fetcher, *, max_pages: int | None = None) -> Iterator[Issue]:
-    """Every issue on the list, page by page, in one session."""
-    session = httpx.Cookies()
-    first = fetcher.fetch("GET", LIST_URL, session=session)
-    html1 = dv.decode_html(first.content, first.content_type)
+    """Every issue on the list, page by page. A page that comes back without issues (the
+    session expired: observed at page 22 on 2026-12-15) is asked again in a new session."""
+
+    def start() -> tuple[httpx.Cookies, str]:
+        session = httpx.Cookies()
+        first = fetcher.fetch("GET", LIST_URL, session=session)
+        return session, dv.decode_html(first.content, first.content_type)
+
+    session, html1 = start()
     issues, total = parse_list(html1)
     yield from issues
     pages = -(-(total or 0) // PAGE_SIZE)
     if max_pages is not None:
         pages = min(pages, max_pages)
     for number in range(2, pages + 1):
-        got = fetcher.fetch(
-            "POST", LIST_URL, body=page_body(html1, number), session=session,
-            content_type="application/x-www-form-urlencoded",
-        )  # fmt: skip
-        found, _ = parse_list(dv.decode_html(got.content, got.content_type))
-        if not found:
-            raise ValueError(f"broeveList page {number}: no issues (session lost?)")
+        for attempt in range(4):
+            got = fetcher.fetch(
+                "POST", LIST_URL, body=page_body(html1, number), session=session,
+                content_type="application/x-www-form-urlencoded",
+            )  # fmt: skip
+            found, _ = parse_list(dv.decode_html(got.content, got.content_type))
+            if found:
+                break
+            if attempt == 3:
+                raise ValueError(f"broeveList page {number}: no issues after 4 sessions")
+            session, html1 = start()
         yield from found
 
 

@@ -58,7 +58,14 @@ def issues(
 ) -> None:
     """Every ДВ issue (number, date, idObj) from broeveList.faces, always read afresh."""
     fx = _fetcher(data, interval)
-    got = list(issues_mod.crawl(fx, max_pages=max_pages))
+    got: list[issues_mod.Issue] = []
+    try:
+        for i in issues_mod.crawl(fx, max_pages=max_pages):
+            got.append(i)
+    except Exception as exc:  # the issues read so far are still worth keeping
+        typer.echo(f"issue list stopped after {len(got)} issues: {exc}")
+    if not got:
+        raise typer.Exit(1)
     issues_mod.write(got, out)
     typer.echo(
         f"{len(got)} issues, {got[-1].date} … {got[0].date}; {fx.client.requests_sent} requests"

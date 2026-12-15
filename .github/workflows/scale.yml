@@ -6,6 +6,7 @@
 #
 # certify — certify <ref>'s data/export, sharded
 # export  — export <acts> (in corpus order) sharded by act, then certify it, sharded
+# compare — the certified export of scale run <from_run> against <compare>'s export
 # batch   — every law in force with a ДВ HTML base: recipes generated from the law index of
 #           bulk run <from_run> (bulk.yml crawl), exported with the curated acts, certified
 #
@@ -30,7 +31,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [certify, export, batch]
+        options: [certify, export, batch, compare]
       acts:
         description: "export: act slugs, space-separated, in corpus order"
         required: false
@@ -92,6 +93,41 @@ jobs:
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
              exclude: (.exclude // "ЗС"), limit: (.limit // "0"), publish: ((.publish // false) | tostring)}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
+
+  compare:
+    needs: params
+    if: needs.params.outputs.job == 'compare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: scale-export
+          path: scalework
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.compare }}
+          path: cmp
+          sparse-checkout: |
+            data/export
+            scripts
+      - name: Compare
+        run: |
+          if [ ! -f cmp/data/export/index.json ]; then
+            python3 scripts/export-store.py fetch --dir cmp/data/export --pointer cmp/data/export.json
+          fi
+          python3 scripts/same-certificate.py --ignore generatedAt cmp/data/export "$W/export" | tail -60 || true
+          diff -rq cmp/data/export "$W/export" | head -60 || true
+          echo "$(diff -rq cmp/data/export "$W/export" | wc -l) files differ in bytes"
+          for f in $(diff -rq cmp/data/export "$W/export" | grep -o 'acts/[a-z0-9]*\.json' | sort -u | head -5); do
+            echo "== $f"; python3 scripts/finding-diff.py cmp/data/export "$W/export" "$(basename "$f" .json)" 2>/dev/null | head -20 || true
+          done
 
   # ------------------------------------------------------------------ export, sharded by act
   export-plan:
@@ -592,7 +628,8 @@ jobs:
             diff -rq cmp/data/export "$W/export" | head -40 || true
             echo "$(diff -rq cmp/data/export "$W/export" | wc -l) files differ in bytes"
             echo '```'
-          } | tee "$W/compare.md" >> "$GITHUB_STEP_SUMMARY"
+          } > "$W/compare.md"
+          cat "$W/compare.md" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: scale-export

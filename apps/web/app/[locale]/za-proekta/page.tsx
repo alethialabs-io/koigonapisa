@@ -3,6 +3,7 @@
 
 import { AlethiaLockup } from "@alethialabs/brand/lockup";
 import type { Metadata } from "next";
+import { Link } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyButton } from "@/components/copy-button";
 import { Container } from "@/components/marks";
@@ -15,7 +16,7 @@ const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as cons
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.about" });
-  return { title: t("eyebrow"), description: t("p1") };
+  return { title: t("title"), description: t("p1") };
 }
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
@@ -30,8 +31,23 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         <p>{t("p2")}</p>
         <p>{t("p3")}</p>
       </div>
+      <section id="pomognete" aria-labelledby="help-h" className="mt-12 max-w-5xl scroll-mt-20">
+        <h2 id="help-h" className="text-xl tracking-tight">{t("helpTitle")}</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {([
+            ["/pregled", "helpLawyer"],
+            ["/vklyuchete-se", "helpCode"],
+            ["/podkrepa", "helpMoney"],
+          ] as const).map(([href, k]) => (
+            <Link key={href} href={href} className="mc-panel block p-6 hover:bg-surface-muted">
+              <h3 className="text-[16px] font-medium tracking-tight">{t(k)}</h3>
+              <p className="mt-2 text-[14px] text-text-secondary">{t(`${k}Text`)}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="mc-panel mt-12 max-w-3xl p-8" aria-labelledby="alethia-h">
-        <h2 id="alethia-h" className="vx-eyebrow">{t("builtBy")}</h2>
+        <h2 id="alethia-h" className="text-[15px] font-medium">{t("builtBy")}</h2>
         <a href="https://alethialabs.io" className="mt-5 inline-block text-text-primary hover:opacity-80" aria-label="Alethia Labs">
           <AlethiaLockup tag="labs" size={40} />
         </a>
@@ -44,7 +60,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </p>
       </section>
       <section id="press" className="mc-panel mt-8 max-w-3xl p-8" aria-labelledby="press-h">
-        <h2 id="press-h" className="vx-eyebrow">{t("press")}</h2>
+        <h2 id="press-h" className="text-[15px] font-medium">{t("press")}</h2>
         <p className="mt-4 text-text-secondary">{t("pressText")}</p>
         <h3 className="mt-6 text-[14px] font-medium">{t("pressLogos")}</h3>
         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">

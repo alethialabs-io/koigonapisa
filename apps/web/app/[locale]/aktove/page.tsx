@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
+import { Link } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Leaderboard } from "@/components/leaderboard";
 import { Container } from "@/components/marks";
@@ -22,6 +23,10 @@ export default async function ActsPage({ params }: { params: Promise<{ locale: s
     <Container className="py-14">
       <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
+      <p className="mt-4 flex gap-5 text-[13.5px]">
+        <Link href="/komisii" className="mc-link">{t("byCommittee")}</Link>
+        <Link href="/pokritie" className="mc-link">{t("sources")}</Link>
+      </p>
       <div className="mt-10">
         <Leaderboard rows={getIndex().acts} lang={locale as Lang} />
       </div>

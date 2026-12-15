@@ -19,6 +19,8 @@ RUN pnpm --filter web build
 
 FROM mirror.gcr.io/library/node:24-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+# Bounded heap: the data layer keeps only a catalog in memory and loads acts on demand (docs/RENDERING.md).
+ENV NODE_OPTIONS=--max-old-space-size=384
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
 COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static

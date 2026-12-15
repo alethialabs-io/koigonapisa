@@ -6,7 +6,8 @@ import { CheckBox } from "@/components/check-box";
 import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { actHeadline, indexHeadline } from "@/lib/buckets";
-import { getIndex, latestBreaks } from "@/lib/data";
+import { brokenAge } from "@/lib/broken-age";
+import { getAllFindings, getIndex, latestBreaks } from "@/lib/data";
 import { formatDate, formatDv } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { checkExample } from "@/lib/view";
@@ -27,6 +28,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     .slice(0, 5);
   const breaks = latestBreaks(5);
   const head = indexHeadline(index);
+  const age = brokenAge(getAllFindings(), index.asOf);
+  const numLocale = lang === "en" ? "en" : "bg";
 
   return (
     <>
@@ -38,15 +41,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <span className="text-text-tertiary">{t("figureActs", { count: index.totals.acts })}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
-          <p className="mt-4 font-mono text-[12px] tabular text-text-tertiary">
-            {t("secondary", {
-              proven: index.totals.proven,
-              signal: head.signals,
-              deliberate: head.deliberate,
-              references: index.totals.references,
-              date: formatDate(index.asOf, lang),
-            })}
-          </p>
+          {age ? (
+            <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-x-8 gap-y-6 border-y border-border py-6 md:grid-cols-4">
+              {[
+                [index.totals.references.toLocaleString(numLocale), t("facts.references")],
+                [t("facts.yearsValue", { years: age.median.toLocaleString(numLocale, { maximumFractionDigits: 1 }) }), t("facts.median")],
+                [String(age.overTen), t("facts.overTen")],
+                [t("facts.yearsValue", { years: age.max.toLocaleString(numLocale, { maximumFractionDigits: 1 }) }), t("facts.oldest")],
+              ].map(([v, l]) => (
+                <div key={l} className="flex flex-col-reverse">
+                  <dt className="mt-2 text-[13px] text-text-secondary">{l}</dt>
+                  <dd className="font-mono text-[28px] font-medium leading-none tabular">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <p className="mt-3 text-[12.5px] text-text-tertiary">{t("asOf", { date: formatDate(index.asOf, lang) })}</p>
           <section aria-labelledby="check-h" className="mc-panel mt-10 max-w-3xl bg-background p-5 md:p-6">
             <h2 id="check-h" className="text-xl tracking-tight">{tc("title")}</h2>
             <p className="mt-1 text-[14px] text-text-secondary">{tc("lede")}</p>

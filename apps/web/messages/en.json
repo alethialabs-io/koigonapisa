@@ -91,13 +91,20 @@
     "figure": "{count, plural, one {# dead reference} other {# dead references}}",
     "figureActs": "in {count, plural, one {# act} other {# acts}}",
     "lede": "We check every cross-reference in Bulgarian law: does it lead to a provision in force on the day you ask about? Every finding has a Lean 4 theorem and a link to the State Gazette.",
-    "secondary": "Checked by the Lean 4 kernel · {proven} confirmed by lawyers (review pending) · {signal} signals (each range once, apart) · {deliberate} deliberate references, not counted · {references} references checked · data as of {date}",
     "ctaActs": "See the leaderboard",
     "ctaMethod": "How we check",
     "leaderboard": "Most affected acts",
     "leaderboardAll": "All acts",
     "latest": "Latest breaks",
-    "latestBy": "by State Gazette issue"
+    "latestBy": "by State Gazette issue",
+    "facts": {
+      "references": "references in these acts",
+      "median": "median time dead",
+      "overTen": "dead for over 10 years",
+      "oldest": "the oldest",
+      "yearsValue": "{years} yrs"
+    },
+    "asOf": "Data as of {date}"
   },
   "acts": {
     "eyebrow": "Leaderboard",

@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 4148,
+      "references": 4153,
       "findings": {
         "proven": 0,
         "probable": 6,
@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 3859,
-      "ok": 3457,
+      "checked": 3865,
+      "ok": 3463,
       "inactive": 390,
       "defect": 12,
-      "outOfScope": 789,
+      "outOfScope": 787,
       "unchecked": 0,
       "modules": [
         "Corpus.KzRefs0",
@@ -44,10 +44,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 4648,
-      "inScope": 3859,
-      "outside": 543,
-      "wholeAct": 246,
+      "extracted": 4652,
+      "inScope": 3865,
+      "outside": 536,
+      "wholeAct": 251,
       "steps": 903,
       "failedSteps": 12,
       "failedAnnexSteps": 1,
@@ -394650,7 +394650,7 @@
         "slug": "chl-68/al-5"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "sec",
@@ -394660,7 +394660,7 @@
             "zone": "dr"
           }
         ],
-        "label": "§ 2 от ДР на Закона за мерките срещу изпирането на пари",
+        "label": "§ 2 от ДР на ЗМИП",
         "slug": "dr/par-2"
       },
       "kind": "definition",
@@ -394671,7 +394671,9 @@
         "from": "2018-03-31"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v23050001024_7_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -394781,7 +394783,7 @@
         "to": "2018-02-16"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000002560_7_0",
+        "theorem": "Corpus.KzRefs2.v29000002560_7_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -394891,9 +394893,53 @@
         "from": "2018-02-16"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000003072_7_0",
+        "theorem": "Corpus.KzRefs2.v29000003072_7_0",
         "index": 0,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "kz-chl-68-al-7-t-5--r1",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 68,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 68, ал. 7, т. 5 от КЗ",
+        "slug": "chl-68/al-7/t-5"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 183,
+      "end": 225,
+      "live": {
+        "from": "2016-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -422506,6 +422552,50 @@
         "theorem": "Corpus.KzRefs0.v7000076288_7_0",
         "index": 10,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "kz-chl-150-al-1-t-3--r1",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 150,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 150, ал. 1, т. 3 от КЗ",
+        "slug": "chl-150/al-1/t-3"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 83,
+      "end": 125,
+      "live": {
+        "from": "2016-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -499125,7 +499215,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v31000025088_7_0",
+        "theorem": "Corpus.KzRefs2.v32000025088_7_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -499178,7 +499268,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v31000025600_7_0",
+        "theorem": "Corpus.KzRefs2.v32000025600_7_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -502369,7 +502459,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v31000182784_7_0",
+        "theorem": "Corpus.KzRefs2.v32000182784_7_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -509003,7 +509093,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v31000025600_7_0",
+        "theorem": "Corpus.KzRefs2.v32000025600_7_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -524439,7 +524529,7 @@
         "slug": "chl-566/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -524448,64 +524538,20 @@
             "sup": 0
           }
         ],
-        "label": "чл. 2 от Закона за мерките срещу изпирането на пари и финансиране на тероризъм по смисъла на Закона за мерките срещу финансирането на тероризма",
+        "label": "чл. 2 от ЗМИП",
         "slug": "chl-2"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 2 от Закона за мерките срещу изпирането на пари и финансиране на тероризъм по смисъла на Закона за мерките срещу финансирането на тероризма",
+      "quote": "по смисъла на чл. 2 от Закона за мерките срещу изпирането на пари",
       "start": 139,
-      "end": 296,
+      "end": 204,
       "live": {
-        "from": "2016-01-01",
-        "to": "2025-06-21"
+        "from": "2016-01-01"
       },
       "kernel": {
-        "scope": "outside"
-      }
-    },
-    {
-      "id": "kz-chl-566-al-2--r2",
-      "src": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "art",
-            "n": 566,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 566, ал. 2 от КЗ",
-        "slug": "chl-566/al-2"
-      },
-      "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "art",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 2 от Закона за мерките срещу изпирането на пари и финансиране на тероризъм по смисъла на Закона за мерките срещу финансирането на тероризма и на разпространението на оръжия за масово унищожение",
-        "slug": "chl-2"
-      },
-      "kind": "definition",
-      "quote": "по смисъла на чл. 2 от Закона за мерките срещу изпирането на пари и финансиране на тероризъм по смисъла на Закона за мерките срещу финансирането на тероризма и на разпространението на оръжия за масово унищожение",
-      "start": 139,
-      "end": 350,
-      "live": {
-        "from": "2025-06-21"
-      },
-      "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v23000001024_7_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -559455,7 +559501,7 @@
         "to": "2018-02-16"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000037376_7_0",
+        "theorem": "Corpus.KzRefs2.v29000037376_7_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -559516,7 +559562,7 @@
         "to": "2023-10-10"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000077824_7_0",
+        "theorem": "Corpus.KzRefs2.v29000077824_7_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -559577,7 +559623,7 @@
         "to": "2023-10-10"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000077824_7_0",
+        "theorem": "Corpus.KzRefs2.v29000077824_7_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -560015,7 +560061,7 @@
         "from": "2023-10-10"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000077824_7_0",
+        "theorem": "Corpus.KzRefs2.v29000077824_7_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -560075,7 +560121,7 @@
         "from": "2023-10-10"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000077824_7_0",
+        "theorem": "Corpus.KzRefs2.v29000077824_7_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -572765,6 +572811,50 @@
       "end": 143,
       "live": {
         "from": "2017-11-21"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kz-chl-40-al-2-t-11--r1",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 40,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 40, ал. 2, т. 11 от КЗ",
+        "slug": "chl-40/al-2/t-11"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 418,
+      "end": 460,
+      "live": {
+        "from": "2023-10-10"
       },
       "kernel": {
         "scope": "act"
@@ -600588,7 +600678,7 @@
         "slug": "dr/par-1/t-23/b-d"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "sec",
@@ -600604,7 +600694,7 @@
             "sup": 0
           }
         ],
-        "label": "§ 2, ал. 1 от ДР на Закона за мерките срещу изпирането на пари",
+        "label": "§ 2, ал. 1 от ДР на ЗМИП",
         "slug": "dr/par-2/al-1"
       },
       "kind": "definition",
@@ -600615,7 +600705,9 @@
         "from": "2023-10-10"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v23050001024_7_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -603519,6 +603611,50 @@
       }
     },
     {
+      "id": "kz-chl-587-al-1-t-5--r1",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 587,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 587, ал. 1, т. 5 от КЗ",
+        "slug": "chl-587/al-1/t-5"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 27,
+      "end": 69,
+      "live": {
+        "from": "2025-06-21"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "kz-chl-587-al-13--r1",
       "src": {
         "act": "kz",
@@ -603600,7 +603736,7 @@
         "slug": "chl-587/al-13"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -603615,7 +603751,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 123а, ал. 1 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 123а, ал. 1 от ЗМИП",
         "slug": "chl-123a/al-1"
       },
       "kind": "explicit",
@@ -603626,7 +603762,9 @@
         "from": "2025-06-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v23000062984_7_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -603651,7 +603789,7 @@
         "slug": "chl-587/al-13"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -603666,7 +603804,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 123а, ал. 3 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 123а, ал. 3 от ЗМИП",
         "slug": "chl-123a/al-3"
       },
       "kind": "explicit",
@@ -603677,7 +603815,9 @@
         "from": "2025-06-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v23000062984_7_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -603702,7 +603842,45 @@
         "slug": "chl-587/al-14"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 177,
+      "end": 219,
+      "live": {
+        "from": "2025-06-21"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kz-chl-587-al-14--r2",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 587,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 14,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 587, ал. 14 от КЗ",
+        "slug": "chl-587/al-14"
+      },
+      "tgt": {
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -603711,7 +603889,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 122 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 122 от ЗМИП",
         "slug": "chl-122"
       },
       "kind": "explicit",
@@ -603722,7 +603900,9 @@
         "from": "2025-06-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v23000062464_7_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -623917,7 +624097,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624004,7 +624184,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624108,7 +624288,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624191,7 +624371,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624275,7 +624455,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624359,7 +624539,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624443,7 +624623,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624572,7 +624752,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624677,7 +624857,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624801,7 +624981,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624917,7 +625097,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -625034,7 +625214,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

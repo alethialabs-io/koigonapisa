@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 1454,
+      "references": 1455,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -27,8 +27,8 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 1400,
-      "ok": 1392,
+      "checked": 1401,
+      "ok": 1393,
       "inactive": 0,
       "defect": 8,
       "outOfScope": 54,
@@ -41,10 +41,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1454,
-      "inScope": 1400,
-      "outside": 10,
-      "wholeAct": 44,
+      "extracted": 1455,
+      "inScope": 1401,
+      "outside": 9,
+      "wholeAct": 45,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -158574,7 +158574,7 @@
         "slug": "chl-253/al-3/t-5"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -158583,7 +158583,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 4 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 4 от ЗМИП",
         "slug": "chl-4"
       },
       "kind": "explicit",
@@ -158594,7 +158594,9 @@
         "from": "2026-06-20"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.NkRefs1.v23000002048_8_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -159201,6 +159203,38 @@
         "theorem": "Corpus.NkRefs0.v8000129544_8_0",
         "index": 0,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "nk-chl-253b--r1",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 253,
+            "s": 2,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 253б от НК",
+        "slug": "chl-253b"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 61,
+      "end": 103,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -193530,7 +193564,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193626,7 +193660,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193716,7 +193750,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193806,7 +193840,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193902,7 +193936,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193998,7 +194032,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -194088,7 +194122,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -194190,7 +194224,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

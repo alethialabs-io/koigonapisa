@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 2162,
+      "references": 2168,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -28,11 +28,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 2109,
-      "ok": 1945,
+      "checked": 2112,
+      "ok": 1948,
       "inactive": 158,
       "defect": 6,
-      "outOfScope": 224,
+      "outOfScope": 227,
       "unchecked": 0,
       "modules": [
         "Corpus.DopkRefs0",
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2333,
-      "inScope": 2109,
-      "outside": 61,
-      "wholeAct": 163,
+      "extracted": 2339,
+      "inScope": 2112,
+      "outside": 58,
+      "wholeAct": 169,
       "steps": 305,
       "failedSteps": 3,
       "failedAnnexSteps": 0,
@@ -218484,6 +218484,94 @@
       }
     },
     {
+      "id": "dopk-chl-12-al-9-t-1--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 12, ал. 9, т. 1 от ДОПК",
+        "slug": "chl-12/al-9/t-1"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 72,
+      "end": 114,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "dopk-chl-12-al-9-t-2--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 9,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 12, ал. 9, т. 2 от ДОПК",
+        "slug": "chl-12/al-9/t-2"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 110,
+      "end": 152,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "dopk-chl-12-al-9-t-3--r1",
       "src": {
         "act": "dopk",
@@ -218511,7 +218599,7 @@
         "slug": "chl-12/al-9/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -218526,7 +218614,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 61, ал. 1 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 61, ал. 1 от ЗМИП",
         "slug": "chl-61/al-1"
       },
       "kind": "explicit",
@@ -218537,7 +218625,9 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.DopkRefs1.v23000031232_2_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -218568,7 +218658,7 @@
         "slug": "chl-12/al-9/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -218583,7 +218673,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 62, ал. 1 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 62, ал. 1 от ЗМИП",
         "slug": "chl-62/al-1"
       },
       "kind": "explicit",
@@ -218594,7 +218684,9 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.DopkRefs1.v23000031744_2_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -218625,7 +218717,7 @@
         "slug": "chl-12/al-9/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zmip",
         "path": [
           {
             "t": "art",
@@ -218640,7 +218732,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 63, ал. 4 от Закона за мерките срещу изпирането на пари",
+        "label": "чл. 63, ал. 4 от ЗМИП",
         "slug": "chl-63/al-4"
       },
       "kind": "explicit",
@@ -218651,7 +218743,9 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.DopkRefs1.v23000032256_2_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -229572,7 +229666,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 7,
         "verdict": "ok"
       }
@@ -256359,6 +256453,44 @@
       }
     },
     {
+      "id": "dopk-chl-142t-al-5--r3",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 142,
+            "s": 19,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 142т, ал. 5 от ДОПК",
+        "slug": "chl-142t/al-5"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 115,
+      "end": 157,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "dopk-chl-142u-al-1--r1",
       "src": {
         "act": "dopk",
@@ -258759,7 +258891,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v28000046080_2_0",
+        "theorem": "Corpus.DopkRefs1.v29000046080_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -259523,7 +259655,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v28000046080_2_0",
+        "theorem": "Corpus.DopkRefs1.v29000046080_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -267740,6 +267872,56 @@
         "theorem": "Corpus.DopkRefs0.v2000073456_2_0",
         "index": 0,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "dopk-chl-143ya-al-4-t-12-b-v--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 143,
+            "s": 30,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 12,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 143я, ал. 4, т. 12, б. „в“ от ДОПК",
+        "slug": "chl-143ya/al-4/t-12/b-v"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 45,
+      "end": 87,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -283585,7 +283767,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v31000068608_2_0",
+        "theorem": "Corpus.DopkRefs1.v32000068608_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283632,7 +283814,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v31000069120_2_0",
+        "theorem": "Corpus.DopkRefs1.v32000069120_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283685,7 +283867,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v31000069120_2_0",
+        "theorem": "Corpus.DopkRefs1.v32000069120_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -306236,6 +306418,45 @@
       }
     },
     {
+      "id": "dopk-dr-par-1a-t-45--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 1,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 45,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1а, т. 45 от ДР на ДОПК",
+        "slug": "dr/par-1a/t-45"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 530,
+      "end": 572,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "dopk-dr-par-1a-t-47-b-b--r1",
       "src": {
         "act": "dopk",
@@ -323657,7 +323878,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -323705,7 +323926,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000003072_2_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -323765,7 +323986,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -323825,7 +324046,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -323879,7 +324100,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -323927,7 +324148,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000003072_2_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -323986,7 +324207,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -324045,7 +324266,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -324098,7 +324319,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000002560_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000002560_2_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -324145,7 +324366,7 @@
         "from": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000003072_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -324402,7 +324623,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000003072_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000003072_2_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -325708,7 +325929,7 @@
         "to": "2024-05-03"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000010240_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000010240_2_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -326033,7 +326254,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000010240_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000010240_2_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -326250,7 +326471,7 @@
         "to": "2026-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000010240_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000010240_2_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -327904,7 +328125,7 @@
         "from": "2024-05-02"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000006656_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000006656_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -335813,6 +336034,44 @@
       }
     },
     {
+      "id": "dopk-chl-142ya5-al-6--r2",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 142,
+            "s": 30,
+            "sup": 5
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 142я5, ал. 6 от ДОПК",
+        "slug": "chl-142ya5/al-6"
+      },
+      "tgt": {
+        "act": "zmip",
+        "path": [],
+        "label": "ЗМИП",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за мерките срещу изпирането на пари",
+      "start": 342,
+      "end": 384,
+      "live": {
+        "from": "2026-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "dopk-chl-142ya5-al-7--r1",
       "src": {
         "act": "dopk",
@@ -342524,7 +342783,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342634,7 +342893,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342722,7 +342981,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342809,7 +343068,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342902,7 +343161,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T14:33:11+00:00",
+        "checked": "2026-12-15T16:25:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

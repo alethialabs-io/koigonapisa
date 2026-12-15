@@ -333,3 +333,12 @@ def test_zzdet_readings() -> None:
     assert text["chl-3"] == "Мярката по чл. 1, т. 1 се променя."
     assert text["dr/par-1/t-2"] == "„Закрила“ е закрила."
     assert text["dr/par-1/t-9"] == "„Риск“ е риск."
+
+
+def test_and_or_is_no_slash_form() -> None:
+    # ППЗДДС чл. 73, ал. 10: "думите „чл. 154, 156 и/или 157а“" — "и/или" is no "word/ending"
+    from murtvi.amend.engine import _SLASH_FORM_RE, _slash_form
+
+    assert _SLASH_FORM_RE.search("чл. 154, 156 и/или 157а") is None
+    assert _slash_form("общински/те служби", 1) == "общинските служби"
+    assert _slash_form("ръководителя/ят на", 1) == "ръководителят на"

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:28:45Z",
+  "generatedAt": "2026-12-15T02:45:50Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -343,20 +343,20 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 4142,
+        "references": 4144,
         "findings": {
           "proven": 0,
-          "probable": 7,
+          "probable": 5,
           "signal": 6
         }
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 3790,
-        "ok": 3414,
+        "checked": 3787,
+        "ok": 3413,
         "inactive": 363,
-        "defect": 13,
-        "outOfScope": 853,
+        "defect": 11,
+        "outOfScope": 858,
         "unchecked": 0,
         "modules": [
           "Corpus.KzRefs0",
@@ -367,9 +367,9 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 4643,
-        "inScope": 3790,
-        "outside": 612,
+        "extracted": 4645,
+        "inScope": 3787,
+        "outside": 617,
         "wholeAct": 241,
         "steps": 903,
         "failedSteps": 13,
@@ -1512,14 +1512,14 @@
   ],
   "totals": {
     "acts": 28,
-    "references": 35213,
+    "references": 35215,
     "proven": 0,
-    "probable": 88,
+    "probable": 86,
     "signal": 98,
-    "extracted": 49234,
-    "inScope": 43758,
-    "checked": 43758,
-    "outside": 2788,
+    "extracted": 49236,
+    "inScope": 43755,
+    "checked": 43755,
+    "outside": 2793,
     "wholeAct": 2688,
     "steps": 15525,
     "failedSteps": 556,

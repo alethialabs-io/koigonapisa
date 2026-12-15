@@ -38965,24 +38965,6 @@
       "inDegree": 3
     },
     {
-      "id": "kz/chl-24/al-1",
-      "act": "kz",
-      "label": "чл. 24, ал. 1 от КЗ",
-      "inDegree": 1
-    },
-    {
-      "id": "kz/chl-24/al-1/t-1",
-      "act": "kz",
-      "label": "чл. 24, ал. 1, т. 1 от КЗ",
-      "inDegree": 1
-    },
-    {
-      "id": "kz/chl-24/al-1/t-2",
-      "act": "kz",
-      "label": "чл. 24, ал. 1, т. 2 от КЗ",
-      "inDegree": 1
-    },
-    {
       "id": "kz/chl-26/al-2",
       "act": "kz",
       "label": "чл. 26, ал. 2 от КЗ",
@@ -43667,6 +43649,12 @@
       "act": "kz",
       "label": "чл. 229, ал. 3 от КЗ",
       "inDegree": 0
+    },
+    {
+      "id": "kz/chl-24/al-1",
+      "act": "kz",
+      "label": "чл. 24, ал. 1 от КЗ",
+      "inDegree": 1
     },
     {
       "id": "kz/chl-230/al-1",
@@ -49906,7 +49894,7 @@
       "id": "kz/chl-573/t-3",
       "act": "kz",
       "label": "чл. 573, т. 3 от КЗ",
-      "inDegree": 2
+      "inDegree": 1
     },
     {
       "id": "kz/chl-573/t-4",
@@ -213055,24 +213043,6 @@
       }
     },
     {
-      "source": "kz/chl-24/al-1",
-      "target": "kz/chl-24/al-1/t-1",
-      "status": "defect",
-      "finding": "kz-chl-24-al-1--r1",
-      "live": {
-        "from": "2016-01-01"
-      }
-    },
-    {
-      "source": "kz/chl-24/al-1",
-      "target": "kz/chl-24/al-1/t-2",
-      "status": "defect",
-      "finding": "kz-chl-24-al-1--r2",
-      "live": {
-        "from": "2016-01-01"
-      }
-    },
-    {
       "source": "kz/chl-26/al-2",
       "target": "kz/chl-26/al-1",
       "status": "ok",
@@ -230373,14 +230343,6 @@
     {
       "source": "kz/chl-573/t-3",
       "target": "kz/chl-573/t-2",
-      "status": "ok",
-      "live": {
-        "from": "2016-01-01"
-      }
-    },
-    {
-      "source": "kz/chl-573/t-3",
-      "target": "kz/chl-573/t-3",
       "status": "ok",
       "live": {
         "from": "2016-01-01"

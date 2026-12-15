@@ -20,20 +20,20 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 4142,
+      "references": 4144,
       "findings": {
         "proven": 0,
-        "probable": 7,
+        "probable": 5,
         "signal": 6
       }
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 3790,
-      "ok": 3414,
+      "checked": 3787,
+      "ok": 3413,
       "inactive": 363,
-      "defect": 13,
-      "outOfScope": 853,
+      "defect": 11,
+      "outOfScope": 858,
       "unchecked": 0,
       "modules": [
         "Corpus.KzRefs0",
@@ -44,9 +44,9 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 4643,
-      "inScope": 3790,
-      "outside": 612,
+      "extracted": 4645,
+      "inScope": 3787,
+      "outside": 617,
       "wholeAct": 241,
       "steps": 903,
       "failedSteps": 13,
@@ -379870,20 +379870,8 @@
         "slug": "chl-24/al-1"
       },
       "tgt": {
-        "act": "kz",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 24,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "item",
             "n": 1,
@@ -379891,20 +379879,18 @@
             "sup": 0
           }
         ],
-        "label": "чл. 24, ал. 1, т. 1 от КЗ",
-        "slug": "chl-24/al-1/t-1"
+        "label": "т. 1 от приложение № 1",
+        "slug": "t-1"
       },
       "kind": "explicit",
-      "quote": "по т. 1 и/или 2",
+      "quote": "по т. 1 и/или 2 от раздел II, буква „А“ от приложение № 1",
       "start": 256,
-      "end": 271,
+      "end": 313,
       "live": {
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs0.v7000012288_7_0",
-        "index": 1,
-        "verdict": "defect:dangling"
+        "scope": "outside"
       }
     },
     {
@@ -379929,6 +379915,32 @@
         "slug": "chl-24/al-1"
       },
       "tgt": {
+        "act": "unresolved",
+        "path": [
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "т. 2 от приложение № 1",
+        "slug": "t-2"
+      },
+      "kind": "explicit",
+      "quote": "по т. 1 и/или 2 от раздел II, буква „А“ от приложение № 1",
+      "start": 256,
+      "end": 313,
+      "live": {
+        "from": "2016-01-01"
+      },
+      "kernel": {
+        "scope": "outside"
+      }
+    },
+    {
+      "id": "kz-chl-24-al-1--r3",
+      "src": {
         "act": "kz",
         "path": [
           {
@@ -379942,7 +379954,59 @@
             "n": 1,
             "s": 0,
             "sup": 0
+          }
+        ],
+        "label": "чл. 24, ал. 1 от КЗ",
+        "slug": "chl-24/al-1"
+      },
+      "tgt": {
+        "act": "unresolved",
+        "path": [
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "т. 1 от приложение № 1",
+        "slug": "t-1"
+      },
+      "kind": "explicit",
+      "quote": "по т. 1 и/или 2 от раздел II, буква „А“ на приложение № 1",
+      "start": 450,
+      "end": 507,
+      "live": {
+        "from": "2016-01-01"
+      },
+      "kernel": {
+        "scope": "outside"
+      }
+    },
+    {
+      "id": "kz-chl-24-al-1--r4",
+      "src": {
+        "act": "kz",
+        "path": [
+          {
+            "t": "art",
+            "n": 24,
+            "s": 0,
+            "sup": 0
           },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 24, ал. 1 от КЗ",
+        "slug": "chl-24/al-1"
+      },
+      "tgt": {
+        "act": "unresolved",
+        "path": [
           {
             "t": "item",
             "n": 2,
@@ -379950,20 +380014,18 @@
             "sup": 0
           }
         ],
-        "label": "чл. 24, ал. 1, т. 2 от КЗ",
-        "slug": "chl-24/al-1/t-2"
+        "label": "т. 2 от приложение № 1",
+        "slug": "t-2"
       },
       "kind": "explicit",
-      "quote": "по т. 1 и/или 2",
-      "start": 256,
-      "end": 271,
+      "quote": "по т. 1 и/или 2 от раздел II, буква „А“ на приложение № 1",
+      "start": 450,
+      "end": 507,
       "live": {
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs0.v7000012288_7_0",
-        "index": 2,
-        "verdict": "defect:dangling"
+        "scope": "outside"
       }
     },
     {
@@ -527713,14 +527775,8 @@
         "slug": "chl-573/t-3"
       },
       "tgt": {
-        "act": "kz",
+        "act": "unresolved",
         "path": [
-          {
-            "t": "art",
-            "n": 573,
-            "s": 0,
-            "sup": 0
-          },
           {
             "t": "item",
             "n": 3,
@@ -527728,21 +527784,18 @@
             "sup": 0
           }
         ],
-        "label": "чл. 573, т. 3 от КЗ",
-        "slug": "chl-573/t-3"
+        "label": "т. 3 от приложение № 1",
+        "slug": "t-3"
       },
       "kind": "explicit",
-      "quote": "по т. 3",
+      "quote": "по т. 3 от раздел II, буква „А“ от приложение № 1",
       "start": 49,
-      "end": 56,
+      "end": 98,
       "live": {
         "from": "2016-01-01"
       },
-      "intended": 3754,
       "kernel": {
-        "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 3,
-        "verdict": "ok"
+        "scope": "outside"
       }
     },
     {
@@ -527795,7 +527848,7 @@
       "intended": 3754,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 4,
+        "index": 3,
         "verdict": "ok"
       }
     },
@@ -527849,7 +527902,7 @@
       "intended": 3755,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 5,
+        "index": 4,
         "verdict": "ok"
       }
     },
@@ -527903,7 +527956,7 @@
       "intended": 3758,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 6,
+        "index": 5,
         "verdict": "ok"
       }
     },
@@ -528023,7 +528076,7 @@
       "intended": 3759,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 7,
+        "index": 6,
         "verdict": "ok"
       }
     },
@@ -528191,7 +528244,7 @@
       "intended": 3757,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 8,
+        "index": 7,
         "verdict": "ok"
       }
     },
@@ -528245,7 +528298,7 @@
       "intended": 3760,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000293376_7_0",
-        "index": 9,
+        "index": 8,
         "verdict": "ok"
       }
     },
@@ -623426,192 +623479,6 @@
   ],
   "findings": [
     {
-      "id": "kz-chl-24-al-1--r1",
-      "act": "kz",
-      "reference": "kz-chl-24-al-1--r1",
-      "src": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "art",
-            "n": 24,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 24, ал. 1 от КЗ",
-        "slug": "chl-24/al-1"
-      },
-      "tgt": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "art",
-            "n": 24,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 24, ал. 1, т. 1 от КЗ",
-        "slug": "chl-24/al-1/t-1"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2016-01-01"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99637",
-          "sha256": "d17180b3550c22004ef8b77c334a9d8c0268214865107a4c201f2421130de2de",
-          "quote": "по т. 1 и/или 2",
-          "fact": "чл. 24, ал. 1 от КЗ препраща към чл. 24, ал. 1, т. 1 от КЗ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99637",
-          "sha256": "d17180b3550c22004ef8b77c334a9d8c0268214865107a4c201f2421130de2de",
-          "fact": "чл. 24, ал. 1, т. 1 от КЗ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kz",
-        "theorem": "Corpus.Kz.f_kz_chl_24_al_1__r1",
-        "statement": "check corpus r_kz_chl_24_al_1__r1 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_kz_chl_24_al_1__r1 = some (ymd 2016 1 1)",
-        "source": "/-- чл. 24, ал. 1 от КЗ → чл. 24, ал. 1, т. 1 от КЗ -/\ndef r_kz_chl_24_al_1__r1 : Reference :=\n  ⟨⟨7, [.art 24 0 0, .para 1 0 0]⟩, ⟨7, [.art 24 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2016 1 1), none⟩, none⟩\ntheorem f_kz_chl_24_al_1__r1 : check corpus r_kz_chl_24_al_1__r1 (ymd 2026 12 15) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (7000012288, g7000012288)) (mem_join in_bk_Kz_1 (List.mem_of_getElem? (i := 9) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kz_chl_24_al_1__r1_blame : firstBreak corpus r_kz_chl_24_al_1__r1 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000012288, g7000012288)) (mem_join in_bk_Kz_1 (List.mem_of_getElem? (i := 9) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T02:32:31+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 24, ал. 1 от КЗ препраща към чл. 24, ал. 1, т. 1 от КЗ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 24(1) of КЗ cites Art. 24(1), item 1 of КЗ, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "born-broken",
-        "enacted": "2016-01-01"
-      },
-      "basis": "proved",
-      "lexifinaKind": "danglingRef"
-    },
-    {
-      "id": "kz-chl-24-al-1--r2",
-      "act": "kz",
-      "reference": "kz-chl-24-al-1--r2",
-      "src": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "art",
-            "n": 24,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 24, ал. 1 от КЗ",
-        "slug": "chl-24/al-1"
-      },
-      "tgt": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "art",
-            "n": 24,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 24, ал. 1, т. 2 от КЗ",
-        "slug": "chl-24/al-1/t-2"
-      },
-      "kind": "dangling",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2016-01-01"
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99637",
-          "sha256": "d17180b3550c22004ef8b77c334a9d8c0268214865107a4c201f2421130de2de",
-          "quote": "по т. 1 и/или 2",
-          "fact": "чл. 24, ал. 1 от КЗ препраща към чл. 24, ал. 1, т. 2 от КЗ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=99637",
-          "sha256": "d17180b3550c22004ef8b77c334a9d8c0268214865107a4c201f2421130de2de",
-          "fact": "чл. 24, ал. 1, т. 2 от КЗ не е създадена нито в обнародвания текст, нито с изменение"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kz",
-        "theorem": "Corpus.Kz.f_kz_chl_24_al_1__r2",
-        "statement": "check corpus r_kz_chl_24_al_1__r2 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_kz_chl_24_al_1__r2 = some (ymd 2016 1 1)",
-        "source": "/-- чл. 24, ал. 1 от КЗ → чл. 24, ал. 1, т. 2 от КЗ -/\ndef r_kz_chl_24_al_1__r2 : Reference :=\n  ⟨⟨7, [.art 24 0 0, .para 1 0 0]⟩, ⟨7, [.art 24 0 0, .para 1 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2016 1 1), none⟩, none⟩\ntheorem f_kz_chl_24_al_1__r2 : check corpus r_kz_chl_24_al_1__r2 (ymd 2026 12 15) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (7000012288, g7000012288)) (mem_join in_bk_Kz_1 (List.mem_of_getElem? (i := 9) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kz_chl_24_al_1__r2_blame : firstBreak corpus r_kz_chl_24_al_1__r2 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000012288, g7000012288)) (mem_join in_bk_Kz_1 (List.mem_of_getElem? (i := 9) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T02:32:31+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 24, ал. 1 от КЗ препраща към чл. 24, ал. 1, т. 2 от КЗ, но такава разпоредба няма в нито една редакция на закона, възстановена от Държавен вестник. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 24(1) of КЗ cites Art. 24(1), item 2 of КЗ, but no such provision exists in any version of the act rebuilt from the State Gazette. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "born-broken",
-        "enacted": "2016-01-01"
-      },
-      "basis": "proved",
-      "lexifinaKind": "danglingRef"
-    },
-    {
       "id": "kz-chl-40-al-6--r1",
       "act": "kz",
       "reference": "kz-chl-40-al-6--r1",
@@ -623690,7 +623557,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623777,7 +623644,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623881,7 +623748,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623964,7 +623831,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624048,7 +623915,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624132,7 +623999,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624216,7 +624083,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624345,7 +624212,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624450,7 +624317,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624566,7 +624433,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624683,7 +624550,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:32:31+00:00",
+        "checked": "2026-12-15T02:49:47+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

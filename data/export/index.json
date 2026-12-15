@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:17:34Z",
+  "generatedAt": "2026-12-15T01:00:08Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -721,7 +721,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2765,
+        "references": 2767,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -730,8 +730,8 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 3869,
-        "ok": 2372,
+        "checked": 3871,
+        "ok": 2374,
         "inactive": 1488,
         "defect": 9,
         "outOfScope": 582,
@@ -744,8 +744,8 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 4451,
-        "inScope": 3869,
+        "extracted": 4453,
+        "inScope": 3871,
         "outside": 188,
         "wholeAct": 394,
         "steps": 1589,
@@ -1456,13 +1456,13 @@
   ],
   "totals": {
     "acts": 27,
-    "references": 31053,
+    "references": 31055,
     "proven": 0,
     "probable": 81,
     "signal": 92,
-    "extracted": 44568,
-    "inScope": 39922,
-    "checked": 39922,
+    "extracted": 44570,
+    "inScope": 39924,
+    "checked": 39924,
     "outside": 2220,
     "wholeAct": 2426,
     "steps": 14622,

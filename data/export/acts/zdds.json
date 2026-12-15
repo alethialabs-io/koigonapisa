@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 2765,
+      "references": 2767,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -29,8 +29,8 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 3869,
-      "ok": 2372,
+      "checked": 3871,
+      "ok": 2374,
       "inactive": 1488,
       "defect": 9,
       "outOfScope": 582,
@@ -43,8 +43,8 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 4451,
-      "inScope": 3869,
+      "extracted": 4453,
+      "inScope": 3871,
       "outside": 188,
       "wholeAct": 394,
       "steps": 1589,
@@ -336487,7 +336487,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 34,
+        "index": 36,
         "verdict": "ok"
       }
     },
@@ -336547,7 +336547,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 35,
+        "index": 37,
         "verdict": "ok"
       }
     },
@@ -336775,7 +336775,7 @@
       "intended": 2739,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 36,
+        "index": 38,
         "verdict": "inactive"
       }
     },
@@ -336836,7 +336836,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 37,
+        "index": 39,
         "verdict": "inactive"
       }
     },
@@ -336950,7 +336950,7 @@
       "intended": 2739,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 38,
+        "index": 40,
         "verdict": "ok"
       }
     },
@@ -337010,7 +337010,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 39,
+        "index": 41,
         "verdict": "ok"
       }
     },
@@ -337233,7 +337233,7 @@
       "intended": 2739,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 40,
+        "index": 42,
         "verdict": "ok"
       }
     },
@@ -337293,7 +337293,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 41,
+        "index": 43,
         "verdict": "ok"
       }
     },
@@ -337401,7 +337401,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 42,
+        "index": 44,
         "verdict": "ok"
       }
     },
@@ -337522,7 +337522,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 43,
+        "index": 45,
         "verdict": "ok"
       }
     },
@@ -408957,7 +408957,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 25,
+        "index": 27,
         "verdict": "ok"
       }
     },
@@ -409023,7 +409023,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 26,
+        "index": 28,
         "verdict": "ok"
       }
     },
@@ -410572,7 +410572,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 29,
+        "index": 31,
         "verdict": "ok"
       }
     },
@@ -410790,7 +410790,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 30,
+        "index": 32,
         "verdict": "ok"
       }
     },
@@ -483443,7 +483443,7 @@
       "intended": 2748,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 32,
+        "index": 34,
         "verdict": "ok"
       }
     },
@@ -483551,7 +483551,7 @@
       "intended": 2749,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 33,
+        "index": 35,
         "verdict": "ok"
       }
     },
@@ -515518,9 +515518,9 @@
         "slug": "chl-14a/al-5/t-1"
       },
       "kind": "explicit",
-      "quote": "по ал. 5, т. 1",
+      "quote": "по ал. 5, т. 1 – 3",
       "start": 78,
-      "end": 92,
+      "end": 96,
       "live": {
         "from": "2021-07-01"
       },
@@ -515528,6 +515528,126 @@
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
         "index": 19,
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "zdds-chl-14a-al-6--r3",
+      "src": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 14,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 14а, ал. 6 от ЗДДС",
+        "slug": "chl-14a/al-6"
+      },
+      "tgt": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 14,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 14а, ал. 5, т. 2 от ЗДДС",
+        "slug": "chl-14a/al-5/t-2"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 5, т. 1 – 3",
+      "start": 78,
+      "end": 96,
+      "live": {
+        "from": "2021-07-01"
+      },
+      "intended": 2739,
+      "kernel": {
+        "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
+        "index": 20,
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "zdds-chl-14a-al-6--r4",
+      "src": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 14,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 6,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 14а, ал. 6 от ЗДДС",
+        "slug": "chl-14a/al-6"
+      },
+      "tgt": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 14,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 14а, ал. 5, т. 3 от ЗДДС",
+        "slug": "chl-14a/al-5/t-3"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 5, т. 1 – 3",
+      "start": 78,
+      "end": 96,
+      "live": {
+        "from": "2021-07-01"
+      },
+      "intended": 2740,
+      "kernel": {
+        "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
+        "index": 21,
         "verdict": "ok"
       }
     },
@@ -515594,7 +515714,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 20,
+        "index": 22,
         "verdict": "ok"
       }
     },
@@ -515660,7 +515780,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 21,
+        "index": 23,
         "verdict": "inactive"
       }
     },
@@ -515714,7 +515834,7 @@
       "intended": 2742,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 22,
+        "index": 24,
         "verdict": "ok"
       }
     },
@@ -515768,7 +515888,7 @@
       "intended": 2745,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 23,
+        "index": 25,
         "verdict": "ok"
       }
     },
@@ -515867,7 +515987,7 @@
       "intended": 2737,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 24,
+        "index": 26,
         "verdict": "ok"
       }
     },
@@ -518483,7 +518603,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 44,
+        "index": 46,
         "verdict": "ok"
       }
     },
@@ -520234,7 +520354,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 27,
+        "index": 29,
         "verdict": "ok"
       }
     },
@@ -520306,7 +520426,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 28,
+        "index": 30,
         "verdict": "ok"
       }
     },
@@ -527244,7 +527364,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 31,
+        "index": 33,
         "verdict": "ok"
       }
     },
@@ -530027,7 +530147,7 @@
       "intended": 2750,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 45,
+        "index": 47,
         "verdict": "ok"
       }
     },
@@ -570501,7 +570621,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570636,7 +570756,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570771,7 +570891,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570906,7 +571026,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571041,7 +571161,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571176,7 +571296,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571311,7 +571431,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571418,7 +571538,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571530,7 +571650,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T00:46:44+00:00",
+        "checked": "2026-12-15T01:03:30+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

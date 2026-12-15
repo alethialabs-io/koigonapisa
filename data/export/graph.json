@@ -61666,7 +61666,7 @@
       "id": "zdds/chl-14a/al-5/t-3",
       "act": "zdds",
       "label": "чл. 14а, ал. 5, т. 3 от ЗДДС",
-      "inDegree": 6
+      "inDegree": 7
     },
     {
       "id": "ppzdds/chl-119/al-10",
@@ -78310,7 +78310,7 @@
       "id": "zdds/chl-14a/al-5/t-2",
       "act": "zdds",
       "label": "чл. 14а, ал. 5, т. 2 от ЗДДС",
-      "inDegree": 2
+      "inDegree": 3
     },
     {
       "id": "zdds/chl-20/al-3",
@@ -270826,6 +270826,22 @@
     {
       "source": "zdds/chl-14a/al-6",
       "target": "zdds/chl-14a/al-5/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2021-07-01"
+      }
+    },
+    {
+      "source": "zdds/chl-14a/al-6",
+      "target": "zdds/chl-14a/al-5/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2021-07-01"
+      }
+    },
+    {
+      "source": "zdds/chl-14a/al-6",
+      "target": "zdds/chl-14a/al-5/t-3",
       "status": "ok",
       "live": {
         "from": "2021-07-01"

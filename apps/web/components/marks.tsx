@@ -5,7 +5,7 @@ import type { Tier } from "@murtvi/schema";
 import type { ReactNode } from "react";
 import type { RefState } from "@/lib/legal/timeline";
 
-const LABEL_CLASS = "inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-text-secondary";
+const LABEL_CLASS = "inline-flex items-center gap-1.5 text-[12.5px] text-text-secondary";
 
 /** Tier by dot shape + mono label: proven = solid, probable = haloed, signal = ring. */
 export function TierMark({ tier, label, className = "" }: { tier: Tier; label: ReactNode; className?: string }) {

@@ -182,3 +182,11 @@ pre {
   text-transform: none;
   color: var(--text-secondary, inherit);
 }
+
+/* Status and tier labels: sentence case, sans (#132). */
+.vx-status {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 12.5px;
+  letter-spacing: normal;
+  text-transform: none;
+}

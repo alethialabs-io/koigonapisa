@@ -280,7 +280,7 @@ jobs:
   export-judge:
     needs: [params, export-plan, export-prepare]
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 340
     env:
       MURTVI_DATA: ${{ github.workspace }}/scalework/data
     steps:
@@ -323,7 +323,7 @@ jobs:
     if: >-
       always() && (needs.params.outputs.job == 'certify' || needs.export-judge.result == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
     outputs:
       layer1: ${{ steps.plan.outputs.layer1 }}
       layer3: ${{ steps.plan.outputs.layer3 }}
@@ -564,7 +564,7 @@ jobs:
     needs: [params, certify-plan, certify-l1, certify-facts, certify-l3]
     if: always() && needs.certify-l3.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:

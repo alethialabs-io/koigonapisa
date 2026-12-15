@@ -134,4 +134,14 @@ describe("cross-act findings", () => {
     expect(f!.tier).toBe("probable");
     expect(f!.anchors.length).toBeGreaterThanOrEqual(3);
   });
+
+  it("ТЗ's citations of the workers' information act resolve to ЗИКРСМП's own provisions", () => {
+    const tz = getAct("tz")!;
+    const zik = getAct("zikrsmp")!;
+    expect(zik, "ЗИКРСМП is in the corpus").toBeDefined();
+    // "чл. 17, 18, 19, 29 и 30 от Закона за информиране и консултиране с работниците …"
+    const r = tz.references.find((x) => x.tgt.act === "zikrsmp" && x.tgt.slug === "chl-17");
+    expect(r, "ТЗ → ЗИКРСМП чл. 17").toBeDefined();
+    expect(zik.units.some((u) => u.slug === "chl-17")).toBe(true);
+  });
 });

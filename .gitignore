@@ -13,6 +13,9 @@ __pycache__/
 .pytest_cache/
 # Raw source bytes live in release assets / object store, not git
 data/raw/
+# The certified export is a release asset named by data/export.json (docs/SCALE.md);
+# make fetch-export downloads it here
+data/export/
 # OS / env
 .DS_Store
 .env*

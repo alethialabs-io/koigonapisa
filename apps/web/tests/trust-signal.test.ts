@@ -9,8 +9,8 @@ describe("trust boundary of a signal", () => {
   });
   it("with a proof says what the kernel checked, and why it is still a signal", () => {
     const tb = trustBoundary("repealed", "signal", "bg", true);
-    expect(tb.proves).toContain("за тази разпоредба от диапазона");
-    expect(tb.doesNotProve).toContain("диапазонът още води до действащи разпоредби");
+    expect(tb.proves).toContain("тази разпоредба от диапазона");
+    expect(tb.doesNotProve).toContain("диапазонът води и до действащи разпоредби");
     expect(trustBoundary("repealed", "signal", "en", true).proves).toContain("member of the range");
   });
   it("a proved finding of another tier is unchanged", () => {

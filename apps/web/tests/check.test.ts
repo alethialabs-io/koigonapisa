@@ -102,8 +102,8 @@ describe("trust boundary", () => {
     expect(`${tb.proves} ${tb.doesNotProve}`).toBe(trustSentence({ kind: "repealed", tier: "proven" }, "bg"));
     const ok = verdict(check("чл. 7 от ЗПП", "2021-01-01"));
     const bg = checkTrustBoundary(ok, "bg");
-    expect(bg.proves).toMatch(/^Lean доказва: нищо/);
-    expect(bg.doesNotProve).toMatch(/^Lean не доказва: че разпоредбата е в сила/);
+    expect(bg.proves).toMatch(/^Машинно доказано: нищо/);
+    expect(bg.doesNotProve).toMatch(/^Не е доказано, че разпоредбата е в сила/);
     expect(checkTrustBoundary(ok, "en").proves).toMatch(/^Lean proves: nothing/);
   });
 
@@ -216,7 +216,7 @@ describe("share card content", async () => {
       const c = cardContent(f, true);
       expect(c.claim.replace(/\u00a0/g, " ")).toBe(plainFinding(f, "bg").what);
       expect(c.claim).not.toMatch(/(чл|ал)\. \d/);
-      expect(c.tierLabel).toMatch(/Доказано|Вероятно|Сигнал/);
+      expect(c.tierLabel).toMatch(/Потвърдено от юрист|Вероятно|За проверка/);
       expect(c.kind).toBeTruthy();
       expect(c.permalink).toMatch(new RegExp(`/nahodka/${f.id}$`));
       expect(c.demo).toBe(true);

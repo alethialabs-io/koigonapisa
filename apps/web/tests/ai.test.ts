@@ -24,10 +24,10 @@ describe("markdown twins", () => {
     for (const f of findings) {
       const md = findingMarkdown(f, "bg", { demo: true });
       expect(md).toContain(f.explanation.bg);
-      expect(md).toMatch(/Lean доказва/);
-      expect(md).toMatch(/Lean не доказва/);
+      expect(md).toMatch(/Машинно доказано/);
+      expect(md).toMatch(/Не е доказано/);
       expect(md).toContain(`/nahodka/${f.id}`);
-      expect(md).toMatch(/Доказано|Вероятно|Сигнал/);
+      expect(md).toMatch(/Потвърдено от юрист|Вероятно|За проверка/);
       expect(md).toContain(f.anchors[0]!.url);
       expect(md).toMatch(/Демонстрационни данни/);
     }

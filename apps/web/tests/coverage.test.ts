@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { coveredRow, FINE_QUEUE } from "@/lib/coverage";
+import { coveredRow, FINE_QUEUE, heldBackRows, notBuilt } from "@/lib/coverage";
 import { demoDataset } from "./helpers";
 
 const ds = demoDataset();
@@ -14,6 +14,22 @@ describe("coverage", () => {
     expect(dv).toMatchObject({ source: "dv", completeThrough: "2025-12-01", steps: 3 });
     const seeded = coveredRow(s, { act: s.slug, asOf: "2026-01-01", seed: { publisher: "НАП", through: { year: 2020, number: 105 }, original: "https://nra.bg/x" } });
     expect(seeded).toMatchObject({ source: "seed", seed: { publisher: "НАП", through: { year: 2020, number: 105 }, url: "https://nra.bg/x" }, steps: 0 });
+  });
+
+  it("held-back laws: the share of amendments not applied, or why the text did not build; laws never built only counted", () => {
+    const held = [
+      { slug: "zdkisdpki", short: "ЗДКИСДПКИ", title: "Закон за дейността на колективните инвестиционни схеми", reason: "failed-steps" as const, steps: 560, failedSteps: 312 },
+      { slug: "zm", short: "ЗМ", title: "Закон за меридиана", reason: "build-error" as const, detail: "2 units under a § outside any zone (ДР, ПР, ЗР, ПЗР, ПДР)" },
+      { short: "ЗС", title: "Закон за собствеността", reason: "no-html-base" as const },
+      { short: "ЗХ", title: "Закон за х", reason: "no-base" as const },
+    ];
+    const rows = heldBackRows(held);
+    expect(rows.map((r) => [r.short, r.reason.bg])).toEqual([
+      ["ЗДКИСДПКИ", "неприложени изменения: 55,7 %"],
+      ["ЗМ", "параграфи извън ДР, ПР и ЗР"],
+    ]);
+    expect(notBuilt(held)).toEqual({ beforeHtml: 1, noBase: 1 });
+    expect(heldBackRows(undefined)).toEqual([]);
   });
 
   it("the fine queue has no duplicates", () => {

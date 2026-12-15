@@ -3,7 +3,7 @@
 
 import type { Act, Finding, Reference, Unit, UnitRef } from "@murtvi/schema";
 import { skeletonUnit } from "./catalog";
-import { actSlugs, getAct, getActLight, getActsLight, getAllFindings, getFindingTarget, getIndex, getSkeleton, hasAct, type ActLight } from "./data";
+import { actSlugs, curatedFindings, getAct, getActLight, getActsLight, getFindingTarget, getIndex, getSkeleton, hasAct, type ActLight } from "./data";
 import { scrubberStops, type Stop, type StopSource } from "./legal/timeline";
 import type { Lang } from "./trust";
 
@@ -104,7 +104,7 @@ export function scrubberLabels(t: ((k: string) => string) & { raw: (k: string) =
 
 /** A citation to offer as the „Провери препратка“ example: a finding's target, else an article. */
 export function checkExample(): string | undefined {
-  const f = getAllFindings().find((x) => hasAct(x.tgt.act) && x.tgt.path.length > 0);
+  const f = curatedFindings().find((x) => hasAct(x.tgt.act) && x.tgt.path.length > 0);
   if (f) return f.tgt.label;
   const first = actSlugs()[0];
   const a = first ? getAct(first) : undefined;

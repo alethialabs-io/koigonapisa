@@ -413,8 +413,12 @@ export function findingsForUnit(act: string, slug: string): Finding[] {
 }
 
 /** Acts built without a person (docs/SCALE.md): outside every headline number. */
+const automatic = new WeakMap<Store, Set<string>>();
 export function automaticActs(): Set<string> {
-  return new Set(load().index.acts.filter((a) => a.curation === "automatic").map((a) => a.slug));
+  const s = load();
+  let set = automatic.get(s);
+  if (!set) automatic.set(s, (set = new Set(s.light.filter((a) => a.summary.curation === "automatic").map((a) => a.summary.slug))));
+  return set;
 }
 
 /** Findings of the curated acts: the headline counts leave automatic acts out. */

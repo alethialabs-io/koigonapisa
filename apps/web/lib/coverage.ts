@@ -6,7 +6,7 @@
  * come next for fines. The covered list comes from the export; the queue is editorial.
  */
 
-import type { ActSummary } from "@murtvi/schema";
+import type { ActSummary, HeldBack } from "@murtvi/schema";
 import { actHeadline } from "./buckets";
 
 /** The parts of `consolidation/<act>.json` the coverage page shows. */
@@ -92,6 +92,53 @@ export function denominatorRow(s: ActSummary): DenominatorRow {
     signals: h.signals,
     deliberate: h.deliberate,
   };
+}
+
+/** A law built but not published, with why (docs/SCALE.md). */
+export interface HeldBackRow {
+  short: string;
+  title: string;
+  reason: { bg: string; en: string };
+}
+
+/** Comma decimal for Bulgarian, one place: 55,7. */
+const pct = (failed: number, steps: number, lang: "bg" | "en") => {
+  const v = ((100 * failed) / steps).toFixed(1);
+  return lang === "bg" ? v.replace(".", ",") : v;
+};
+
+/**
+ * The laws built and held back (`index.heldBack` entries with a slug): more than 10 % of their
+ * amendments not applied, or a text that did not build. Laws never built (no ДВ HTML base, no
+ * promulgation found) are counted by the page, not listed.
+ */
+export function heldBackRows(held: HeldBack[] | undefined): HeldBackRow[] {
+  const rows: HeldBackRow[] = [];
+  for (const h of held ?? []) {
+    if (h.reason === "failed-steps" && h.steps) {
+      rows.push({
+        short: h.short,
+        title: h.title,
+        reason: { bg: `неприложени изменения: ${pct(h.failedSteps ?? 0, h.steps, "bg")} %`, en: `amendments not applied: ${pct(h.failedSteps ?? 0, h.steps, "en")} %` },
+      });
+    } else if (h.reason === "build-error") {
+      const zone = /outside any zone/.test(h.detail ?? "");
+      rows.push({
+        short: h.short,
+        title: h.title,
+        reason: zone
+          ? { bg: "параграфи извън ДР, ПР и ЗР", en: "§§ outside the supplementary, transitional and final provisions" }
+          : { bg: "текстът не се сглобява", en: "the text does not build" },
+      });
+    }
+  }
+  return rows.sort((x, y) => x.short.localeCompare(y.short, "bg"));
+}
+
+/** Laws in force never built: promulgated before ДВ was in HTML (2003), or promulgation not found. */
+export function notBuilt(held: HeldBack[] | undefined): { beforeHtml: number; noBase: number } {
+  const all = held ?? [];
+  return { beforeHtml: all.filter((h) => h.reason === "no-html-base").length, noBase: all.filter((h) => h.reason === "no-base").length };
 }
 
 export interface QueuedAct {

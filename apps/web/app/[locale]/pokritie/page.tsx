@@ -5,8 +5,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
-import { DELIBERATE_RULE, allDeliberate, indexHeadline } from "@/lib/buckets";
-import { DCOLS, coveredRow, denominatorRow, FINE_QUEUE } from "@/lib/coverage";
+import { DELIBERATE_RULE, allDeliberate, indexHeadline, totalsHeadline } from "@/lib/buckets";
+import { DCOLS, coveredRow, denominatorRow, FINE_QUEUE, heldBackRows, notBuilt } from "@/lib/coverage";
 import { getActsLight, getConsolidation, getIndex } from "@/lib/data";
 import { formatDate, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
@@ -34,6 +34,10 @@ export default async function CoveragePage({ params }: { params: Params }) {
   const dens = index.acts.map(denominatorRow).sort((x, y) => x.short.localeCompare(y.short, "bg"));
   const tot = index.totals;
   const head = indexHeadline(index);
+  const auto = index.totalsAutomatic;
+  const autoHead = auto ? totalsHeadline(auto) : undefined;
+  const held = heldBackRows(index.heldBack);
+  const never = notBuilt(index.heldBack);
   const deliberate = allDeliberate(getActsLight());
   const n = (v?: number) => (v === undefined ? "—" : v.toLocaleString("bg-BG"));
   return (
@@ -95,6 +99,45 @@ export default async function CoveragePage({ params }: { params: Params }) {
       </div>
       <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("completeNote")}</p>
 
+      {held.length || never.beforeHtml || never.noBase ? (
+        <>
+          <h2 id="held-back" className="mt-14 scroll-mt-20 text-xl tracking-tight">{t("heldBack")}</h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full max-w-4xl border-collapse text-left text-[13.5px]" data-held-back={held.length}>
+              <thead>
+                <tr className="border-b border-border-strong">
+                  <th scope="col" className="vx-eyebrow py-2 pr-4 font-normal">{t("col.act")}</th>
+                  <th scope="col" className="vx-eyebrow py-2 pr-4 font-normal">{t("heldReason")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {held.map((h) => (
+                  <tr key={h.short + h.title} className="border-b border-border align-top">
+                    <td className="py-2.5 pr-4">
+                      <span className="font-medium">{h.short}</span>
+                      <span className="block text-[12.5px] text-text-secondary">{h.title}</span>
+                    </td>
+                    <td className="py-2.5 pr-4">{h.reason[lang]}</td>
+                  </tr>
+                ))}
+                {never.beforeHtml ? (
+                  <tr className="border-b border-border">
+                    <td className="py-2.5 pr-4 font-medium">{t("lawsCount", { count: never.beforeHtml })}</td>
+                    <td className="py-2.5 pr-4">{t("beforeHtml")}</td>
+                  </tr>
+                ) : null}
+                {never.noBase ? (
+                  <tr className="border-b border-border">
+                    <td className="py-2.5 pr-4 font-medium">{t("lawsCount", { count: never.noBase })}</td>
+                    <td className="py-2.5 pr-4">{t("noBase")}</td>
+                  </tr>
+                ) : null}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+
       <h2 id="denominators" className="mt-14 text-xl tracking-tight">{t("denominators")}</h2>
       <p className="mt-2 max-w-3xl text-[14px] text-text-secondary">{t("denominatorsText")}</p>
       <div className="mt-4 overflow-x-auto">
@@ -124,7 +167,7 @@ export default async function CoveragePage({ params }: { params: Params }) {
           </tbody>
           <tfoot>
             <tr className="border-t border-border-strong font-mono tabular">
-              <th scope="row" className="py-2 pr-3 text-left font-sans font-medium">{t("total", { count: dens.length })}</th>
+              <th scope="row" className="py-2 pr-3 text-left font-sans font-medium">{t(auto ? "totalCurated" : "total", { count: tot.acts })}</th>
               <td className="py-2 pr-3 text-right">{n(tot.extracted)}</td>
               <td className="py-2 pr-3 text-right">{n(tot.inScope)}</td>
               <td className="py-2 pr-3 text-right">{n(tot.checked)}</td>
@@ -135,6 +178,20 @@ export default async function CoveragePage({ params }: { params: Params }) {
               <td className="py-2 pr-3 text-right">{head.signals}</td>
               <td className="py-2 pr-3 text-right">{head.deliberate}</td>
             </tr>
+            {auto && autoHead ? (
+              <tr className="font-mono tabular">
+                <th scope="row" className="py-2 pr-3 text-left font-sans font-medium">{t("totalAutomatic", { count: auto.acts })}</th>
+                <td className="py-2 pr-3 text-right">{n(auto.extracted)}</td>
+                <td className="py-2 pr-3 text-right">{n(auto.inScope)}</td>
+                <td className="py-2 pr-3 text-right">{n(auto.checked)}</td>
+                <td className="py-2 pr-3 text-right">{n(auto.outside)}</td>
+                <td className="py-2 pr-3 text-right">{n(auto.wholeAct)}</td>
+                <td className="py-2 pr-3 text-right">{auto.steps === undefined ? "—" : t("failedOf", { failed: n(auto.failedSteps), steps: n(auto.steps) })}</td>
+                <td className="py-2 pr-3 text-right">{autoHead.defects}</td>
+                <td className="py-2 pr-3 text-right">{autoHead.signals}</td>
+                <td className="py-2 pr-3 text-right">{autoHead.deliberate}</td>
+              </tr>
+            ) : null}
           </tfoot>
         </table>
       </div>

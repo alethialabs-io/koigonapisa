@@ -15,11 +15,11 @@ type Line = (p: Parts) => string;
 
 const WHAT: Record<DefectKind, Record<Lang, Line>> = {
   dangling: {
-    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но такава разпоредба няма в нито една редакция на акта.`,
+    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но актът никога не е имал такава разпоредба.`,
     en: ({ src, tgt }) => `${src} points to ${tgt}, but no version of the act has ever contained such a provision.`,
   },
   absent: {
-    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но към днешна дата такава разпоредба няма.`,
+    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но към тази дата такава разпоредба няма.`,
     en: ({ src, tgt }) => `${src} points to ${tgt}, but no such provision exists today.`,
   },
   repealed: {
@@ -47,7 +47,7 @@ const WHAT: Record<DefectKind, Record<Lang, Line>> = {
     en: ({ src, tgt }) => `${src} points to ${tgt}, but after renumbering a different text now sits there.`,
   },
   ambiguous: {
-    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но два закона са дали този номер на две различни разпоредби и в сила са и двете.`,
+    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но два закона са дали този номер на различни разпоредби и в сила са и двете.`,
     en: ({ src, tgt }) => `${src} points to ${tgt}, but two laws gave that number to two different provisions and both are in force.`,
   },
   "orphan-delegation": {
@@ -66,31 +66,31 @@ const WHAT: Record<DefectKind, Record<Lang, Line>> = {
 
 const WHY: Record<DefectKind, Record<Lang, Line>> = {
   dangling: {
-    bg: ({ src }) => `Препратката води наникъде, така че който прилага ${src}, трябва да гадае какво е имал предвид законодателят.`,
+    bg: ({ src }) => `Препратката не води доникъде. Който прилага ${src}, трябва да гадае какво е имал предвид законодателят.`,
     en: ({ src }) => `The reference leads nowhere, so anyone applying ${src} has to guess what the legislator meant.`,
   },
   absent: {
-    bg: ({ src }) => `Препратката води наникъде, така че правилото в ${src} е трудно приложимо.`,
+    bg: ({ src }) => `Препратката не води доникъде, затова правилото в ${src} е трудно приложимо.`,
     en: ({ src }) => `The reference leads nowhere, so the rule in ${src} is hard to apply.`,
   },
   repealed: {
-    bg: ({ src }) => `Препратката води до текст, който вече не е закон, така че правилото в ${src} може да се окаже неприложимо или спорно.`,
+    bg: ({ src }) => `Препратката води до текст, който вече не е закон, затова правилото в ${src} може да е неприложимо или спорно.`,
     en: ({ src }) => `The reference leads to text that is no longer law, so the rule in ${src} may be unenforceable or open to dispute.`,
   },
   "act-repealed": {
-    bg: ({ src }) => `Препратката води до текст, който вече не е закон, така че правилото в ${src} може да се окаже неприложимо или спорно.`,
+    bg: ({ src }) => `Препратката води до текст, който вече не е закон, затова правилото в ${src} може да е неприложимо или спорно.`,
     en: ({ src }) => `The reference leads to text that is no longer law, so the rule in ${src} may be unenforceable or open to dispute.`,
   },
   pending: {
-    bg: ({ src }) => `Докато целта не влезе в сила, правилото в ${src} води до текст, който още не е закон.`,
+    bg: ({ src }) => `Докато разпоредбата не влезе в сила, правилото в ${src} води до текст, който още не е закон.`,
     en: ({ src }) => `Until the target takes effect, the rule in ${src} leads to text that is not yet law.`,
   },
   "ks-voided": {
-    bg: ({ src }) => `Целта не може да се прилага, така че правилото в ${src} може да се окаже неприложимо или спорно.`,
+    bg: ({ src }) => `Разпоредбата не може да се прилага, затова правилото в ${src} може да е неприложимо или спорно.`,
     en: ({ src }) => `The target cannot be applied, so the rule in ${src} may be unenforceable or open to dispute.`,
   },
   "ks-partial": {
-    bg: ({ src }) => `Част от целта не може да се прилага, така че правилото в ${src} може да е спорно.`,
+    bg: ({ src }) => `Част от разпоредбата не може да се прилага, затова правилото в ${src} може да е спорно.`,
     en: ({ src }) => `Part of the target cannot be applied, so the rule in ${src} may be open to dispute.`,
   },
   misdirected: {
@@ -98,7 +98,7 @@ const WHY: Record<DefectKind, Record<Lang, Line>> = {
     en: () => `Readers land on a different text from the one the legislator meant.`,
   },
   ambiguous: {
-    bg: () => `Не може да се каже коя от двете разпоредби се прилага; спорът се решава от тълкуване.`,
+    bg: () => `Не може да се каже коя от двете разпоредби се прилага. Това остава за тълкуване.`,
     en: () => `It cannot be told which of the two provisions applies; only interpretation can settle it.`,
   },
   "orphan-delegation": {

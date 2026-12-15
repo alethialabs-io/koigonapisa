@@ -89,9 +89,9 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
     <DayScope asOf={index.asOf}>
       <JsonLd data={jsonLd} />
       <Container className="py-12">
-        <p className="vx-eyebrow">
-          {t("eyebrow")} · <span className="normal-case tracking-normal">{f.id}</span>
-        </p>
+        <nav aria-label={t("breadcrumb")} className="text-[13px] text-text-secondary">
+          <Link href={`/akt/${act.summary.slug}`} className="mc-link">{act.summary.short}</Link> / {t("eyebrow")}
+        </nav>
         <h1 className="mt-3 max-w-4xl text-[26px] leading-[1.18] tracking-tight md:text-[34px]">{plain.what}</h1>
         <p className="mt-4 max-w-3xl text-[17px] text-text-secondary">{plain.why}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -112,14 +112,10 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <CopyButton text={md} label={t("copyAi")} done={t("copied")} failed={t("copyFailed")} />
+          <Link href={reviewHref} className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+            {tr("action")}
+          </Link>
           <CopyButton text={citation} label={t("copyCitation")} done={t("copied")} failed={t("copyFailed")} />
-          <a className="mc-link ml-2 text-[13px]" href={`/api/v1/findings/${f.id}.json`}>{t("json")}</a>
-          <a className="mc-link text-[13px]" href={localePath(lang, `/nahodka/${f.id}.md`)}>{t("markdown")}</a>
-          <Link className="mc-link text-[13px]" href={reviewHref}>{tr("action")}</Link>
-          <a className="mc-link text-[13px]" href={localePath(lang, `/nahodka/${f.id}/opengraph-image`)} download={`murtvi-${f.id}.png`}>
-            {t("downloadCard")}
-          </a>
         </div>
 
         <h2 className="mt-12 text-xl tracking-tight">{t("details")}</h2>
@@ -190,6 +186,14 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           </dl>
           <FindingPanel f={f} lang={lang} />
         </div>
+
+        <p className="mt-10 flex flex-wrap items-center gap-4 text-[13px] text-text-secondary">
+          <span className="font-mono text-[12px] text-text-tertiary">{f.id}</span>
+          <CopyButton text={md} label={t("copyAi")} done={t("copied")} failed={t("copyFailed")} />
+          <a className="mc-link" href={`/api/v1/findings/${f.id}.json`}>{t("json")}</a>
+          <a className="mc-link" href={localePath(lang, `/nahodka/${f.id}.md`)}>{t("markdown")}</a>
+          <a className="mc-link" href={localePath(lang, `/nahodka/${f.id}/opengraph-image`)} download={`murtvi-${f.id}.png`}>{t("downloadCard")}</a>
+        </p>
 
         <FindingOpinionsSection
           data={opinions}

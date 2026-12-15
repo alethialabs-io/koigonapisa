@@ -232,6 +232,34 @@ def dryrun(
 
 
 @app.command()
+def shorts(
+    census_file: Annotated[Path, typer.Option("--census")],
+    data: Data,
+    out: Annotated[Path, typer.Option()],
+) -> None:
+    """Each law in force's short name as official texts write it (bulk.shorts)."""
+    from murtvi.bulk import shorts as sh  # noqa: PLC0415
+
+    keep = [
+        census_mod.InForce(**json.loads(x))
+        for x in census_file.read_text("utf-8").splitlines()
+        if x
+    ]
+    t0 = time.monotonic()
+    found = sh.mine(sh.stored_materials(data), keep)
+    chosen = sh.choose(keep, found)
+    out.write_text(json.dumps(chosen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    src = Counter(str(v["from"]) for v in chosen.values())
+    changed = sum(1 for a in keep if chosen[a.id]["short"] != a.short)
+    typer.echo(f"short names: {dict(src)}; {changed} differ from the initials; "
+               f"{time.monotonic() - t0:.0f} s")  # fmt: skip
+    for a in keep:
+        c = chosen[a.id]
+        if c["short"] != a.short:
+            typer.echo(f"  {a.short} -> {c['short']} ({c['materials']} materials): {a.title}")
+
+
+@app.command()
 def batch(
     *,
     index: Annotated[Path, typer.Option()],
@@ -239,7 +267,9 @@ def batch(
     work: Annotated[Path, typer.Option(help="Work data dir (MURTVI_DATA for the export).")],
     repo_data: Annotated[Path, typer.Option()] = Path("data"),
     exclude: Annotated[str, typer.Option(help="Shorts curated elsewhere, comma-separated.")] = "",
-    shorts: Annotated[Path | None, typer.Option(help="Census id -> short name (JSON).")] = None,
+    shorts_file: Annotated[
+        Path | None, typer.Option("--shorts", help="bulk shorts' output.")
+    ] = None,
     limit: Annotated[int, typer.Option(help="At most this many (0: all).")] = 0,
     out: Annotated[Path, typer.Option()] = Path("batch.json"),
     order: Annotated[Path, typer.Option(help="The act list, curated first, one per line.")] = Path(
@@ -271,7 +301,9 @@ def batch(
         chosen = chosen[:limit]
     dr.prepare_data(repo_data, work)
     through = max(r["date"] for r in recs if r.get("date"))
-    names = json.loads(shorts.read_text("utf-8")) if shorts else {}
+    names: dict[str, str] = {}
+    if shorts_file:
+        names = {k: v["short"] for k, v in json.loads(shorts_file.read_text("utf-8")).items()}
     added = dr.add_acts(work, chosen, acts_by_id, by, ks, through=through,
                         curation="automatic", shorts=names)  # fmt: skip
     curated = curated_order(repo_data, [a["slug"] for a in reg])

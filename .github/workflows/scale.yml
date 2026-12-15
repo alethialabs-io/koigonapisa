@@ -145,14 +145,19 @@ jobs:
         if: needs.params.outputs.job == 'batch'
         working-directory: pipeline
         run: |
+          set -o pipefail
           cp -rn "$W/bulkdata/raw/." "$W/data/raw/"
           for m in "$W"/bulkdata/manifests/*.jsonl; do cat "$m" >> "$W/data/manifests/$(basename "$m")"; done
           rm -rf "$W/bulkdata"
           uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
+          uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" \
+            --out "$W/shorts.json" | tee "$W/shorts.log"
           uv run python -m murtvi.bulk batch --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
             --work "$W/data" --repo-data ../data --exclude "${{ needs.params.outputs.exclude }}" \
-            --limit "${{ needs.params.outputs.limit }}" --out "$W/batch.json" --order "$W/order.txt"
-          cp "$W/batch.json" "$W/data/batch.json"
+            --shorts "$W/shorts.json" --limit "${{ needs.params.outputs.limit }}" \
+            --out "$W/batch.json" --order "$W/order.txt" | tee -a "$W/shorts.log"
+          cp "$W/batch.json" "$W/shorts.json" "$W/in-force.jsonl" "$W/data/"
+          { echo '```'; cat "$W/shorts.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Act list
         if: needs.params.outputs.job == 'export'
         env:

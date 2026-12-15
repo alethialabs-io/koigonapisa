@@ -424,3 +424,15 @@ acts:
       number: 59
       verified: true
       evidence: "ДВ бр. 59/2006 (21.07.2006), idMat=2245 — the promulgated text; history note in ДВ бр. 71/2026, idMat=245131 (ЗИД на ЗДКИСДПКИ)"
+  - slug: zmip
+    kind: zakon
+    title: Закон за мерките срещу изпирането на пари
+    short: ЗМИП
+    forms: [Закона за мерките срещу изпирането на пари, Законът за мерките срещу изпирането на пари]
+    predecessors:
+      - {title: Закон за мерките срещу изпирането на пари (1998), note: "обн. ДВ бр. 85/1998; отм. със ЗМИП от 2018 г.; same title and acronym"}
+    promulgated:
+      year: 2018
+      number: 27
+      verified: true
+      evidence: "ДВ бр. 27/2018 (27.03.2018), idMat=124434 — the promulgated text; history note in ДВ бр. 51/2026, idMat=243769 (ЗПКСЛЗПД, § 55)"

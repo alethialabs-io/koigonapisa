@@ -15,11 +15,6 @@ on:
       address:
         description: "Address on the last card (koigonapisa.bg once the domain resolves)"
         default: "zakon.alethialabs.io"
-  # Temporary, until this workflow is on main (workflow_dispatch needs it there): render on pushes
-  # to the film branch. Removed again after the render.
-  push:
-    branches: [home-film]
-    paths: ["apps/film/**", ".github/workflows/render-film.yml"]
 permissions:
   contents: write
 concurrency:

@@ -72,3 +72,4 @@ uploaded as the run's artifact. Locally, use `remotion still` only.
 | Date | Run | Export | Result |
 |---|---|---|---|
 | 15.12.2026 | [49509335576](https://github.com/alethialabs-io/koigonapisa/actions/runs/49509335576) | 15.12.2026 (103 dead references in 22 of 31 acts) | h264 1920×1080, 51.5 s, CRF 26, 1 736 627 bytes; poster 94 018 bytes |
+| 15.12.2026 | [49510811218](https://github.com/alethialabs-io/koigonapisa/actions/runs/49510811218) | 15.12.2026 (same) | „40 582 препратки“ without „проверени“; address zakon.alethialabs.io. h264 1920×1080, 51.5 s, CRF 26, 1 746 366 bytes; poster 94 018 bytes |

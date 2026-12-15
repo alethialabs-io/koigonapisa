@@ -1,0 +1,107 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# A branch before it goes live: build it, start it on the runner, and take full-page screenshots
+# of every page at desktop and phone size. Nothing is deployed. Run by hand; the PNGs are an
+# artifact of the run.
+name: preview
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or commit to build
+        required: true
+        default: main
+      theme:
+        description: Colour scheme
+        type: choice
+        options: [dark, light]
+        default: dark
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web build
+      - name: Start
+        run: |
+          (cd apps/web && PORT=3000 nohup pnpm start > ../../server.log 2>&1 &)
+          for i in $(seq 60); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 2; done
+          curl -sf http://localhost:3000/ >/dev/null || { cat server.log; exit 1; }
+      - name: Capture
+        env:
+          THEME: ${{ inputs.theme }}
+        run: |
+          mkdir -p shots && cd shots
+          npm init -y >/dev/null && npm i -s playwright@1 >/dev/null && npx -y playwright install --with-deps chromium >/dev/null
+          FINDING=$(python3 -c "import json;i=json.load(open('../data/export/index.json'));import glob
+          for a in i['acts']:
+            d=json.load(open(f'../data/export/acts/{a[\"slug\"]}.json'))
+            f=[x for x in d['findings'] if x['tier']=='probable']
+            if f: print(f[0]['id']); break")
+          cat > shoot.mjs <<'JS'
+          import { chromium } from "playwright";
+          const site = "http://localhost:3000";
+          const f = process.env.FINDING;
+          const pages = [
+            ["01-home", "/"],
+            ["02-acts", "/aktove"],
+            ["03-act", "/akt/zsv"],
+            ["04-act-text", "/akt/gpk/tekst"],
+            ["05-finding", `/nahodka/${f}`],
+            ["06-review-queue", "/pregled"],
+            ["07-review-act", "/pregled?akt=zsv"],
+            ["08-review-one", `/pregled?target=${f}`],
+            ["09-labyrinth", "/labirint"],
+            ["10-labyrinth-from", "/labirint?from=zsv"],
+            ["11-search", "/tarsene"],
+            ["12-decree", "/proveri/np"],
+            ["13-method", "/metodologia"],
+            ["14-data", "/danni"],
+            ["15-about", "/za-proekta"],
+            ["16-sources", "/pokritie"],
+            ["17-committees", "/komisii"],
+            ["18-corrections", "/popravki"],
+            ["19-join", "/vklyuchete-se"],
+            ["20-support", "/podkrepa"],
+          ];
+          const sizes = [["desktop", { width: 1440, height: 900 }, 1], ["phone", { width: 390, height: 844 }, 2]];
+          const browser = await chromium.launch();
+          let failed = 0;
+          for (const [size, viewport, scale] of sizes) {
+            const ctx = await browser.newContext({ viewport, deviceScaleFactor: scale, colorScheme: process.env.THEME, locale: "bg-BG" });
+            const page = await ctx.newPage();
+            const errors = [];
+            page.on("pageerror", (e) => errors.push(e.message));
+            for (const [name, path] of pages) {
+              const r = await page.goto(site + path, { waitUntil: "networkidle" });
+              await page.waitForTimeout(1200);
+              await page.screenshot({ path: `${name}-${size}.png`, fullPage: true });
+              const status = r ? r.status() : 0;
+              if (status >= 400) failed++;
+              console.log(status, name, size, errors.splice(0).join(" | "));
+            }
+            await ctx.close();
+          }
+          await browser.close();
+          if (failed) process.exit(1);
+          JS
+          FINDING="$FINDING" node shoot.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ inputs.theme }}
+          path: |
+            shots/*.png
+            server.log

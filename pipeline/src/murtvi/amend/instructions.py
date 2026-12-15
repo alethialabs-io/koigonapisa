@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from murtvi.legal.alphabet import index_letter, letter_index
 from murtvi.legal.paths import parse_heading, parse_zone
@@ -271,6 +271,36 @@ _IN_THE_ACT_RE = re.compile(
 )
 
 
+_NEW_SEC_EVERYWHERE_RE = re.compile(
+    r"^„?§\s*\d+[а-я]?\.\s*((?:Навсякъде|В\s+останалите\s+(?:текстове|разпоредби))\s+"
+    r"(?:в|на|от)\s+(?:закона|кодекса)\b.*?)“?$"
+)
+
+
+def _own_everywhere(o: AmendOp) -> list[AmendOp]:
+    """ "В преходните и заключителните разпоредби се създава § 9а: „§ 9а. Навсякъде в закона
+    думите „чл. 54, ал. 2 и 3 от Закона за публичното предлагане на ценни книжа“ се заменят с
+    „чл. 5, ал. 2 и 3 от Закона за пазарите на финансови инструменти.“" (ДВ бр. 52/2007, § 14
+    of the ЗПФИ, in ЗКИ): the new § is itself a rule on the act's words, in force with it. The
+    § is created and its words are replaced in the act's text, as the act now reads."""
+    if o.kind != "insert" or len(o.payload) != 1 or len(o.targets) != 1:
+        return []
+    t = o.targets[0]
+    if len(t) != 1 or t[0].t != "sec":
+        return []
+    m = _NEW_SEC_EVERYWHERE_RE.match(o.payload[0].strip())
+    if m is None:
+        return []
+    ops, _ = classify_text(m.group(1), _Ctx(), unit=o.unit)
+    out: list[AmendOp] = []
+    for e in ops:
+        if e.kind != "replace-words" or not e.everywhere or e.old is None or e.new is None:
+            return []
+        new = e.new[:-1] if e.new.endswith(".") and not e.old.endswith(".") else e.new
+        out.append(replace(e, act=o.act, new=new))
+    return out
+
+
 def ops_for_act(
     tops: list[Instruction],
     *,
@@ -320,6 +350,7 @@ def ops_for_act(
             )
             if targets_us:
                 mine.append(Located(o, ins, top))
+                mine.extend(Located(e, ins, top) for e in _own_everywhere(o))
         prev: list[AmendOp] | None = None
         for c in ins.children:
             prev = visit(c, sub, top, prev)

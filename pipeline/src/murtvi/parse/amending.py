@@ -130,7 +130,7 @@ def _rx(pattern: str) -> regex.Pattern[str]:
     return regex.compile(_DEFINE + pattern, regex.IGNORECASE | regex.V1)
 
 
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|текстът|текста|изразът|абревиатурата|съкращението|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
@@ -142,6 +142,12 @@ RE_CONJ_COMMA = _rx(
 RE_CONJ_DELETE = _rx(
     r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза)\s+(?P<old>" + _Q
     + r")\s+се\s+заличава(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
+)  # fmt: skip
+#: "абревиатурата „БНБ“ след думата „финансиране“ се заменя с „…“" (ДВ бр. 70/2024, § 6, ЗКИ
+#: чл. 14, ал. 2): the words after the anchor are replaced, not the anchor.
+RE_REPLACE_WORDS_AFTER = _rx(
+    _WORDS + r"\s+(?P<old>" + _Q + r")\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q
+    + r")\s+се\s+заменя(?:т)?\s+(?:с|със)\s+(?P<new>" + _Q + ")"
 )  # fmt: skip
 #: "съюзът „и“ след думите „X“ се заменя със запетая" (ДВ бр. 1/2011, § 51): the same.
 RE_CONJ_COMMA_AFTER = _rx(
@@ -246,6 +252,9 @@ _END = (
 RE_APPEND_WORDS = _rx(
     _END + r"\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?:(?:думите|думата)\s+)?(?P<new>" + _Q + ")"
 )
+#: "В чл. 127, ал. 5 се добавя „както и нейните временни или извънредни управители“." (ДВ бр.
+#: 62/2015, § 6, ЗКИ): words added with no place named go at the end of the unit
+RE_APPEND_BARE = _rx(r"(?<=^|\s)се\s+добавя(?:т)?\s+(?P<new>" + _Q + r")\s*[.;]?\s*$")
 RE_PREPEND_WORDS = _rx(
     r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")"
 )
@@ -401,6 +410,9 @@ _NEXT_CLAUSE_RE = regex.compile(
     # "след думите „дирекция „Международно оперативно сътрудничество“ запетаята и думите
     # „…“ се заличават" (ДВ бр. 60/2020, § 14)
     r"|\s+запетаята\s+и\s+(?:думите|думата)\b"
+    # "след думите „Главна дирекция „Борба с организираната престъпност“ запетаята се заменя
+    # със съюза „и“" (ДВ бр. 105/2011, § 9, ЗКИ чл. 62)
+    r"|\s+запетаята\s+се\s+заменя\b"
 )
 #: "… се добавя „или на Агенция „Митници“." (ДВ бр. 93/2011, § 4): the end of the text
 _END_CLOSE_RE = regex.compile(r"[.;]?\s*$")
@@ -409,7 +421,9 @@ _END_CLOSE_RE = regex.compile(r"[.;]?\s*$")
 #: anchor's quote
 _ANCHOR_CLOSE_RE = regex.compile(
     r"\s+(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
-    r"се\s+добавя(?:т)?\b"
+    # "след думите „фонд „Резервен“ се поставя точка и текстът докрая се заличава" (ДВ бр.
+    # 27/2014, § 26, ЗКИ чл. 41, ал. 1)
+    r"(?:се\s+добавя(?:т)?|текстът\s+(?:(?:докрая|до\s+края)\s+)?се\s+заличава)\b"
 )
 
 
@@ -856,7 +870,8 @@ _CONJ_TO_COMMA_RE = regex.compile(
 _COMMA_AND_WORD_DEL_RE = regex.compile(
     # (the words may hold a quoted name: „дирекция „Международно оперативно сътрудничество““,
     # ДВ бр. 60/2020, § 14)
-    r"след\s+(?:думите|думата)\s+„(?P<x>(?:[^„“]|„[^„“]*“)+)“\s+запетаята\s+и\s+"
+    # ("След думите „чл. 121б“ запетаята …", ДВ бр. 14/2020, § 12: the instruction's first word)
+    r"[Сс]лед\s+(?:думите|думата)\s+„(?P<x>(?:[^„“]|„[^„“]*“)+)“\s+запетаята\s+и\s+"
     r"(?:думите|думата)\s+"
     r"„(?P<y>[^„“]+)“\s+се\s+заличава(?:т)?"
     # "запетаята след думите „научната степен“ и думите „научното звание“ се заличават"
@@ -872,7 +887,22 @@ _REPLACE_THEN_COMMA_RE = regex.compile(
 )
 
 
+#: "думите „т. 1 – 3“, запетаята пред тях и думите „и препоръката на ЕБО“ се заличават" (ДВ
+#: бр. 67/2026, § 65, ЗКИ чл. 92б, ал. 4): two deletions, the comma with the first words
+_WORDS_COMMA_WORDS_DEL_RE = regex.compile(
+    r"(?:думите|думата)\s+„(?P<x>[^„“]+)“,\s+запетаята\s+(?P<w>пред|след)\s+"
+    r"(?P<p>тях|нея|него)\s+и\s+(?:думите|думата)\s+„(?P<y>[^„“]+)“\s+се\s+заличават"
+)
+
+
 def _punctuation_as_words(text: str) -> str:
+    text = _WORDS_COMMA_WORDS_DEL_RE.sub(
+        lambda m: (
+            f"думите „{m['x']}“ и запетаята {m['w']} {m['p']} се заличават, а думите "
+            f"„{m['y']}“ се заличават"
+        ),
+        text,
+    )
     text = _COMMA_AND_WORD_DEL_RE.sub(
         lambda m: f"думите „{m['y'] or m['y2']}“ и запетаята пред тях се заличават", text
     )
@@ -1130,6 +1160,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         for q in _top_quotes(m.group("olds")):
             found.append((m.start(), m.end(), "delete-words", {"old": _unquote(q)}))
+    for m in RE_REPLACE_WORDS_AFTER.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        found.append((m.start(), m.end(), "replace-words",
+                      {"old": _unquote(m.group("old")), "new": _unquote(m.group("new")),
+                       "near": _unquote(m.group("anchor"))}))  # fmt: skip
     for m in RE_REPLACE_WORDS.finditer(rest):
         if not free(m):
             continue
@@ -1177,6 +1214,17 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             continue
         consumed.append(m.span())
         found.append((m.start(), m.end(), "prepend-words", {"new": _unquote(m.group("new"))}))
+    if (
+        not consumed
+        and (mb := RE_APPEND_BARE.search(rest)) is not None
+        and "„" not in rest[: mb.start()]
+        and not regex.search(r"(?:изречени|т\.|точк|букв|ал\.|алине)\w*\s*$", rest[: mb.start()])
+        and not regex.search(
+            r"\b(?:началото|накрая|края|след|преди|пред)\b", rest[: mb.start()], regex.I
+        )
+    ):
+        consumed.append(mb.span())
+        found.append((mb.start(), mb.end(), "append-words", {"new": _unquote(mb.group("new"))}))
     for m in RE_DELETE_WORDS_AND_SENTENCE.finditer(rest):
         if not free(m):
             continue
@@ -1232,7 +1280,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             found.append((mr.start(), mr.end(), "unparsed", {"targets": [], "note": "annex"}))
         else:
             found.append((mr.start(), mr.end(), "replace", {"payload": payload}))
-    if (mi := RE_INSERT.search(rest)) and free(mi):
+    if (
+        (mi := RE_INSERT.search(rest))
+        and free(mi)
+        # "изречение първо се изменя така: „Всяка значима банка създава комитет …“" (ДВ бр.
+        # 106/2018, § 19, ЗКИ чл. 73в): a verb inside the new text is no instruction
+        and not (rest.count("„", 0, mi.start()) > rest.count("“", 0, mi.start()))
+    ):
         what = mi.group("what")
         if what and not regex.match(r"^(?:следн|така)", what):
             consumed.append(mi.span())
@@ -1304,6 +1358,20 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             found.append((mi.start(), mi.end(), "insert", kw))
     for m in RE_REPEAL.finditer(rest):
         if not free(m):
+            # "Досегашната ал. 2 става ал. 3 и в нея т. 1 се отменя." (ДВ бр. 70/2024, § 1, т.
+            # 2, ЗКИ чл. 1): the points of the renumbered unit; the op takes them from the
+            # words before it, as "в нея" says
+            mv = regex.search(
+                r"\s+и\s+в\s+(?:нея|него)\s+(?:(?:т|ал)\.\s*[\dа-я,\s]+?|точки\s+[\dа-я,\s]+?)"
+                r"(?P<verb>\s*се\s+отменя(?:т)?\b)",
+                rest[m.start() : m.end()],
+            )
+            if mv is not None and all(
+                m.start() + mv.start() >= b or m.start() + mv.end() <= a for a, b in consumed
+            ):
+                v0 = m.start() + mv.start("verb")
+                consumed.append((v0, m.end()))
+                found.append((v0, m.end(), "repeal", {}))
             continue
         consumed.append(m.span())
         subject = m.group("subject")
@@ -1357,9 +1425,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             pass
         if "targets" not in kw and not (kind == "insert" and "sentence" not in kw):
             kw["targets"] = _resolve(ctx, cits) if cits else (prev_targets or here)
-            if cits and prev_targets and regex.search(r"\bв\s+нея\b", seg):
+            if cits and prev_targets and regex.search(r"\bв\s+(?:нея|него)\b", seg):
                 # "Досегашната ал. 10 става ал. 13 и в нея в текста преди т. 1 думите …"
-                # (бр. 107/2020): "т. 1" of the renumbered unit
+                # (бр. 107/2020): "т. 1" of the renumbered unit; "Досегашният чл. 152г става
+                # чл. 152д и в него, в ал. 5 думите …" (бр. 85/2023, § 89, ЗКИ)
                 kw["targets"] = [_merge(prev_targets[-1], p) for p in _expand(cits)]
         elif kind == "insert" and "targets" not in kw:
             kw["targets"] = []

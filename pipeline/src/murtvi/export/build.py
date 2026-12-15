@@ -1094,6 +1094,60 @@ def apply_corrections(
     return out
 
 
+#: "2. В Закона за изменение и допълнение на Закона за кредитните институции (обн., ДВ, бр. 70
+#: от 2024 г.; изм., бр. 54 и 67 от 2025 г.) в § 1, т. 2 думите „т. 1 се отменя“ се заменят с
+#: „т. 1, 3 и 4 се отменят“." (ДВ бр. 99/2025, § 67): a later law rewrites an instruction of
+#: an amending law of the recipe before it is in force
+_ZID_WORDS_RE = re.compile(
+    r"В\s+Закона\s+за\s+(?:изменение\s+и\s+допълнение|изменение|допълнение)\s+на\s+"
+    r"(?P<act>[^()]+?)\s*\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)"
+    r"\s+в\s+§\s*(?P<sec>\d+),\s*т\.\s*(?P<pt>\d+)\s+думите\s+„(?P<old>[^„“]+)“\s+се\s+заменят\s+"
+    r"(?:с|със)\s+„(?P<new>[^„“]+)“"
+)
+
+
+def apply_zid_rewrites(
+    amendments: list[tuple[Source, list[str]]], names: list[str]
+) -> tuple[list[tuple[Source, list[str]]], dict[tuple[int, int], list[tuple[str, str]]]]:
+    """An instruction of an amending law of the recipe that a later law of the recipe
+    rewrites is read as rewritten: "в § 1, т. 2 думите „т. 1 се отменя“ се заменят с „т. 1, 3
+    и 4 се отменят“" (ДВ бр. 99/2025, § 67, on the ЗИД на ЗКИ of бр. 70/2024, both in force
+    on 1.01.2026). Words not found leave the instruction as it is. Also returns, per issue
+    rewritten, the new words and the note that marks the ops read from them."""
+    want = {" ".join(x.split()) for x in names}
+    out = list(amendments)
+    notes: dict[tuple[int, int], list[tuple[str, str]]] = {}
+    for bsrc, blines in amendments:
+        bsec = ""
+        for x in blines:
+            if ms := re.match(r"§\s*(\d+[а-я]?)\.\s", x):
+                bsec = ms.group(1)
+            for m in _ZID_WORDS_RE.finditer(x):
+                if " ".join(m.group("act").split()) not in want:
+                    continue
+                n, y = int(m.group("n")), int(m.group("y"))
+                sec, pt = m.group("sec"), m.group("pt")
+                for k, (src, lines) in enumerate(out):
+                    if (src.dv.number, src.dv.year) != (n, y) or src.promulgated > bsrc.promulgated:
+                        continue
+                    start = next((i for i, ln in enumerate(lines)
+                                  if re.match(rf"§\s*{sec}\.\s", ln)), None)  # fmt: skip
+                    if start is None:
+                        continue
+                    for i in range(start + 1, len(lines)):
+                        if re.match(r"§\s*\d+[а-я]?\.\s", lines[i]):
+                            break
+                        if re.match(rf"{pt}\.\s", lines[i]) and m.group("old") in lines[i]:
+                            fixed = list(lines)
+                            fixed[i] = lines[i].replace(m.group("old"), m.group("new"), 1)
+                            out[k] = (src, fixed)
+                            by = (f"текстът е изменен с ДВ, бр. {bsrc.dv.number}/"
+                                  f"{bsrc.dv.year}, § {bsec}")  # fmt: skip
+                            notes.setdefault((n, y), []).append((m.group("new"), by))
+                            break
+    return out, notes
+
+
 def consolidate_sources(
     *,
     slug: str,
@@ -1139,6 +1193,7 @@ def consolidate_sources(
     groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
     names = sorted({target_gen, *(ks_names or [])}, key=len, reverse=True)
+    amendments, rewritten = apply_zid_rewrites(amendments, names)
     moved = postponements([(src, ls) for src, ls in amendments if not src.ks], names)
     seen: dict[tuple[int, int], list[Located]] = {}
     for i, (src, am_lines) in enumerate(amendments):
@@ -1178,6 +1233,10 @@ def consolidate_sources(
             target_genitive=target_gen,
             aliases=names,
         )
+        for words, by in rewritten.get((src.dv.number, src.dv.year), []):
+            for loc in located:
+                if words in loc.op.raw:
+                    loc.op = replace(loc.op, raw=f"{loc.op.raw} [{by}]")
         ops = [c.op for c in clauses]
         for sec, old_date, new_date, by, of in moved.get((src.dv.number, src.dv.year), []):
             if of and not " ".join(src.title.split()).endswith(" на " + of):

@@ -35,7 +35,13 @@ from murtvi.legal.paths import (
 )
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import AmendOp
-from murtvi.parse.structure import SUBLETTER_RE, ParsedAct, bare_title, cyrillic_letter
+from murtvi.parse.structure import (
+    _SUBSECTION_RE,
+    SUBLETTER_RE,
+    ParsedAct,
+    bare_title,
+    cyrillic_letter,
+)
 
 Status = Literal["live", "repealed", "voided"]
 Consolidation = Literal["verbatim", "derived", "partial"]
@@ -234,6 +240,26 @@ def _drop_bare_parent(pnodes: list[PNode], anchor: Path, targets: list[Path]) ->
     return pnodes
 
 
+def _drop_subsections(body: list[str]) -> list[str]:
+    """ "В глава трета, раздел III се създава подраздел II с чл. 28е – 28л: „Подраздел II /
+    Придобиване или прехвърляне на съществено дялово участие / Чл. 28е. …“" (ДВ бр. 67/2026,
+    § 21, ЗКИ): a subsection is not a unit of the schema (``parse.structure``); its designator
+    and its title are no text of the articles that follow."""
+    out: list[str] = []
+    i = 0
+    while i < len(body):
+        line = body[i].strip()
+        if _SUBSECTION_RE.match(line):
+            i += 1
+            bare = re.fullmatch(r"Подраздел\s+[IVXLCІ]+[а-я]?\.?", line) is not None
+            if bare and i < len(body) and not _ART_RE.match(body[i]):
+                i += 1  # its title
+            continue
+        out.append(body[i])
+        i += 1
+    return out
+
+
 def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> list[PNode]:
     """Parse quoted new text into units placed under ``anchor``.
 
@@ -241,7 +267,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     Text without a leading designator becomes a node with an empty path: the new
     wording of the target itself.
     """
-    body = strip_outer_quotes(lines)
+    body = _drop_subsections(strip_outer_quotes(lines))
     # "„Правомощия на председателя на Държавната агенция за закрила на детето Чл. 17а. …"
     # (ДВ бр. 36/2003, § 12, ЗЗДет): the new article's heading and its first line run into
     # one paragraph in the material; the heading goes on a line of its own
@@ -381,7 +407,9 @@ _CITES_RE = re.compile(r"(?<![\w.])(?:чл\.|ал\.|т\.|§|б\.|букв|точ
 #: Latin/Cyrillic look-alikes; the dashes (ДВ until about 2010 prints "т. 4 и 5 - в"
 #: where later amending acts quote "т. 4 и 5 – в"); the pronoun ѝ, printed й before the
 #: 2012 orthography and ù in some later ДВ texts ("разрешаването ù").
-_HOMOGLYPHS = str.maketrans("ABCEHKMOPTXaceopxy-—ùѝ", "АВСЕНКМОРТХасеорху––йй")
+#: (Latin "I" for the Cyrillic "І" of a Roman numeral: "раздел Iа" in ЗКИ чл. 56, ал. 3, т. 8,
+#: "раздел Іа" in ДВ бр. 11/2020, § 74)
+_HOMOGLYPHS = str.maketrans("ABCEHIKMOPTXaceopxy-—ùѝ", "АВСЕНІКМОРТХасеорху––йй")
 
 
 def _capitals(text: str) -> bool:
@@ -735,6 +763,22 @@ class ActState:
                 if len(cands) == 1:
                     step.warnings.append(
                         f"{path_slug(t)} read as {path_slug(cands[0])} (elided ал.)"
+                    )
+                    return cands[0]
+            # "В чл. 51, ал. 2 буква „б“ се изменя така:" (ДВ бр. 12/2021, § 19, ЗКИ), where
+            # only т. 2 of ал. 2 has letters: the point is elided
+            if t[i].t == "letter" and t[i - 1].t in ("art", "para", "sec"):
+                head = t[:i]
+                cands = [
+                    (*head, n.path[i], *t[i:])
+                    for n in self.nodes.values()
+                    if n.status == "live" and len(n.path) == i + 1 and is_prefix(head, n.path)
+                    and n.path[i].t == "item"
+                ]  # fmt: skip
+                cands = [c for c in cands if (x := self.get(c)) is not None and x.status == "live"]
+                if len(cands) == 1:
+                    step.warnings.append(
+                        f"{path_slug(t)} read as {path_slug(cands[0])} (elided т.)"
                     )
                     return cands[0]
         return t
@@ -1192,8 +1236,15 @@ class ActState:
             return text[: i - 1] + text[j:]
         if op.kind == "delete-words":
             start = i
-            if re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата)|след\s+(?:думите|думата)\s+"
+            pron = re.search(r"запетаята\s+пред\s+(?:тях|нея|него)\b", op.raw)
+            if (
+                pron is None
+                or re.search(re.escape(needle) + r"“{0,2},?\s+(?:и\s+)?запетаята\s+пред", op.raw)
+            ) and re.search(r"запетаята\s+(?:пред|и\s+(?:думите|думата)|след\s+(?:думите|думата)\s+"
                          r"„[^„“]+“\s+и\s+(?:думите|думата))", op.raw):  # fmt: skip
+                # "думите „т. 1 – 3“, запетаята пред тях и думите „и препоръката на ЕБО“ се
+                # заличават" (ДВ бр. 67/2026, § 65): the comma before "тях" goes with the
+                # words it follows in the instruction, not with the others
                 # "след думата „мостри“ запетаята и думата „снимки“ се заличават" (ДВ бр.
                 # 29/2020, § 34): the comma before the words goes with them
                 start = text.rfind(",", 0, i)
@@ -1439,16 +1490,31 @@ class ActState:
         roots = [
             p for p in pnodes if not any(is_prefix(t, p.path) and t != p.path for t in op.targets)
         ]
+        extra = self._extra_siblings(op.targets, roots)
+        if extra:
+            # "Точки 5 и 6 се изменят така: „5. … 6. … 6а. … 6б. … 6в. … 6г. …“" (ДВ бр.
+            # 24/2009, § 33, ЗКИ ДР § 1, ал. 1): the new text also holds points after the
+            # last one it names; they are created with it
+            step.warnings.append(
+                "the new text also creates " + ", ".join(path_slug(t) for t in extra)
+            )
+            op = replace(op, targets=[*op.targets, *extra])
+            tset |= {path_slug(t) for t in extra}
+            roots = [
+                p
+                for p in pnodes
+                if not any(is_prefix(t, p.path) and t != p.path for t in op.targets)
+            ]
         if {path_slug(p.path) for p in roots} != tset:
             got = ", ".join(path_slug(p.path) for p in roots) or "nothing"
             raise StepError(f"new text is for {got}, not {', '.join(sorted(tset))}")
         enact = self._enact()
         for t in op.targets:
             old = {n.slug: n for n in self.subtree(t)}
-            root = old[path_slug(t)]
+            root_parent = old[path_slug(t)].parent if path_slug(t) in old else self._parent_for(t)
             again = {path_slug(p.path) for p in pnodes if is_prefix(t, p.path)}
             for slug, n in old.items():
-                if slug == root.slug:
+                if slug == path_slug(t):
                     continue
                 if slug in again:
                     del self.nodes[slug]
@@ -1474,11 +1540,29 @@ class ActState:
                     lineage=prev.lineage if prev else self._fresh(),
                     consolidation="derived",
                     change=replace(change, type="amended" if prev else "inserted"),
-                    parent=root.parent if p.path == t else path_slug(p.path[:-1]),
+                    parent=root_parent if p.path == t else path_slug(p.path[:-1]),
                     enactment=enact,
                 )
                 self.nodes[node.slug] = node
                 step.touched.append(node.slug)
+
+    def _extra_siblings(self, targets: list[Path], roots: list[PNode]) -> list[Path]:
+        """Roots of a new text past the last target, siblings of it, that do not exist yet."""
+        if not targets or len({t[:-1] for t in targets}) != 1:
+            return []
+        last = max(targets, key=order_key)
+        seen = {path_slug(t) for t in targets}
+        rest = [p.path for p in roots if path_slug(p.path) not in seen]
+        extra = [r for r in rest if len(r) == len(last)]
+        if any(not any(is_prefix(e, r) for e in extra) for r in rest):
+            return []
+        if not extra or not all(
+            e[:-1] == last[:-1] and e[-1].t == last[-1].t and order_key(e) > order_key(last)
+            and self.get(e) is None
+            for e in extra
+        ):  # fmt: skip
+            return []
+        return extra
 
     def _replace_heading(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
         """ "Наименованието на глава трета се изменя така: „…“" / "Заглавието на чл. 5 …"."""
@@ -1576,6 +1660,45 @@ class ActState:
             self.nodes[node.slug] = node
             step.touched.append(node.slug)
 
+    def _append_sentence_with_points(
+        self, n: Node, op: AmendOp, change: Change, step: Step
+    ) -> None:
+        """ "В т. 5 се създава изречение трето: „При определяне на допълнителното капиталово
+        изискване се вземат предвид: / а) … / в) ….“" (ДВ бр. 105/2011, § 32, ЗКИ чл. 103,
+        ал. 2, т. 5): the new last sentence leads into points, which become the unit's own."""
+        k = _SENTENCE_ORD.get(op.sentence or "", 0)
+        starts = [0, *(x.end() for x in _SPLIT_RE.finditer(n.text))]
+        zone = n.path[0].zone if n.path else None
+        pnodes = parse_payload(op.payload, n.path, zone)
+        kids = [p for p in pnodes if p.path[: len(n.path)] == n.path and len(p.path) > len(n.path)]
+        if (
+            not (op.sentence == "последно" or k in (len(starts) + 1, len(starts) + 2))
+            or not pnodes
+            or pnodes[0].path != ()
+            or not pnodes[0].text.rstrip().endswith(":")
+            or not kids
+            or len(kids) != len(pnodes) - 1
+            or any(
+                is_prefix(n.path, m.path) and m.path != n.path and m.status == "live"
+                for m in self.nodes.values()
+            )
+        ):
+            raise StepError("the new sentence spans several lines (with sub-units)")
+        if k == len(starts) + 2:
+            # (the т. 5 of ДВ бр. 105/2011 runs its two sentences together with "; ")
+            step.warnings.append(f"{n.slug} has {len(starts)} sentences; sentence {k} added last")
+        n.text = _tidy(n.text + " " + pnodes[0].text.strip())
+        self._touch(n, change, step)
+        enact = self._enact()
+        for p in kids:
+            prev = self.nodes.get(path_slug(p.path))
+            node = Node(path=p.path, text=p.text, heading=p.heading,
+                        lineage=prev.lineage if prev else self._fresh(),
+                        consolidation="derived", change=replace(change, type="inserted"),
+                        parent=path_slug(p.path[:-1]), enactment=enact)  # fmt: skip
+            self.nodes[node.slug] = node
+            step.touched.append(node.slug)
+
     def _insert_sentence(self, op: AmendOp, change: Change, step: Step) -> None:
         """ "В ал. 3 се създава (ново) изречение трето: „…“" (the sentences after it move
         down, which the act then states as "досегашното изречение трето става …")."""
@@ -1603,6 +1726,9 @@ class ActState:
         elif len(op.payload) == 1 and re.match(r"„.*“\W*$", op.payload[0].strip()):
             line = op.payload[0].strip()
             new = line[1 : line.rindex("“")].strip()
+        elif len(op.payload) > 1 and op.payload[0].strip().endswith(":"):
+            self._append_sentence_with_points(n, op, change, step)
+            return
         else:
             raise StepError("new sentence text not found")
         k = _SENTENCE_ORD.get(op.sentence or "", 0)
@@ -1630,6 +1756,16 @@ class ActState:
             self._insert_sentence(op, change, step)
             return
         payload = self._payload(op)
+        if (
+            not op.targets
+            and len(payload) == 1
+            and _SUBSECTION_RE.match(" ".join(strip_outer_quotes(payload)).strip())
+        ):
+            # "В глава трета, раздел III преди чл. 28 се създава наименование: „Подраздел I
+            # Придобиване и увеличаване на квалифицирано дялово участие“" (ДВ бр. 67/2026, § 15,
+            # ЗКИ): a subsection is not a unit of the schema; nothing of the text changes
+            step.warnings.append("подраздел: not a unit of the schema, its heading is not kept")
+            return
         # "Създава се нов дял четвърти с нови чл. 205 – 209" (ДВ бр. 25/2022, § 37, ЗПФИ)
         # after the old one went: in the old one's place, inside its част
         if (
@@ -1848,7 +1984,9 @@ class ActState:
             self._insert(replace(op, kind="insert", targets=list(op.to), to=[]), change, step)
             return
         named = re.search(
-            r"[Дд]осегашн\w+\s+(?:ал|т)\.\s*\d+[а-я]?\s+„(?:\(\d+[а-я]?\)|\d+[а-я]?\.)\s*"
+            # (the quote may hold the words alone: "Досегашната т. 6 „съдебните изпълнители при
+            # образувано изпълнително дело;“ става т. 9", ДВ бр. 98/2016, § 17)
+            r"[Дд]осегашн\w+\s+(?:ал|т)\.\s*\d+[а-я]?\s+„(?:(?:\(\d+[а-я]?\)|\d+[а-я]?\.)\s*)?"
             r"(?P<q>[^„“]{12,})",
             op.raw,
         )
@@ -1910,6 +2048,21 @@ class ActState:
                 )
                 self.nodes[moved.slug] = moved
                 step.touched.append(moved.slug)
+        if named and len(op.targets) == 1 and self.live(op.targets[0]) is None:
+            # "Досегашната т. 6 „съдебните изпълнители …“ става т. 9" (ДВ бр. 98/2016, § 17,
+            # ЗКИ чл. 56а, ал. 3), where бр. 59 and 62/2016 each created a т. 6 the same day:
+            # the law names the one it moves by its words; the one kept aside stays т. 6
+            h = next((h for h in self.held if h.root == op.targets[0]), None)
+            if h is not None:
+                self.held.remove(h)
+                for m in h.nodes:
+                    self.nodes[m.slug] = m
+                    step.touched.append(m.slug)
+                h.step.warnings.append(
+                    f"{path_slug(h.root)} once {change.source} moved the other unit of that "
+                    "number, named by its words"
+                )
+                step.warnings.append(f"the unit kept aside ({h.clash}) keeps its number")
 
     def _move_held(self, h: Held, dst: Path, change: Change, step: Step) -> None:
         """A unit kept aside in a numbering clash gets a new number: its place if free, else
@@ -2189,6 +2342,19 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
         out.append((sw, full, "the article named in full"))
     elif (sw := re.sub(r"^член\s+(?=\d)", "чл. ", needle)) != needle:
         out.append((sw, op.new, "the article abbreviated"))
+    # "след думата „(поправка)“ съюзът „и“ се заменя със запетая" (ДВ бр. 105/2011, § 41, ЗКИ ДР
+    # § 4) in "(поправка), и на Директива …": the comma is there already; the "и" goes
+    if op.kind == "replace-words" and needle.endswith(" и") and op.new == needle[:-2] + ",":
+        out.append((needle[:-2] + ", и", op.new, "a comma before the conjunction"))
+    # "думите „директорите на главна дирекция „Борба с организираната престъпност“ и“" (ДВ бр.
+    # 52/2013, § 21, ЗКИ чл. 62) in "… на Главна дирекция „Борба …“": the name's capital
+    named = re.sub(
+        r"\b(главна|национална|държавна)(?= (?:дирекция|агенция|служба) „)",
+        lambda m: m.group(1).capitalize(),
+        needle,
+    )
+    if named != needle:
+        out.append((named, op.new, "the capital of a name"))
     # "„държавата членка-домакин“" in "държавата членка – домакин" (бр. 102/2022, § 4)
     dashed = re.sub(r"(?<=[а-я])-(?=[а-я])", " – ", needle)
     if dashed != needle and needle.count("-") == 1:

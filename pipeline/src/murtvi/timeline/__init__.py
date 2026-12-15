@@ -204,6 +204,38 @@ def _moves_articles(g: Group, *, some: bool = False) -> bool:
     )
 
 
+def _defer_held_slots(ordered: list[Group]) -> dict[int, str]:
+    """ "3. Създава се нова ал. 4 … 4. Досегашните ал. 4 и 5 стават съответно ал. 5 и 6.
+    5. Досегашната ал. 6 става ал. 7 …" (ДВ бр. 67/2026, § 46, ЗКИ чл. 73), where § 103 puts
+    т. 3 and 5 in force on 11.01.2027 and т. 4 on promulgation: ал. 6 is not free before т. 5
+    moves it. A renumbering whose new number a later point of the same § frees waits for that
+    point. Returns the ops so moved, with the date the law gave them."""
+    out: dict[int, str] = {}
+    for gi, g in enumerate(ordered):
+        for loc in list(g.ops):
+            op = loc.op
+            if op.kind != "renumber" or not op.to:
+                continue
+            frees = next(
+                (
+                    h for h in ordered[gi + 1 :]
+                    if h.source.id == g.source.id and h.top == g.top and h.in_force > g.in_force
+                    and any(
+                        o.op.kind == "renumber" and d in o.op.targets and d not in op.targets
+                        for o in h.ops for d in op.to
+                    )
+                ),
+                None,
+            )  # fmt: skip
+            if frees is None:
+                continue
+            g.ops.remove(loc)
+            frees.ops.append(loc)
+            frees.ops.sort(key=lambda x: x.instruction.line)
+            out[id(op)] = g.in_force
+    return out
+
+
 def run(
     base: ActState,
     base_source: Source,
@@ -218,6 +250,7 @@ def run(
     snaps: list[tuple[str, dict[str, Snap]]] = [(base_in_force, _snapshot(base))]
     held: list[tuple[str, dict[str, Snap]]] = [(base_in_force, {})]
     ordered = sorted(groups, key=lambda g: (g.in_force, g.source.promulgated, g.order))
+    deferred = _defer_held_slots(ordered)
     i = 0
     while i < len(ordered):
         date = ordered[i].in_force
@@ -250,7 +283,14 @@ def run(
                     pairs.append(
                         (loc.op, Change("amended", g.source.id, g.top, g.top_label, loc.op.raw))
                     )
-            hist.steps += [(owner[id(s.op)], s) for s in apply_group(base, pairs)]
+            done = apply_group(base, pairs)
+            for st in done:
+                if (was := deferred.get(id(st.op))) is not None:
+                    st.warnings.append(
+                        f"in force {was} by the law, but its new number is taken until a "
+                        f"later point of the same § frees it; applied with that point"
+                    )
+            hist.steps += [(owner[id(s.op)], s) for s in done]
             i += len(run_)
         snaps.append((date, _snapshot(base)))
         held.append((date, _held_snapshot(base)))

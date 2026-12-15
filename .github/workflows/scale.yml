@@ -118,14 +118,16 @@ jobs:
       - name: Restore the raw store of the curated acts (restored only; the cache is shared)
         uses: actions/cache/restore@v4
         with:
-          path: scalework/data/raw
+          # the same path as heavy.yml and the ДВ watcher: a cache's version includes its path
+          path: data/raw
           key: raw-${{ github.run_id }}
           restore-keys: raw-
       - name: Work copy of data/
         run: |
-          mkdir -p "$W/data/raw"
+          mkdir -p "$W/data" data/raw
+          ln -s "$GITHUB_WORKSPACE/data/raw" "$W/data/raw"
           for d in registry manifests seeds dvpdf demo; do [ -d "data/$d" ] && cp -r "data/$d" "$W/data/"; done
-          du -sh "$W/data/raw"
+          du -sh data/raw
       - name: The bulk index and its fetched bytes
         if: needs.params.outputs.job == 'batch'
         uses: actions/download-artifact@v4
@@ -182,6 +184,14 @@ jobs:
         env:
           MURTVI_DATA: ${{ env.W }}/data
         run: uv run python -m murtvi.export.shard prefetch --plan "$W/data/export-plan.json" --interval 2.5 | tail -20
+      # what the prefetch read is kept for the next run (the store is shared with heavy.yml and
+      # the ДВ watcher, which save it the same way)
+      - name: Save the raw store
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: scale-data
@@ -562,14 +572,14 @@ jobs:
             --registry data/registry/acts.yaml > "$W/report.md"
           cat "$W/report.md" >> "$GITHUB_STEP_SUMMARY"
       - name: The compared ref's export
-        if: needs.params.outputs.compare != ''
+        if: always() && needs.params.outputs.compare != ''
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.params.outputs.compare }}
           path: cmp
           sparse-checkout: data/export
       - name: Compare
-        if: needs.params.outputs.compare != ''
+        if: always() && needs.params.outputs.compare != ''
         run: |
           if [ ! -f cmp/data/export/index.json ]; then
             python3 scripts/export-store.py fetch --dir cmp/data/export --pointer cmp/data/export.json

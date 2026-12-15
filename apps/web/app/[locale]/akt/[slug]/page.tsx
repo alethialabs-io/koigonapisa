@@ -44,7 +44,6 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const slim = slimAct(act);
   const lang = locale as Lang;
   const t = await getTranslations("act");
-  const tacts = await getTranslations("acts");
   const tt = await getTranslations("tier");
   const tkind = await getTranslations("actKind");
   const ts = await getTranslations("scrubber");
@@ -117,7 +116,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         <section aria-labelledby="health-h" className="mt-10 border-y border-border py-5">
           <h2 id="health-h" className="sr-only">{t("numbers")}</h2>
           <dl className="flex flex-wrap items-baseline gap-x-10 gap-y-3">
-            {(["proven", "probable", "signal"] as const).map((tier) => (
+            {(index.totals.proven ? (["proven", "probable", "signal"] as const) : (["probable", "signal"] as const)).map((tier) => (
               <div key={tier}>
                 <dt><TierMark tier={tier} label={tt(tier)} /></dt>
                 <dd className="mt-1 font-mono text-[28px] font-medium leading-none tabular">

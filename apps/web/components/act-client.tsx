@@ -119,7 +119,8 @@ export function ActFindings({ act, targets, lang }: { act: Pick<Act, "findings" 
   const t = useTranslations("act");
   const tt = useTranslations("tier");
   const tk = useTranslations("kind");
-  const active = activeFindings(act.findings, act.references, targets, day);
+  const TIER_RANK: Record<string, number> = { proven: 0, probable: 1, signal: 2 };
+  const active = activeFindings(act.findings, act.references, targets, day).sort((a, b) => (TIER_RANK[a.tier] ?? 3) - (TIER_RANK[b.tier] ?? 3));
   return (
     <section id="findings" aria-labelledby="findings-h" className="scroll-mt-20">
       <h2 id="findings-h" className="text-xl tracking-tight">

@@ -126,7 +126,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <tr className="border-b border-border text-left">
                 <th scope="col" className="vx-eyebrow py-2 font-medium">{ta("act")}</th>
                 <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{ta("references")}</th>
-                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("proven")}</th>
+                {index.totals.proven ? <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("proven")}</th> : null}
                 <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("probable")}</th>
                 <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("signal")}</th>
               </tr>
@@ -141,9 +141,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     </Link>
                   </td>
                   <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.references.toLocaleString(lang === "en" ? "en" : "bg")}</td>
+                  {index.totals.proven ? (
                   <td className="py-2.5 pl-4 text-right font-mono tabular">
                     {a.health.findings.proven > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.proven}</Link> : <span className="text-text-tertiary">0</span>}
                   </td>
+                  ) : null}
                   <td className="py-2.5 pl-4 text-right font-mono tabular">
                     {a.health.findings.probable > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.probable}</Link> : <span className="text-text-tertiary">0</span>}
                   </td>

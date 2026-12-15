@@ -21,7 +21,9 @@ const ALL: ActCol[] = ["act", "references", "proven", "probable", "signal", "med
 /** The columns to show: Λ only once some act has it (a column of dashes says nothing). */
 export function actColumns(rows: ActSummary[]): ActCol[] {
   const lambda = rows.some((a) => a.health.labyrinth != null);
-  return ALL.filter((c) => lambda || (c !== "median" && c !== "p90"));
+  // „Потвърдено от юрист“ only once a lawyer has confirmed something: a column of zeros says nothing.
+  const proven = rows.some((a) => a.health.findings.proven > 0);
+  return ALL.filter((c) => (lambda || (c !== "median" && c !== "p90")) && (proven || c !== "proven"));
 }
 
 /** Sort key; missing values sort last whichever the direction. */

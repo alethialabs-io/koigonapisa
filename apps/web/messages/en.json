@@ -109,7 +109,7 @@
   "acts": {
     "eyebrow": "Leaderboard",
     "title": "Act health",
-    "lede": "Health H starts at 100 and drops by the weight of an act's findings relative to its number of references. The formula is in the methodology.",
+    "lede": "Ordered by number of dead references.",
     "caption": "Acts ordered by health. Select a column header to sort.",
     "act": "Act",
     "references": "References",

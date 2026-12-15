@@ -8,7 +8,8 @@
  *   npx jiti bench/memory.ts after    # lib/data.ts: light layer, LRU of full acts, search on disk
  * MURTVI_DATA_DIR picks the export, MURTVI_CACHE_DIR the store's cache (cold on the first run,
  * warm on the next). Both modes do the same work: the light lists, ten searches, citation checks,
- * then every act once (as a crawler would). Prints one JSON line; maxRSS is the process's peak.
+ * then every act once (as a crawler would). Prints one JSON line; maxRSS is the process's peak,
+ * heapAfterGc what stays reachable (run with --expose-gc).
  */
 
 import { existsSync, readFileSync } from "node:fs";
@@ -60,6 +61,9 @@ if (mode === "before") {
   process.exit(2);
 }
 const usage = process.memoryUsage();
+// With --expose-gc: what stays reachable, garbage collected.
+(globalThis as { gc?: () => void }).gc?.();
+const kept = process.memoryUsage();
 console.log(
   JSON.stringify({
     mode,
@@ -68,6 +72,8 @@ console.log(
     maxRssMB: Math.round(process.resourceUsage().maxRSS / 1024),
     rssMB: mb(usage.rss),
     heapUsedMB: mb(usage.heapUsed),
+    heapAfterGcMB: mb(kept.heapUsed),
+    rssAfterGcMB: mb(kept.rss),
     checksum,
   }),
 );

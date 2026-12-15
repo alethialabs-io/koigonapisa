@@ -27,29 +27,32 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Measure
         working-directory: apps/web
-        env:
-          NODE_OPTIONS: --max-old-space-size=12288
         run: |
           set -o pipefail
           # jiti (TypeScript for node) is already in the store, as eslint's dependency
           jiti=$(find ../../node_modules/.pnpm -path '*/node_modules/jiti/lib/jiti-cli.mjs' | head -1)
-          run() { # label, data dir, mode
-            MURTVI_DATA_DIR="$2" MURTVI_CACHE_DIR="$RUNNER_TEMP/cache" node "$jiti" bench/memory.ts "$3" | tee -a "$RUNNER_TEMP/memory.jsonl" \
-              | jq -r --arg l "$1" '"| \($l) | \(.acts) | \(.maxRssMB) | \(.rssMB) | \(.heapUsedMB) | \(.seconds) | \(.checksum) |"' >> "$RUNNER_TEMP/rows.md" \
-              || echo "| $1 | – | failed | | | | |" >> "$RUNNER_TEMP/rows.md"
+          run() { # label, data dir, mode, V8 heap limit in MB
+            NODE_OPTIONS="--expose-gc --max-old-space-size=$4" MURTVI_DATA_DIR="$2" MURTVI_CACHE_DIR="$RUNNER_TEMP/cache" node "$jiti" bench/memory.ts "$3" | tee -a "$RUNNER_TEMP/memory.jsonl" \
+              | jq -r --arg l "$1" '"| \($l) | \(.acts) | \(.maxRssMB) | \(.rssMB) | \(.heapUsedMB) | \(.heapAfterGcMB) | \(.seconds) | \(.checksum) |"' >> "$RUNNER_TEMP/rows.md" \
+              || echo "| $1 | – | failed (heap limit $4 MB) | | | | | |" >> "$RUNNER_TEMP/rows.md"
           }
           real="$GITHUB_WORKSPACE/data/export"
-          run "before (every act kept)" $real before
-          run "after, cold cache" $real after
-          run "after, warm cache" $real after
+          # "after" runs under a small V8 heap limit: if it completes, the data layer fits in it
+          run "before (every act kept)" $real before 12288
+          run "after, cold cache" $real after 12288
+          run "after, warm cache" $real after 12288
+          run "after, warm cache, heap ≤ 256 MB" $real after 256
           node bench/scale-export.mjs $real "$RUNNER_TEMP/x7" 7
-          run "after ×7, cold cache" "$RUNNER_TEMP/x7" after
-          run "after ×7, warm cache" "$RUNNER_TEMP/x7" after
-          run "before ×7 (every act kept)" "$RUNNER_TEMP/x7" before
+          run "after ×7, cold cache" "$RUNNER_TEMP/x7" after 12288
+          run "after ×7, warm cache" "$RUNNER_TEMP/x7" after 12288
+          run "after ×7, warm cache, heap ≤ 256 MB" "$RUNNER_TEMP/x7" after 256
+          cp -al "$RUNNER_TEMP/x7" "$RUNNER_TEMP/x7-cold" # another directory: another cache key, so cold
+          run "after ×7, cold cache, heap ≤ 256 MB" "$RUNNER_TEMP/x7-cold" after 256
+          run "before ×7 (every act kept)" "$RUNNER_TEMP/x7" before 12288
           {
             echo "### Data layer memory"
             echo
-            echo "| run | acts | peak RSS MB | RSS at end MB | heap used MB | s | checksum |"
-            echo "|---|---|---|---|---|---|---|"
+            echo "| run | acts | peak RSS MB | RSS at end MB | heap used MB | heap after GC MB | s | checksum |"
+            echo "|---|---|---|---|---|---|---|---|"
             cat "$RUNNER_TEMP/rows.md"
           } | tee -a "$GITHUB_STEP_SUMMARY"

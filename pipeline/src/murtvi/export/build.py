@@ -1874,8 +1874,37 @@ def build_references(
             if any(m.act == c.slug for m in found):
                 return None
             named = {(m.act, m.act_text) for m in found if m.act != c.slug}
+            if not named:
+                # "8. копия от документите, доказващи съответствие с изискванията на глави шеста
+                # и седма от Закона за опазване на околната среда, както следва:"
+                # (ЗИККБКЗИСПТПМТУ чл. 11, ал. 1): a law in force outside the corpus
+                named = {
+                    (slug, None) if slug else ("unresolved", name)
+                    for name, slug in registry.find_outside(text)
+                    if slug != c.slug
+                }
             return named.pop() if len({a for a, _ in named}) == 1 else None
         return None
+
+    def amended_before(path: Path, date: str) -> tuple[str, str | None] | None:
+        """The act the § before amends: "§ 14. В Закона за народните читалища (обн., …) се
+        правят следните изменения: …" then "§ 15. … в изпълнение на програмата по чл. 26а,
+        ал. 2 …" (ЗМДВИПОРНСМГ, ДВ бр. 28/2020): a unit this act never had is that act's."""
+        if not path or path[0].t != "sec" or path[0].n < 2:
+            return None
+        prev = (Segment(t="sec", n=path[0].n - 1, zone=path[0].zone),)
+        if path_slug(prev) not in spent or not (text := text_on(prev, date)):
+            return None
+        m = _CTX_ACT_RE.match(_GLUED_IN_RE.sub(r"\1 ", text))
+        if m is None:
+            return None
+        name = " ".join(m.group("act").split())
+        slug = registry.resolve(name)
+        if slug is None and (on := registry.match_outside(name, 0)) is not None:
+            slug = on[1]
+        if slug == c.slug:
+            return None
+        return (slug, None) if slug else ("unresolved", name)
 
     def closing_act(path: Path, date: str) -> tuple[str, str | None] | None:
         """The act the last point of the list names at its very end: "1. членове 108а, 109
@@ -1915,6 +1944,7 @@ def build_references(
                     sibling_act(rec.node.path, rec.start)
                     or lead_act(rec.node.path, rec.start)
                     or closing_act(rec.node.path, rec.start)
+                    or amended_before(rec.node.path, rec.start)
                 ),
                 names_crimes=names_crimes,
                 basis_has=law_has(rec.start),
@@ -2243,7 +2273,8 @@ def _kept_on_purpose(
       that repealed or voided the cited unit or a unit holding it (a seed's note gives it).
 
     - Repealed: the act that repeals the cited unit amends the citing unit, effective the
-      same day ("§ 29. … с изключение на: 1. член 39 …": ДВ бр. 86/2018 repeals чл. 39 in
+      same day, or wrote the citing unit in the same ДВ issue ("§ 29. … с изключение на:
+      1. член 39 …": ДВ бр. 86/2018 repeals чл. 39 in
       § 22 and, in § 127, strikes words of § 29, т. 1 and repeals its т. 2 and 3, ЗОП).
     - Misdirected: the cited unit, voided or repealed, was re-created under its number by
       an act that also amends the citing article (КС Решение № 11/2024 voids ГПК чл. 78а;
@@ -2266,7 +2297,19 @@ def _kept_on_purpose(
         together = by is not None and any(
             v.span.from_ == broken and _by_act(v) == by for v in src_unit.versions
         )
-        return "repealed-together" if together else None
+        # or the same ДВ issue wrote the citing words and repealed the cited unit: "Лицата
+        # по чл. 4, т. 38 и 39 от Закона за мерките срещу изпирането на пари … могат да
+        # продължат … до 1 юли 2026 г." (ЗПК, ПЗР § 3, ал. 1, ДВ бр. 54/2025, whose § 18
+        # repeals those points from that day)
+        made = next((v for v in src_unit.versions if v.cause.type in ("enacted", "inserted")), None)
+        cut_dv = tgt_v.cause.dv if tgt_v is not None else None
+        same_issue = (
+            made is not None
+            and made.cause.dv is not None
+            and cut_dv is not None
+            and (made.cause.dv.year, made.cause.dv.number) == (cut_dv.year, cut_dv.number)
+        )
+        return "repealed-together" if together or same_issue else None
     if kind == "misdirected" and tgt_unit is not None:
         now = _version_at(tgt_unit, as_of)
         by = _by_act(now)
@@ -2300,10 +2343,10 @@ DELIBERATE_REASON: dict[str, tuple[str, str]] = {
         " unconstitutional: it was written to settle what follows from that.",
     ),
     "repealed-together": (
-        "Актът, който отменя цитираната разпоредба, изменя от същия ден и цитиращия текст:"
-        " законодателят е видял препратката и я е оставил.",
-        "The act that repeals the cited provision amends the citing text from the same day:"
-        " the legislator saw the reference and left it.",
+        "Актът, който отменя цитираната разпоредба, изменя от същия ден цитиращия текст или"
+        " го създава: законодателят е видял препратката и я е оставил.",
+        "The act that repeals the cited provision amends the citing text from the same day,"
+        " or wrote it: the legislator saw the reference and left it.",
     ),
     "recreated-together": (
         "Цитираната разпоредба е създадена отново под същия номер с акт, който изменя и"
@@ -2810,7 +2853,7 @@ def _finding(
         )
     if "partial" in facts:
         bg += " Част от фактите са непълни: стъпка от консолидацията не е приложена."
-        en += " Some facts are partial: a consolidation step could not be applied."
+        en += _PARTIAL_EN
     elif "derived" in facts and sc is None:
         bg += " Фактите са получени чрез прилагане на измененията от ДВ."
         en += " The facts were derived by applying the ДВ amendments."
@@ -3296,6 +3339,15 @@ _AUTOMATIC_EN = (
 )
 
 
+_PARTIAL_EN = " Some facts are partial: a consolidation step could not be applied."
+
+
+def partial_facts(explanation_en: str) -> bool:
+    """A finding whose facts are partial (a step on them was not applied, though it names
+    neither unit: "В ал. 1 се създават нови т. 2 и 3", ЗЗНН чл. 18, ДВ бр. 11/2024)."""
+    return _PARTIAL_EN in explanation_en
+
+
 def finer_rule_holds(
     src: tuple[str, str],
     tgt: tuple[str, str],
@@ -3335,8 +3387,12 @@ def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
         for x in (f.src.act, f.tgt.act):
             if x in by_slug and x not in touched:
                 touched[x] = _touched_by_failed(by_slug[x].c)  # a curated act's too
-        ok = AUTOMATIC_PROBABLE and finer_rule_holds(
-            (f.src.act, f.src.slug), (f.tgt.act, f.tgt.slug), touched, unresolved
+        ok = (
+            AUTOMATIC_PROBABLE
+            and not partial_facts(f.explanation.en)
+            and finer_rule_holds(
+                (f.src.act, f.src.slug), (f.tgt.act, f.tgt.slug), touched, unresolved
+            )
         )
         tier = f.tier
         if tier == "proven":

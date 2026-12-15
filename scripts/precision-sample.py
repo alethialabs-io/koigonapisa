@@ -32,7 +32,7 @@ from typing import Any
 
 import yaml
 
-from murtvi.export.build import finer_rule_holds, touched_by_failed_steps
+from murtvi.export.build import finer_rule_holds, partial_facts, touched_by_failed_steps
 from murtvi.sources.dv import decode_html, material_url, parse_material
 from murtvi.sources.fetcher import Fetcher
 from murtvi.sources.http import PoliteClient
@@ -175,8 +175,11 @@ def main() -> int:
         def finer(f: dict) -> bool:
             # „Вероятно“ before the cap: a finding on a partly rebuilt act (no ДВ text before its
             # first amendment held) is „За проверка“ anyway (build.tier)
-            if " is not online;" in f["explanation"]["en"]:
+            # and a defect inside a range that still leads somewhere is one too (build: range)
+            if " is not online;" in f["explanation"]["en"] or f.get("range"):
                 return False
+            if partial_facts(f["explanation"]["en"]):
+                return False  # the finer rule: no fact left partial by a step not applied
             return finer_rule_holds((f["src"]["act"], f["src"]["slug"]), (f["tgt"]["act"], f["tgt"]["slug"]),
                                     touched, unresolved)
 

@@ -109,6 +109,12 @@ class Registry:
             return None
         return m.group(0), self.outside_of.get(m.group(0))
 
+    def find_outside(self, text: str) -> list[tuple[str, str | None]]:
+        """Every census name in ``text`` (see :meth:`match_outside`)."""
+        if self._orx is None:
+            return []
+        return [(m.group(0), self.outside_of.get(m.group(0))) for m in self._orx.finditer(text)]
+
     def find_all(self, text: str) -> list[NameMatch]:
         return [
             NameMatch(m.start(), m.end(), self._surface[m.group(0)], m.group(0))

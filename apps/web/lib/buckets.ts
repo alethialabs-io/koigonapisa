@@ -80,7 +80,7 @@ export const TIMING_LABEL: Record<TimingCase, { bg: string; en: string }> = {
 export const DELIBERATE_RULE: Record<DeliberateRule, { bg: string; en: string }> = {
   "named-repealed": { bg: "„по отменения …“", en: "„по отменения …“ (named as repealed)" },
   "transitional-after-break": { bg: "преходна разпоредба, приета след отмяната", en: "transitional provision enacted after the break" },
-  "repealed-together": { bg: "отменена със същия акт, който изменя цитиращия текст", en: "repealed by the act that amends the citing text" },
+  "repealed-together": { bg: "отменена със същия акт, който изменя или създава цитиращия текст", en: "repealed by the act that amends or wrote the citing text" },
   "recreated-together": { bg: "създадена отново със същия акт", en: "re-created by the same act" },
   "predecessor-act": { bg: "назовава предшественика на акта", en: "names the act's predecessor" },
   "no-overlap": { bg: "цитиращият текст отпада преди целта да влезе в сила", en: "the citing text ends before the target starts" },

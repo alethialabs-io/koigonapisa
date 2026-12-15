@@ -104,3 +104,62 @@ def test_a_census_spelling_of_a_registry_act():
                    outside=("Наказателнопроцесуалния кодекс",),
                    outside_of={"Наказателнопроцесуалния кодекс": "npk"})  # fmt: skip
     assert got("по чл. 64 от Наказателнопроцесуалния кодекс", reg) == [("npk", "chl-64")]
+
+
+def test_points_of_another_act_keep_the_unit_cited_before(registry):
+    # ЗЕЕ чл. 30а, ал. 1 (seed 20261216): "т. 10 – 13 и 17" of the ЗОП's чл. 5, ал. 2
+    text = ("посочените в чл. 20, ал. 1, т. 1, буква „б“ от Закона за обществените поръчки, "
+            "публичният възложител по чл. 5, ал. 2, т. 1 – 6, т. 7, предложение първо, т. 10 – "
+            "13 и 17 от същия закон закупува")  # fmt: skip
+    rs = got(text, registry, src="чл. 30а, ал. 1")
+    assert ("zop", "chl-5/al-2/t-12") in rs and ("zop", "chl-5/al-2/t-17") in rs
+    assert all(p.startswith("chl-") for _, p in rs)
+    # ЗДСИЦДС чл. 9, ал. 1: "т. 4 и 8 – 10" of the ТЗ's чл. 165
+    text = ("Освен данните, предвидени в чл. 165, т. 1, т. 3 – относно размера на капитала, "
+            "т. 4 и 8 – 10 от Търговския закон, уставът трябва да съдържа")  # fmt: skip
+    rs = got(text, registry, src="чл. 9, ал. 1")
+    assert ("tz", "chl-165/t-4") in rs and ("tz", "chl-165/t-10") in rs
+    assert all(p.startswith("chl-165") for _, p in rs)
+
+
+def test_parts_of_another_act_after_the_list_ended(registry):
+    # ЗРАСРБ чл. 32, ал. 10 (seed 20261216): the chapter of the АПК closes no list
+    text = ("При наличие на някои от основанията по чл. 99 от Административнопроцесуалния "
+            "кодекс, свързани с нарушения по чл. 30, ал. 2, т. 1 – 4, за влезли в сила актове "
+            "по реда на този закон, производствата могат да бъдат възобновени по реда на глава "
+            "седма от Административнопроцесуалния кодекс")  # fmt: skip
+    rs = got(text, registry, src="чл. 32, ал. 10")
+    assert ("apk", "chl-99") in rs and ("auto", "chl-30/al-2/t-1") in rs
+
+
+def test_a_lone_letter_after_the_word_letters_is_no_citation(registry):
+    # ЗТ чл. 4 (ДВ бр. 19/2009)
+    text = "Системата за транслитерацията на българските букви с латински букви е, както следва:"
+    assert got(text, registry, src="чл. 4") == []
+    assert got("по букви „а“ и „б“", registry, src="чл. 4", exists=lambda p: True) == [
+        ("auto", "chl-4/b-a"), ("auto", "chl-4/b-b")]  # fmt: skip
+
+
+def test_same_act_after_a_decimal_point_and_an_act_named_without_citation(registry):
+    # ЗХУ, ПЗР § 7, ал. 4 (ДВ бр. 105/2018)
+    text = ("приетите със Закона за бюджета на държавното обществено осигуряване за 2019 г. "
+            "трансфери по чл. 4, ал. 1 и разходите по чл. 4, ал. 2, т. 1.1.2 от същия закон "
+            "се намаляват")  # fmt: skip
+    assert got(text, registry, src="§ 7, ал. 4") == [(UNRESOLVED, "chl-4/al-1")]
+
+
+def test_partial_facts():
+    from murtvi.export.build import _PARTIAL_EN, partial_facts
+
+    assert partial_facts("The facts." + _PARTIAL_EN) and not partial_facts("The facts.")
+
+
+def test_a_section_of_another_zone_and_an_article_without_alineas(registry):
+    # ЗПО, ПЗР § 19, ал. 1 (ДВ бр. 25/2022): § 3 is the ДР's; the §§ run on across zones
+    have = {"dr/par-3", "pzr/par-19", "chl-27", "chl-27/t-3"}
+    ex = lambda p: path_slug(p) in have  # noqa: E731
+    assert got("във връзка с § 3, които влизат в сила", registry, src="§ 19, ал. 1 от ПЗР",
+               exists=ex) == [("auto", "dr/par-3")]  # fmt: skip
+    # ЗКС чл. 26, ал. 3 (ДВ бр. 108/2006): чл. 27 has points, no алинеи
+    assert got("Решенията на комисията по чл. 27, ал. 1, т. 3 се приемат", registry,
+               src="чл. 26, ал. 3", exists=ex) == [("auto", "chl-27/t-3")]  # fmt: skip

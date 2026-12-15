@@ -237,8 +237,9 @@ class RefMatch:
     path: Path
 
 
-#: Zones that split one law's "Преходни и заключителни разпоредби" (one § sequence)
-_SPLIT_ZONES = ("pr", "zr")
+#: The zones of §§; one law numbers its §§ in one sequence across them (ПР and ЗР; ДР and
+#: ПЗР)
+_ALL_ZONES = ("dr", "pr", "zr", "pzr", "pdr")
 
 
 def _complete(src: Path, cited: Path) -> Path:
@@ -357,6 +358,20 @@ _PARTS_THEN_ACT_RE = re.compile(
 )
 
 
+#: What may stand between a citation and the parts that close its list: "и", a comma,
+#: "разпоредбите относно преобразуване съгласно"
+_LIST_GAP_RE = re.compile(
+    r"(?:\s|,|\bи\b|\bили\b)*"
+    r"(?:(?:разпоредбите|правилата)\s+(?:относно|за)\s+[^,;:]{0,80}?\s+(?:съгласно|по|на|в|от)\s+)?"
+)
+_DECIMALS_RE = re.compile(r"(?:\.\d+)+")
+#: "Системата за транслитерацията на българските букви с латински букви е, както следва:"
+#: (ЗТ чл. 4): "букви" before a lone unquoted letter that starts no list is the word
+_LONE_LETTER_RE = re.compile(
+    r"букви\s+[а-я](?![а-яА-Я)])(?!\s*(?:,|\bи\b|\bили\b|[–-])\s*[„\"]?[а-я](?![а-яА-Я]))"
+)
+
+
 def _next_act(
     text: str,
     pos: int,
@@ -374,6 +389,11 @@ def _next_act(
 
     def parts_act(a: int, b: int) -> tuple[str, str | None] | None:
         for mp in _PARTS_THEN_ACT_RE.finditer(text, a, b):
+            if not _LIST_GAP_RE.fullmatch(text, a, mp.start()):
+                # "… нарушения по чл. 30, ал. 2, т. 1 – 4, за влезли в сила актове … по реда
+                # на глава седма от Административнопроцесуалния кодекс" (ЗРАСРБ чл. 32, ал.
+                # 10): the list ended before; the parts are of another sentence part
+                return None
             tail = _act_tail(text, mp.end(), registry, self_slug)
             if tail is None:
                 continue
@@ -393,10 +413,14 @@ def _next_act(
             return got
         at = cm.end
         tail = _act_tail(text, cm.end, registry, self_slug)
-        if tail is None and same is not None and _SAME_ACT_RE.match(text, cm.end):
+        # "по чл. 4, ал. 2, т. 1.1.2 от същия закон" (ЗХУ, ПЗР § 7, ал. 4): a foreign
+        # decimal numbering before the act
+        after = cm.end + (md.end() - md.start() if (md := _DECIMALS_RE.match(text, cm.end)) else 0)
+        if tail is None and (msa := _SAME_ACT_RE.match(text, after)) is not None:
             # "… по чл. 5, ал. 2, т. 1 – 6, т. 7, предложение първо, т. 10 – 13 и 17 от същия
-            # закон" (ЗЕЕ чл. 30а, ал. 1, after a citation of the ЗОП)
-            return same
+            # закон" (ЗЕЕ чл. 30а, ал. 1, after a citation of the ЗОП); with no act cited
+            # before, an act the sentence named ("приетите със Закона за бюджета …")
+            return same or (UNRESOLVED, msa.group(0).strip(" ,"))
         if tail is None:
             k = _KW_START.search(text, cm.end, stop)
             continue
@@ -539,6 +563,7 @@ def extract_refs(
     prev_same_at = 0
     last_art: Segment | None = None  # the article of the last citation, of any act
     last_cited_act: str | None = None
+    last_path: Path | None = None  # the last unit the previous citation named
     last_other: tuple[str, str | None] | None = None
     #: the article last cited from another act, with that act
     last_other_art: tuple[Segment, str, str | None] | None = None
@@ -550,9 +575,13 @@ def extract_refs(
             pos = next(b for a, b in redirected if a <= k.start() < b)
             continue
         cm = parse_citation(text, k.start())
-        if cm is None or (
-            is_subletter(cm.targets[0].start[0])
-            and not any(s.t == "letter" and not is_subletter(s) for s in src)
+        if (
+            cm is None
+            or _LONE_LETTER_RE.match(text, k.start())
+            or (
+                is_subletter(cm.targets[0].start[0])
+                and not any(s.t == "letter" and not is_subletter(s) for s in src)
+            )
         ):
             # "по букви „аа“ и „бб“" (ДОПК, § 1, т. 3, б. „н“ ДР) names подбукви of the буква
             # that cites them; outside a буква, whose they are is not known
@@ -814,6 +843,7 @@ def extract_refs(
             tail = (target_act, act_text, end, False)
         art_before = last_art  # the article cited before this citation
         act_before = last_cited_act
+        path_before = last_path
         if cm.targets[-1].start and cm.targets[-1].start[0].t == "art":
             last_art = cm.targets[-1].start[0]
         last_cited_act = target_act
@@ -934,6 +964,19 @@ def extract_refs(
                     # a bare алинея of another act is of the article cited last
                     path = (art_before, *p)
                 if (
+                    not (same_act and tail is None)
+                    and p
+                    and p[0].t in ("item", "letter")
+                    and path_before
+                    and target_act != act
+                    and target_act == act_before
+                ):
+                    # "… по чл. 5, ал. 2, т. 1 – 6, т. 7, предложение първо, т. 10 – 13 и 17 от
+                    # същия закон" (ЗЕЕ чл. 30а, ал. 1); "чл. 165, т. 1, т. 3 – относно …, т. 4 и
+                    # 8 – 10 от Търговския закон" (ЗДСИЦДС чл. 9, ал. 1): points of another act
+                    # are of the unit of that act cited just before
+                    path = _complete(path_before, p)
+                if (
                     same_act
                     and tail is None
                     and p
@@ -964,15 +1007,17 @@ def extract_refs(
                     and tail is None
                     and path != p
                     and path[0].t == "sec"
-                    and path[0].zone in _SPLIT_ZONES
+                    and path[0].zone is not None
                     and not exists(path)
                 ):
                     # "§ 31. Законът влиза в сила …, с изключение на § 16, ал. 3 и § 17" (ЗУТ,
                     # ЗР): the act's ПР and ЗР number their §§ in one sequence, so a § the
                     # citing zone lacks is the other zone's
+                    # so do ДР and ПЗР, mostly: "§ 19. (1) Законът влиза в сила …, във връзка с
+                    # § 3" (ЗПО, ДВ бр. 25/2022: § 3 is the ДР's)
                     zalts = [
                         q
-                        for z in _SPLIT_ZONES
+                        for z in _ALL_ZONES
                         if z != path[0].zone
                         and exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
                     ]
@@ -1040,6 +1085,19 @@ def extract_refs(
                     exists is not None
                     and same_act
                     and not exists(path)
+                    and len(path) >= 3
+                    and path[0].t == "art"
+                    and path[1] == Segment(t="para", n=1)
+                    and not exists(path[:2])
+                    and exists(flat := (path[0], *path[2:]))
+                ):
+                    # "по чл. 27, ал. 1, т. 3" where чл. 27 has no алинеи, only points (ЗКС
+                    # чл. 26, ал. 3, ДВ бр. 108/2006)
+                    path = flat
+                if (
+                    exists is not None
+                    and same_act
+                    and not exists(path)
                     and len(path) == 2
                     and path[0].t == "art"
                     and path[1].t == "item"
@@ -1091,6 +1149,8 @@ def extract_refs(
                 if same_act:
                     prev_same, prev_same_at = path, start
         covered.append((start, end))
+        mine = [r.path for r in out if r.start == start and r.end == end]
+        last_path = mine[-1] if mine else None
         pos = end
 
     covered += redirected  # nor are the acts named there, as wholes

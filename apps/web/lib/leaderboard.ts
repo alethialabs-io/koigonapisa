@@ -7,7 +7,6 @@ import type { Lang } from "./trust";
 
 export type ActCol =
   | "act"
-  | "health"
   | "references"
   | "proven"
   | "probable"
@@ -17,7 +16,7 @@ export type ActCol =
   | "lastDv"
   | "consolidation";
 
-const ALL: ActCol[] = ["act", "health", "references", "proven", "probable", "signal", "median", "p90", "lastDv", "consolidation"];
+const ALL: ActCol[] = ["act", "references", "proven", "probable", "signal", "median", "p90", "lastDv", "consolidation"];
 
 /** The columns to show: Λ only once some act has it (a column of dashes says nothing). */
 export function actColumns(rows: ActSummary[]): ActCol[] {
@@ -30,8 +29,6 @@ export function sortKey(a: ActSummary, c: ActCol): number | string | null {
   switch (c) {
     case "act":
       return a.short.toLocaleLowerCase("bg");
-    case "health":
-      return a.health.score;
     case "references":
       return a.health.references;
     case "proven":

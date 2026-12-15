@@ -161,11 +161,10 @@ export function actCardContent(slug: string, lang: Lang) {
   const h = a.health;
   const dead = h.findings.proven + h.findings.probable;
   const refs = lang === "en" ? `${n(h.references, lang)} references checked` : `${n(h.references, lang)} проверени препратки`;
-  const health = lang === "en" ? `health ${h.score}` : `здраве ${h.score}`;
   return {
     eyebrow: a.short,
     title: lang === "en" ? (a.titleEn ?? a.title) : a.title,
-    text: [deadRefs(dead, lang), refs, health].join(" · "),
+    text: [deadRefs(dead, lang), refs].join(" · "),
     path: `/akt/${slug}`,
   };
 }

@@ -9,6 +9,7 @@ import { Textarea } from "@alethialabs/ui/textarea";
 import { useTranslations } from "next-intl";
 import { useActionState, useState, type ReactNode } from "react";
 import type { ReviewState } from "@/app/[locale]/pregled/actions";
+import { Link } from "@/i18n/navigation";
 import { REPO_URL } from "@/lib/format";
 import { ANSWERS, LIMITS, ROLES, VERDICTS } from "@/lib/review";
 
@@ -26,7 +27,19 @@ const choice =
  * sources, a conflict-of-interest declaration and an optional identity. Validation is repeated
  * on the server; after an invalid submission the answers come back and are kept.
  */
-export function ReviewForm({ action, target = "" }: { action: Action; target?: string }) {
+export function ReviewForm({
+  action,
+  target = "",
+  fixedTarget = false,
+  nextHref,
+}: {
+  action: Action;
+  target?: string;
+  /** The page already shows the finding: send its id without asking for it. */
+  fixedTarget?: boolean;
+  /** Where „Следващ проблем“ leads after a review is sent. */
+  nextHref?: string;
+}) {
   const t = useTranslations("review");
   const [state, formAction, pending] = useActionState(action, { status: "idle" } as ReviewState);
   const errors = state.status === "invalid" ? state.errors : {};
@@ -48,7 +61,14 @@ export function ReviewForm({ action, target = "" }: { action: Action; target?: s
     return (
       <div role="status" className="mc-panel p-6">
         <p>{t("success", { number: state.number })}</p>
-        <a href={state.url} className="mc-link mt-3 inline-block">{t("successLink")}</a>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          {nextHref ? (
+            <Link href={nextHref} className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+              {t("next")}
+            </Link>
+          ) : null}
+          <a href={state.url} className="mc-link">{t("successLink")}</a>
+        </div>
       </div>
     );
   }
@@ -85,12 +105,16 @@ export function ReviewForm({ action, target = "" }: { action: Action; target?: s
         </div>
       ) : null}
 
+      {fixedTarget ? (
+        <input type="hidden" name="target" value={target} />
+      ) : (
       <div>
         <Label htmlFor="target">{t("target")}</Label>
         <Input id="target" name="target" defaultValue={values.target ?? target} key={target} required maxLength={LIMITS.target} aria-describedby="target-hint target-err" aria-invalid={Boolean(errors.target)} className="mt-1.5 font-mono" />
         <p id="target-hint" className={hint}>{t("targetHint")}</p>
         {err("target")}
       </div>
+      )}
 
       {question("reading", ANSWERS)}
       {question("facts", ANSWERS)}

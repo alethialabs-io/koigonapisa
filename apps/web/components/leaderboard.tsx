@@ -21,13 +21,12 @@ import type { Lang } from "@/lib/trust";
 export function Leaderboard({ rows, lang }: { rows: ActSummary[]; lang: Lang }) {
   const t = useTranslations("acts");
   const tt = useTranslations("tier");
-  const [sort, setSort] = useState<{ col: ActCol; dir: 1 | -1 }>({ col: "health", dir: 1 });
+  const [sort, setSort] = useState<{ col: ActCol; dir: 1 | -1 }>({ col: "probable", dir: -1 });
   const [q, setQ] = useState("");
   const shown = useMemo(() => sortActs(filterActs(rows, q, lang), sort.col, sort.dir), [rows, q, lang, sort]);
   const sum = totals(shown);
   const label: Record<ActCol, string> = {
     act: t("act"),
-    health: t("healthLabel"),
     references: t("references"),
     proven: tt("proven"),
     probable: tt("probable"),
@@ -75,8 +74,7 @@ export function Leaderboard({ rows, lang }: { rows: ActSummary[]; lang: Lang }) 
                   >
                     <button
                       type="button"
-                      title={c === "health" ? t("lede") : undefined}
-                      onClick={() => setSort((s) => ({ col: c, dir: s.col === c ? ((-s.dir) as 1 | -1) : c === "act" || c === "health" ? 1 : -1 }))}
+                      onClick={() => setSort((s) => ({ col: c, dir: s.col === c ? ((-s.dir) as 1 | -1) : c === "act" ? 1 : -1 }))}
                       className={`vx-eyebrow inline-flex items-center gap-1.5 hover:text-text-primary ${num(c) ? "flex-row-reverse" : ""} ${active ? "!text-text-primary" : ""}`}
                     >
                       <span>{label[c]}</span>
@@ -114,15 +112,14 @@ export function Leaderboard({ rows, lang }: { rows: ActSummary[]; lang: Lang }) 
                       </td>
                     );
                   const v =
-                    c === "health" ? a.health.score
-                    : c === "references" ? a.health.references
+                    c === "references" ? a.health.references
                     : c === "median" ? a.health.labyrinth?.median
                     : c === "p90" ? a.health.labyrinth?.p90
                     : c === "signal" ? actHeadline(a).signals
                     : a.health.findings[c];
                   const findings = c === "proven" || c === "probable" || c === "signal";
                   return (
-                    <td key={c} className={`${cell} text-right font-mono tabular ${c === "health" ? "font-medium" : ""} ${findings && v === 0 ? "text-text-tertiary" : ""}`}>
+                    <td key={c} className={`${cell} text-right font-mono tabular ${findings && v === 0 ? "text-text-tertiary" : ""}`}>
                       {findings && typeof v === "number" && v > 0 ? (
                         <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{v}</Link>
                       ) : (v ?? "–")}

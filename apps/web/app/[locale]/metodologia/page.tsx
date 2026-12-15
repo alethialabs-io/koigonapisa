@@ -51,8 +51,6 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         <p className="mt-1">{tb.doesNotProve}</p>
       </blockquote>
       <div className="vx-prose mt-12 max-w-3xl">
-        <h2>{t("s5")}</h2>
-        <p>{t("p5")}</p>
         <h2>{t("s6")}</h2>
         <p>{t("p6")}</p>
         <h2>{t("s8")}</h2>

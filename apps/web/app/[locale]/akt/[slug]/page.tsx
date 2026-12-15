@@ -115,15 +115,8 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         ) : null}
 
         <section aria-labelledby="health-h" className="mt-10 border-y border-border py-5">
-          <h2 id="health-h" className="sr-only">{t("health")}</h2>
+          <h2 id="health-h" className="sr-only">{t("numbers")}</h2>
           <dl className="flex flex-wrap items-baseline gap-x-10 gap-y-3">
-            <div>
-              <dt className="vx-eyebrow">{t("health")}</dt>
-              <dd className="mt-1 font-mono text-[28px] font-medium leading-none tabular">
-                {h.score}
-                <span className="ml-1 text-[13px] font-normal text-text-tertiary">{t("score")}</span>
-              </dd>
-            </div>
             {(["proven", "probable", "signal"] as const).map((tier) => (
               <div key={tier}>
                 <dt><TierMark tier={tier} label={tt(tier)} /></dt>

@@ -22,7 +22,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
   const index = getIndex();
-  const top = [...index.acts].sort((a, b) => a.health.score - b.health.score).slice(0, 5);
+  const top = [...index.acts]
+    .sort((a, b) => b.health.findings.probable - a.health.findings.probable || actHeadline(b).signals - actHeadline(a).signals)
+    .slice(0, 5);
   const breaks = latestBreaks(5);
   const head = indexHeadline(index);
 
@@ -113,7 +115,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <thead>
               <tr className="border-b border-border text-left">
                 <th scope="col" className="vx-eyebrow py-2 font-medium">{ta("act")}</th>
-                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium" title={ta("healthLabel")}>{ta("health")}</th>
+                <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{ta("references")}</th>
                 <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("proven")}</th>
                 <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("probable")}</th>
                 <th scope="col" className="vx-eyebrow py-2 pl-4 text-right font-medium">{tt("signal")}</th>
@@ -128,7 +130,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       <span className="hidden text-text-secondary sm:inline">{lang === "en" ? (a.titleEn ?? a.title) : a.title}</span>
                     </Link>
                   </td>
-                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.score}</td>
+                  <td className="py-2.5 pl-4 text-right font-mono tabular">{a.health.references.toLocaleString(lang === "en" ? "en" : "bg")}</td>
                   <td className="py-2.5 pl-4 text-right font-mono tabular">
                     {a.health.findings.proven > 0 ? <Link href={`/akt/${a.slug}#findings`} className="hover:underline">{a.health.findings.proven}</Link> : <span className="text-text-tertiary">0</span>}
                   </td>

@@ -105,8 +105,6 @@
     "lede": "Health H starts at 100 and drops by the weight of an act's findings relative to its number of references. The formula is in the methodology.",
     "caption": "Acts ordered by health. Select a column header to sort.",
     "act": "Act",
-    "health": "Health",
-    "healthLabel": "Health",
     "references": "References",
     "lambdaMedian": "Λ median",
     "lambdaP90": "Λ p90",
@@ -126,7 +124,6 @@
   "act": {
     "eyebrow": "Act",
     "structure": "Structure",
-    "health": "Health",
     "timeline": "State Gazette amendments",
     "timelineLabel": "Timeline of State Gazette issues that touched this act",
     "findings": "Findings",
@@ -143,7 +140,6 @@
     "repealed": "repealed",
     "pendingAct": "pending",
     "consolidation": "Consolidation",
-    "score": "of 100",
     "labyrinth": "Labyrinth: median {median} · p90 {p90} · max depth {max}",
     "unitsChanged": "Touched: {units}",
     "json": "JSON",
@@ -152,7 +148,8 @@
     "deliberate": "Deliberate references to repealed text",
     "deliberateLede": "The rule judges them defective and the Lean kernel has recorded their verdict, but the legislator wrote or left them on purpose. They are not findings: they count neither among the findings nor in the act's health.",
     "deliberateCount": "{count, plural, one {# deliberate reference} other {# deliberate references}}, outside the findings count",
-    "verdict": "kernel verdict"
+    "verdict": "kernel verdict",
+    "numbers": "At a glance"
   },
   "inspector": {
     "eyebrow": "Proof inspector",
@@ -342,7 +339,17 @@
       "method": "How review works",
       "issue": "Issue #{number}",
       "conflict": "declared conflict"
-    }
+    },
+    "start": "Start",
+    "queueLede": "Findings waiting for a lawyer. Each review is three questions and takes 1–2 minutes.",
+    "queueEmpty": "Nothing to review.",
+    "byAct": "By act",
+    "all": "All",
+    "opinionCount": "{count, plural, =0 {no opinions} one {# opinion} other {# opinions}}",
+    "more": "and {count} more",
+    "toQueue": "← All findings",
+    "position": "{n} of {total}",
+    "next": "Next finding"
   },
   "pages": {
     "method": {
@@ -356,8 +363,6 @@
       "s3": "Confidence tiers",
       "s4": "Trust boundary",
       "p4": "The Lean kernel checks that, given the recorded facts, the rule returns the verdict. It does not check that the facts were read correctly from the State Gazette. The sources and independent human review check that. The kernel checks more than the findings: for every reference in scope it proves the verdict on the data date, and a reference is shown in order with Lean behind it only when the kernel checked that. A reference to an act outside the corpus, or to an act as a whole, is out of scope: it is not checked and not in order.",
-      "s5": "Health and labyrinth",
-      "p5": "Act health is H = 100 · (1 − Σ w(kind) · t(tier) / references). In the demo, w = 1 for every kind, t = 1 for Proven, 0.6 for Probable and 0.2 for Signal. Labyrinth depth is the longest of the shortest paths from a provision to any reachable provision.",
       "s6": "Human review",
       "p6": "Two lawyers annotate each sample independently and a third adjudicates. We publish Cohen's κ per class. Agreement with a language model is never presented as validation. Reviews also arrive through the Dispute / confirm form.",
       "s7": "Deliberate references to repealed text",

@@ -85,7 +85,7 @@ export function actMarkdown(act: Act, lang: Lang, opts: { demo: boolean; asOf: s
   const out: string[] = [`# ${title} (${s.short})`, ""];
   if (opts.demo) out.push(DEMO_NOTE[lang], "");
   out.push(`- ${L ? "Състояние към" : "State as of"}: ${opts.asOf}`);
-  out.push(`- ${L ? "Здраве" : "Health"}: ${s.health.score}/100 · ${s.health.references} ${L ? "препратки" : "references"}`);
+  out.push(`- ${L ? "Препратки" : "References"}: ${s.health.references}`);
   out.push(
     `- ${L ? "Проблеми" : "Findings"}: ${s.health.findings.proven} ${TIER_LABEL.proven[lang]} · ${s.health.findings.probable} ${TIER_LABEL.probable[lang]} · ${actHeadline(s).signals} ${TIER_LABEL.signal[lang]} (${L ? "диапазони" : "ranges, each once"}) · ${actHeadline(s).deliberate} ${L ? "нарочни препратки, извън броя" : "deliberate references, not counted"}`,
   );
@@ -168,7 +168,7 @@ export function llmsTxt(index: Index, acts: Act[], opts: { full?: boolean } = {}
   out.push("", "## Acts", "");
   for (const a of acts) {
     const s = a.summary;
-    out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — health ${s.health.score}/100, ${actHeadline(s).defects} findings, ${actHeadline(s).signals} signals`);
+    out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — ${actHeadline(s).defects} findings, ${actHeadline(s).signals} signals`);
   }
   out.push("", "## Docs", "");
   out.push(`- [Methodology](${SITE_URL}/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/za-ai)`, `- [Downloads](${SITE_URL}/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);

@@ -18,7 +18,8 @@ describe("site cards", () => {
     for (const a of getIndex().acts) {
       const c = actCardContent(a.slug, "bg")!;
       expect(c.eyebrow).toBe(a.short);
-      expect(c.text).toContain(`здраве ${a.health.score}`);
+      expect(c.text).not.toContain("здраве");
+      expect(c.text).toContain("препратки");
       expect(actCardContent(a.slug, "en")!.path).toBe(`/akt/${a.slug}`);
     }
     expect(actCardContent("no-such-act", "bg")).toBeUndefined();

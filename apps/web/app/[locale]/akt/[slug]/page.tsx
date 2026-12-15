@@ -98,6 +98,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
             s.promulgated ? `${t("promulgated").toLowerCase()} ${formatDv(s.promulgated, lang)}` : null,
             `${t("lastAmended").toLowerCase()} ${formatDv(s.lastAmended, lang)}`,
             s.consolidation === "partial" ? t("partialText") : null,
+            s.curation === "automatic" ? t("automatic") : null,
           ]
             .filter(Boolean)
             .join(" · ")}

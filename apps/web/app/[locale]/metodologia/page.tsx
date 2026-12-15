@@ -42,6 +42,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
           </li>
         ))}
       </ul>
+      <p className="mt-4 max-w-3xl text-[14.5px] text-text-secondary">{t("automatic")}</p>
       <div className="vx-prose mt-12 max-w-3xl">
         <h2>{t("s4")}</h2>
         <p>{t("p4")}</p>

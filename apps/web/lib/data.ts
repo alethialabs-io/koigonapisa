@@ -412,9 +412,20 @@ export function findingsForUnit(act: string, slug: string): Finding[] {
   return getAllFindings().filter((f) => hit(f.src) || hit(f.tgt));
 }
 
-/** Findings sorted newest break first — "latest breaks". */
+/** Acts built without a person (docs/SCALE.md): outside every headline number. */
+export function automaticActs(): Set<string> {
+  return new Set(load().index.acts.filter((a) => a.curation === "automatic").map((a) => a.slug));
+}
+
+/** Findings of the curated acts: the headline counts leave automatic acts out. */
+export function curatedFindings(): Finding[] {
+  const auto = automaticActs();
+  return getAllFindings().filter((f) => !auto.has(f.act));
+}
+
+/** Findings sorted newest break first — "latest breaks" (curated acts). */
 export function latestBreaks(limit = 5): Finding[] {
-  return getAllFindings()
+  return curatedFindings()
     .filter((f) => f.brokenSince)
     .sort((a, b) => (a.brokenSince!.date < b.brokenSince!.date ? 1 : -1))
     .slice(0, limit);

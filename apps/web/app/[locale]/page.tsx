@@ -7,7 +7,7 @@ import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { actHeadline, indexHeadline } from "@/lib/buckets";
 import { brokenAge } from "@/lib/broken-age";
-import { getAllFindings, getIndex, latestBreaks } from "@/lib/data";
+import { automaticActs, curatedFindings, getIndex, latestBreaks } from "@/lib/data";
 import { formatDate, formatDv } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { checkExample } from "@/lib/view";
@@ -23,12 +23,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const tt = await getTranslations("tier");
   const tk = await getTranslations("kind");
   const index = getIndex();
-  const top = [...index.acts]
+  const auto = automaticActs();
+  const top = index.acts
+    .filter((a) => !auto.has(a.slug))
     .sort((a, b) => b.health.findings.probable - a.health.findings.probable || actHeadline(b).signals - actHeadline(a).signals)
     .slice(0, 5);
   const breaks = latestBreaks(5);
   const head = indexHeadline(index);
-  const age = brokenAge(getAllFindings(), index.asOf);
+  const age = brokenAge(curatedFindings(), index.asOf);
   const numLocale = lang === "en" ? "en" : "bg";
 
   return (

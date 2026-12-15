@@ -97,6 +97,7 @@ export function Leaderboard({ rows, lang }: { rows: ActSummary[]; lang: Lang }) 
                           <span className="text-text-secondary">{lang === "en" ? (a.titleEn ?? a.title) : a.title}</span>
                         </Link>
                         {a.status === "repealed" ? <span className="ml-2 font-mono text-[10.5px] uppercase text-text-tertiary">{t("repealedAct")}</span> : null}
+                        {a.curation === "automatic" ? <span className="ml-2 font-mono text-[10.5px] uppercase text-text-tertiary">{t("automatic")}</span> : null}
                       </td>
                     );
                   if (c === "lastDv")

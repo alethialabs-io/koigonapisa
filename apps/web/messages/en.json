@@ -122,6 +122,7 @@
     "sortAsc": "ascending",
     "sortDesc": "descending",
     "repealedAct": "repealed",
+    "automatic": "automatic",
     "filter": "Filter",
     "filterPlaceholder": "Filter by abbreviation or title",
     "shown": "{n} of {total} acts",
@@ -157,7 +158,8 @@
     "deliberateCount": "{count, plural, one {# deliberate reference} other {# deliberate references}}, outside the findings count",
     "verdict": "kernel verdict",
     "numbers": "At a glance",
-    "chapterCount": "{provisions, plural, one {# provision} other {# provisions}}{problems, plural, =0 {} one { · # problem} other { · # problems}}"
+    "chapterCount": "{provisions, plural, one {# provision} other {# provisions}}{problems, plural, =0 {} one { · # problem} other { · # problems}}",
+    "automatic": "automatic"
   },
   "inspector": {
     "eyebrow": "Proof inspector",
@@ -369,6 +371,7 @@
       "s2": "Defect kinds",
       "p2": "Nonexistent target, repealed target, target not yet in force, provision declared unconstitutional in whole or in part, repealed act, orphaned delegation, misdirection after renumbering, expired deadline, and a cycle of blanket referrals.",
       "s3": "Confidence tiers",
+      "automatic": "Acts labelled “automatic” are assembled from the State Gazette without human review, so their broken references are at most “Probable” and stay out of the headline numbers.",
       "s4": "Trust boundary",
       "p4": "The Lean kernel checks that, given the recorded facts, the rule returns the verdict. It does not check that the facts were read correctly from the State Gazette. The sources and independent human review check that. The kernel checks more than the findings: for every reference in scope it proves the verdict on the data date, and a reference is shown in order with Lean behind it only when the kernel checked that. A reference to an act outside the corpus, or to an act as a whole, is out of scope: it is not checked and not in order.",
       "s6": "Human review",

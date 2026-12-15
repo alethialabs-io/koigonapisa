@@ -44,11 +44,11 @@ const TIMING: Record<TimingCase, { bg: string; en: string }> = {
     en: "Broke after the citing text was enacted{since}: when the words were written, the target was in force.",
   },
   "born-broken": {
-    bg: "Текстът е приет или повторен{since}, когато разпоредбата, към която води, вече не е действала. Често това е грешка при изготвянето, но препратката пак е мъртва.",
+    bg: "Текстът е приет или повторен{since}, когато разпоредбата, към която води, вече не е действала. Често това е грешка при изготвянето, но препратката пак не работи.",
     en: "Born broken: the citing text was enacted or restated{since} when the target was already gone. Often a drafting slip, but still a defect.",
   },
   "before-coverage": {
-    bg: "Разпоредбата, към която води, е отпаднала преди началото на историята, която възстановяваме, затова не знаем дали препратката е била мъртва още при приемането на текста{since}.",
+    bg: "Разпоредбата, към която води, е отпаднала преди началото на историята, която възстановяваме, затова не знаем дали препратката не е работила още при приемането на текста{since}.",
     en: "The target ended before the history of it that we rebuild begins (the official consolidated text already shows it gone), so we cannot tell whether it was broken when the citing text was enacted{since}.",
   },
   undetermined: {

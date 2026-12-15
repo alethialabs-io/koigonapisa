@@ -135,7 +135,7 @@ const n = (x: number, lang: Lang) => x.toLocaleString(lang === "bg" ? "bg-BG" : 
 
 export function deadRefs(count: number, lang: Lang): string {
   if (lang === "en") return `${n(count, lang)} dead ${count === 1 ? "reference" : "references"}`;
-  return `${n(count, lang)} ${count === 1 ? "мъртва препратка" : "мъртви препратки"}`;
+  return `${n(count, lang)} ${count === 1 ? "неработеща препратка" : "неработещи препратки"}`;
 }
 
 /** What the home card says (tested apart from the drawing). */
@@ -149,7 +149,7 @@ export function homeCardContent(lang: Lang) {
     text:
       lang === "en"
         ? `${n(t.references, lang)} cross-references in Bulgarian law, each checked against the State Gazette. Every dead one has a Lean 4 proof.`
-        : `${n(t.references, lang)} препратки в българските закони, проверени срещу Държавен вестник. Всяка мъртва има доказателство в Lean 4.`,
+        : `${n(t.references, lang)} препратки в българските закони, проверени срещу Държавен вестник. Всяка неработеща има доказателство в Lean 4.`,
     path: "",
   };
 }

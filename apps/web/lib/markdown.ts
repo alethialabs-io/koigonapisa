@@ -40,7 +40,7 @@ export function findingMarkdown(f: Finding, lang: Lang, opts: { demo?: boolean; 
   lines.push(`- ${L ? "Към" : "As of"}: ${f.asOf}`);
   if (f.brokenSince) {
     const cause = f.brokenSince.cause ? ` (${formatCause(f.brokenSince.cause, lang)})` : "";
-    lines.push(`- ${L ? "Мъртва от" : "Broken since"}: ${f.brokenSince.date}${cause}`);
+    lines.push(`- ${L ? "Не работи от" : "Broken since"}: ${f.brokenSince.date}${cause}`);
   }
   const when = timingText(f, lang);
   if (when) lines.push(`- ${L ? "Кога" : "Timing"} (${f.timing!.case}): ${when}`);

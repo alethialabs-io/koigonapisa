@@ -65,7 +65,7 @@ export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang, proved =
     return lang === "bg"
       ? {
           proves: `Машинно доказано: при тези факти тази разпоредба от диапазона е „${v}“.`,
-          doesNotProve: "Не е доказано, че фактите са прочетени вярно, нито че цялата препратка е мъртва: диапазонът води и до действащи разпоредби. Затова е „За проверка“.",
+          doesNotProve: "Не е доказано, че фактите са прочетени вярно, нито че цялата препратка не работи: диапазонът води и до действащи разпоредби. Затова е „За проверка“.",
         }
       : {
           proves: `Lean proves: given these facts, the rule returns "${v}" for this member of the range.`,
@@ -76,7 +76,7 @@ export function trustBoundary(kind: DefectKind, tier: Tier, lang: Lang, proved =
     return lang === "bg"
       ? {
           proves: "Машинно доказано: нищо. Открито е автоматично, без доказателство.",
-          doesNotProve: "Не е доказано, че препратката е мъртва. Проверете източника в ДВ, преди да разчитате на това.",
+          doesNotProve: "Не е доказано, че препратката не работи. Проверете източника в ДВ, преди да разчитате на това.",
         }
       : {
           proves: "Lean proves: nothing. This is a heuristic signal with no proof.",
@@ -199,7 +199,7 @@ export function checkTrustBoundary(
         proves: `Машинно доказано: нищо за тази заявка. Отговорът е по същото правило, но без доказателство за тази препратка.`,
         doesNotProve: ok
           ? "Не е доказано, че разпоредбата е в сила, нито че фактите са прочетени вярно. Проверете източника в ДВ."
-          : "Не е доказано, че препратката е мъртва, нито че фактите са прочетени вярно. Проверете източника в ДВ.",
+          : "Не е доказано, че препратката не работи, нито че фактите са прочетени вярно. Проверете източника в ДВ.",
       }
     : {
         proves: "Lean proves: nothing about this query. The answer is computed with the same rule as the certified findings, but no theorem was checked for this citation.",

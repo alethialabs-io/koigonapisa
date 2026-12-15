@@ -74,7 +74,7 @@ const dead = t.proven + t.probable;
 const actsWith = index.acts.filter((a) => a.health.findings.proven + a.health.findings.probable > 0).length;
 
 const article = (u) => u.label; // "чл. 130, ал. 5"
-const deadWord = dead === 1 ? "мъртва препратка" : "мъртви препратки";
+const deadWord = dead === 1 ? "неработеща препратка" : "неработещи препратки";
 const actWord = t.acts === 1 ? "акт" : "акта";
 
 /** Every on-screen string. Fixed words follow .claude/skills/bulgarian-copy/SKILL.md §4. */
@@ -101,7 +101,7 @@ const COPY = {
     stamp: `отменена от ${date(broke)}`,
   },
   deadEnd: {
-    title: "Мъртва препратка.",
+    title: "Неработеща препратка.",
     kind: "Сочи към отменена разпоредба.",
     path: `${finding.src.label} → ${finding.tgt.label}`,
     still: `${article(src)} е в сила към ${date(asOf)}`,

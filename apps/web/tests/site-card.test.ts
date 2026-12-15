@@ -26,8 +26,8 @@ describe("site cards", () => {
   });
 
   it("Bulgarian plural", () => {
-    expect(deadRefs(1, "bg")).toBe("1 мъртва препратка");
-    expect(deadRefs(25, "bg")).toBe("25 мъртви препратки");
+    expect(deadRefs(1, "bg")).toBe("1 неработеща препратка");
+    expect(deadRefs(25, "bg")).toBe("25 неработещи препратки");
     expect(deadRefs(1, "en")).toBe("1 dead reference");
   });
 });

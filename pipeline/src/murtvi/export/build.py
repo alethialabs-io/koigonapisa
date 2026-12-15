@@ -2321,7 +2321,7 @@ def _rewritten_with(
 #: METHODOLOGY §4: a defect in one member of a range whose other members still work.
 _RANGE_BG = (
     " Препратката е част от диапазон („{quote}“), чиито други разпоредби действат: читателят"
-    " може да я следва, затова е сигнал, а не мъртва препратка."
+    " може да я следва, затова е сигнал, а не неработеща препратка."
 )
 _RANGE_EN = (
     " The reference is one member of a range („{quote}“) whose other members still work: a"

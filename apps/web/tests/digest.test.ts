@@ -42,7 +42,7 @@ describe("digest", () => {
 
   it("writes a Markdown digest with the trust boundary on every break", () => {
     const md = digestMarkdown(all, "bg", "2020-01-01");
-    expect(md).toMatch(/^# Нови мъртви препратки от/);
+    expect(md).toMatch(/^# Нови неработещи препратки от/);
     for (const e of all.filter((x) => x.kind === "finding")) expect(md).toContain(e.url);
     expect(md).toContain("Машинно доказано");
   });

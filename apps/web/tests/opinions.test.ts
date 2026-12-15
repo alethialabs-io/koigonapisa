@@ -70,10 +70,10 @@ describe("opinions", () => {
     const html = render("f1", { f1: [op(12, "confirm"), op(15, "dispute", { role: "magistrate", conflict: true })] });
     expect(html).toContain("Потвърждават: 1 · Оспорват: 1 · Неясно: 0");
     expect(html).toContain('href="https://github.com/alethialabs-io/koigonapisa/issues/12"');
-    expect(html).toContain("Issue №15");
+    expect(html).toContain("Сигнал №15");
     expect(html).toContain("магистрат");
-    expect(html).toContain("декларирана връзка");
-    expect(html).toContain("„Потвърдено от юрист“ само след преглед по протокола");
+    expect(html).toContain("деклариран конфликт");
+    expect(html).toContain("„Потвърдено от юрист“ само чрез измерения преглед по протокола");
     expect(html).not.toContain("Все още няма мнения.");
   });
 });

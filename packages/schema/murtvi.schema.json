@@ -271,6 +271,13 @@
           "items": {
             "$ref": "#/$defs/Version"
           }
+        },
+        "parallel": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Version"
+          },
+          "description": "A second unit under the same number while a numbering clash in ДВ lasts: two laws gave the number to units of their own."
         }
       }
     },
@@ -411,6 +418,7 @@
         "ks-voided",
         "ks-partial",
         "misdirected",
+        "ambiguous",
         "orphan-delegation",
         "expired-deadline",
         "cycle"

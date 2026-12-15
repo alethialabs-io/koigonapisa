@@ -585,3 +585,50 @@ def test_zpfi_readings() -> None:
     assert text["chl-2a/al-1/t-2"] == "член 2, и чл. 1, се наказва с глоба."
     assert text["dr/par-1/al-1/t-2"] == "„Надзор“ е проверка."
     assert text["chl-2"] == "Посредниците са търговци и банки."
+
+
+def test_a_new_point_under_a_number_an_earlier_law_gave_is_kept_as_a_parallel_unit() -> None:
+    """ЗКФН чл. 30, ал. 1: ДВ бр. 63/2025, § 98 "създава се нова т. 11" where т. 11 has
+    stood since бр. 102/2015 and the § renumbers nothing. The act has both: the step stays
+    failed ("numbering clash never resolved") and the second т. 11 is a parallel unit, which
+    the kernel judges a citation of т. 11 ambiguous by."""
+    from murtvi.certify import semantics as sem
+
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Комисията води регистри на:",
+            "1. посредниците;",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+
+    def zid(n: int, body: list[str]) -> list[str]:
+        return ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+                "(обн., ДВ, бр. 12 от 2019 г.)", *body,
+                "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", f"§ {n}. Законът влиза в сила от деня на "
+                "обнародването му в „Държавен вестник“.",
+                "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+
+    a = zid(2, ["§ 1. В чл. 1, ал. 1 се създава т. 2:", "„2. схемите със специална цел;“"])
+    b = zid(2, ["§ 1. В чл. 1, ал. 1 се създава нова т. 2:",
+                "„2. организациите за обучение;“"])  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-a-2016-1", 1, "2016-01-01", ZID), a),
+                    (src("zid-b-2025-63", 63, "2025-08-01", ZID), b)],
+    )  # fmt: skip
+    failed = [s for _, s in c.history.steps if not s.ok]
+    assert len(failed) == 1 and "numbering clash never resolved" in (failed[0].reason or "")
+    par = c.history.parallel["chl-1/al-1/t-2"]
+    assert par[-1].node.text == "организациите за обучение;" and par[-1].stop is None
+    assert c.history.versions["chl-1/al-1/t-2"][-1].node.text == "схемите със специална цел;"
+    # the mirror of the kernel: two live records under the cited number
+    key = ("zpp", (("art", 1, 0, 0, ""), ("para", 1, 0, 0, ""), ("item", 2, 0, 0, "")))
+    corpus = sem.Corpus(
+        (sem.ActRec("zpp", sem.Span(0, None), "inForce"),),
+        (sem.Rec(key, sem.Span(sem.day("2016-01-01"), None), "live", 1),
+         sem.Rec(key, sem.Span(sem.day("2025-08-01"), None), "live", 2)),
+    )  # fmt: skip
+    ref = sem.Ref("r", key, key, "explicit", sem.Span(sem.day("2025-08-01"), None), 2)
+    assert sem.check(corpus, ref, sem.day("2026-01-01")) == ("defect", "ambiguous")
+    assert sem.check(corpus, ref, sem.day("2025-07-01")) == "inactive"

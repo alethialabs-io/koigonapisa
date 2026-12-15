@@ -47,6 +47,14 @@ def exists_ (c : Corpus) (r : Reference) (d : Nat) : Bool :=
 def meant (c : Corpus) (r : Reference) (d : Nat) (l : Nat) : Bool :=
   c.records.any fun v => decide (v.unit = r.tgt) && v.span.contains d && decide (v.lineage = l)
 
+/-- Two records in force on day `d` hold the cited number, of different lineages. -/
+def twoLive (c : Corpus) (r : Reference) (d : Nat) : Bool :=
+  c.records.any fun v =>
+    decide (v.unit = r.tgt) && v.span.contains d && decide (v.status = .live) &&
+      c.records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)
+
 def intendedOk (c : Corpus) (r : Reference) (d : Nat) : Bool :=
   match r.intended with
   | none => true
@@ -57,7 +65,7 @@ end Check
 open Check in
 /-- Judge reference `r` on day `d`. When several defects hold at once, the most
 fundamental is reported: act repealed › never existed › repealed › voided › pending ›
-absent › misdirected. Completeness (`check_complete`) guarantees no defect is ever reported as `ok`. -/
+absent › ambiguous › misdirected. Completeness (`check_complete`) guarantees no defect is ever reported as `ok`. -/
 def check (c : Corpus) (r : Reference) (d : Nat) : Verdict :=
   if r.live.contains d = false then .inactive
   else if actHas c r d .repealed then .defect .actRepealed
@@ -67,6 +75,7 @@ def check (c : Corpus) (r : Reference) (d : Nat) : Verdict :=
   else if unitHas c r d .voided then .defect .voided
   else if unitHas c r d .pending then .defect .pending
   else if exists_ c r d = false then .defect .absent
+  else if twoLive c r d then .defect .ambiguous
   else if intendedOk c r d = false then .defect .misdirected
   else .ok
 

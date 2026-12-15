@@ -121,6 +121,7 @@ WEIGHT = {
     "ks-voided": 1.0,
     "orphan-delegation": 1.0,
     "misdirected": 0.8,
+    "ambiguous": 0.8,
     "pending": 0.5,
     "absent": 0.5,
 }
@@ -1478,6 +1479,9 @@ def build_units(c: Consolidated) -> list[Unit]:
                 # заличава", ДВ бр. 63/2017, § 37 on НПК): the final state's
                 parent=st.nodes[slug].parent if slug in st.nodes else last.parent,
                 versions=[_version(r, short_of) for r in recs],
+                parallel=[_version(r, short_of) for r in c.history.parallel[slug]]
+                if c.history.parallel.get(slug)
+                else None,
             )
         )
     if c.recipe is not None and c.recipe.annexes == "not-modelled":
@@ -1837,6 +1841,7 @@ KIND_BG = {
     "repealed": "отменена разпоредба",
     "pending": "невлязла в сила",
     "misdirected": "пренасочена",
+    "ambiguous": "двусмислена",
     "act-repealed": "отменен акт",
     "ks-voided": "противоконституционна",
     "orphan-delegation": "осиротял подзаконов акт",
@@ -2205,6 +2210,7 @@ LEXIFINA_KIND: dict[str, LexifinaKind] = {
     "act-repealed": "refToInactive",
     "pending": "refToInactive",
     "misdirected": "wrongReference",
+    "ambiguous": "wrongReference",
 }
 
 
@@ -2495,6 +2501,28 @@ def _finding(
             en += f" (since {broken}, {e})"
         bg += ". Препратката вероятно трябва да бъде актуализирана."
         en += ". The reference probably needs updating."
+    elif kind == "ambiguous":
+        pair = _clash_pair(units, r.tgt.slug, as_of)
+        bg = f"{src_l} препраща към {tgt_l}, но в сила са две разпоредби с този номер"
+        en = f"{src_e} cites {tgt_e}, but two provisions in force hold that number"
+        if pair is not None:
+            parts_bg, parts_en = [], []
+            for v in pair:
+                s = _creator(tc, v)
+                b, e = _dv(s) if s is not None else ("обнародвания текст", "the promulgated text")
+                t = (v.text or "")[:90]
+                parts_bg.append(f"създадената с {b} („{t}…“)")
+                parts_en.append(f"the one created by {e} (“{t}…”)")
+            bg += ": " + " и ".join(parts_bg)
+            en += ": " + " and ".join(parts_en)
+        bg += (
+            ". Два закона са дали номера на свои разпоредби (колизия в номерацията в ДВ);"
+            " препратката не казва коя от двете има предвид."
+        )
+        en += (
+            ". Two laws gave the number to provisions of their own (a numbering clash in ДВ);"
+            " the reference does not say which one it means."
+        )
     else:
         bg = f"{src_l} → {tgt_l}: {KIND_BG.get(kind, kind)}."
         en = f"{src_e} → {tgt_e}: {kind}."
@@ -2534,7 +2562,23 @@ def _finding(
             fact=f"{src_l} препраща към {tgt_l}",
         )
     ]
-    if cause_src is not None and tgt_v is not None and tgt_v.cause.type not in ("enacted", "seed"):
+    if kind == "ambiguous":
+        # both units under the number, each with the ДВ step that created it
+        for v in _clash_pair(units, r.tgt.slug, as_of) or ():
+            s = _creator(tc, v) or tc.base
+            anchors.append(
+                Anchor(
+                    source="derived" if s.seed else "dv",
+                    url=s.url,
+                    sha256=s.sha256,
+                    quote=_raw_for(tc, s, r.tgt.slug),
+                    fact=f"{tgt_l}: създадена с {_dv(s)[0]}, в сила от {v.span.from_}: "
+                    f"„{(v.text or '')[:120]}“",
+                )
+            )
+    elif (
+        cause_src is not None and tgt_v is not None and tgt_v.cause.type not in ("enacted", "seed")
+    ):
         raw = _raw_for(tc, cause_src, r.tgt.slug)
         anchors.append(
             Anchor(
@@ -2576,9 +2620,45 @@ def _finding(
 
 def _raw_for(c: Consolidated, src: Source, slug: str) -> str | None:
     for g, s in c.history.steps:
-        if g.source.id == src.id and slug in s.touched:
+        # a unit kept aside in a numbering clash is named in the step's warnings
+        if g.source.id == src.id and (
+            slug in s.touched or any(w.startswith(f"numbering clash: {slug} ") for w in s.warnings)
+        ):
             return s.op.raw[:400]
     return None
+
+
+def _clash_pair(units: list[Unit], slug: str, as_of: str) -> list[Version] | None:
+    """The two versions in force under ``slug`` on ``as_of`` in a numbering clash: the
+    unit's own and the parallel one (``Unit.parallel``)."""
+    u = next((x for x in units if x.slug == slug), None)
+    if u is None or not u.parallel:
+        return None
+
+    def at(vs: list[Version]) -> Version | None:
+        return next(
+            (v for v in vs if v.span.from_ <= as_of and (v.span.to is None or as_of < v.span.to)
+             and v.status == "live"),
+            None,
+        )  # fmt: skip
+
+    a, b = at(u.versions), at(u.parallel)
+    if a is None or b is None:
+        return None
+
+    def origin(vs: list[Version], v: Version) -> Version:
+        # the first version of that lineage: the unit as created, with its creating step
+        return next((x for x in vs if x.lineage == v.lineage), v)
+
+    return [origin(u.versions, a), origin(u.parallel, b)]
+
+
+def _creator(c: Consolidated, v: Version) -> Source | None:
+    """The source whose step created (or last placed) a version's unit; the promulgated
+    text for a unit of the base."""
+    if v.cause.by is not None and v.cause.by.act in c.history.sources:
+        return c.history.sources[v.cause.by.act]
+    return c.base if v.cause.type in ("enacted", "seed") else None
 
 
 # --------------------------------------------------------------------------- assemble

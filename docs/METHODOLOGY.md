@@ -25,6 +25,7 @@ A reference is judged **only on days when its own citing text is in force** (`Re
 | Противоконституционна | Unconstitutional | `voided` | The Constitutional Court declared the cited unit unconstitutional, effective on *d* |
 | Невлязла в сила | Not yet in force | `pending` | The cited unit is promulgated but not yet in force on *d* |
 | Липсваща към датата | Absent on that day | `absent` | The cited unit exists at other times, but not on *d* |
+| Двусмислена | Ambiguous | `ambiguous` | Two units in force on *d* hold the cited number: two laws gave it to units of their own (a numbering clash in ДВ, e.g. ДВ бр. 63/2025, § 98 creates a second т. 11 in ЗКФН чл. 30, ал. 1). The finding names both units and the ДВ step that created each |
 | Пренасочена | Misdirected | `misdirected` | The citation still resolves, but after renumbering it now points to different content than when the citing words were enacted |
 | Осиротял подзаконов акт | Orphaned regulation | `classify … = orphanDelegation` | Any of the above, where the reference is the statutory basis of a secondary act (правилник, наредба) |
 
@@ -36,7 +37,7 @@ When several hold at once, the most fundamental is reported, in the order shown.
 
 **Not yet modelled** (planned): phrase-level Constitutional Court invalidation (`ks-partial`), expired deadlines, and blanket-referral cycles.
 
-**Lexifina kinds.** For comparison with peer projects (docs/PEERS.md), each finding also records its kind in Lexifina's shared classification ([STANDARDS.md](https://github.com/lexifina/awesome-formal-law/blob/main/STANDARDS.md) §2) as `lexifinaKind`: `dangling` and `absent` are `danglingRef`; `repealed`, `ks-voided`, `act-repealed` and `pending` are `refToInactive`; `misdirected` is `wrongReference`. An orphaned regulation takes the kind of the defect beneath it.
+**Lexifina kinds.** For comparison with peer projects (docs/PEERS.md), each finding also records its kind in Lexifina's shared classification ([STANDARDS.md](https://github.com/lexifina/awesome-formal-law/blob/main/STANDARDS.md) §2) as `lexifinaKind`: `dangling` and `absent` are `danglingRef`; `repealed`, `ks-voided`, `act-repealed` and `pending` are `refToInactive`; `misdirected` and `ambiguous` are `wrongReference`. An orphaned regulation takes the kind of the defect beneath it.
 
 ### 2a. Timing
 
@@ -159,7 +160,7 @@ For act *A* on day *d*:
 | | weight |
 |---|---|
 | `w`: actRepealed, dangling, repealed, voided, orphanDelegation | 1.0 |
-| `w`: misdirected | 0.8 |
+| `w`: misdirected, ambiguous | 0.8 |
 | `w`: pending, absent | 0.5 |
 | `t`: proven / probable / signal | 1.0 / 0.7 / 0.2 |
 

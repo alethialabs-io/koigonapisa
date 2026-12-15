@@ -46,6 +46,10 @@ const WHAT: Record<DefectKind, Record<Lang, Line>> = {
     bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но след преномериране там вече стои друг текст.`,
     en: ({ src, tgt }) => `${src} points to ${tgt}, but after renumbering a different text now sits there.`,
   },
+  ambiguous: {
+    bg: ({ src, tgt }) => `${src} препраща към ${tgt}, но два закона са дали този номер на две различни разпоредби и в сила са и двете.`,
+    en: ({ src, tgt }) => `${src} points to ${tgt}, but two laws gave that number to two different provisions and both are in force.`,
+  },
   "orphan-delegation": {
     bg: ({ src, tgt }) => `${src} се опира на ${tgt} като основание, но то вече не действа.`,
     en: ({ src, tgt }) => `${src} relies on ${tgt} as its legal basis, which no longer holds.`,
@@ -92,6 +96,10 @@ const WHY: Record<DefectKind, Record<Lang, Line>> = {
   misdirected: {
     bg: () => `Читателят попада на друг текст, а не на този, който законодателят е имал предвид.`,
     en: () => `Readers land on a different text from the one the legislator meant.`,
+  },
+  ambiguous: {
+    bg: () => `Не може да се каже коя от двете разпоредби се прилага; спорът се решава от тълкуване.`,
+    en: () => `It cannot be told which of the two provisions applies; only interpretation can settle it.`,
   },
   "orphan-delegation": {
     bg: () => `Без валидно основание подзаконовият акт може да бъде оспорен в съда.`,

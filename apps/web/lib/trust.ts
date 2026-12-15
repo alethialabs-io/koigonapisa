@@ -21,6 +21,7 @@ export const VERDICT: Record<DefectKind, Record<Lang, string>> = {
   "ks-voided": { bg: "обявен за противоконституционен", en: "declared unconstitutional" },
   "ks-partial": { bg: "частично обявен за противоконституционен", en: "partly declared unconstitutional" },
   misdirected: { bg: "пренасочен", en: "misdirected" },
+  ambiguous: { bg: "двусмислен", en: "ambiguous" },
   "orphan-delegation": { bg: "делегация без основание", en: "orphaned delegation" },
   "expired-deadline": { bg: "изтекъл срок", en: "expired deadline" },
   cycle: { bg: "цикъл", en: "cycle" },
@@ -101,6 +102,7 @@ const LEAN_KIND: Record<string, DefectKind> = {
   voided: "ks-voided",
   pending: "pending",
   absent: "absent",
+  ambiguous: "ambiguous",
   misdirected: "misdirected",
 };
 

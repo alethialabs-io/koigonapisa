@@ -93,4 +93,21 @@ example : ∀ k, ¬ Defect corpus toRenumbered (ymd 2022 1 1) k :=
 example : Defect corpus basis (ymd 2022 1 1) .repealed :=
   defect_of_map someRefs_2022 (i := 0) (r := basis) rfl rfl
 
+-- A numbering clash: in 2025 a second law creates „нова т. 11“ of чл. 30, ал. 1, where a
+-- т. 11 has stood since 2016 and nothing is renumbered (as ДВ бр. 63/2025, § 98, ЗКФН).
+def chl30_t11 : UnitId := ⟨zpp, [.art 30 0, .para 1 0, .item 11 0 0]⟩
+def clash : Corpus where
+  acts := [⟨zpp, ⟨ymd 2001 1 1, none⟩, .inForce⟩]
+  records := [
+    ⟨chl30_t11, ⟨ymd 2016 1 1, none⟩, .live, 300⟩,
+    ⟨chl30_t11, ⟨ymd 2025 8 1, none⟩, .live, 301⟩ ]
+/-- A provision of 2025 cites „т. 11“ of чл. 30, ал. 1. -/
+def toClash : Reference :=
+  ⟨⟨zpp, [.art 304 0, .para 5 0]⟩, chl30_t11, .explicit, ⟨ymd 2025 8 1, none⟩, some 301⟩
+theorem clash_2024  : check clash { toClash with live := ⟨ymd 2024 1 1, none⟩, intended := none }
+    (ymd 2024 6 1)
+    = .ok := by decide
+theorem clash_today : check clash toClash today = .defect .ambiguous := by decide
+example : Defect clash toClash today .ambiguous := check_sound clash_today
+
 end Murtvi.Test

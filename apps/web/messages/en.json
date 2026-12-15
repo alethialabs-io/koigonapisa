@@ -66,6 +66,7 @@
     "ks-voided": "Declared unconstitutional",
     "ks-partial": "Partly declared unconstitutional",
     "misdirected": "Misdirected",
+    "ambiguous": "Ambiguous",
     "orphan-delegation": "Orphaned delegation",
     "expired-deadline": "Expired deadline",
     "cycle": "Cycle"

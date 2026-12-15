@@ -18,7 +18,14 @@ EPOCH = dt.date(1879, 1, 1)
 UStatus = Literal["live", "repealed", "voided", "pending"]
 AStatus = Literal["inForce", "repealed", "pending"]
 DefectKind = Literal[
-    "actRepealed", "dangling", "repealed", "voided", "pending", "absent", "misdirected"
+    "actRepealed",
+    "dangling",
+    "repealed",
+    "voided",
+    "pending",
+    "absent",
+    "ambiguous",
+    "misdirected",
 ]
 SegKey = tuple[str, int, int, int, str]  # (t, n, s, sup, zone)
 UnitKey = tuple[str, tuple[SegKey, ...]]  # (act slug, path)
@@ -97,6 +104,9 @@ def check(c: Corpus, r: Ref, d: int) -> Verdict:
             return ("defect", status)
     if not now:
         return ("defect", "absent")
+    # two units in force under the cited number, of two lineages: a numbering clash in ДВ
+    if len({v.lineage for v in now if v.status == "live"}) > 1:
+        return ("defect", "ambiguous")
     if r.intended is not None and not any(v.lineage == r.intended for v in now):
         return ("defect", "misdirected")
     return "ok"

@@ -156,6 +156,9 @@ class History:
     sources: dict[str, Source]
     steps: list[tuple[Group, Step]] = field(default_factory=list)
     versions: dict[str, list[VersionRec]] = field(default_factory=dict)
+    #: A second unit under a slug while a numbering clash in ДВ lasts (``engine.Held``): two
+    #: laws gave the number to units of their own, and the act has both
+    parallel: dict[str, list[VersionRec]] = field(default_factory=dict)
     final: ActState | None = None
     groups: list[Group] = field(default_factory=list)
     base_in_force: str = ""
@@ -213,6 +216,7 @@ def run(
     for g in groups:
         hist.sources[g.source.id] = g.source
     snaps: list[tuple[str, dict[str, Snap]]] = [(base_in_force, _snapshot(base))]
+    held: list[tuple[str, dict[str, Snap]]] = [(base_in_force, {})]
     ordered = sorted(groups, key=lambda g: (g.in_force, g.source.promulgated, g.order))
     i = 0
     while i < len(ordered):
@@ -249,10 +253,17 @@ def run(
             hist.steps += [(owner[id(s.op)], s) for s in apply_group(base, pairs)]
             i += len(run_)
         snaps.append((date, _snapshot(base)))
+        held.append((date, _held_snapshot(base)))
     base.unplaced()
     hist.final = base
     hist.versions = _versions(snaps, hist, base_source)
+    hist.parallel = _versions(held, hist, base_source)
     return hist
+
+
+def _held_snapshot(st: ActState) -> dict[str, Snap]:
+    """The units kept aside in numbering clashes, by the slug they share."""
+    return {n.slug: Snap(_copy.copy(n)) for h in st.held for n in h.nodes}
 
 
 def _snapshot(st: ActState) -> dict[str, Snap]:

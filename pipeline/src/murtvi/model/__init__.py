@@ -45,6 +45,7 @@ DefectKind = Literal[
     "ks-voided",
     "ks-partial",
     "misdirected",
+    "ambiguous",
     "orphan-delegation",
     "expired-deadline",
     "cycle",
@@ -135,6 +136,10 @@ class Unit(_Model):
     heading: str | None = None
     parent: str | None = None
     versions: list[Version]
+    #: A second unit under the same number while a numbering clash in ДВ lasts: two laws
+    #: gave the number to units of their own (ДВ бр. 84 and 85/2023, ЗКФН чл. 13, ал. 1, т.
+    #: 44), and the act has both until a later law numbers one of them again
+    parallel: list[Version] | None = None
 
 
 class Anchor(_Model):

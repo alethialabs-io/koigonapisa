@@ -44,6 +44,7 @@ KIND_TO_LEAN: dict[str, str] = {
     "pending": "pending",
     "absent": "absent",
     "misdirected": "misdirected",
+    "ambiguous": "ambiguous",
     "orphan-delegation": "",  # resolved via classify() from the defect kind
 }
 LEAN_TO_KIND: dict[str, str] = {v: k for k, v in KIND_TO_LEAN.items() if v}
@@ -148,7 +149,8 @@ def build_corpus(acts: list[Act]) -> sem.Corpus:
         for u in a.units:
             if not u.path:
                 continue
-            for v in u.versions:
+            # a second unit under the same number in a numbering clash: a record of its own
+            for v in [*u.versions, *(u.parallel or [])]:
                 recs.append(
                     sem.Rec(
                         unit_key(slug, u.path),

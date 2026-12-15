@@ -84,6 +84,8 @@ export const Unit = z
     heading: z.string().optional(),
     parent: z.string().optional(),
     versions: z.array(Version),
+    /** A second unit under the same number while a numbering clash in ДВ lasts. */
+    parallel: z.array(Version).optional(),
   })
   .strict();
 
@@ -135,7 +137,7 @@ export const Reference = z
 
 export const DefectKind = z.enum([
   "dangling", "absent", "repealed", "act-repealed", "pending", "ks-voided", "ks-partial",
-  "misdirected", "orphan-delegation", "expired-deadline", "cycle",
+  "misdirected", "ambiguous", "orphan-delegation", "expired-deadline", "cycle",
 ]);
 export const Tier = z.enum(["proven", "probable", "signal"]);
 /** How a finding is known (Lexifina STANDARDS §3): "proved" by the kernel; the others reserved. */

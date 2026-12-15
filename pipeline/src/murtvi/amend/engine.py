@@ -106,6 +106,9 @@ class Held:
     clash: str
 
 
+#: "създава се нова т. 11", "създават се нови ал. 3 и 4": the law calls the unit new
+_NEW_UNIT_RE = re.compile(r"\bсъздав\w*\s+(?:се\s+)?нов[аои]?\b", re.IGNORECASE)
+
 #: How long after a law created a unit another law may still number a unit of its own the
 #: same: the two bills went through the Assembly side by side
 CLASH_DAYS = 400
@@ -466,11 +469,16 @@ class ActState:
             )
         return st
 
-    def _clashes(self, occ: Node, source: str) -> bool:
+    def _clashes(self, occ: Node, source: str, new: bool = False) -> bool:
         """``occ`` holds a number another law (``source``) now gives a unit of its own, and
-        ``occ`` was itself created by a law shortly before: a numbering clash in ДВ."""
+        ``occ`` was itself created by a law shortly before: a numbering clash in ДВ. A unit
+        the law calls new ("В чл. 30, ал. 1 се създава нова т. 11", ДВ бр. 63/2025, § 98,
+        ЗКФН, where т. 11 has stood since 2016 and the § renumbers nothing) clashes with any
+        unit an earlier law put at that number."""
         if not (occ.since and self.today and occ.change and occ.change.source != source):
             return False
+        if new:
+            return True
         days = (_dt.date.fromisoformat(self.today) - _dt.date.fromisoformat(occ.since)).days
         return 0 <= days <= CLASH_DAYS
 
@@ -1685,7 +1693,9 @@ class ActState:
         clash: dict[Path, Node] = {}
         for p in pnodes:
             if (n := self.get(p.path)) is not None and n.status == "live":
-                if any(r.path == p.path for r in roots) and self._clashes(n, change.source):
+                if any(r.path == p.path for r in roots) and self._clashes(
+                    n, change.source, new=_NEW_UNIT_RE.search(op.raw) is not None
+                ):
                     # "В чл. 13, ал. 1 се създават т. 44 – 46" (ДВ бр. 85/2023) the day бр.
                     # 84/2023 creates т. 44: т. 45 and 46 go in; the second т. 44 waits
                     clash[p.path] = n

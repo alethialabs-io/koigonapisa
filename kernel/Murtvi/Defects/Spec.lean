@@ -19,6 +19,7 @@ inductive DefectKind where
   | voided       -- the cited unit was declared unconstitutional
   | pending      -- the cited unit is promulgated but not yet in force
   | absent       -- the cited unit exists at other times, but not on this day
+  | ambiguous    -- two units in force hold the cited number (a numbering clash in ДВ)
   | misdirected  -- the path resolves, but to different content than the legislator cited
   deriving DecidableEq, Repr
 
@@ -61,6 +62,15 @@ inductive Defect (c : Corpus) (r : Reference) (d : Nat) : DefectKind → Prop wh
       (∃ v ∈ c.records, v.unit = r.tgt) →
       (∀ v ∈ c.records, v.unit = r.tgt → v.span.contains d = false) →
       Defect c r d .absent
+  /-- Two laws gave the cited number to units of their own and both are in force: the
+  citation does not say which it means (ДВ бр. 63/2025, § 98 creates a second т. 11 in
+  ЗКФН чл. 30, ал. 1). -/
+  | ambiguous (v w : Record) :
+      r.live.contains d = true → v ∈ c.records → w ∈ c.records →
+      v.unit = r.tgt → w.unit = r.tgt →
+      v.span.contains d = true → w.span.contains d = true →
+      v.status = .live → w.status = .live → v.lineage ≠ w.lineage →
+      Defect c r d .ambiguous
   | misdirected (l : Nat) :
       r.live.contains d = true → r.intended = some l →
       (∃ v ∈ c.records, v.unit = r.tgt ∧ v.span.contains d = true) →

@@ -90,6 +90,12 @@ theorem check_sound {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
       simpa using hE v hv heq
   next hEx =>
   split at h
+  next hT =>
+    injection h with h; subst h
+    simp only [twoLive, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hT
+    obtain ⟨v, hv, ⟨⟨h1, h2⟩, h3⟩, w, hw, ⟨⟨h4, h5⟩, h6⟩, h7⟩ := hT
+    exact .ambiguous v w hl hv hw h1 h4 h2 h5 h3 h6 h7
+  split at h
   next hI =>
     injection h with h; subst h
     cases hin : r.intended with
@@ -128,6 +134,7 @@ theorem check_ok {c : Corpus} {r : Reference} {d : Nat} (h : check c r d = .ok) 
   next hP =>
   split at h; · cases h
   next hE =>
+  split at h; · cases h
   split at h; · cases h
   next hI =>
   -- a record in force on `d` of the intended lineage (any record, without one)
@@ -187,6 +194,7 @@ theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
     | absent _ hex =>
       obtain ⟨v, hv, h1⟩ := hex
       exact h1 ▸ hwf v hv
+    | ambiguous v _ _ hv _ h1 => exact h1 ▸ hwf v hv
     | misdirected _ _ _ hex =>
       obtain ⟨v, hv, h1, _⟩ := hex
       exact h1 ▸ hwf v hv
@@ -231,6 +239,13 @@ theorem check_complete {c : Corpus} {r : Reference} {d : Nat} {k : DefectKind}
       simp [hlive, this] at hc
       repeat (first | split at hc | skip) <;> simp_all
     | absent _ _ hall => simp [hall v hv h1] at h2
+    | ambiguous u w _ hu hw hu1 hw1 hu2 hw2 hu3 hw3 hne =>
+      unfold check at hc
+      have : twoLive c r d = true := by
+        simp only [twoLive, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨u, hu, ⟨⟨hu1, hu2⟩, hu3⟩, w, hw, ⟨⟨hw1, hw2⟩, hw3⟩, hne⟩
+      simp [hlive, this] at hc
+      repeat (first | split at hc | skip) <;> simp_all
     | misdirected l _ hin _ hall =>
       obtain ⟨w, hw, hw1, hw2, hw3⟩ := hint l hin
       exact hall w hw hw1 hw2 hw3

@@ -43,6 +43,7 @@ jobs:
       - name: Install (standalone, outside the workspace)
         run: pnpm install --ignore-workspace --frozen-lockfile
       - name: The certified export (a release asset named by data/export.json)
+        working-directory: ${{ github.workspace }}
         run: python3 scripts/export-store.py fetch
       - name: Facts from data/export, and captions
         run: node scripts/facts.mjs --vtt "$OUT/film.bg.vtt"

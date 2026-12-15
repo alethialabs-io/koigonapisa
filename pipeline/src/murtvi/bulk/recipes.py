@@ -83,6 +83,22 @@ def _ks_short(title: str) -> str:
     return f"Решение № {m.group(1)} на КС" if m else "Решение на КС"
 
 
+def voids(dispositive: list[str], a: Act) -> bool:
+    """Does a Constitutional Court decision declare a provision of ``a`` unconstitutional?
+    Only its operative lines that do so count („Обявява за противоконституционен чл. 5 от
+    Закона за X“); „Отхвърля искането …“ does not. Every decision names the Constitution,
+    so for the Constitution only an amending law of it counts."""
+    names = {n for n in a.names if len(n) > 12}
+    if a.kind == "konstitutsiya":
+        names = {"Закона за изменение и допълнение на Конституцията"}
+    for ln in dispositive:
+        if not re.match(r"^\s*(?:Обявява|ОБЯВЯВА)\b", ln):
+            continue
+        if "противоконституцион" in ln.lower() and any(n in ln for n in names):
+            return True
+    return False
+
+
 def generate(
     a: Act, records: dict[int, dict[str, Any]], ks: list[dict[str, Any]], *, through: str
 ) -> Generated:
@@ -103,14 +119,8 @@ def generate(
             zid.pop(id_mat, None)
         elif role == "zid" and id_mat not in amend:
             zid[id_mat] = _entry(r, zid=True)
-    names = {n for n in a.names if len(n) > 12}
     for r in ks:
-        if (r.get("date") or "") < after:
-            continue
-        disp = " ".join(r.get("dispositive") or [])
-        if "противоконституцион" not in disp.lower():
-            continue
-        if any(n in disp for n in names):
+        if (r.get("date") or "") >= after and voids(r.get("dispositive") or [], a):
             amend[r["id_mat"]] = _entry(r, ks=True)
     found = {(e["number"], e["year"]) for e in [*amend.values(), *zid.values()]}
     unresolved = sorted(i for i in a.note_issues if i not in found)
@@ -195,6 +205,12 @@ def evaluate(
         tp = cur_ids & gen_ids
         fn = cur_ids - gen_ids
         fp = gen_ids - cur_ids
+        gen_z = gen_ids | {i for i, e in genz.items() if in_range(e, lo, until)}
+        row["with_zid"] = {
+            "tp": len(cur_ids & gen_z),
+            "fn": sorted(cur_ids - gen_z),
+            "fp": sorted(gen_z - cur_ids),
+        }
         row.update(
             act=a.id,
             base_generated=g.base,
@@ -217,6 +233,9 @@ def evaluate(
         )
         rows.append(row)
     scored = [x for x in rows if "tp" in x and x["kind"] != "pravilnik"]
+    z_tp = sum(x["with_zid"]["tp"] for x in scored)
+    z_fn = sum(len(x["with_zid"]["fn"]) for x in scored)
+    z_fp = sum(len(x["with_zid"]["fp"]) for x in scored)
     n_tp = sum(x["tp"] for x in scored)
     n_fn = sum(len(x["fn"]) for x in scored)
     n_fp = sum(len(x["fp"]) for x in scored)
@@ -229,6 +248,13 @@ def evaluate(
             "fp": n_fp,
             "precision": round(n_tp / (n_tp + n_fp), 4) if n_tp + n_fp else None,
             "recall": round(n_tp / (n_tp + n_fn), 4) if n_tp + n_fn else None,
+        },
+        "totalsWithZid": {
+            "tp": z_tp,
+            "fn": z_fn,
+            "fp": z_fp,
+            "precision": round(z_tp / (z_tp + z_fp), 4) if z_tp + z_fp else None,
+            "recall": round(z_tp / (z_tp + z_fn), 4) if z_tp + z_fn else None,
         },
     }
 

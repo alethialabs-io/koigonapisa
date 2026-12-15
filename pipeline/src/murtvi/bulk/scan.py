@@ -56,6 +56,29 @@ _BUDGET_RE = re.compile(
 _CONST_RE = re.compile(r"Конституцията\s+на\s+Република\s+България|^Конституция\s+на", re.I)
 
 
+#: „Поправка в Закона за пазарите на финансови инструменти (ДВ, бр. 15 от 2018 г.)“, „Поправка
+#: на допусната при обнародването техническа грешка в Закона за …“
+_CORRECTION_RE = re.compile(
+    r"^Поправк[аи]\s+(?:на\s+(?:допусната|техническа|явна).*?\s+)?(?:в|на)\s+(?P<target>(?:Закона|"
+    r"Кодекса|[А-Я][а-я-]+(?:ия|ня)\s).+?)(?:\s*\(\s*(?:обн\.,\s*)?ДВ.*)?$"
+)
+
+
+def correction_target(title: str) -> str | None:
+    """The act a correction corrects; for a correction of an amending law, the act it amends."""
+    m = _CORRECTION_RE.match(normalize_inline(title))
+    if not m:
+        return None
+    t = m.group("target")
+    inner = _INNER_ZID_RE.match(t)
+    return inner.group("target") if inner else t
+
+
+def zid_target(title: str) -> str | None:
+    m = _ZID_TITLE_RE.match(normalize_inline(title))
+    return m.group("target") if m else None
+
+
 def title_kind(issuer: str, title: str) -> str | None:
     """What a material of the contents is, by its issuer and title; ``None``: not read."""
     t = normalize_inline(title)
@@ -63,6 +86,8 @@ def title_kind(issuer: str, title: str) -> str | None:
         return "ks" if t.startswith("Решение") else None
     if not issuer.startswith("Народно събрание"):
         return None
+    if _CORRECTION_RE.match(t):
+        return "correction"
     if not (
         t.startswith("Закон") or re.search(r"\bкодекс\b", t, re.I) or t.startswith("Конституция")
     ):
@@ -88,11 +113,18 @@ def title_kind(issuer: str, title: str) -> str | None:
 #: „Данъчно-осигурителния процесуален кодекс“.
 _STARTER_RE = re.compile(
     r"(?<![\w-])(?:Закон(?:а|ът)?|Кодекс(?:а|ът)?|Конституцията"
-    r"|[А-Я][а-я]+(?:-[а-я]+)?(?:ия|ият|ият|и|ен)\s+(?:[а-я-]+\s+){0,3}?(?:закон|кодекс)(?:а|ът)?)"
+    r"|(?!(?:Настоящ|Същ|Посочен|Отменен|Нов|Стар|Горн|Предходн|Специалн|Съответн|Действащ)"
+    r"[а-я]*\s)[А-Я][а-я]+(?:-[а-я]+)?(?:ия|ият|ня|ски|ен)\s+(?:[а-я-]+\s+){0,3}?"
+    r"(?:закон|кодекс)(?:а|ът)?)"
     r"(?![\w-])"
 )
 _NOTE_RE = re.compile(r"\(\s*(?:обн|ДВ)[^()]*(?:\([^()]*\)[^()]*)*\)")
 _BAD_IN_NAME = re.compile(r"[.;:()\n]|\s—\s")
+#: a sentence, not a title: „Този закон отменя Закона за хазарта (…)“, „Законът влиза в сила …“
+_VERB_IN_NAME = re.compile(
+    r"(?<![\w-])(?:се|е|са|отменя|отменят|влиза|влизат|изменя|допълва|прилага|прилагат|"
+    r"предвидени|създадени|приети|приет|обнародван)(?![\w-])"
+)
 _NOMINATIVE_RE = re.compile(r"^(?:Законът|Кодексът|[А-Я][\w-]*ият\s)")
 
 
@@ -148,16 +180,16 @@ class Note:
     @property
     def base(self) -> tuple[int, int] | None:
         m = re.match(
-            r"\(\s*обн\.?,?\s*ДВ,?\s*бр\.\s*(\d+)(?:\s*(?:,|и)\s*\d+)*\s+от\s+(\d{4})", self.text
+            r"\(\s*обн\.?,?\s*ДВ\.?,?\s*бр\.\s*(\d+)(?:\s*(?:,|и)\s*\d+)*\s+от\s+(\d{4})", self.text
         )
         if m:
             return int(m.group(1)), int(m.group(2))
-        m = re.match(r"\(\s*ДВ,?\s*бр\.\s*(\d+)\s+от\s+(\d{4})\s*г\.?\s*\)$", self.text)
+        m = re.match(r"\(\s*ДВ\.?,?\s*бр\.\s*(\d+)\s+от\s+(\d{4})\s*г\.?\s*\)$", self.text)
         if m:
             return int(m.group(1)), int(m.group(2))
         # „(обн., ДВ, бр. 63; изм., бр. 120 от 2002 г. …)“: the year left out because the
         # next issue is of the same year (ЗБИЯЕ, ДВ бр. 63/2002)
-        m = re.match(r"\(\s*обн\.?,?\s*ДВ,?\s*бр\.\s*(\d+)\s*;[^;]*?от\s+(\d{4})", self.text)
+        m = re.match(r"\(\s*обн\.?,?\s*ДВ\.?,?\s*бр\.\s*(\d+)\s*;[^;]*?от\s+(\d{4})", self.text)
         return (int(m.group(1)), int(m.group(2))) if m else None
 
     @property
@@ -209,21 +241,29 @@ def _name_before(text: str, end: int) -> tuple[int, str] | None:
     window = text[lo:end]
     for m in _STARTER_RE.finditer(window):
         span = window[m.start() :].rstrip()
-        if not span or _BAD_IN_NAME.search(span):
+        if not span or _BAD_IN_NAME.search(span) or _VERB_IN_NAME.search(span):
+            continue
+        if (
+            span.startswith("Конституцията")
+            and span != "Конституцията"
+            and not re.match(r"^Конституцията\s+на\s+Република\s+България$", span)
+        ):
             continue
         return lo + m.start(), span
     return None
 
 
+_GLUED_RE = re.compile(r"(?<=[\s.])В(?=(?:Закона|Кодекса|[А-Я][а-я-]+(?:ия|ня)\s))")
 _INNER_ZID_RE = re.compile(
     r"^(?:Закона|Закон|Законът)\s+за\s+(?:изменение\s+и\s+допълнение|изменение|допълнение)"
     r"\s+на\s+(?P<target>.+)$"
 )
 
 
-def mentions(lines: list[str], *, heading_lines: int = 14) -> list[Mention]:
+def mentions(lines: list[str]) -> list[Mention]:
     """Every act named with a history note in a material's lines, with its role."""
-    joined = _join_notes(lines)
+    # „§ 4. ВЗакона за …“ (ДВ бр. 61/2015, ЗНСО): a space lost in ДВ's own HTML
+    joined = [_GLUED_RE.sub("В ", ln) for ln in _join_notes(lines)]
     out: list[Mention] = []
     repeal_list = False
     for i, ln in enumerate(joined):
@@ -240,16 +280,18 @@ def mentions(lines: list[str], *, heading_lines: int = 14) -> list[Mention]:
             inner = _INNER_ZID_RE.match(name)
             if inner:
                 via, name = name, inner.group("target")
-            if i < heading_lines and re.match(
-                r"^\s*за\s+(?:изменение|допълнение|изменения|отмяна)\b", prefix
-            ):
+            if re.match(r"^\s*за\s+(?:изменение|допълнение|изменения|отмяна)\b", prefix):
                 role = "repeal" if "отмяна" in prefix else "heading"
+            elif re.search(r"(?:[Зз]акон|[Кк]одекс)\s+отменя\s+$", prefix):
+                role = "repeal"  # „§ 5. Този закон отменя Закона за хазарта (…)“
             elif _NOMINATIVE_RE.match(name):
                 # „§ 5. Законът за X (обн., …) се отменя.“, „Отменя се Законът за X (…)“, or
                 # an item of „Отменят се: 1. Законът за X (…);“
                 if repeal_list or re.search(r"[Оо]тменя", ln):
                     role = "repeal"
-            elif re.search(r"(?:^|\s)(?:В|Във|в|във)\s+(?:[^„“]*?\sот\s)?$", prefix) and re.match(
+            elif re.search(
+                r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\sот\s)?$", prefix
+            ) and re.match(
                 r"^\s*(?:§\s*\d+[а-я]*\.|Параграф\s+единствен\.|Член\s+единствен\.|Чл\.\s*\d+[а-я]*\.|\d+\.\s|В\s|Във\s)",
                 ln,
             ):

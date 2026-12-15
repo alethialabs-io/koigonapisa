@@ -28,7 +28,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from murtvi.bulk.scan import Note, name_key
+from murtvi.bulk.scan import Note, correction_target, name_key, zid_target
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources.discover import acronym
 
@@ -111,7 +111,18 @@ def build(records: Iterable[dict[str, Any]]) -> list[Act]:
             m = re.match(r"^Закон\s+за\s+отмяна\s+на\s+(.+)$", normalize_inline(r["title"]))
             if m:
                 get(name_key(m.group(1)), None, date).repealed.append(f"{date} idMat={r['id_mat']}")
-        for m in r.get("mentions") or []:
+        mentions = list(r.get("mentions") or [])
+        # an amending law whose heading prints no note, and a correction („Поправка в Закона за
+        # …“): the title names the act
+        target = None
+        if r["kind"] == "zid" and not any(m["role"] == "heading" for m in mentions):
+            target = zid_target(r["title"])
+        elif r["kind"] == "correction":
+            target = correction_target(r["title"])
+        if target:
+            mentions.append({"name": target, "key": name_key(target), "role": "heading",
+                             "note": "", "via": None})  # fmt: skip
+        for m in mentions:
             key = m["key"]
             if _ZID_KEY_RE.match(key) or not re.match(
                 r"^(?:закон|кодекс|конституция|\S+ (?:\S+ )*(?:закон|кодекс))", key
@@ -183,7 +194,12 @@ def _renames(acts: list[Act]) -> None:
             continue
         group.sort(key=lambda a: a.first_seen())
         for old, new in itertools.pairwise(group):
-            if not old.repealed and old.last_seen() <= new.first_seen() and old.base_mat is None:
+            if (
+                not old.repealed
+                and old.last_seen() <= new.first_seen()
+                and old.base_mat is None
+                and difflib.SequenceMatcher(None, old.key, new.key).ratio() >= 0.5
+            ):
                 old.renamed_to = new.id
 
 

@@ -147,6 +147,7 @@ def evaluate(
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=list), encoding="utf-8")
     t = res["totals"]
     typer.echo(f"totals: {t}")
+    typer.echo(f"totals with amending laws of amending laws: {res['totalsWithZid']}")
     for r in res["acts"]:
         if "tp" in r:
             base = "=" if r["base_match"] else "seed" if r["base_curated"] == "seed" else "≠"

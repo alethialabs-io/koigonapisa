@@ -122,4 +122,16 @@ describe("cross-act findings", () => {
     // its дялове nest in their части, as the promulgated text has them (ДВ бр. 64/2020 on)
     expect(zpfi.units.some((u) => u.slug === "chast-2/dyal-6")).toBe(true);
   });
+
+  it("КЗ чл. 304, ал. 5 cites a number two ЗКФН points hold: an ambiguous finding", () => {
+    const kz = getAct("kz")!;
+    const zkfn = getAct("zkfn")!;
+    // ДВ бр. 63/2025, § 98 creates „нова т. 11“ where т. 11 has stood since бр. 102/2015
+    const t11 = zkfn.units.find((u) => u.slug === "chl-30/al-1/t-11")!;
+    expect(t11.parallel?.at(-1)?.status).toBe("live");
+    const f = kz.findings.find((x) => x.kind === "ambiguous" && x.tgt.slug === "chl-30/al-1/t-11");
+    expect(f, "КЗ → ЗКФН чл. 30, ал. 1, т. 11").toBeDefined();
+    expect(f!.tier).toBe("probable");
+    expect(f!.anchors.length).toBeGreaterThanOrEqual(3);
+  });
 });

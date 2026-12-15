@@ -24,19 +24,21 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile --filter web...
+      - run: pnpm install --frozen-lockfile
       - name: Measure
         working-directory: apps/web
         env:
           NODE_OPTIONS: --max-old-space-size=12288
         run: |
           set -o pipefail
+          # jiti (TypeScript for node) is already in the store, as eslint's dependency
+          jiti=$(find ../../node_modules/.pnpm -path '*/node_modules/jiti/lib/jiti-cli.mjs' | head -1)
           run() { # label, data dir, mode
-            MURTVI_DATA_DIR="$2" MURTVI_CACHE_DIR="$RUNNER_TEMP/cache" npx -y jiti@2.7.0 bench/memory.ts "$3" | tee -a "$RUNNER_TEMP/memory.jsonl" \
+            MURTVI_DATA_DIR="$2" MURTVI_CACHE_DIR="$RUNNER_TEMP/cache" node "$jiti" bench/memory.ts "$3" | tee -a "$RUNNER_TEMP/memory.jsonl" \
               | jq -r --arg l "$1" '"| \($l) | \(.acts) | \(.maxRssMB) | \(.rssMB) | \(.heapUsedMB) | \(.seconds) | \(.checksum) |"' >> "$RUNNER_TEMP/rows.md" \
               || echo "| $1 | – | failed | | | | |" >> "$RUNNER_TEMP/rows.md"
           }
-          real=../../data/export
+          real="$GITHUB_WORKSPACE/data/export"
           run "before (every act kept)" $real before
           run "after, cold cache" $real after
           run "after, warm cache" $real after

@@ -215,7 +215,8 @@ function prune(root: string, keep: string) {
   for (const name of readdirSync(root)) {
     if (name === keep || !/^[0-9a-f]{64}$/.test(name)) continue;
     const p = path.join(/* turbopackIgnore: true */ root, name);
-    if (statSync(p).mtimeMs < old) rmSync(p, { recursive: true, force: true });
+    const st = statSync(p, { throwIfNoEntry: false });
+    if (st && st.mtimeMs < old) rmSync(p, { recursive: true, force: true });
   }
 }
 
@@ -364,10 +365,19 @@ export function getSearchIndex(): SearchIndex {
   return load().search();
 }
 
-/** The citation graph, read on each call (static routes and the labyrinth only). */
+let graph: WeakRef<Graph> | undefined;
+
+/**
+ * The citation graph (static routes and the labyrinth). Held weakly: reused while it is in
+ * memory, read again once the garbage collector has dropped it.
+ */
 export function getGraph(): Graph {
+  const kept = graph?.deref();
+  if (kept) return kept;
   const graphFile = path.join(load().dir, "graph.json");
-  return existsSync(graphFile) ? GraphSchema.parse(readJson(graphFile)) : { nodes: [], edges: [] };
+  const g = existsSync(graphFile) ? GraphSchema.parse(readJson(graphFile)) : { nodes: [], edges: [] };
+  graph = new WeakRef(g);
+  return g;
 }
 
 export function getFinding(id: string): Finding | undefined {

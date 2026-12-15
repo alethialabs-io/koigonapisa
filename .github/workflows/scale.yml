@@ -256,6 +256,7 @@ jobs:
           sparse-checkout: |
             pipeline
             packages/schema
+            data/registry
       - uses: astral-sh/setup-uv@v5
       - uses: actions/download-artifact@v4
         with:
@@ -289,6 +290,7 @@ jobs:
           sparse-checkout: |
             pipeline
             packages/schema
+            data/registry
       - uses: astral-sh/setup-uv@v5
       - uses: actions/download-artifact@v4
         with:

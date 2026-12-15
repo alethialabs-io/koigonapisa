@@ -377,3 +377,13 @@ acts:
       number: 48
       verified: true
       evidence: "ДВ бр. 48/2000 (13.06.2000), idObj via the ДВ issue list — the issue PDF (idFileAtt=154650, УКАЗ № 159); history note in ДВ бр. 23/2026, idMat=241537"
+  - slug: zkfn
+    kind: zakon
+    title: Закон за Комисията за финансов надзор
+    short: ЗКФН
+    forms: [Закона за Комисията за финансов надзор, Законът за Комисията за финансов надзор]
+    promulgated:
+      year: 2003
+      number: 8
+      verified: true
+      evidence: "ДВ бр. 8/2003 (28.01.2003), idMat=100317 — the promulgated text (its contents line reads „по финансов надзор“, the указ and the title „за“); history note in ДВ бр. 104/2026, idMat=247341 (ЗИД на ЗППЦК, § 26)"

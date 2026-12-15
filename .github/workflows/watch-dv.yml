@@ -95,6 +95,8 @@ jobs:
         with:
           name: watch-dv
           path: ${{ runner.temp }}/watch
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       # The raw store (fetched bytes by sha256) is not in git; keep it between runs so a
       # rebuild reads ДВ only for what is new.
       - uses: actions/cache/restore@v4
@@ -130,7 +132,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data/registry data/manifests data/export
+          # the export goes to a release asset; the pull request carries data/export.json
+          python3 scripts/export-store.py publish data/export "export-$(jq -r .asOf data/export/index.json)-${GITHUB_RUN_ID}"
+          git add data/registry data/manifests data/export.json
           git commit -m "corpus: amendments found by the ДВ watcher (${{ steps.apply.outputs.slugs }})"
           git push origin "$branch"
           {

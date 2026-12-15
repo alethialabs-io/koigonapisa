@@ -4,9 +4,10 @@
 # Heavy jobs, run here and not on a laptop. Start from the Actions tab, or:
 #   gh workflow run heavy.yml -f ref=<branch> -f job=certify
 #   gh run watch
-# export   — fetch from ДВ (cached), export <acts> (required, in corpus order), certify, push back to <ref>
+# export   — fetch from ДВ (cached), export <acts> (required, in corpus order), certify; the export
+#            goes to a release asset and data/export.json, which names it, is pushed to <ref>
 #   gh workflow run heavy.yml -f ref=<branch> -f job=export -f acts="npk zdds"
-# certify  — Lean-certify data/export and push the certified export back to <ref>
+# certify  — Lean-certify the export and publish it the same way (docs/SCALE.md)
 #            (cold=true: without the cached kernel build, to measure a cold build)
 # web      — production build, then Lighthouse (mobile) on the main pages; report as an artifact
 # pipeline — the full pipeline suite with the kernel round-trip
@@ -49,6 +50,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -93,9 +96,19 @@ jobs:
         with:
           path: data/raw
           key: raw-${{ github.run_id }}
-      - name: Push the export back
+      - name: Publish the export, push data/export.json back
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/export data/manifests
+          # the export lives in a release asset; git keeps data/export.json, which names it
+          python3 scripts/export-store.py pack data/export "$RUNNER_TEMP/export.tar.gz"
+          if [ "$(sha256sum "$RUNNER_TEMP/export.tar.gz" | cut -d' ' -f1)" = "$(jq -r .sha256 data/export.json)" ]; then
+            echo "export unchanged"
+          else
+            tag="export-$(jq -r .asOf data/export/index.json)-${GITHUB_RUN_ID}"
+            python3 scripts/export-store.py publish data/export "$tag"
+          fi
+          git add data/export.json data/manifests
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -115,6 +128,8 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - uses: astral-sh/setup-uv@v5
       - name: Restore the kernel build (unchanged buckets are not rebuilt, #6)
         if: ${{ !inputs.cold }}
@@ -131,12 +146,22 @@ jobs:
         with:
           path: kernel/.lake
           key: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-${{ github.run_id }}
-      - name: Push the certified export back
+      - name: Publish the certified export, push data/export.json back
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data/export; then echo "already certified"; exit 0; fi
+          # the export lives in a release asset; git keeps data/export.json, which names it
+          python3 scripts/export-store.py pack data/export "$RUNNER_TEMP/export.tar.gz"
+          if [ "$(sha256sum "$RUNNER_TEMP/export.tar.gz" | cut -d' ' -f1)" = "$(jq -r .sha256 data/export.json)" ]; then
+            echo "export unchanged"
+          else
+            tag="export-$(jq -r .asOf data/export/index.json)-${GITHUB_RUN_ID}"
+            python3 scripts/export-store.py publish data/export "$tag"
+          fi
+          git add data/export.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/export
           git commit -m "export: certified on Actions (run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${{ inputs.ref }}"
           git push origin "HEAD:${{ inputs.ref }}"
@@ -149,6 +174,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -192,6 +219,8 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - uses: astral-sh/setup-uv@v5
       - name: Full suite, kernel round-trip included
         working-directory: pipeline

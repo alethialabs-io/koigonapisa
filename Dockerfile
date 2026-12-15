@@ -3,7 +3,9 @@
 #
 # The site as one container: Next.js standalone server plus the static export it reads.
 #   docker build -t koigonapisa . && docker run -p 3000:3000 koigonapisa
-# Built and pushed to ghcr.io by .github/workflows/deploy-azure.yml, never on a laptop.
+# Built and pushed to ghcr.io by .github/workflows/deploy-azure.yml, never on a laptop. The export
+# (data/export) is not in git: the workflow downloads the release asset data/export.json names
+# (scripts/export-store.py fetch) before the build.
 
 FROM mirror.gcr.io/library/node:24-bookworm-slim AS build
 WORKDIR /repo

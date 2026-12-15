@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 name: web
 on:
-  # every branch: corpus branches change data/export without a PR, and the web parses it
+  # every branch: corpus branches change the export (data/export.json) without a PR, and the web parses it
   push:
-    paths: ["apps/**", "packages/**", "data/demo/**", "data/export/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
+    paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "pnpm-lock.yaml", ".github/workflows/web.yml"]
   pull_request:
-    paths: ["apps/**", "packages/**", "data/demo/**", "data/export/**", "pnpm-lock.yaml", ".github/workflows/web.yml"]
+    paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "pnpm-lock.yaml", ".github/workflows/web.yml"]
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:

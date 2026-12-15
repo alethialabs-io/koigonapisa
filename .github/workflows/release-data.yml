@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - name: Refuse a demo export
         run: |
           test -f data/export/index.json

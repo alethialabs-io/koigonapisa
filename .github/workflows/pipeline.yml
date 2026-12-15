@@ -8,12 +8,14 @@ on:
       - "pipeline/**"
       - "packages/schema/**"
       - "data/registry/**"
+      - "data/export.json"
       - ".github/workflows/pipeline.yml"
   pull_request:
     paths:
       - "pipeline/**"
       - "packages/schema/**"
       - "data/registry/**"
+      - "data/export.json"
       - ".github/workflows/pipeline.yml"
 permissions:
   contents: read
@@ -26,6 +28,9 @@ jobs:
         working-directory: pipeline
     steps:
       - uses: actions/checkout@v4
+      - name: The certified export (a release asset named by data/export.json)
+        working-directory: .
+        run: python3 scripts/export-store.py fetch
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true

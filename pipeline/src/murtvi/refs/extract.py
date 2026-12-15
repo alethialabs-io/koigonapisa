@@ -412,6 +412,11 @@ def _relative_bases(
     return []
 
 
+def _same_number(a: Segment, b: Segment) -> bool:
+    """The same article, or the same § whatever part of its act it was placed in."""
+    return (a.t, a.n, a.s, a.sup) == (b.t, b.n, b.s, b.sup) and (a.t == "sec" or a == b)
+
+
 def extract_refs(
     text: str,
     *,
@@ -704,12 +709,14 @@ def extract_refs(
             tail is None
             and exists is not None
             and last_other_art is not None
-            and cm.targets[0].start[0] == last_other_art[0]
+            and _same_number(cm.targets[0].start[0], last_other_art[0])
             and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
         ):
             # "… по чл. 574, ал. 11 от Кодекса за застраховането. … по реда на чл. 574,
             # ал. 6" (ЗДвП, чл. 143, ал. 10): the article just cited from another act,
-            # which this act does not have
+            # which this act does not have; so with a §: "В случаите на § 46 от преходните
+            # и заключителните разпоредби на Закона за изменение и допълнение на Закона за
+            # банките (обн., …) … по реда на § 46, ал. 7." (ЗБН, ПЗР § 6, ал. 1)
             target_act, act_text = last_other_art[1], last_other_art[2]
             tail = (target_act, act_text, end, False)
         if (
@@ -758,7 +765,7 @@ def extract_refs(
         last_cited_act = target_act
         if target_act != act:
             last_other = (target_act, act_text)
-            if cm.targets[0].start and cm.targets[0].start[0].t == "art":
+            if cm.targets[0].start and cm.targets[0].start[0].t in ("art", "sec"):
                 last_other_art = (cm.targets[0].start[0], target_act, act_text)
         before = text[: k.start()]
         start = k.start()

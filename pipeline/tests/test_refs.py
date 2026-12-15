@@ -676,3 +676,21 @@ def test_same_act_closing_a_list_of_articles_and_chapters(registry):
     rs = extract_refs("по чл. 50 и глава VII от този закон", act="zki", src=parse_path("чл. 1"),
                       registry=registry, exists=lambda p: True)  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in rs if r.path] == [("zki", "chl-50")]
+
+
+def test_a_bare_paragraph_sign_of_another_act_cited_before(registry):
+    # ЗБН, ПЗР § 6, ал. 1: § 46 of another act's ПЗР, then "§ 46, ал. 7" without the act
+    text = ("В случаите на § 46 от преходните и заключителните разпоредби на Закона за "
+            "изменение и допълнение на Закона за банките (обн., ДВ, бр. 54 от 1999 г.) "
+            "постановлението се издава от фонда, освен ако купувачът е платил цената по реда "
+            "на § 46, ал. 7.")  # fmt: skip
+    own = {"pzr/par-6", "pzr/par-6/al-1", "pzr/par-6/al-2"}
+
+    def got(have):
+        refs = extract_refs(text, act="zbn", src=parse_slug("pzr/par-6/al-1"),
+                            registry=registry, exists=lambda p: path_slug(p) in have)  # fmt: skip
+        return [(r.act, path_slug(r.path)) for r in refs if r.path]
+
+    assert got(own) == [(UNRESOLVED, "pzr/par-46"), (UNRESOLVED, "par-46/al-7")]
+    # a § this act has stays its own
+    assert got(own | {"pzr/par-46", "pzr/par-46/al-7"})[1] == ("zbn", "pzr/par-46/al-7")

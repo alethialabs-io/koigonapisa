@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.6,
-      "references": 380,
+      "references": 386,
       "findings": {
         "proven": 0,
         "probable": 3,
@@ -29,9 +29,9 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 407,
-      "ok": 330,
-      "inactive": 74,
+      "checked": 420,
+      "ok": 340,
+      "inactive": 77,
       "defect": 3,
       "outOfScope": 53,
       "unchecked": 0,
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 460,
-      "inScope": 407,
-      "outside": 22,
-      "wholeAct": 31,
+      "extracted": 473,
+      "inScope": 420,
+      "outside": 9,
+      "wholeAct": 44,
       "steps": 162,
       "failedSteps": 6,
       "failedAnnexSteps": 0,
@@ -58796,7 +58796,7 @@
         "slug": "chl-59/al-6"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -58805,7 +58805,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 15 от Закона за закрила на детето",
+        "label": "чл. 15 от ЗЗДет",
         "slug": "chl-15"
       },
       "kind": "explicit",
@@ -58817,7 +58817,9 @@
         "to": "2025-12-30"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000007680_12_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
@@ -59114,7 +59116,7 @@
         "slug": "chl-59/al-8"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -59123,7 +59125,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 15 от Закона за закрила на детето",
+        "label": "чл. 15 от ЗЗДет",
         "slug": "chl-15"
       },
       "kind": "explicit",
@@ -59134,7 +59136,9 @@
         "from": "2025-12-30"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000007680_12_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -59214,6 +59218,45 @@
         "slug": "chl-59/al-10"
       },
       "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 81,
+      "end": 108,
+      "live": {
+        "from": "2009-10-01",
+        "to": "2025-12-30"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-59-al-10--r3",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 59,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 10,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 59, ал. 10 от СК",
+        "slug": "chl-59/al-10"
+      },
+      "tgt": {
         "act": "sk",
         "path": [
           {
@@ -59247,7 +59290,7 @@
       }
     },
     {
-      "id": "sk-chl-59-al-10--r3",
+      "id": "sk-chl-59-al-10--r4",
       "src": {
         "act": "sk",
         "path": [
@@ -60442,6 +60485,45 @@
         "slug": "chl-82/al-3"
       },
       "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 211,
+      "end": 238,
+      "live": {
+        "from": "2009-10-01",
+        "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-82-al-3--r3",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 82,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 82, ал. 3 от СК",
+        "slug": "chl-82/al-3"
+      },
+      "tgt": {
         "act": "sk",
         "path": [
           {
@@ -60472,6 +60554,44 @@
         "theorem": "Corpus.SkRefs0.v12000042496_12_0",
         "index": 7,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "sk-chl-82-al-3--r4",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 82,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 82, ал. 3 от СК",
+        "slug": "chl-82/al-3"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 211,
+      "end": 238,
+      "live": {
+        "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -60706,6 +60826,83 @@
         "slug": "chl-84/al-1"
       },
       "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 51,
+      "end": 78,
+      "live": {
+        "from": "2009-10-01",
+        "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-84-al-1--r2",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84, ал. 1 от СК",
+        "slug": "chl-84/al-1"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 51,
+      "end": 78,
+      "live": {
+        "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-84-al-1--r3",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84, ал. 1 от СК",
+        "slug": "chl-84/al-1"
+      },
+      "tgt": {
         "act": "sk",
         "path": [
           {
@@ -60760,6 +60957,45 @@
         "slug": "chl-84/al-2"
       },
       "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 86,
+      "end": 113,
+      "live": {
+        "from": "2009-10-01",
+        "to": "2010-12-21"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-84-al-2--r2",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84, ал. 2 от СК",
+        "slug": "chl-84/al-2"
+      },
+      "tgt": {
         "act": "sk",
         "path": [
           {
@@ -60794,7 +61030,7 @@
       }
     },
     {
-      "id": "sk-chl-84-al-2--r2",
+      "id": "sk-chl-84-al-2--r3",
       "src": {
         "act": "sk",
         "path": [
@@ -60815,7 +61051,7 @@
         "slug": "chl-84/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -60830,7 +61066,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 27, ал. 2 от Закона за закрила на детето",
+        "label": "чл. 27, ал. 2 от ЗЗДет",
         "slug": "chl-27/al-2"
       },
       "kind": "explicit",
@@ -60842,11 +61078,52 @@
         "to": "2010-12-21"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000013824_12_0",
+        "index": 2,
+        "verdict": "inactive"
       }
     },
     {
-      "id": "sk-chl-84-al-2--r3",
+      "id": "sk-chl-84-al-2--r4",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84, ал. 2 от СК",
+        "slug": "chl-84/al-2"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 86,
+      "end": 113,
+      "live": {
+        "from": "2010-12-21",
+        "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-84-al-2--r5",
       "src": {
         "act": "sk",
         "path": [
@@ -60901,7 +61178,7 @@
       }
     },
     {
-      "id": "sk-chl-84-al-2--r4",
+      "id": "sk-chl-84-al-2--r6",
       "src": {
         "act": "sk",
         "path": [
@@ -60922,7 +61199,7 @@
         "slug": "chl-84/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -60937,7 +61214,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 27, ал. 2 от Закона за закрила на детето",
+        "label": "чл. 27, ал. 2 от ЗЗДет",
         "slug": "chl-27/al-2"
       },
       "kind": "explicit",
@@ -60949,11 +61226,13 @@
         "to": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000013824_12_0",
+        "index": 3,
+        "verdict": "inactive"
       }
     },
     {
-      "id": "sk-chl-84-al-2--r5",
+      "id": "sk-chl-84-al-2--r7",
       "src": {
         "act": "sk",
         "path": [
@@ -61008,7 +61287,45 @@
       }
     },
     {
-      "id": "sk-chl-84-al-2--r6",
+      "id": "sk-chl-84-al-2--r8",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84, ал. 2 от СК",
+        "slug": "chl-84/al-2"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 86,
+      "end": 113,
+      "live": {
+        "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-84-al-2--r9",
       "src": {
         "act": "sk",
         "path": [
@@ -61062,7 +61379,7 @@
       }
     },
     {
-      "id": "sk-chl-84-al-2--r7",
+      "id": "sk-chl-84-al-2--r10",
       "src": {
         "act": "sk",
         "path": [
@@ -61083,7 +61400,7 @@
         "slug": "chl-84/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -61098,7 +61415,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 27, ал. 2 от Закона за закрила на детето",
+        "label": "чл. 27, ал. 2 от ЗЗДет",
         "slug": "chl-27/al-2"
       },
       "kind": "explicit",
@@ -61109,11 +61426,13 @@
         "from": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000013824_12_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
-      "id": "sk-chl-84-al-2--r8",
+      "id": "sk-chl-84-al-2--r11",
       "src": {
         "act": "sk",
         "path": [
@@ -61273,6 +61592,44 @@
         "theorem": "Corpus.SkRefs0.v12000042496_12_0",
         "index": 18,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "sk-chl-84-al-4--r3",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 84,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 84, ал. 4 от СК",
+        "slug": "chl-84/al-4"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 503,
+      "end": 530,
+      "live": {
+        "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -62344,6 +62701,44 @@
       }
     },
     {
+      "id": "sk-chl-90-al-1--r1",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 90,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 90, ал. 1 от СК",
+        "slug": "chl-90/al-1"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 84,
+      "end": 111,
+      "live": {
+        "from": "2009-10-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "sk-chl-91-al-1--r1",
       "src": {
         "act": "sk",
@@ -62590,6 +62985,122 @@
       }
     },
     {
+      "id": "sk-chl-93-al-2--r1",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 93,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 93, ал. 2 от СК",
+        "slug": "chl-93/al-2"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 194,
+      "end": 221,
+      "live": {
+        "from": "2009-10-01",
+        "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-93-al-2--r2",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 93,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 93, ал. 2 от СК",
+        "slug": "chl-93/al-2"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 194,
+      "end": 221,
+      "live": {
+        "from": "2020-07-01",
+        "to": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "sk-chl-93-al-2--r3",
+      "src": {
+        "act": "sk",
+        "path": [
+          {
+            "t": "art",
+            "n": 93,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 93, ал. 2 от СК",
+        "slug": "chl-93/al-2"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 194,
+      "end": 221,
+      "live": {
+        "from": "2023-12-22"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "sk-chl-93-al-3--r1",
       "src": {
         "act": "sk",
@@ -62775,7 +63286,7 @@
         "slug": "chl-93/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -62796,7 +63307,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 25, ал. 1, т. 2 от Закона за закрила на детето",
+        "label": "чл. 25, ал. 1, т. 2 от ЗЗДет",
         "slug": "chl-25/al-1/t-2"
       },
       "kind": "explicit",
@@ -62807,7 +63318,9 @@
         "from": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000012800_12_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -62832,7 +63345,7 @@
         "slug": "chl-93/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -62853,7 +63366,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 25, ал. 1, т. 3 от Закона за закрила на детето",
+        "label": "чл. 25, ал. 1, т. 3 от ЗЗДет",
         "slug": "chl-25/al-1/t-3"
       },
       "kind": "explicit",
@@ -62864,7 +63377,9 @@
         "from": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000012800_12_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -62889,7 +63404,7 @@
         "slug": "chl-93/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -62910,7 +63425,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 25, ал. 1, т. 4 от Закона за закрила на детето",
+        "label": "чл. 25, ал. 1, т. 4 от ЗЗДет",
         "slug": "chl-25/al-1/t-4"
       },
       "kind": "explicit",
@@ -62921,7 +63436,9 @@
         "from": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000012800_12_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -62946,7 +63463,7 @@
         "slug": "chl-93/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -62961,7 +63478,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 27, ал. 3 от Закона за закрила на детето",
+        "label": "чл. 27, ал. 3 от ЗЗДет",
         "slug": "chl-27/al-3"
       },
       "kind": "explicit",
@@ -62972,7 +63489,9 @@
         "from": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000013824_12_0",
+        "index": 4,
+        "verdict": "ok"
       }
     },
     {
@@ -71175,7 +71694,7 @@
         "slug": "chl-137/al-5"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -71184,18 +71703,20 @@
             "sup": 0
           }
         ],
-        "label": "чл. 27 от Закона за закрила на детето действията",
+        "label": "чл. 27 от ЗЗДет",
         "slug": "chl-27"
       },
       "kind": "explicit",
-      "quote": "по чл. 27 от Закона за закрила на детето действията",
+      "quote": "по чл. 27 от Закона за закрила на детето",
       "start": 49,
-      "end": 100,
+      "end": 89,
       "live": {
         "from": "2009-10-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000013824_12_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -71268,7 +71789,7 @@
         "slug": "chl-138"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -71277,7 +71798,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 15 от Закона за закрила на детето",
+        "label": "чл. 15 от ЗЗДет",
         "slug": "chl-15"
       },
       "kind": "explicit",
@@ -71288,7 +71809,9 @@
         "from": "2009-10-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000007680_12_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -71919,7 +72442,7 @@
         "slug": "chl-155/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -71928,18 +72451,20 @@
             "sup": 0
           }
         ],
-        "label": "чл. 15 от Закона за закрила на детето и взема становище от дирекция „Социално подпомагане“",
+        "label": "чл. 15 от ЗЗДет",
         "slug": "chl-15"
       },
       "kind": "explicit",
-      "quote": "при условията на чл. 15 от Закона за закрила на детето и взема становище от дирекция „Социално подпомагане“",
+      "quote": "при условията на чл. 15 от Закона за закрила на детето",
       "start": 78,
-      "end": 185,
+      "end": 132,
       "live": {
         "from": "2009-10-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000007680_12_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -73196,7 +73721,7 @@
         "slug": "chl-173/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -73205,18 +73730,20 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето в социална",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
-      "quote": "по реда на чл. 26 от Закона за закрила на детето в социална",
+      "quote": "по реда на чл. 26 от Закона за закрила на детето",
       "start": 101,
-      "end": 160,
+      "end": 149,
       "live": {
         "from": "2023-12-22"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.SkRefs0.v28000013312_12_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -78944,7 +79471,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -79060,7 +79587,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -79170,7 +79697,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

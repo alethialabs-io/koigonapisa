@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:45:50Z",
+  "generatedAt": "2026-12-15T02:46:42Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -23,7 +23,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.7,
-        "references": 459,
+        "references": 460,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -36,7 +36,7 @@
         "ok": 377,
         "inactive": 99,
         "defect": 2,
-        "outOfScope": 92,
+        "outOfScope": 93,
         "unchecked": 0,
         "modules": [
           "Corpus.ApkRefs0"
@@ -45,10 +45,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 570,
+        "extracted": 571,
         "inScope": 478,
         "outside": 16,
-        "wholeAct": 76,
+        "wholeAct": 77,
         "steps": 303,
         "failedSteps": 0,
         "failedAnnexSteps": 0,
@@ -76,7 +76,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2161,
+        "references": 2162,
         "findings": {
           "proven": 0,
           "probable": 4,
@@ -89,7 +89,7 @@
         "ok": 1940,
         "inactive": 158,
         "defect": 6,
-        "outOfScope": 228,
+        "outOfScope": 229,
         "unchecked": 0,
         "modules": [
           "Corpus.DopkRefs0",
@@ -99,10 +99,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2332,
+        "extracted": 2333,
         "inScope": 2104,
         "outside": 66,
-        "wholeAct": 162,
+        "wholeAct": 163,
         "steps": 305,
         "failedSteps": 3,
         "failedAnnexSteps": 0,
@@ -139,11 +139,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 1148,
-        "ok": 957,
-        "inactive": 189,
+        "checked": 1150,
+        "ok": 958,
+        "inactive": 190,
         "defect": 2,
-        "outOfScope": 248,
+        "outOfScope": 246,
         "unchecked": 0,
         "modules": [
           "Corpus.GpkRefs0",
@@ -154,8 +154,8 @@
       },
       "coverage": {
         "extracted": 1396,
-        "inScope": 1148,
-        "outside": 211,
+        "inScope": 1150,
+        "outside": 209,
         "wholeAct": 37,
         "steps": 593,
         "failedSteps": 2,
@@ -236,7 +236,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 3830,
+        "references": 3829,
         "findings": {
           "proven": 0,
           "probable": 9,
@@ -245,11 +245,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 4892,
-        "ok": 3196,
+        "checked": 4903,
+        "ok": 3207,
         "inactive": 1669,
         "defect": 27,
-        "outOfScope": 672,
+        "outOfScope": 660,
         "unchecked": 0,
         "modules": [
           "Corpus.KsoRefs0",
@@ -259,9 +259,9 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 5564,
-        "inScope": 4892,
-        "outside": 444,
+        "extracted": 5563,
+        "inScope": 4903,
+        "outside": 432,
         "wholeAct": 228,
         "steps": 624,
         "failedSteps": 11,
@@ -298,11 +298,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 794,
-        "ok": 787,
+        "checked": 799,
+        "ok": 792,
         "inactive": 0,
         "defect": 7,
-        "outOfScope": 101,
+        "outOfScope": 96,
         "unchecked": 0,
         "modules": [
           "Corpus.KtRefs0"
@@ -312,8 +312,8 @@
       },
       "coverage": {
         "extracted": 895,
-        "inScope": 794,
-        "outside": 39,
+        "inScope": 799,
+        "outside": 34,
         "wholeAct": 62,
         "steps": 0,
         "failedSteps": 0,
@@ -517,9 +517,9 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 2729,
+        "checked": 2731,
         "ok": 1831,
-        "inactive": 877,
+        "inactive": 879,
         "defect": 21,
         "outOfScope": 148,
         "unchecked": 0,
@@ -531,12 +531,12 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2877,
-        "inScope": 2729,
+        "extracted": 2879,
+        "inScope": 2731,
         "outside": 59,
         "wholeAct": 89,
         "steps": 1197,
-        "failedSteps": 364,
+        "failedSteps": 363,
         "failedAnnexSteps": 338,
         "signalRanges": 1,
         "deliberate": 0
@@ -617,7 +617,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.6,
-        "references": 380,
+        "references": 386,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -626,9 +626,9 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 407,
-        "ok": 330,
-        "inactive": 74,
+        "checked": 420,
+        "ok": 340,
+        "inactive": 77,
         "defect": 3,
         "outOfScope": 53,
         "unchecked": 0,
@@ -639,10 +639,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 460,
-        "inScope": 407,
-        "outside": 22,
-        "wholeAct": 31,
+        "extracted": 473,
+        "inScope": 420,
+        "outside": 9,
+        "wholeAct": 44,
         "steps": 162,
         "failedSteps": 6,
         "failedAnnexSteps": 0,
@@ -832,7 +832,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 932,
+        "references": 937,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -841,11 +841,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 1723,
+        "checked": 1724,
         "ok": 771,
-        "inactive": 948,
+        "inactive": 949,
         "defect": 4,
-        "outOfScope": 346,
+        "outOfScope": 356,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdflRefs0"
@@ -854,10 +854,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2069,
-        "inScope": 1723,
-        "outside": 172,
-        "wholeAct": 174,
+        "extracted": 2080,
+        "inScope": 1724,
+        "outside": 171,
+        "wholeAct": 185,
         "steps": 660,
         "failedSteps": 6,
         "failedAnnexSteps": 3,
@@ -952,7 +952,7 @@
         "ok": 1021,
         "inactive": 531,
         "defect": 2,
-        "outOfScope": 243,
+        "outOfScope": 244,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdvpRefs0"
@@ -961,12 +961,12 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1797,
+        "extracted": 1798,
         "inScope": 1554,
-        "outside": 122,
+        "outside": 123,
         "wholeAct": 121,
         "steps": 1582,
-        "failedSteps": 42,
+        "failedSteps": 41,
         "failedAnnexSteps": 6,
         "signalRanges": 1,
         "deliberate": 0
@@ -1006,7 +1006,7 @@
         "ok": 1731,
         "inactive": 743,
         "defect": 8,
-        "outOfScope": 301,
+        "outOfScope": 302,
         "unchecked": 0,
         "modules": [
           "Corpus.ZkpoRefs0",
@@ -1016,10 +1016,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2783,
+        "extracted": 2784,
         "inScope": 2482,
         "outside": 182,
-        "wholeAct": 119,
+        "wholeAct": 120,
         "steps": 1081,
         "failedSteps": 34,
         "failedAnnexSteps": 17,
@@ -1048,7 +1048,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 1244,
+        "references": 1245,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -1061,7 +1061,7 @@
         "ok": 1026,
         "inactive": 439,
         "defect": 5,
-        "outOfScope": 281,
+        "outOfScope": 282,
         "unchecked": 0,
         "modules": [
           "Corpus.ZmvrRefs0"
@@ -1070,10 +1070,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1751,
+        "extracted": 1752,
         "inScope": 1470,
         "outside": 151,
-        "wholeAct": 130,
+        "wholeAct": 131,
         "steps": 715,
         "failedSteps": 7,
         "failedAnnexSteps": 5,
@@ -1272,11 +1272,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 609,
-        "ok": 322,
+        "checked": 610,
+        "ok": 323,
         "inactive": 287,
         "defect": 0,
-        "outOfScope": 80,
+        "outOfScope": 79,
         "unchecked": 0,
         "modules": [
           "Corpus.ZpRefs0"
@@ -1286,8 +1286,8 @@
       },
       "coverage": {
         "extracted": 689,
-        "inScope": 609,
-        "outside": 19,
+        "inScope": 610,
+        "outside": 18,
         "wholeAct": 61,
         "steps": 605,
         "failedSteps": 11,
@@ -1456,6 +1456,60 @@
       }
     },
     {
+      "slug": "zzdet",
+      "kind": "zakon",
+      "title": "Закон за закрила на детето",
+      "short": "ЗЗДет",
+      "promulgated": {
+        "year": 2000,
+        "number": 48,
+        "date": "2000-06-13",
+        "idObj": 4251
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 23,
+        "date": "2026-02-27",
+        "idObj": 12386
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 98.8,
+        "references": 216,
+        "findings": {
+          "proven": 0,
+          "probable": 6,
+          "signal": 0
+        }
+      },
+      "kernel": {
+        "asOf": "2026-12-15",
+        "checked": 385,
+        "ok": 137,
+        "inactive": 242,
+        "defect": 6,
+        "outOfScope": 142,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZzdetRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 527,
+        "inScope": 385,
+        "outside": 77,
+        "wholeAct": 65,
+        "steps": 462,
+        "failedSteps": 11,
+        "failedAnnexSteps": 0,
+        "signalRanges": 0,
+        "deliberate": 0
+      }
+    },
+    {
       "slug": "zzlpspoin",
       "kind": "zakon",
       "title": "Закон за защита на лицата, подаващи сигнали или публично оповестяващи информация за нарушения",
@@ -1511,18 +1565,18 @@
     }
   ],
   "totals": {
-    "acts": 28,
-    "references": 35215,
+    "acts": 29,
+    "references": 35444,
     "proven": 0,
-    "probable": 86,
+    "probable": 92,
     "signal": 98,
-    "extracted": 49236,
-    "inScope": 43755,
-    "checked": 43755,
-    "outside": 2793,
-    "wholeAct": 2688,
-    "steps": 15525,
-    "failedSteps": 556,
+    "extracted": 49793,
+    "inScope": 44175,
+    "checked": 44175,
+    "outside": 2837,
+    "wholeAct": 2781,
+    "steps": 15987,
+    "failedSteps": 565,
     "signalRanges": 50,
     "deliberate": 22
   }

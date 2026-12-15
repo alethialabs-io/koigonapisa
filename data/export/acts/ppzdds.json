@@ -29,9 +29,9 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 2729,
+      "checked": 2731,
       "ok": 1831,
-      "inactive": 877,
+      "inactive": 879,
       "defect": 21,
       "outOfScope": 148,
       "unchecked": 0,
@@ -43,12 +43,12 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2877,
-      "inScope": 2729,
+      "extracted": 2879,
+      "inScope": 2731,
       "outside": 59,
       "wholeAct": 89,
       "steps": 1197,
-      "failedSteps": 364,
+      "failedSteps": 363,
       "failedAnnexSteps": 338,
       "signalRanges": 1,
       "deliberate": 0
@@ -1068,7 +1068,7 @@
         "date": "2012-02-21",
         "idObj": 2947
       },
-      "change": "Изменен с ПИД на ППЗДДС: 25 приложени промени, 5 неприложени (частична консолидация)",
+      "change": "Изменен с ПИД на ППЗДДС: 26 приложени промени, 4 неприложени (частична консолидация)",
       "units": [
         "chl-9/al-2/t-4",
         "chl-40/t-2",
@@ -78216,9 +78216,9 @@
               "slug": "par-4"
             }
           },
-          "text": "В случаите на чл. 107, т.3 от закона при определяне на облагаемия оборот по ал. 1 се включва и оборотът на лицето, формиран от дейността на лицето в качеството му на едноличен търговец до заличаването му от търговския регистър.",
-          "textSha256": "47b99e6e07ef248982a9565564fb9b2e353b5b54780b859ca2bcd68213a10c95",
-          "consolidation": "partial",
+          "text": "В случаите на чл. 107, т.3 буква „а“ от закона при определяне на облагаемия оборот по ал. 1 се включва и оборотът на лицето, формиран от дейността на лицето в качеството му на едноличен търговец до заличаването му от търговския регистър.",
+          "textSha256": "133341854bf79b1fab49b11b2bb04825481e62158c24f576b64d87020d7708c4",
+          "consolidation": "derived",
           "lineage": 990
         },
         {
@@ -78249,9 +78249,9 @@
               "slug": "par-17"
             }
           },
-          "text": "В случаите на чл. 107, т.3 от закона при определяне на облагаемия оборот по ал. 1 се включва и оборотът на лицето, формиран от дейността на лицето в качеството му на едноличен търговец до заличаването му от търговския регистър и регистъра на юридическите лица с нестопанска цел.",
-          "textSha256": "a7037b7ac6441c0fafa7fa0a5bd127a8b901d2f1a4f30e152d7dceac5d75619d",
-          "consolidation": "partial",
+          "text": "В случаите на чл. 107, т.3 буква „а“ от закона при определяне на облагаемия оборот по ал. 1 се включва и оборотът на лицето, формиран от дейността на лицето в качеството му на едноличен търговец до заличаването му от търговския регистър и регистъра на юридическите лица с нестопанска цел.",
+          "textSha256": "055e6938dbd6a7a31eecdf77ea457cade271d2e8838663da10a995fcb9767028",
+          "consolidation": "derived",
           "lineage": 990
         }
       ]
@@ -209309,7 +209309,7 @@
       },
       "kernel": {
         "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
-        "index": 1,
+        "index": 2,
         "verdict": "inactive"
       }
     },
@@ -209363,7 +209363,7 @@
       },
       "kernel": {
         "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
-        "index": 2,
+        "index": 3,
         "verdict": "inactive"
       }
     },
@@ -253264,12 +253264,13 @@
       "start": 14,
       "end": 36,
       "live": {
-        "from": "2008-04-15"
+        "from": "2008-04-15",
+        "to": "2012-02-21"
       },
       "kernel": {
         "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
         "index": 0,
-        "verdict": "ok"
+        "verdict": "inactive"
       }
     },
     {
@@ -253317,12 +253318,126 @@
       "start": 73,
       "end": 81,
       "live": {
-        "from": "2008-04-15"
+        "from": "2008-04-15",
+        "to": "2012-02-21"
       },
       "intended": 435,
       "kernel": {
         "theorem": "Corpus.PpzddsRefs0.v10000037376_10_0",
         "index": 1,
+        "verdict": "inactive"
+      }
+    },
+    {
+      "id": "ppzdds-chl-73-al-4--r3",
+      "src": {
+        "act": "ppzdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73, ал. 4 от ППЗДДС",
+        "slug": "chl-73/al-4"
+      },
+      "tgt": {
+        "act": "zdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 107,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 107, т. 3, б. „а“ от ЗДДС",
+        "slug": "chl-107/t-3/b-a"
+      },
+      "kind": "explicit",
+      "quote": "чл. 107, т.3 буква „а“ от закона",
+      "start": 14,
+      "end": 46,
+      "live": {
+        "from": "2012-02-21"
+      },
+      "kernel": {
+        "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
+        "index": 1,
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "ppzdds-chl-73-al-4--r4",
+      "src": {
+        "act": "ppzdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73, ал. 4 от ППЗДДС",
+        "slug": "chl-73/al-4"
+      },
+      "tgt": {
+        "act": "ppzdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 73,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 73, ал. 1 от ППЗДДС",
+        "slug": "chl-73/al-1"
+      },
+      "kind": "explicit",
+      "quote": "по ал. 1",
+      "start": 73,
+      "end": 81,
+      "live": {
+        "from": "2012-02-21"
+      },
+      "intended": 435,
+      "kernel": {
+        "theorem": "Corpus.PpzddsRefs0.v10000037376_10_0",
+        "index": 2,
         "verdict": "ok"
       }
     },
@@ -254132,7 +254247,7 @@
       },
       "kernel": {
         "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
-        "index": 3,
+        "index": 4,
         "verdict": "inactive"
       }
     },
@@ -254239,7 +254354,7 @@
       },
       "kernel": {
         "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
-        "index": 4,
+        "index": 5,
         "verdict": "ok"
       }
     },
@@ -279772,7 +279887,7 @@
       },
       "kernel": {
         "theorem": "Corpus.PpzddsRefs1.v15000054784_10_0",
-        "index": 5,
+        "index": 6,
         "verdict": "inactive"
       }
     },
@@ -329752,7 +329867,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -329862,7 +329977,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -329972,7 +330087,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330088,7 +330203,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330204,7 +330319,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330291,7 +330406,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330402,7 +330517,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330514,7 +330629,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330624,7 +330739,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330748,7 +330863,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330872,7 +330987,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330982,7 +331097,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331086,7 +331201,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331190,7 +331305,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331300,7 +331415,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331410,7 +331525,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331520,7 +331635,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331624,7 +331739,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331728,7 +331843,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331832,7 +331947,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331919,7 +332034,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

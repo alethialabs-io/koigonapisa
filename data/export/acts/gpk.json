@@ -28,11 +28,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 1148,
-      "ok": 957,
-      "inactive": 189,
+      "checked": 1150,
+      "ok": 958,
+      "inactive": 190,
       "defect": 2,
-      "outOfScope": 248,
+      "outOfScope": 246,
       "unchecked": 0,
       "modules": [
         "Corpus.GpkRefs0",
@@ -43,8 +43,8 @@
     },
     "coverage": {
       "extracted": 1396,
-      "inScope": 1148,
-      "outside": 211,
+      "inScope": 1150,
+      "outside": 209,
       "wholeAct": 37,
       "steps": 593,
       "failedSteps": 2,
@@ -251258,7 +251258,7 @@
         "slug": "chl-528/al-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -251267,7 +251267,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 23 от Закона за закрила на детето",
+        "label": "чл. 23 от ЗЗДет",
         "slug": "chl-23"
       },
       "kind": "explicit",
@@ -251279,7 +251279,9 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.GpkRefs1.v28000011776_3_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -251352,7 +251354,7 @@
         "slug": "chl-528/al-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -251361,7 +251363,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 23 от Закона за закрила на детето",
+        "label": "чл. 23 от ЗЗДет",
         "slug": "chl-23"
       },
       "kind": "explicit",
@@ -251372,7 +251374,9 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.GpkRefs1.v28000011776_3_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -291555,7 +291559,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

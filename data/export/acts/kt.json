@@ -27,11 +27,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 794,
-      "ok": 787,
+      "checked": 799,
+      "ok": 792,
       "inactive": 0,
       "defect": 7,
-      "outOfScope": 101,
+      "outOfScope": 96,
       "unchecked": 0,
       "modules": [
         "Corpus.KtRefs0"
@@ -41,8 +41,8 @@
     },
     "coverage": {
       "extracted": 895,
-      "inScope": 794,
-      "outside": 39,
+      "inScope": 799,
+      "outside": 34,
       "wholeAct": 62,
       "steps": 0,
       "failedSteps": 0,
@@ -110493,7 +110493,7 @@
         "slug": "chl-163/al-7"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -110502,7 +110502,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
@@ -110513,7 +110513,9 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KtRefs0.v28000013312_6_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -110646,7 +110648,7 @@
         "slug": "chl-163/al-12"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -110655,18 +110657,20 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето при съпрузи",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
-      "quote": "по реда на чл. 26 от Закона за закрила на детето при съпрузи",
+      "quote": "по реда на чл. 26 от Закона за закрила на детето",
       "start": 26,
-      "end": 86,
+      "end": 74,
       "live": {
         "from": "2026-11-03"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KtRefs0.v28000013312_6_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -110799,7 +110803,7 @@
         "slug": "chl-163/al-13"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -110808,7 +110812,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
@@ -110819,7 +110823,9 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KtRefs0.v28000013312_6_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -111978,7 +111984,7 @@
         "slug": "chl-164a/al-1"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -111987,7 +111993,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
@@ -111998,7 +112004,9 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KtRefs0.v28000013312_6_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -114903,7 +114911,7 @@
         "slug": "chl-164v/al-5"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -114912,7 +114920,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
@@ -114923,7 +114931,9 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KtRefs0.v28000013312_6_0",
+        "index": 4,
+        "verdict": "ok"
       }
     },
     {
@@ -140387,7 +140397,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140477,7 +140487,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140567,7 +140577,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140657,7 +140667,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140741,7 +140751,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140837,7 +140847,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

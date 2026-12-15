@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.8,
-      "references": 932,
+      "references": 937,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 1723,
+      "checked": 1724,
       "ok": 771,
-      "inactive": 948,
+      "inactive": 949,
       "defect": 4,
-      "outOfScope": 346,
+      "outOfScope": 356,
       "unchecked": 0,
       "modules": [
         "Corpus.ZdflRefs0"
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2069,
-      "inScope": 1723,
-      "outside": 172,
-      "wholeAct": 174,
+      "extracted": 2080,
+      "inScope": 1724,
+      "outside": 171,
+      "wholeAct": 185,
       "steps": 660,
       "failedSteps": 6,
       "failedAnnexSteps": 3,
@@ -113716,6 +113716,50 @@
       }
     },
     {
+      "id": "zdfl-chl-13-al-1-t-15--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 13,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 15,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 13, ал. 1, т. 15 от ЗДДФЛ",
+        "slug": "chl-13/al-1/t-15"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 116,
+      "end": 143,
+      "live": {
+        "from": "2007-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "zdfl-chl-13-al-1-t-17--r1",
       "src": {
         "act": "zdfl",
@@ -116125,6 +116169,96 @@
       }
     },
     {
+      "id": "zdfl-chl-21-al-3-t-3--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 21, ал. 3, т. 3 от ЗДДФЛ",
+        "slug": "chl-21/al-3/t-3"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 152,
+      "end": 179,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zdfl-chl-21-al-3-t-4--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 21, ал. 3, т. 4 от ЗДДФЛ",
+        "slug": "chl-21/al-3/t-4"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 114,
+      "end": 141,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "zdfl-chl-21-al-4--r1",
       "src": {
         "act": "zdfl",
@@ -117092,6 +117226,108 @@
       },
       "kernel": {
         "scope": "outside"
+      }
+    },
+    {
+      "id": "zdfl-chl-22-al-1-t-1-b-v--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22, ал. 1, т. 1, б. „в“ от ЗДДФЛ",
+        "slug": "chl-22/al-1/t-1/b-v"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 43,
+      "end": 70,
+      "live": {
+        "from": "2007-01-01",
+        "to": "2008-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zdfl-chl-22-al-1-t-1-b-g--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22, ал. 1, т. 1, б. „г“ от ЗДДФЛ",
+        "slug": "chl-22/al-1/t-1/b-g"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 43,
+      "end": 70,
+      "live": {
+        "from": "2008-01-01",
+        "to": "2020-07-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -171266,7 +171502,7 @@
         "slug": "dr/par-1/t-22"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -171275,7 +171511,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 31 от Закона за закрила на детето",
+        "label": "чл. 31 от ЗЗДет",
         "slug": "chl-31"
       },
       "kind": "explicit",
@@ -171287,7 +171523,9 @@
         "to": "2009-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v28000015872_16_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -200100,6 +200338,94 @@
       }
     },
     {
+      "id": "zdfl-chl-22v-al-3-t-3--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22в, ал. 3, т. 3 от ЗДДФЛ",
+        "slug": "chl-22v/al-3/t-3"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 152,
+      "end": 179,
+      "live": {
+        "from": "2015-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zdfl-chl-22v-al-3-t-4--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22в, ал. 3, т. 4 от ЗДДФЛ",
+        "slug": "chl-22v/al-3/t-4"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 114,
+      "end": 141,
+      "live": {
+        "from": "2015-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "zdfl-chl-22v-al-4--r1",
       "src": {
         "act": "zdfl",
@@ -201388,6 +201714,94 @@
         "theorem": "Corpus.ZdflRefs0.v16000011296_16_0",
         "index": 2,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "zdfl-chl-22g-al-3-t-3--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 4,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22г, ал. 3, т. 3 от ЗДДФЛ",
+        "slug": "chl-22g/al-3/t-3"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 209,
+      "end": 236,
+      "live": {
+        "from": "2015-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zdfl-chl-22g-al-3-t-4--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 4,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22г, ал. 3, т. 4 от ЗДДФЛ",
+        "slug": "chl-22g/al-3/t-4"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 171,
+      "end": 198,
+      "live": {
+        "from": "2015-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -219675,6 +220089,94 @@
       }
     },
     {
+      "id": "zdfl-chl-22zh-al-3-t-3--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22ж, ал. 3, т. 3 от ЗДДФЛ",
+        "slug": "chl-22zh/al-3/t-3"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 154,
+      "end": 181,
+      "live": {
+        "from": "2027-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zdfl-chl-22zh-al-3-t-4--r1",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "art",
+            "n": 22,
+            "s": 7,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 22ж, ал. 3, т. 4 от ЗДДФЛ",
+        "slug": "chl-22zh/al-3/t-4"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 114,
+      "end": 141,
+      "live": {
+        "from": "2027-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "zdfl-chl-22zh-al-4--r1",
       "src": {
         "act": "zdfl",
@@ -223322,7 +223824,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -223427,7 +223929,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -223538,7 +224040,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -223650,7 +224152,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

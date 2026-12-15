@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 2161,
+      "references": 2162,
       "findings": {
         "proven": 0,
         "probable": 4,
@@ -32,7 +32,7 @@
       "ok": 1940,
       "inactive": 158,
       "defect": 6,
-      "outOfScope": 228,
+      "outOfScope": 229,
       "unchecked": 0,
       "modules": [
         "Corpus.DopkRefs0",
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2332,
+      "extracted": 2333,
       "inScope": 2104,
       "outside": 66,
-      "wholeAct": 162,
+      "wholeAct": 163,
       "steps": 305,
       "failedSteps": 3,
       "failedAnnexSteps": 0,
@@ -217455,6 +217455,44 @@
       }
     },
     {
+      "id": "dopk-chl-11-al-1--r1",
+      "src": {
+        "act": "dopk",
+        "path": [
+          {
+            "t": "art",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 11, ал. 1 от ДОПК",
+        "slug": "chl-11/al-1"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 457,
+      "end": 484,
+      "live": {
+        "from": "2021-05-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "dopk-chl-11-al-3--r1",
       "src": {
         "act": "dopk",
@@ -342476,7 +342514,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342586,7 +342624,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342674,7 +342712,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342761,7 +342799,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342854,7 +342892,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

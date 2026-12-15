@@ -14476,7 +14476,7 @@
       "id": "gpk/chl-229/al-1/t-1",
       "act": "gpk",
       "label": "чл. 229, ал. 1, т. 1 от ГПК",
-      "inDegree": 3
+      "inDegree": 4
     },
     {
       "id": "gpk/chl-229/al-1/t-2",
@@ -16751,6 +16751,12 @@
       "act": "gpk",
       "label": "чл. 528, ал. 4 от ГПК",
       "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-23",
+      "act": "zzdet",
+      "label": "чл. 23 от ЗЗДет",
+      "inDegree": 3
     },
     {
       "id": "zmvr/chl-65",
@@ -21949,6 +21955,12 @@
       "inDegree": 0
     },
     {
+      "id": "zzdet/chl-26",
+      "act": "zzdet",
+      "label": "чл. 26 от ЗЗДет",
+      "inDegree": 11
+    },
+    {
       "id": "kso/chl-46/al-2",
       "act": "kso",
       "label": "чл. 46, ал. 2 от КСО",
@@ -22043,6 +22055,12 @@
       "act": "kso",
       "label": "чл. 50, ал. 3 от КСО",
       "inDegree": 3
+    },
+    {
+      "id": "zzdet/chl-26/al-1",
+      "act": "zzdet",
+      "label": "чл. 26, ал. 1 от ЗЗДет",
+      "inDegree": 12
     },
     {
       "id": "kso/chl-50/al-1",
@@ -36313,16 +36331,16 @@
       "inDegree": 0
     },
     {
-      "id": "kt/chl-164a/al-3",
-      "act": "kt",
-      "label": "чл. 164а, ал. 3 от КТ",
-      "inDegree": 0
-    },
-    {
       "id": "kt/chl-164a/al-1",
       "act": "kt",
       "label": "чл. 164а, ал. 1 от КТ",
       "inDegree": 2
+    },
+    {
+      "id": "kt/chl-164a/al-3",
+      "act": "kt",
+      "label": "чл. 164а, ал. 3 от КТ",
+      "inDegree": 0
     },
     {
       "id": "kt/chl-164a/al-2",
@@ -36436,6 +36454,12 @@
       "id": "kt/chl-164v/al-4",
       "act": "kt",
       "label": "чл. 164в, ал. 4 от КТ",
+      "inDegree": 0
+    },
+    {
+      "id": "kt/chl-164v/al-5",
+      "act": "kt",
+      "label": "чл. 164в, ал. 5 от КТ",
       "inDegree": 0
     },
     {
@@ -74161,9 +74185,9 @@
       "inDegree": 0
     },
     {
-      "id": "zdds/chl-107/t-3",
+      "id": "zdds/chl-107/t-3/b-a",
       "act": "zdds",
-      "label": "чл. 107, т. 3 от ЗДДС",
+      "label": "чл. 107, т. 3, б. „а“ от ЗДДС",
       "inDegree": 2
     },
     {
@@ -83125,6 +83149,18 @@
       "inDegree": 1
     },
     {
+      "id": "sk/chl-59/al-8",
+      "act": "sk",
+      "label": "чл. 59, ал. 8 от СК",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-15",
+      "act": "zzdet",
+      "label": "чл. 15 от ЗЗДет",
+      "inDegree": 5
+    },
+    {
       "id": "sk/chl-59/al-10",
       "act": "sk",
       "label": "чл. 59, ал. 10 от СК",
@@ -83218,7 +83254,7 @@
       "id": "sk/chl-83/al-1",
       "act": "sk",
       "label": "чл. 83, ал. 1 от СК",
-      "inDegree": 26
+      "inDegree": 27
     },
     {
       "id": "sk/chl-81/al-3",
@@ -83297,6 +83333,12 @@
       "act": "sk",
       "label": "чл. 93, ал. 2 от СК",
       "inDegree": 3
+    },
+    {
+      "id": "zzdet/chl-27/al-2",
+      "act": "zzdet",
+      "label": "чл. 27, ал. 2 от ЗЗДет",
+      "inDegree": 2
     },
     {
       "id": "sk/chl-84/al-4",
@@ -83453,6 +83495,30 @@
       "act": "sk",
       "label": "чл. 93, ал. 3 от СК",
       "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-25/al-1/t-2",
+      "act": "zzdet",
+      "label": "чл. 25, ал. 1, т. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-25/al-1/t-3",
+      "act": "zzdet",
+      "label": "чл. 25, ал. 1, т. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-25/al-1/t-4",
+      "act": "zzdet",
+      "label": "чл. 25, ал. 1, т. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-27/al-3",
+      "act": "zzdet",
+      "label": "чл. 27, ал. 3 от ЗЗДет",
+      "inDegree": 2
     },
     {
       "id": "sk/chl-94/al-3",
@@ -84091,6 +84157,18 @@
       "inDegree": 0
     },
     {
+      "id": "zzdet/chl-27",
+      "act": "zzdet",
+      "label": "чл. 27 от ЗЗДет",
+      "inDegree": 3
+    },
+    {
+      "id": "sk/chl-138",
+      "act": "sk",
+      "label": "чл. 138 от СК",
+      "inDegree": 0
+    },
+    {
       "id": "sk/chl-143/al-4",
       "act": "sk",
       "label": "чл. 143, ал. 4 от СК",
@@ -84163,6 +84241,12 @@
       "inDegree": 1
     },
     {
+      "id": "sk/chl-155/al-3",
+      "act": "sk",
+      "label": "чл. 155, ал. 3 от СК",
+      "inDegree": 1
+    },
+    {
       "id": "sk/chl-157",
       "act": "sk",
       "label": "чл. 157 от СК",
@@ -84191,12 +84275,6 @@
       "act": "sk",
       "label": "чл. 160, ал. 3 от СК",
       "inDegree": 0
-    },
-    {
-      "id": "sk/chl-155/al-3",
-      "act": "sk",
-      "label": "чл. 155, ал. 3 от СК",
-      "inDegree": 1
     },
     {
       "id": "sk/chl-161",
@@ -84307,6 +84385,12 @@
       "inDegree": 1
     },
     {
+      "id": "sk/chl-173/al-2",
+      "act": "sk",
+      "label": "чл. 173, ал. 2 от СК",
+      "inDegree": 3
+    },
+    {
       "id": "sk/chl-173/al-4",
       "act": "sk",
       "label": "чл. 173, ал. 4 от СК",
@@ -84317,12 +84401,6 @@
       "act": "sk",
       "label": "чл. 173, ал. 1 от СК",
       "inDegree": 1
-    },
-    {
-      "id": "sk/chl-173/al-2",
-      "act": "sk",
-      "label": "чл. 173, ал. 2 от СК",
-      "inDegree": 3
     },
     {
       "id": "sk/chl-173/al-3",
@@ -95923,6 +96001,12 @@
       "inDegree": 3
     },
     {
+      "id": "zdds/chl-107/t-3",
+      "act": "zdds",
+      "label": "чл. 107, т. 3 от ЗДДС",
+      "inDegree": 1
+    },
+    {
       "id": "zdds/chl-107/t-9",
       "act": "zdds",
       "label": "чл. 107, т. 9 от ЗДДС",
@@ -98267,12 +98351,6 @@
       "act": "zdds",
       "label": "чл. 27, ал. 3, т. 1, б. „в“ от ЗДДС",
       "inDegree": 0
-    },
-    {
-      "id": "zdds/chl-107/t-3/b-a",
-      "act": "zdds",
-      "label": "чл. 107, т. 3, б. „а“ от ЗДДС",
-      "inDegree": 1
     },
     {
       "id": "zdds/chl-107/t-3/b-b",
@@ -138025,6 +138103,12 @@
       "inDegree": 0
     },
     {
+      "id": "zp/dr/par-1/t-30/b-b",
+      "act": "zp",
+      "label": "§ 1, т. 30, б. „б“ от ДР на ЗП",
+      "inDegree": 0
+    },
+    {
       "id": "zp/chl-25/al-5",
       "act": "zp",
       "label": "чл. 25, ал. 5 от ЗП",
@@ -151828,6 +151912,1026 @@
       "id": "zzd/pr/par-4",
       "act": "zzd",
       "label": "§ 4 от ПР на ЗЗД",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-8/al-2",
+      "act": "zzdet",
+      "label": "чл. 8, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-13",
+      "act": "zzdet",
+      "label": "чл. 13 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-9/al-2",
+      "act": "zzdet",
+      "label": "чл. 9, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-9/al-1",
+      "act": "zzdet",
+      "label": "чл. 9, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-16/al-2",
+      "act": "zzdet",
+      "label": "чл. 16, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-16/al-1",
+      "act": "zzdet",
+      "label": "чл. 16, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-24/al-1",
+      "act": "zzdet",
+      "label": "чл. 24, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-24/al-2",
+      "act": "zzdet",
+      "label": "чл. 24, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-26/al-2",
+      "act": "zzdet",
+      "label": "чл. 26, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-27/al-1",
+      "act": "zzdet",
+      "label": "чл. 27, ал. 1 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-28/al-2",
+      "act": "zzdet",
+      "label": "чл. 28, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-28/al-1",
+      "act": "zzdet",
+      "label": "чл. 28, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-28/al-4",
+      "act": "zzdet",
+      "label": "чл. 28, ал. 4 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-28/al-5",
+      "act": "zzdet",
+      "label": "чл. 28, ал. 5 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-29/t-6",
+      "act": "zzdet",
+      "label": "чл. 29, т. 6 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-25/al-1",
+      "act": "zzdet",
+      "label": "чл. 25, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-30/al-1",
+      "act": "zzdet",
+      "label": "чл. 30, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-29/t-4",
+      "act": "zzdet",
+      "label": "чл. 29, т. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-29/t-5",
+      "act": "zzdet",
+      "label": "чл. 29, т. 5 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-29/t-7",
+      "act": "zzdet",
+      "label": "чл. 29, т. 7 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-29/t-10",
+      "act": "zzdet",
+      "label": "чл. 29, т. 10 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-29/t-11",
+      "act": "zzdet",
+      "label": "чл. 29, т. 11 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-31/al-1",
+      "act": "zzdet",
+      "label": "чл. 31, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-33/al-2",
+      "act": "zzdet",
+      "label": "чл. 33, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-33/al-1",
+      "act": "zzdet",
+      "label": "чл. 33, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-39/al-2",
+      "act": "zzdet",
+      "label": "чл. 39, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-39/al-1",
+      "act": "zzdet",
+      "label": "чл. 39, ал. 1 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-45/al-1",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 1 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-5b/al-3",
+      "act": "zzdet",
+      "label": "чл. 5б, ал. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-2",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 2 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-8/al-3",
+      "act": "zzdet",
+      "label": "чл. 8, ал. 3 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-8/al-4",
+      "act": "zzdet",
+      "label": "чл. 8, ал. 4 от ЗЗДет",
+      "inDegree": 3
+    },
+    {
+      "id": "zzdet/chl-46/al-1",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-45/al-3",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 3 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-45/al-4",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 4 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-45/al-16",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 16 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-46/al-2",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-6",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 6 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-11",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 11 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-12",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 12 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-14",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 14 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-15",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 15 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/dr/par-1/t-3",
+      "act": "zzdet",
+      "label": "§ 1, т. 3 от ДР на ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/pzr/par-2",
+      "act": "zzdet",
+      "label": "§ 2 от ПЗР на ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-44/t-1",
+      "act": "zzdet",
+      "label": "чл. 44, т. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-44/t-2",
+      "act": "zzdet",
+      "label": "чл. 44, т. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-20a/al-2",
+      "act": "zzdet",
+      "label": "чл. 20а, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-20a/al-1",
+      "act": "zzdet",
+      "label": "чл. 20а, ал. 1 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-21/al-1/t-11",
+      "act": "zzdet",
+      "label": "чл. 21, ал. 1, т. 11 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-41",
+      "act": "zzdet",
+      "label": "чл. 41 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-21/al-1/t-15",
+      "act": "zzdet",
+      "label": "чл. 21, ал. 1, т. 15 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-15/al-6",
+      "act": "zzdet",
+      "label": "чл. 15, ал. 6 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-21/al-2",
+      "act": "zzdet",
+      "label": "чл. 21, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-30a",
+      "act": "zzdet",
+      "label": "чл. 30а от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-4/al-1/t-2",
+      "act": "zzdet",
+      "label": "чл. 4, ал. 1, т. 2 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-4/al-1/t-4",
+      "act": "zzdet",
+      "label": "чл. 4, ал. 1, т. 4 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-4/al-1/t-5",
+      "act": "zzdet",
+      "label": "чл. 4, ал. 1, т. 5 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-28",
+      "act": "zzdet",
+      "label": "чл. 28 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-2",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-1",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 1 от ЗЗДет",
+      "inDegree": 4
+    },
+    {
+      "id": "zzdet/chl-46/al-3",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-7",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 7 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-13",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 13 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/dr/par-1/t-7",
+      "act": "zzdet",
+      "label": "§ 1, т. 7 от ДР на ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/dr/par-1/t-8",
+      "act": "zzdet",
+      "label": "§ 1, т. 8 от ДР на ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-7/al-4",
+      "act": "zzdet",
+      "label": "чл. 7, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-7/al-1",
+      "act": "zzdet",
+      "label": "чл. 7, ал. 1 от ЗЗДет",
+      "inDegree": 3
+    },
+    {
+      "id": "zzdet/chl-27/al-5",
+      "act": "zzdet",
+      "label": "чл. 27, ал. 5 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-34a",
+      "act": "zzdet",
+      "label": "чл. 34а от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-39/al-3",
+      "act": "zzdet",
+      "label": "чл. 39, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-38",
+      "act": "zzdet",
+      "label": "чл. 38 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-3",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-8/al-7",
+      "act": "zzdet",
+      "label": "чл. 8, ал. 7 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-46/al-4",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-45/al-9",
+      "act": "zzdet",
+      "label": "чл. 45, ал. 9 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-46/al-5",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 5 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-31/al-4",
+      "act": "zzdet",
+      "label": "чл. 31, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-31/al-6",
+      "act": "zzdet",
+      "label": "чл. 31, ал. 6 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22a/al-2",
+      "act": "zzdet",
+      "label": "чл. 22а, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22a/al-1",
+      "act": "zzdet",
+      "label": "чл. 22а, ал. 1 от ЗЗДет",
+      "inDegree": 5
+    },
+    {
+      "id": "zzdet/chl-22a/al-3",
+      "act": "zzdet",
+      "label": "чл. 22а, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22v/al-1",
+      "act": "zzdet",
+      "label": "чл. 22в, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22z/al-2",
+      "act": "zzdet",
+      "label": "чл. 22з, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22z/al-1/t-1",
+      "act": "zzdet",
+      "label": "чл. 22з, ал. 1, т. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22z/al-3",
+      "act": "zzdet",
+      "label": "чл. 22з, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22z/al-1",
+      "act": "zzdet",
+      "label": "чл. 22з, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22i/al-1",
+      "act": "zzdet",
+      "label": "чл. 22и, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22zh/al-1",
+      "act": "zzdet",
+      "label": "чл. 22ж, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22i/al-2",
+      "act": "zzdet",
+      "label": "чл. 22и, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22i/al-1/t-2",
+      "act": "zzdet",
+      "label": "чл. 22и, ал. 1, т. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22k/al-3",
+      "act": "zzdet",
+      "label": "чл. 22к, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22k/al-1",
+      "act": "zzdet",
+      "label": "чл. 22к, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22l/al-2",
+      "act": "zzdet",
+      "label": "чл. 22л, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-8",
+      "act": "zzdet",
+      "label": "чл. 8 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-9",
+      "act": "zzdet",
+      "label": "чл. 9 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-6a/al-1",
+      "act": "zzdet",
+      "label": "чл. 6а, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-6/t-3",
+      "act": "zzdet",
+      "label": "чл. 6, т. 3 от ЗЗДет",
+      "inDegree": 3
+    },
+    {
+      "id": "zzdet/chl-6a/al-2",
+      "act": "zzdet",
+      "label": "чл. 6а, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-6a/al-3",
+      "act": "zzdet",
+      "label": "чл. 6а, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-5b/al-2",
+      "act": "zzdet",
+      "label": "чл. 5б, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-11a/al-1",
+      "act": "zzdet",
+      "label": "чл. 11а, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-17a/al-1/t-9/b-v",
+      "act": "zzdet",
+      "label": "чл. 17а, ал. 1, т. 9, б. „в“ от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-17a/al-2",
+      "act": "zzdet",
+      "label": "чл. 17а, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-17a/al-1/t-14",
+      "act": "zzdet",
+      "label": "чл. 17а, ал. 1, т. 14 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-17a/al-3",
+      "act": "zzdet",
+      "label": "чл. 17а, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-20a/al-3",
+      "act": "zzdet",
+      "label": "чл. 20а, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-26/al-3/t-2",
+      "act": "zzdet",
+      "label": "чл. 26, ал. 3, т. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-27/al-4",
+      "act": "zzdet",
+      "label": "чл. 27, ал. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-26/al-4",
+      "act": "zzdet",
+      "label": "чл. 26, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-26/al-3",
+      "act": "zzdet",
+      "label": "чл. 26, ал. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-28/al-7",
+      "act": "zzdet",
+      "label": "чл. 28, ал. 7 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-34a/al-1",
+      "act": "zzdet",
+      "label": "чл. 34а, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-4/al-1",
+      "act": "zzdet",
+      "label": "чл. 4, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-7/al-2",
+      "act": "zzdet",
+      "label": "чл. 7, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-11a",
+      "act": "zzdet",
+      "label": "чл. 11а от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-46/al-4/t-1",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 4, т. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-21/al-1/t-3",
+      "act": "zzdet",
+      "label": "чл. 21, ал. 1, т. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-46/al-4/t-2",
+      "act": "zzdet",
+      "label": "чл. 46, ал. 4, т. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/dr/par-1/t-14",
+      "act": "zzdet",
+      "label": "§ 1, т. 14 от ДР на ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-8/al-9",
+      "act": "zzdet",
+      "label": "чл. 8, ал. 9 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-8/al-10",
+      "act": "zzdet",
+      "label": "чл. 8, ал. 10 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-34a/al-3",
+      "act": "zzdet",
+      "label": "чл. 34а, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-34a/al-2",
+      "act": "zzdet",
+      "label": "чл. 34а, ал. 2 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-34a/al-4",
+      "act": "zzdet",
+      "label": "чл. 34а, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36a/al-2",
+      "act": "zzdet",
+      "label": "чл. 36а, ал. 2 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-36a/al-1",
+      "act": "zzdet",
+      "label": "чл. 36а, ал. 1 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-5/al-2",
+      "act": "zzdet",
+      "label": "чл. 5, ал. 2 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-36b/al-2",
+      "act": "zzdet",
+      "label": "чл. 36б, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36b/al-1",
+      "act": "zzdet",
+      "label": "чл. 36б, ал. 1 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-36b/al-3",
+      "act": "zzdet",
+      "label": "чл. 36б, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36b/al-4",
+      "act": "zzdet",
+      "label": "чл. 36б, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36b/al-5",
+      "act": "zzdet",
+      "label": "чл. 36б, ал. 5 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36g/al-2",
+      "act": "zzdet",
+      "label": "чл. 36г, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36g/al-1",
+      "act": "zzdet",
+      "label": "чл. 36г, ал. 1 от ЗЗДет",
+      "inDegree": 3
+    },
+    {
+      "id": "zzdet/chl-36g/al-3",
+      "act": "zzdet",
+      "label": "чл. 36г, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-36d/al-1",
+      "act": "zzdet",
+      "label": "чл. 36д, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-27a/al-1",
+      "act": "zzdet",
+      "label": "чл. 27а, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-27a/al-6",
+      "act": "zzdet",
+      "label": "чл. 27а, ал. 6 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-27a/al-5",
+      "act": "zzdet",
+      "label": "чл. 27а, ал. 5 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-27a/al-7",
+      "act": "zzdet",
+      "label": "чл. 27а, ал. 7 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-28/al-3/t-2",
+      "act": "zzdet",
+      "label": "чл. 28, ал. 3, т. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-5b/al-4",
+      "act": "zzdet",
+      "label": "чл. 5б, ал. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-5",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 5 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-43a/al-4",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-6",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 6 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-43a/al-2/t-7",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 2, т. 7 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-8",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 8 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-43a/al-9",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 9 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-43a/al-7",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 7 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-43a/al-10",
+      "act": "zzdet",
+      "label": "чл. 43а, ал. 10 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-16",
+      "act": "zzdet",
+      "label": "чл. 16 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22a/al-4",
+      "act": "zzdet",
+      "label": "чл. 22а, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22a/al-5",
+      "act": "zzdet",
+      "label": "чл. 22а, ал. 5 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-15/al-3",
+      "act": "zzdet",
+      "label": "чл. 15, ал. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-15/al-4",
+      "act": "zzdet",
+      "label": "чл. 15, ал. 4 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-15/al-5",
+      "act": "zzdet",
+      "label": "чл. 15, ал. 5 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22b/al-1",
+      "act": "zzdet",
+      "label": "чл. 22б, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "sk/chl-59/al-8/t-1",
+      "act": "sk",
+      "label": "чл. 59, ал. 8, т. 1 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "sk/chl-59/al-8/t-2",
+      "act": "sk",
+      "label": "чл. 59, ал. 8, т. 2 от СК",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22g/al-3",
+      "act": "zzdet",
+      "label": "чл. 22г, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22b/al-3",
+      "act": "zzdet",
+      "label": "чл. 22б, ал. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-22d/al-1",
+      "act": "zzdet",
+      "label": "чл. 22д, ал. 1 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-22d/al-3",
+      "act": "zzdet",
+      "label": "чл. 22д, ал. 3 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "gpk/chl-528",
+      "act": "gpk",
+      "label": "чл. 528 от ГПК",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-28a/al-2",
+      "act": "zzdet",
+      "label": "чл. 28а, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-28a/al-1",
+      "act": "zzdet",
+      "label": "чл. 28а, ал. 1 от ЗЗДет",
+      "inDegree": 2
+    },
+    {
+      "id": "zzdet/chl-28a/al-3",
+      "act": "zzdet",
+      "label": "чл. 28а, ал. 3 от ЗЗДет",
+      "inDegree": 1
+    },
+    {
+      "id": "zzdet/chl-28a/al-4",
+      "act": "zzdet",
+      "label": "чл. 28а, ал. 4 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-28b/al-2",
+      "act": "zzdet",
+      "label": "чл. 28б, ал. 2 от ЗЗДет",
+      "inDegree": 0
+    },
+    {
+      "id": "zzdet/chl-28b/al-1",
+      "act": "zzdet",
+      "label": "чл. 28б, ал. 1 от ЗЗДет",
       "inDegree": 1
     },
     {
@@ -174998,6 +176102,14 @@
     },
     {
       "source": "gpk/chl-528/al-4",
+      "target": "zzdet/chl-23",
+      "status": "ok",
+      "live": {
+        "from": "2014-07-01"
+      }
+    },
+    {
+      "source": "gpk/chl-528/al-4",
       "target": "zmvr/chl-65",
       "status": "ok",
       "live": {
@@ -182253,6 +183365,14 @@
       }
     },
     {
+      "source": "kso/chl-45/al-5",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
       "source": "kso/chl-46/al-2",
       "target": "kso/chl-46/al-1/t-3",
       "status": "ok",
@@ -182366,7 +183486,23 @@
     },
     {
       "source": "kso/chl-50/al-3",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
+      "source": "kso/chl-50/al-3",
       "target": "kso/chl-50/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
+      "source": "kso/chl-50/al-4",
+      "target": "zzdet/chl-26/al-1",
       "status": "ok",
       "live": {
         "from": "2025-07-08"
@@ -182383,6 +183519,14 @@
     {
       "source": "kso/chl-50/al-4",
       "target": "kso/chl-50/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
+      "source": "kso/chl-50/al-5",
+      "target": "zzdet/chl-26/al-1",
       "status": "ok",
       "live": {
         "from": "2025-07-08"
@@ -182621,6 +183765,14 @@
       }
     },
     {
+      "source": "kso/chl-50a/al-3",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
       "source": "kso/chl-51",
       "target": "kt/chl-167",
       "status": "ok",
@@ -182717,6 +183869,14 @@
       }
     },
     {
+      "source": "kso/chl-53/al-3",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
       "source": "kso/chl-53/al-4",
       "target": "kso/chl-53/al-1",
       "status": "ok",
@@ -182735,6 +183895,14 @@
     {
       "source": "kso/chl-53/al-4",
       "target": "kso/chl-53/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
+      "source": "kso/chl-53/al-4",
+      "target": "zzdet/chl-26/al-1",
       "status": "ok",
       "live": {
         "from": "2025-07-08"
@@ -182863,6 +184031,14 @@
     {
       "source": "kso/chl-53v/al-4",
       "target": "kso/chl-53v/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
+      "source": "kso/chl-53v/al-4",
+      "target": "zzdet/chl-26/al-1",
       "status": "ok",
       "live": {
         "from": "2025-07-08"
@@ -183005,6 +184181,14 @@
       }
     },
     {
+      "source": "kso/chl-53g/al-3",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
       "source": "kso/chl-53d/al-1",
       "target": "kso/chl-50/al-7",
       "status": "ok",
@@ -183093,6 +184277,14 @@
       }
     },
     {
+      "source": "kso/chl-53zh/al-2",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
       "source": "kso/chl-53zh/al-3",
       "target": "kso/chl-53zh/al-1",
       "status": "ok",
@@ -183151,6 +184343,14 @@
     {
       "source": "kso/chl-54/al-3",
       "target": "kso/chl-54/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2025-07-08"
+      }
+    },
+    {
+      "source": "kso/chl-54/al-3",
+      "target": "zzdet/chl-26/al-1",
       "status": "ok",
       "live": {
         "from": "2025-07-08"
@@ -208862,6 +210062,14 @@
     },
     {
       "source": "kt/chl-163/al-7",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "source": "kt/chl-163/al-7",
       "target": "kt/chl-163/al-1",
       "status": "ok",
       "live": {
@@ -208871,6 +210079,14 @@
     {
       "source": "kt/chl-163/al-10",
       "target": "kt/chl-163/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "source": "kt/chl-163/al-12",
+      "target": "zzdet/chl-26",
       "status": "ok",
       "live": {
         "from": "2026-11-03"
@@ -208887,6 +210103,14 @@
     {
       "source": "kt/chl-163/al-13",
       "target": "kt/chl-163/al-12",
+      "status": "ok",
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "source": "kt/chl-163/al-13",
+      "target": "zzdet/chl-26",
       "status": "ok",
       "live": {
         "from": "2026-11-03"
@@ -209059,6 +210283,14 @@
     {
       "source": "kt/chl-164/al-5",
       "target": "kt/chl-164/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "source": "kt/chl-164a/al-1",
+      "target": "zzdet/chl-26",
       "status": "ok",
       "live": {
         "from": "2026-11-03"
@@ -209491,6 +210723,14 @@
     {
       "source": "kt/chl-164v/al-4",
       "target": "kt/chl-164v/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2026-11-03"
+      }
+    },
+    {
+      "source": "kt/chl-164v/al-5",
+      "target": "zzdet/chl-26",
       "status": "ok",
       "live": {
         "from": "2026-11-03"
@@ -270264,10 +271504,10 @@
     },
     {
       "source": "ppzdds/chl-73/al-4",
-      "target": "zdds/chl-107/t-3",
+      "target": "zdds/chl-107/t-3/b-a",
       "status": "ok",
       "live": {
-        "from": "2008-04-15"
+        "from": "2012-02-21"
       }
     },
     {
@@ -270275,7 +271515,7 @@
       "target": "ppzdds/chl-73/al-1",
       "status": "ok",
       "live": {
-        "from": "2008-04-15"
+        "from": "2012-02-21"
       }
     },
     {
@@ -284401,6 +285641,14 @@
       }
     },
     {
+      "source": "sk/chl-59/al-8",
+      "target": "zzdet/chl-15",
+      "status": "ok",
+      "live": {
+        "from": "2025-12-30"
+      }
+    },
+    {
       "source": "sk/chl-59/al-10",
       "target": "sk/chl-59/al-2",
       "status": "ok",
@@ -284618,6 +285866,14 @@
     },
     {
       "source": "sk/chl-84/al-2",
+      "target": "zzdet/chl-27/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-84/al-2",
       "target": "sk/chl-83/al-1",
       "status": "ok",
       "live": {
@@ -284795,6 +286051,38 @@
     {
       "source": "sk/chl-93/al-3",
       "target": "sk/chl-93/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-93/al-3",
+      "target": "zzdet/chl-25/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-93/al-3",
+      "target": "zzdet/chl-25/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-93/al-3",
+      "target": "zzdet/chl-25/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
+      }
+    },
+    {
+      "source": "sk/chl-93/al-3",
+      "target": "zzdet/chl-27/al-3",
       "status": "ok",
       "live": {
         "from": "2023-12-22"
@@ -285781,7 +287069,23 @@
     },
     {
       "source": "sk/chl-137/al-5",
+      "target": "zzdet/chl-27",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-137/al-5",
       "target": "sk/chl-137/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-138",
+      "target": "zzdet/chl-15",
       "status": "ok",
       "live": {
         "from": "2009-10-01"
@@ -285838,6 +287142,14 @@
     {
       "source": "sk/chl-155/al-2",
       "target": "sk/chl-155/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-155/al-3",
+      "target": "zzdet/chl-15",
       "status": "ok",
       "live": {
         "from": "2009-10-01"
@@ -286025,6 +287337,14 @@
       "status": "ok",
       "live": {
         "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "sk/chl-173/al-2",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2023-12-22"
       }
     },
     {
@@ -379088,6 +380408,14 @@
       }
     },
     {
+      "source": "zp/dr/par-1/t-30/b-b",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2011-05-24"
+      }
+    },
+    {
       "source": "zp/chl-25/al-5",
       "target": "zp/chl-18/al-5",
       "status": "ok",
@@ -400520,6 +401848,1156 @@
       "status": "ok",
       "live": {
         "from": "2021-06-02"
+      }
+    },
+    {
+      "source": "zzdet/chl-8/al-2",
+      "target": "zzdet/chl-13",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-9/al-2",
+      "target": "zzdet/chl-9/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-16/al-2",
+      "target": "zzdet/chl-16/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-24/al-1",
+      "target": "zzdet/chl-23",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-24/al-2",
+      "target": "zzdet/chl-24/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-26/al-2",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-27/al-2",
+      "target": "zzdet/chl-27/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-28/al-2",
+      "target": "zzdet/chl-28/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-28/al-4",
+      "target": "zzdet/chl-26/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-28/al-5",
+      "target": "zzdet/chl-28/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-29/t-6",
+      "target": "zzdet/chl-25/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-30/al-1",
+      "target": "zzdet/chl-29/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-30/al-1",
+      "target": "zzdet/chl-29/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-30/al-1",
+      "target": "zzdet/chl-29/t-7",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-30/al-1",
+      "target": "zzdet/chl-29/t-10",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-30/al-1",
+      "target": "zzdet/chl-29/t-11",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-31/al-1",
+      "target": "zzdet/chl-27",
+      "status": "ok",
+      "live": {
+        "from": "2012-04-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-33/al-2",
+      "target": "zzdet/chl-33/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-39/al-2",
+      "target": "zzdet/chl-39/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-1",
+      "target": "zzdet/chl-5b/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-2",
+      "target": "zzdet/chl-8/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2012-06-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-2",
+      "target": "zzdet/chl-8/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2012-06-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-1",
+      "target": "zzdet/chl-45/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-1",
+      "target": "zzdet/chl-45/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-1",
+      "target": "zzdet/chl-45/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-1",
+      "target": "zzdet/chl-45/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-1",
+      "target": "zzdet/chl-45/al-16",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-2",
+      "target": "zzdet/chl-45/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-2",
+      "target": "zzdet/chl-45/al-11",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-2",
+      "target": "zzdet/chl-45/al-12",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-2",
+      "target": "zzdet/chl-45/al-14",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-2",
+      "target": "zzdet/chl-45/al-15",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/dr/par-1/t-3",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/pzr/par-2",
+      "target": "zzdet/chl-44/t-1",
+      "status": "defect",
+      "finding": "zzdet-pzr-par-2--r1",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/pzr/par-2",
+      "target": "zzdet/chl-44/t-2",
+      "status": "defect",
+      "finding": "zzdet-pzr-par-2--r2",
+      "live": {
+        "from": "2000-06-17"
+      }
+    },
+    {
+      "source": "zzdet/chl-20a/al-2",
+      "target": "zzdet/chl-20a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-21/al-1/t-11",
+      "target": "zzdet/chl-41",
+      "status": "ok",
+      "live": {
+        "from": "2003-04-18"
+      }
+    },
+    {
+      "source": "zzdet/chl-21/al-1/t-15",
+      "target": "zzdet/chl-15/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2006-05-13"
+      }
+    },
+    {
+      "source": "zzdet/chl-21/al-2",
+      "target": "zzdet/chl-15/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2003-04-18"
+      }
+    },
+    {
+      "source": "zzdet/chl-30a",
+      "target": "zzdet/chl-4/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-30a",
+      "target": "zzdet/chl-4/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-30a",
+      "target": "zzdet/chl-4/al-1/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-30a",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-30a",
+      "target": "zzdet/chl-27",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-30a",
+      "target": "zzdet/chl-28",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-2",
+      "target": "zzdet/chl-43a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-01-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-3",
+      "target": "zzdet/chl-45/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-3",
+      "target": "zzdet/chl-45/al-13",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "zzdet/dr/par-1/t-7",
+      "target": "zzdet/chl-26",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/dr/par-1/t-8",
+      "target": "zzdet/chl-23",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-7/al-4",
+      "target": "zzdet/chl-7/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2006-05-13"
+      }
+    },
+    {
+      "source": "zzdet/chl-27/al-5",
+      "target": "zzdet/chl-34a",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-39/al-3",
+      "target": "zzdet/chl-39/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2006-05-13"
+      }
+    },
+    {
+      "source": "zzdet/chl-39/al-3",
+      "target": "zzdet/chl-38",
+      "status": "ok",
+      "live": {
+        "from": "2006-05-13"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-3",
+      "target": "zzdet/chl-43a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-01-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-6",
+      "target": "zzdet/chl-45/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-6",
+      "target": "zzdet/chl-45/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-6",
+      "target": "zzdet/chl-45/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-6",
+      "target": "zzdet/chl-45/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-3",
+      "target": "zzdet/chl-8/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2010-06-02"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-3",
+      "target": "zzdet/chl-8/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2012-06-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-4",
+      "target": "zzdet/chl-8/al-7",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-4",
+      "target": "zzdet/chl-45/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-5",
+      "target": "zzdet/chl-46/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-5",
+      "target": "zzdet/chl-46/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-5",
+      "target": "zzdet/chl-46/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-31/al-4",
+      "target": "zzdet/chl-31/al-6",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-31/al-4",
+      "target": "zzdet/chl-34a",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22a/al-2",
+      "target": "zzdet/chl-22a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22a/al-3",
+      "target": "zzdet/chl-22a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22v/al-1",
+      "target": "zzdet/chl-22a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22v/al-1",
+      "target": "gpk/chl-229/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22z/al-2",
+      "target": "zzdet/chl-22z/al-1/t-1",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22z/al-3",
+      "target": "zzdet/chl-22z/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22z/al-3",
+      "target": "zzdet/chl-15",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22i/al-1",
+      "target": "zzdet/chl-22zh/al-1",
+      "status": "defect",
+      "finding": "zzdet-chl-22i-al-1--r1",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22i/al-2",
+      "target": "zzdet/chl-22i/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22k/al-3",
+      "target": "zzdet/chl-22k/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22l/al-2",
+      "target": "zzdet/chl-8",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-22l/al-2",
+      "target": "zzdet/chl-9",
+      "status": "ok",
+      "live": {
+        "from": "2008-03-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-6a/al-1",
+      "target": "zzdet/chl-6/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-6a/al-2",
+      "target": "zzdet/chl-6/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-6a/al-3",
+      "target": "zzdet/chl-6/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-8/al-7",
+      "target": "zzdet/chl-8/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-8/al-7",
+      "target": "zzdet/chl-5b/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-11a/al-1",
+      "target": "zzdet/chl-7/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-17a/al-1/t-9/b-v",
+      "target": "sk/chl-83/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2025-01-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-17a/al-2",
+      "target": "zzdet/chl-17a/al-1/t-14",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-17a/al-3",
+      "target": "zzdet/chl-17a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-20a/al-3",
+      "target": "zzdet/chl-20a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-26/al-3/t-2",
+      "target": "zzdet/chl-27/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-26/al-3/t-2",
+      "target": "zzdet/chl-27/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-26/al-4",
+      "target": "zzdet/chl-26/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-28/al-7",
+      "target": "zzdet/chl-26/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-34a/al-1",
+      "target": "zzdet/chl-4/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-11",
+      "target": "zzdet/chl-7/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-11",
+      "target": "zzdet/chl-7/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-12",
+      "target": "zzdet/chl-11a",
+      "status": "ok",
+      "live": {
+        "from": "2011-04-09"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-4/t-1",
+      "target": "zzdet/chl-21/al-1/t-3",
+      "status": "ok",
+      "live": {
+        "from": "2009-02-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-46/al-4/t-2",
+      "target": "zzdet/chl-17a/al-1/t-14",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/dr/par-1/t-14",
+      "target": "zzdet/chl-4/al-1/t-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/dr/par-1/t-14",
+      "target": "zzdet/chl-4/al-1/t-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/dr/par-1/t-14",
+      "target": "zzdet/chl-4/al-1/t-5",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-13",
+      "target": "zzdet/chl-27/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2009-10-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-14",
+      "target": "zzdet/chl-8/al-9",
+      "status": "ok",
+      "live": {
+        "from": "2010-08-04"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-15",
+      "target": "zzdet/chl-8/al-10",
+      "status": "ok",
+      "live": {
+        "from": "2011-04-09"
+      }
+    },
+    {
+      "source": "zzdet/chl-34a/al-3",
+      "target": "zzdet/chl-34a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-34a/al-4",
+      "target": "zzdet/chl-34a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36a/al-2",
+      "target": "zzdet/chl-36a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36a/al-2",
+      "target": "zzdet/chl-5/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36b/al-2",
+      "target": "zzdet/chl-36b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36b/al-3",
+      "target": "zzdet/chl-36b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36b/al-4",
+      "target": "zzdet/chl-36a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36b/al-5",
+      "target": "zzdet/chl-5/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36g/al-2",
+      "target": "zzdet/chl-36g/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36g/al-3",
+      "target": "zzdet/chl-36g/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-36d/al-1",
+      "target": "zzdet/chl-36g/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-07-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-27a/al-1",
+      "target": "zzdet/chl-27/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2020-08-15"
+      }
+    },
+    {
+      "source": "zzdet/chl-27a/al-6",
+      "target": "zzdet/chl-27a/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2020-08-15"
+      }
+    },
+    {
+      "source": "zzdet/chl-27a/al-7",
+      "target": "zzdet/chl-28/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-08-15"
+      }
+    },
+    {
+      "source": "zzdet/chl-28/al-3/t-2",
+      "target": "zzdet/chl-15",
+      "status": "ok",
+      "live": {
+        "from": "2020-08-15"
+      }
+    },
+    {
+      "source": "zzdet/chl-45/al-16",
+      "target": "zzdet/chl-5b/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2020-11-24"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-5",
+      "target": "zzdet/chl-43a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-01-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-5",
+      "target": "zzdet/chl-43a/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2024-01-01"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-6",
+      "target": "zzdet/chl-43a/al-2",
+      "status": "ok",
+      "live": {
+        "from": "2026-03-03"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-6",
+      "target": "zzdet/chl-43a/al-2/t-7",
+      "status": "ok",
+      "live": {
+        "from": "2026-03-03"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-8",
+      "target": "zzdet/chl-43a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2026-03-03"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-9",
+      "target": "zzdet/chl-43a/al-7",
+      "status": "defect",
+      "finding": "zzdet-chl-43a-al-9--r3",
+      "live": {
+        "from": "2026-03-03"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-10",
+      "target": "zzdet/chl-11a",
+      "status": "ok",
+      "live": {
+        "from": "2026-03-03"
+      }
+    },
+    {
+      "source": "zzdet/chl-43a/al-10",
+      "target": "zzdet/chl-16",
+      "status": "ok",
+      "live": {
+        "from": "2026-03-03"
+      }
+    },
+    {
+      "source": "zzdet/chl-22a/al-4",
+      "target": "zzdet/chl-22a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22a/al-5",
+      "target": "zzdet/chl-15/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22a/al-5",
+      "target": "zzdet/chl-15/al-4",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22a/al-5",
+      "target": "zzdet/chl-15/al-5",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22b/al-1",
+      "target": "sk/chl-59/al-8/t-1",
+      "status": "defect",
+      "finding": "zzdet-chl-22b-al-1--r3",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22b/al-1",
+      "target": "sk/chl-59/al-8/t-2",
+      "status": "defect",
+      "finding": "zzdet-chl-22b-al-1--r4",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22g/al-3",
+      "target": "zzdet/chl-22b/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22d/al-1",
+      "target": "zzdet/chl-22a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-22d/al-3",
+      "target": "gpk/chl-528",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-28a/al-2",
+      "target": "zzdet/chl-28a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-28a/al-3",
+      "target": "zzdet/chl-28a/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-28a/al-4",
+      "target": "zzdet/chl-28a/al-3",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
+      }
+    },
+    {
+      "source": "zzdet/chl-28b/al-2",
+      "target": "zzdet/chl-28b/al-1",
+      "status": "ok",
+      "live": {
+        "from": "2024-05-05"
       }
     },
     {

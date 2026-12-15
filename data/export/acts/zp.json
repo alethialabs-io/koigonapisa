@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 609,
-      "ok": 322,
+      "checked": 610,
+      "ok": 323,
       "inactive": 287,
       "defect": 0,
-      "outOfScope": 80,
+      "outOfScope": 79,
       "unchecked": 0,
       "modules": [
         "Corpus.ZpRefs0"
@@ -43,8 +43,8 @@
     },
     "coverage": {
       "extracted": 689,
-      "inScope": 609,
-      "outside": 19,
+      "inScope": 610,
+      "outside": 18,
       "wholeAct": 61,
       "steps": 605,
       "failedSteps": 11,
@@ -135522,7 +135522,7 @@
         "slug": "dr/par-1/t-30/b-b"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zzdet",
         "path": [
           {
             "t": "art",
@@ -135531,7 +135531,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 26 от Закона за закрила на детето",
+        "label": "чл. 26 от ЗЗДет",
         "slug": "chl-26"
       },
       "kind": "explicit",
@@ -135542,7 +135542,9 @@
         "from": "2011-05-24"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZpRefs0.v28000013312_24_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {

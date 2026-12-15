@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.8,
-      "references": 1244,
+      "references": 1245,
       "findings": {
         "proven": 0,
         "probable": 3,
@@ -33,7 +33,7 @@
       "ok": 1026,
       "inactive": 439,
       "defect": 5,
-      "outOfScope": 281,
+      "outOfScope": 282,
       "unchecked": 0,
       "modules": [
         "Corpus.ZmvrRefs0"
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1751,
+      "extracted": 1752,
       "inScope": 1470,
       "outside": 151,
-      "wholeAct": 130,
+      "wholeAct": 131,
       "steps": 715,
       "failedSteps": 7,
       "failedAnnexSteps": 5,
@@ -303427,6 +303427,44 @@
       }
     },
     {
+      "id": "zmvr-chl-71-al-5--r5",
+      "src": {
+        "act": "zmvr",
+        "path": [
+          {
+            "t": "art",
+            "n": 71,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 71, ал. 5 от ЗМВР",
+        "slug": "chl-71/al-5"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 459,
+      "end": 486,
+      "live": {
+        "from": "2026-07-25"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "zmvr-chl-71-al-7--r1",
       "src": {
         "act": "zmvr",
@@ -306642,7 +306680,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306741,7 +306779,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306847,7 +306885,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306945,7 +306983,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

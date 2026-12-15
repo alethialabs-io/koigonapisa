@@ -13321,17 +13321,19 @@
             "label": "чл. 73, ал. 4"
           }
         ],
-        "new": "буква „а“.",
+        "new": "буква „а“",
         "anchor": "чл. 107, т. 3",
         "note": "след",
         "raw": "В чл. 73, ал. 4 след думите „ чл. 107, т. 3“ се добавят думите „буква „а“.“"
       },
-      "ok": false,
-      "reason": "text not found: „чл. 107, т. 3“",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-73/al-4"
       ],
-      "warnings": []
+      "warnings": [
+        "„чл. 107, т. 3“ read as „чл. 107, т.3“ (the text's own spacing)"
+      ]
     },
     {
       "scope": "body",

@@ -33,7 +33,7 @@
       "ok": 1021,
       "inactive": 531,
       "defect": 2,
-      "outOfScope": 243,
+      "outOfScope": 244,
       "unchecked": 0,
       "modules": [
         "Corpus.ZdvpRefs0"
@@ -42,12 +42,12 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1797,
+      "extracted": 1798,
       "inScope": 1554,
-      "outside": 122,
+      "outside": 123,
       "wholeAct": 121,
       "steps": 1582,
-      "failedSteps": 42,
+      "failedSteps": 41,
       "failedAnnexSteps": 6,
       "signalRanges": 1,
       "deliberate": 0
@@ -2037,7 +2037,7 @@
         "date": "2012-07-13",
         "idObj": 3034
       },
-      "change": "Изменен с ЗУО: 0 приложени промени, 1 неприложени (частична консолидация)",
+      "change": "Изменен с ЗУО: 1 приложени промени",
       "units": [
         "dr/par-2/al-1"
       ]
@@ -217028,9 +217028,9 @@
               "slug": "pzr/par-30"
             }
           },
-          "text": "Снетите от отчет пътни превозни средства се считат за отпадъци по смисъла на § 1, т.1 от допълнителните разпоредби на Закона за управление на отпадъците.",
-          "textSha256": "bdeaaa63e924ebcb383e95a5e4e67073a114209e08f7682770b9f6030e9c26a4",
-          "consolidation": "partial",
+          "text": "Снетите от отчет пътни превозни средства се считат за отпадъци по смисъла на § 1, т. 17 от допълнителните разпоредби на Закона за управление на отпадъците.",
+          "textSha256": "7b64669756f8359ff5518eb1c5aaa4116f8b742e02452d9d1419d8c79a071c99",
+          "consolidation": "derived",
           "lineage": 771
         }
       ]
@@ -252284,7 +252284,61 @@
       "start": 63,
       "end": 152,
       "live": {
-        "from": "2006-08-01"
+        "from": "2006-08-01",
+        "to": "2012-07-13"
+      },
+      "kernel": {
+        "scope": "outside"
+      }
+    },
+    {
+      "id": "zdvp-dr-par-2-al-1--r3",
+      "src": {
+        "act": "zdvp",
+        "path": [
+          {
+            "t": "sec",
+            "n": 2,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 2, ал. 1 от ДР на ЗДвП",
+        "slug": "dr/par-2/al-1"
+      },
+      "tgt": {
+        "act": "unresolved",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 17,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 17 от ДР на Закона за управление на отпадъците",
+        "slug": "dr/par-1/t-17"
+      },
+      "kind": "definition",
+      "quote": "по смисъла на § 1, т. 17 от допълнителните разпоредби на Закона за управление на отпадъците",
+      "start": 63,
+      "end": 154,
+      "live": {
+        "from": "2012-07-13"
       },
       "kernel": {
         "scope": "outside"
@@ -340539,7 +340593,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -340649,7 +340703,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

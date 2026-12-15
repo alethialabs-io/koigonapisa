@@ -19,7 +19,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.7,
-      "references": 459,
+      "references": 460,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -32,7 +32,7 @@
       "ok": 377,
       "inactive": 99,
       "defect": 2,
-      "outOfScope": 92,
+      "outOfScope": 93,
       "unchecked": 0,
       "modules": [
         "Corpus.ApkRefs0"
@@ -41,10 +41,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 570,
+      "extracted": 571,
       "inScope": 478,
       "outside": 16,
-      "wholeAct": 76,
+      "wholeAct": 77,
       "steps": 303,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -150620,6 +150620,45 @@
       }
     },
     {
+      "id": "apk-dr-par-1-t-7--r1",
+      "src": {
+        "act": "apk",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 7 от ДР на АПК",
+        "slug": "dr/par-1/t-7"
+      },
+      "tgt": {
+        "act": "zzdet",
+        "path": [],
+        "label": "ЗЗДет",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за закрила на детето",
+      "start": 175,
+      "end": 202,
+      "live": {
+        "from": "2019-12-03"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "apk-chl-181-al-5--r1",
       "src": {
         "act": "apk",
@@ -154430,7 +154469,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -154535,7 +154574,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T02:49:47+00:00",
+        "checked": "2026-12-15T03:25:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

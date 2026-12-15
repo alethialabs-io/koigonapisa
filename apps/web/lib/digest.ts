@@ -62,7 +62,7 @@ function findingEntry(f: Finding, lang: Lang): DigestEntry {
     id: `finding:${f.id}`,
     date: f.brokenSince?.date ?? f.asOf,
     title: `${f.src.label} → ${f.tgt.label}: ${VERDICT[f.kind][lang]}`,
-    summary: `${TIER_LABEL[f.tier][lang]}. ${L ? "Счупено от" : "Broken since"} ${formatDate(f.brokenSince?.date ?? f.asOf, lang)}. ${tb.proves} ${tb.doesNotProve}`,
+    summary: `${TIER_LABEL[f.tier][lang]}. ${L ? "Мъртва от" : "Broken since"} ${formatDate(f.brokenSince?.date ?? f.asOf, lang)}. ${tb.proves} ${tb.doesNotProve}`,
     url: `${SITE_URL}${localePath(lang, `/nahodka/${f.id}`)}`,
   };
 }
@@ -74,8 +74,8 @@ export function atomFeed(entries: DigestEntry[], lang: Lang, updated: string): s
   const lines = [
     `<?xml version="1.0" encoding="utf-8"?>`,
     `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">`,
-    `  <title>${xml(L ? "koigonapisa.bg: какво счупи ДВ" : "koigonapisa.bg: what the ДВ broke")}</title>`,
-    `  <subtitle>${xml(L ? "Изменения в ДВ и счупени препратки в българските закони, проверени с Lean." : "ДВ amendments and broken cross-references in Bulgarian law, checked with Lean.")}</subtitle>`,
+    `  <title>${xml(L ? "koigonapisa.bg: нови мъртви препратки" : "koigonapisa.bg: what the ДВ broke")}</title>`,
+    `  <subtitle>${xml(L ? "Изменения в „Държавен вестник“ и мъртвите препратки, които оставят." : "ДВ amendments and broken cross-references in Bulgarian law, checked with Lean.")}</subtitle>`,
     `  <id>${xml(self)}</id>`,
     `  <link rel="self" href="${xml(self)}"/>`,
     `  <link rel="alternate" href="${xml(`${SITE_URL}${localePath(lang, "/")}`)}"/>`,
@@ -106,21 +106,21 @@ export function digestMarkdown(entries: DigestEntry[], lang: Lang, since: string
   const issues = entries.filter((e) => e.kind === "issue");
   const findings = entries.filter((e) => e.kind === "finding");
   const signals = entries.filter((e) => e.kind === "signal");
-  const out = [`# ${L ? "Какво счупи ДВ" : "What the ДВ broke"}${since ? (L ? ` от ${formatDate(since, lang)}` : ` since ${formatDate(since, lang)}`) : ""}`, ""];
+  const out = [`# ${L ? "Нови мъртви препратки" : "What the ДВ broke"}${since ? (L ? ` от ${formatDate(since, lang)}` : ` since ${formatDate(since, lang)}`) : ""}`, ""];
   if (audience) {
     out.push(
       L
-        ? `За: ${audience.name} (${audience.url}). Тук са актовете, чиито изменения минават през комисията: счупени препратки, които едно изменение може да поправи, и изменения, които са ги създали.`
+        ? `За: ${audience.name} (${audience.url}). Актовете, чиито изменения минават през комисията: мъртвите препратки в тях и измененията, които са ги оставили.`
         : `For: ${audience.name} (${audience.url}). The acts whose amendments go through this committee: broken references an amendment could fix, and the amendments that broke them.`,
       "",
     );
   }
-  out.push(`## ${L ? "Счупени препратки" : "Broken references"} (${findings.length})`, "");
+  out.push(`## ${L ? "Мъртви препратки" : "Broken references"} (${findings.length})`, "");
   if (findings.length === 0) out.push(L ? "Няма нови." : "None new.", "");
   for (const e of findings) out.push(`- **${e.title}** — ${e.summary} ${e.url}`);
   if (signals.length) {
-    out.push("", `## ${L ? "Сигнали, всеки диапазон веднъж" : "Signals, each range once"} (${signals.length})`, "");
-    out.push(L ? "Разпоредба вътре в диапазон, чиито други разпоредби действат: читателят има къде да отиде. Не се броят към счупените препратки." : "A provision inside a range whose other members work: a reader still has somewhere to go. Not counted among the broken references.", "");
+    out.push("", `## ${L ? "За проверка, всеки диапазон веднъж" : "Signals, each range once"} (${signals.length})`, "");
+    out.push(L ? "Разпоредба в диапазон, чиито други разпоредби действат. Не се броят към мъртвите препратки." : "A provision inside a range whose other members work: a reader still has somewhere to go. Not counted among the broken references.", "");
     for (const e of signals) out.push(`- ${e.title} — ${e.url}`);
   }
   out.push("", `## ${L ? "Изменения" : "Amendments"} (${issues.length})`, "");
@@ -128,7 +128,7 @@ export function digestMarkdown(entries: DigestEntry[], lang: Lang, since: string
   for (const e of issues) out.push(`- [${e.title}](${e.url})${e.summary ? ` — ${e.summary}` : ""}`);
   if (findings.length) {
     out.push("", `## ${L ? "За социални мрежи" : "For social posts"}`, "");
-    for (const e of findings) out.push(`> ${e.title}. ${L ? "Проверено с Lean, със сверка в ДВ" : "Checked with Lean, verified against the ДВ"}: ${e.url}`, "");
+    for (const e of findings) out.push(`> ${e.title}. ${L ? "Машинно проверено, със сверка в ДВ" : "Checked with Lean, verified against the ДВ"}: ${e.url}`, "");
   }
   return out.join("\n").trimEnd() + "\n";
 }

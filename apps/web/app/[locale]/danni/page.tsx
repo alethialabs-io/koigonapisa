@@ -43,7 +43,7 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
   const dataset = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: `${m("title")} — ${lang === "bg" ? "препратки и находки" : "references and findings"}`,
+    name: `${m("title")} — ${lang === "bg" ? "препратки и проблеми" : "references and findings"}`,
     description: index.demo ? `${m("description")} DEMO: synthetic data about fictional acts.` : m("description"),
     url: `${SITE_URL}${localePath(lang, "/danni")}`,
     license: "https://creativecommons.org/publicdomain/zero/1.0/",

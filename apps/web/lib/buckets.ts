@@ -40,19 +40,19 @@ export function indexHeadline(index: Index): { defects: number; signals: number;
 
 const TIMING: Record<TimingCase, { bg: string; en: string }> = {
   "ended-after-source": {
-    bg: "Счупена след приемането на цитиращия текст{since}: когато думите са написани, целта е действала.",
+    bg: "Препратката е умряла след приемането на текста{since}: когато думите са написани, разпоредбата, към която водят, е действала.",
     en: "Broke after the citing text was enacted{since}: when the words were written, the target was in force.",
   },
   "born-broken": {
-    bg: "Родена счупена: цитиращият текст е приет или преповторен{since}, когато целта вече не е действала. Често това е грешка при изготвянето, но остава дефект.",
+    bg: "Текстът е приет или повторен{since}, когато разпоредбата, към която води, вече не е действала. Често това е грешка при изготвянето, но препратката пак е мъртва.",
     en: "Born broken: the citing text was enacted or restated{since} when the target was already gone. Often a drafting slip, but still a defect.",
   },
   "before-coverage": {
-    bg: "Целта е престанала да действа преди началото на историята ѝ, която възстановяваме (официалният консолидиран текст я показва вече отменена), затова не знаем дали е била счупена при приемането на цитиращия текст{since}.",
+    bg: "Разпоредбата, към която води, е отпаднала преди началото на историята, която възстановяваме, затова не знаем дали препратката е била мъртва още при приемането на текста{since}.",
     en: "The target ended before the history of it that we rebuild begins (the official consolidated text already shows it gone), so we cannot tell whether it was broken when the citing text was enacted{since}.",
   },
   undetermined: {
-    bg: "Дали препратката е счупена преди или след приемането на цитиращия текст, не може да се определи от данните.",
+    bg: "От данните не можем да кажем дали препратката е умряла преди или след приемането на текста.",
     en: "Whether the reference broke before or after the citing text was enacted cannot be told from the data.",
   },
 };

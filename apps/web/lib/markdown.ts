@@ -34,20 +34,20 @@ export function findingMarkdown(f: Finding, lang: Lang, opts: { demo?: boolean; 
   if (opts.demo) lines.push(DEMO_NOTE[lang], "");
   lines.push(f.explanation[lang]);
   lines.push("");
-  lines.push(`- ${L ? "Находка" : "Finding"}: \`${f.id}\``);
+  lines.push(`- ${L ? "Проблем" : "Finding"}: \`${f.id}\``);
   lines.push(`- ${L ? "Вид" : "Kind"}: ${VERDICT[f.kind][lang]} (\`${f.kind}\`)`);
-  lines.push(`- ${L ? "Ниво" : "Tier"}: **${TIER_LABEL[f.tier][lang]}** — ${TIER_DEFINITION[f.tier][lang]}`);
-  lines.push(`- ${L ? "Към дата" : "As of"}: ${f.asOf}`);
+  lines.push(`- ${L ? "Надеждност" : "Tier"}: **${TIER_LABEL[f.tier][lang]}** — ${TIER_DEFINITION[f.tier][lang]}`);
+  lines.push(`- ${L ? "Към" : "As of"}: ${f.asOf}`);
   if (f.brokenSince) {
     const cause = f.brokenSince.cause ? ` (${formatCause(f.brokenSince.cause, lang)})` : "";
-    lines.push(`- ${L ? "Счупено от" : "Broken since"}: ${f.brokenSince.date}${cause}`);
+    lines.push(`- ${L ? "Мъртва от" : "Broken since"}: ${f.brokenSince.date}${cause}`);
   }
   const when = timingText(f, lang);
   if (when) lines.push(`- ${L ? "Кога" : "Timing"} (${f.timing!.case}): ${when}`);
   if (f.basis || f.lexifinaKind) lines.push(`- ${L ? "Основание / вид (Lexifina)" : "Basis / kind (Lexifina)"}: ${f.basis ?? "—"} / ${f.lexifinaKind ?? "—"}`);
   lines.push(`- ${L ? "Постоянен адрес" : "Permalink"}: ${findingUrl(lang, f.id)}`);
   lines.push("");
-  lines.push(`**${L ? "Граница на доверие" : "Trust boundary"}.** ${tb.proves} ${tb.doesNotProve}`);
+  lines.push(`**${L ? "Надеждност" : "Trust boundary"}.** ${tb.proves} ${tb.doesNotProve}`);
   if (f.proof) {
     lines.push("");
     lines.push(`**${L ? "Доказателство" : "Proof"}** (\`${f.proof.theorem}\`${f.proof.leanVersion ? `, Lean ${f.proof.leanVersion}` : ""}):`);
@@ -68,7 +68,7 @@ export function findingMarkdown(f: Finding, lang: Lang, opts: { demo?: boolean; 
 /** What the kernel established about a reference, after its line in a Markdown twin. */
 export function refKernelNote(r: Reference, lang: Lang, asOf: string): string {
   const k = refKernel(r, asOf);
-  if (k.kind === "out-of-scope") return lang === "bg" ? " · извън обхвата, не е проверена" : " · out of scope, not checked";
+  if (k.kind === "out-of-scope") return lang === "bg" ? " · към акт, който не проверяваме" : " · out of scope, not checked";
   if (k.kind === "unchecked") return "";
   return ` · Lean ${asOf}: ${kernelVerdictWord(k.verdict, lang)} (\`${k.theorem}\` [${k.index}])`;
 }
@@ -87,12 +87,12 @@ export function actMarkdown(act: Act, lang: Lang, opts: { demo: boolean; asOf: s
   out.push(`- ${L ? "Състояние към" : "State as of"}: ${opts.asOf}`);
   out.push(`- ${L ? "Здраве" : "Health"}: ${s.health.score}/100 · ${s.health.references} ${L ? "препратки" : "references"}`);
   out.push(
-    `- ${L ? "Находки" : "Findings"}: ${s.health.findings.proven} ${TIER_LABEL.proven[lang]} · ${s.health.findings.probable} ${TIER_LABEL.probable[lang]} · ${actHeadline(s).signals} ${TIER_LABEL.signal[lang]} (${L ? "диапазони, всеки веднъж" : "ranges, each once"}) · ${actHeadline(s).deliberate} ${L ? "умишлени препратки, извън броя" : "deliberate references, not counted"}`,
+    `- ${L ? "Проблеми" : "Findings"}: ${s.health.findings.proven} ${TIER_LABEL.proven[lang]} · ${s.health.findings.probable} ${TIER_LABEL.probable[lang]} · ${actHeadline(s).signals} ${TIER_LABEL.signal[lang]} (${L ? "диапазони" : "ranges, each once"}) · ${actHeadline(s).deliberate} ${L ? "нарочни препратки, извън броя" : "deliberate references, not counted"}`,
   );
   if (s.promulgated) out.push(`- ${L ? "Обнародван" : "Promulgated"}: ${formatDv(s.promulgated, lang)}`);
   out.push(`- ${L ? "Последно изменение" : "Last amended"}: ${formatDv(s.lastAmended, lang)}`);
   out.push(`- HTML: ${unitUrl(lang, s.slug, "")}`, `- JSON: ${SITE_URL}/api/v1/acts/${s.slug}.json`, "");
-  out.push(`## ${L ? "Изменения в ДВ" : "State Gazette amendments"}`, "");
+  out.push(`## ${L ? "Изменения" : "State Gazette amendments"}`, "");
   for (const t of act.timeline) out.push(`- ${formatDv(t.dv, lang)} (${formatDate(t.dv.date, lang)}): ${t.change}`);
   out.push("", `## ${L ? "Текст към" : "Text as of"} ${opts.asOf}`, "");
   for (const u of act.units) {
@@ -104,13 +104,13 @@ export function actMarkdown(act: Act, lang: Lang, opts: { demo: boolean; asOf: s
     if (text) out.push(`**[${u.label}](${unitUrl(lang, s.slug, u.slug)}.md)** ${text}`, "");
   }
   if (act.findings.length) {
-    out.push(`## ${L ? "Находки" : "Findings"}`, "");
+    out.push(`## ${L ? "Проблеми" : "Findings"}`, "");
     for (const f of act.findings) {
       out.push(`- [${f.src.label} → ${f.tgt.label}](${findingUrl(lang, f.id)}.md) — ${TIER_LABEL[f.tier][lang]}, ${VERDICT[f.kind][lang]}`);
     }
   }
   if (act.deliberate?.length) {
-    out.push("", `## ${L ? "Умишлени препратки към отменен текст (не са находки)" : "Deliberate references to repealed text (not findings)"}`, "");
+    out.push("", `## ${L ? "Нарочни препратки към отменен текст (не са проблеми)" : "Deliberate references to repealed text (not findings)"}`, "");
     for (const d of act.deliberate) out.push(`- ${d.src.label} → ${d.tgt.label} („${d.quote}“) — ${VERDICT[d.kind][lang]}; ${d.reason[lang]}`);
   }
   return out.join("\n") + "\n";
@@ -125,7 +125,7 @@ export function provisionMarkdown(act: Act, unit: Unit, lang: Lang, opts: { demo
   out.push(`${L ? s.title : (s.titleEn ?? s.title)} · ${unitUrl(lang, s.slug, unit.slug)}`, "");
   const current = versionAt(unit, opts.asOf);
   out.push(`## ${L ? "Текст към" : "Text as of"} ${opts.asOf}`, "");
-  out.push(current?.text ? current.text : L ? "_Няма действаща редакция._" : "_No version on this day._", "");
+  out.push(current?.text ? current.text : L ? "_Няма текст към тази дата._" : "_No version on this day._", "");
   out.push(`## ${L ? "Редакции" : "Versions"}`, "");
   for (const v of unit.versions) {
     const span = `${v.span.from} – ${v.span.to ?? "…"}`;

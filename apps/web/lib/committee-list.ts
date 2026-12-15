@@ -59,6 +59,6 @@ export function committeeMarkdown(list: CommitteeList, lang: Lang, asOf: string,
       out.push(`- ${f.src.label} → ${f.tgt.label}: ${kind(f.kind)} (${TIER_LABEL[f.tier][lang]}${when ? `; ${when}` : ""}) ${SITE_URL}${localePath(lang, `/nahodka/${f.id}`)}`);
     }
   }
-  out.push("", L ? "Информация, не правен съвет. „Вероятна“ находка не е проверена от юрист." : "Information, not legal advice. A „probable“ finding has not been checked by a lawyer.");
+  out.push("", L ? "Информация, не правен съвет. „Вероятно“ значи, че още не е проверено от юрист." : "Information, not legal advice. A „probable“ finding has not been checked by a lawyer.");
   return out.join("\n");
 }

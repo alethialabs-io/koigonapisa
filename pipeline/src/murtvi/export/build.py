@@ -42,6 +42,7 @@ from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
 from murtvi.legal.ordinals import from_roman
 from murtvi.legal.paths import (
+    ZONES,
     format_path,
     is_subletter,
     letter_text,
@@ -3068,6 +3069,32 @@ def read_through_first_para(prepared: list[Prepared]) -> None:
             })  # fmt: skip
 
 
+def zone_cross_act_sections(prepared: list[Prepared]) -> None:
+    """ "по смисъла на § 1, т. 2 от Закона за счетоводството" (ЗПФИ, ДР § 1, ал. 1, т. 26):
+    a § of another act cited without its part. It is the § of the one part of that act
+    (ДР, ПР, ЗР, ПЗР) that has it; with none or several, the citation stays out of the
+    corpus, its act unresolved."""
+    by_act = {p.c.slug: p for p in prepared}
+    for p in prepared:
+        for i, r in enumerate(p.refs):
+            t = by_act.get(r.tgt.act)
+            path = tuple(r.tgt.path)
+            if t is None or t is p or not path or path[0].t != "sec" or path[0].zone:
+                continue
+            have = {u.slug for u in t.units}
+            zoned = [(path[0].model_copy(update={"zone": z}), *path[1:]) for z in ZONES]
+            full = [q for q in zoned if path_slug(q) in have]
+            tops = [q for q in zoned if path_slug(q[:1]) in have]
+            to = full[0] if len(full) == 1 else tops[0] if len(tops) == 1 else None
+            tgt = (
+                UnitRef(act=r.tgt.act, path=list(to), slug=path_slug(to),
+                        label=unit_label(to, t.c.short))
+                if to is not None
+                else r.tgt.model_copy(update={"act": "unresolved"})
+            )  # fmt: skip
+            p.refs[i] = r.model_copy(update={"tgt": tgt, "kernel": None, "intended": None})
+
+
 def complete_seeded(prepared: list[Prepared]) -> None:
     """A seed prints a repealed or voided unit as one line, without its алинеи and точки
     ("Чл. 271. (Отм. – ДВ, бр. 99 от 1989 г.)", НК). A cited unit under such an ancestor
@@ -3075,6 +3102,7 @@ def complete_seeded(prepared: list[Prepared]) -> None:
     its act with the ancestor's repealed or voided versions."""
     by_act = {p.c.slug: p for p in prepared}
     read_through_first_para(prepared)
+    zone_cross_act_sections(prepared)
     for p in prepared:
         for r in p.refs:
             t = by_act.get(r.tgt.act)

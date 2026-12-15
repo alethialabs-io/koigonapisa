@@ -147,10 +147,13 @@ _RATE_AFTER_DASH_RE = re.compile(
 #: към Кодекса за застраховането"): no other article is cited in between
 _LATER_ANNEX_RE = re.compile(
     r"(?:(?!чл\.|член|;|\.\s)(?:[^;„“()]|„[^“]{0,60}“)){0,90}?\s(?:от|на|към)\s+"
-    r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*"
-    # "по т. 10 – 15, раздел ІІ, буква „А“ от приложение № 1, освен …" (КЗ чл. 16, т. 4): the
-    # act's own annex, named after its parts
-    r"|приложение\s+№\s*\d+[а-я]?(?=\s*[,;.]|\s+(?:към|от)\s+(?:този|настоящия)\b|\s+(?![А-Я])))"
+    r"(?P<annex>приложение\s+№\s*\d+[а-я]?\s+(?:към|от|на)\s+(?!този|настоящия)[А-Я][^,;.()]*)"
+)
+#: "по т. 10 – 15, раздел ІІ, буква „А“ от приложение № 1, освен …" (КЗ чл. 16, т. 4): points
+#: of the act's own annex; only the annex's parts stand between them and the annex
+_OWN_ANNEX_PARTS_RE = re.compile(
+    r"(?:\s*,\s*(?:(?:раздел|част)\s+[IVXLCІ\d]+[а-я]?|буква\s+„[^“]{1,3}“))+"
+    r"\s*,?\s+(?:от|на|към)\s+(?P<annex>приложение\s+№\s*\d+[а-я]?)"
 )
 #: "прилагат се разпоредбите на Търговския закон, с изключение на чл. 607, 608, … и 743" (КЗ
 #: чл. 622, ал. 2): the articles excepted are the named act's
@@ -534,6 +537,9 @@ def extract_refs(
             # ал. 3): the units of the repealed act named at the end of the list
             target_act, act_text = UNRESOLVED, mf.group("former")
             tail = (target_act, act_text, end, False)
+        elif tail is None and (mo := _OWN_ANNEX_PARTS_RE.match(text, end)) is not None:
+            target_act, act_text = UNRESOLVED, mo.group("annex")
+            tail = (target_act, act_text, mo.end(), False)
         elif tail is None and (ml := _LATER_ANNEX_RE.match(text, end)) is not None:
             # "по т. 1, раздел I, буква „б“ – „анюитети“, от приложение № 1 към Кодекса за
             # застраховането" (КСО чл. 343в, ал. 1, т. 3): the annex is named after the parts

@@ -107,25 +107,27 @@ def census(
     census_mod.write(keep, out)
     census_mod.write(left, excluded)
     kinds = Counter(a.kind for a in keep)
+    status = Counter(a.status for a in keep)
     html = sum(1 for a in keep if a.base.get("idMat"))
     reasons = Counter(x["reason"].split(":")[0] for x in left)
-    typer.echo(f"in force: {len(keep)} {dict(kinds)}; base in ДВ HTML: {html}; "
+    typer.echo(f"in force: {len(keep)} {dict(kinds)} {dict(status)}; base in ДВ HTML: {html}; "
                f"left out: {dict(reasons)}; index from {html_from}")  # fmt: skip
     if md:
         lines = [
             f"# Laws in force, {len(keep)} (generated from the ДВ law index)",
             "",
             f"Index: {len(recs)} materials from {html_from}. Kinds: {dict(kinds)}. "
+            f"Status: {dict(status)}. "
             f"Base in ДВ HTML: {html}. Left out: {dict(reasons)}.",
             "",
-            "| # | Title | Short | Base ДВ | idMat | Last named | Amended |",
+            "| # | Title | Short | Base ДВ | idMat | Last named | Status |",
             "|---:|---|---|---|---:|---|---|",
         ]
         for i, a in enumerate(keep, 1):
             b = a.base
             lines.append(
                 f"| {i} | {a.title} | {a.short} | бр. {b.get('number')}/{b.get('year')} | "
-                f"{b.get('idMat') or ''} | {a.last_seen} | {'yes' if a.amended else 'no'} |"
+                f"{b.get('idMat') or ''} | {a.last_seen} | {a.status} |"
             )
         md.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

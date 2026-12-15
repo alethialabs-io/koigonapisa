@@ -41,7 +41,7 @@ _ZID_TITLE_RE = re.compile(
     r"^(?:Закон|Кодекс)\s+за\s+(?:изменение\s+и\s+допълнение|изменение|допълнение|изменения)"
     r"\s+(?:и\s+допълнения\s+)?на\s+(?P<target>.+)$"
 )
-_REPEALER_TITLE_RE = re.compile(r"^Закон\s+за\s+отмяна\s+на\s+(?P<target>.+)$")
+_REPEALER_TITLE_RE = re.compile(r"^Закон\s+за\s+(?:отмяна|отменяне)\s+на\s+(?P<target>.+)$")
 _RATIFY_RE = re.compile(
     r"^Закон\s+за\s+(?:ратифициране|денонсиране|присъединяване|одобряване\s+на\s+(?:споразумение|"
     r"меморандум|изменени)|потвърждаване)",
@@ -180,27 +180,36 @@ class Note:
     @property
     def base(self) -> tuple[int, int] | None:
         m = re.match(
-            r"\(\s*обн\.?,?\s*ДВ\.?,?\s*бр\.\s*(\d+)(?:\s*(?:,|и)\s*\d+)*\s+от\s+(\d{4})", self.text
+            r"\(\s*обн\.?,?\s*(?:ДВ|Изв)\.?,?\s*бр\.\s*(\d+)(?:\s*(?:,|и)\s*\d+)*\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})",
+            self.text,
         )
         if m:
             return int(m.group(1)), int(m.group(2))
-        m = re.match(r"\(\s*ДВ\.?,?\s*бр\.\s*(\d+)\s+от\s+(\d{4})\s*г\.?\s*\)$", self.text)
-        if m:
-            return int(m.group(1)), int(m.group(2))
+        # a bare „(ДВ, бр. 39 от 2011 г.)“ names one issue, not always the promulgation (an
+        # amending law's, or the issue a citation means): no promulgation is read from it
         # „(обн., ДВ, бр. 63; изм., бр. 120 от 2002 г. …)“: the year left out because the
         # next issue is of the same year (ЗБИЯЕ, ДВ бр. 63/2002)
-        m = re.match(r"\(\s*обн\.?,?\s*ДВ\.?,?\s*бр\.\s*(\d+)\s*;[^;]*?от\s+(\d{4})", self.text)
+        m = re.match(
+            r"\(\s*обн\.?,?\s*(?:ДВ|Изв)\.?,?\s*бр\.\s*(\d+)\s*;[^;]*?от\s+(\d{4})", self.text
+        )
         return (int(m.group(1)), int(m.group(2))) if m else None
 
     @property
     def repealed(self) -> tuple[int, int] | None:
-        m = re.search(r"отм\.,?\s*(?:ДВ,?\s*)?бр\.\s*(\d+)\s+от\s+(\d{4})", self.text)
-        return (int(m.group(1)), int(m.group(2))) if m else None
+        m = re.search(
+            r"отм\.,?\s*(?:ДВ,?\s*)?бр\.\s*(\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})", self.text
+        )
+        if m:
+            return int(m.group(1)), int(m.group(2))
+        # „(обн., Изв., бр. 12 от 8.02.1952 г., отм.)“: repealed, the issue not given
+        return (0, 0) if re.search(r"[,;]\s*отм\.\s*\)$", self.text) else None
 
     def issues(self) -> list[tuple[int, int]]:
         """Every (number, year) in the note, in order, the promulgation first."""
         out: list[tuple[int, int]] = []
-        for m in re.finditer(r"бр\.\s*((?:\d+\s*(?:,|и)\s*)*\d+)\s+от\s+(\d{4})", self.text):
+        for m in re.finditer(
+            r"бр\.\s*((?:\d+\s*(?:,|и)\s*)*\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})", self.text
+        ):
             for n in re.split(r"\s*(?:,|и)\s*", m.group(1)):
                 out.append((int(n), int(m.group(2))))
         return out

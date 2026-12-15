@@ -72,7 +72,7 @@ def test_note() -> None:
     assert n.base == (26, 1986)
     assert n.repealed == (16, 2026)
     assert n.issues()[:4] == [(26, 1986), (27, 1986), (6, 1988), (21, 1990)]
-    assert scan.Note("(ДВ, бр. 12 от 2020 г.)").base == (12, 2020)
+    assert scan.Note("(ДВ, бр. 12 от 2020 г.)").base is None
     assert scan.Note("(обн., ДВ, бр. 63; изм., бр. 120 от 2002 г.)").base == (63, 2002)
 
 

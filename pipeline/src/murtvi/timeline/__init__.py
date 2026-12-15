@@ -217,6 +217,7 @@ def run(
     i = 0
     while i < len(ordered):
         date = ordered[i].in_force
+        base.today = date
         while i < len(ordered) and ordered[i].in_force == date:
             if ordered[i].source.ks and i > 0 and ordered[i - 1].in_force == date:
                 # a ruling that voids units created the same day (a point of an amending
@@ -248,6 +249,7 @@ def run(
             hist.steps += [(owner[id(s.op)], s) for s in apply_group(base, pairs)]
             i += len(run_)
         snaps.append((date, _snapshot(base)))
+    base.unplaced()
     hist.final = base
     hist.versions = _versions(snaps, hist, base_source)
     return hist

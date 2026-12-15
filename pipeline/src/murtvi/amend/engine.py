@@ -17,6 +17,7 @@ one. The kernel's ``misdirected`` check compares lineages.
 
 from __future__ import annotations
 
+import datetime as _dt
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
@@ -70,6 +71,9 @@ class Node:
     #: Bumped whenever the unit's words are (re-)enacted as a whole; references
     #: in it are then new acts of the legislator (for ``Reference.intended``).
     enactment: int = 0
+    #: The day an amending law put the unit under its number, by creating or renumbering
+    #: it ("" for the base text's units where they stand).
+    since: str = ""
 
     @property
     def slug(self) -> str:
@@ -86,6 +90,25 @@ class Step:
     reason: str | None = None
     touched: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Held:
+    """Units a law created under a number another law had just given to a unit of its own
+    (ДВ бр. 84 and 85/2023 both create ЗКФН чл. 13, ал. 1, т. 44, in force the same day):
+    ДВ has two units of one number. The later one is kept aside, out of the act's tree, until
+    a later law numbers it again ("Досегашната т. 44 „44. по предложение … Регламент (ЕС)
+    2020/852“ става т. 47", бр. 54/2025), naming it by its words."""
+
+    root: Path
+    nodes: list[Node]
+    step: Step
+    clash: str
+
+
+#: How long after a law created a unit another law may still number a unit of its own the
+#: same: the two bills went through the Assembly side by side
+CLASH_DAYS = 400
 
 
 class StepError(Exception):
@@ -422,6 +445,10 @@ class ActState:
     #: Words just put in by an instruction (its raw text → (unit, new words)): a later
     #: edit in the same instruction reads the text as it stood before it.
     _put: dict[str, list[tuple[str, int, str]]] = field(default_factory=dict)
+    #: The in-force day of the ops being applied (set by the timeline).
+    today: str = ""
+    #: Units kept aside because their number was taken (see :class:`Held`).
+    held: list[Held] = field(default_factory=list)
 
     # -- construction ---------------------------------------------------------------
 
@@ -438,6 +465,27 @@ class ActState:
                 parent=u.parent,
             )
         return st
+
+    def _clashes(self, occ: Node, source: str) -> bool:
+        """``occ`` holds a number another law (``source``) now gives a unit of its own, and
+        ``occ`` was itself created by a law shortly before: a numbering clash in ДВ."""
+        if not (occ.since and self.today and occ.change and occ.change.source != source):
+            return False
+        days = (_dt.date.fromisoformat(self.today) - _dt.date.fromisoformat(occ.since)).days
+        return 0 <= days <= CLASH_DAYS
+
+    def _hold(self, root: Path, nodes: list[Node], step: Step, occ: Node) -> None:
+        src = occ.change.source if occ.change else "?"
+        clash = f"{path_slug(root)} is also {src}'s {occ.slug} (from {occ.since})"
+        self.held.append(Held(root, nodes, step, clash))
+        step.warnings.append(f"numbering clash: {clash}; kept aside until a later law numbers it")
+
+    def unplaced(self) -> None:
+        """Units kept aside that no later law numbered: their steps did not take effect."""
+        for h in self.held:
+            h.step.ok = False
+            h.step.reason = f"numbering clash never resolved: {h.clash}"
+        self.held = []
 
     def _fresh(self) -> int:
         n = self.next_lineage
@@ -1559,9 +1607,16 @@ class ActState:
             raise StepError(
                 f"new text is for {', '.join(sorted(got))}, not {', '.join(sorted(want))}"
             )
+        clash: dict[Path, Node] = {}
         for p in pnodes:
             if (n := self.get(p.path)) is not None and n.status == "live":
-                raise StepError(f"{n.slug} already exists")
+                if any(r.path == p.path for r in roots) and self._clashes(n, change.source):
+                    # "В чл. 13, ал. 1 се създават т. 44 – 46" (ДВ бр. 85/2023) the day бр.
+                    # 84/2023 creates т. 44: т. 45 and 46 go in; the second т. 44 waits
+                    clash[p.path] = n
+                    continue
+                if not any(is_prefix(c, p.path) for c in clash):
+                    raise StepError(f"{n.slug} already exists")
         for r in roots:
             seg = r.path[-1]
             if seg.t in ("para", "item") and seg.n > 1 and seg.s == 0:
@@ -1573,6 +1628,7 @@ class ActState:
                     )
         enact = self._enact()
         prev_parent = self._parent_for(pnodes[0].path)
+        aside: dict[Path, list[Node]] = {r: [] for r in clash}
         for p in pnodes:
             node = Node(
                 path=p.path,
@@ -1583,13 +1639,21 @@ class ActState:
                 change=replace(change, type="inserted"),
                 parent=prev_parent if len(p.path) == 1 else path_slug(p.path[:-1]),
                 enactment=enact,
+                since=self.today,
             )
+            if (hr := next((c for c in clash if is_prefix(c, p.path)), None)) is not None:
+                aside[hr].append(node)
+                continue
             self.nodes[node.slug] = node
             if _is_heading(node):
                 # "В глава втора се създава раздел Iа с чл. 29а – 29р" (ДВ бр. 28/2016, § 12):
                 # the articles after a new heading belong to it
                 prev_parent = node.slug
             step.touched.append(node.slug)
+        for hr, ns in aside.items():
+            self._hold(hr, ns, step, clash[hr])
+            # the act's text at that number is not all there while the clash lasts
+            self.mark_partial(replace(op, targets=[hr], to=[]), change, step)
         if all(RANK[p.path[-1].t] < 0 for p in pnodes):
             self._adopt_following(pnodes[-1].path, op.raw, step)
 
@@ -1687,21 +1751,46 @@ class ActState:
             # "в чл. 4 досегашната ал. 4 „(отм., ДВ, бр. 112 от 2003 г.)“ става ал. 6: „…“" (ДВ
             # бр. 103/2017, § 37, ЗКФН), where a law in force the same day (бр. 95/2017, § 3)
             # had put a live алинея in ал. 4: the repealed one it names is gone; the live one
-            # does not move
-            raise StepError(f"{path_slug(op.targets[0])} is live; the repealed one named is gone")
+            # does not move. The new text it gives goes in under the new number.
+            if not op.payload:
+                raise StepError(
+                    f"{path_slug(op.targets[0])} is live; the repealed one named is gone"
+                )
+            step.warnings.append(
+                f"{path_slug(op.targets[0])} is live; the repealed one named is gone: "
+                f"its new text goes in as {path_slug(op.to[0])}"
+            )
+            self._insert(replace(op, kind="insert", targets=list(op.to), to=[]), change, step)
+            return
         named = re.search(
             r"[Дд]осегашн\w+\s+(?:ал|т)\.\s*\d+[а-я]?\s+„(?:\(\d+[а-я]?\)|\d+[а-я]?\.)\s*"
             r"(?P<q>[^„“]{12,})",
             op.raw,
         )
-        if len(op.targets) == 1 and named and (n := self.live(op.targets[0])) is not None:
+        if len(op.targets) == 1 and named:
             # "Досегашната т. 13 „13. пред министъра на финансите, относно …“ става т. 14"
             # (ДВ бр. 8/2023, § 12, ЗКФН чл. 25, ал. 1), where two laws of 2022 each created a
-            # т. 13: the words quoted say which; another т. 13 does not move
-            want, have = _fold(named["q"][:40]), _fold((n.text or "")[:40])
-            k = min(len(want), len(have), 30)
-            if k >= 12 and want[:k] != have[:k]:
-                raise StepError(f"{path_slug(op.targets[0])} is not the unit quoted")
+            # т. 13: the words quoted say which; another т. 13 does not move, and one kept
+            # aside in a numbering clash (:class:`Held`) gets its place
+            def fits(text: str) -> bool:
+                # many points open alike ("по предложение на ресорния заместник-председател
+                # упражнява правомощията …"): compare as much as both have, up to 100 letters
+                want = re.sub(r"\s+", " ", _fold(named["q"])).strip().rstrip(".;:,“ ")
+                have = re.sub(r"\s+", " ", _fold(text or "")).strip().rstrip(".;:,“ ")
+                k = min(len(want), len(have), 100)
+                return k < 12 or want[:k] == have[:k]
+
+            n = self.live(op.targets[0])
+            if n is None or not fits(n.text):
+                h = next(
+                    (h for h in self.held if h.root == op.targets[0] and fits(h.nodes[0].text)),
+                    None,
+                )
+                if h is not None:
+                    self._move_held(h, op.to[0], change, step)
+                    return
+                if n is not None:
+                    raise StepError(f"{path_slug(op.targets[0])} is not the unit quoted")
         moving: list[tuple[Path, Path, list[Node]]] = []
         for src, dst in zip(op.targets, op.to, strict=True):
             if self.live(src) is None:
@@ -1729,12 +1818,50 @@ class ActState:
                 moved = replace(
                     n,
                     path=new_path,
+                    since=self.today or n.since,
                     change=replace(change, type="renumbered", prev=n.path),
                     consolidation="partial" if n.consolidation == "partial" else "derived",
                     parent=n.parent if n.path == src else path_slug(new_path[:-1]),
                 )
                 self.nodes[moved.slug] = moved
                 step.touched.append(moved.slug)
+
+    def _move_held(self, h: Held, dst: Path, change: Change, step: Step) -> None:
+        """A unit kept aside in a numbering clash gets a new number: its place if free, else
+        it waits there, a clash again ("става т. 47" where бр. 31/2025 had just created a т.
+        47 of its own, ДВ бр. 54/2025, ЗКФН чл. 13, ал. 1)."""
+        moved = [
+            replace(
+                n,
+                path=(*dst, *n.path[len(h.root) :]),
+                since=self.today or n.since,
+                change=replace(change, type="renumbered", prev=n.path),
+                parent=n.parent
+                if n.path == h.root
+                else path_slug((*dst, *n.path[len(h.root) : -1])),
+            )
+            for n in h.nodes
+        ]
+        self.held.remove(h)
+        occ = self.live(dst)
+        if occ is not None:
+            first = h.nodes[0].change.source if h.nodes[0].change else change.source
+            if not self._clashes(occ, first) and not self._clashes(occ, change.source):
+                self.held.append(h)
+                raise StepError(f"{occ.slug} is occupied")
+            src = occ.change.source if occ.change else "?"
+            clash = f"{path_slug(dst)} is also {src}'s {occ.slug} (from {occ.since})"
+            self.held.append(Held(dst, moved, h.step, clash))
+            self.mark_partial(replace(step.op, targets=[dst], to=[]), change, step)
+            step.warnings.append(
+                f"numbering clash: {clash}; kept aside until a later law numbers it"
+            )
+            return
+        for m in moved:
+            self.nodes[m.slug] = m
+            step.touched.append(m.slug)
+        h.step.warnings.append(f"numbered {path_slug(dst)} by {change.source}")
+        step.warnings.append(f"the unit kept aside ({h.clash}) takes {path_slug(dst)}")
 
     def _text_to_para(self, op: AmendOp, change: Change, step: Step) -> None:
         """ "Досегашният текст става ал. 1": the article's text and its points move

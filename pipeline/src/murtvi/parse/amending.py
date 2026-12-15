@@ -945,6 +945,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             if ta is not None and tb is not None and ta[:-1] == tb[:-1]:
                 o.ranges.append((ta, tb))
     _LETTERED.clear()
+    if len(ops) == 1 and ops[0].kind == "renumber" and payload and text.rstrip().endswith(":"):
+        # "в чл. 4 досегашната ал. 4 „(отм., …)“ става ал. 6: „(6) …“" (ДВ бр. 103/2017, §
+        # 37): the unit's new text comes with its new number
+        ops[0].payload = list(payload)
     if (
         out.path
         and out.path[-1].t == "item"
@@ -1201,7 +1205,9 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # the sentence ops that follow say it all
             implied = True
             continue
-        src = _citations(m.group("from"))
+        # "Досегашната т. 29 „29. е компетентен орган … букви „в“, „г“ …“ става т. 30" (ДВ бр.
+        # 67/2025, § 13, ЗКФН чл. 12, ал. 1): the old unit's quoted words cite nothing
+        src = _citations(regex.sub(r"\s+„(?:\(\d+[а-я]?\)|\d+[а-я]?\.)\s.*$", "", m.group("from")))
         cm = parse_citation(rest, m.end())
         dst = list(cm.targets) if cm else []
         found.append((m.start(), cm.end if cm else m.end(), "renumber",

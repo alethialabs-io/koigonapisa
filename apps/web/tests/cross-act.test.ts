@@ -144,4 +144,35 @@ describe("cross-act findings", () => {
     expect(r, "ТЗ → ЗИКРСМП чл. 17").toBeDefined();
     expect(zik.units.some((u) => u.slug === "chl-17")).toBe(true);
   });
+
+  it("КСО's citations of the credit institutions act resolve to ЗКИ's own provisions", () => {
+    const kso = getAct("kso")!;
+    const zki = getAct("zki")!;
+    expect(zki, "ЗКИ is in the corpus").toBeDefined();
+    // чл. 123а, ал. 2, т. 5 "по чл. 103, ал. 2, т. 16 или 24 от Закона за кредитните институции"
+    const r = kso.references.find((x) => x.tgt.act === "zki" && x.tgt.slug === "chl-103/al-2/t-16");
+    expect(r, "КСО → ЗКИ чл. 103, ал. 2, т. 16").toBeDefined();
+    expect(zki.units.some((u) => u.slug === "chl-103/al-2/t-16")).toBe(true);
+  });
+
+  it("ЗКИ чл. 14, ал. 2 reads the markets act's чл. 6 since the ЗПФИ's own § 9а", () => {
+    const zki = getAct("zki")!;
+    // бр. 52/2007 adds § 9а ("Навсякъде в закона думите „чл. 54, ал. 2 и 3 от ЗППЦК“ …"),
+    // which бр. 15/2018 then changes to "чл. 6, ал. 2 и 3"
+    const u = zki.units.find((x) => x.slug === "chl-14/al-2")!;
+    expect(u.versions.at(-1)!.text ?? "").toContain(
+      "чл. 6, ал. 2 и 3 от Закона за пазарите на финансови инструменти",
+    );
+  });
+
+  it("ЗКИ чл. 28о cites points of чл. 28н, ал. 1, which has none: a dangling finding", () => {
+    const zki = getAct("zki")!;
+    // бр. 67/2026: the forms of merger are in чл. 28н, ал. 2, т. 1 and 2
+    const f = zki.findings.find(
+      (x) =>
+        x.kind === "dangling" && x.src.slug === "chl-28o/al-3" && x.tgt.slug === "chl-28n/al-1/t-2",
+    );
+    expect(f, "ЗКИ чл. 28о, ал. 3 → чл. 28н, ал. 1, т. 2").toBeDefined();
+    expect(f!.tier).toBe("probable");
+  });
 });

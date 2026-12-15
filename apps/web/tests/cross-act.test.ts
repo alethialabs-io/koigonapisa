@@ -186,4 +186,42 @@ describe("cross-act findings", () => {
     expect(r, "ЗКИ чл. 152в, ал. 1 → чл. 50").toBeDefined();
     expect(r!.tgt.act).toBe("unresolved");
   });
+
+  it("КСО's citations of the money laundering act resolve to ЗМИП's own provisions", () => {
+    const kso = getAct("kso")!;
+    const zmip = getAct("zmip")!;
+    expect(zmip, "ЗМИП is in the corpus").toBeDefined();
+    // чл. 344, ал. 12 "… чл. 122 от Закона за мерките срещу изпирането на пари"
+    const r = kso.references.find((x) => x.tgt.act === "zmip" && x.tgt.slug === "chl-122");
+    expect(r, "КСО → ЗМИП чл. 122").toBeDefined();
+    expect(zmip.units.some((u) => u.slug === "chl-122")).toBe(true);
+  });
+
+  it("ЗМИП чл. 9б is the old чл. 9в since ДВ бр. 84/2023, which also brought its ал. 1 – 5 into force", () => {
+    const zmip = getAct("zmip")!;
+    // "Досегашният чл. 9в става чл. 9б и в него се правят следните изменения …" (§ 6); § 59
+    // repeals the six-month deferral of чл. 9в, ал. 1 – 5 (бр. 60/2023, § 30, ал. 1, т. 1)
+    const al1 = zmip.units.find((x) => x.slug === "chl-9b/al-1")!;
+    expect(al1.versions.at(-1)!.text ?? "").toContain("по чл. 4, т. 16");
+    const al8 = zmip.units.find((x) => x.slug === "chl-9b/al-8")!;
+    expect(al8.versions.at(-1)!.text ?? "").toContain("наредба на министъра на правосъдието");
+    expect(zmip.units.some((u) => u.slug === "chl-9g/al-7")).toBe(true);
+  });
+
+  it("ЗМИП чл. 30, ал. 1, т. 1 reads euro: „2000 лв.“ in ДВ is „2 000 лв.“ in the text", () => {
+    const zmip = getAct("zmip")!;
+    const u = zmip.units.find((x) => x.slug === "chl-30/al-1/t-1")!;
+    const text = u.versions.at(-1)!.text ?? "";
+    expect(text).toContain("1000 евро");
+    expect(text).not.toContain("лв.");
+  });
+
+  it("ЗМИП чл. 46, ал. 1, т. 5 still cites ал. 5, which ДВ бр. 84/2023 put before the old one", () => {
+    const zmip = getAct("zmip")!;
+    const f = zmip.findings.find(
+      (x) => x.kind === "misdirected" && x.src.slug === "chl-46/al-1/t-5" && x.tgt.slug === "chl-46/al-5",
+    );
+    expect(f, "ЗМИП чл. 46, ал. 1, т. 5 → ал. 5").toBeDefined();
+    expect(f!.tier).toBe("probable");
+  });
 });

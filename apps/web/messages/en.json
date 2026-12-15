@@ -156,7 +156,8 @@
     "deliberateLede": "The rule judges them defective and the Lean kernel has recorded their verdict, but the legislator wrote or left them on purpose. They are not findings: they count neither among the findings nor in the act's health.",
     "deliberateCount": "{count, plural, one {# deliberate reference} other {# deliberate references}}, outside the findings count",
     "verdict": "kernel verdict",
-    "numbers": "At a glance"
+    "numbers": "At a glance",
+    "chapterCount": "{provisions, plural, one {# provision} other {# provisions}}{problems, plural, =0 {} one { · # problem} other { · # problems}}"
   },
   "inspector": {
     "eyebrow": "Proof inspector",

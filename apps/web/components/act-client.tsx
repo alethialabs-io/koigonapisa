@@ -25,6 +25,7 @@ export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" 
   const { day } = useDay();
   const t = useTranslations("status");
   const tk = useTranslations("kind");
+  const ta = useTranslations("act");
   const active = activeFindings(act.findings, act.references, targets, day);
   const roots = act.units.filter((u) => !u.parent);
   // one pass, not one scan of every unit per unit (ЗДвП has thousands)
@@ -75,11 +76,39 @@ export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" 
     );
   };
 
+  // Top-level chapters fold: a long act is a list of chapters, each opened when needed. A chapter
+  // with a problem on the day starts open.
+  const under = (slug: string): Unit[] => kids(slug).flatMap((c) => [c, ...under(c.slug)]);
+  const isChapter = (u: Unit) => u.path.at(-1)?.t === "chapter" || (Boolean(u.heading) && kids(u.slug).length > 0 && !versionAt(u, day)?.text);
   return (
     <ul aria-label={act.summary.short}>
-      {roots.map((u) => (
-        <Item key={u.slug} u={u} depth={0} />
-      ))}
+      {roots.map((u) => {
+        if (!isChapter(u)) return <Item key={u.slug} u={u} depth={0} />;
+        const inside = under(u.slug);
+        const slugs = new Set([u.slug, ...inside.map((c) => c.slug)]);
+        const problems = active.filter((f) => slugs.has(f.src.slug) || [...slugs].some((x) => f.src.slug.startsWith(`${x}/`))).length;
+        const provisions = inside.filter((c) => !isChapter(c)).length;
+        return (
+          <li key={u.slug} className="border-b border-border-faint">
+            <details open={problems > 0}>
+              <summary className="flex cursor-pointer items-baseline justify-between gap-3 py-2.5 text-[13.5px]">
+                <span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-tertiary">{u.label}</span>{" "}
+                  <span className="font-medium">{u.heading}</span>
+                </span>
+                <span className="shrink-0 text-[12.5px] tabular text-text-secondary">
+                  {ta("chapterCount", { provisions, problems })}
+                </span>
+              </summary>
+              <ul className="pb-3">
+                {kids(u.slug).map((c) => (
+                  <Item key={c.slug} u={c} depth={0} />
+                ))}
+              </ul>
+            </details>
+          </li>
+        );
+      })}
     </ul>
   );
 }

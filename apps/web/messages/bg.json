@@ -160,7 +160,8 @@
     "labyrinthLink": "Къде водят препратките",
     "referencesLabel": "Препратки",
     "kernelSummary": "Машинна проверка",
-    "numbers": "В числа"
+    "numbers": "В числа",
+    "chapterCount": "{provisions, plural, one {# разпоредба} other {# разпоредби}}{problems, plural, =0 {} one { · # проблем} other { · # проблема}}"
   },
   "inspector": {
     "eyebrow": "Доказателство",

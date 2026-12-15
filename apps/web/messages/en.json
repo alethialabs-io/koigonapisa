@@ -188,7 +188,9 @@
     "hint": "← → issue · Shift ← → year",
     "asOf": "data date",
     "inForce": "in force from {date}",
-    "noIssue": "entry into force"
+    "noIssue": "entry into force",
+    "open": "Change date",
+    "close": "Hide"
   },
   "graph": {
     "eyebrow": "Labyrinth",

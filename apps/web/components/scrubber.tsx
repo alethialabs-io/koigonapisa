@@ -4,7 +4,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
-import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { formatDate, formatDv } from "@/lib/format";
 import { stepStop, stopIndexAt, type Stop } from "@/lib/legal/timeline";
 import type { Lang } from "@/lib/trust";
@@ -20,6 +20,8 @@ export interface ScrubberLabels {
   asOf: string;
   noIssue: string;
   inForce: string; // contains {date}
+  open: string;
+  close: string;
 }
 
 function isTyping(el: EventTarget | null): boolean {
@@ -71,77 +73,96 @@ export function Scrubber({ stops, lang, labels }: { stops: Stop[]; lang: Lang; l
   // On a phone the track is a quarter as wide: only labels four times as far apart show.
   const coarse = new Set(yearTicks(stops.map((s) => s.day), 0.2).map((t) => t.i));
 
+  const [open, setOpen] = useState(false);
+  const prevBtn = (
+    <button
+      type="button"
+      onClick={() => setDay(stepStop(stops, day, -1).day)}
+      aria-label={labels.prev}
+      title={labels.prev}
+      className="flex size-8 flex-none items-center justify-center rounded-sm border border-border hover:bg-surface-muted"
+    >
+      <ChevronLeft className="size-4" aria-hidden="true" />
+    </button>
+  );
+  const nextBtn = (
+    <button
+      type="button"
+      onClick={() => setDay(stepStop(stops, day, 1).day)}
+      aria-label={labels.next}
+      title={labels.next}
+      className="flex size-8 flex-none items-center justify-center rounded-sm border border-border hover:bg-surface-muted"
+    >
+      <ChevronRight className="size-4" aria-hidden="true" />
+    </button>
+  );
   return (
     <>
-      <div aria-hidden="true" className="h-28" />
+      <div aria-hidden="true" className={open ? "h-28" : "h-14"} />
       <section
         aria-label={labels.label}
         className="fixed inset-x-0 bottom-0 z-[var(--z-sticky-bar)] border-t border-border bg-[color-mix(in_oklch,var(--background)_92%,transparent)] backdrop-blur-[10px]"
       >
-        <div className="vx-wrap flex flex-col gap-2 py-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <p className="vx-eyebrow">{labels.label}</p>
-            <p className="font-mono text-[12px] tabular text-text-primary" aria-live="polite">
+        <div className="vx-wrap flex flex-col gap-2 py-2.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            {open ? null : prevBtn}
+            <p className="text-[13px] tabular text-text-primary" aria-live="polite">
               <span className="font-medium">{formatDate(day, lang)}</span>
-              <span className="text-text-tertiary"> · {describe(current)}</span>
-              {day === asOf ? <span className="text-text-tertiary"> · {labels.asOf}</span> : null}
+              <span className="text-text-tertiary"> · {day === asOf ? labels.asOf : describe(current)}</span>
             </p>
+            {open ? null : nextBtn}
+            <span className="ml-auto flex items-center gap-2">
+              {day !== asOf ? (
+                <button
+                  type="button"
+                  onClick={() => setDay(asOf)}
+                  className="flex h-8 flex-none items-center gap-1.5 rounded-sm border border-border px-2.5 text-[12.5px] hover:bg-surface-muted"
+                >
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                  {labels.today}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setOpen((o) => !o)}
+                className="flex h-8 flex-none items-center rounded-sm border border-border px-2.5 text-[12.5px] hover:bg-surface-muted"
+              >
+                {open ? labels.close : labels.open}
+              </button>
+            </span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setDay(stepStop(stops, day, -1).day)}
-              aria-label={labels.prev}
-              title={labels.prev}
-              className="flex size-8 flex-none items-center justify-center rounded-sm border border-border hover:bg-surface-muted"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </button>
-            <div className="relative flex-1">
-              <input
-                type="range"
-                min={0}
-                max={Math.max(0, stops.length - 1)}
-                step={1}
-                value={idx}
-                onChange={(e) => setDay(stops[Number(e.target.value)]!.day)}
-                onKeyDown={onRangeKey}
-                aria-label={labels.label}
-                aria-valuetext={`${formatDate(day, lang)} · ${describe(current)}`}
-                className="h-6 w-full cursor-pointer accent-[var(--ink)]"
-              />
-              <div aria-hidden="true" className="pointer-events-none relative mx-[8px] h-4">
-                {years.map(({ i, y }) => (
-                  <span
-                    key={`${y}-${i}`}
-                    className={`absolute top-0 -translate-x-1/2 font-mono text-[10px] text-text-tertiary${coarse.has(i) ? "" : " hidden sm:block"}`}
-                    style={{ left: `${stops.length > 1 ? (i / (stops.length - 1)) * 100 : 0}%` }}
-                  >
-                    {y}
-                  </span>
-                ))}
+          {open ? (
+            <div className="flex items-center gap-2">
+              {prevBtn}
+              <div className="relative flex-1">
+                <input
+                  type="range"
+                  min={0}
+                  max={Math.max(0, stops.length - 1)}
+                  step={1}
+                  value={idx}
+                  onChange={(e) => setDay(stops[Number(e.target.value)]!.day)}
+                  onKeyDown={onRangeKey}
+                  aria-label={labels.label}
+                  aria-valuetext={`${formatDate(day, lang)} · ${describe(current)}`}
+                  className="h-6 w-full cursor-pointer accent-[var(--ink)]"
+                />
+                <div aria-hidden="true" className="pointer-events-none relative mx-[8px] h-4">
+                  {years.map(({ i, y }) => (
+                    <span
+                      key={`${y}-${i}`}
+                      className={`absolute top-0 -translate-x-1/2 font-mono text-[10px] text-text-tertiary${coarse.has(i) ? "" : " hidden sm:block"}`}
+                      style={{ left: `${stops.length > 1 ? (i / (stops.length - 1)) * 100 : 0}%` }}
+                    >
+                      {y}
+                    </span>
+                  ))}
+                </div>
               </div>
+              {nextBtn}
             </div>
-            <button
-              type="button"
-              onClick={() => setDay(stepStop(stops, day, 1).day)}
-              aria-label={labels.next}
-              title={labels.next}
-              className="flex size-8 flex-none items-center justify-center rounded-sm border border-border hover:bg-surface-muted"
-            >
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setDay(asOf)}
-              disabled={day === asOf}
-              className="hidden h-8 flex-none items-center gap-1.5 rounded-sm border border-border px-2.5 text-[12px] hover:bg-surface-muted disabled:opacity-40 sm:flex"
-            >
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-              {labels.today}
-            </button>
-          </div>
-          <p className="hidden font-mono text-[10.5px] text-text-tertiary sm:block">{labels.hint}</p>
+          ) : null}
         </div>
       </section>
     </>

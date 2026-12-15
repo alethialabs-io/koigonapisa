@@ -89,6 +89,8 @@ export function scrubberLabels(t: ((k: string) => string) & { raw: (k: string) =
     asOf: t("asOf"),
     noIssue: t("noIssue"),
     inForce: String(t.raw("inForce")),
+    open: t("open"),
+    close: t("close"),
   };
 }
 

@@ -115,7 +115,7 @@ def test_a_new_supplementary_section_beside_the_acts_own_sections() -> None:
               raw="След чл. 87 се създава „Допълнителна разпоредба“ с § 1:")  # fmt: skip
     steps = apply_group(st, [(ins, Change("amended", "z")), (ren[0], Change("amended", "z"))])
     assert all(s.ok for s in steps)
-    assert st.nodes["par-1a"].unknown
+    assert st.nodes["dr/par-1a"].unknown  # read in the ДР, as the kernel knows §§
     assert st.nodes["dr/par-1"].text.startswith("По смисъла")
 
 

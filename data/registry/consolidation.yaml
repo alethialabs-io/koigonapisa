@@ -944,7 +944,9 @@ acts:
     # most a signal (export.build.tier). Issues 1990–2002 are read from the issue PDFs:
     # 1990–1992 are scans without a text layer, transcribed from the page images and
     # checked against them; 1995–2002 are cut out with `murtvi parse dv-pdf`. Later issues
-    # are ДВ materials.
+    # are ДВ materials. The §§ of 1969 under „Изменение на други закони“ are read in the ДР
+    # (dr/par-5, -6, -7, -1а), as the seed export had them: the kernel knows a § only in a
+    # zone.
     base:
       unknown:
         from: {year: 1990, number: 94, date: "1990-11-23", idObj: 8842}

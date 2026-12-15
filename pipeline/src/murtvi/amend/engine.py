@@ -17,6 +17,7 @@ one. The kernel's ``misdirected`` check compares lineages.
 
 from __future__ import annotations
 
+import contextlib
 import datetime as _dt
 import re
 from collections.abc import Iterable
@@ -660,6 +661,12 @@ class ActState:
                     # "Създават се параграфи 13 – 21" (ДВ бр. 101/2006, § 50, ППЗДДС): new §§
                     # follow the § before them, in its zone
                     zones = zones_of(p[0].n - 1, 0) if p[0].s == 0 else zones_of(p[0].n, 0)
+                if not zones and self.unknown_base:
+                    # an act whose earliest text is not available: a § we hold nothing of
+                    # is read in the ДР, the one zone such an act has in the corpus (ЗАНН's
+                    # §§ of 1969 under „Изменение на други закони“; the kernel knows a §
+                    # only in a zone)
+                    zones = {"dr"}
                 if len(zones) != 1:
                     return p
                 zone = zones.pop()
@@ -2542,6 +2549,9 @@ def _comma_put(raw: str, anchor: str, new: str) -> Literal["before", "after"] | 
 
 def _blocked(state: ActState, op: AmendOp) -> bool:
     """The op's destination is still taken by a unit that the same § moves away later."""
+    if state.unknown_base:
+        with contextlib.suppress(StepError):
+            op = state._zoned(op)  # "§ 1" is the ДР's: the § it names is there
     if op.kind == "insert" and not op.sentence:
         return any(state.live(state._no_para(t)) is not None for t in op.targets)
     if op.kind == "renumber" and op.targets and len(op.targets) == len(op.to):

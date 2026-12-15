@@ -1,3 +1,5 @@
 packages:
   - "apps/*"
   - "packages/*"
+  # The film (Remotion) is standalone: keeping it out keeps Remotion out of the web install.
+  - "!apps/film"

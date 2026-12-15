@@ -83,6 +83,10 @@
     "other": "Other act"
   },
   "home": {
+    "film": {
+      "label": "Film: how one reference in the law leads to a repealed provision",
+      "captions": "Bulgarian"
+    },
     "eyebrow": "Where does the law lead?",
     "figure": "{count, plural, one {# dead reference} other {# dead references}}",
     "figureActs": "in {count, plural, one {# act} other {# acts}}",

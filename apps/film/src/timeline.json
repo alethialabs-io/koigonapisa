@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "beats": [
+    { "id": "open", "seconds": 4.5 },
+    { "id": "citing", "seconds": 8 },
+    { "id": "follow", "seconds": 7.5 },
+    { "id": "gazette", "seconds": 8.5 },
+    { "id": "deadEnd", "seconds": 8.5 },
+    { "id": "scale", "seconds": 8 },
+    { "id": "close", "seconds": 6.5 }
+  ]
+}

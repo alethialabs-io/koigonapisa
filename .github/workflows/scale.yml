@@ -277,10 +277,16 @@ jobs:
           retention-days: 3
           compression-level: 1
 
-  export-judge:
+  # every shard loads every act (the corpus is the whole list) and judges its own
+  export-judge-shard:
     needs: [params, export-plan, export-prepare]
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: true
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJSON(needs.export-plan.outputs.shards) }}
     env:
       MURTVI_DATA: ${{ github.workspace }}/scalework/data
     steps:
@@ -301,14 +307,61 @@ jobs:
           pattern: scale-prep-*
           path: scalework/prep
           merge-multiple: true
-      - name: Judge every act against all of them, write the export
+      - name: Judge this shard's acts against all of them
         working-directory: pipeline
         run: |
           set -o pipefail
           batch=(); [ -f "$W/data/batch.json" ] && batch=(--batch "$W/data/batch.json")
+          n=$(jq '.shards | length' "$W/data/export-plan.json")
           /usr/bin/time -v uv run python -m murtvi.export.shard judge --plan "$W/data/export-plan.json" \
-            --prep "$W/prep" --out "$W/export" "${batch[@]}" 2>&1 | { grep -v '^cached' || true; } | tee "$W/judge.log"
-          { echo '```'; grep -E "^\w+: |judged|Maximum resident|Elapsed" "$W/judge.log" | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            --prep "$W/prep" --out "$W/export" "${batch[@]}" --shard "${{ matrix.shard }}" --shards "$n" 2>&1 \
+            | { grep -v '^cached' || true; } | tee "$W/judge.log"
+          mkdir -p "$W/export/logs" && cp "$W/judge.log" "$W/export/logs/judge-${{ matrix.shard }}.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-judged-${{ matrix.shard }}
+          path: scalework/export
+          retention-days: 3
+
+  export-judge:
+    needs: [params, export-plan, export-judge-shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MURTVI_DATA: ${{ github.workspace }}/scalework/data
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            data/registry
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: scale-data
+          path: scalework/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-prep-*
+          path: scalework/prep
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-judged-*
+          path: scalework/export
+          merge-multiple: true
+      - name: Index and graph over every judged act
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          batch=(); [ -f "$W/data/batch.json" ] && batch=(--batch "$W/data/batch.json")
+          mv "$W/export/logs" "$W/logs"
+          cat "$W"/logs/judge-*.log > "$W/judge.log"
+          uv run python -m murtvi.export.shard judge --plan "$W/data/export-plan.json" \
+            --prep "$W/prep" --out "$W/export" "${batch[@]}" --index-only 2>&1 | tee -a "$W/judge.log"
+          { echo '```'; grep -E "^\w+: |judged|held back|zone|Maximum resident|Elapsed" "$W/judge.log" | tail -120; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: scale-export-uncertified

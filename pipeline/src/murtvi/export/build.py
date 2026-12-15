@@ -3384,10 +3384,14 @@ def judge_all(
     out: FsPath,
     as_of: str,
     extra_held: list[HeldBack] | None = None,
+    only: set[str] | None = None,
+    write_index: bool = True,
 ) -> ExportResult:
     """Judge every act's references against all the prepared acts (#112) and write the
     export: acts, consolidation logs, index and graph. Automatic acts with too many failed
-    steps are held back (``hold_back``); ``extra_held`` lists laws not built at all."""
+    steps are held back (``hold_back``); ``extra_held`` lists laws not built at all. With
+    ``only``, just those acts are judged and written (one shard of the judging; every act is
+    still in the corpus); ``write_index=False`` leaves the index and graph to the last shard."""
     acts: list[Act] = []
     cons: list[Consolidated] = []
     prepared, held = hold_back(prepared)
@@ -3402,6 +3406,8 @@ def judge_all(
     for p in prepared:
         c = p.c
         slug = c.slug
+        if only is not None and slug not in only:
+            continue
         a = finish_act(p, as_of, corpus=corpus, targets=targets)
         if cap_automatic(a, by_slug):
             a.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), a.findings)
@@ -3427,6 +3433,8 @@ def judge_all(
         )
         acts.append(a)
         cons.append(c)
+    if not write_index:
+        return ExportResult(acts, cons, out)
     present = sorted((out / "acts").glob("*.json"))
     all_acts = [Act.model_validate_json(p.read_text(encoding="utf-8")) for p in present]
     built = build_index(all_acts, as_of)

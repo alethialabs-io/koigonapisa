@@ -155,10 +155,14 @@ def prepare(
 
 @app.command()
 def judge(
+    *,
     plan_file: Annotated[Path, typer.Option("--plan")],
     prep: Annotated[Path, typer.Option(help="Directory with every shard's pickle.")],
     out: Annotated[Path, typer.Option(help="Export directory to write.")],
     batch: Annotated[Path | None, typer.Option(help="bulk batch's batch.json")] = None,
+    shard: Annotated[int | None, typer.Option(help="Judge only this shard's acts.")] = None,
+    shards: Annotated[int, typer.Option(help="Judging shards (with --shard).")] = 1,
+    index_only: Annotated[bool, typer.Option(help="Write only index and graph.")] = False,
 ) -> None:
     """Judge every act against all of them and write the export (as ``murtvi export``).
     Automatic acts that failed to build, or were not built (``batch``), are listed in the
@@ -192,7 +196,14 @@ def judge(
         raise typer.BadParameter(f"no prepared act for {missing}")
     t0 = time.monotonic()
     order = [s for s in doc["order"] if s in by]
-    res = judge_all([by[s] for s in order], out=out, as_of=doc["asOf"], extra_held=held)
+    only: set[str] | None = None
+    if index_only:
+        only = set()
+    elif shard is not None:
+        weights = {s: len(by[s].refs) + len(by[s].units) for s in order}
+        only = set(cut(order, reg, weights, shards)[shard]) if shard < shards else set()
+    res = judge_all([by[s] for s in order], out=out, as_of=doc["asOf"], extra_held=held,
+                    only=only, write_index=shard is None)  # fmt: skip
     for a, c in zip(res.acts, res.consolidated, strict=True):
         kinds: dict[str, int] = {}
         for f in a.findings:
@@ -203,6 +214,9 @@ def judge(
             f"{len(a.references)} references, findings {kinds or 'none'}, "
             f"deliberate {len(a.deliberate or [])}, health {a.summary.health.score}"
         )
+    if shard is not None:
+        typer.echo(f"judged shard {shard}: {len(res.acts)} acts in {time.monotonic() - t0:.0f} s")
+        return
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
     for h in index.get("heldBack") or []:
         typer.echo(f"held back: {h.get('slug') or h['short']}: {h['reason']}: {h.get('detail')}")

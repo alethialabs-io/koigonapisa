@@ -91,6 +91,9 @@ def test_kz_readings(registry: Registry) -> None:
         "наказанието по ал. 1, т. 1 е 800 лв., а по ал. 1, т. 2 – 4000 лв.", "chl-47/al-2", registry
     )
     assert [s for _, s in got] == ["chl-47/al-1/t-1", "chl-47/al-1/t-2"]
+    # ЗДДС чл. 14а, ал. 6: "на стока" is no rate
+    got = _refs("по ал. 1, т. 1 – 3 на стока, се счита", "chl-47/al-2", registry)
+    assert [s for _, s in got] == ["chl-47/al-1/t-1", "chl-47/al-1/t-2", "chl-47/al-1/t-3"]
     got = _refs("за нарушения по ал. 2, т. 2 – 20 000 до 10 000 000 лв.", "chl-47/al-1", registry)
     assert [s for _, s in got] == ["chl-47/al-2/t-2"]
     # КЗ чл. 16, т. 4: points of the act's own annex

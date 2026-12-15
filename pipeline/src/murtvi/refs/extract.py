@@ -138,7 +138,9 @@ _AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|а
 _RATE_AFTER_DASH_RE = re.compile(
     r"(?<=[–-] )\d+(?:[ \u00a0]\d{3})*(?:,\d+)?"
     # "по ал. 2, т. 2 – 20 000 до 10 000 000 лв." (КЗ чл. 646а, ал. 3, т. 4): a range of amounts
-    r"(?=(?:\s+до\s+\d+(?:[ \u00a0]\d{3})*(?:,\d+)?)?\s*(?:на\s+сто|%|процент|лв\.|лева|евро))"
+    r"(?=(?:\s+до\s+\d+(?:[ \u00a0]\d{3})*(?:,\d+)?)?\s*"
+    # "на сто" as words: "по ал. 5, т. 1 – 3 на стока" (ЗДДС чл. 14а, ал. 6) is a range
+    r"(?:на\s+сто(?![а-я])|%|процент|лв\.|лева(?![а-я])|евро(?![а-я])))"
 )
 #: An annex of another act named a few words after the citation, the words between being
 #: the annex's own parts and titles ("…, раздел I, буква „б“ – „анюитети“, от приложение № 1

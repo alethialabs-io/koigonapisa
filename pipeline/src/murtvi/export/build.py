@@ -1500,7 +1500,9 @@ class _Span:
     rec: VersionRec
 
 
-def _reaffirmed(units: dict[str, Unit], src: str, tgt: str, intended: int | None) -> int | None:
+def _reaffirmed(
+    units: dict[str, Unit], src: str, tgt: str, intended: int | None, stop: str | None
+) -> int | None:
     """ "за нарушения по ал. 1, т. 15 – от …" (ЗПФИ чл. 290, ал. 2, т. 12, of 2018): бр.
     25/2022 repealed т. 15; бр. 99/2025 created a new т. 15 and, in the same law, rewrote the
     fines of the points that cite it. A law that creates the unit now at the cited number and
@@ -1512,6 +1514,8 @@ def _reaffirmed(units: dict[str, Unit], src: str, tgt: str, intended: int | None
     born = next((v for v in tu.versions if v.lineage == now), None)
     if born is None or now == intended or born.cause is None or born.cause.type != "inserted":
         return intended
+    if stop is not None and stop <= born.span.from_:
+        return intended  # the citation is gone before the new unit comes (КСО чл. 124, ал. 1)
     by = born.cause.by.act if born.cause.by else None
     # the citing unit's own words amended by that law (moving it is no new choice)
     if by and any(v.cause is not None and v.cause.type == "amended" and v.cause.by is not None
@@ -1716,8 +1720,11 @@ def build_references(
                     # which бр. 99/2025 made ал. 9 with its points, meant ал. 8, т. 1. The part
                     # of the cited path the citing unit shares is read where it stood then.
                     wp = parse_slug(was)
+                    # only the units around the citing one: its own number, if it moved, is
+                    # not the cited one's ("по т. 35" in КЗ ДР § 1, т. 35, which бр. 84/2023
+                    # made of т. 34, still means т. 35)
                     nk = 0
-                    while nk < min(len(m.path), len(src_path)) and m.path[nk] == src_path[nk]:
+                    while nk < min(len(m.path), len(src_path) - 1) and m.path[nk] == src_path[nk]:
                         nk += 1
                     if (
                         nk > 0
@@ -1726,7 +1733,7 @@ def build_references(
                     ):
                         tgt_then = (*wp[:nk], *m.path[nk:])
                 intended = _lineage_at(by_slug, path_slug(tgt_then), since)
-                intended = _reaffirmed(by_slug, slug, path_slug(m.path), intended)
+                intended = _reaffirmed(by_slug, slug, path_slug(m.path), intended, sp.stop)
             refs.append(
                 Reference.model_validate(
                     {

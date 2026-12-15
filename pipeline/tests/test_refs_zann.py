@@ -103,6 +103,13 @@ def test_kz_readings(registry: Registry) -> None:
         registry,
     )
     assert {a for a, _ in got} == {UNRESOLVED}
+    got = _refs("по т. 1 и/или 2 от раздел II, буква „А“ от приложение № 1, може", "chl-47/al-1",
+                registry)  # fmt: skip
+    assert {a for a, _ in got} == {UNRESOLVED}
+    # ППЗДДС чл. 112, ал. 4: the act's own алинея, though an annex is named further on
+    got = _refs("по ал. 2 в дневника, като попълва колони 01 - 07 на приложение № 10.",
+                "chl-47/al-1", registry)  # fmt: skip
+    assert got == [("zann", "chl-47/al-2")]
     # КЗ чл. 458, ал. 1: "от същия раздел" of an annex
     got = _refs("по т. 1, 2 или 3 от същия раздел и по-специално", "chl-47/al-1", registry)
     assert {a for a, _ in got} == {UNRESOLVED}

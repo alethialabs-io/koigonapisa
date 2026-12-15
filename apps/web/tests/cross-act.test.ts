@@ -175,4 +175,15 @@ describe("cross-act findings", () => {
     expect(f, "ЗКИ чл. 28о, ал. 3 → чл. 28н, ал. 1, т. 2").toBeDefined();
     expect(f!.tier).toBe("probable");
   });
+
+  it("ЗКИ чл. 152в, ал. 1 cites чл. 50 of the PEPP Regulation, not its own: no finding", () => {
+    const zki = getAct("zki")!;
+    // "… глави IV и V, чл. 50 и глава VII от същия регламент" (ДВ бр. 85/2023)
+    expect(zki.findings.some((x) => x.src.slug === "chl-152v/al-1")).toBe(false);
+    const r = zki.references.find(
+      (x) => x.src.slug === "chl-152v/al-1" && x.quote === "чл. 50",
+    );
+    expect(r, "ЗКИ чл. 152в, ал. 1 → чл. 50").toBeDefined();
+    expect(r!.tgt.act).toBe("unresolved");
+  });
 });

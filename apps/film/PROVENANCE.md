@@ -66,3 +66,9 @@ package on its own (`pnpm install --ignore-workspace`; it is outside the pnpm wo
 `scripts/facts.mjs`, renders `film.mp4` (h264) and `film-poster.jpg` (the `Poster` composition),
 writes `film.bg.vtt`, and commits the three to `apps/web/public/film/`. Stills of each beat are
 uploaded as the run's artifact. Locally, use `remotion still` only.
+
+## Renders
+
+| Date | Run | Export | Result |
+|---|---|---|---|
+| 15.12.2026 | [49509335576](https://github.com/alethialabs-io/koigonapisa/actions/runs/49509335576) | 15.12.2026 (103 dead references in 22 of 31 acts) | h264 1920×1080, 51.5 s, CRF 26, 1 736 627 bytes; poster 94 018 bytes |

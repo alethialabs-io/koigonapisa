@@ -15,11 +15,6 @@ on:
       address:
         description: "Address on the last card"
         default: "koigonapisa.bg"
-  # Temporary, until this workflow is on main (workflow_dispatch needs it there): render on pushes
-  # to the film branch. Removed again after the first render.
-  push:
-    branches: [home-film]
-    paths: ["apps/film/**", ".github/workflows/render-film.yml"]
 permissions:
   contents: write
 concurrency:

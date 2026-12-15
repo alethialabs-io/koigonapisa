@@ -117,6 +117,8 @@ jobs:
           sparse-checkout: |
             data/export
             scripts
+      - name: Per act
+        run: cat "$W/report.md" "$W/compare.md" 2>/dev/null || true
       - name: Compare
         run: |
           if [ ! -f cmp/data/export/index.json ]; then

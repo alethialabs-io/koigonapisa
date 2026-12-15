@@ -4,9 +4,9 @@ name: web
 on:
   # every branch: corpus branches change the export (data/export.json) without a PR, and the web parses it
   push:
-    paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "pnpm-lock.yaml", ".github/workflows/web.yml"]
+    paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "scripts/export-store.py", "pnpm-lock.yaml", ".github/workflows/web.yml"]
   pull_request:
-    paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "pnpm-lock.yaml", ".github/workflows/web.yml"]
+    paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "scripts/export-store.py", "pnpm-lock.yaml", ".github/workflows/web.yml"]
 permissions:
   contents: read
 jobs:

@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.4,
-      "references": 1963,
+      "references": 1964,
       "findings": {
         "proven": 0,
         "probable": 20,
@@ -29,8 +29,8 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 2731,
-      "ok": 1831,
+      "checked": 2732,
+      "ok": 1832,
       "inactive": 879,
       "defect": 21,
       "outOfScope": 148,
@@ -43,10 +43,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2879,
-      "inScope": 2731,
-      "outside": 59,
-      "wholeAct": 89,
+      "extracted": 2880,
+      "inScope": 2732,
+      "outside": 58,
+      "wholeAct": 90,
       "steps": 1197,
       "failedSteps": 363,
       "failedAnnexSteps": 338,
@@ -197598,6 +197598,56 @@
       }
     },
     {
+      "id": "ppzdds-chl-64-al-2-t-2-b-a--r1",
+      "src": {
+        "act": "ppzdds",
+        "path": [
+          {
+            "t": "art",
+            "n": 64,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 64, ал. 2, т. 2, б. „а“ от ППЗДДС",
+        "slug": "chl-64/al-2/t-2/b-a"
+      },
+      "tgt": {
+        "act": "zki",
+        "path": [],
+        "label": "ЗКИ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за кредитните институции",
+      "start": 50,
+      "end": 81,
+      "live": {
+        "from": "2007-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "ppzdds-chl-64-al-2-t-2-b-b--r1",
       "src": {
         "act": "ppzdds",
@@ -254763,7 +254813,7 @@
         "slug": "chl-83a/al-1/t-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zki",
         "path": [
           {
             "t": "art",
@@ -254778,7 +254828,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 60, ал. 3 от Закона за кредитните институции",
+        "label": "чл. 60, ал. 3 от ЗКИ",
         "slug": "chl-60/al-3"
       },
       "kind": "explicit",
@@ -254789,7 +254839,9 @@
         "from": "2008-04-15"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.PpzddsRefs1.v21000030720_10_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -329867,7 +329919,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -329977,7 +330029,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330087,7 +330139,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330203,7 +330255,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330319,7 +330371,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330406,7 +330458,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330517,11 +330569,11 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 19, ал. 3 от ПЗР на ППЗДДС препраща към чл. 39, ал. 6 от ППЗДДС, която е отменена с ДВ, бр. 39 от 2008 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 39, ал. 4 - 7 на този правилник“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "bg": "§ 19, ал. 3 от ПЗР на ППЗДДС препраща към чл. 39, ал. 6 от ППЗДДС, която е отменена с ДВ, бр. 39 от 2008 г.. Препратката не води до действаща разпоредба. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по реда на чл. 39, ал. 4 - 7 на този правилник“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не неработеща препратка.",
         "en": "§ 19(3) of the Transitional and Final Provisions of ППЗДДС cites Art. 39(6) of ППЗДДС, which has been repealed by State Gazette No. 39/2008. The reference leads to no provision in force. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по реда на чл. 39, ал. 4 - 7 на този правилник“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
       },
       "timing": {
@@ -330629,7 +330681,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330739,7 +330791,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330863,7 +330915,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -330987,7 +331039,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331097,7 +331149,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331201,7 +331253,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331305,7 +331357,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331415,7 +331467,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331525,7 +331577,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331635,7 +331687,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331739,7 +331791,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331843,7 +331895,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -331947,7 +331999,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -332034,7 +332086,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -26270,13 +26270,14 @@
         ],
         "raw": "В § 7, ал. 1 се създава т. 13:"
       },
-      "ok": false,
-      "reason": "numbering clash never resolved: dr/par-7/al-1/t-13 is also zpk-2025-54's dr/par-7/al-1/t-13 (from 2025-07-08)",
+      "ok": true,
+      "reason": null,
       "touched": [
         "dr/par-7/al-1/t-13"
       ],
       "warnings": [
-        "numbering clash: dr/par-7/al-1/t-13 is also zpk-2025-54's dr/par-7/al-1/t-13 (from 2025-07-08); kept aside until a later law numbers it"
+        "numbering clash: dr/par-7/al-1/t-13 is also zpk-2025-54's dr/par-7/al-1/t-13 (from 2025-07-08); kept aside until a later law numbers it",
+        "dr/par-7/al-1/t-13 once zid-zpptsk-2026-25 moved the other unit of that number, named by its words"
       ]
     },
     {
@@ -27722,9 +27723,12 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "dr/par-7/al-1/t-14"
+        "dr/par-7/al-1/t-14",
+        "dr/par-7/al-1/t-13"
       ],
-      "warnings": []
+      "warnings": [
+        "the unit kept aside (dr/par-7/al-1/t-13 is also zpk-2025-54's dr/par-7/al-1/t-13 (from 2025-07-08)) keeps its number"
+      ]
     },
     {
       "scope": "body",

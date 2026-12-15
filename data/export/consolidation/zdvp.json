@@ -33241,6 +33241,32 @@
       "inForce": "2019-01-01",
       "inForceRule": "от 2019-01-01",
       "op": {
+        "kind": "repeal",
+        "unit": "§ 3, т. 1",
+        "targets": [
+          {
+            "slug": "chl-102/al-1/t-2",
+            "label": "чл. 102, ал. 1, т. 2"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1 и в нея т. 2 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-102/al-1/t-2"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-zdvp-2018-105",
+      "dv": "бр. 105/2018",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=132873",
+      "instruction": "§ 3",
+      "inForce": "2019-01-01",
+      "inForceRule": "от 2019-01-01",
+      "op": {
         "kind": "insert",
         "unit": "§ 3, т. 2",
         "targets": [

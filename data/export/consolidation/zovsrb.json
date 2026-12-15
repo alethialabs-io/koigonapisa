@@ -12532,6 +12532,38 @@
       "inForce": "2016-07-01",
       "inForceRule": "от деня на обнародването",
       "op": {
+        "kind": "repeal",
+        "unit": "§ 53, т. 1",
+        "act": "Закона за отбраната и въоръжените сили на Република България",
+        "targets": [
+          {
+            "slug": "chl-40/al-1/t-2",
+            "label": "чл. 40, ал. 1, т. 2"
+          },
+          {
+            "slug": "chl-40/al-1/t-3",
+            "label": "чл. 40, ал. 1, т. 3"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1 и в нея т. 2 и 3 се отменят."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-40/al-1/t-2",
+        "chl-40/al-1/t-3"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-zeu-2016-50",
+      "dv": "бр. 50/2016",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=104959",
+      "instruction": "§ 53",
+      "inForce": "2016-07-01",
+      "inForceRule": "от деня на обнародването",
+      "op": {
         "kind": "insert",
         "unit": "§ 53, т. 2",
         "act": "Закона за отбраната и въоръжените сили на Република България",
@@ -15730,6 +15762,37 @@
         "chl-165/al-1/t-8",
         "chl-165/al-1/t-9",
         "chl-165/al-1/t-11"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-zovsrb-2016-98",
+      "dv": "бр. 98/2016",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=109662",
+      "instruction": "§ 57",
+      "inForce": "2016-12-13",
+      "inForceRule": "ЗНА чл. 40, ал. 1: три дни след обнародването",
+      "op": {
+        "kind": "repeal",
+        "unit": "§ 57, т. 1",
+        "targets": [
+          {
+            "slug": "chl-165/al-1/t-8",
+            "label": "чл. 165, ал. 1, т. 8"
+          },
+          {
+            "slug": "chl-165/al-1/t-9",
+            "label": "чл. 165, ал. 1, т. 9"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1 и в нея т. 8 и 9 се отменят."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-165/al-1/t-8",
+        "chl-165/al-1/t-9"
       ],
       "warnings": []
     },

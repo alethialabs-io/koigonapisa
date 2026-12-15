@@ -46,7 +46,7 @@
       "inScope": 1554,
       "outside": 123,
       "wholeAct": 121,
-      "steps": 1582,
+      "steps": 1583,
       "failedSteps": 38,
       "failedAnnexSteps": 10,
       "signalRanges": 1,
@@ -3181,7 +3181,7 @@
         "date": "2018-12-18",
         "idObj": 8699
       },
-      "change": "Изменен с ЗИД на ЗДвП: 46 приложени промени",
+      "change": "Изменен с ЗИД на ЗДвП: 47 приложени промени",
       "units": [
         "chl-91/al-3",
         "chl-100/al-2",
@@ -44433,7 +44433,7 @@
           "published": "2018-12-18",
           "status": "pending",
           "cause": {
-            "type": "renumbered",
+            "type": "repealed",
             "dv": {
               "year": 2018,
               "number": 105,
@@ -44452,21 +44452,7 @@
               ],
               "label": "§ 3 от ЗИД на ЗДвП (ДВ, бр. 105 от 2018 г.)",
               "slug": "par-3"
-            },
-            "from": [
-              {
-                "t": "art",
-                "n": 102,
-                "s": 0,
-                "sup": 0
-              },
-              {
-                "t": "item",
-                "n": 2,
-                "s": 0,
-                "sup": 0
-              }
-            ]
+            }
           },
           "text": "за движение по републиканските пътища, включени в трансевропейската пътна мрежа, и по такива, които са извън нея, или по техни участъци без закупен и залепен винетен стикер, валиден към момента на предоставянето.",
           "textSha256": "f5e946b29e886eafa7b29b739c3c7b63ba1ac5326e9099d9c4cbde300dfabaa4",
@@ -44478,9 +44464,9 @@
             "from": "2019-01-01"
           },
           "published": "2018-12-18",
-          "status": "live",
+          "status": "repealed",
           "cause": {
-            "type": "renumbered",
+            "type": "repealed",
             "dv": {
               "year": 2018,
               "number": 105,
@@ -44499,24 +44485,8 @@
               ],
               "label": "§ 3 от ЗИД на ЗДвП (ДВ, бр. 105 от 2018 г.)",
               "slug": "par-3"
-            },
-            "from": [
-              {
-                "t": "art",
-                "n": 102,
-                "s": 0,
-                "sup": 0
-              },
-              {
-                "t": "item",
-                "n": 2,
-                "s": 0,
-                "sup": 0
-              }
-            ]
+            }
           },
-          "text": "за движение по републиканските пътища, включени в трансевропейската пътна мрежа, и по такива, които са извън нея, или по техни участъци без закупен и залепен винетен стикер, валиден към момента на предоставянето.",
-          "textSha256": "f5e946b29e886eafa7b29b739c3c7b63ba1ac5326e9099d9c4cbde300dfabaa4",
           "consolidation": "derived",
           "lineage": 1748
         }
@@ -242095,7 +242065,7 @@
         "to": "2016-04-15"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v24000006144_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v25000006144_18_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -242210,7 +242180,7 @@
         "to": "2019-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v24000006656_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v25000006656_18_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -242323,7 +242293,7 @@
         "from": "2019-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v24000007168_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v25000007168_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -242552,7 +242522,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -243053,7 +243023,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 11,
         "verdict": "ok"
       }
@@ -244080,7 +244050,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 14,
         "verdict": "ok"
       }
@@ -253706,7 +253676,7 @@
         "from": "2021-03-19"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000018448_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000018448_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -266518,7 +266488,7 @@
         "to": "2015-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -266572,7 +266542,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -266626,7 +266596,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -266719,7 +266689,7 @@
         "to": "2004-10-02"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -266929,7 +266899,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 12,
         "verdict": "inactive"
       }
@@ -266994,7 +266964,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 13,
         "verdict": "ok"
       }
@@ -267048,7 +267018,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 42,
         "verdict": "inactive"
       }
@@ -267108,7 +267078,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 43,
         "verdict": "inactive"
       }
@@ -267167,7 +267137,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 44,
         "verdict": "ok"
       }
@@ -267233,7 +267203,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 6,
         "verdict": "inactive"
       }
@@ -267299,7 +267269,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 7,
         "verdict": "inactive"
       }
@@ -267365,7 +267335,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 8,
         "verdict": "inactive"
       }
@@ -267431,7 +267401,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 9,
         "verdict": "inactive"
       }
@@ -267497,7 +267467,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 10,
         "verdict": "inactive"
       }
@@ -267563,7 +267533,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 11,
         "verdict": "inactive"
       }
@@ -267629,7 +267599,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 12,
         "verdict": "inactive"
       }
@@ -267695,7 +267665,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 13,
         "verdict": "inactive"
       }
@@ -267761,7 +267731,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 14,
         "verdict": "inactive"
       }
@@ -267827,7 +267797,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 15,
         "verdict": "inactive"
       }
@@ -267893,7 +267863,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 16,
         "verdict": "inactive"
       }
@@ -267959,7 +267929,7 @@
         "to": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 17,
         "verdict": "inactive"
       }
@@ -268052,7 +268022,7 @@
         "to": "2007-06-30"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -271659,7 +271629,7 @@
         "to": "2011-05-24"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 6,
         "verdict": "inactive"
       }
@@ -271758,7 +271728,7 @@
         "to": "2015-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 7,
         "verdict": "inactive"
       }
@@ -271850,7 +271820,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 8,
         "verdict": "ok"
       }
@@ -274181,7 +274151,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 49,
         "verdict": "inactive"
       }
@@ -274234,7 +274204,7 @@
         "from": "2023-02-10"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 21,
         "verdict": "ok"
       }
@@ -276140,7 +276110,7 @@
         "from": "2021-03-19"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000001536_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000001536_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -276262,7 +276232,7 @@
         "to": "2015-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 39,
         "verdict": "inactive"
       }
@@ -288864,7 +288834,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 22,
         "verdict": "inactive"
       }
@@ -288930,7 +288900,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 23,
         "verdict": "inactive"
       }
@@ -288996,7 +288966,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 24,
         "verdict": "inactive"
       }
@@ -289062,7 +289032,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 25,
         "verdict": "inactive"
       }
@@ -289128,7 +289098,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 26,
         "verdict": "inactive"
       }
@@ -289194,7 +289164,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 27,
         "verdict": "inactive"
       }
@@ -289248,7 +289218,7 @@
         "from": "2012-06-26"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000001536_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000001536_18_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -294766,7 +294736,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 15,
         "verdict": "inactive"
       }
@@ -294826,7 +294796,7 @@
         "to": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 16,
         "verdict": "inactive"
       }
@@ -301128,7 +301098,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 9,
         "verdict": "ok"
       }
@@ -301321,7 +301291,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 19,
         "verdict": "ok"
       }
@@ -301380,7 +301350,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 20,
         "verdict": "ok"
       }
@@ -301439,7 +301409,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -301498,7 +301468,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -301871,7 +301841,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -301930,7 +301900,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 21,
         "verdict": "ok"
       }
@@ -301984,7 +301954,7 @@
         "to": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 22,
         "verdict": "inactive"
       }
@@ -302517,7 +302487,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -302577,7 +302547,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 24,
         "verdict": "inactive"
       }
@@ -302637,7 +302607,7 @@
         "to": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 26,
         "verdict": "inactive"
       }
@@ -302697,7 +302667,7 @@
         "to": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -302757,7 +302727,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 27,
         "verdict": "inactive"
       }
@@ -302817,7 +302787,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -302877,7 +302847,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -302936,7 +302906,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 28,
         "verdict": "ok"
       }
@@ -302995,7 +302965,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -303054,7 +303024,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -303107,7 +303077,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -303167,7 +303137,7 @@
         "to": "2019-07-30"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 29,
         "verdict": "inactive"
       }
@@ -303830,7 +303800,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -303884,7 +303854,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 31,
         "verdict": "inactive"
       }
@@ -304157,7 +304127,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 32,
         "verdict": "ok"
       }
@@ -304384,7 +304354,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -304503,7 +304473,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -305329,7 +305299,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -305813,7 +305783,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 34,
         "verdict": "inactive"
       }
@@ -306504,7 +306474,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 40,
         "verdict": "ok"
       }
@@ -307029,7 +306999,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -307082,7 +307052,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -307189,7 +307159,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 41,
         "verdict": "ok"
       }
@@ -307242,7 +307212,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -307295,7 +307265,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -307736,7 +307706,7 @@
         "to": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 10,
         "verdict": "inactive"
       }
@@ -307955,7 +307925,7 @@
         "to": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 20,
         "verdict": "inactive"
       }
@@ -308015,7 +307985,7 @@
         "to": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 47,
         "verdict": "inactive"
       }
@@ -308230,7 +308200,7 @@
         "from": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 9,
         "verdict": "ok"
       }
@@ -308445,7 +308415,7 @@
         "from": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 18,
         "verdict": "ok"
       }
@@ -308498,7 +308468,7 @@
         "from": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 19,
         "verdict": "ok"
       }
@@ -308557,7 +308527,7 @@
         "from": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 46,
         "verdict": "ok"
       }
@@ -309096,7 +309066,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 50,
         "verdict": "ok"
       }
@@ -310472,7 +310442,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 9,
         "verdict": "ok"
       }
@@ -311103,7 +311073,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 53,
         "verdict": "inactive"
       }
@@ -311330,7 +311300,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 11,
         "verdict": "ok"
       }
@@ -311383,7 +311353,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 54,
         "verdict": "ok"
       }
@@ -311430,7 +311400,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -311484,7 +311454,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 55,
         "verdict": "inactive"
       }
@@ -311867,7 +311837,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 56,
         "verdict": "ok"
       }
@@ -311914,7 +311884,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -312303,7 +312273,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 12,
         "verdict": "ok"
       }
@@ -312357,7 +312327,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 57,
         "verdict": "inactive"
       }
@@ -312410,7 +312380,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 58,
         "verdict": "ok"
       }
@@ -312457,7 +312427,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -312511,7 +312481,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 59,
         "verdict": "inactive"
       }
@@ -312839,7 +312809,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 0,
         "verdict": "ok"
       }
@@ -312886,7 +312856,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -313221,7 +313191,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 13,
         "verdict": "ok"
       }
@@ -313275,7 +313245,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 1,
         "verdict": "inactive"
       }
@@ -313603,7 +313573,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 2,
         "verdict": "ok"
       }
@@ -313650,7 +313620,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 7,
         "verdict": "ok"
       }
@@ -313985,7 +313955,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 14,
         "verdict": "ok"
       }
@@ -314038,7 +314008,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 32,
         "verdict": "ok"
       }
@@ -314091,7 +314061,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 18,
         "verdict": "ok"
       }
@@ -314144,7 +314114,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 3,
         "verdict": "ok"
       }
@@ -314197,7 +314167,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 4,
         "verdict": "ok"
       }
@@ -314250,7 +314220,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 5,
         "verdict": "ok"
       }
@@ -314359,7 +314329,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 51,
         "verdict": "inactive"
       }
@@ -314413,7 +314383,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 28,
         "verdict": "inactive"
       }
@@ -314467,7 +314437,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 12,
         "verdict": "inactive"
       }
@@ -314628,7 +314598,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 52,
         "verdict": "ok"
       }
@@ -314681,7 +314651,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 29,
         "verdict": "ok"
       }
@@ -314734,7 +314704,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 13,
         "verdict": "ok"
       }
@@ -314781,7 +314751,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -315228,7 +315198,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 10,
         "verdict": "ok"
       }
@@ -315770,7 +315740,7 @@
         "to": "2024-02-13"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 7,
         "verdict": "inactive"
       }
@@ -315989,7 +315959,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 8,
         "verdict": "inactive"
       }
@@ -316204,7 +316174,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 6,
         "verdict": "ok"
       }
@@ -316251,7 +316221,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 8,
         "verdict": "ok"
       }
@@ -316305,7 +316275,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 9,
         "verdict": "inactive"
       }
@@ -316685,7 +316655,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 10,
         "verdict": "ok"
       }
@@ -316961,7 +316931,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 11,
         "verdict": "inactive"
       }
@@ -317074,7 +317044,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 10,
         "verdict": "ok"
       }
@@ -317133,7 +317103,7 @@
         "from": "2019-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 12,
         "verdict": "ok"
       }
@@ -317551,7 +317521,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 13,
         "verdict": "inactive"
       }
@@ -317604,7 +317574,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_1",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_1",
         "index": 14,
         "verdict": "ok"
       }
@@ -317651,7 +317621,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 11,
         "verdict": "ok"
       }
@@ -318086,7 +318056,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -318145,7 +318115,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 10,
         "verdict": "ok"
       }
@@ -318198,7 +318168,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -318289,7 +318259,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 7,
         "verdict": "ok"
       }
@@ -318348,7 +318318,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 45,
         "verdict": "ok"
       }
@@ -318401,7 +318371,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 8,
         "verdict": "ok"
       }
@@ -318508,7 +318478,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 48,
         "verdict": "ok"
       }
@@ -318561,7 +318531,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000004608_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000004608_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -318614,7 +318584,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000004608_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000004608_18_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -318667,7 +318637,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000004608_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000004608_18_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -318720,7 +318690,7 @@
         "from": "2019-08-16"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 11,
         "verdict": "ok"
       }
@@ -322271,7 +322241,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 30,
         "verdict": "inactive"
       }
@@ -322325,7 +322295,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 14,
         "verdict": "inactive"
       }
@@ -322379,7 +322349,7 @@
         "to": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 15,
         "verdict": "inactive"
       }
@@ -322492,7 +322462,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 31,
         "verdict": "ok"
       }
@@ -322545,7 +322515,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 16,
         "verdict": "ok"
       }
@@ -322598,7 +322568,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005136_18_0",
         "index": 17,
         "verdict": "ok"
       }
@@ -322777,7 +322747,7 @@
         "from": "2023-02-10"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005128_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005128_18_0",
         "index": 33,
         "verdict": "ok"
       }
@@ -324608,7 +324578,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 16,
         "verdict": "ok"
       }
@@ -328648,7 +328618,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 25,
         "verdict": "ok"
       }
@@ -328725,7 +328695,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000013312_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000013312_18_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -329486,7 +329456,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 30,
         "verdict": "ok"
       }
@@ -329640,7 +329610,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 33,
         "verdict": "ok"
       }
@@ -329964,7 +329934,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 35,
         "verdict": "ok"
       }
@@ -330035,7 +330005,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000013312_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000013312_18_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -330214,7 +330184,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 36,
         "verdict": "ok"
       }
@@ -332933,7 +332903,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000013312_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000013312_18_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -335861,7 +335831,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 7,
         "verdict": "ok"
       }
@@ -337133,7 +337103,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 15,
         "verdict": "ok"
       }
@@ -337180,7 +337150,7 @@
         "from": "2025-09-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 9,
         "verdict": "ok"
       }
@@ -337908,7 +337878,7 @@
         "from": "2026-02-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v22000066048_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v23000066048_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -338115,7 +338085,7 @@
         "from": "2026-02-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 37,
         "verdict": "ok"
       }
@@ -338323,7 +338293,7 @@
         "from": "2026-02-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 38,
         "verdict": "ok"
       }
@@ -338817,7 +338787,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000013312_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000013312_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -339014,7 +338984,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -339067,7 +339037,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000014336_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000014336_18_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -339238,7 +339208,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 17,
         "verdict": "ok"
       }
@@ -339392,7 +339362,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 18,
         "verdict": "ok"
       }
@@ -339667,7 +339637,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000005120_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000005120_18_0",
         "index": 23,
         "verdict": "ok"
       }
@@ -339738,7 +339708,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000013312_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000013312_18_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -340281,7 +340251,7 @@
         "from": "2026-05-06"
       },
       "kernel": {
-        "theorem": "Corpus.ZdvpRefs0.v26000027136_18_0",
+        "theorem": "Corpus.ZdvpRefs0.v27000027136_18_0",
         "index": 8,
         "verdict": "ok"
       }
@@ -340803,7 +340773,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -340913,11 +340883,11 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T11:18:11+00:00",
+        "checked": "2026-12-15T14:33:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 171, т. 1, б. „з“ от ЗДвП препраща към чл. 171, т. 1, б. „д“ от ЗДвП, която е обявена за противоконституционна (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., ДВ, бр. 26 от 2021 г.) и не се прилага. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „ж““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
+        "bg": "чл. 171, т. 1, б. „з“ от ЗДвП препраща към чл. 171, т. 1, б. „д“ от ЗДвП, която е обявена за противоконституционна (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., ДВ, бр. 26 от 2021 г.) и не се прилага. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по букви „а“ – „ж““), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не неработеща препратка.",
         "en": "Art. 171, item 1, letter „з“ of ЗДвП cites Art. 171, item 1, letter „д“ of ЗДвП, which has been declared unconstitutional (Решение № 3 от 23 март 2021 г. по конституционно дело № 11 от 2020 г., State Gazette No. 26/2021) and does not apply. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по букви „а“ – „ж““) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
       },
       "timing": {

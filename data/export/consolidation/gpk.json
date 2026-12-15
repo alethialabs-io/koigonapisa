@@ -3826,6 +3826,32 @@
       "inForce": "2010-12-21",
       "inForceRule": "от деня на обнародването",
       "op": {
+        "kind": "repeal",
+        "unit": "§ 7, т. 1",
+        "targets": [
+          {
+            "slug": "chl-310/al-1/t-5",
+            "label": "чл. 310, ал. 1, т. 5"
+          }
+        ],
+        "raw": "Досегашният текст става ал. 1 и в нея т. 5 се отменя."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-310/al-1/t-5"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
+      "source": "zid-gpk-2010-100",
+      "dv": "бр. 100/2010",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=41671",
+      "instruction": "§ 7",
+      "inForce": "2010-12-21",
+      "inForceRule": "от деня на обнародването",
+      "op": {
         "kind": "insert",
         "unit": "§ 7, т. 2",
         "targets": [

@@ -50,4 +50,14 @@ describe("cross-act findings", () => {
     const t8 = zdsl.units.find((u) => u.slug === "chl-7/al-2/t-8")!;
     expect(t8.versions.at(-1)!.status).toBe("voided");
   });
+
+  it("КСО's citation of the military service act resolves to ЗОВСРБ's own provision", () => {
+    const kso = getAct("kso")!;
+    const zovsrb = getAct("zovsrb")!;
+    expect(zovsrb, "ЗОВСРБ is in the corpus").toBeDefined();
+    // чл. 26а, т. 3 "по чл. 230 и чл. 231, ал. 1 от Закона за отбраната и въоръжените сили …"
+    const r = kso.references.find((x) => x.tgt.act === "zovsrb" && x.tgt.slug === "chl-230");
+    expect(r, "КСО → ЗОВСРБ чл. 230").toBeDefined();
+    expect(zovsrb.units.some((u) => u.slug === "chl-230")).toBe(true);
+  });
 });

@@ -12,7 +12,7 @@ Batch of 2026-12-15 (export: scale run 49629502198; certify: 49639880833; per ac
 | | |
 |---|---:|
 | Laws and codes in force (census, ДВ law index of bulk run 49593760674) | 371 |
-| matched to a curated act | 34 curated acts in all |
+| matched to a curated act (the 34 curated acts include 2 правилници) | 32 |
 | built automatically (ДВ HTML base, not curated; ЗС left to `corpus-zs`) | 196 |
 | held back: more than 10 % of steps not applied | 20 |
 | held back: a § outside any zone (4), build error (1, a ЗИД the census took for a law) | 5 |
@@ -42,7 +42,7 @@ Wall time on free runners (16 per sharded stage):
 | prepare (rebuild from ДВ), 16 shards | 1 min | 3 min |
 | judge, 16 shards + index | 4 min | 11 min |
 | certify plan (emit Lean, one runner) | 6 min | 16 min |
-| layer 1 / Facts / layer 3 | 7 / 1 / 3 min | 13 / 3 / ~15 min (cold) |
+| layer 1 / Facts / layer 3 | 7 / 1 / 3 min | 13 (cold) / 3 / 12 min |
 | **export + certify** | **15 min** (one runner: 86 min) | **about 1 h** |
 
 Short names: 109 of 371 laws get their form from ДВ texts; 10 differ from the initials

@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""A precision sample of the automatic acts' „Вероятно“ findings, for a reader (docs/SCALE.md).
+
+Usage (from pipeline/, for murtvi's fetcher):
+  uv run python ../scripts/precision-sample.py --export EXPORT --data WORKDATA \\
+      --seed 20261215 --n 40 --out sample.md --ids sample.json
+
+The sample: every finding with tier "probable" whose citing act is automatic, sorted by id,
+then ``random.Random(seed).sample(…, n)``. For each it writes what a reader needs to say
+whether the cited unit is really gone, absent or misdirected on the finding's date: the
+finding, the citing provision's text, the target article as rebuilt and its history, and,
+from the official ДВ materials of the target act's recipe (the promulgated text and every
+amending law; cached bytes first, otherwise fetched politely), the lines that create, amend,
+renumber or repeal that article. Nothing here judges; the reader does.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from murtvi.sources.dv import decode_html, material_url, parse_material
+from murtvi.sources.fetcher import Fetcher
+from murtvi.sources.http import PoliteClient
+from murtvi.store import RawStore
+
+CAP = 2500
+
+
+def load_act(export: Path, slug: str, cache: dict[str, Any]) -> dict | None:
+    if slug not in cache:
+        p = export / "acts" / f"{slug}.json"
+        cache[slug] = json.loads(p.read_text("utf-8")) if p.exists() else None
+    return cache[slug]
+
+
+def at(unit: dict, day: str) -> dict | None:
+    for v in unit["versions"]:
+        if v["span"]["from"] <= day and (v["span"].get("to") is None or day < v["span"]["to"]):
+            return v
+    return None
+
+
+def dv(i: dict | None) -> str:
+    return f"ДВ бр. {i['number']}/{i['year']}" if i else "—"
+
+
+def cut(s: str, n: int = CAP) -> str:
+    return s if len(s) <= n else s[:n] + " […]"
+
+
+def history(unit: dict) -> list[str]:
+    out = []
+    for v in unit["versions"]:
+        c = v["cause"]
+        by = (c.get("by") or {}).get("label", "")
+        out.append(f"  - {v['span']['from']} → {v['span'].get('to') or '…'}: {v['status']}, "
+                   f"{c['type']} {dv(c.get('dv'))} {by}".rstrip())
+    return out
+
+
+def art_patterns(label: str) -> list[re.Pattern[str]]:
+    """„чл. 25а“ → the forms an amending law uses for that article; „§ 4“ likewise."""
+    m = re.match(r"(чл\.|§)\s*(\d+)([а-я]?)", label)
+    if not m:
+        return []
+    n, suf = m.group(2), m.group(3)
+    end = r"(?![0-9а-я])"
+    if m.group(1) == "§":
+        return [re.compile(rf"§\s*{n}{suf}{end}")]
+    return [re.compile(rf"(?:чл\.|[Чч]лен|[Чч]л\.)\s*{n}\s*{suf}{end}"),
+            re.compile(rf"[Чч]ленове\s+[^.]*?\b{n}{suf}{end}")]
+
+
+def blocks(lines: list[str]) -> list[list[str]]:
+    """Lines grouped by § of an amending law (or by article of a promulgated one)."""
+    out: list[list[str]] = []
+    for ln in lines:
+        if re.match(r"(§\s*\d+[а-я]?\.|Чл\.\s*\d+[а-я]?\.)", ln) or not out:
+            out.append([ln])
+        else:
+            out[-1].append(ln)
+    return out
+
+
+def name_hint(title: str) -> str:
+    """„Закон за горите“ → „Закона за горите“, as another act's ПЗР names it."""
+    t = re.sub(r"^Закон ", "Закона ", title)
+    return t[:40]
+
+
+def evidence(fx: Fetcher, recipe: dict, title: str, label: str, live: list[int]) -> list[str]:
+    pats = art_patterns(label)
+    if not pats:
+        return ["  (no article to search for)"]
+    out: list[str] = []
+    mats: list[tuple[str, dict]] = []
+    if recipe.get("base", {}).get("idMat"):
+        mats.append(("base", recipe["base"]))
+    mats += [("amend", a) for a in recipe.get("amendments") or []]
+    hint = name_hint(title)
+    for role, e in mats:
+        url = material_url(int(e["idMat"]))
+        try:
+            f = fx.cached("GET", url)
+            if f is None:
+                if live[0] <= 0:
+                    out.append(f"  - {url}: not cached, live budget spent")
+                    continue
+                live[0] -= 1
+                f = fx.get(url)
+            m = parse_material(decode_html(f.content, f.content_type))
+        except Exception as ex:  # noqa: BLE001
+            out.append(f"  - {url}: {type(ex).__name__}: {ex}")
+            continue
+        own = role == "base" or (title.split(" ", 2)[-1][:30] in (e.get("act") or ""))
+        hits = []
+        for b in blocks(m.lines):
+            text = " / ".join(b)
+            if role == "base":
+                if any(p.match(b[0]) or p.match(b[0].replace("Чл.", "чл.")) for p in pats):
+                    hits.append(text)
+            elif any(p.search(text) for p in pats) and (own or hint in text):
+                hits.append(text)
+        if hits:
+            out.append(f"  - **{role}** ДВ бр. {m.issue_number} от {m.issue_date}, {m.title[:90]} ({url})")
+            out += [f"    > {cut(h, 1800)}" for h in hits[:4]]
+    return out or ["  (no ДВ material of the recipe names this article)"]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--export", type=Path, required=True)
+    ap.add_argument("--data", type=Path, required=True, help="work data dir: registry/, raw/, manifests/")
+    ap.add_argument("--seed", type=int, default=20261215)
+    ap.add_argument("--n", type=int, default=40)
+    ap.add_argument("--live", type=int, default=300, help="at most this many pages fetched live")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--ids", type=Path, required=True)
+    a = ap.parse_args()
+
+    index = json.loads((a.export / "index.json").read_text("utf-8"))
+    auto = [s["slug"] for s in index["acts"] if s.get("curation") == "automatic"]
+    cache: dict[str, Any] = {}
+    cands = sorted((f for s in auto for f in (load_act(a.export, s, cache) or {}).get("findings", [])
+                    if f["tier"] == "probable"), key=lambda f: f["id"])
+    sample = random.Random(a.seed).sample(cands, min(a.n, len(cands)))
+    recipes = yaml.safe_load((a.data / "registry" / "consolidation.yaml").read_text("utf-8"))["acts"]
+    fx = Fetcher(RawStore(a.data / "raw"), a.data / "manifests", PoliteClient(min_interval=2.5),
+                 refetch_missing=True)
+    live = [a.live]
+
+    md = [f"# Precision sample: seed {a.seed}, {len(sample)} of {len(cands)} „Вероятно“ findings of "
+          f"{len(auto)} automatic acts\n"]
+    for k, f in enumerate(sample, 1):
+        src_act = load_act(a.export, f["act"], cache)
+        tgt_act = load_act(a.export, f["tgt"]["act"], cache)
+        day = f["asOf"]
+        md.append(f"## {k}. `{f['id']}` — {f['kind']}\n")
+        md.append(f"- {f['src']['label']} → {f['tgt']['label']} (as of {day}; broken since "
+                  f"{(f.get('brokenSince') or {}).get('date', '—')})")
+        md.append(f"- explanation: {f['explanation']['bg']}")
+        if f.get("timing"):
+            md.append(f"- timing: {f['timing']}")
+        ref = next((r for r in src_act["references"] if r["id"] == f["reference"]), None)
+        if ref:
+            md.append(f"- quote: „{ref['quote']}“")
+        su = next((u for u in src_act["units"] if u["slug"] == f["src"]["slug"]), None)
+        if su and (v := at(su, day)):
+            md.append(f"- citing text ({f['src']['label']}, {dv(v['cause'].get('dv'))}): {cut(v.get('text') or '', 1500)}")
+        for an in f.get("anchors") or []:
+            md.append(f"- anchor [{an['source']}] {an.get('fact', '')} „{cut(an.get('quote') or '', 300)}“ {an['url']}")
+        if tgt_act is None:
+            md.append("- target act not in the export\n")
+            continue
+        md.append(f"- target act: {tgt_act['summary']['short']} ({tgt_act['summary'].get('curation', 'curated')}), "
+                  f"{tgt_act['summary']['title']}")
+        units = {u["slug"]: u for u in tgt_act["units"]}
+        top = f["tgt"]["slug"].split("/")[0]
+        tu = units.get(f["tgt"]["slug"])
+        md.append(f"- target unit {'exists' if tu else 'not in the rebuild'}")
+        if tu:
+            md += history(tu)
+        art = units.get(top)
+        if art and art is not tu:
+            md.append(f"- article {art['label']}:")
+            md += history(art)
+        if art and (v := at(art, day)):
+            md.append(f"- article text on {day}: {cut(v.get('text') or '(no text)')}")
+        elif not art:
+            near = [s for s in units if s.split("/")[0].rsplit("-", 1)[0] == top.rsplit("-", 1)[0]]
+            md.append(f"- no unit {top}; units of that kind: {len(near)}, last ones: {', '.join(near[-6:])}")
+        rec = recipes.get(f["tgt"]["act"])
+        lbl = art["label"] if art else f["tgt"]["label"].split(",")[0].split(" от ")[0]
+        if rec:
+            md.append(f"- ДВ on {lbl} (recipe of {tgt_act['summary']['short']}: "
+                      f"{len(rec.get('amendments') or [])} amending materials):")
+            md += evidence(fx, rec, tgt_act["summary"]["title"], lbl, live)
+        md.append("")
+        print(f"{k}/{len(sample)} {f['id']}", file=sys.stderr)
+    a.out.write_text("\n".join(md) + "\n", "utf-8")
+    a.ids.write_text(json.dumps({"seed": a.seed, "candidates": len(cands),
+                                 "ids": [f["id"] for f in sample]}, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print(f"{len(cands)} candidates, {len(sample)} sampled, {a.live - live[0]} pages fetched live", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

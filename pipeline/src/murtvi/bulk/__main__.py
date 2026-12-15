@@ -1,0 +1,225 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""``python -m murtvi.bulk …``: the bulk commands. Heavy ones run on GitHub Actions
+(``.github/workflows/bulk.yml``), never on a laptop."""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+from collections import Counter
+from dataclasses import asdict
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+import yaml
+
+from murtvi.bulk import census as census_mod
+from murtvi.bulk import issues as issues_mod
+from murtvi.bulk import recipes as recipes_mod
+from murtvi.bulk import scan as scan_mod
+from murtvi.sources.fetcher import Fetcher
+from murtvi.sources.http import PoliteClient
+from murtvi.store import RawStore
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+Data = Annotated[Path, typer.Option(help="Data dir with raw/ and manifests/.")]
+
+
+def _fetcher(data: Path, interval: float) -> Fetcher:
+    (data / "raw").mkdir(parents=True, exist_ok=True)
+    (data / "manifests").mkdir(parents=True, exist_ok=True)
+    return Fetcher(RawStore(data / "raw"), data / "manifests", PoliteClient(min_interval=interval))
+
+
+def _index(
+    path: Path,
+) -> tuple[list[dict[str, Any]], dict[int, dict[str, Any]], list[dict[str, Any]]]:
+    recs = list(scan_mod.load(path))
+    by = {r["id_mat"]: r for r in recs}
+    ks = [r for r in recs if r["kind"] == "ks"]
+    return recs, by, ks
+
+
+def _html_from(recs: list[dict[str, Any]]) -> tuple[str, tuple[int, int]]:
+    first = min((r for r in recs if r.get("date")), key=lambda r: r["date"])
+    return first["date"], (first["year"], first["number"])
+
+
+@app.command()
+def issues(
+    out: Annotated[Path, typer.Option()],
+    data: Data = Path("data"),
+    max_pages: Annotated[int | None, typer.Option()] = None,
+    interval: Annotated[float, typer.Option(help="Seconds between requests.")] = 2.0,
+) -> None:
+    """Every ДВ issue (number, date, idObj) from broeveList.faces, always read afresh."""
+    fx = _fetcher(data, interval)
+    got = list(issues_mod.crawl(fx, max_pages=max_pages))
+    issues_mod.write(got, out)
+    typer.echo(
+        f"{len(got)} issues, {got[-1].date} … {got[0].date}; {fx.client.requests_sent} requests"
+    )
+
+
+@app.command()
+def scan(
+    *,
+    issues_file: Annotated[Path, typer.Option("--issues")],
+    out: Annotated[Path, typer.Option()],
+    data: Data = Path("data"),
+    since: Annotated[int, typer.Option(help="First year to read.")] = 2003,
+    budget_min: Annotated[float, typer.Option(help="Stop cleanly after this many minutes.")] = 300,
+    interval: Annotated[float, typer.Option()] = 2.0,
+    newest_first: Annotated[bool, typer.Option()] = True,
+) -> None:
+    """Read every law and КС decision of every issue since ``since`` into the law index."""
+    fx = _fetcher(data, interval)
+    xs = [i for i in issues_mod.load(issues_file) if i.year >= since]
+    xs.sort(key=lambda i: i.date, reverse=newest_first)
+    t0 = time.monotonic()
+    stats = scan_mod.scan(fx, xs, out, budget_s=budget_min * 60, log=typer.echo)
+    typer.echo(f"{stats}; {fx.client.requests_sent} requests in {time.monotonic() - t0:.0f}s")
+
+
+@app.command()
+def census(
+    index: Annotated[Path, typer.Option()],
+    out: Annotated[Path, typer.Option()],
+    excluded: Annotated[Path, typer.Option()],
+    md: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """The laws in force, from the law index."""
+    recs, _, _ = _index(index)
+    html_from, _ = _html_from(recs)
+    acts = census_mod.build(recs)
+    keep, left = census_mod.in_force(acts, html_from=html_from)
+    census_mod.write(keep, out)
+    census_mod.write(left, excluded)
+    kinds = Counter(a.kind for a in keep)
+    html = sum(1 for a in keep if a.base.get("idMat"))
+    reasons = Counter(x["reason"].split(":")[0] for x in left)
+    typer.echo(f"in force: {len(keep)} {dict(kinds)}; base in ДВ HTML: {html}; "
+               f"left out: {dict(reasons)}; index from {html_from}")  # fmt: skip
+    if md:
+        lines = [
+            f"# Laws in force, {len(keep)} (generated from the ДВ law index)",
+            "",
+            f"Index: {len(recs)} materials from {html_from}. Kinds: {dict(kinds)}. "
+            f"Base in ДВ HTML: {html}. Left out: {dict(reasons)}.",
+            "",
+            "| # | Title | Short | Base ДВ | idMat | Last named | Amended |",
+            "|---:|---|---|---|---:|---|---|",
+        ]
+        for i, a in enumerate(keep, 1):
+            b = a.base
+            lines.append(
+                f"| {i} | {a.title} | {a.short} | бр. {b.get('number')}/{b.get('year')} | "
+                f"{b.get('idMat') or ''} | {a.last_seen} | {'yes' if a.amended else 'no'} |"
+            )
+        md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+@app.command()
+def evaluate(
+    index: Annotated[Path, typer.Option()],
+    out: Annotated[Path, typer.Option()],
+    registry: Annotated[Path, typer.Option()] = Path("data/registry/acts.yaml"),
+    recipes: Annotated[Path, typer.Option()] = Path("data/registry/consolidation.yaml"),
+) -> None:
+    """Score the generator against the hand-made recipes."""
+    recs, by, ks = _index(index)
+    _, html_issue = _html_from(recs)
+    acts = census_mod.build(recs)
+    through = max(r["date"] for r in recs if r.get("date"))
+    res = recipes_mod.evaluate(acts, by, ks, registry=str(registry), recipes=str(recipes),
+                               through=through, html_from=html_issue)  # fmt: skip
+    out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=list), encoding="utf-8")
+    t = res["totals"]
+    typer.echo(f"totals: {t}")
+    for r in res["acts"]:
+        if "tp" in r:
+            base = "=" if r["base_match"] else "seed" if r["base_curated"] == "seed" else "≠"
+            typer.echo(f"{r['slug']:10} curated {r['curated']:3} generated {r['generated']:3} "
+                       f"tp {r['tp']:3} fn {len(r['fn']):2} fp {len(r['fp']):2} "
+                       f"base {base} unresolved {len(r['unresolved'])}")  # fmt: skip
+        else:
+            typer.echo(f"{r['slug']:10} {r.get('error')}")
+
+
+@app.command()
+def dryrun(
+    *,
+    index: Annotated[Path, typer.Option()],
+    census_file: Annotated[Path, typer.Option("--census")],
+    work: Annotated[Path, typer.Option(help="Work data dir (MURTVI_DATA for the export).")],
+    repo_data: Annotated[Path, typer.Option()] = Path("data"),
+    n: Annotated[int, typer.Option()] = 20,
+    exclude: Annotated[str, typer.Option(help="Shorts to leave out, comma-separated.")] = "ЗКИ",
+    out: Annotated[Path, typer.Option()] = Path("dryrun.json"),
+    export: Annotated[bool, typer.Option(help="Run the export after the precheck.")] = True,
+) -> None:
+    """Pick the most cited laws, generate their recipes, export them with the curated acts."""
+    from murtvi.bulk import dryrun as dr  # noqa: PLC0415
+
+    recs, by, ks = _index(index)
+    acts = census_mod.build(recs)
+    acts_by_id = {a.id: a for a in acts}
+    keep = [
+        census_mod.InForce(**json.loads(x))
+        for x in census_file.read_text("utf-8").splitlines()
+        if x
+    ]
+    count, by_act = dr.citations(repo_data / "export" / "acts")
+    reg = yaml.safe_load((repo_data / "registry" / "acts.yaml").read_text("utf-8"))["acts"]
+    curated_keys = {scan_mod.name_key(a["title"]) for a in reg}
+    for a in reg:
+        curated_keys |= {scan_mod.name_key(f) for f in a.get("forms") or []}
+    chosen, passed = dr.pick(keep, count, curated_keys=curated_keys,
+                             exclude=set(filter(None, exclude.split(","))), n=n)  # fmt: skip
+    dr.prepare_data(repo_data, work)
+    through = max(r["date"] for r in recs if r.get("date"))
+    added = dr.add_acts(work, chosen, acts_by_id, by, ks, through=through)
+    for a in added:
+        a["citations"] = count[scan_mod.name_key(a["title"])]
+        a["citedBy"] = sorted(by_act[scan_mod.name_key(a["title"])])
+    os.environ["MURTVI_DATA"] = str(work.resolve())
+    curated = [a["slug"] for a in reg]
+    new = [a["slug"] for a in added]
+    t0 = time.monotonic()
+    errors = dr.precheck(new)
+    t_pre = time.monotonic() - t0
+    result: dict[str, Any] = {
+        "chosen": [asdict(c) for c in chosen],
+        "passed": passed,
+        "precheckErrors": errors,
+        "precheckSeconds": round(t_pre),
+    }
+    if export:
+        from murtvi.export.build import export as run_export  # noqa: PLC0415
+
+        ok = [s for s in new if s not in errors]
+        t1 = time.monotonic()
+        try:
+            run_export([*curated, *ok], out=work / "export")
+        except Exception as exc:
+            result["exportError"] = f"{type(exc).__name__}: {exc}"[:600]
+        result["exportSeconds"] = round(time.monotonic() - t1)
+        result |= dr.report(work / "export", added, errors)
+        result["curatedDelta"] = dr.curated_delta(
+            repo_data / "export" / "acts", work / "export" / "acts"
+        )
+    else:
+        result["acts"] = added
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    for r in result.get("acts", []):
+        keys = ("slug", "short", "citations", "amendments", "units", "references", "steps",
+                "failedSteps", "findings", "error")  # fmt: skip
+        typer.echo(json.dumps({k: r.get(k) for k in keys}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    app()

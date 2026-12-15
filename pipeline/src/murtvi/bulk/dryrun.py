@@ -1,0 +1,231 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""A dry run: export a batch of laws from generated recipes, next to the curated acts.
+
+Nothing is hand-fixed. The batch is chosen by how often the current corpus cites each law
+(its references outside the corpus, ``kernel.scope == "outside"``). The run works in a
+copy of ``data/`` (``MURTVI_DATA``): the registry and the recipes there get the generated
+entries; the repository's files are not touched.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import traceback
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from murtvi.bulk.census import Act, InForce
+from murtvi.bulk.recipes import generate
+from murtvi.bulk.scan import name_key
+from murtvi.legal.alphabet import transliterate
+
+_CITED_RE = re.compile(r"\sот\s+(.+)$")
+
+
+def citations(export_acts: Path) -> tuple[Counter[str], dict[str, set[str]]]:
+    """How often the corpus cites each act outside it, by title key; and by which acts."""
+    count: Counter[str] = Counter()
+    by: dict[str, set[str]] = defaultdict(set)
+    for p in sorted(export_acts.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        for r in d["references"]:
+            if (r.get("kernel") or {}).get("scope") != "outside":
+                continue
+            m = _CITED_RE.search(r["tgt"]["label"])
+            if not m:
+                continue
+            key = name_key(m.group(1))
+            if key.startswith(("закон ", "кодекс ")) or " закон" in key or " кодекс" in key:
+                count[key] += 1
+                by[key].add(d["summary"]["slug"])
+    return count, by
+
+
+def pick(
+    in_force: list[InForce],
+    count: Counter[str],
+    *,
+    curated_keys: set[str],
+    exclude: set[str],
+    n: int,
+) -> tuple[list[InForce], list[dict[str, Any]]]:
+    """The ``n`` most cited laws in force that are not curated and that have a base in ДВ
+    HTML; and the more cited ones passed over, with the reason."""
+    by_key: dict[str, list[InForce]] = defaultdict(list)
+    for a in in_force:
+        by_key[name_key(a.title)].append(a)
+        for nm in a.names:
+            if a not in by_key[name_key(nm)]:
+                by_key[name_key(nm)].append(a)
+    chosen: list[InForce] = []
+    passed: list[dict[str, Any]] = []
+    for key, c in count.most_common():
+        if len(chosen) >= n:
+            break
+        if key in curated_keys:
+            continue
+        cands = by_key.get(key, [])
+        if len(cands) != 1:
+            why = "not in the census" if not cands else "ambiguous title"
+            passed.append({"key": key, "citations": c, "reason": why})
+            continue
+        a = cands[0]
+        if a in chosen:
+            continue
+        if a.short in exclude or name_key(a.title) in exclude:
+            passed.append({"key": key, "citations": c, "reason": "excluded (curated elsewhere)"})
+            continue
+        if not a.base.get("idMat"):
+            passed.append({"key": key, "citations": c, "id": a.id,
+                           "reason": f"promulgated {a.base.get('number')}/{a.base.get('year')}, "
+                                     "before ДВ HTML: needs a seed or the PDF"})  # fmt: skip
+            continue
+        chosen.append(a)
+    return chosen, passed
+
+
+def slug_for(a: InForce, taken: set[str]) -> str:
+    s = re.sub(r"[^a-z0-9]+", "", transliterate(a.short).lower()) or "act"
+    base = s
+    i = 2
+    while s in taken:
+        s = f"{base}{a.base.get('year') or i}" if s == base else f"{base}{i}"
+        i += 1
+    taken.add(s)
+    return s
+
+
+def prepare_data(repo_data: Path, work: Path) -> None:
+    """A copy of ``data/`` without the export and the raw store (those live in ``work``)."""
+    work.mkdir(parents=True, exist_ok=True)
+    for sub in ("registry", "manifests", "seeds", "dvpdf", "demo"):
+        src = repo_data / sub
+        if src.exists() and not (work / sub).exists():
+            shutil.copytree(src, work / sub)
+    (work / "raw").mkdir(exist_ok=True)
+
+
+def add_acts(
+    work: Path,
+    chosen: list[InForce],
+    acts_by_id: dict[str, Act],
+    records: dict[int, dict[str, Any]],
+    ks: list[dict[str, Any]],
+    *,
+    through: str,
+) -> list[dict[str, Any]]:
+    """Append registry entries and generated recipes for ``chosen`` to the work copy."""
+    reg_path = work / "registry" / "acts.yaml"
+    rec_path = work / "registry" / "consolidation.yaml"
+    reg = yaml.safe_load(reg_path.read_text(encoding="utf-8"))
+    rec = yaml.safe_load(rec_path.read_text(encoding="utf-8"))
+    names: set[str] = set()
+    for a in reg["acts"]:
+        names |= {a["title"], a["short"], *(a.get("aliases") or []), *(a.get("forms") or [])}
+        for f in a.get("former") or []:
+            names.add(f if isinstance(f, str) else f["title"])
+    taken = {a["slug"] for a in reg["acts"]}
+    added: list[dict[str, Any]] = []
+    for a in chosen:
+        slug = slug_for(a, taken)
+        short = a.short if a.short not in names else f"{a.short} ({a.base.get('year')})"
+        forms = [n for n in a.names if n not in names and n != a.title]
+        names |= {a.title, short, *forms}
+        reg["acts"].append({
+            "slug": slug, "kind": a.kind, "title": a.title, "short": short, "forms": forms,
+            "promulgated": {"year": a.base["year"], "number": a.base["number"], "verified": True,
+                            "evidence": f"ДВ idMat={a.base['idMat']} (generated, murtvi.bulk)"},
+        })  # fmt: skip
+        g = generate(acts_by_id[a.id], records, ks, through=through)
+        rec["acts"][slug] = g.recipe()
+        n_ks = sum(1 for x in g.amendments if x.get("ks"))
+        added.append({"slug": slug, "id": a.id, "title": a.title, "short": short,
+                      "amendments": len(g.amendments), "ks": n_ks,
+                      "zid": len(g.zid), "unresolved": g.unresolved})  # fmt: skip
+    reg_path.write_text(yaml.safe_dump(reg, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    rec_path.write_text(yaml.safe_dump(rec, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    return added
+
+
+def precheck(slugs: list[str]) -> dict[str, str]:
+    """Consolidate and prepare each act alone; the error of each that fails."""
+    from murtvi import config  # noqa: PLC0415
+    from murtvi.export.build import consolidate, load_recipes, prepare_act  # noqa: PLC0415
+    from murtvi.refs.registry import load_registry  # noqa: PLC0415
+    from murtvi.sources.fetcher import Fetcher  # noqa: PLC0415
+    from murtvi.store import RawStore  # noqa: PLC0415
+
+    registry = load_registry()
+    recipes = load_recipes()
+    fx = Fetcher(RawStore(config.raw_dir()), config.manifests_dir())
+    errors: dict[str, str] = {}
+    for slug in slugs:
+        try:
+            c = consolidate(slug, fx, registry, recipes[slug])
+            prepare_act(c, registry, "2026-12-15")
+        except Exception as exc:
+            errors[slug] = f"{type(exc).__name__}: {exc}"[:400]
+            traceback.print_exc()
+    return errors
+
+
+def report(export_dir: Path, added: list[dict[str, Any]], errors: dict[str, str]) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    for a in added:
+        row: dict[str, Any] = dict(a)
+        p = export_dir / "acts" / f"{a['slug']}.json"
+        if a["slug"] in errors or not p.exists():
+            row["error"] = errors.get(a["slug"], "not exported")
+            rows.append(row)
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        cov = d["summary"].get("coverage") or {}
+        kinds = Counter(f"{f['kind']}/{f['tier']}" for f in d["findings"])
+        steps = json.loads((export_dir / "consolidation" / f"{a['slug']}.json").read_text("utf-8"))
+        partial_units = sum(
+            1
+            for u in d["units"]
+            if any(v.get("consolidation") == "partial" for v in (u.get("versions") or []))
+        )
+        row.update(
+            units=len(d["units"]),
+            partialUnits=partial_units,
+            references=len(d["references"]),
+            inScope=cov.get("inScope"),
+            outside=cov.get("outside"),
+            steps=cov.get("steps", len(steps["steps"])),
+            failedSteps=cov.get("failedSteps"),
+            findings=dict(kinds),
+            deliberate=len(d.get("deliberate") or []),
+            health=d["summary"]["health"]["score"],
+        )
+        rows.append(row)
+    return {"acts": rows}
+
+
+def curated_delta(before: Path, after: Path) -> list[dict[str, Any]]:
+    """Per curated act: references and findings before (the committed export) and after
+    (this run, where the batch is in the corpus)."""
+    out = []
+    for p in sorted(after.glob("*.json")):
+        q = before / p.name
+        if not q.exists():
+            continue
+        a, b = json.loads(q.read_text("utf-8")), json.loads(p.read_text("utf-8"))
+        ca, cb = a["summary"].get("coverage") or {}, b["summary"].get("coverage") or {}
+        out.append({
+            "slug": p.stem,
+            "inScope": [ca.get("inScope"), cb.get("inScope")],
+            "outside": [ca.get("outside"), cb.get("outside")],
+            "findings": [len(a["findings"]), len(b["findings"])],
+        })  # fmt: skip
+    return out
+
+
+__all__ = ["add_acts", "citations", "curated_delta", "pick", "precheck", "prepare_data", "report"]

@@ -1,0 +1,251 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Bulk ingestion (docs/SCALE.md): every law in force, recipes generated without a person.
+# Nothing is pushed; every result is an artifact. Start from the Actions tab, or:
+#
+# crawl    — read the ДВ issue list and every law and КС decision since <since> into the law
+#            index (one request every <interval> s, the project's User-Agent, robots.txt
+#            honoured; stops cleanly after <budget> minutes). Continue a crawl with
+#            from_run=<run id>: its index and fetched bytes are downloaded first.
+#   gh workflow run bulk.yml -f ref=bulk-ingest -f job=crawl
+#   gh workflow run bulk.yml -f ref=bulk-ingest -f job=crawl -f from_run=<id>
+# analyse  — the laws in force and the generator's score against the curated recipes
+#   gh workflow run bulk.yml -f ref=bulk-ingest -f job=analyse -f from_run=<id>
+# dryrun   — export the <n> most cited laws from generated recipes with the curated acts,
+#            nothing hand-fixed; optionally certify with Lean (certify=true)
+#   gh workflow run bulk.yml -f ref=bulk-ingest -f job=dryrun -f from_run=<id>
+name: bulk
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to run on
+        required: true
+        default: bulk-ingest
+      job:
+        description: What to run
+        required: true
+        type: choice
+        options: [crawl, analyse, dryrun]
+      from_run:
+        description: "Run id whose bulk-index and bulk-raw artifacts to start from"
+        required: false
+        default: ""
+      since:
+        description: "crawl: first year to read"
+        required: false
+        default: "2003"
+      budget:
+        description: "crawl: minutes to crawl before saving"
+        required: false
+        default: "320"
+      interval:
+        description: "crawl: seconds between requests to one host"
+        required: false
+        default: "2.5"
+      n:
+        description: "dryrun: laws in the batch"
+        required: false
+        default: "20"
+      certify:
+        description: "dryrun: certify the export with Lean too"
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  # one crawl at a time: two would double the load on dv.parliament.bg
+  group: bulk-${{ inputs.job == 'crawl' && 'crawl' || github.run_id }}
+  cancel-in-progress: false
+env:
+  W: ${{ github.workspace }}/bulkwork
+jobs:
+  crawl:
+    if: inputs.job == 'crawl'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            pipeline
+            data/registry
+            packages/schema
+      - uses: astral-sh/setup-uv@v5
+      - name: Earlier index
+        if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-index
+          path: bulkwork/index
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Earlier fetched bytes
+        if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-raw
+          path: bulkwork/data
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Issue list
+        working-directory: pipeline
+        run: |
+          mkdir -p "$W/index" "$W/data"
+          if [ ! -s "$W/index/issues.jsonl" ]; then
+            uv run python -m murtvi.bulk issues --out "$W/index/issues.jsonl" --data "$W/data" --interval "${{ inputs.interval }}"
+          fi
+          wc -l "$W/index/issues.jsonl"
+      - name: Read every law
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          uv run python -m murtvi.bulk scan --issues "$W/index/issues.jsonl" --out "$W/index/laws.jsonl" \
+            --data "$W/data" --since "${{ inputs.since }}" --budget-min "${{ inputs.budget }}" \
+            --interval "${{ inputs.interval }}" 2>&1 | tee -a "$W/index/scan.log"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -3 "$W/index/scan.log" >> "$GITHUB_STEP_SUMMARY"
+          grep -c '"issue-done"' "$W/index/laws.jsonl" >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the index
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-index
+          path: bulkwork/index
+          retention-days: 30
+      - name: Save the fetched bytes (raw store and manifests)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-raw
+          path: bulkwork/data
+          retention-days: 30
+
+  analyse:
+    if: inputs.job == 'analyse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            pipeline
+            data/registry
+            packages/schema
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: bulk-index
+          path: bulkwork/index
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Laws in force and the generator's score
+        working-directory: pipeline
+        run: |
+          mkdir -p "$W/out"
+          uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/out/in-force.jsonl" \
+            --excluded "$W/out/left-out.jsonl" --md "$W/out/in-force.md" | tee "$W/out/census.log"
+          uv run python -m murtvi.bulk evaluate --index "$W/index/laws.jsonl" --out "$W/out/evaluate.json" \
+            --registry ../data/registry/acts.yaml --recipes ../data/registry/consolidation.yaml | tee "$W/out/evaluate.log"
+          { echo '```'; cat "$W/out/census.log" "$W/out/evaluate.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bulk-analyse
+          path: bulkwork/out
+          retention-days: 30
+
+  dryrun:
+    if: inputs.job == 'dryrun'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      MURTVI_REFETCH_MISSING: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install elan
+        if: inputs.certify
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: bulk-index
+          path: bulkwork/index
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bulk-raw
+          path: bulkwork/bulkdata
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      # the curated acts' bytes; restored only, never saved from here (the cache is shared)
+      - name: Restore the raw store of the curated acts
+        uses: actions/cache/restore@v4
+        with:
+          path: bulkwork/data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: One work copy of data/ with both stores
+        run: |
+          mkdir -p "$W/data/raw" "$W/data/manifests"
+          cp -rn "$W/bulkdata/raw/." "$W/data/raw/"
+          for m in data/manifests/*.jsonl; do cp "$m" "$W/data/manifests/"; done
+          for m in "$W"/bulkdata/manifests/*.jsonl; do cat "$m" >> "$W/data/manifests/$(basename "$m")"; done
+          rm -rf "$W/bulkdata"
+          du -sh "$W/data/raw"
+      - name: Census
+        working-directory: pipeline
+        run: |
+          uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" \
+            --excluded "$W/left-out.jsonl"
+      - name: Dry run
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          uv run python -m murtvi.bulk dryrun --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
+            --work "$W/data" --repo-data ../data --n "${{ inputs.n }}" --out "$W/dryrun.json" 2>&1 \
+            | grep -v '^cached' | tee "$W/dryrun.log"
+          { echo '```'; tail -40 "$W/dryrun.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Restore the kernel build
+        if: inputs.certify
+        uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-${{ github.run_id }}
+          restore-keys: corpus-lake-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json') }}-
+      - name: Certify (timed)
+        if: inputs.certify
+        working-directory: pipeline
+        run: |
+          export MURTVI_DATA="$W/data"
+          start=$(date +%s)
+          /usr/bin/time -v uv run murtvi certify "$W/data/export" --write 2>&1 | tail -60 | tee "$W/certify.log"
+          echo "certify seconds: $(( $(date +%s) - start ))" | tee -a "$W/certify.log" >> "$GITHUB_STEP_SUMMARY"
+      - name: Sizes
+        if: always()
+        run: |
+          du -sh "$W/data/export" "$W/data/export/acts" kernel/.lake 2>/dev/null | tee "$W/sizes.log" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bulk-dryrun
+          path: |
+            bulkwork/dryrun.json
+            bulkwork/dryrun.log
+            bulkwork/certify.log
+            bulkwork/sizes.log
+            bulkwork/in-force.jsonl
+            bulkwork/data/registry
+            bulkwork/data/export/index.json
+            bulkwork/data/export/consolidation
+          retention-days: 30

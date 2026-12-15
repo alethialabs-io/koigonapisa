@@ -26,7 +26,8 @@ describe("latinLookalikes", () => {
     (s) => expect(latinLookalikes(s)).toBe(s),
   );
 
-  it("keeps every text's length, so reference offsets hold", () => {
+  // every text of the corpus (30 acts): past vitest's 5 s default on CI
+  it("keeps every text's length, so reference offsets hold", { timeout: 30_000 }, () => {
     for (const act of getActs())
       for (const u of act.units)
         for (const v of u.versions) if (v.text) expect(latinLookalikes(v.text).length).toBe(v.text.length);

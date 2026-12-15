@@ -24,8 +24,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const deliberate = getIndex().totals.deliberate;
   return (
     <Container className="py-14">
-      <p className="vx-eyebrow">{t("eyebrow")}</p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
       <div className="vx-prose mt-12 max-w-3xl">
         <h2>{t("s1")}</h2>

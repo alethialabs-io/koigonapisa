@@ -10,9 +10,7 @@ const NAV = [
   ["/labirint", "graph"],
   ["/metodologia", "method"],
   ["/danni", "data"],
-  ["/za-ai", "ai"],
   ["/za-proekta", "about"],
-  ["/vklyuchete-se", "join"],
 ] as const;
 
 export async function SiteHeader() {
@@ -25,8 +23,7 @@ export async function SiteHeader() {
       </a>
       <div className="vx-wrap flex h-16 items-center gap-6">
         <Link href="/" className="group flex flex-col leading-none">
-          <span className="vx-eyebrow !text-[9.5px]">{m("tagline")}</span>
-          <span className="mt-1 text-[17px] font-semibold tracking-[-0.02em] text-text-primary">{m("title")}</span>
+          <span className="text-[17px] font-semibold tracking-[-0.02em] text-text-primary">{m("title")}</span>
         </Link>
         <nav aria-label={t("label")} className="ml-auto hidden items-center gap-5 md:flex">
           {NAV.map(([href, key]) => (

@@ -32,8 +32,7 @@ export default async function CommitteesPage({ params }: { params: Params }) {
   const lists = committeeLists(getActs());
   return (
     <Container className="py-14">
-      <p className="vx-eyebrow">{t("eyebrow")}</p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
       <p className="mt-2 max-w-2xl text-[13px] text-text-tertiary">
         {t("basis", { assembly: COMMITTEES.assembly, date: formatDate(asOf, lang) })}

@@ -103,8 +103,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
           {" / "}
           <span aria-current="page">{unit.label}</span>
         </nav>
-        <p className="vx-eyebrow mt-6">{t("eyebrow")}</p>
-        <h1 className="mt-2 text-[length:var(--text-display-sm)] leading-tight">
+        <h1 className="mt-6 text-[length:var(--text-display-sm)] leading-tight">
           {unit.label} {lang === "bg" ? "от" : "of"} {act.summary.short}
           {unit.heading ? <span className="text-text-tertiary"> · {unit.heading}</span> : null}
         </h1>

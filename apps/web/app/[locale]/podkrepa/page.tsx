@@ -30,8 +30,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
 
   return (
     <Container className="py-14">
-      <p className="vx-eyebrow">{t("eyebrow")}</p>
-      <h1 className="mt-2 max-w-3xl text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="max-w-3xl text-[length:var(--text-display-sm)]">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
 
       <div className="mt-12 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">

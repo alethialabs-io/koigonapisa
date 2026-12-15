@@ -31,8 +31,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="relative overflow-hidden border-b border-border">
         <div className="ah-grid-bg" aria-hidden="true" />
         <Container className="relative py-20 md:py-28">
-          <p className="vx-eyebrow">{t("eyebrow")}</p>
-          <h1 className="mt-5 max-w-4xl text-[length:var(--text-display-md)] leading-[1.05] md:text-[length:var(--text-display-lg)]">
+          <h1 className="max-w-4xl text-[length:var(--text-display-md)] leading-[1.05] md:text-[length:var(--text-display-lg)]">
             <span className="tabular">{t("figure", { count: head.defects })}</span>{" "}
             <span className="text-text-tertiary">{t("figureActs", { count: index.totals.acts })}</span>
           </h1>
@@ -127,7 +126,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         <section aria-labelledby="lt-h">
           <h2 id="lt-h" className="text-xl tracking-tight">{t("latest")}</h2>
-          <p className="vx-eyebrow mt-1">{t("latestBy")}</p>
           <ol className="mt-4 space-y-4">
             {breaks.map((f) => (
               <li key={f.id} className="border-l border-border pl-4">

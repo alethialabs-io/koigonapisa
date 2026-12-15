@@ -24,8 +24,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
   const t = await getTranslations("pages.about");
   return (
     <Container className="py-14">
-      <p className="vx-eyebrow">{t("eyebrow")}</p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
       <div className="vx-prose mt-8 max-w-3xl">
         <p>{t("p1")}</p>
         <p>{t("p2")}</p>

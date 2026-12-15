@@ -70,4 +70,14 @@ describe("cross-act findings", () => {
     expect(r, "ЗДвП → КЗ чл. 638, ал. 4").toBeDefined();
     expect(kz.units.some((u) => u.slug === "chl-638/al-4")).toBe(true);
   });
+
+  it("the Labour Code's citations of child protection resolve to ЗЗДет's own provision", () => {
+    const kt = getAct("kt")!;
+    const zzdet = getAct("zzdet")!;
+    expect(zzdet, "ЗЗДет is in the corpus").toBeDefined();
+    // чл. 163, ал. 7 "… по реда на чл. 26 от Закона за закрила на детето"
+    const r = kt.references.find((x) => x.tgt.act === "zzdet" && x.tgt.slug === "chl-26");
+    expect(r, "КТ → ЗЗДет чл. 26").toBeDefined();
+    expect(zzdet.units.some((u) => u.slug === "chl-26")).toBe(true);
+  });
 });

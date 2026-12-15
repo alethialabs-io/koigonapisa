@@ -13,7 +13,7 @@ SPDX-FileCopyrightText = "2026 Alethia Labs"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["data/**", "docs/**", "review/**", "README.md", "REUSE.toml", ".gitignore", ".nvmrc", "package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml", "turbo.json", "Makefile", ".github/**"]
+path = ["data/**", "docs/**", ".claude/skills/**", "review/**", "README.md", "REUSE.toml", ".gitignore", ".nvmrc", "package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml", "turbo.json", "Makefile", ".github/**"]
 SPDX-FileCopyrightText = "2026 Alethia Labs"
 SPDX-License-Identifier = "CC0-1.0"
 

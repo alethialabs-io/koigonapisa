@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 894,
+      "references": 895,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -31,7 +31,7 @@
       "ok": 787,
       "inactive": 0,
       "defect": 7,
-      "outOfScope": 100,
+      "outOfScope": 101,
       "unchecked": 0,
       "modules": [
         "Corpus.KtRefs0"
@@ -40,10 +40,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 894,
+      "extracted": 895,
       "inScope": 794,
       "outside": 39,
-      "wholeAct": 61,
+      "wholeAct": 62,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -97693,7 +97693,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v12000031744_6_0",
+        "theorem": "Corpus.KtRefs0.v13000031744_6_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -118502,6 +118502,44 @@
         "slug": "chl-187/al-2"
       },
       "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 332,
+      "end": 357,
+      "live": {
+        "from": "2026-11-03"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kt-chl-187-al-2--r2",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 187,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 187, ал. 2 от КТ",
+        "slug": "chl-187/al-2"
+      },
+      "tgt": {
         "act": "kso",
         "path": [],
         "label": "КСО",
@@ -118519,7 +118557,7 @@
       }
     },
     {
-      "id": "kt-chl-187-al-2--r2",
+      "id": "kt-chl-187-al-2--r3",
       "src": {
         "act": "kt",
         "path": [
@@ -129677,7 +129715,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v12000320000_6_0",
+        "theorem": "Corpus.KtRefs0.v13000320000_6_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -140349,7 +140387,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140439,7 +140477,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140529,7 +140567,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140619,7 +140657,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140703,7 +140741,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140799,7 +140837,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

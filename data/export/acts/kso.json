@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.8,
-      "references": 3824,
+      "references": 3830,
       "findings": {
         "proven": 0,
         "probable": 9,
@@ -32,7 +32,7 @@
       "ok": 3196,
       "inactive": 1669,
       "defect": 27,
-      "outOfScope": 666,
+      "outOfScope": 672,
       "unchecked": 0,
       "modules": [
         "Corpus.KsoRefs0",
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 5558,
+      "extracted": 5564,
       "inScope": 4892,
       "outside": 444,
-      "wholeAct": 222,
+      "wholeAct": 228,
       "steps": 624,
       "failedSteps": 11,
       "failedAnnexSteps": 0,
@@ -295641,7 +295641,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v15000013312_5_0",
+        "theorem": "Corpus.KsoRefs1.v16000013312_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -297743,7 +297743,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v15000013312_5_0",
+        "theorem": "Corpus.KsoRefs1.v16000013312_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -298605,7 +298605,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v15000013312_5_0",
+        "theorem": "Corpus.KsoRefs1.v16000013312_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -300546,7 +300546,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v12000008712_5_0",
+        "theorem": "Corpus.KsoRefs1.v13000008712_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -300599,7 +300599,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v12000008712_5_0",
+        "theorem": "Corpus.KsoRefs1.v13000008712_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -300808,7 +300808,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v12000140296_5_0",
+        "theorem": "Corpus.KsoRefs1.v13000140296_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -303462,7 +303462,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v15000013312_5_0",
+        "theorem": "Corpus.KsoRefs1.v16000013312_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -312126,7 +312126,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000117760_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000117760_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -312179,7 +312179,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000118272_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000118272_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -312220,7 +312220,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000117760_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000117760_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -312267,7 +312267,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000118272_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000118272_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -313003,7 +313003,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000117760_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000117760_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -313074,7 +313074,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000118272_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000118272_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -323770,7 +323770,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000052736_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000052736_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -323829,7 +323829,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000052736_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000052736_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -323888,7 +323888,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000052736_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000052736_5_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -323935,7 +323935,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000053760_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000053760_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -323994,7 +323994,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000054784_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000054784_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -324053,7 +324053,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000054784_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000054784_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -324112,7 +324112,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000054784_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000054784_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -324171,7 +324171,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000054784_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000054784_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -324218,7 +324218,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000054792_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000054792_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -324277,7 +324277,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000082944_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -324336,7 +324336,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000082944_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -324383,7 +324383,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000083456_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000083456_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -324442,7 +324442,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -324501,7 +324501,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -324560,7 +324560,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -324619,7 +324619,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -324678,7 +324678,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 6,
         "verdict": "ok"
       }
@@ -324737,7 +324737,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 7,
         "verdict": "ok"
       }
@@ -324967,7 +324967,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000084480_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -325026,7 +325026,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000084480_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -325085,7 +325085,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000084480_5_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -325138,7 +325138,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000138752_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -325191,7 +325191,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000138752_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -325244,7 +325244,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000138752_5_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -328701,7 +328701,7 @@
         "to": "2026-06-05"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000200192_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000200192_5_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -328984,7 +328984,7 @@
         "from": "2026-06-05"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000200192_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000200192_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -329621,7 +329621,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000008704_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000008704_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -339626,7 +339626,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v11000051712_5_0",
+        "theorem": "Corpus.KsoRefs1.v12000051712_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -364211,7 +364211,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v7000160256_5_0",
+        "theorem": "Corpus.KsoRefs1.v8000160256_5_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -365408,6 +365408,44 @@
       }
     },
     {
+      "id": "kso-chl-122i-al-3--r3",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 122,
+            "s": 9,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 122и, ал. 3 от КСО",
+        "slug": "chl-122i/al-3"
+      },
+      "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 338,
+      "end": 363,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "kso-chl-122i-al-4-t-1--r1",
       "src": {
         "act": "kso",
@@ -365899,6 +365937,44 @@
         "theorem": "Corpus.KsoRefs0.v5000062536_5_0",
         "index": 5,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "kso-chl-122i-al-5--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 122,
+            "s": 9,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 5,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 122и, ал. 5 от КСО",
+        "slug": "chl-122i/al-5"
+      },
+      "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 337,
+      "end": 362,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -368682,7 +368758,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v7000160256_5_0",
+        "theorem": "Corpus.KsoRefs1.v8000160256_5_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -379314,7 +379390,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v15000037384_5_0",
+        "theorem": "Corpus.KsoRefs1.v16000037384_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -391108,7 +391184,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v7000160256_5_0",
+        "theorem": "Corpus.KsoRefs1.v8000160256_5_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -435529,7 +435605,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v7000160256_5_0",
+        "theorem": "Corpus.KsoRefs1.v8000160256_5_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -461050,9 +461126,9 @@
         "slug": "chl-251d/al-2"
       },
       "kind": "explicit",
-      "quote": "по ал. 2",
+      "quote": "по ал. 2, съответно ал. 3",
       "start": 91,
-      "end": 99,
+      "end": 116,
       "live": {
         "from": "2025-07-08"
       },
@@ -461104,8 +461180,8 @@
         "slug": "chl-251d/al-3"
       },
       "kind": "explicit",
-      "quote": "ал. 3",
-      "start": 111,
+      "quote": "по ал. 2, съответно ал. 3",
+      "start": 91,
       "end": 116,
       "live": {
         "from": "2025-07-08"
@@ -463976,7 +464052,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000052736_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000052736_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464035,7 +464111,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000052736_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000052736_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464094,7 +464170,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000052736_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000052736_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -464141,7 +464217,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000053760_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000053760_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464188,7 +464264,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v16000054784_5_0",
+        "theorem": "Corpus.KsoRefs1.v17000054784_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464247,7 +464323,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000082944_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464306,7 +464382,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000082944_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464353,7 +464429,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000083456_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000083456_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464412,7 +464488,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464471,7 +464547,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464530,7 +464606,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464589,7 +464665,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464648,7 +464724,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -464707,7 +464783,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v19000115712_5_0",
+        "theorem": "Corpus.KsoRefs1.v20000115712_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -464766,7 +464842,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000084480_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464825,7 +464901,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000084480_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464884,7 +464960,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000084480_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -464937,7 +465013,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000138752_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464990,7 +465066,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000138752_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -465043,7 +465119,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v25000138752_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -473785,6 +473861,50 @@
       }
     },
     {
+      "id": "kso-chl-343v-al-1-t-3--r3",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 343,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 343в, ал. 1, т. 3 от КСО",
+        "slug": "chl-343v/al-1/t-3"
+      },
+      "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 119,
+      "end": 144,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "kso-chl-343v-al-2-t-1--r1",
       "src": {
         "act": "kso",
@@ -474052,6 +474172,50 @@
       },
       "kernel": {
         "scope": "outside"
+      }
+    },
+    {
+      "id": "kso-chl-343v-al-2-t-3--r3",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 343,
+            "s": 3,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 343в, ал. 2, т. 3 от КСО",
+        "slug": "chl-343v/al-2/t-3"
+      },
+      "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 119,
+      "end": 144,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -543918,7 +544082,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v26000182784_5_0",
+        "theorem": "Corpus.KsoRefs1.v27000182784_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -558598,6 +558762,84 @@
       }
     },
     {
+      "id": "kso-pzr-par-11b-al-1--r3",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 11,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 11б, ал. 1 от ПЗР на КСО",
+        "slug": "pzr/par-11b/al-1"
+      },
+      "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 95,
+      "end": 120,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-pzr-par-11b-al-2--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 11,
+            "s": 2,
+            "sup": 0,
+            "zone": "pzr"
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 11б, ал. 2 от ПЗР на КСО",
+        "slug": "pzr/par-11b/al-2"
+      },
+      "tgt": {
+        "act": "kz",
+        "path": [],
+        "label": "КЗ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Кодекса за застраховането",
+      "start": 41,
+      "end": 66,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "kso-pzr-par-11b-al-3--r1",
       "src": {
         "act": "kso",
@@ -565491,7 +565733,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v7000160256_5_0",
+        "theorem": "Corpus.KsoRefs1.v8000160256_5_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -565988,7 +566230,7 @@
         "from": "2027-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v7000160256_5_0",
+        "theorem": "Corpus.KsoRefs1.v8000160256_5_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -607554,7 +607796,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607647,7 +607889,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607751,7 +607993,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607855,7 +608097,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607965,7 +608207,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608060,7 +608302,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608156,7 +608398,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608287,7 +608529,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608378,7 +608620,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608468,7 +608710,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608558,7 +608800,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T01:03:30+00:00",
+        "checked": "2026-12-15T02:16:46+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

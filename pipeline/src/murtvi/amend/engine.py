@@ -126,7 +126,8 @@ _ART_RE = re.compile(
 )
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
 #: "общински/те", "ръководителя/ят": a word with an alternative ending after a slash
-_SLASH_FORM_RE = re.compile(r"(?P<a>[А-Яа-я]+)/(?P<s>[а-я]{1,3})\b")
+#: (an ending, not a word: "и/или" is no such form)
+_SLASH_FORM_RE = re.compile(r"(?P<a>[А-Яа-я]{4,})/(?P<s>те|та|то|ят|ът|я|а)(?![а-я])")
 
 
 def _slash_form(text: str, k: int) -> str:

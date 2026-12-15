@@ -346710,7 +346710,7 @@
         "to": "2025-08-09"
       },
       "kernel": {
-        "theorem": "Corpus.ZddsRefs1.v26000016896_15_0",
+        "theorem": "Corpus.ZddsRefs1.v27000016896_15_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -346911,7 +346911,7 @@
         "from": "2025-08-09"
       },
       "kernel": {
-        "theorem": "Corpus.ZddsRefs1.v26000016896_15_0",
+        "theorem": "Corpus.ZddsRefs1.v27000016896_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -501870,7 +501870,7 @@
         "to": "2022-02-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZddsRefs1.v20000107008_15_0",
+        "theorem": "Corpus.ZddsRefs1.v21000107008_15_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -513314,7 +513314,7 @@
         "from": "2020-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZddsRefs1.v28000032768_15_0",
+        "theorem": "Corpus.ZddsRefs1.v29000032768_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -542333,7 +542333,7 @@
         "from": "2023-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZddsRefs1.v20000102912_15_0",
+        "theorem": "Corpus.ZddsRefs1.v21000102912_15_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -570837,7 +570837,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570972,7 +570972,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571107,7 +571107,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571242,7 +571242,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571377,7 +571377,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571512,7 +571512,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571647,7 +571647,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571754,7 +571754,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571866,7 +571866,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T09:18:07+00:00",
+        "checked": "2026-12-15T11:18:11+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

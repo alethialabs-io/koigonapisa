@@ -6,7 +6,8 @@ import { getAct } from "@/lib/data";
 import { targetHrefs, targetsFor } from "@/lib/view";
 
 /** #112: a finding on ЗОП whose target is in НК links to the НК provision and its history. */
-describe("cross-act findings", () => {
+// the data layer loads acts on demand (#137): the first test reads ЗОП and НК from disk cold
+describe("cross-act findings", { timeout: 30_000 }, () => {
   it("link to the cited act's provision", () => {
     const zop = getAct("zop")!;
     const f = zop.findings.find((x) => x.tgt.act === "nk");

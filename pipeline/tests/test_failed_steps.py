@@ -1088,3 +1088,10 @@ def test_base_units_in_force_later_than_the_act() -> None:
     for s in ("chl-2", "chl-2/al-2", "chl-3"):
         assert spans[s] == [("2015-12-08", "2017-01-01", "pending"),
                             ("2017-01-01", None, "live")], s  # fmt: skip
+    # the clause that defers them cites them from the day they enter into force
+    from murtvi.export.build import prepare_act
+    from murtvi.refs.registry import load_registry
+
+    p = prepare_act(c, load_registry(), "2026-12-15")
+    live = {r.tgt.slug: r.live.from_ for r in p.refs if r.src.slug == "zr/par-1"}
+    assert live == {"chl-2": "2017-01-01", "chl-3": "2017-01-01"}

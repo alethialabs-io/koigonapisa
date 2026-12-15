@@ -1252,14 +1252,17 @@ def consolidate_sources(
     else:
         state = ActState.from_parsed(base_act, base_src.id)
         base_clauses = extract_in_force(base_act)
+        own_clauses = list(base_clauses)
         if not base_clauses and decree is not None:
             # "§ 2. Постановлението влиза в сила от 15 април 2016 г." (ДВ бр. 28/2016): the
             # adopting decree's clause dates the act it adopts
             base_clauses = extract_in_force(decree)
         base_in_force, _ = resolve_in_force(base_src.promulgated, base_clauses, ())
         # "… с изключение на чл. 48 – 52, които влизат в сила от 1 януари 2017 г." (ЗСч, ДВ
-        # бр. 95/2015, § 29): units of the base itself in force on a later day
-        for c in base_clauses:
+        # бр. 95/2015, § 29): units of the base itself in force on a later day. Only the
+        # base's own clause: an adopting decree's units are its own ("по чл. 1", ПМС №
+        # 73/2016, § 2, of the decree's чл. 1, not of the ППЗОП)
+        for c in own_clauses:
             day, _ = in_force_date(base_src.promulgated, c.in_force_rule, c.in_force)
             if c.targets and day > base_in_force:
                 for t in c.targets:
@@ -2929,11 +2932,44 @@ class Prepared:
                    references=self.refs, findings=[])  # fmt: skip
 
 
+_DEFERS_RE = re.compile(r"\bвлиза(?:т)?\s+в\s+сила\s+от\b")
+
+
+def _from_deferral(
+    c: Consolidated, refs: list[Reference], origin: dict[str, VersionRec]
+) -> list[Reference]:
+    """ "7. член 232, който влиза в сила от 1 септември 2016 г." (ЗОП, ПЗР § 29): the clause
+    that puts a unit of the base in force later cites it as not yet in force. Until that
+    day the citation is the deferral itself, not a citation of a pending unit."""
+    later = c.history.base_later
+    if not later:
+        return refs
+    out: list[Reference] = []
+    for r in refs:
+        day = next((d for x, d in later.items()
+                    if r.tgt.act == c.slug and (r.tgt.slug == x or r.tgt.slug.startswith(x + "/"))),
+                   None)  # fmt: skip
+        rec = origin.get(r.id)
+        if (
+            day is not None
+            and r.live.from_ < day
+            and rec is not None
+            and _DEFERS_RE.search(rec.node.text or "")
+        ):
+            if r.live.to is not None and r.live.to <= day:
+                continue
+            out.append(r.model_copy(update={"live": r.live.model_copy(update={"from_": day})}))
+            continue
+        out.append(r)
+    return out
+
+
 def prepare_act(
     c: Consolidated, registry: Registry, as_of: str, law: list[Unit] | None = None
 ) -> Prepared:
     units = build_units(c)
     refs, origin = build_references(c, units, registry, law)
+    refs = _from_deferral(c, refs, origin)
     last = max((s.dv for s in c.history.sources.values()), key=lambda d: d.date)
     status = "in-force" if c.history.base_in_force <= as_of else "pending"
     summary = ActSummary(

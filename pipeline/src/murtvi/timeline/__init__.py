@@ -162,6 +162,8 @@ class History:
     final: ActState | None = None
     groups: list[Group] = field(default_factory=list)
     base_in_force: str = ""
+    #: units the base puts in force later than itself, and the day (``run``'s base_later)
+    base_later: dict[str, str] = field(default_factory=dict)
 
 
 def build_groups(
@@ -303,6 +305,7 @@ def run(
     base.unplaced()
     hist.final = base
     if base_later:
+        hist.base_later = dict(base_later)
         snaps = _defer_base_units(snaps, base_later)
     hist.versions = _versions(snaps, hist, base_source)
     hist.parallel = _versions(held, hist, base_source)

@@ -17,7 +17,8 @@ const DayContext = createContext<DayState>({ day: "", asOf: "" });
 
 function DayFromUrl({ asOf, children }: { asOf: string; children: ReactNode }) {
   const params = useSearchParams();
-  const day = resolveDay(params.get("den"), asOf);
+  // `?day=` is accepted too, for links written in English (/labirint?from=…&day=…).
+  const day = resolveDay(params.get("den") ?? params.get("day"), asOf);
   return <DayContext.Provider value={{ day, asOf }}>{children}</DayContext.Provider>;
 }
 
@@ -39,6 +40,7 @@ export function useDay(): DayState & { setDay: (day: string) => void } {
   const setDay = useCallback(
     (day: string) => {
       const url = new URL(window.location.href);
+      url.searchParams.delete("day");
       if (day === state.asOf) url.searchParams.delete("den");
       else url.searchParams.set("den", day);
       // Native history calls sync with the App Router's useSearchParams, with no server round trip.

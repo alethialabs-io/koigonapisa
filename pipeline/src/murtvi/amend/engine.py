@@ -716,6 +716,32 @@ class ActState:
         (para,) = paras
         return [(*para, t[-1]) for t in targets]
 
+    def _moved_today(self, targets: list[Path]) -> list[Path] | None:
+        """ "В чл. 1, ал. 2 се създават т. 8 и 9" (ДВ бр. 54/2025, § 7, ЗКИ), in force on
+        1.01.2026, the day бр. 70/2024 makes ал. 2 ал. 3 and creates a new ал. 2 with no
+        points: the points continue the list of the unit renumbered that day, whose last
+        point is the one before them."""
+        t0 = targets[0]
+        if len(t0) < 2 or t0[-1].t != "item" or t0[-1].n < 2 or t0[-1].s != 0:
+            return None
+        parent = t0[:-1]
+        if self.live(parent) is None or not all(t[:-1] == parent for t in targets):
+            return None
+        prev = (*parent, t0[-1].model_copy(update={"n": t0[-1].n - 1}))
+        if self.live(prev) is not None or self.get(t0) is not None:
+            return None
+        moved = [
+            n for n in self.nodes.values()
+            if n.status == "live" and n.since == self.today and n.change is not None
+            and n.change.type == "renumbered" and n.change.prev == parent
+        ]  # fmt: skip
+        if len(moved) != 1:
+            return None
+        dst = moved[0].path
+        if self.live((*dst, prev[-1])) is None or self.get((*dst, t0[-1])) is not None:
+            return None
+        return [(*dst, t[-1]) for t in targets]
+
     def _nested_heading(self, t: Path) -> Path | None:
         """ "Досегашният дял четвърти … се отменя" (ДВ бр. 25/2022, § 38, ЗПФИ), with no част
         named: the one дял четвърти of the act, wherever it nests ("chast-2/dyal-4")."""
@@ -1778,6 +1804,12 @@ class ActState:
             op = replace(op, targets=[h, *op.targets[1:]])
         if op.targets and (el := self._elided_para(op.targets)) is not None:
             op = replace(op, targets=el)
+        if op.targets and (mv := self._moved_today(op.targets)) is not None:
+            step.warnings.append(
+                f"{path_slug(op.targets[0][:-1])} was renumbered {path_slug(mv[0][:-1])} the "
+                "same day: the points continue its list"
+            )
+            op = replace(op, targets=mv)
         if op.targets and op.anchor and [x.t for x in op.targets[0]] == ["section"]:
             op = replace(op, targets=[self._in_chapter_of(op.anchor, t) for t in op.targets])
         if not op.targets:

@@ -888,3 +888,46 @@ def test_a_clash_resolves_when_a_law_moves_the_other_unit_by_its_words() -> None
     live = {s: x[-1].node.text for s, x in c.history.versions.items()}
     assert live["chl-1/al-1/t-2"] == "инспекторите от инспектората."
     assert live["chl-1/al-1/t-3"] == "съдебните изпълнители при образувано изпълнително дело."
+
+
+def test_points_for_a_unit_renumbered_the_same_day_follow_it() -> None:
+    """ЗКИ чл. 1: ДВ бр. 70/2024 makes ал. 2 ал. 3 on 1.01.2026 and creates a new ал. 2
+    with no points; бр. 54/2025, § 7 "В чл. 1, ал. 2 се създават т. 8 и 9", in force the same
+    day, continues the list of the old ал. 2, now ал. 3."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Законът урежда банките.",
+            "(2) БНБ упражнява:",
+            "1. надзор;",
+            "2. правомощия.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+
+    def zid(body: list[str]) -> list[str]:
+        return ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+                "(обн., ДВ, бр. 12 от 2019 г.)", *body, "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+                "§ 2. Законът влиза в сила от 1 януари 2026 г.",
+                "Законът е приет от 49-ото Народно събрание на 1 юни 2024 г."]  # fmt: skip
+
+    a = zid(
+        [
+            "§ 1. В чл. 1 се правят следните изменения:",
+            "1. Създава се нова ал. 2:",
+            "„(2) БНБ е компетентен орган.“",
+            "2. Досегашната ал. 2 става ал. 3.",
+        ]
+    )
+    b = zid(["§ 1. В чл. 1, ал. 2 се създават т. 3 и 4:", "„3. лицензиране;",
+             "4. преструктуриране.“"])  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-a-2024-70", 70, "2024-08-20", ZID), a),
+                    (src("zid-b-2025-54", 54, "2025-07-04", ZID), b)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    live = {s: x[-1].node.text for s, x in c.history.versions.items() if x[-1].status == "live"}
+    assert (
+        live["chl-1/al-3/t-3"] == "лицензиране;" and live["chl-1/al-3/t-4"] == "преструктуриране."
+    )
+    assert "chl-1/al-2/t-3" not in live

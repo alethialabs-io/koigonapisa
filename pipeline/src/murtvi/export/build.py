@@ -1836,20 +1836,18 @@ def _amending_units(c: Consolidated) -> set[str]:
 # --------------------------------------------------------------------------- findings
 
 KIND_BG = {
-    "dangling": "несъществуваща разпоредба",
-    "absent": "липсваща към датата",
+    "dangling": "няма такава разпоредба",
+    "absent": "липсва към датата",
     "repealed": "отменена разпоредба",
-    "pending": "невлязла в сила",
-    "misdirected": "пренасочена",
-    "ambiguous": "двусмислена",
+    "pending": "още не е в сила",
+    "misdirected": "друга разпоредба след преномериране",
+    "ambiguous": "двусмислен номер",
     "act-repealed": "отменен акт",
-    "ks-voided": "противоконституционна",
-    "orphan-delegation": "осиротял подзаконов акт",
+    "ks-voided": "противоконституционна (КС)",
+    "orphan-delegation": "делегиране без основание",
 }
 
-_UNREVIEWED_BG = (
-    "Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“."
-)
+_UNREVIEWED_BG = "Още не е прегледано от юрист, затова е най-много „Вероятно“."
 _UNREVIEWED_EN = (
     "Not yet reviewed by a lawyer: capped at Probable until the first human review round."
 )
@@ -2320,8 +2318,8 @@ def _rewritten_with(
 
 #: METHODOLOGY §4: a defect in one member of a range whose other members still work.
 _RANGE_BG = (
-    " Препратката е част от диапазон („{quote}“), чиито други разпоредби действат: читателят"
-    " може да я следва, затова е сигнал, а не мъртва препратка."
+    " Препратката е част от диапазон („{quote}“), в който другите разпоредби действат."
+    " Затова е „За проверка“, а не мъртва препратка."
 )
 _RANGE_EN = (
     " The reference is one member of a range („{quote}“) whose other members still work: a"
@@ -2433,8 +2431,8 @@ def _finding(
     bg = en = ""
     if kind == "dangling":
         bg = (
-            f"{src_l} препраща към {tgt_l}, но такава разпоредба няма в нито една "
-            f"редакция на закона, възстановена от Държавен вестник."
+            f"{src_l} препраща към {tgt_l}, но актът никога не е имал такава разпоредба "
+            f"(в нито една редакция от „Държавен вестник“)."
         )
         en = (
             f"{src_e} cites {tgt_e}, but no such provision exists in any version of the act "
@@ -2459,7 +2457,7 @@ def _finding(
                 bg += f" Отпаднала е от {_fmt_date(broken)} с {b}."
                 en += f" It ceased on {broken} through {e}."
         if now is not None and now.slug != r.tgt.slug:
-            bg += f" Текстът, към който препратката е сочела, сега е {now.label}."
+            bg += f" Текстът, към който е водила препратката, сега е {now.label}."
             en += (
                 f" The text it originally pointed to is now {en_label(tuple(now.path), tc.short)}."
             )
@@ -2472,7 +2470,9 @@ def _finding(
             en += f" by {e}"
         elif tgt_v is not None and tgt_v.cause.dv is not None:
             d = tgt_v.cause.dv
-            bg += f" с ДВ, бр. {d.number} от {d.year} г. (по бележка в seed текста)"
+            bg += (
+                f" с ДВ, бр. {d.number} от {d.year} г. (по бележка в официалния консолидиран текст)"
+            )
             en += f" by State Gazette No. {d.number}/{d.year} (per a note in the seed text)"
         bg += ". Препратката не води до действаща разпоредба."
         en += ". The reference leads to no provision in force."
@@ -2490,7 +2490,10 @@ def _finding(
         en = f"{src_e} cites {tgt_e}, which is promulgated but not yet in force."
     elif kind == "misdirected":
         now = _where_now(units, r.intended, as_of)
-        bg = f"{src_l} препраща към {tgt_l}. Когато препратката е приета, там е стоял друг текст"
+        bg = (
+            f"{src_l} препраща към {tgt_l}. Когато препратката е приета,"
+            " под този номер е имало друг текст"
+        )
         en = f"{src_e} cites {tgt_e}. When the reference was enacted, a different text stood there"
         if now is not None:
             bg += f"; след преномериране той е {now.label}"
@@ -2499,7 +2502,7 @@ def _finding(
             b, e = _dv(cause_src)
             bg += f" (от {_fmt_date(broken)}, {b})"
             en += f" (since {broken}, {e})"
-        bg += ". Препратката вероятно трябва да бъде актуализирана."
+        bg += ". Препратката вероятно трябва да се поправи."
         en += ". The reference probably needs updating."
     elif kind == "ambiguous":
         pair = _clash_pair(units, r.tgt.slug, as_of)
@@ -2516,8 +2519,8 @@ def _finding(
             bg += ": " + " и ".join(parts_bg)
             en += ": " + " and ".join(parts_en)
         bg += (
-            ". Два закона са дали номера на свои разпоредби (колизия в номерацията в ДВ);"
-            " препратката не казва коя от двете има предвид."
+            ". Два закона са дали този номер на различни разпоредби, а препратката не казва"
+            " коя от двете има предвид."
         )
         en += (
             ". Two laws gave the number to provisions of their own (a numbering clash in ДВ);"
@@ -2533,8 +2536,8 @@ def _finding(
         # "never existed", the completeness of the seed's history (METHODOLOGY §4).
         when = _fmt_date(sc.history.base_in_force)
         bg += (
-            f" Текстът към {when} е взет от официален консолидиран текст ({sc.base.short[5:]},"
-            " seed), не от ДВ; измененията след това са приложени от ДВ."
+            f" Текстът до {when} е от официален консолидиран текст ({sc.base.short[5:]}), а не"
+            " от ДВ. Измененията след това са от ДВ."
         )
         en += (
             f" The text as of {sc.history.base_in_force} comes from an official consolidated"
@@ -2542,10 +2545,10 @@ def _finding(
             " from ДВ."
         )
     if "partial" in facts:
-        bg += " Част от фактите са непълни: стъпка от консолидацията не е приложена."
+        bg += " Едно от измененията не успяхме да приложим, затова част от фактите са непълни."
         en += " Some facts are partial: a consolidation step could not be applied."
     elif "derived" in facts and sc is None:
-        bg += " Фактите са получени чрез прилагане на измененията от ДВ."
+        bg += " Фактите са получени, като сме приложили измененията от ДВ."
         en += " The facts were derived by applying the ДВ amendments."
     elif sc is None:
         bg += " Фактите са прочетени дословно от ДВ."

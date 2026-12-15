@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T01:27:50Z",
+  "generatedAt": "2026-12-15T02:28:45Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -346,17 +346,17 @@
         "references": 4142,
         "findings": {
           "proven": 0,
-          "probable": 5,
+          "probable": 7,
           "signal": 6
         }
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 3779,
-        "ok": 3407,
-        "inactive": 361,
-        "defect": 11,
-        "outOfScope": 864,
+        "checked": 3790,
+        "ok": 3414,
+        "inactive": 363,
+        "defect": 13,
+        "outOfScope": 853,
         "unchecked": 0,
         "modules": [
           "Corpus.KzRefs0",
@@ -368,8 +368,8 @@
       },
       "coverage": {
         "extracted": 4643,
-        "inScope": 3779,
-        "outside": 623,
+        "inScope": 3790,
+        "outside": 612,
         "wholeAct": 241,
         "steps": 903,
         "failedSteps": 13,
@@ -517,11 +517,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 2719,
-        "ok": 1822,
-        "inactive": 876,
+        "checked": 2729,
+        "ok": 1831,
+        "inactive": 877,
         "defect": 21,
-        "outOfScope": 158,
+        "outOfScope": 148,
         "unchecked": 0,
         "modules": [
           "Corpus.PpzddsRefs0",
@@ -532,8 +532,8 @@
       },
       "coverage": {
         "extracted": 2877,
-        "inScope": 2719,
-        "outside": 69,
+        "inScope": 2729,
+        "outside": 59,
         "wholeAct": 89,
         "steps": 1197,
         "failedSteps": 364,
@@ -1514,12 +1514,12 @@
     "acts": 28,
     "references": 35213,
     "proven": 0,
-    "probable": 86,
+    "probable": 88,
     "signal": 98,
     "extracted": 49234,
-    "inScope": 43737,
-    "checked": 43737,
-    "outside": 2809,
+    "inScope": 43758,
+    "checked": 43758,
+    "outside": 2788,
     "wholeAct": 2688,
     "steps": 15525,
     "failedSteps": 556,

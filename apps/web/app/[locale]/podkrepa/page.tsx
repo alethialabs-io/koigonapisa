@@ -35,8 +35,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
 
       <div className="mt-12 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
         <section aria-labelledby="people-h">
-          <h2 id="people-h" className="vx-eyebrow">{t("peopleEyebrow")}</h2>
-          <p className="mt-2 mb-5 text-xl tracking-tight">{t("peopleTitle")}</p>
+          <h2 id="people-h" className="text-xl tracking-tight mb-5">{t("peopleTitle")}</h2>
           <SupportForm
             open={open}
             labels={{
@@ -57,7 +56,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
         </section>
 
         <section aria-labelledby="pays-h">
-          <h2 id="pays-h" className="vx-eyebrow">{t("paysEyebrow")}</h2>
+          <h2 id="pays-h" className="text-[17px] font-medium tracking-tight">{t("paysEyebrow")}</h2>
           <ul className="mt-4 space-y-2.5 text-[14px]">
             {PAYS.map((k) => (
               <li key={k} className="flex gap-3">
@@ -67,7 +66,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
             ))}
           </ul>
           <div className="mt-8 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-5">
-            <h2 className="vx-eyebrow">{t("notEyebrow")}</h2>
+            <h2 className="text-[17px] font-medium tracking-tight">{t("notEyebrow")}</h2>
             <ul className="mt-3 space-y-2 text-[14px]">
               {NOT.map((k) => (
                 <li key={k}>{t(k)}</li>
@@ -78,8 +77,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
       </div>
 
       <section className="mt-20 max-w-5xl" aria-labelledby="org-h">
-        <h2 id="org-h" className="vx-eyebrow">{t("orgEyebrow")}</h2>
-        <p className="mt-2 text-xl tracking-tight">{t("orgTitle")}</p>
+        <h2 id="org-h" className="text-xl tracking-tight">{t("orgTitle")}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {TIER_KEYS.map((k) => (
             <article key={k} className={`mc-panel flex flex-col p-6 ${k === "principal" ? "border-[var(--ink)]" : ""}`}>
@@ -112,7 +110,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
       </section>
 
       <section className="mt-20 max-w-5xl" aria-labelledby="thanks-h">
-        <h2 id="thanks-h" className="vx-eyebrow">{t("thanksEyebrow")}</h2>
+        <h2 id="thanks-h" className="text-[17px] font-medium tracking-tight">{t("thanksEyebrow")}</h2>
         {supporters.length === 0 ? (
           <p className="mt-3 text-[14px] text-text-secondary">{t("thanksEmpty")}</p>
         ) : (

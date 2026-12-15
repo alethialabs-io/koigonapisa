@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Metadata } from "next";
+import { REPO_URL } from "@/lib/format";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
@@ -64,6 +65,12 @@ export default async function Methodology({ params }: { params: Promise<{ locale
           <Link href="/pokritie#deliberate">{t("deliberateLink")}</Link>
           {deliberate !== undefined ? ` (${deliberate}).` : "."}
         </p>
+        <h2>{t("more")}</h2>
+        <ul>
+          <li><Link href="/pokritie">{t("moreSources")}</Link></li>
+          <li><Link href="/popravki">{t("moreCorrections")}</Link></li>
+          <li><a href={`${REPO_URL}/blob/main/docs/METHODOLOGY.md`}>{t("moreFull")}</a></li>
+        </ul>
       </div>
     </Container>
   );

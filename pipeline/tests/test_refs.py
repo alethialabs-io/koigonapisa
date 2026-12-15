@@ -646,3 +646,30 @@ def test_zpfi_in_force_points_about_another_acts_articles_and_a_comma_typo(regis
                       exists=ex)  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in rs] == [("zpfi", "chl-6/al-2/t-3")]
     assert rs[0].quote == "по чл. 6, ал, 2, т. 3"
+
+
+def test_same_act_closing_a_list_of_articles_and_chapters(registry):
+    # ЗКИ чл. 152в, ал. 1 (ДВ бр. 85/2023): "чл. 50" is the PEPP Regulation's article; the list
+    # goes on with "глава VII" and closes with "от същия регламент"
+    text = ("в нарушение на чл. 6 и 7 от Регламент (ЕС) 2019/1238, или не изпълни изискванията "
+            "или задълженията, определени в глави IV и V, чл. 50 и глава VII от същия регламент, "
+            "или не изпълни изискванията на глава двадесет и осем „а“ на Кодекса за социално "
+            "осигуряване, на нарушителя се налага:")  # fmt: skip
+    rs = extract_refs(text, act="zki", src=parse_path("чл. 152в, ал. 1"), registry=registry,
+                      exists=lambda p: True)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs if r.path] == [
+        (UNRESOLVED, "chl-6"), (UNRESOLVED, "chl-7"), (UNRESOLVED, "chl-50")
+    ]  # fmt: skip
+    assert rs[2].act_text == "Регламент (ЕС) 2019/1238"
+    # the same with an act of the registry cited before, and with a раздел and an annex
+    text = "по чл. 5 от Търговския закон и по чл. 7, раздел II и приложение № 2 от същия закон"
+    rs = extract_refs(text, act="zki", src=parse_path("чл. 1"), registry=registry,
+                      exists=lambda p: True)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs if r.path] == [("tz", "chl-5"), ("tz", "chl-7")]
+    # without "същия" the list stays the act's own
+    rs = extract_refs("по чл. 50 и глава VII", act="zki", src=parse_path("чл. 1"),
+                      registry=registry, exists=lambda p: True)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("zki", "chl-50")]
+    rs = extract_refs("по чл. 50 и глава VII от този закон", act="zki", src=parse_path("чл. 1"),
+                      registry=registry, exists=lambda p: True)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs if r.path] == [("zki", "chl-50")]

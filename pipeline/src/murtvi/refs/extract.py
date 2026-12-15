@@ -95,6 +95,18 @@ _ACT_NAMED_BEFORE_RE = re.compile(
 _SAME_SECTION_RE = re.compile(r"\s*,?\s*(?:от|на)\s+същия\s+раздел\b")
 _SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
                           r"правилник|акт|регламент|директива)\b", re.IGNORECASE)  # fmt: skip
+#: "… изискванията, определени в глави IV и V, чл. 50 и глава VII от същия регламент" (ЗКИ
+#: чл. 152в, ал. 1, after "Регламент (ЕС) 2019/1238"): a list that goes on with parts other
+#: than articles (глава, раздел, дял, част, приложение) and closes with "от същия …" names
+#: the act cited before for each of its members
+_LATER_SAME_ACT_RE = re.compile(
+    r"(?:\s*(?:,|\bи\b|\bили\b)\s*(?:глава|глави|раздел|раздели|дял|дялове|част|части|"
+    r"приложение|приложения)\s+(?:№\s*)?[IVXLCІ\d]+[а-я]?"
+    r"(?:\s*(?:,|\bи\b|\bили\b|–|-)\s*(?:№\s*)?[IVXLCІ\d]+[а-я]?)*)+"
+    r"\s*,?\s*(?P<same>(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|правилник|"
+    r"акт|регламент|директива)\b)",
+    re.IGNORECASE,
+)
 #: "от отменения Граждански процесуален кодекс": the act this one replaced, which may
 #: share its title; never the citing act, and not in the registry.
 _FORMER_ACT_RE = re.compile(
@@ -577,6 +589,11 @@ def extract_refs(
             # named without a citation ("Регламент (ЕС) 2016/679 …"), an act not ours
             target_act, act_text = last_other or (UNRESOLVED, msa.group(0).strip(" ,"))
             end = msa.end()
+            tail = (target_act, act_text, end, False)
+        elif (mls := _LATER_SAME_ACT_RE.match(text, end)) is not None:
+            # "… глави IV и V, чл. 50 и глава VII от същия регламент" (ЗКИ чл. 152в, ал. 1):
+            # the act the list closes with, a few parts on; the citation itself ends here
+            target_act, act_text = last_other or (UNRESOLVED, mls.group("same"))
             tail = (target_act, act_text, end, False)
         if tail is None and (
             _EU_PARAGRAPH_RE.search(text, k.start(), end)

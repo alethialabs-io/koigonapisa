@@ -3120,14 +3120,14 @@ def complete_seeded(prepared: list[Prepared]) -> None:
                                 parent=anc.slug, versions=versions))  # fmt: skip
 
 
-def place_zoneless_secs(prepared: list[Prepared]) -> int:
+def place_zoneless_secs(prepared: list[Prepared]) -> tuple[int, int]:
     """A § cited without its zone ("по § 4", from an article) is the cited act's § in the
     one zone (ДР, ПР, ЗР, ПЗР, ПДР) that has it, or in the act's only zone. When several
     zones have it, or the act has several zones and none has it, the citation does not say
     which § it means: it is left unresolved, never judged (the kernel, like the law, knows
-    a § only in its zone). Returns how many were left."""
+    a § only in its zone). Returns how many were placed and how many left."""
     by_act = {p.c.slug: p for p in prepared}
-    left = 0
+    placed = left = 0
     for p in prepared:
         for i, r in enumerate(p.refs):
             path = tuple(r.tgt.path)
@@ -3141,6 +3141,7 @@ def place_zoneless_secs(prepared: list[Prepared]) -> int:
             if not zones and len(every := {x.zone for x in secs if x.zone}) == 1:
                 zones = sorted(every)  # the act's one zone, which lacks that §: dangling there
             if len(zones) == 1:
+                placed += 1
                 to = (head.model_copy(update={"zone": zones[0]}), *path[1:])
                 tgt = UnitRef(act=r.tgt.act, path=list(to), slug=path_slug(to),
                               label=unit_label(to, t.c.short))  # fmt: skip
@@ -3149,7 +3150,7 @@ def place_zoneless_secs(prepared: list[Prepared]) -> int:
                 label = f"{format_path(path)} от {t.c.short} (без посочен раздел)"
                 tgt = UnitRef(act=UNRESOLVED, path=list(path), slug=path_slug(path), label=label)
             p.refs[i] = r.model_copy(update={"tgt": tgt, "intended": None})
-    return left
+    return placed, left
 
 
 HOLD_BACK_FAILED = 0.10
@@ -3390,7 +3391,9 @@ def judge_all(
     acts: list[Act] = []
     cons: list[Consolidated] = []
     prepared, held = hold_back(prepared)
-    place_zoneless_secs(prepared)
+    placed, left = place_zoneless_secs(prepared)
+    if placed or left:
+        print(f"export: a § cited without its zone: {placed} placed, {left} left unresolved")
     complete_seeded(prepared)
     # #112: every act's references are judged against all the acts rebuilt in this run
     corpus = lean.build_corpus([p.act() for p in prepared])

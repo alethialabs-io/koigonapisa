@@ -22,7 +22,7 @@ def test_a_bare_sec_is_the_one_zones_or_unresolved(registry: Registry) -> None:
                             base=(src("zpp", 12, "2019-02-08"), base), amendments=[])  # fmt: skip
     p = prepare_act(c, registry, "2026-12-15")
     assert all(r.tgt.path[0].zone is None for r in p.refs)
-    assert place_zoneless_secs([p]) == 2
+    assert place_zoneless_secs([p]) == (1, 2)
     got = {r.tgt.label: (r.tgt.act, r.tgt.path[0].zone) for r in p.refs}
     assert got == {
         "§ 2 от ДР на ЗПП": ("zpp", "dr"),  # only the ДР has a § 2
@@ -38,5 +38,5 @@ def test_an_act_with_one_zone_holds_every_bare_sec(registry: Registry) -> None:
     c = consolidate_sources(slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
                             base=(src("zpp", 12, "2019-02-08"), base), amendments=[])  # fmt: skip
     p = prepare_act(c, registry, "2026-12-15")
-    assert place_zoneless_secs([p]) == 0
+    assert place_zoneless_secs([p]) == (1, 0)
     assert [(r.tgt.act, r.tgt.path[0].zone) for r in p.refs] == [("zpp", "pzr")]

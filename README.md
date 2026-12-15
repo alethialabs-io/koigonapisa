@@ -15,8 +15,13 @@ to a repealed, non-existent or unconstitutional provision, since when, and which
 official gazette (Държавен вестник) broke it. Texts are rebuilt only from the official gazette,
 and the Lean 4 kernel checks every finding.
 
-> **Status:** 8 acts (АПК, ГПК, ДОПК, ЗАНН, ЗДвП, ЗОП, ППЗОП, ЗЗЛПСПОИН), 8,165 references,
-> 22 kernel-checked findings, data as of 11.12.2026. Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)** (temporary address while the project gets its name).
+<!-- stats: update with each data release -->
+| Актове / Acts | Препратки / References | Мъртви препратки / Dead references | Медиана откога са мъртви / Median time dead | Мъртви над 10 години / Dead over 10 years |
+|---:|---:|---:|---:|---:|
+| **32** | **40 865** | **103** in 22 acts | **3,9** years | **30** (oldest 23,7 years) |
+
+Data as of 15.12.2026. The 103 are „Вероятно“: kernel-checked, but not yet confirmed by a lawyer.
+Another 53 references are „За проверка“ and are not counted. Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
 
 ## Why it matters
 

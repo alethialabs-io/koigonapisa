@@ -80,4 +80,13 @@ describe("cross-act findings", () => {
     expect(r, "КТ → ЗЗДет чл. 26").toBeDefined();
     expect(zzdet.units.some((u) => u.slug === "chl-26")).toBe(true);
   });
+
+  it("ЗЗДет's чл. 45, ал. 7 carries the fines of 2009", () => {
+    const zzdet = getAct("zzdet")!;
+    // ДВ бр. 36/2003, § 29 quotes „200лв.“; it and the two steps built on it (бр. 38/2006,
+    // § 33; бр. 14/2009, § 37) apply
+    const al7 = zzdet.units.find((u) => u.slug === "chl-45/al-7")!;
+    expect(al7.versions.at(-1)!.text ?? "").toContain("от 500 до 1000 лв.");
+    expect(al7.versions.at(-1)!.text ?? "").toContain("от 1000 до 2000 лв.");
+  });
 });

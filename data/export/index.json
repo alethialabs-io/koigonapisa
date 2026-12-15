@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:40:14Z",
+  "generatedAt": "2026-12-15T04:20:24Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -236,7 +236,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 3829,
+        "references": 3830,
         "findings": {
           "proven": 0,
           "probable": 9,
@@ -245,11 +245,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 4903,
-        "ok": 3207,
-        "inactive": 1669,
+        "checked": 4921,
+        "ok": 3219,
+        "inactive": 1675,
         "defect": 27,
-        "outOfScope": 660,
+        "outOfScope": 643,
         "unchecked": 0,
         "modules": [
           "Corpus.KsoRefs0",
@@ -259,10 +259,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 5563,
-        "inScope": 4903,
-        "outside": 432,
-        "wholeAct": 228,
+        "extracted": 5564,
+        "inScope": 4921,
+        "outside": 414,
+        "wholeAct": 229,
         "steps": 624,
         "failedSteps": 11,
         "failedAnnexSteps": 0,
@@ -343,7 +343,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 4144,
+        "references": 4146,
         "findings": {
           "proven": 0,
           "probable": 5,
@@ -352,11 +352,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 3787,
-        "ok": 3413,
-        "inactive": 363,
+        "checked": 3850,
+        "ok": 3453,
+        "inactive": 386,
         "defect": 11,
-        "outOfScope": 858,
+        "outOfScope": 796,
         "unchecked": 0,
         "modules": [
           "Corpus.KzRefs0",
@@ -367,10 +367,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 4645,
-        "inScope": 3787,
-        "outside": 617,
-        "wholeAct": 241,
+        "extracted": 4646,
+        "inScope": 3850,
+        "outside": 552,
+        "wholeAct": 244,
         "steps": 903,
         "failedSteps": 13,
         "failedAnnexSteps": 1,
@@ -966,8 +966,62 @@
         "outside": 123,
         "wholeAct": 121,
         "steps": 1582,
-        "failedSteps": 41,
-        "failedAnnexSteps": 6,
+        "failedSteps": 38,
+        "failedAnnexSteps": 10,
+        "signalRanges": 1,
+        "deliberate": 0
+      }
+    },
+    {
+      "slug": "zkfn",
+      "kind": "zakon",
+      "title": "Закон за Комисията за финансов надзор",
+      "short": "ЗКФН",
+      "promulgated": {
+        "year": 2003,
+        "number": 8,
+        "date": "2003-01-28",
+        "idObj": 3149
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 104,
+        "date": "2026-11-17",
+        "idObj": 12743
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.8,
+        "references": 503,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
+          "signal": 3
+        }
+      },
+      "kernel": {
+        "asOf": "2026-12-15",
+        "checked": 647,
+        "ok": 177,
+        "inactive": 466,
+        "defect": 4,
+        "outOfScope": 511,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZkfnRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 1158,
+        "inScope": 647,
+        "outside": 389,
+        "wholeAct": 122,
+        "steps": 1090,
+        "failedSteps": 206,
+        "failedAnnexSteps": 163,
         "signalRanges": 1,
         "deliberate": 0
       }
@@ -1565,19 +1619,19 @@
     }
   ],
   "totals": {
-    "acts": 29,
-    "references": 35444,
+    "acts": 30,
+    "references": 35950,
     "proven": 0,
-    "probable": 92,
-    "signal": 98,
-    "extracted": 49793,
-    "inScope": 44175,
-    "checked": 44175,
-    "outside": 2837,
-    "wholeAct": 2781,
-    "steps": 15987,
-    "failedSteps": 562,
-    "signalRanges": 50,
+    "probable": 93,
+    "signal": 101,
+    "extracted": 50953,
+    "inScope": 44903,
+    "checked": 44903,
+    "outside": 3143,
+    "wholeAct": 2907,
+    "steps": 17077,
+    "failedSteps": 765,
+    "signalRanges": 51,
     "deliberate": 22
   }
 }

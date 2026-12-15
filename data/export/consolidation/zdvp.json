@@ -301,7 +301,7 @@
       "warnings": []
     },
     {
-      "scope": "body",
+      "scope": "annex",
       "source": "zid-zdvp-2002-43",
       "dv": "бр. 43/2002",
       "url": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=131184&allowCache=true&openDirectly=false",
@@ -321,7 +321,7 @@
       "warnings": []
     },
     {
-      "scope": "body",
+      "scope": "annex",
       "source": "zid-zdvp-2002-43",
       "dv": "бр. 43/2002",
       "url": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=131184&allowCache=true&openDirectly=false",
@@ -341,7 +341,7 @@
       "warnings": []
     },
     {
-      "scope": "body",
+      "scope": "annex",
       "source": "zid-zdvp-2002-43",
       "dv": "бр. 43/2002",
       "url": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=131184&allowCache=true&openDirectly=false",
@@ -363,7 +363,7 @@
       "warnings": []
     },
     {
-      "scope": "body",
+      "scope": "annex",
       "source": "zid-zdvp-2002-43",
       "dv": "бр. 43/2002",
       "url": "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=131184&allowCache=true&openDirectly=false",
@@ -20196,38 +20196,40 @@
         "unit": "§ 13, т. 3",
         "targets": [
           {
-            "slug": "chl-153v/t-2",
-            "label": "чл. 153в, т. 2"
+            "slug": "chl-153v/al-7/t-2",
+            "label": "чл. 153в, ал. 7, т. 2"
           },
           {
-            "slug": "chl-153v/t-3",
-            "label": "чл. 153в, т. 3"
+            "slug": "chl-153v/al-7/t-3",
+            "label": "чл. 153в, ал. 7, т. 3"
           },
           {
-            "slug": "chl-153v/t-4",
-            "label": "чл. 153в, т. 4"
+            "slug": "chl-153v/al-7/t-4",
+            "label": "чл. 153в, ал. 7, т. 4"
           }
         ],
         "to": [
           {
-            "slug": "chl-153v/t-5",
-            "label": "чл. 153в, т. 5"
+            "slug": "chl-153v/al-7/t-5",
+            "label": "чл. 153в, ал. 7, т. 5"
           },
           {
-            "slug": "chl-153v/t-6",
-            "label": "чл. 153в, т. 6"
+            "slug": "chl-153v/al-7/t-6",
+            "label": "чл. 153в, ал. 7, т. 6"
           },
           {
-            "slug": "chl-153v/t-7",
-            "label": "чл. 153в, т. 7"
+            "slug": "chl-153v/al-7/t-7",
+            "label": "чл. 153в, ал. 7, т. 7"
           }
         ],
         "raw": "Досегашните т. 2, 3 и 4 стават съответно т. 5, 6 и 7."
       },
-      "ok": false,
-      "reason": "chl-153v/t-2 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-153v"
+        "chl-153v/al-7/t-5",
+        "chl-153v/al-7/t-6",
+        "chl-153v/al-7/t-7"
       ],
       "warnings": []
     },
@@ -20263,8 +20265,8 @@
         ],
         "raw": "В ал. 7 се създават нови т. 2, 3 и 4:"
       },
-      "ok": false,
-      "reason": "chl-153v/al-7/t-2 already exists",
+      "ok": true,
+      "reason": null,
       "touched": [
         "chl-153v/al-7/t-2",
         "chl-153v/al-7/t-3",
@@ -42128,10 +42130,10 @@
         "new": "заявление",
         "raw": "В ал. 7, т. 6 думата „молба“ се заменя със „заявление“."
       },
-      "ok": false,
-      "reason": "target chl-153v/al-7/t-6 does not exist",
+      "ok": true,
+      "reason": null,
       "touched": [
-        "chl-153v/al-7"
+        "chl-153v/al-7/t-6"
       ],
       "warnings": []
     },

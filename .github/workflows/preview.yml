@@ -27,13 +27,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter web build
+      - name: Build
+        run: |
+          start=$(date +%s)
+          pnpm --filter web build
+          echo "Build: $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Start
         run: |
           (cd apps/web && nohup pnpm start > ../../server.log 2>&1 &)
@@ -50,6 +56,7 @@ jobs:
             d=json.load(open(f'../data/export/acts/{a[\"slug\"]}.json'))
             f=[x for x in d['findings'] if x['tier']=='probable']
             if f: print(f[0]['id']); break")
+          AUTO=$(jq -r '[.acts[] | select(.curation == "automatic")] | sort_by(-.health.findings.probable) | .[0].slug // "zsv"' ../data/export/index.json)
           cat > shoot.mjs <<'JS'
           import { chromium } from "playwright";
           const site = "http://localhost:3020";
@@ -75,6 +82,7 @@ jobs:
             ["18-corrections", "/popravki"],
             ["19-join", "/vklyuchete-se"],
             ["20-support", "/podkrepa"],
+            ["21-act-automatic", `/akt/${process.env.AUTO}`],
           ];
           const sizes = [["desktop", { width: 1440, height: 900 }, 1], ["phone", { width: 390, height: 844 }, 2]];
           const browser = await chromium.launch();
@@ -98,7 +106,7 @@ jobs:
           await browser.close();
           if (failed) process.exit(1);
           JS
-          FINDING="$FINDING" node shoot.mjs
+          FINDING="$FINDING" AUTO="$AUTO" node shoot.mjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:

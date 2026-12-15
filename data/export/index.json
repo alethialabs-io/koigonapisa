@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:14:44Z",
+  "generatedAt": "2026-12-15T17:22:40Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -86,8 +86,8 @@
       "kernel": {
         "asOf": "2026-12-15",
         "checked": 2112,
-        "ok": 1948,
-        "inactive": 158,
+        "ok": 1947,
+        "inactive": 159,
         "defect": 6,
         "outOfScope": 227,
         "unchecked": 0,
@@ -462,8 +462,8 @@
       "kernel": {
         "asOf": "2026-12-15",
         "checked": 3499,
-        "ok": 1570,
-        "inactive": 1923,
+        "ok": 1565,
+        "inactive": 1928,
         "defect": 6,
         "outOfScope": 153,
         "unchecked": 0,
@@ -720,10 +720,10 @@
         "idObj": 12382
       },
       "status": "in-force",
-      "consolidation": "complete",
+      "consolidation": "partial",
       "health": {
         "score": 100.0,
-        "references": 545,
+        "references": 505,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -732,11 +732,11 @@
       },
       "kernel": {
         "asOf": "2026-12-15",
-        "checked": 577,
-        "ok": 484,
-        "inactive": 92,
+        "checked": 1288,
+        "ok": 437,
+        "inactive": 850,
         "defect": 1,
-        "outOfScope": 61,
+        "outOfScope": 53,
         "unchecked": 0,
         "modules": [
           "Corpus.ZannRefs0"
@@ -745,12 +745,12 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 638,
-        "inScope": 577,
-        "outside": 23,
-        "wholeAct": 38,
-        "steps": 4,
-        "failedSteps": 0,
+        "extracted": 1341,
+        "inScope": 1288,
+        "outside": 24,
+        "wholeAct": 29,
+        "steps": 311,
+        "failedSteps": 100,
         "failedAnnexSteps": 0,
         "signalRanges": 1,
         "deliberate": 0
@@ -1774,7 +1774,7 @@
         "inScope": 385,
         "outside": 77,
         "wholeAct": 65,
-        "steps": 461,
+        "steps": 462,
         "failedSteps": 7,
         "failedAnnexSteps": 0,
         "signalRanges": 0,
@@ -1838,17 +1838,17 @@
   ],
   "totals": {
     "acts": 34,
-    "references": 45240,
+    "references": 45200,
     "proven": 0,
     "probable": 131,
     "signal": 157,
-    "extracted": 68491,
-    "inScope": 58654,
-    "checked": 58654,
-    "outside": 6241,
-    "wholeAct": 3596,
-    "steps": 20447,
-    "failedSteps": 791,
+    "extracted": 69194,
+    "inScope": 59365,
+    "checked": 59365,
+    "outside": 6242,
+    "wholeAct": 3587,
+    "steps": 20755,
+    "failedSteps": 891,
     "signalRanges": 65,
     "deliberate": 29
   }

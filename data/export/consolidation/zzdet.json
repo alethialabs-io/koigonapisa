@@ -5432,6 +5432,34 @@
     },
     {
       "scope": "body",
+      "source": "zid-zzdet-2006-38",
+      "dv": "бр. 38/2006",
+      "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=1851",
+      "instruction": "§ 31",
+      "inForce": "2007-01-01",
+      "inForceRule": "от 2007-01-01",
+      "op": {
+        "kind": "replace-words",
+        "unit": "§ 31",
+        "targets": [
+          {
+            "slug": "chl-43z",
+            "label": "чл. 43з"
+          }
+        ],
+        "old": "лицензия",
+        "new": "лиценз",
+        "raw": "В чл. 43з думите „Физически лица, регистрирани по Търговския закон, и юридически лица“ се заменят с „Лицата“, а думата „лицензия“ - с „лиценз“."
+      },
+      "ok": true,
+      "reason": null,
+      "touched": [
+        "chl-43z"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "body",
       "source": "gpk-2007-59",
       "dv": "бр. 59/2007",
       "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=3951",

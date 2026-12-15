@@ -125,9 +125,10 @@ jobs:
           python3 scripts/same-certificate.py --ignore generatedAt cmp/data/export "$W/export" | tail -60 || true
           diff -rq cmp/data/export "$W/export" | head -60 || true
           echo "$(diff -rq cmp/data/export "$W/export" | wc -l) files differ in bytes"
-          for f in $(diff -rq cmp/data/export "$W/export" | grep -o 'acts/[a-z0-9]*\.json' | sort -u | head -5); do
-            echo "== $f"; python3 scripts/finding-diff.py cmp/data/export "$W/export" "$(basename "$f" .json)" 2>/dev/null | head -20 || true
-          done
+          # the acts of the compared export: their findings, before and after
+          slugs=$(jq -r '.acts[].slug' cmp/data/export/index.json | tr '\n' ' ')
+          # shellcheck disable=SC2086
+          python3 scripts/finding-diff.py cmp/data/export "$W/export" $slugs || true
 
   # ------------------------------------------------------------------ export, sharded by act
   export-plan:

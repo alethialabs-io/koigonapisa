@@ -86,3 +86,18 @@ def test_a_curated_act_is_left_as_it_was(registry: Registry, tmp_path: Path) -> 
     index = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
     assert "curation" not in index["acts"][0]
     assert "totalsAutomatic" not in index and "heldBack" not in index
+
+
+def test_a_sec_outside_any_zone_holds_an_automatic_act_back(
+    registry: Registry, tmp_path: Path
+) -> None:
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 5. Пет.", "§ 1. Без раздел.",
+            "§ 2. Законът влиза в сила."]  # fmt: skip
+    c = consolidate_sources(slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+                            base=(src("zpp", 12, "2019-02-08"), base), amendments=[])  # fmt: skip
+    p = prepare_act(c, registry, "2026-12-15")
+    assert any(u.path and u.path[0].t == "sec" and u.path[0].zone is None for u in p.units)
+    p.summary.curation = "automatic"
+    judge_all([p], out=tmp_path, as_of="2026-12-15")
+    index = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
+    assert [h["reason"] for h in index["heldBack"]] == ["build-error"]

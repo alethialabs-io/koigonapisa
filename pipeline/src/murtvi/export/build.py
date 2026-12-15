@@ -3160,14 +3160,23 @@ published (docs/SCALE.md)."""
 
 def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]:
     """The acts to judge and publish, and the automatic acts held back: more than
-    ``HOLD_BACK_FAILED`` of their steps not applied. A held-back act is left out of the
-    corpus too, so no published act's reference is judged against it."""
+    ``HOLD_BACK_FAILED`` of their steps not applied, or a § the rebuild left outside any
+    zone. A held-back act is left out of the corpus too, so no published act's reference is
+    judged against it."""
     keep: list[Prepared] = []
     held: list[HeldBack] = []
     for p in prepared:
         log = p.c.step_log()
         bad = sum(1 for s in log if not s["ok"])
-        if p.summary.curation == "automatic" and log and bad / len(log) > HOLD_BACK_FAILED:
+        loose = sum(1 for u in p.units for x in u.path if x.t == "sec" and x.zone is None)
+        if p.summary.curation == "automatic" and loose:
+            held.append(HeldBack(
+                slug=p.c.slug, title=p.c.title, short=p.c.short, reason="build-error",
+                steps=len(log), failedSteps=bad,
+                detail=f"{loose} units under a § outside any zone (ДР, ПР, ЗР, ПЗР, ПДР); "
+                       "the kernel knows a § only in its zone",
+            ))  # fmt: skip
+        elif p.summary.curation == "automatic" and log and bad / len(log) > HOLD_BACK_FAILED:
             held.append(HeldBack(
                 slug=p.c.slug, title=p.c.title, short=p.c.short, reason="failed-steps",
                 steps=len(log), failedSteps=bad,

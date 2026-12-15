@@ -123,6 +123,10 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     only § units carry amendments.
     """
     lines = _split_run_ins(lines)
+    # "Поправка. В Закона за пазарите на финансови инструменти (ДВ, бр. 15 от 2018 г.) в §
+    # 42 се правят следните поправки: 1. …" (ДВ бр. 16/2018): an erratum has no §; its one
+    # paragraph is its one instruction
+    lines = [re.sub(r"^Поправка\.\s+(?=В\s)", "§ 1. ", x) for x in lines]
     tops: list[Instruction] = []
     stack: list[Instruction] = []  # sec, item, letter, subletter
     zone: Zone | None = None

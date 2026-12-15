@@ -22,7 +22,7 @@ def test_registry_covers_the_slice(registry):
     # and the acts the corpus cites most (ЗП)
     assert {a.slug for a in registry.acts} == SLICE | {
         "zzlpspoin", "zdvp", "zann", "zp", "zmvr", "zdsl", "zovsrb", "kz", "zzdet",
-        "zkfn"
+        "zkfn", "zpfi"
     }  # fmt: skip
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
@@ -51,6 +51,7 @@ def test_registry_covers_the_slice(registry):
         "kz",
         "zzdet",
         "zkfn",
+        "zpfi",
         "zna",
         "zsv",
         "tz",
@@ -624,3 +625,22 @@ def test_regulation_point_under_an_alineya_it_never_had(registry):
                       registry=registry, exists=lambda p: path_slug(p) in own,
                       basis_has=lambda p: path_slug(p) == "chl-99/al-7/t-2")  # fmt: skip
     assert [(r.act, path_slug(r.path)) for r in rs] == [("zdds", "chl-99/al-7/t-2")]
+
+
+def test_zpfi_in_force_points_about_another_acts_articles_and_a_comma_typo(registry):
+    # ЗПФИ ПЗР § 42, т. 4: § 17 amends ЗДКИСДПКИ; the articles its points are "about" are that
+    # act's, which ЗПФИ never had
+    own = {"pzr/par-17", "pzr/par-17/t-37", "pzr/par-17/t-39", "chl-9", "chl-9/al-2",
+           "chl-6", "chl-6/al-2", "chl-6/al-2/t-3"}  # fmt: skip
+    ex = lambda p: path_slug(p) in own  # noqa: E731
+    text = ("параграф 17, т. 37 относно чл. 264а и т. 39 относно чл. 273б, които влизат в сила "
+            "от 1 януари 2020 г.")  # fmt: skip
+    rs = extract_refs(text, act="zpfi", src=parse_path("§ 42, т. 4"), registry=registry,
+                      exists=ex)  # fmt: skip
+    assert not any(r.act == "zpfi" and path_slug(r.path).startswith("chl-") for r in rs)
+    # ЗПФИ чл. 9, ал. 2 (ДВ бр. 99/2025): "по чл. 6, ал, 2, т. 3" is чл. 6, ал. 2, т. 3
+    text = "които имат право да извършват инвестиционни дейности по чл. 6, ал, 2, т. 3, могат"
+    rs = extract_refs(text, act="zpfi", src=parse_path("чл. 9, ал. 2"), registry=registry,
+                      exists=ex)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("zpfi", "chl-6/al-2/t-3")]
+    assert rs[0].quote == "по чл. 6, ал, 2, т. 3"

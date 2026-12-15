@@ -619,10 +619,32 @@ class ActState:
             return op
         return replace(op, targets=targets, to=to)
 
+    def _no_para(self, t: Path) -> Path:
+        """ "В чл. 1, ал. 1 … се създава нова т. 7" (ДВ бр. 8/2023, § 1, ЗПФИ), where чл. 1
+        has no алинеи: its points are the article's own."""
+        if (
+            len(t) >= 3
+            and t[0].t == "art"
+            and t[1].t == "para"
+            and t[1].n == 1
+            and t[1].s == 0
+            and self.get(t[:2]) is None
+            and self.live(t[:1]) is not None
+            and not any(
+                len(n.path) > 1 and n.path[0] == t[0] and n.path[1].t == "para"
+                for n in self.nodes.values()
+            )
+        ):
+            return (t[0], *t[2:])
+        return t
+
     def _resolved(self, op: AmendOp, step: Step) -> AmendOp:
         """Targets as they exist: an elided ал. ("В чл. 6, т. 1" where only ал. 1 has
         points) is filled in when exactly one reading names a unit; "в текста преди
         т. 1" becomes the lead-in of т. 1's parent."""
+        if any(len(t) >= 3 and t[1].t == "para" for t in [*op.targets, *op.to]):
+            op = replace(op, targets=[self._no_para(t) for t in op.targets],
+                         to=[self._no_para(t) for t in op.to])  # fmt: skip
         if op.kind in ("insert", "renumber"):
             return op
         if op.ranges:
@@ -633,6 +655,40 @@ class ActState:
             r = self._resolve(t, step)
             out.append(r[:-1] if lead and len(r) > 1 else r)
         return replace(op, targets=out)
+
+    def _elided_para(self, targets: list[Path]) -> list[Path] | None:
+        """ "В § 1 … се създават т. 95 – 98" (ДВ бр. 51/2022, § 21, ЗПФИ ДР) after бр. 25/2022
+        made § 1's text its ал. 1: the points go on the list they continue, the one алинея
+        whose last point is the one before them."""
+        t0 = targets[0]
+        if len(t0) < 2 or t0[-1].t != "item" or self.live(t0[:-1]) is None:
+            return None
+        parent = t0[:-1]
+        if any(n.status == "live" and n.path[:-1] == parent and n.path[-1].t == "item"
+               for n in self.nodes.values()):  # fmt: skip
+            return None
+        prev = t0[-1].n - 1
+        paras = {
+            n.path[: len(parent) + 1]
+            for n in self.nodes.values()
+            if n.status == "live" and len(n.path) == len(parent) + 2
+            and n.path[: len(parent)] == parent and n.path[len(parent)].t == "para"
+            and n.path[-1].t == "item" and n.path[-1].n == prev and n.path[-1].s == 0
+        }  # fmt: skip
+        if len(paras) != 1 or not all(len(t) == len(t0) and t[:-1] == parent for t in targets):
+            return None
+        (para,) = paras
+        return [(*para, t[-1]) for t in targets]
+
+    def _nested_heading(self, t: Path) -> Path | None:
+        """ "Досегашният дял четвърти … се отменя" (ДВ бр. 25/2022, § 38, ЗПФИ), with no част
+        named: the one дял четвърти of the act, wherever it nests ("chast-2/dyal-4")."""
+        if len(t) != 1 or RANK[t[0].t] >= 0 or t[0].t == "part":
+            return None
+        hits = [n.path for n in self.nodes.values()
+                if len(n.path) > 1 and n.path[-1] == t[0]
+                and all(RANK[x.t] < 0 for x in n.path)]  # fmt: skip
+        return hits[0] if len(hits) == 1 else None
 
     def _range_members(self, op: AmendOp) -> list[Path]:
         """The targets, each lettered range („чл. 388с – 388ч“) filled with the units the
@@ -657,6 +713,8 @@ class ActState:
     def _resolve(self, t: Path, step: Step) -> Path:
         if self.get(t) is not None:
             return t
+        if (h := self._nested_heading(t)) is not None:
+            return h
         for i in range(1, len(t)):
             if t[i].t == "item" and t[i - 1].t in ("art", "sec"):
                 head = t[:i]
@@ -1564,6 +1622,18 @@ class ActState:
             self._insert_sentence(op, change, step)
             return
         payload = self._payload(op)
+        # "Създава се нов дял четвърти с нови чл. 205 – 209" (ДВ бр. 25/2022, § 37, ЗПФИ)
+        # after the old one went: in the old one's place, inside its част
+        if (
+            op.targets
+            and self.get(op.targets[0]) is None
+            and (h := self._nested_heading(op.targets[0])) is not None
+            and (old := self.get(h)) is not None
+            and old.status != "live"
+        ):
+            op = replace(op, targets=[h, *op.targets[1:]])
+        if op.targets and (el := self._elided_para(op.targets)) is not None:
+            op = replace(op, targets=el)
         if op.targets and op.anchor and [x.t for x in op.targets[0]] == ["section"]:
             op = replace(op, targets=[self._in_chapter_of(op.anchor, t) for t in op.targets])
         if not op.targets:
@@ -1596,6 +1666,11 @@ class ActState:
         if zone is not None and payload and parse_zone(payload[0].lstrip("„").strip()):
             payload = ["„" + payload[1].lstrip("„"), *payload[2:]] if len(payload) > 1 else []
         pnodes = _drop_bare_parent(parse_payload(payload, anchor, zone), anchor, op.targets)
+        nest = op.targets[0] if op.targets else ()
+        if len(nest) > 1 and all(RANK[x.t] < 0 for x in nest):
+            # "В част втора се създава дял шести …" (ДВ бр. 64/2020, § 46, ЗПФИ): the new
+            # text's "Дял шести" heading goes in its част, as the act's other дялове do
+            pnodes = [replace(q, path=nest) if q.path == nest[-1:] else q for q in pnodes]
         if any(p.path == () for p in pnodes):
             raise StepError("new text has no designator")
         roots = [
@@ -2074,6 +2149,12 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # 151а …", which бр. 14/2022, § 41 left without the comma: one comma the text lacks
     for m in re.finditer(r",(?= )", needle):
         out.append((needle[: m.start()] + needle[m.end() :], op.new, "a comma the text lacks"))
+    # "думите „чл. 190, ал. 1, чл. 191 и“ се заменят с „чл. 190, ал. 1 и“" (ДВ бр. 83/2019,
+    # § 55, ЗПФИ чл. 290, ал. 1, т. 2) in "… чл. 190, ал. 1, чл. 191, и чл. 230 …": a
+    # serial comma before "и" the quote lacks
+    for m in re.finditer(r"(?:(?<=\d)|(?<=\d[а-я])) и(?= |$)", needle):
+        out.append((needle[: m.start()] + "," + needle[m.start() :], op.new,
+                    "a comma the quote lacks"))  # fmt: skip
     # "думите „Регламент (ЕС) 2017/1129 и Регламент (ЕС) 2017/2402“ се заменят …" (ДВ бр.
     # 16/2022, § 39, ЗКФН чл. 15, ал. 1, т. 6) in "Регламент (ЕС) 2017/1129 Регламент (ЕС)
     # 2017/2402", which бр. 21/2021, § 14 put in with neither comma nor "и": the conjunction
@@ -2086,6 +2167,18 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # от него;" — the comma the quote ends with is not in the text
     if needle.endswith(",") and len(needle) > 1 and "запетая" not in op.raw:
         out.append((needle[:-1], op.new, "a trailing comma the text lacks"))
+    # "думите „чл. 53, ал. 6“ се заменят с „чл. 53, ал. 5“" (ДВ бр. 24/2018, § 16, ЗПФИ чл.
+    # 290, ал. 1, т. 14), whose point opens "член 53, ал. 6, се наказва …": the article named
+    # in full, as the points of the penalty list write it
+    if (sw := re.sub(r"^чл\.\s*(?=\d)", "член ", needle)) != needle:
+        full = (
+            re.sub(r"^чл\.\s*(?=\d)", "член ", op.new)
+            if op.kind == "replace-words" and op.new
+            else op.new
+        )
+        out.append((sw, full, "the article named in full"))
+    elif (sw := re.sub(r"^член\s+(?=\d)", "чл. ", needle)) != needle:
+        out.append((sw, op.new, "the article abbreviated"))
     # "„държавата членка-домакин“" in "държавата членка – домакин" (бр. 102/2022, § 4)
     dashed = re.sub(r"(?<=[а-я])-(?=[а-я])", " – ", needle)
     if dashed != needle and needle.count("-") == 1:
@@ -2130,10 +2223,13 @@ def _comma_put(raw: str, anchor: str, new: str) -> Literal["before", "after"] | 
 def _blocked(state: ActState, op: AmendOp) -> bool:
     """The op's destination is still taken by a unit that the same § moves away later."""
     if op.kind == "insert" and not op.sentence:
-        return any(state.live(t) is not None for t in op.targets)
+        return any(state.live(state._no_para(t)) is not None for t in op.targets)
     if op.kind == "renumber" and op.targets and len(op.targets) == len(op.to):
-        leaving = {n.slug for t in op.targets for n in state.subtree(t)}
-        return any((occ := state.live(d)) is not None and occ.slug not in leaving for d in op.to)
+        leaving = {n.slug for t in op.targets for n in state.subtree(state._no_para(t))}
+        return any(
+            (occ := state.live(state._no_para(d))) is not None and occ.slug not in leaving
+            for d in op.to
+        )
     return False
 
 

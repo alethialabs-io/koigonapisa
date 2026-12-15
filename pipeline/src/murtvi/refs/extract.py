@@ -282,6 +282,13 @@ _BASIS_LAW_RE = re.compile(r"закона(?![\w-])")
 _REPEAL_CTX_RE = re.compile(r"\bотмяна(?:та)?\s+на\b", re.IGNORECASE)
 #: "по досегашния ред": a transitional provision on the order before this act
 _OLD_ORDER_RE = re.compile(r"\bпо\s+досегашния\s+ред\b", re.IGNORECASE)
+_COMMA_ABBR_RE = re.compile(r"(?<=\d,\s)(ал|т),(?=\s\d)")
+#: "параграф 17, т. 37 относно чл. 264а и т. 39 относно чл. 273б, които влизат в сила …"
+#: (ЗПФИ, ПЗР § 42, т. 4): the article a point of an amending § is "about" is one of the act
+#: that § amends
+_ABOUT_RE = re.compile(
+    r"(?:параграф\s+\d+[а-я]?(?:,\s*т\.\s*\d+[а-я]?)?|\bт\.\s*\d+[а-я]?)\s+относно\s+$"
+)
 #: "делата за престъпления от общ характер по чл. 201 – 205, чл. 212, ал. 1 – 4, чл.
 #: 212а, 226, …" (НПК чл. 35, ал. 3): crimes are defined only in the Наказателния кодекс,
 #: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
@@ -454,6 +461,9 @@ def extract_refs(
     # "по чл. 69, ал. 2, т. 1, съответно ал. 3, т. 1 и 6" (КЗ чл. 31, ал. 3, т. 4): the
     # алинея after "съответно" is of the article cited before; masked, offsets kept
     text = _RESPECTIVELY_RE.sub(lambda m: " " * len(m.group(0)), text)
+    # "по чл. 6, ал, 2, т. 3" (ЗПФИ чл. 9, ал. 2, ДВ бр. 99/2025): a comma typed for the
+    # abbreviation's full stop between two designators; read as "ал. 2", offsets kept
+    text = _COMMA_ABBR_RE.sub(r"\1.", text)
     out: list[RefMatch] = []
     prev_same: Path | None = None
     prev_same_at = 0
@@ -663,6 +673,15 @@ def extract_refs(
             # "параграф 3 относно отмяната на глава тридесет и втора „а“ … с чл. 307а -
             # 307д" (ГПК, § 61): units of the act being repealed, which this act never had
             target_act, act_text = UNRESOLVED, "отменен акт"
+            tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and exists is not None
+            and _ABOUT_RE.search(text[max(0, k.start() - 60) : k.start()])
+            and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+        ):
+            # see _ABOUT_RE: units this act never had, of the act the § amends
+            target_act, act_text = UNRESOLVED, "акта, който параграфът изменя"
             tail = (target_act, act_text, end, False)
         if (
             tail is None

@@ -174,6 +174,12 @@ RE_REPLACE_WORDS = _rx(
 )
 #: Fallback for unbalanced nested quotes: ДВ often closes an inner and the outer
 #: quote with a single “ ("думите „… буква „б“ се заменят с „…“").
+#: An erratum ("Поправка"): "В т. 2 текстът „параграф 13, т. 12“ да се чете „параграф 13, т.
+#: 13“." (ДВ бр. 16/2018, ЗПФИ § 42): the words as they should have read
+RE_READ_AS = _rx(
+    r"(?:текстът|думите|думата|числото|цифрата|цифрите)\s+(?P<old>" + _Q + r")\s+да\s+се\s+"
+    r"чет(?:е|ат)\s+(?P<new>" + _Q + ")"
+)
 RE_REPLACE_WORDS_LOOSE = _rx(
     _WORDS + r"\s+„(?P<old>.+?)“\s+(?:се\s+)?заменя(?:т)?\s+(?:съответно\s+)?(?:с|със)\s*"
     r"„(?P<new>.+)“"
@@ -1130,6 +1136,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         kw_rw: dict[str, Any] = {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}
         found.append((m.start(), m.end(), "replace-words", kw_rw))
+    for m in RE_READ_AS.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        kw_ra = {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}
+        found.append((m.start(), m.end(), "replace-words", kw_ra))
     if not consumed and (ml := RE_REPLACE_WORDS_LOOSE.search(rest)):
         consumed.append(ml.span())
         found.append((ml.start(), ml.end(), "replace-words",
@@ -1264,9 +1276,15 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 # (only a раздел nests: base slugs are "glava-5/razdel-10a", but "glava-33b"
                 # under any част)
                 ch = tuple(x for x in ctx.path if x.t == "chapter")
+                # "В част втора се създава дял шести с чл. 227с" (ДВ бр. 64/2020, § 46,
+                # ЗПФИ): a дял nests in its част ("chast-2/dyal-4" in the base)
+                parts = tuple(x for x in ctx.path if x.t == "part")
                 hps: list[Path] = [
-                    (*ch, h[0]) if h[0].t == "section" else (h[0],) for h in headings
-                ]
+                    (*ch, h[0]) if h[0].t == "section"
+                    else (*parts, h[0]) if h[0].t == "division"
+                    else (h[0],)
+                    for h in headings
+                ]  # fmt: skip
                 if in_annex(ctx.path):
                     # "В приложение № 2 към глава деветнадесета „а“ се създава част трета:"
                     # (ДВ бр. 18/2020, § 63, т. 2): a част of the annex

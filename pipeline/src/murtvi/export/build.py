@@ -1500,6 +1500,27 @@ class _Span:
     rec: VersionRec
 
 
+def _reaffirmed(units: dict[str, Unit], src: str, tgt: str, intended: int | None) -> int | None:
+    """ "за нарушения по ал. 1, т. 15 – от …" (ЗПФИ чл. 290, ал. 2, т. 12, of 2018): бр.
+    25/2022 repealed т. 15; бр. 99/2025 created a new т. 15 and, in the same law, rewrote the
+    fines of the points that cite it. A law that creates the unit now at the cited number and
+    amends the citing unit on or after that day means the new unit."""
+    tu, su = units.get(tgt), units.get(src)
+    if intended is None or tu is None or su is None or not tu.versions:
+        return intended
+    now = tu.versions[-1].lineage
+    born = next((v for v in tu.versions if v.lineage == now), None)
+    if born is None or now == intended or born.cause is None or born.cause.type != "inserted":
+        return intended
+    by = born.cause.by.act if born.cause.by else None
+    # the citing unit's own words amended by that law (moving it is no new choice)
+    if by and any(v.cause is not None and v.cause.type == "amended" and v.cause.by is not None
+                  and v.cause.by.act == by and v.span.from_ >= born.span.from_
+                  for v in su.versions):  # fmt: skip
+        return now
+    return intended
+
+
 def _lineage_at(units: dict[str, Unit], slug: str, date: str) -> int | None:
     u = units.get(slug)
     if u is None:
@@ -1688,15 +1709,24 @@ def build_references(
                                     sp.start)  # fmt: skip
                 tgt_then = m.path
                 was = _slug_at(by_lineage, sp.rec.node.lineage, since)
-                if (
-                    was is not None
-                    and m.path[:1] == src_path[:1]
-                    and was.split("/")[0] != slug.split("/")[0]
-                ):
+                if was is not None and was != slug:
                     # "лицата по ал. 1 и 2" in чл. 247б, ал. 3, renumbered as чл. 247в (ДВ бр.
-                    # 110/2020): on the day its words were enacted they meant чл. 247б, ал. 1
-                    tgt_then = (*parse_slug(was)[:1], *m.path[1:])
+                    # 110/2020): on the day its words were enacted they meant чл. 247б, ал. 1.
+                    # So within an article: "… посочени в т. 1" in ЗПФИ чл. 49, ал. 8, т. 4,
+                    # which бр. 99/2025 made ал. 9 with its points, meant ал. 8, т. 1. The part
+                    # of the cited path the citing unit shares is read where it stood then.
+                    wp = parse_slug(was)
+                    nk = 0
+                    while nk < min(len(m.path), len(src_path)) and m.path[nk] == src_path[nk]:
+                        nk += 1
+                    if (
+                        nk > 0
+                        and len(wp) == len(src_path)
+                        and [x.t for x in wp[:nk]] == [x.t for x in src_path[:nk]]
+                    ):
+                        tgt_then = (*wp[:nk], *m.path[nk:])
                 intended = _lineage_at(by_slug, path_slug(tgt_then), since)
+                intended = _reaffirmed(by_slug, slug, path_slug(m.path), intended)
             refs.append(
                 Reference.model_validate(
                     {

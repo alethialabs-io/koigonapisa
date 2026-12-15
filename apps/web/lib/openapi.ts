@@ -74,7 +74,7 @@ export function openApi(siteUrl: string, demo: boolean) {
                     required: ["type"],
                     properties: {
                       type: { enum: ["empty", "unparsed", "bad-date", "no-act", "uncovered", "ambiguous", "before-seed", "verdict"] },
-                      verdict: { enum: ["ok", "act-repealed", "dangling", "repealed", "ks-voided", "pending", "absent"] },
+                      verdict: { enum: ["ok", "act-repealed", "dangling", "repealed", "ks-voided", "pending", "absent", "ambiguous"] },
                       tier: schema("Tier"),
                     },
                   },

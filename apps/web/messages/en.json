@@ -585,6 +585,7 @@
       "ks-voided": "Leads to a provision declared unconstitutional",
       "pending": "Leads to a provision not yet in force",
       "absent": "Leads to a provision with no version on that day",
+      "ambiguous": "Leads to two provisions in force under the same number",
       "act-repealed": "Leads to a repealed act"
     },
     "onDate": "on {date}",

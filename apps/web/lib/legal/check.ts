@@ -5,7 +5,7 @@
  * „Провери препратка“: check one pasted citation on one day. The verdict uses the certified
  * checker's semantics, line for line with `kernel/Murtvi/Defects/Check.lean` (and its Python
  * mirror `pipeline/src/murtvi/certify/semantics.py`): act repealed → out of scope → dangling →
- * repealed / voided / pending → absent → ok. A citation has no `intended` lineage, so
+ * repealed / voided / pending → absent → ambiguous → ok. A citation has no `intended` lineage, so
  * `misdirected` cannot arise, and a pasted citation is always "in force" as text.
  *
  * Out-of-scope is never "ok": an act we do not cover gets its own answer.
@@ -42,7 +42,7 @@ export interface KernelBacking {
 }
 
 /** What a citation leads to on the day: "ok" or one of the defect kinds the checker can return. */
-export type CheckVerdict = "ok" | Extract<DefectKind, "act-repealed" | "dangling" | "repealed" | "ks-voided" | "pending" | "absent">;
+export type CheckVerdict = "ok" | Extract<DefectKind, "act-repealed" | "dangling" | "repealed" | "ks-voided" | "pending" | "absent" | "ambiguous">;
 
 export interface CoveredAct {
   slug: string;
@@ -153,7 +153,8 @@ export function checkUnit(act: Act, path: Seg[], day: string): { verdict: CheckV
   if (actRecords(act).some((a) => inSpan(a.span, day) && a.status === "repealed")) return { verdict: "act-repealed" };
   const unit = act.units.find((u) => u.path.length > 0 && samePath(u.path, path));
   if (!unit || unit.versions.length === 0) return { verdict: "dangling" };
-  const now = unit.versions.filter((v) => inSpan(v.span, day));
+  // a second unit under the same number in a numbering clash (`Unit.parallel`) is a record too
+  const now = [...unit.versions, ...(unit.parallel ?? [])].filter((v) => inSpan(v.span, day));
   for (const [status, verdict] of [
     ["repealed", "repealed"],
     ["voided", "ks-voided"],
@@ -163,6 +164,8 @@ export function checkUnit(act: Act, path: Seg[], day: string): { verdict: CheckV
     if (v) return { verdict, unit, version: v };
   }
   if (now.length === 0) return { verdict: "absent", unit };
+  const live = now.filter((v) => v.status === "live");
+  if (new Set(live.map((v) => v.lineage)).size > 1) return { verdict: "ambiguous", unit, version: live[0] };
   return { verdict: "ok", unit, version: now[0] };
 }
 

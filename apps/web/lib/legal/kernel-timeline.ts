@@ -34,6 +34,7 @@ const KIND: Record<string, CheckVerdict> = {
   "defect:voided": "ks-voided",
   "defect:pending": "pending",
   "defect:absent": "absent",
+  "defect:ambiguous": "ambiguous",
 };
 
 /** The kernel verdict on `day`: the last entry whose day is not after it (`Timeline.at`). */

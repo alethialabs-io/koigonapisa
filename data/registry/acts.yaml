@@ -412,3 +412,15 @@ acts:
       number: 57
       verified: true
       evidence: "ДВ бр. 57/2006 (14.07.2006), idMat=2202 — the promulgated text; history note in ДВ бр. 93/2017, idMat=119834 (ЗИД на КТК, § 20)"
+  - slug: zki
+    kind: zakon
+    title: Закон за кредитните институции
+    short: ЗКИ
+    forms: [Закона за кредитните институции, Законът за кредитните институции]
+    predecessors:
+      - {title: Закон за банките, note: "обн. ДВ бр. 52/1997; отм. със ЗКИ от 2006 г.; another title"}
+    promulgated:
+      year: 2006
+      number: 59
+      verified: true
+      evidence: "ДВ бр. 59/2006 (21.07.2006), idMat=2245 — the promulgated text; history note in ДВ бр. 71/2026, idMat=245131 (ЗИД на ЗДКИСДПКИ)"

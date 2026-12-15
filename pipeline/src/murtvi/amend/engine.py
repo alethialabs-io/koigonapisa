@@ -1886,6 +1886,11 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     spaced = re.sub(r"\b(чл|ал|т|б)\.(?=\d)", r"\1. ", needle)
     if spaced != needle:
         out.append((spaced, op.new, "a space after the abbreviation"))
+    # "думите „200лв.“ се заменят с „1000 лв.“" for "от 100 до 200 лв." (ДВ бр. 36/2003,
+    # § 29, ЗЗДет чл. 45, ал. 2): the amount and the currency typed together
+    unit = re.sub(r"(?<=\d)(?=(?:лв|евро|ст)\b)", " ", needle)
+    if unit != needle:
+        out.append((unit, op.new, "a space before the currency"))
     # "„по чл. 4, т. 2, 4 – 6“" in "по чл. 4, т.2, 4 - 6" (ДВ бр. 24/2019, § 4, ЗЗДет чл. 30а):
     # the text, typed in 2003, lacks the space and has a hyphen for the dash
     spots = [m.end() - 1 for m in re.finditer(r"\b(?:чл|ал|т|б)\. (?=\d)", needle)][:4]

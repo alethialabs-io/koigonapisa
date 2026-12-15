@@ -36,9 +36,9 @@ jobs:
       - run: pnpm --filter web build
       - name: Start
         run: |
-          (cd apps/web && PORT=3000 nohup pnpm start > ../../server.log 2>&1 &)
-          for i in $(seq 60); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 2; done
-          curl -sf http://localhost:3000/ >/dev/null || { cat server.log; exit 1; }
+          (cd apps/web && nohup pnpm start > ../../server.log 2>&1 &)
+          for i in $(seq 60); do curl -sf http://localhost:3020/ >/dev/null && break; sleep 2; done
+          curl -sf http://localhost:3020/ >/dev/null || { cat server.log; exit 1; }
       - name: Capture
         env:
           THEME: ${{ inputs.theme }}
@@ -52,7 +52,7 @@ jobs:
             if f: print(f[0]['id']); break")
           cat > shoot.mjs <<'JS'
           import { chromium } from "playwright";
-          const site = "http://localhost:3000";
+          const site = "http://localhost:3020";
           const f = process.env.FINDING;
           const pages = [
             ["01-home", "/"],

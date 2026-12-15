@@ -72,7 +72,25 @@ theorem check_stable (c : Corpus) (r : Reference) {d₁ d₂ : Nat} (hle : d₁ 
         by_cases h : v.unit = r.tgt
         · rw [hv v hmem h]
         · simp [h]
-  simp only [check, hr, e1, e2, e3, e4]
+  have inner : ∀ v : Record,
+      (c.records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d₁ && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)) =
+      (c.records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d₂ && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)) := fun v =>
+    any_congr_mem fun w hw => by
+      by_cases h : w.unit = r.tgt
+      · rw [hv w hw h]
+      · simp [h]
+  have e5 : twoLive c r d₁ = twoLive c r d₂ := by
+    unfold twoLive
+    simp only [inner]
+    exact any_congr_mem fun v hmem => by
+      by_cases h : v.unit = r.tgt
+      · rw [hv v hmem h]
+      · simp [h]
+  simp only [check, hr, e1, e2, e3, e4, e5]
 
 /-! ### Minimum and maximum of a list of days, with their specifications -/
 

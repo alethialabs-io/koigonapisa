@@ -96,7 +96,21 @@ theorem check_parts {acts : List ActRecord} {parts : Parts} (h : PartsOk parts)
       actHas (Corpus.forAct acts parts r.tgt.act) r d s := fun _ => rfl
   have e6 : covers (Corpus.ofParts acts parts) r = covers (Corpus.forAct acts parts r.tgt.act) r :=
     rfl
-  simp only [check, e1, e2, e3, e4, e5, e6]
+  have inner : ∀ v : Record,
+      ((Corpus.ofParts acts parts).records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)) =
+      ((Corpus.forAct acts parts r.tgt.act).records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)) := fun _ =>
+    key _ fun w hw => by simp only [Bool.and_eq_true, decide_eq_true_eq] at hw; exact hw.1.1.1
+  have e7 : twoLive (Corpus.ofParts acts parts) r d =
+      twoLive (Corpus.forAct acts parts r.tgt.act) r d := by
+    unfold twoLive
+    simp only [inner]
+    exact key _ fun v hv => by
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hv; exact hv.1.1.1
+  simp only [check, e1, e2, e3, e4, e5, e6, e7]
 
 theorem filter_flatMap_parts {parts : Parts} (h : PartsOk parts) {a : ActId}
     (q : Record → Bool) (hq : ∀ v, q v = true → v.unit.act = a) :

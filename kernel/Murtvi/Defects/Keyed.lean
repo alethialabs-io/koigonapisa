@@ -77,7 +77,21 @@ theorem check_keyed {κ : UnitId → K} {acts : List ActRecord} {parts : KParts 
     · rfl
     · exact key _ fun v hv => by
         simp only [Bool.and_eq_true, decide_eq_true_eq] at hv; exact hv.1.1
-  simp only [check, e1, e2, e3, e4]; rfl
+  have inner : ∀ v : Record,
+      ((Corpus.ofKParts acts parts).records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)) =
+      ((Corpus.forKey acts parts (κ r.tgt)).records.any fun w =>
+        decide (w.unit = r.tgt) && w.span.contains d && decide (w.status = .live) &&
+          decide (v.lineage ≠ w.lineage)) := fun _ =>
+    key _ fun w hw => by simp only [Bool.and_eq_true, decide_eq_true_eq] at hw; exact hw.1.1.1
+  have e5 : twoLive (Corpus.ofKParts acts parts) r d =
+      twoLive (Corpus.forKey acts parts (κ r.tgt)) r d := by
+    unfold twoLive
+    simp only [inner]
+    exact key _ fun v hv => by
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hv; exact hv.1.1.1
+  simp only [check, e1, e2, e3, e4, e5]; rfl
 
 theorem filter_flatMap_kparts {κ : UnitId → K} {parts : KParts K}
     (h : KParts.ok κ parts = true) {k : K}

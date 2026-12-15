@@ -33,7 +33,7 @@ export async function SiteHeader() {
           ))}
         </nav>
       </div>
-      <nav aria-label={t("label")} className="vx-wrap flex gap-4 overflow-x-auto pb-2 md:hidden">
+      <nav aria-label={t("label")} className="vx-wrap flex flex-wrap gap-x-4 gap-y-1 pb-2 md:hidden">
         {NAV.map(([href, key]) => (
           <Link key={href} href={href} className="whitespace-nowrap text-[13px] text-text-secondary hover:text-text-primary">
             {t(key)}

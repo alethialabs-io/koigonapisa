@@ -131,7 +131,8 @@ _OF_ANNEX_RE = re.compile(
     r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
 )
 _AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|ал\.|т\.))")
-_RATE_AFTER_DASH_RE = re.compile(r"(?<=[–-] )\d+,\d+(?=\s*(?:на\s+сто|%|процент))")
+#: "по т. 3 – 70 на сто за сметка на бюджета" (ЗОВСРБ чл. 226д, ал. 2, т. 1): a whole rate too
+_RATE_AFTER_DASH_RE = re.compile(r"(?<=[–-] )\d+(?:,\d+)?(?=\s*(?:на\s+сто|%|процент))")
 #: An annex of another act named a few words after the citation, the words between being
 #: the annex's own parts and titles ("…, раздел I, буква „б“ – „анюитети“, от приложение № 1
 #: към Кодекса за застраховането"): no other article is cited in between

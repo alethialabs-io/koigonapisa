@@ -70,6 +70,9 @@ def _fix_word(m: re.Match[str]) -> str:
 #: "Чл. 388a." / "т. 2a" with a Latin suffix letter.
 _LATIN_SUFFIX_RE = re.compile(
     r"((?<![\w.])(?:Чл|чл|ал|т|§)\.?\s*\d+)([aeopcxy])(?=[\s.,;:)–-]|\d|$)"
+    # a point's own designator: "„7a. приема с решение …" (ДВ бр. 16/2010, § 4, ЗОВСРБ чл.
+    # 16), "„1a. привежда в изпълнение …" (бр. 100/2025, § 3)
+    r"|((?:^|(?<=[\s„]))\d+)([aeopcxy])(?=\.\s)"
 )
 
 
@@ -90,7 +93,9 @@ def normalize_text(text: str) -> str:
     t = _ascii_quotes(t)
     t = _OPEN_CURLY_RE.sub("\\1„", t)
     t = _WORD_RE.sub(_fix_word, t)
-    t = _LATIN_SUFFIX_RE.sub(lambda m: m.group(1) + m.group(2).translate(_HOMOGLYPHS), t)
+    t = _LATIN_SUFFIX_RE.sub(
+        lambda m: (m.group(1) or m.group(3)) + (m.group(2) or m.group(4)).translate(_HOMOGLYPHS), t
+    )
     t = _SPACE_RE.sub(" ", t)
     t = re.sub(r" *\n *", "\n", t)
     return t.strip()

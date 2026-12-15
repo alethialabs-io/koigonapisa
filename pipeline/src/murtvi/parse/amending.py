@@ -130,7 +130,7 @@ def _rx(pattern: str) -> regex.Pattern[str]:
     return regex.compile(_DEFINE + pattern, regex.IGNORECASE | regex.V1)
 
 
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|текстът|текста|изразът|абревиатурата|съкращението|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|текстът|текста|изразът|абревиатурата|съкращението|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
@@ -217,7 +217,8 @@ RE_INSERT_WORDS = _rx(
     + _Q
     + r")\s+"
     + _PUNCT
-    + r"се\s+добавя(?:т)?\s+(?P<new>"
+    # "се добавят думите „с продължителност …“" (ДВ бр. 100/2025, § 48)
+    + r"се\s+добавя(?:т)?\s+(?:(?:думите|думата)\s+)?(?P<new>"
     + _Q
     + ")"
 )
@@ -813,6 +814,14 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], str]] = [
         ),
         r"думите „\g<x>,“ се заменят с „\g<x> \g<c>“",
     ),
+    # "запетаята след думата „преподавателски“ се заличава" (ДВ бр. 101/2010, § 51, ЗОВСРБ
+    # чл. 97, ал. 4): the comma only, not the word
+    (
+        regex.compile(
+            r"(?<!\bи\s)запетаята\s+след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+заличава\b"
+        ),
+        r"думите „\g<x>,“ се заменят с „\g<x>“",
+    ),
 ]
 
 
@@ -931,6 +940,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                    in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
+    if (
+        len(payload) == 1
+        and payload[0].lstrip().startswith("„")
+        and regex.search(r"\bсе\s+заменя(?:т)?\s+с(?:ъс)?\s*$", text)
+    ):
+        # "В чл. 83, ал. 5 думите „…“ се заменят с" + "„и/или чрез …“." on a line of its own
+        # (ДВ бр. 42/2019, § 4): the new words are the next line
+        text, payload = f"{text} {payload[0].strip()}", []
     annex = _read_annex(text, ctx) if not ctx.annex else None
     if annex is None and (ctx.annex or _ANNEX_CTX_RE.match(text)):
         # "В приложенията …": no one annex named; so the points under it

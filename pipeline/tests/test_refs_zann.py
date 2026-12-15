@@ -74,3 +74,9 @@ def test_bare_citation_in_an_ordinary_unit_stays_ours(registry: Registry) -> Non
     text = "Наказанието по чл. 271 от Наказателния кодекс не се налага в случаите по ал. 1."
     got = _refs(text, "chl-47/al-2", registry)
     assert got == [("nk", "chl-271"), ("zann", "chl-47/al-1")]
+
+
+def test_a_whole_rate_after_a_dash_ends_no_range(registry: Registry) -> None:
+    # ЗОВСРБ чл. 226д, ал. 2, т. 1: "по т. 3 – 70 на сто за сметка на бюджета …"
+    got = _refs("по т. 3 – 70 на сто за сметка на бюджета", "chl-47/al-1/b-a", registry)
+    assert [s for _, s in got] == ["chl-47/al-1/t-3"]

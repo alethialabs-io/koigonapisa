@@ -486,7 +486,9 @@ _POSTPONE_RE = re.compile(
 _POSTPONE_HEAD2_RE = re.compile(
     r"\bВ\s+Закона\s+за\s+(?:изменение|допълнение)[^()]*?\s+на\s+(?P<act>[^()]+?)\s*"
     r"\((?:обн\.,\s*)?ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.[^()]*\)\s+в\s+"
-    r"(?:(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителните\s+разпоредби"
+    # "… (ДВ, бр. 60 от 2023 г.) в преходните и заключителни разпоредби се правят …" (ДВ
+    # бр. 84/2023, § 59)
+    r"(?:(?:§\s*(?P<sec>\d+)\s+от\s+)?преходните\s+и\s+заключителн(?:ите|и)\s+разпоредби"
     # "(ДВ, бр. 98 от 2013 г.) в § 10 накрая се добавя …" (ДВ бр. 104/2013, § 5)
     r"|§\s*(?P<sec2>\d+)\s+накрая)"
 )
@@ -508,6 +510,14 @@ _POSTPONE_AFTER_RE = re.compile(
     r"В\s+§\s*(?P<sec>\d+),\s*т\.\s*(?P<pt>\d+)\s+след\s+думите\s+„(?P<after>[^“]+)“\s+се\s+"
     r"поставя\s+запетая\s+и\s+се\s+добавя\s+„(?P<clause>(?:който|която|което|които)\s+"
     r"влиза(?:т)?\s+в\s+сила[^“]+?)“"
+)
+#: "2. В § 30: а) в ал. 1 т. 1 се отменя;" (ДВ бр. 84/2023, § 59, on the ЗИД на ЗМИП of бр.
+#: 60/2023): a point of that §'s in-force clause is repealed, so what it deferred falls
+#: under the § again, from the day the repeal is in force
+_POSTPONE_SEC_RE = re.compile(r"^(?:\d+\.\s*)?В\s+§\s*(?P<sec>\d+)\s*:\s*$")
+_POSTPONE_REPEAL_RE = re.compile(
+    r"^(?:[а-я]\)\s*|\d+\.\s*)?(?:[Вв]\s+(?:§\s*(?P<sec>\d+),?\s*)?(?:ал\.\s*\d+\s*,?\s*)?)?"
+    r"(?:т\.|точка)\s*(?P<pt>\d+)\s+се\s+отменя\b"
 )
 _PERIOD_UNIT = {"год": "y", "мес": "m", "дн": "d", "ден": "d"}
 _NUM_WORDS_BG = {"един": 1, "една": 1, "два": 2, "две": 2, "три": 3, "четири": 4, "пет": 5,
@@ -999,7 +1009,10 @@ def postponements(
         own = next((m for x in lines[:20] if (m := _POSTPONE_OWN_RE.match(x))), None)
         if own is not None and any(own.group("act").startswith(n) for n in names):
             own = None
+        top: int | None = None  # the moving act's own § the line is in
         for k, line in enumerate(lines):
+            if (mt := re.match(r"§\s*(\d+)[а-я]?\.", line)) is not None:
+                top = int(mt.group(1))
             h = _POSTPONE_HEAD_RE.search(line) or _POSTPONE_HEAD2_RE.search(line)
             mo = _POSTPONE_OWN_SEC_RE.match(line) if own is not None else None
             act = " ".join(h.group("act").split()) if h is not None else ""
@@ -1018,6 +1031,16 @@ def postponements(
             if cur is None:
                 continue
             by = f"срокът е изменен с ДВ, бр. {src.dv.number}/{src.dv.year}"
+            if h is None and (msec := _POSTPONE_SEC_RE.match(line)) is not None:
+                cur = (cur[0], cur[1], int(msec["sec"]))
+            if (mr := _POSTPONE_REPEAL_RE.match(line)) is not None:
+                sec_r = int(mr["sec"]) if mr["sec"] else cur[2]
+                if sec_r is not None:
+                    seg = Segment(t="sec", n=top or 0, s=0, sup=0, zone=None)
+                    clauses = extract_in_force(parse_structure(lines)[0])
+                    when, _ = resolve_in_force(src.promulgated, clauses, (seg,))
+                    what = f"{mr['pt']}\x1f{when}"
+                    out.setdefault((cur[0], cur[1]), []).append((sec_r, "repeal", what, by, of))
             for m in _POSTPONE_RE.finditer(line):
                 sec = int(m.group("sec")) if m.group("sec") else cur[2]
                 old = (_bg_date(m.group("old")) if m.group("n") is None
@@ -1250,6 +1273,24 @@ def consolidate_sources(
                         ops += [replace(a, raw=f"{a.raw} [{by}]")
                                 for a in added if a.kind == "set-in-force"]  # fmt: skip
                         break
+                continue
+            if old_date == "repeal":
+                # the deferred units fall under the § again: its act-wide date, but not
+                # before the repeal is in force (ДВ бр. 84/2023, § 59 on бр. 60/2023, § 30)
+                pt, when = new_date.split("\x1f")
+                whole = next((o for o in ops if not o.targets), None)
+                general = in_force_date(
+                    src.promulgated,
+                    whole.in_force_rule if whole is not None else None,
+                    whole.in_force if whole is not None else None,
+                )[0]
+                for k, o in enumerate(ops):
+                    if not o.targets or not re.match(rf"§\s*{sec},\s*т\.\s*{pt}$", o.unit):
+                        continue
+                    date, _ = in_force_date(src.promulgated, o.in_force_rule, o.in_force)
+                    if date > when:
+                        ops[k] = replace(o, in_force=max(general, when), in_force_rule="date",
+                                         raw=f"{o.raw} [{by}: точката е отменена]")  # fmt: skip
                 continue
             if old_date == "+":
                 added, _ = classify_text(new_date, _Ctx(), unit=f"§ {sec}")

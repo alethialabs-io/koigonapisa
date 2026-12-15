@@ -1675,10 +1675,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 # така: „Код по КН“." (ДВ бр. 14/2022, § 47 on ЗДДС): something inside the
                 # annex we do not name, never the whole annex
                 o.kind, o.targets, o.note = "unparsed", [], "annex"
-    # "7. Досегашната ал. 6 става ал. 7 и в нея:" — its points (а), б), …) speak of ал. 7
+    # "7. Досегашната ал. 6 става ал. 7 и в нея:" — its points (а), б), …) speak of ал. 7;
+    # so with an article: "Досегашният чл. 9б става чл. 9г и в него се правят следните
+    # изменения и допълнения:" (ДВ бр. 84/2023, § 5 on ЗМИП)
     ren = [o for o in ops if o.kind == "renumber" and len(o.to) == 1]
     if ren and regex.search(
-        r"и\s+в\s+нея(?:\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?)?\s*:\s*$", text
+        r"и\s+в\s+(?:нея|него)(?:\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?)?\s*:\s*$", text
     ):
         ctx = _Ctx(ctx.act, ren[-1].to[0], ctx.zone, ctx.stacked)
     return ops, ctx

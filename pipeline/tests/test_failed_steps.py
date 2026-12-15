@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from murtvi.export.build import consolidate_sources
+from murtvi.legal.paths import path_slug
 from murtvi.model import DvIssue
 from murtvi.parse.normalize import normalize_text
 from murtvi.timeline import Source
@@ -931,3 +932,97 @@ def test_points_for_a_unit_renumbered_the_same_day_follow_it() -> None:
         live["chl-1/al-3/t-3"] == "лицензиране;" and live["chl-1/al-3/t-4"] == "преструктуриране."
     )
     assert "chl-1/al-2/t-3" not in live
+
+
+def test_zmip_articles_rotated_and_a_deferred_date_repealed() -> None:
+    """ЗМИП, ДВ бр. 60/2023 and 84/2023. бр. 60/2023, § 2 creates чл. 9б and 9в, and its
+    § 30, ал. 1, т. 1 defers чл. 9в, ал. 1 – 5 by six months. Before that date бр. 84/2023
+    makes чл. 9б чл. 9г and чл. 9в чл. 9б, each "и в него се правят следните изменения:",
+    creates a new чл. 9в, and in its § 59 repeals that т. 1: the deferred paragraphs come
+    into force with the rest of бр. 84/2023, and the points speak of the renumbered
+    articles."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Законът урежда регистрите.",
+            "Чл. 9а. Регистър на доставчиците.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    a = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+         "(обн., ДВ, бр. 12 от 2019 г.)",
+         "§ 1. Създават се чл. 9б и 9в:",
+         "„Чл. 9б. (1) Лицето отговаря на изискванията.",
+         "(2) Изискванията се доказват с документи.",
+         "Чл. 9в. (1) Дейността се вписва в регистър.",
+         "(2) Заявлението се подава до министъра или до определено от него лице.",
+         "(3) За вписването се събират такси.“",
+         "Преходни и заключителни разпоредби",
+         "§ 2. (1) Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с "
+         "изключение на:",
+         "1. параграф 1 относно чл. 9в, ал. 1 и 2, който влиза в сила 6 месеца след "
+         "обнародването на закона в „Държавен вестник“.",
+         "Законът е приет от 49-ото Народно събрание на 29 юни 2023 г."]  # fmt: skip
+    b = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+         "(обн., ДВ, бр. 12 от 2019 г.; изм., бр. 60 от 2023 г.)",
+         "§ 1. Досегашният чл. 9б става чл. 9г и в него се правят следните изменения и "
+         "допълнения:",
+         "1. В ал. 1 думите „на изискванията“ се заменят с „на изискванията по чл. 9а – 9в“.",
+         "2. Създава се ал. 3:",
+         "„(3) Вписването се заличава.“",
+         "§ 2. Досегашният чл. 9в става чл. 9б и в него се правят следните изменения:",
+         "1. В ал. 2 думите „или до определено от него лице“ се заличават.",
+         "2. Алинея 3 се изменя така:",
+         "„(3) Вписването е безплатно.“",
+         "§ 3. Създава се нов чл. 9в:",
+         "„Чл. 9в. Дейността по чл. 1 се вписва в друг регистър.“",
+         "§ 4. В Закона за изменение и допълнение на Закона за примерните препратки (ДВ, бр. "
+         "60 от 2023 г.) в преходните и заключителни разпоредби се правят следните "
+         "изменения:",
+         "1. В § 2:",
+         "а) в ал. 1 т. 1 се отменя.",
+         "Законът е приет от 49-ото Народно събрание на 28 септември 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-a-2023-60", 60, "2023-07-14", ZID), a),
+                    (src("zid-b-2023-84", 84, "2023-10-06", ZID), b)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    live = {s: x[-1] for s, x in c.history.versions.items() if x[-1].status == "live"}
+    assert live["chl-9g/al-1"].node.text == "Лицето отговаря на изискванията по чл. 9а – 9в."
+    assert live["chl-9g/al-3"].node.text == "Вписването се заличава."
+    assert live["chl-9b/al-1"].node.text == "Дейността се вписва в регистър."
+    assert live["chl-9b/al-2"].node.text == "Заявлението се подава до министъра."
+    assert live["chl-9b/al-3"].node.text == "Вписването е безплатно."
+    assert live["chl-9v"].node.text == "Дейността по чл. 1 се вписва в друг регистър."
+    # ал. 1 of the old чл. 9в came into force with бр. 84/2023, not on 15.01.2024
+    zid_b = {g.in_force for g, _ in c.history.steps if g.source.id == "zid-b-2023-84"}
+    deferred = {g.in_force for g, s in c.history.steps
+                if g.source.id == "zid-a-2023-60" and s.op.kind == "insert"
+                and any(path_slug(t).startswith("chl-9v/al-1") for t in s.op.targets)}  # fmt: skip
+    assert deferred == zid_b == {"2023-10-10"}
+
+
+def test_zmip_thousands_set_apart_in_the_text() -> None:
+    """ЗМИП чл. 30, ал. 1, т. 1 reads "не надвишава 2 000 лв."; ДВ бр. 70/2024, § 28 quotes
+    „2000 лв.“ and „5000 лв.“. The other way round too: „1 000 лв.“ in "1000 лв."."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Договори с премия, която не надвишава 2 000 лв., или с вноска до 5 000 "
+            "лв. месечно.",
+            "Чл. 2. Глоба от 1000 лв. на ден.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = _zki_zid(["§ 1. В чл. 1 думите „2000 лв.“ се заменят с „1000 евро“, а думите "
+                    "„5000 лв.“ се заменят с „2500 евро“.",
+                    "§ 2. В чл. 2 думите „1 000 лв.“ се заменят с „500 евро“."], 3)  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-a-2024-70", 70, "2024-08-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    live = {s: x[-1].node.text for s, x in c.history.versions.items()}
+    assert live["chl-1"] == (
+        "Договори с премия, която не надвишава 1000 евро, или с вноска до 2500 евро месечно."
+    )
+    assert live["chl-2"] == "Глоба от 500 евро на ден."

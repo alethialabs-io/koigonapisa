@@ -2318,6 +2318,17 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     unit = re.sub(r"(?<=\d)(?=(?:лв|евро|ст)\b)", " ", needle)
     if unit != needle:
         out.append((unit, op.new, "a space before the currency"))
+    # "думите „2000 лв.“ се заменят с „1000 евро“" for "не надвишава 2 000 лв." (ДВ бр.
+    # 70/2024, § 28, ЗМИП чл. 30, ал. 1, т. 1): the thousands set apart in the text, or not
+    grouped = re.sub(r"(?<![\d ])[1-9]\d{3,}(?!\d)",
+                     lambda m: re.sub(r"(?<=\d)(?=(?:\d{3})+$)", " ", m.group(0)),
+                     needle)  # fmt: skip
+    if grouped != needle:
+        out.append((grouped, op.new, "the thousands set apart"))
+    joined = re.sub(r"(?<!\d)\d{1,3}(?: \d{3})+(?!\d)", lambda m: m.group(0).replace(" ", ""),
+                    needle)  # fmt: skip
+    if joined != needle:
+        out.append((joined, op.new, "the thousands not set apart"))
     # "„по чл. 4, т. 2, 4 – 6“" in "по чл. 4, т.2, 4 - 6" (ДВ бр. 24/2019, § 4, ЗЗДет чл. 30а):
     # the text, typed in 2003, lacks the space and has a hyphen for the dash
     spots = [m.end() - 1 for m in re.finditer(r"\b(?:чл|ал|т|б)\. (?=\d)", needle)][:4]

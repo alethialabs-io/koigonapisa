@@ -291,13 +291,18 @@ def mentions(lines: list[str]) -> list[Mention]:
                 via, name = name, inner.group("target")
             if re.match(r"^\s*за\s+(?:изменение|допълнение|изменения|отмяна)\b", prefix):
                 role = "repeal" if "отмяна" in prefix else "heading"
-            elif re.search(r"(?:[Зз]акон|[Кк]одекс)\s+отменя\s+$", prefix):
+            elif re.search(r"(?:[Зз]акон|[Кк]одекс)\s+отменя(?:\s*:\s*\d+\.)?\s+$", prefix):
                 role = "repeal"  # „§ 5. Този закон отменя Закона за хазарта (…)“
             elif _NOMINATIVE_RE.match(name):
                 # „§ 5. Законът за X (обн., …) се отменя.“, „Отменя се Законът за X (…)“, or
                 # an item of „Отменят се: 1. Законът за X (…);“
                 if repeal_list or re.search(r"[Оо]тменя", ln):
                     role = "repeal"
+            elif repeal_list and re.match(r"^\s*\d+\.\s*$", prefix):
+                # „§ 3. Този закон отменя: 1. Закона за отнемане … (обн., ДВ, бр. 38 от 2012
+                # г.; …);“ (ЗПКОНПИ, ДВ бр. 7/2018; ЗОВСРБ, ДВ бр. 35/2009, § 2, т. 3): an item
+                # of the list, its act in the accusative
+                role = "repeal"
             elif re.search(
                 r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\sот\s)?$", prefix
             ) and re.match(
@@ -308,7 +313,9 @@ def mentions(lines: list[str]) -> list[Mention]:
             elif via and re.search(r"(?:^|\s)(?:В|Във|в|във)\s+$", prefix):
                 role = "zid"
             out.append(Mention(name, name_key(name), role, nm.group(0), i, via))
-        if re.search(r"(?:[Оо]тменят\s+се|се\s+отменят)\s*:\s*$", ln):
+        if re.search(
+            r"(?:[Оо]тменят\s+се|се\s+отменят|(?:[Зз]акон|[Кк]одекс)\s+отменя)\s*:\s*$", ln
+        ):
             repeal_list = True
     return out
 

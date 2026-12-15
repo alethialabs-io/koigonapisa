@@ -62,6 +62,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
   const ts = await getTranslations("scrubber");
   const tr = await getTranslations("review");
   const tread = await getTranslations("reader");
+  const ta = await getTranslations("act");
   const references = refsUnder(act, units);
   const findings = findingsUnder(act, units);
   const cited = [...references, ...findings];
@@ -88,14 +89,14 @@ export default async function ProvisionPage({ params }: { params: Params }) {
     <DayScope asOf={index.asOf}>
       <JsonLd data={jsonLd} />
       <Container className="py-12">
-        <nav aria-label="breadcrumb" className="font-mono text-[11.5px] text-text-tertiary">
-          <Link href={`/akt/${slug}`} className="hover:text-text-primary">
+        <nav aria-label="breadcrumb" className="text-[13px] text-text-secondary">
+          <Link href={`/akt/${slug}`} className="mc-link">
             {act.summary.short}
           </Link>
           {parent ? (
             <>
               {" / "}
-              <Link href={`/akt/${slug}/${parent.slug}`} className="hover:text-text-primary">
+              <Link href={`/akt/${slug}/${parent.slug}`} className="mc-link">
                 {parent.label}
               </Link>
             </>
@@ -103,13 +104,14 @@ export default async function ProvisionPage({ params }: { params: Params }) {
           {" / "}
           <span aria-current="page">{unit.label}</span>
         </nav>
-        <h1 className="mt-6 text-[length:var(--text-display-sm)] leading-tight">
+        <h1 className="mt-3 text-[length:var(--text-display-sm)] leading-tight">
           {unit.label} {lang === "bg" ? "от" : "of"} {act.summary.short}
           {unit.heading ? <span className="text-text-tertiary"> · {unit.heading}</span> : null}
         </h1>
         <p className="mt-1 text-text-secondary">{actTitle(act, lang)}</p>
         <p className="mt-4 flex flex-wrap gap-4 text-[13px] text-text-secondary">
           <Link className="mc-link" href={readerHrefOf(act, index.asOf, unit.slug)}>{tread("inText")}</Link>
+          <Link className="mc-link" href={`/labirint?from=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{ta("labyrinthLink")}</Link>
           <a className="mc-link" href={localePath(lang, `/akt/${slug}/${unitSlug}.md`)}>Markdown</a>
           <Link className="mc-link" href={`/pregled?target=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{tr("action")}</Link>
         </p>

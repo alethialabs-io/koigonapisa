@@ -200669,8 +200669,7 @@
     {
       "source": "kso/chl-121d/al-9/t-2",
       "target": "kso/chl-214a/al-4",
-      "status": "defect",
-      "finding": "kso-chl-121d-al-9-t-2--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -203553,8 +203552,7 @@
     {
       "source": "kso/chl-124/al-1",
       "target": "kso/chl-137/al-4",
-      "status": "defect",
-      "finding": "kso-chl-124-al-1--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -204288,8 +204286,7 @@
     {
       "source": "kso/chl-140/al-3",
       "target": "kso/chl-137/al-3",
-      "status": "defect",
-      "finding": "kso-chl-140-al-3--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -204365,8 +204362,7 @@
     {
       "source": "kso/chl-143/al-3",
       "target": "kso/chl-137/al-3",
-      "status": "defect",
-      "finding": "kso-chl-143-al-3--r2",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -209234,8 +209230,7 @@
     {
       "source": "kso/chl-228/al-3/t-1",
       "target": "kso/chl-228/al-2/t-12",
-      "status": "defect",
-      "finding": "kso-chl-228-al-3-t-1--r7",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -209253,8 +209248,7 @@
     {
       "source": "kso/chl-228/al-3/t-1",
       "target": "kso/chl-228/al-2/t-14",
-      "status": "defect",
-      "finding": "kso-chl-228-al-3-t-1--r9",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -210718,8 +210712,7 @@
     {
       "source": "kso/chl-247/al-6",
       "target": "kso/chl-171/al-6",
-      "status": "defect",
-      "finding": "kso-chl-247-al-6--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -211119,8 +211112,7 @@
     {
       "source": "kso/chl-249/al-4/t-2",
       "target": "kso/chl-251/al-4",
-      "status": "defect",
-      "finding": "kso-chl-249-al-4-t-2--r15",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -211129,8 +211121,7 @@
     {
       "source": "kso/chl-249/al-4/t-2",
       "target": "kso/chl-251/al-5",
-      "status": "defect",
-      "finding": "kso-chl-249-al-4-t-2--r16",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -211184,8 +211175,7 @@
     {
       "source": "kso/chl-249/al-4/t-2",
       "target": "kso/chl-251/al-13",
-      "status": "defect",
-      "finding": "kso-chl-249-al-4-t-2--r22",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -211194,8 +211184,7 @@
     {
       "source": "kso/chl-249/al-4/t-2",
       "target": "kso/chl-251/al-14",
-      "status": "defect",
-      "finding": "kso-chl-249-al-4-t-2--r23",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -212963,8 +212952,7 @@
     {
       "source": "kso/chl-343a/al-5",
       "target": "kso/chl-247/al-4",
-      "status": "defect",
-      "finding": "kso-chl-343a-al-5--r3",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -213753,8 +213741,7 @@
     {
       "source": "kso/chl-344b/al-5",
       "target": "kso/chl-214a/al-4",
-      "status": "defect",
-      "finding": "kso-chl-344b-al-5--r1",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -216390,8 +216377,7 @@
     {
       "source": "kso/chl-351/al-1/t-2",
       "target": "kso/chl-214a/al-5",
-      "status": "defect",
-      "finding": "kso-chl-351-al-1-t-2--r152",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -216400,8 +216386,7 @@
     {
       "source": "kso/chl-351/al-1/t-2",
       "target": "kso/chl-214a/al-6",
-      "status": "defect",
-      "finding": "kso-chl-351-al-1-t-2--r153",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -216410,8 +216395,7 @@
     {
       "source": "kso/chl-351/al-1/t-2",
       "target": "kso/chl-214a/al-7",
-      "status": "defect",
-      "finding": "kso-chl-351-al-1-t-2--r154",
+      "status": "ok",
       "live": {
         "from": "2025-07-08",
         "to": "2027-01-01"
@@ -248003,7 +247987,8 @@
     {
       "source": "kz/dr/par-1/t-35",
       "target": "kz/dr/par-1/t-35",
-      "status": "ok",
+      "status": "defect",
+      "finding": "kz-dr-par-1-t-35--r1",
       "live": {
         "from": "2023-10-10"
       }

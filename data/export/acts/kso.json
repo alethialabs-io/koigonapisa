@@ -18,20 +18,20 @@
     "status": "in-force",
     "consolidation": "partial",
     "health": {
-      "score": 99.7,
+      "score": 99.8,
       "references": 3830,
       "findings": {
         "proven": 0,
-        "probable": 17,
-        "signal": 10
+        "probable": 9,
+        "signal": 2
       }
     },
     "kernel": {
       "asOf": "2026-12-15",
       "checked": 4949,
-      "ok": 3225,
+      "ok": 3241,
       "inactive": 1681,
-      "defect": 43,
+      "defect": 27,
       "outOfScope": 615,
       "unchecked": 0,
       "modules": [
@@ -49,7 +49,7 @@
       "steps": 624,
       "failedSteps": 11,
       "failedAnnexSteps": 0,
-      "signalRanges": 3,
+      "signalRanges": 1,
       "deliberate": 16
     }
   },
@@ -352698,11 +352698,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5074,
+      "intended": 2860,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000109576_5_0",
         "index": 0,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -381550,11 +381550,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 4860,
+      "intended": 2103,
       "kernel": {
         "theorem": "Corpus.KsoRefs0.v5000070144_5_0",
         "index": 3,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -388322,11 +388322,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 4856,
+      "intended": 2102,
       "kernel": {
         "theorem": "Corpus.KsoRefs0.v5000070144_5_0",
         "index": 19,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -389160,11 +389160,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 4856,
+      "intended": 2102,
       "kernel": {
         "theorem": "Corpus.KsoRefs0.v5000070144_5_0",
         "index": 22,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -438601,11 +438601,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5101,
+      "intended": 2974,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000116736_5_0",
         "index": 22,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -438735,11 +438735,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5102,
+      "intended": 2976,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000116736_5_0",
         "index": 24,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -452971,11 +452971,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 4879,
+      "intended": 2434,
       "kernel": {
         "theorem": "Corpus.KsoRefs0.v5000087552_5_0",
         "index": 21,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -457122,11 +457122,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5164,
+      "intended": 3346,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000128512_5_0",
         "index": 6,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -457183,11 +457183,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5165,
+      "intended": 3347,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000128512_5_0",
         "index": 7,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -457549,11 +457549,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5162,
+      "intended": 3355,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000128512_5_0",
         "index": 13,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -457610,11 +457610,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5163,
+      "intended": 3356,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000128512_5_0",
         "index": 14,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -473365,11 +473365,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5147,
+      "intended": 3308,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000126464_5_0",
         "index": 7,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -483140,11 +483140,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5074,
+      "intended": 2860,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000109576_5_0",
         "index": 13,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -508204,11 +508204,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5075,
+      "intended": 2861,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000109576_5_0",
         "index": 15,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -508265,11 +508265,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5076,
+      "intended": 2862,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000109576_5_0",
         "index": 16,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -508326,11 +508326,11 @@
         "from": "2025-07-08",
         "to": "2027-01-01"
       },
-      "intended": 5077,
+      "intended": 2867,
       "kernel": {
         "theorem": "Corpus.KsoRefs1.v5000109576_5_0",
         "index": 17,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -607831,101 +607831,6 @@
   ],
   "findings": [
     {
-      "id": "kso-chl-121d-al-9-t-2--r1",
-      "act": "kso",
-      "reference": "kso-chl-121d-al-9-t-2--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 121,
-            "s": 5,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 121д, ал. 9, т. 2 от КСО",
-        "slug": "chl-121d/al-9/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 214,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 214а, ал. 4 от КСО",
-        "slug": "chl-214a/al-4"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 214а, ал. 4",
-          "fact": "чл. 121д, ал. 9, т. 2 от КСО препраща към чл. 214а, ал. 4 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_121d_al_9_t_2__r1",
-        "statement": "check corpus r_kso_chl_121d_al_9_t_2__r1 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_121d_al_9_t_2__r1 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 121д, ал. 9, т. 2 от КСО → чл. 214а, ал. 4 от КСО -/\ndef r_kso_chl_121d_al_9_t_2__r1 : Reference :=\n  ⟨⟨5, [.art 121 5 0, .para 9 0 0, .item 2 0 0]⟩, ⟨5, [.art 214 1 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5074⟩\ntheorem f_kso_chl_121d_al_9_t_2__r1 : check corpus r_kso_chl_121d_al_9_t_2__r1 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_121d_al_9_t_2__r1_blame : firstBreak corpus r_kso_chl_121d_al_9_t_2__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 121д, ал. 9, т. 2 от КСО препраща към чл. 214а, ал. 4 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 121д(9), item 2 of КСО cites Art. 214а(4) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2017-11-17"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
-    },
-    {
       "id": "kso-chl-122a-al-1-t-7--r14",
       "act": "kso",
       "reference": "kso-chl-122a-al-1-t-7--r14",
@@ -608010,7 +607915,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608023,273 +607928,6 @@
       },
       "basis": "proved",
       "lexifinaKind": "danglingRef"
-    },
-    {
-      "id": "kso-chl-124-al-1--r1",
-      "act": "kso",
-      "reference": "kso-chl-124-al-1--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 124,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 124, ал. 1 от КСО",
-        "slug": "chl-124/al-1"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 137,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 137, ал. 4 от КСО",
-        "slug": "chl-137/al-4"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "при условията на чл. 137, ал. 4 и чл. 140, ал. 4",
-          "fact": "чл. 124, ал. 1 от КСО препраща към чл. 137, ал. 4 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_124_al_1__r1",
-        "statement": "check corpus r_kso_chl_124_al_1__r1 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_124_al_1__r1 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 124, ал. 1 от КСО → чл. 137, ал. 4 от КСО -/\ndef r_kso_chl_124_al_1__r1 : Reference :=\n  ⟨⟨5, [.art 124 0 0, .para 1 0 0]⟩, ⟨5, [.art 137 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 4860⟩\ntheorem f_kso_chl_124_al_1__r1 : check corpus r_kso_chl_124_al_1__r1 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_124_al_1__r1_blame : firstBreak corpus r_kso_chl_124_al_1__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 124, ал. 1 от КСО препраща към чл. 137, ал. 4 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 124(1) of КСО cites Art. 137(4) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2015-08-11"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
-    },
-    {
-      "id": "kso-chl-140-al-3--r1",
-      "act": "kso",
-      "reference": "kso-chl-140-al-3--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 140,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 140, ал. 3 от КСО",
-        "slug": "chl-140/al-3"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 137,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 137, ал. 3 от КСО",
-        "slug": "chl-137/al-3"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 137, ал. 3",
-          "fact": "чл. 140, ал. 3 от КСО препраща към чл. 137, ал. 3 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_140_al_3__r1",
-        "statement": "check corpus r_kso_chl_140_al_3__r1 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_140_al_3__r1 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 140, ал. 3 от КСО → чл. 137, ал. 3 от КСО -/\ndef r_kso_chl_140_al_3__r1 : Reference :=\n  ⟨⟨5, [.art 140 0 0, .para 3 0 0]⟩, ⟨5, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 4856⟩\ntheorem f_kso_chl_140_al_3__r1 : check corpus r_kso_chl_140_al_3__r1 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_140_al_3__r1_blame : firstBreak corpus r_kso_chl_140_al_3__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 140, ал. 3 от КСО препраща към чл. 137, ал. 3 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 140(3) of КСО cites Art. 137(3) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2006-07-11"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
-    },
-    {
-      "id": "kso-chl-143-al-3--r2",
-      "act": "kso",
-      "reference": "kso-chl-143-al-3--r2",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 143,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 143, ал. 3 от КСО",
-        "slug": "chl-143/al-3"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 137,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 137, ал. 3 от КСО",
-        "slug": "chl-137/al-3"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 124а, ал. 3, чл. 137, ал. 3",
-          "fact": "чл. 143, ал. 3 от КСО препраща към чл. 137, ал. 3 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_143_al_3__r2",
-        "statement": "check corpus r_kso_chl_143_al_3__r2 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_143_al_3__r2 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 143, ал. 3 от КСО → чл. 137, ал. 3 от КСО -/\ndef r_kso_chl_143_al_3__r2 : Reference :=\n  ⟨⟨5, [.art 143 0 0, .para 3 0 0]⟩, ⟨5, [.art 137 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 4856⟩\ntheorem f_kso_chl_143_al_3__r2 : check corpus r_kso_chl_143_al_3__r2 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_143_al_3__r2_blame : firstBreak corpus r_kso_chl_143_al_3__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000070144, g5000070144)) (mem_join in_bk_Kso_8 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 143, ал. 3 от КСО препраща към чл. 137, ал. 3 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 143(3) of КСО cites Art. 137(3) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2017-11-17"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
     },
     {
       "id": "kso-chl-192b-al-8--r3",
@@ -608370,7 +608008,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608474,7 +608112,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608578,7 +608216,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608591,298 +608229,6 @@
       },
       "basis": "proved",
       "lexifinaKind": "refToInactive"
-    },
-    {
-      "id": "kso-chl-228-al-3-t-1--r7",
-      "act": "kso",
-      "reference": "kso-chl-228-al-3-t-1--r7",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 228,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 228, ал. 3, т. 1 от КСО",
-        "slug": "chl-228/al-3/t-1"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 228,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 12,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 228, ал. 2, т. 12 от КСО",
-        "slug": "chl-228/al-2/t-12"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по ал. 2, т. 1, 2, 4, 6, 8, 9, 12 – 15 и 18",
-          "fact": "чл. 228, ал. 3, т. 1 от КСО препраща към чл. 228, ал. 2, т. 12 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_228_al_3_t_1__r7",
-        "statement": "check corpus r_kso_chl_228_al_3_t_1__r7 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_228_al_3_t_1__r7 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 228, ал. 3, т. 1 от КСО → чл. 228, ал. 2, т. 12 от КСО -/\ndef r_kso_chl_228_al_3_t_1__r7 : Reference :=\n  ⟨⟨5, [.art 228 0 0, .para 3 0 0, .item 1 0 0]⟩, ⟨5, [.art 228 0 0, .para 2 0 0, .item 12 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5101⟩\ntheorem f_kso_chl_228_al_3_t_1__r7 : check corpus r_kso_chl_228_al_3_t_1__r7 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000116736, g5000116736)) (mem_join in_bk_Kso_14 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_228_al_3_t_1__r7_blame : firstBreak corpus r_kso_chl_228_al_3_t_1__r7 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000116736, g5000116736)) (mem_join in_bk_Kso_14 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 228, ал. 3, т. 1 от КСО препраща към чл. 228, ал. 2, т. 12 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 228(3), item 1 of КСО cites Art. 228(2), item 12 of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2017-11-17"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
-    },
-    {
-      "id": "kso-chl-228-al-3-t-1--r9",
-      "act": "kso",
-      "reference": "kso-chl-228-al-3-t-1--r9",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 228,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 228, ал. 3, т. 1 от КСО",
-        "slug": "chl-228/al-3/t-1"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 228,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 228, ал. 2, т. 14 от КСО",
-        "slug": "chl-228/al-2/t-14"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по ал. 2, т. 1, 2, 4, 6, 8, 9, 12 – 15 и 18",
-          "fact": "чл. 228, ал. 3, т. 1 от КСО препраща към чл. 228, ал. 2, т. 14 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_228_al_3_t_1__r9",
-        "statement": "check corpus r_kso_chl_228_al_3_t_1__r9 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_228_al_3_t_1__r9 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 228, ал. 3, т. 1 от КСО → чл. 228, ал. 2, т. 14 от КСО -/\ndef r_kso_chl_228_al_3_t_1__r9 : Reference :=\n  ⟨⟨5, [.art 228 0 0, .para 3 0 0, .item 1 0 0]⟩, ⟨5, [.art 228 0 0, .para 2 0 0, .item 14 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5102⟩\ntheorem f_kso_chl_228_al_3_t_1__r9 : check corpus r_kso_chl_228_al_3_t_1__r9 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000116736, g5000116736)) (mem_join in_bk_Kso_14 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_228_al_3_t_1__r9_blame : firstBreak corpus r_kso_chl_228_al_3_t_1__r9 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000116736, g5000116736)) (mem_join in_bk_Kso_14 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 228, ал. 3, т. 1 от КСО препраща към чл. 228, ал. 2, т. 14 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („по ал. 2, т. 1, 2, 4, 6, 8, 9, 12 – 15 и 18“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 228(3), item 1 of КСО cites Art. 228(2), item 14 of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („по ал. 2, т. 1, 2, 4, 6, 8, 9, 12 – 15 и 18“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2017-11-17"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-228/al-3/t-1@13-56"
-    },
-    {
-      "id": "kso-chl-247-al-6--r1",
-      "act": "kso",
-      "reference": "kso-chl-247-al-6--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 247,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 247, ал. 6 от КСО",
-        "slug": "chl-247/al-6"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 171,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 171, ал. 6 от КСО",
-        "slug": "chl-171/al-6"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 171, ал. 6",
-          "fact": "чл. 247, ал. 6 от КСО препраща към чл. 171, ал. 6 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_247_al_6__r1",
-        "statement": "check corpus r_kso_chl_247_al_6__r1 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_247_al_6__r1 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 247, ал. 6 от КСО → чл. 171, ал. 6 от КСО -/\ndef r_kso_chl_247_al_6__r1 : Reference :=\n  ⟨⟨5, [.art 247 0 0, .para 6 0 0]⟩, ⟨5, [.art 171 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 4879⟩\ntheorem f_kso_chl_247_al_6__r1 : check corpus r_kso_chl_247_al_6__r1 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000087552, g5000087552)) (mem_join in_bk_Kso_10 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_247_al_6__r1_blame : firstBreak corpus r_kso_chl_247_al_6__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000087552, g5000087552)) (mem_join in_bk_Kso_10 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 247, ал. 6 от КСО препраща към чл. 171, ал. 6 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 247(6) of КСО cites Art. 171(6) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2003-07-29"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
     },
     {
       "id": "kso-chl-249-al-4-t-2--r11",
@@ -608980,7 +608326,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608993,568 +608339,6 @@
       },
       "basis": "proved",
       "lexifinaKind": "refToInactive"
-    },
-    {
-      "id": "kso-chl-249-al-4-t-2--r15",
-      "act": "kso",
-      "reference": "kso-chl-249-al-4-t-2--r15",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 249,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 249, ал. 4, т. 2 от КСО",
-        "slug": "chl-249/al-4/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 251,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 251, ал. 4 от КСО",
-        "slug": "chl-251/al-4"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1",
-          "fact": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 4 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_249_al_4_t_2__r15",
-        "statement": "check corpus r_kso_chl_249_al_4_t_2__r15 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_249_al_4_t_2__r15 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 249, ал. 4, т. 2 от КСО → чл. 251, ал. 4 от КСО -/\ndef r_kso_chl_249_al_4_t_2__r15 : Reference :=\n  ⟨⟨5, [.art 249 0 0, .para 4 0 0, .item 2 0 0]⟩, ⟨5, [.art 251 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5164⟩\ntheorem f_kso_chl_249_al_4_t_2__r15 : check corpus r_kso_chl_249_al_4_t_2__r15 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_249_al_4_t_2__r15_blame : firstBreak corpus r_kso_chl_249_al_4_t_2__r15 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 4 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 249(4), item 2 of КСО cites Art. 251(4) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2006-07-11"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-249/al-4/t-2@27-152"
-    },
-    {
-      "id": "kso-chl-249-al-4-t-2--r16",
-      "act": "kso",
-      "reference": "kso-chl-249-al-4-t-2--r16",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 249,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 249, ал. 4, т. 2 от КСО",
-        "slug": "chl-249/al-4/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 251,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 251, ал. 5 от КСО",
-        "slug": "chl-251/al-5"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1",
-          "fact": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 5 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_249_al_4_t_2__r16",
-        "statement": "check corpus r_kso_chl_249_al_4_t_2__r16 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_249_al_4_t_2__r16 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 249, ал. 4, т. 2 от КСО → чл. 251, ал. 5 от КСО -/\ndef r_kso_chl_249_al_4_t_2__r16 : Reference :=\n  ⟨⟨5, [.art 249 0 0, .para 4 0 0, .item 2 0 0]⟩, ⟨5, [.art 251 0 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5165⟩\ntheorem f_kso_chl_249_al_4_t_2__r16 : check corpus r_kso_chl_249_al_4_t_2__r16 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_249_al_4_t_2__r16_blame : firstBreak corpus r_kso_chl_249_al_4_t_2__r16 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 5 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 249(4), item 2 of КСО cites Art. 251(5) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2006-07-11"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-249/al-4/t-2@27-152"
-    },
-    {
-      "id": "kso-chl-249-al-4-t-2--r22",
-      "act": "kso",
-      "reference": "kso-chl-249-al-4-t-2--r22",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 249,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 249, ал. 4, т. 2 от КСО",
-        "slug": "chl-249/al-4/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 251,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 13,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 251, ал. 13 от КСО",
-        "slug": "chl-251/al-13"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1",
-          "fact": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 13 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_249_al_4_t_2__r22",
-        "statement": "check corpus r_kso_chl_249_al_4_t_2__r22 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_249_al_4_t_2__r22 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 249, ал. 4, т. 2 от КСО → чл. 251, ал. 13 от КСО -/\ndef r_kso_chl_249_al_4_t_2__r22 : Reference :=\n  ⟨⟨5, [.art 249 0 0, .para 4 0 0, .item 2 0 0]⟩, ⟨5, [.art 251 0 0, .para 13 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5162⟩\ntheorem f_kso_chl_249_al_4_t_2__r22 : check corpus r_kso_chl_249_al_4_t_2__r22 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_249_al_4_t_2__r22_blame : firstBreak corpus r_kso_chl_249_al_4_t_2__r22 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 13 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 249(4), item 2 of КСО cites Art. 251(13) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2006-07-11"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-249/al-4/t-2@27-152"
-    },
-    {
-      "id": "kso-chl-249-al-4-t-2--r23",
-      "act": "kso",
-      "reference": "kso-chl-249-al-4-t-2--r23",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 249,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 249, ал. 4, т. 2 от КСО",
-        "slug": "chl-249/al-4/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 251,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 14,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 251, ал. 14 от КСО",
-        "slug": "chl-251/al-14"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1",
-          "fact": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 14 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_249_al_4_t_2__r23",
-        "statement": "check corpus r_kso_chl_249_al_4_t_2__r23 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_249_al_4_t_2__r23 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 249, ал. 4, т. 2 от КСО → чл. 251, ал. 14 от КСО -/\ndef r_kso_chl_249_al_4_t_2__r23 : Reference :=\n  ⟨⟨5, [.art 249 0 0, .para 4 0 0, .item 2 0 0]⟩, ⟨5, [.art 251 0 0, .para 14 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5163⟩\ntheorem f_kso_chl_249_al_4_t_2__r23 : check corpus r_kso_chl_249_al_4_t_2__r23 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_249_al_4_t_2__r23_blame : firstBreak corpus r_kso_chl_249_al_4_t_2__r23 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000128512, g5000128512)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 22) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 249, ал. 4, т. 2 от КСО препраща към чл. 251, ал. 14 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 249(4), item 2 of КСО cites Art. 251(14) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 175, ал. 2, чл. 176, ал. 3 и 4, чл. 177, 177а, 179, 179а, 179б, 180, 180в, чл. 251, ал. 1 – 9 и 12 – 15, чл. 251а и 251а1“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2006-07-11"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-249/al-4/t-2@27-152"
-    },
-    {
-      "id": "kso-chl-343a-al-5--r3",
-      "act": "kso",
-      "reference": "kso-chl-343a-al-5--r3",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 343,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 343а, ал. 5 от КСО",
-        "slug": "chl-343a/al-5"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 247,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 247, ал. 4 от КСО",
-        "slug": "chl-247/al-4"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "по чл. 171, ал. 1, чл. 236, ал. 5 и чл. 247, ал. 4",
-          "fact": "чл. 343а, ал. 5 от КСО препраща към чл. 247, ал. 4 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_343a_al_5__r3",
-        "statement": "check corpus r_kso_chl_343a_al_5__r3 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_343a_al_5__r3 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 343а, ал. 5 от КСО → чл. 247, ал. 4 от КСО -/\ndef r_kso_chl_343a_al_5__r3 : Reference :=\n  ⟨⟨5, [.art 343 1 0, .para 5 0 0]⟩, ⟨5, [.art 247 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5147⟩\ntheorem f_kso_chl_343a_al_5__r3 : check corpus r_kso_chl_343a_al_5__r3 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000126464, g5000126464)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_343a_al_5__r3_blame : firstBreak corpus r_kso_chl_343a_al_5__r3 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000126464, g5000126464)) (mem_join in_bk_Kso_15 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 343а, ал. 5 от КСО препраща към чл. 247, ал. 4 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 343а(5) of КСО cites Art. 247(4) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "2018-06-01"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
-    },
-    {
-      "id": "kso-chl-344b-al-5--r1",
-      "act": "kso",
-      "reference": "kso-chl-344b-al-5--r1",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 344,
-            "s": 2,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 344б, ал. 5 от КСО",
-        "slug": "chl-344b/al-5"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 214,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 4,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 214а, ал. 4 от КСО",
-        "slug": "chl-214a/al-4"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 214а, ал. 4",
-          "fact": "чл. 344б, ал. 5 от КСО препраща към чл. 214а, ал. 4 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_344b_al_5__r1",
-        "statement": "check corpus r_kso_chl_344b_al_5__r1 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_344b_al_5__r1 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 344б, ал. 5 от КСО → чл. 214а, ал. 4 от КСО -/\ndef r_kso_chl_344b_al_5__r1 : Reference :=\n  ⟨⟨5, [.art 344 2 0, .para 5 0 0]⟩, ⟨5, [.art 214 1 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5074⟩\ntheorem f_kso_chl_344b_al_5__r1 : check corpus r_kso_chl_344b_al_5__r1 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_344b_al_5__r1_blame : firstBreak corpus r_kso_chl_344b_al_5__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 344б, ал. 5 от КСО препраща към чл. 214а, ал. 4 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 344б(5) of КСО cites Art. 214а(4) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "before-coverage",
-        "enacted": "1999-12-17"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
     },
     {
       "id": "kso-chl-351-al-1-t-2--r8",
@@ -609637,7 +608421,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -609733,7 +608517,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -609746,294 +608530,6 @@
       },
       "basis": "proved",
       "lexifinaKind": "refToInactive",
-      "range": "chl-351/al-1/t-2@3-1307"
-    },
-    {
-      "id": "kso-chl-351-al-1-t-2--r152",
-      "act": "kso",
-      "reference": "kso-chl-351-al-1-t-2--r152",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 351,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 351, ал. 1, т. 2 от КСО",
-        "slug": "chl-351/al-1/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 214,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 214а, ал. 5 от КСО",
-        "slug": "chl-214a/al-5"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7",
-          "fact": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 214а, ал. 5 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r152",
-        "statement": "check corpus r_kso_chl_351_al_1_t_2__r152 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r152 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 214а, ал. 5 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r152 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 214 1 0, .para 5 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5075⟩\ntheorem f_kso_chl_351_al_1_t_2__r152 : check corpus r_kso_chl_351_al_1_t_2__r152 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r152_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r152 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 214а, ал. 5 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 351(1), item 2 of КСО cites Art. 214а(5) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "born-broken",
-        "enacted": "2026-03-21"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-351/al-1/t-2@3-1307"
-    },
-    {
-      "id": "kso-chl-351-al-1-t-2--r153",
-      "act": "kso",
-      "reference": "kso-chl-351-al-1-t-2--r153",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 351,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 351, ал. 1, т. 2 от КСО",
-        "slug": "chl-351/al-1/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 214,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 214а, ал. 6 от КСО",
-        "slug": "chl-214a/al-6"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7",
-          "fact": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 214а, ал. 6 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r153",
-        "statement": "check corpus r_kso_chl_351_al_1_t_2__r153 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r153 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 214а, ал. 6 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r153 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 214 1 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5076⟩\ntheorem f_kso_chl_351_al_1_t_2__r153 : check corpus r_kso_chl_351_al_1_t_2__r153 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r153_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r153 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 214а, ал. 6 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 351(1), item 2 of КСО cites Art. 214а(6) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "born-broken",
-        "enacted": "2026-03-21"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
-      "range": "chl-351/al-1/t-2@3-1307"
-    },
-    {
-      "id": "kso-chl-351-al-1-t-2--r154",
-      "act": "kso",
-      "reference": "kso-chl-351-al-1-t-2--r154",
-      "src": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 351,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 351, ал. 1, т. 2 от КСО",
-        "slug": "chl-351/al-1/t-2"
-      },
-      "tgt": {
-        "act": "kso",
-        "path": [
-          {
-            "t": "art",
-            "n": 214,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 7,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 214а, ал. 7 от КСО",
-        "slug": "chl-214a/al-7"
-      },
-      "kind": "misdirected",
-      "tier": "signal",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2025-07-08",
-        "cause": {
-          "type": "seed",
-          "dv": {
-            "year": 2025,
-            "number": 54,
-            "date": "2025-07-04"
-          }
-        }
-      },
-      "anchors": [
-        {
-          "source": "derived",
-          "url": "https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/2025/kso25/kodeks-za-socialno-osigurqvane-0725.pdf",
-          "sha256": "a66b47fa9adf703543e61dee2a835330b463a2660d6b3cbdc6c2a35ea8257fc4",
-          "quote": "чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7",
-          "fact": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 214а, ал. 7 от КСО"
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kso",
-        "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r154",
-        "statement": "check corpus r_kso_chl_351_al_1_t_2__r154 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r154 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 214а, ал. 7 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r154 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 214 1 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 5077⟩\ntheorem f_kso_chl_351_al_1_t_2__r154 : check corpus r_kso_chl_351_al_1_t_2__r154 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r154_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r154 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T07:23:18+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "чл. 351, ал. 1, т. 2 от КСО препраща към чл. 214а, ал. 7 от КСО. Когато препратката е приета, там е стоял друг текст (от 08.07.2025, ДВ, бр. 54 от 2025 г.). Препратката вероятно трябва да бъде актуализирана. Текстът към 08.07.2025 е взет от официален консолидиран текст (Министерство на труда и социалната политика, seed), не от ДВ; измененията след това са приложени от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“. Препратката е част от диапазон („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“), чиито други разпоредби действат: читателят може да я следва, затова е сигнал, а не мъртва препратка.",
-        "en": "Art. 351(1), item 2 of КСО cites Art. 214а(7) of КСО. When the reference was enacted, a different text stood there (since 2025-07-08, State Gazette No. 54/2025). The reference probably needs updating. The text as of 2025-07-08 comes from an official consolidated text (Министерство на труда и социалната политика, seed), not from ДВ; later amendments were applied from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round. The reference is one member of a range („чл. 121е, ал. 3, чл. 122и, ал. 1, чл. 122к, ал. 4, чл. 123, ал. 1 и 4, чл. 123в, ал. 1 – 6, чл. 123е, ал. 1 – 4, 6, 7 и 9 – 11, чл. 123е1, ал. 1 – 11, чл. 123е2, ал. 1 – 3 и 5, чл. 123ж, чл. 123и, ал. 1 – 5, чл. 123и1, чл. 123и2, ал. 1 – 6 и 10, чл. 127, ал. 6 и 7, чл. 129, ал. 1 – 8, 10 и 11, чл. 131, 139, 142, чл. 144а, ал. 1 и 2, чл. 167, 167а, чл. 168, ал. 1 и 2, чл. 169а, 169б, 169в, 169г, чл. 170, ал. 1 – 7, чл. 172, чл. 175а, ал. 1 и 2, чл. 176, ал. 1, 2 и 4, чл. 177а, 178, 178а, 179а, чл. 179б, ал. 1 и 2, чл. 179в, 180а, 180б, чл. 180в, ал. 1 и 2, чл. 185, ал. 1 и 2, чл. 186, 186а, 187, 190, чл. 192, ал. 1 – 6, чл. 192а, ал. 1, 2, 6 – 17, чл. 192б, чл. 193, ал. 5 – 11, чл. 193а, ал. 1 – 7, чл. 193б, чл. 201, ал. 1, чл. 202, чл. 212, чл. 213, ал. 1 – 6, чл. 213а, ал. 1 и 2, чл. 214а, ал. 5 – 7, чл. 229г, ал. 1 и 2, чл. 229г1, ал. 1 – 8, 15, 17, чл. 229г2, ал. 1 – 3, 13 – 15, чл. 229г3, ал. 7, чл. 234, ал. 1 – 8, 10 – 12, чл. 234а, ал. 1 – 10, чл. 234б, 241, 241а, 243, 244, 245, чл. 246, ал. 1 – 6 и 10, чл. 246а, 248, 249, 251, 251а, 251а1, 251в, 251г, 251д, чл. 252, ал. 1, 2 и 3, чл. 256, ал. 1, чл. 257, ал. 1 и 2, чл. 258, ал. 1 и 2, чл. 317, ал. 1 и 2, чл. 319, чл. 325, ал. 2, чл. 326, ал. 1, чл. 332, чл. 336, ал. 1, 3 и 4, чл. 340, ал. 1, 2 и 3, чл. 342 и чл. 348, ал. 3 – 7“) whose other members still work: a reader can follow it, so this is a signal, not a dead reference."
-      },
-      "timing": {
-        "case": "born-broken",
-        "enacted": "2026-03-21"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference",
       "range": "chl-351/al-1/t-2@3-1307"
     },
     {
@@ -610152,7 +608648,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -610243,7 +608739,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -610333,7 +608829,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -610423,7 +608919,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

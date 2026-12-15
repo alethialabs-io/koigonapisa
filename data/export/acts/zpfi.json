@@ -284381,7 +284381,7 @@
         "from": "2018-02-16",
         "to": "2022-03-29"
       },
-      "intended": 3345,
+      "intended": 109,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs0.v26000005120_26_1",
         "index": 4,
@@ -316613,7 +316613,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2589,
+      "intended": 641,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs0.v26000039424_26_0",
         "index": 21,
@@ -347111,7 +347111,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2584,
+      "intended": 544,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs0.v26000032768_26_0",
         "index": 5,
@@ -457419,7 +457419,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 3155,
+      "intended": 609,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs0.v26000036352_26_0",
         "index": 27,
@@ -458811,7 +458811,7 @@
         "from": "2019-10-22",
         "to": "2022-07-05"
       },
-      "intended": 3155,
+      "intended": 609,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs0.v26000036352_26_0",
         "index": 10,
@@ -493671,7 +493671,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2824,
+      "intended": 1468,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000105984_26_0",
         "index": 21,
@@ -493732,7 +493732,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2825,
+      "intended": 1469,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000105984_26_0",
         "index": 22,
@@ -493915,7 +493915,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2827,
+      "intended": 1475,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000106496_26_0",
         "index": 7,
@@ -493976,7 +493976,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2831,
+      "intended": 1480,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000107008_26_0",
         "index": 6,
@@ -494037,7 +494037,7 @@
         "from": "2018-02-16",
         "to": "2019-10-22"
       },
-      "intended": 2832,
+      "intended": 1481,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000107008_26_0",
         "index": 7,
@@ -499585,7 +499585,7 @@
         "from": "2019-10-22",
         "to": "2020-08-21"
       },
-      "intended": 2824,
+      "intended": 1468,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000105984_26_0",
         "index": 9,
@@ -499646,7 +499646,7 @@
         "from": "2019-10-22",
         "to": "2020-08-21"
       },
-      "intended": 2825,
+      "intended": 1469,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000105984_26_0",
         "index": 10,
@@ -499829,7 +499829,7 @@
         "from": "2019-10-22",
         "to": "2020-08-21"
       },
-      "intended": 2827,
+      "intended": 1475,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000106496_26_0",
         "index": 5,
@@ -499890,7 +499890,7 @@
         "from": "2019-10-22",
         "to": "2020-08-21"
       },
-      "intended": 2831,
+      "intended": 1480,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000107008_26_0",
         "index": 2,
@@ -499951,7 +499951,7 @@
         "from": "2019-10-22",
         "to": "2020-08-21"
       },
-      "intended": 2832,
+      "intended": 1481,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000107008_26_0",
         "index": 3,
@@ -509070,7 +509070,7 @@
         "from": "2020-08-21",
         "to": "2022-03-29"
       },
-      "intended": 2824,
+      "intended": 1468,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000105984_26_0",
         "index": 13,
@@ -509131,7 +509131,7 @@
         "from": "2020-08-21",
         "to": "2022-03-29"
       },
-      "intended": 2825,
+      "intended": 1469,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000105984_26_0",
         "index": 14,
@@ -509314,7 +509314,7 @@
         "from": "2020-08-21",
         "to": "2022-03-29"
       },
-      "intended": 2827,
+      "intended": 1475,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000106496_26_0",
         "index": 6,
@@ -509375,7 +509375,7 @@
         "from": "2020-08-21",
         "to": "2022-03-29"
       },
-      "intended": 2831,
+      "intended": 1480,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000107008_26_0",
         "index": 4,
@@ -509436,7 +509436,7 @@
         "from": "2020-08-21",
         "to": "2022-03-29"
       },
-      "intended": 2832,
+      "intended": 1481,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs1.v26000107008_26_0",
         "index": 5,
@@ -722126,7 +722126,7 @@
         "from": "2026-03-14",
         "to": "2026-08-07"
       },
-      "intended": 3540,
+      "intended": 3421,
       "kernel": {
         "theorem": "Corpus.ZpfiRefs0.v26000062976_26_0",
         "index": 20,
@@ -734303,7 +734303,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -734412,7 +734412,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -734522,7 +734522,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -734632,7 +734632,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -734742,7 +734742,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -734852,7 +734852,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -734962,7 +734962,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735073,7 +735073,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735183,7 +735183,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735293,7 +735293,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735393,7 +735393,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735510,7 +735510,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735586,7 +735586,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735689,7 +735689,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735794,7 +735794,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -735899,7 +735899,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

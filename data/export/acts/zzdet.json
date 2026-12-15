@@ -87488,7 +87488,7 @@
         "from": "2006-05-13",
         "to": "2009-02-24"
       },
-      "intended": 545,
+      "intended": 386,
       "kernel": {
         "theorem": "Corpus.ZzdetRefs0.v30000014848_30_0",
         "index": 2,
@@ -92332,7 +92332,7 @@
         "from": "2003-04-18",
         "to": "2003-07-19"
       },
-      "intended": 458,
+      "intended": 243,
       "kernel": {
         "theorem": "Corpus.ZzdetRefs0.v30000002048_30_0",
         "index": 32,
@@ -95080,7 +95080,7 @@
         "from": "2006-05-13",
         "to": "2009-02-24"
       },
-      "intended": 556,
+      "intended": 397,
       "kernel": {
         "theorem": "Corpus.ZzdetRefs0.v30000023040_30_1",
         "index": 1,
@@ -96182,7 +96182,7 @@
         "from": "2003-07-19",
         "to": "2009-02-24"
       },
-      "intended": 458,
+      "intended": 243,
       "kernel": {
         "theorem": "Corpus.ZzdetRefs0.v30000002048_30_0",
         "index": 36,
@@ -97915,7 +97915,7 @@
         "from": "2006-05-13",
         "to": "2009-02-24"
       },
-      "intended": 556,
+      "intended": 397,
       "kernel": {
         "theorem": "Corpus.ZzdetRefs0.v30000023040_30_0",
         "index": 11,
@@ -113303,7 +113303,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -113408,7 +113408,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -113519,7 +113519,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -113643,7 +113643,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -113759,7 +113759,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -113875,7 +113875,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

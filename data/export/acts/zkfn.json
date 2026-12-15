@@ -110514,7 +110514,7 @@
         "from": "2003-03-01",
         "to": "2003-12-27"
       },
-      "intended": 705,
+      "intended": 26,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 3,
@@ -110575,7 +110575,7 @@
         "from": "2003-03-01",
         "to": "2003-12-27"
       },
-      "intended": 706,
+      "intended": 27,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 14,
@@ -110636,7 +110636,7 @@
         "from": "2003-03-01",
         "to": "2003-12-27"
       },
-      "intended": 707,
+      "intended": 28,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 25,
@@ -110929,7 +110929,7 @@
         "from": "2003-12-27",
         "to": "2004-10-02"
       },
-      "intended": 705,
+      "intended": 26,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 36,
@@ -110990,7 +110990,7 @@
         "from": "2003-12-27",
         "to": "2004-10-02"
       },
-      "intended": 706,
+      "intended": 27,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 37,
@@ -111051,7 +111051,7 @@
         "from": "2003-12-27",
         "to": "2004-10-02"
       },
-      "intended": 707,
+      "intended": 28,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 4,
@@ -111289,7 +111289,7 @@
         "from": "2004-10-02",
         "to": "2010-06-12"
       },
-      "intended": 705,
+      "intended": 26,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 8,
@@ -111350,7 +111350,7 @@
         "from": "2004-10-02",
         "to": "2010-06-12"
       },
-      "intended": 706,
+      "intended": 27,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 9,
@@ -111411,7 +111411,7 @@
         "from": "2004-10-02",
         "to": "2010-06-12"
       },
-      "intended": 707,
+      "intended": 28,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 10,
@@ -111704,7 +111704,7 @@
         "from": "2010-06-12",
         "to": "2018-01-01"
       },
-      "intended": 705,
+      "intended": 26,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 16,
@@ -111765,7 +111765,7 @@
         "from": "2010-06-12",
         "to": "2018-01-01"
       },
-      "intended": 706,
+      "intended": 27,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 17,
@@ -111826,7 +111826,7 @@
         "from": "2010-06-12",
         "to": "2018-01-01"
       },
-      "intended": 707,
+      "intended": 28,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 18,
@@ -112671,7 +112671,7 @@
         "from": "2003-03-01",
         "to": "2018-01-01"
       },
-      "intended": 703,
+      "intended": 24,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000002048_19_0",
         "index": 40,
@@ -118338,7 +118338,7 @@
         "from": "2016-06-07",
         "to": "2018-01-01"
       },
-      "intended": 832,
+      "intended": 133,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000007680_19_0",
         "index": 0,
@@ -145377,7 +145377,7 @@
         "from": "2003-03-01",
         "to": "2018-01-01"
       },
-      "intended": 708,
+      "intended": 83,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000006656_19_5",
         "index": 53,
@@ -151146,7 +151146,7 @@
         "from": "2003-03-01",
         "to": "2013-01-01"
       },
-      "intended": 652,
+      "intended": 289,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000013824_19_0",
         "index": 11,
@@ -151268,7 +151268,7 @@
         "from": "2003-03-01",
         "to": "2013-01-01"
       },
-      "intended": 652,
+      "intended": 289,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000013824_19_0",
         "index": 13,
@@ -151390,7 +151390,7 @@
         "from": "2003-03-01",
         "to": "2013-01-01"
       },
-      "intended": 652,
+      "intended": 289,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000013824_19_0",
         "index": 15,
@@ -159775,7 +159775,7 @@
         "from": "2010-06-12",
         "to": "2015-05-16"
       },
-      "intended": 670,
+      "intended": 610,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000008712_19_0",
         "index": 1,
@@ -161237,7 +161237,7 @@
         "from": "2013-01-01",
         "to": "2022-03-29"
       },
-      "intended": 808,
+      "intended": 648,
       "kernel": {
         "theorem": "Corpus.ZkfnRefs0.v19000013832_19_0",
         "index": 0,
@@ -179400,7 +179400,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

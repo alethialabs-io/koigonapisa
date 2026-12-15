@@ -215161,7 +215161,7 @@
         "from": "2014-07-01",
         "to": "2019-03-02"
       },
-      "intended": 2283,
+      "intended": 155,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000014336_21_0",
         "index": 2,
@@ -215310,7 +215310,7 @@
         "from": "2019-03-02",
         "to": "2020-07-11"
       },
-      "intended": 2283,
+      "intended": 155,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000014336_21_0",
         "index": 4,
@@ -227933,7 +227933,7 @@
         "from": "2014-07-01",
         "to": "2025-07-01"
       },
-      "intended": 2434,
+      "intended": 456,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000036864_21_0",
         "index": 40,
@@ -228689,7 +228689,7 @@
         "from": "2017-12-09",
         "to": "2020-07-11"
       },
-      "intended": 2284,
+      "intended": 2195,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000039424_21_0",
         "index": 2,
@@ -229532,7 +229532,7 @@
         "from": "2014-07-01",
         "to": "2025-07-01"
       },
-      "intended": 2434,
+      "intended": 456,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000036864_21_0",
         "index": 53,
@@ -236247,7 +236247,7 @@
         "from": "2014-07-01",
         "to": "2018-01-01"
       },
-      "intended": 2233,
+      "intended": 795,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000065536_21_0",
         "index": 2,
@@ -236627,7 +236627,7 @@
         "from": "2014-07-01",
         "to": "2018-01-01"
       },
-      "intended": 2233,
+      "intended": 795,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000065536_21_0",
         "index": 9,
@@ -246825,7 +246825,7 @@
         "from": "2015-02-24",
         "to": "2025-01-01"
       },
-      "intended": 2433,
+      "intended": 1067,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000090624_21_0",
         "index": 3,
@@ -257379,7 +257379,7 @@
         "from": "2016-10-14",
         "to": "2019-01-01"
       },
-      "intended": 2341,
+      "intended": 2056,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 9,
@@ -257565,7 +257565,7 @@
         "from": "2019-01-01",
         "to": "2020-07-11"
       },
-      "intended": 2341,
+      "intended": 2056,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 1,
@@ -269264,7 +269264,7 @@
         "from": "2016-10-14",
         "to": "2020-07-11"
       },
-      "intended": 2341,
+      "intended": 2056,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 33,
@@ -272354,7 +272354,7 @@
         "from": "2014-07-01",
         "to": "2015-02-24"
       },
-      "intended": 1954,
+      "intended": 929,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000077312_21_0",
         "index": 9,
@@ -283672,7 +283672,7 @@
         "from": "2016-10-14",
         "to": "2020-07-11"
       },
-      "intended": 2341,
+      "intended": 2056,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 30,
@@ -289516,7 +289516,7 @@
         "from": "2019-03-02",
         "to": "2020-07-11"
       },
-      "intended": 2283,
+      "intended": 155,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000014336_21_0",
         "index": 6,
@@ -306680,7 +306680,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306779,7 +306779,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306885,7 +306885,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306983,7 +306983,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

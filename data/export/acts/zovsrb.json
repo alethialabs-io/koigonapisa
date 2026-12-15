@@ -163130,7 +163130,7 @@
         "from": "2009-05-12",
         "to": "2016-02-16"
       },
-      "intended": 2090,
+      "intended": 192,
       "kernel": {
         "theorem": "Corpus.ZovsrbRefs0.v24000014336_24_0",
         "index": 4,
@@ -214993,7 +214993,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -215104,7 +215104,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:26:39Z",
+  "generatedAt": "2026-12-15T07:39:21Z",
   "asOf": "2026-12-15",
   "demo": false,
   "acts": [
@@ -235,20 +235,20 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.7,
+        "score": 99.8,
         "references": 3830,
         "findings": {
           "proven": 0,
-          "probable": 17,
-          "signal": 10
+          "probable": 9,
+          "signal": 2
         }
       },
       "kernel": {
         "asOf": "2026-12-15",
         "checked": 4949,
-        "ok": 3225,
+        "ok": 3241,
         "inactive": 1681,
-        "defect": 43,
+        "defect": 27,
         "outOfScope": 615,
         "unchecked": 0,
         "modules": [
@@ -266,7 +266,7 @@
         "steps": 624,
         "failedSteps": 11,
         "failedAnnexSteps": 0,
-        "signalRanges": 3,
+        "signalRanges": 1,
         "deliberate": 16
       }
     },
@@ -346,16 +346,16 @@
         "references": 4147,
         "findings": {
           "proven": 0,
-          "probable": 4,
+          "probable": 5,
           "signal": 6
         }
       },
       "kernel": {
         "asOf": "2026-12-15",
         "checked": 3857,
-        "ok": 3457,
+        "ok": 3456,
         "inactive": 390,
-        "defect": 10,
+        "defect": 11,
         "outOfScope": 790,
         "unchecked": 0,
         "modules": [
@@ -1677,8 +1677,8 @@
     "acts": 31,
     "references": 40582,
     "proven": 0,
-    "probable": 109,
-    "signal": 113,
+    "probable": 102,
+    "signal": 105,
     "extracted": 60111,
     "inScope": 51580,
     "checked": 51580,
@@ -1686,7 +1686,7 @@
     "wholeAct": 3159,
     "steps": 18183,
     "failedSteps": 781,
-    "signalRanges": 55,
+    "signalRanges": 53,
     "deliberate": 24
   }
 }

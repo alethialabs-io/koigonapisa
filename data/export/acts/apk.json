@@ -132009,7 +132009,7 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 1715,
+      "intended": 562,
       "kernel": {
         "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
         "index": 3,
@@ -154469,7 +154469,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -154574,7 +154574,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

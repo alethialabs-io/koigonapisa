@@ -395166,7 +395166,7 @@
         "from": "2007-01-01",
         "to": "2015-01-01"
       },
-      "intended": 2086,
+      "intended": 1117,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v15000077824_15_0",
         "index": 0,
@@ -396900,7 +396900,7 @@
         "from": "2007-01-01",
         "to": "2015-01-01"
       },
-      "intended": 2169,
+      "intended": 1145,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v15000080384_15_0",
         "index": 0,
@@ -422899,7 +422899,7 @@
         "from": "2007-01-01",
         "to": "2015-01-01"
       },
-      "intended": 2174,
+      "intended": 1147,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v15000080384_15_0",
         "index": 46,
@@ -433186,7 +433186,7 @@
         "from": "2007-01-01",
         "to": "2010-01-01"
       },
-      "intended": 1780,
+      "intended": 230,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v15000012800_15_0",
         "index": 2,
@@ -570837,7 +570837,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570972,7 +570972,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571107,7 +571107,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571242,7 +571242,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571377,7 +571377,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571512,7 +571512,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571647,7 +571647,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571754,7 +571754,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571866,7 +571866,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T07:23:18+00:00",
+        "checked": "2026-12-15T07:45:02+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

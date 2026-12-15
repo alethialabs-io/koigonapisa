@@ -103,7 +103,7 @@ def pick_all(
         if keys & curated_keys:
             continue
         row = {"id": a.id, "title": a.title, "short": a.short, "status": a.status}
-        if a.short in exclude or name_key(a.title) in exclude:
+        if name_key(a.title) in {name_key(x) for x in exclude}:
             passed.append({**row, "reason": "curated on another branch"})
         elif not a.base.get("idMat"):
             year = a.base.get("year")

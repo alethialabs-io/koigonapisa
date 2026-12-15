@@ -31,11 +31,13 @@ def test_pairs_read_brackets_and_hereinafter() -> None:
     ]
 
 
-def test_two_materials_make_a_short_name_else_initials() -> None:
+def test_the_form_most_materials_give_else_initials() -> None:
     acts = [law("a", "Закон за счетоводството", "ЗС"), law("b", "Закон за занаятите", "ЗЗ")]
     found = mine([("1", ["Закона за счетоводството (ЗСч)"]),
                   ("2", ["съгласно Закона за счетоводството (ЗСч)."]),
-                  ("2", ["Закона за занаятите (ЗЗан)"])], acts)  # fmt: skip
+                  ("2", ["Закона за занаятите (ЗЗан)"]),
+                  ("3", ["Закона за счетоводството (ЗСчет)"])], acts)  # fmt: skip
     got = choose(acts, found)
     assert got["a"] == {"short": "ЗСч", "from": "ДВ", "materials": 2, "examples": ["1", "2"]}
-    assert got["b"] == {"short": "ЗЗ", "from": "initials"}
+    assert got["b"] == {"short": "ЗЗан", "from": "ДВ", "materials": 1, "examples": ["2"]}
+    assert choose([law("c", "Закон за X", "ЗX")], found)["c"] == {"short": "ЗX", "from": "initials"}

@@ -5,10 +5,10 @@
 A law's common short form (ЗМИП, ЗСч, ЗЗДет) is not in its title. Official texts give it
 right after the name: „Закона за мерките срещу изпирането на пари (ЗМИП)“, or
 „…, наричан по-нататък „ЗСч““. Every ДВ material the bulk crawl read (laws and decisions of
-the Constitutional Court) is searched for such a pair; a short form counts when at least two
-materials give it, and its capitals spell the title's words in order (so a form defined for
-another act next to it is not taken). A law no material abbreviates keeps the initials of
-its title (``census.acronym``), and the result says so.
+the Constitutional Court) is searched for such a pair. A short form counts when its capitals
+spell the title's words in order (so a form defined for another act next to it is not
+taken); of several, the one most materials give wins. A law no material abbreviates keeps
+the initials of its title (``census.acronym``), and the result says so.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ _ABBR_RE = re.compile(
 )
 _WORD_RE = re.compile(r"[А-Яа-я]+")
 
-MIN_SOURCES = 2
+MIN_SOURCES = 1
 
 
 def fits(abbr: str, title: str) -> bool:

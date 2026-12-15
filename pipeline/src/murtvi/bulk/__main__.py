@@ -266,7 +266,7 @@ def batch(
     census_file: Annotated[Path, typer.Option("--census")],
     work: Annotated[Path, typer.Option(help="Work data dir (MURTVI_DATA for the export).")],
     repo_data: Annotated[Path, typer.Option()] = Path("data"),
-    exclude: Annotated[str, typer.Option(help="Shorts curated elsewhere, comma-separated.")] = "",
+    exclude: Annotated[str, typer.Option(help="Titles curated elsewhere, comma-separated.")] = "",
     shorts_file: Annotated[
         Path | None, typer.Option("--shorts", help="bulk shorts' output.")
     ] = None,

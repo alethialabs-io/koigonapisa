@@ -95,3 +95,12 @@ def test_points_under_a_lead_in_of_crimes_and_an_amending_section_glued():
     # ЗНСО, ПЗР § 4 (ДВ бр. 61/2015): "ВЗакона за данъците …" amends another act
     assert _GLUED_IN_RE.sub(r"\1 ", "ВЗакона за данъците") == "В Закона за данъците"
     assert _GLUED_IN_RE.sub(r"\1 ", "Въведените") == "Въведените"
+
+
+def test_a_census_spelling_of_a_registry_act():
+    reg = Registry([RegistryAct(slug="npk", kind="kodeks", title="Наказателно-процесуален кодекс",
+                                short="НПК"),
+                    RegistryAct(slug="auto", kind="zakon", title="Закон за А", short="ЗА")],
+                   outside=("Наказателнопроцесуалния кодекс",),
+                   outside_of={"Наказателнопроцесуалния кодекс": "npk"})  # fmt: skip
+    assert got("по чл. 64 от Наказателнопроцесуалния кодекс", reg) == [("npk", "chl-64")]

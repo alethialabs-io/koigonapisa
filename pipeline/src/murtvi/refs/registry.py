@@ -65,6 +65,9 @@ class Registry:
     #: names of laws in force that are not in the registry (the census, docs/SCALE.md):
     #: a citation that names one is of an act outside the corpus, never of the citing act
     outside: tuple[str, ...] = ()
+    #: census names that are another spelling of a registry act's title
+    #: ("Наказателнопроцесуалния кодекс"): name → slug
+    outside_of: dict[str, str] = field(default_factory=dict)
     _by_slug: dict[str, RegistryAct] = field(init=False, repr=False)
     _surface: dict[str, str] = field(init=False, repr=False)
     _rx: re.Pattern[str] = field(init=False, repr=False)
@@ -99,11 +102,12 @@ class Registry:
             return None
         return NameMatch(m.start(), m.end(), self._surface[m.group(0)], m.group(0))
 
-    def match_outside(self, text: str, pos: int) -> str | None:
-        """The name of a law in force outside the registry at ``pos``, if one starts there."""
+    def match_outside(self, text: str, pos: int) -> tuple[str, str | None] | None:
+        """The census name of a law at ``pos``, if one starts there, with the registry act it
+        spells otherwise (None: a law outside the registry)."""
         if self._orx is None or (m := self._orx.match(text, pos)) is None:
             return None
-        return m.group(0)
+        return m.group(0), self.outside_of.get(m.group(0))
 
     def find_all(self, text: str) -> list[NameMatch]:
         return [
@@ -168,7 +172,22 @@ def load_registry(path: Path | None = None) -> Registry:
                 curation=a.get("curation") or "curated",
             )
         )
-    return Registry(acts, outside=census_names(census) if census else ())
+    if census is None:
+        return Registry(acts)
+    from murtvi.bulk.scan import name_key  # noqa: PLC0415
+
+    def key(n: str) -> str:
+        # "Наказателно-процесуалния кодекс - НПК", "Наказателнопроцесуалния кодекс"
+        return re.sub(r"[\s‑–-]+", "", name_key(re.sub(r"\s+[-–]\s+[А-Я]{2,}$", "", n)))
+
+    # an act of the registry under another spelling of its title is still that act
+    ours = {key(n): a.slug for a in acts for n in (a.title, *a.forms)}
+    names = census_names(census)
+    return Registry(
+        acts,
+        outside=names,
+        outside_of={n: ours[key(n)] for n in names if key(n) in ours},
+    )
 
 
 __all__ = ["NameMatch", "Promulgation", "Registry", "RegistryAct", "census_names", "load_registry"]

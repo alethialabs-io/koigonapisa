@@ -300,8 +300,9 @@ def _act_tail(
         return nm.slug, nm.text, nm.end, False
     if (on := registry.match_outside(text, at)) is not None:
         # "… и глава шеста на Закона за концесиите" (ЗУЧК чл. 8м, ал. 4): a law in force the
-        # corpus does not hold, by its full name
-        return UNRESOLVED, on, at + len(on), False
+        # corpus does not hold, by its full name; or a registry act spelt otherwise
+        # ("Наказателнопроцесуалния кодекс")
+        return on[1] or UNRESOLVED, on[0], at + len(on[0]), False
     if mu := _UNKNOWN_ACT_RE.match(text, at):
         return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
     return None

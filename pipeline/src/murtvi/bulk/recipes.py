@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -156,7 +157,16 @@ def find_act(acts: list[Act], title: str, promulgated: dict[str, Any]) -> Act | 
     base = (promulgated.get("number"), promulgated.get("year"))
     same = [a for a in acts if a.key == key]
     hit = next((a for a in same if a.base == base), None)
-    return hit or (same[0] if len(same) == 1 else None)
+    if hit is None and len(same) == 1:
+        hit = same[0]
+    if hit is None:
+        # „Закон за Комисията по финансов надзор“ (ДВ бр. 8/2003, as promulgated) is the
+        # „… за финансов надзор“ of every later note
+        near = [
+            a for a in acts if a.base == base and SequenceMatcher(None, a.key, key).ratio() > 0.85
+        ]
+        hit = near[0] if len(near) == 1 else None
+    return hit
 
 
 def evaluate(

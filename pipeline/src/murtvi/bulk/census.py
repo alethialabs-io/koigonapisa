@@ -65,6 +65,8 @@ class Act:
     renamed_to: str | None = None
     superseded_by: str | None = None
     misprint_of: str | None = None
+    #: the name of the act in its latest note (it may have been renamed since promulgation)
+    last_name: tuple[str, str] | None = None
 
     @property
     def id(self) -> str:
@@ -147,6 +149,8 @@ def build(records: Iterable[dict[str, Any]]) -> list[Act]:
             # law's, not X's; X is the act of that title in force on the day
             a = get(key, None if m.get("via") else note.base, date)
             a.names.add(m["name"])
+            if m.get("note") and (a.last_name is None or date >= a.last_name[0]):
+                a.last_name = (date, m["name"])
             if a.base_date is None and a.base:
                 a.base_date = str(a.base[1])
             role = m["role"]
@@ -308,6 +312,13 @@ def in_force(
                         "reason": reason})  # fmt: skip
             continue
         title = a.title or _nominative(sorted(a.names, key=len)[0] if a.names else a.key)
+        if (
+            a.last_name
+            and a.title
+            and name_key(a.last_name[1]) != a.key
+            and a.key.startswith("закон")
+        ):
+            title = _nominative(a.last_name[1])  # renamed, or a slip in the promulgated title
         if a.base_mat:
             ev = f"promulgated in the index ({a.base_date}, idMat={a.base_mat})"
         else:

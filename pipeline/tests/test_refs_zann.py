@@ -80,3 +80,6 @@ def test_a_whole_rate_after_a_dash_ends_no_range(registry: Registry) -> None:
     # ЗОВСРБ чл. 226д, ал. 2, т. 1: "по т. 3 – 70 на сто за сметка на бюджета …"
     got = _refs("по т. 3 – 70 на сто за сметка на бюджета", "chl-47/al-1/b-a", registry)
     assert [s for _, s in got] == ["chl-47/al-1/t-3"]
+    # ЗДДС чл. 14а, ал. 6: "по ал. 5, т. 1 – 3 на стока" is a range; "на стока" is no rate
+    got = _refs("по ал. 1, т. 1 – 3 на стока, се счита", "chl-47/al-2", registry)
+    assert [s for _, s in got] == ["chl-47/al-1/t-1", "chl-47/al-1/t-2", "chl-47/al-1/t-3"]

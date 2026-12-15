@@ -367,3 +367,13 @@ acts:
       number: 102
       verified: true
       evidence: "ДВ бр. 102/2015 (29.12.2015), idMat=99637 — the promulgated text; history note in ДВ бр. 97/2026, idMat=246630"
+  - slug: zzdet
+    kind: zakon
+    title: Закон за закрила на детето
+    short: ЗЗДет
+    forms: [Закона за закрила на детето]
+    promulgated:
+      year: 2000
+      number: 48
+      verified: true
+      evidence: "ДВ бр. 48/2000 (13.06.2000), idObj via the ДВ issue list — the issue PDF (idFileAtt=154650, УКАЗ № 159); history note in ДВ бр. 23/2026, idMat=241537"

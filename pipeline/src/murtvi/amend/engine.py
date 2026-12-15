@@ -125,6 +125,29 @@ _ART_RE = re.compile(
     r"(?:\.\s*|\s+(?=\(1\)))(.*)$"
 )
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
+#: "общински/те", "ръководителя/ят": a word with an alternative ending after a slash
+_SLASH_FORM_RE = re.compile(r"(?P<a>[А-Яа-я]+)/(?P<s>[а-я]{1,3})\b")
+
+
+def _slash_form(text: str, k: int) -> str:
+    """The short (k=0) or the alternative (k=1) form of every "word/suffix" in ``text``:
+    "общински/те" → "общински" / "общинските", "ръководителя/ят" → "ръководителя" /
+    "ръководителят" (a suffix that starts with the word's last letter replaces it)."""
+
+    def one(m: re.Match[str]) -> str:
+        a, s = m.group("a"), m.group("s")
+        if k == 0:
+            return a
+        return a[:-1] + s if a[-1:] == s[:1] else a + s
+
+    return _SLASH_FORM_RE.sub(one, text)
+
+
+#: An article heading (no full stop, no designator) run into the article: "Правомощия на
+#: председателя … Чл. 17а. Председателят …"
+_HEAD_RUN_IN_RE = re.compile(
+    r"^(?P<head>[А-Я][^.„“()§:;]{2,200}?)\s+(?P<art>Чл\.\s*\d+[а-я]?\.\s+\S.*)$"
+)
 
 
 def _sfx(ch: str | None) -> int:
@@ -192,6 +215,11 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     wording of the target itself.
     """
     body = strip_outer_quotes(lines)
+    # "„Правомощия на председателя на Държавната агенция за закрила на детето Чл. 17а. …"
+    # (ДВ бр. 36/2003, § 12, ЗЗДет): the new article's heading and its first line run into
+    # one paragraph in the material; the heading goes on a line of its own
+    if body and (mh := _HEAD_RUN_IN_RE.match(body[0])) is not None:
+        body = [mh.group("head"), mh.group("art"), *body[1:]]
     nodes: list[PNode] = []
     art: Path | None = None
     para: Path | None = None
@@ -716,6 +744,27 @@ class ActState:
         return got if len(self._occurrences(scope, got, op)) == 1 else None
 
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
+        if (
+            op.kind == "replace-words"
+            and op.old
+            and op.new is not None
+            and _SLASH_FORM_RE.search(op.old)
+            and len(_SLASH_FORM_RE.findall(op.old)) == len(_SLASH_FORM_RE.findall(op.new))
+        ):
+            # "навсякъде думите „общински/те служби за социално подпомагане“ се заменят с
+            # „дирекции/те „Социално подпомагане“" (ДВ бр. 120/2002, § 39, ЗЗДет): two forms
+            # in one quote, the short and the articled; each replaces its own
+            done = False
+            for k in (0, 1):
+                variant = replace(op, old=_slash_form(op.old, k), new=_slash_form(op.new, k))
+                try:
+                    self._words(variant, change, step)
+                    done = True
+                except StepError:
+                    pass
+            if not done:
+                raise StepError(f"text not found: „{op.old}“ (neither form)")
+            return
         if op.everywhere and op.kind == "replace-words" and op.old and op.old[:1].islower():
             # "Навсякъде в закона думите „министърът на …“ се заменят с „министърът на …“"
             # also reaches a sentence that starts with them: "Министърът на …"
@@ -1633,7 +1682,14 @@ class ActState:
         for src, dst in zip(op.targets, op.to, strict=True):
             if self.live(src) is None:
                 gone = self.get(src) is not None
-                raise StepError(f"{path_slug(src)} {'is repealed' if gone else 'does not exist'}")
+                if not (gone and len(op.targets) > 1):
+                    raise StepError(
+                        f"{path_slug(src)} {'is repealed' if gone else 'does not exist'}"
+                    )
+                # "Досегашните т. 2, 3, 4 и 5 стават съответно т. 7, 8, 9 и 10" where т. 4 was
+                # repealed (ДВ бр. 14/2009, § 40, ЗЗДет ДР § 1): the repealed point moves with
+                # the list, so the new т. 2 – 6 find their places free
+                step.warnings.append(f"{path_slug(src)} is repealed; moved with the list")
             moving.append((src, dst, self.subtree(src)))
         leaving = {n.slug for _, _, ns in moving for n in ns}
         for _, dst, _ in moving:
@@ -1829,6 +1885,17 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     spaced = re.sub(r"\b(чл|ал|т|б)\.(?=\d)", r"\1. ", needle)
     if spaced != needle:
         out.append((spaced, op.new, "a space after the abbreviation"))
+    # "„по чл. 4, т. 2, 4 – 6“" in "по чл. 4, т.2, 4 - 6" (ДВ бр. 24/2019, § 4, ЗЗДет чл. 30а):
+    # the text, typed in 2003, lacks the space and has a hyphen for the dash
+    spots = [m.end() - 1 for m in re.finditer(r"\b(?:чл|ал|т|б)\. (?=\d)", needle)][:4]
+    alts: set[str] = set()
+    for mask in range(1 << len(spots)):
+        s = needle
+        for j in sorted((p for k, p in enumerate(spots) if mask >> k & 1), reverse=True):
+            s = s[:j] + s[j + 1 :]
+        alts |= {s, s.replace(" – ", " - ")}
+    for alt in sorted(alts - {needle}):
+        out.append((alt, op.new, "the text's own spacing"))
     if needle.startswith(",") and needle[1:2].isalpha():
         if re.search(r"запетаята\s+след\s+(?:тях|него|нея)", op.raw):
             # "думите „,идентификационен номер … кодекс“ и запетаята след тях се заличават"

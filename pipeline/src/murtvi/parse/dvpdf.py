@@ -94,6 +94,8 @@ _START_RE = re.compile(
 )
 #: An abbreviation that a wrapped number continues ("по чл. 5, ал." + "2. …").
 _ABBREV_END_RE = re.compile(r"(?:\b(?:чл|ал|т|бр|б|изр|г|ст|№)\.?|№)\s*$")
+#: A short line in sentence case with no closing mark: an article's heading.
+_ARTICLE_HEADING_RE = re.compile(r"^[А-Я][^.;:]{2,120}[^.;:,\s-]$")
 _UPPER_RE = re.compile(r"^[А-ЯЁIVXХ0-9„“”\"\s,.;:–—-]+$")
 
 
@@ -164,13 +166,33 @@ def pdf_material_lines(text: str, *, start: str, end: str) -> list[str]:
         merged.append(x)
     out: list[str] = []
     new_para = True
-    for x in merged:
+    for i, x in enumerate(merged):
         if x.startswith("\x00"):
             out.append(x[1:])
             new_para = True  # the heading's title follows on its own line
             continue
         caps = _is_heading_caps(x)
         starts = _START_RE.match(x) is not None
+        nxt = merged[i + 1] if i + 1 < len(merged) else ""
+        nxt2 = merged[i + 2] if i + 2 < len(merged) else ""
+        if (
+            not starts
+            and out
+            and re.search(r"[.;:]$", out[-1])
+            and _ARTICLE_HEADING_RE.match(x)
+            and (
+                re.match(r"^Чл\.\s*\d", nxt)
+                # a heading wrapped over two lines
+                or (
+                    re.match(r"^Чл\.\s*\d", nxt2)
+                    and re.match(r"^[^.;:]{2,80}[^.;:,\s-]$", nxt)
+                    and not _START_RE.match(nxt)
+                )
+            )
+        ):
+            # an article's heading on the line before it ("… до навършването на 18 години."
+            # / "Принципи на закрила" / "Чл. 3. …", ДВ бр. 48/2000, ЗЗДет): its own line
+            starts = True
         if starts and out and _ABBREV_END_RE.search(out[-1]) and re.match(r"^\d", x):
             starts = False
         if out and out[-1].endswith("-") and not new_para and not starts:

@@ -14,6 +14,7 @@ METHODOLOGY §4: nothing is ``proven`` before the first human review round.
 
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import re
@@ -445,6 +446,33 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             ks_names=list(ract.forms),
             voided_before=voided,
         )
+    if "unknown" in recipe.base:
+        # the act's earliest text is not available: it starts from its first amendment we
+        # hold, the units that amendment and later ones name put in with unknown words
+        u = recipe.base["unknown"]
+        dv = DvIssue.model_validate(u["from"])
+        src = Source(
+            id=f"unknown-{slug}",
+            title=f"текстът преди ДВ, бр. {dv.number} от {dv.year} г., не е известен",
+            short="неизвестен текст",
+            dv=dv,
+            url=str(u["url"]),
+            sha256=str(u["sha256"]),
+            id_mat=0,
+            seed=True,
+        )
+        word, _, rest = ract.title.partition(" ")
+        return consolidate_sources(
+            slug=slug,
+            short=ract.short,
+            title=ract.title,
+            kind=ract.kind,
+            base=(src, [word.upper(), rest]),
+            amendments=amendments,
+            recipe=recipe,
+            genitive=ract.genitive,
+            ks_names=list(ract.forms),
+        )
     base_src, base_lines = _load_lines(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
         slug=slug,
@@ -473,6 +501,12 @@ _POSTPONE_OWN_SEC_RE = re.compile(
     r"^(?:§\s*\d+|Параграф\s+единствен)\.\s*В\s+(?:§\s*(\d+)\s+от\s+преходните\s+и\s+"
     r"заключителните\s+разпоредби|преходните\s+и\s+заключителните\s+разпоредби\s+в\s+"
     r"§\s*(\d+))\s+думите"
+)
+#: "Параграф единствен. В преходните и заключителните разпоредби се правят следните
+#: изменения:" (ДВ бр. 89/1998, on the Закон за митниците): its points move the dates
+_POSTPONE_OWN_LEAD_RE = re.compile(
+    r"^(?:§\s*\d+|Параграф\s+единствен)\.\s*В\s+преходните\s+и\s+заключителните\s+"
+    r"разпоредби\s+се\s+правят"
 )
 _POSTPONE_RE = re.compile(
     r"(?:\b[Вв]\s+§\s*(?P<sec>\d+)[^„]*?)?думите\s+„(?P<old>\d{1,2}\s+\w+\s+\d{4}\s*г\.|"
@@ -1026,6 +1060,9 @@ def postponements(
             elif own is not None and mo is not None:
                 cur = (int(own.group("n")), int(own.group("y")), int(mo.group(1) or mo.group(2)))
                 of = ""
+            elif own is not None and _POSTPONE_OWN_LEAD_RE.match(line):
+                cur = (int(own.group("n")), int(own.group("y")), None)
+                of = ""
             elif re.match(r"§\s*\d+\.", line):
                 cur = None
             if cur is None:
@@ -1198,7 +1235,13 @@ def consolidate_sources(
     if base_act is None:
         raise ValueError(f"{slug}: no base act in {base_src.url}")
     promulgated = base_src.dv
-    if seed is not None:
+    unknown = (recipe.base.get("unknown") if recipe else None) or None
+    if unknown is not None:
+        state = ActState(unknown_base=True, unknown_source=base_src.id)
+        base_in_force = str(unknown["inForce"])
+        if recipe is not None and recipe.promulgated:
+            promulgated = DvIssue(**recipe.promulgated)
+    elif seed is not None:
         state = seed_state(base_act, seed, base_src)
         base_in_force = str((recipe.seed or {}).get("inForce") if recipe else "") or ""
         if not base_in_force:
@@ -1310,6 +1353,8 @@ def consolidate_sources(
         seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
     groups = defer_to_pending(groups)
+    if unknown is not None:
+        state = assume_units(state, base_src, base_in_force, groups)
     hist = run(state, base_src, base_in_force, groups)
     return Consolidated(
         slug,
@@ -1324,6 +1369,20 @@ def consolidate_sources(
         seed=seed,
         voided_before=voided_before or {},
     )
+
+
+def assume_units(
+    state: ActState, base_src: Source, base_in_force: str, groups: list[Group]
+) -> ActState:
+    """The starting state of an act whose earliest text is not available: every unit the
+    amendments name and find missing, its words unknown (engine ``ActState._assume``). A
+    trial run finds them; the state returned has them from the first day we hold."""
+    trial = ActState(unknown_base=True, unknown_source=state.unknown_source)
+    run(trial, base_src, base_in_force, copy.deepcopy(groups))
+    out = ActState(unknown_base=True, unknown_source=state.unknown_source)
+    for q in trial.assumed:
+        out.put_unknown(q)
+    return out
 
 
 #: "изм. с РКС № 13 от 2024 г. - ДВ, бр. 66 от 2024 г." (a seed's note): a КС ruling
@@ -1383,7 +1442,12 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
     if recipe is None:
         return loc
     for spec in recipe.amendments:
-        if spec.get("idMat") != src.id_mat:
+        pdf = spec.get("pdf")
+        if pdf is not None:
+            # a pre-2003 issue PDF: the source is that PDF (and the act cut out of it)
+            if src.url != issue_pdf_url(int(pdf["idFileAtt"])) or src.title != spec.get("act"):
+                continue
+        elif spec.get("idMat") != src.id_mat:
             continue
         for ov in spec.get("overrides") or []:
             if ov.get("instruction") != loc.instruction.label:
@@ -2225,7 +2289,12 @@ def build_findings(
             lean.unit_key(r.tgt.act, r.tgt.path),
             r.kind,
             # before a seeded act's first record the citation is unknown, not a defect
-            sem.checkable(corpus, r.tgt.act, sem.Span(sem.day(r.live.from_), stop)),
+            sem.checkable(
+                corpus,
+                r.tgt.act,
+                sem.Span(sem.day(r.live.from_), stop),
+                lean.unit_key(r.tgt.act, r.tgt.path),
+            ),
             r.intended,
         )
         verdict = sem.check(corpus, sr, d)
@@ -2277,6 +2346,10 @@ def build_findings(
             facts += [
                 v.consolidation for u in tunits if u.path[:1] == r.tgt.path[:1] for v in u.versions
             ]
+        if (unknown_base(tc) or unknown_base(c)) and "partial" in facts:
+            # an act whose earliest text is not available: a partial fact may be a unit
+            # whose words we do not hold (#138); the finding is a signal at most
+            facts.append("unknown")
         out.append(
             _finding(
                 c,
@@ -2641,6 +2714,19 @@ def _finding(
             f" text ({sc.base.short[5:]}, seed), not from ДВ; later amendments were applied"
             " from ДВ."
         )
+    uc = tc if unknown_base(tc) else c if unknown_base(c) else None
+    if uc is not None and "unknown" in facts:
+        frm = uc.base.dv
+        bg += (
+            f" Текстът на {uc.short} преди ДВ, бр. {frm.number} от {frm.year} г., не е"
+            " публикуван онлайн, затова разпоредбите, които оттогава не са изменяни изцяло,"
+            " са възстановени отчасти. Проблемът е за проверка."
+        )
+        en += (
+            f" The text of {uc.short} before ДВ бр. {frm.number}/{frm.year} is not online;"
+            " provisions not rewritten whole since then are rebuilt only in part, so this"
+            " is a signal."
+        )
     if "partial" in facts:
         bg += " Част от фактите са непълни: стъпка от консолидацията не е приложена."
         en += " Some facts are partial: a consolidation step could not be applied."
@@ -2806,9 +2892,16 @@ def timeline(c: Consolidated) -> list[TimelineEntry]:
 
 def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probable", "signal"]:
     """METHODOLOGY §4. Nothing is ``proven`` before the first human review round; a
-    seeded act, or a partial fact, can never be (its facts are not all read from ДВ)."""
-    del c, facts  # until review data exists, every kernel-checked finding is probable
-    return "probable"
+    seeded act, or a partial fact, can never be (its facts are not all read from ДВ). A
+    finding that rests on a unit of an act whose earliest text is not available, partly
+    rebuilt, is a signal (``unknown``, #138)."""
+    del c  # until review data exists, every other kernel-checked finding is probable
+    return "signal" if "unknown" in facts else "probable"
+
+
+def unknown_base(c: Consolidated) -> bool:
+    """The act starts from its first amendment we hold; its earliest text is not available."""
+    return c.recipe is not None and "unknown" in (c.recipe.base or {})
 
 
 @dataclass
@@ -3163,6 +3256,7 @@ def export(
                 "asOf": as_of,
                 "complete": c.recipe.complete,
                 **({"seed": c.recipe.seed} if c.recipe.seed else {}),
+                **({"unknownBase": c.recipe.base["unknown"]} if unknown_base(c) else {}),
                 **({"annexes": c.recipe.annexes} if c.recipe.annexes else {}),
                 "baseInForce": c.history.base_in_force,
                 "steps": c.step_log(),

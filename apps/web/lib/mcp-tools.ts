@@ -251,7 +251,7 @@ export function toolValidateCitations(ds: Dataset, text: string, date?: string) 
         url: `${SITE_URL}${res.href}`,
       };
     }
-    if (res.type === "before-seed") return { citation: res.label, flag: "unchecked" as const, knownFrom: res.knownFrom };
+    if (res.type === "before-seed") return { citation: res.label, flag: "unchecked" as const, knownFrom: res.knownFrom, ...(res.reason ? { reason: res.reason } : {}) };
     const flag: CitationFlag = res.type === "uncovered" ? "uncovered" : res.type === "ambiguous" ? "ambiguous" : "no-act";
     return { citation: l.citation.raw, flag, ...(l.citation.actText ? { act: l.citation.actText } : {}) };
   });
@@ -260,6 +260,6 @@ export function toolValidateCitations(ds: Dataset, text: string, date?: string) 
     citations,
     problems: citations.filter((c) => c.flag !== "ok" && c.flag !== "uncovered" && c.flag !== "unchecked").length,
     ...(r.unread.length ? { unread: r.unread.map((u) => u.raw) } : {}),
-    note: "'invented': no version of the act ever had this provision. 'uncovered': the act is outside the corpus, so nothing is claimed. 'unchecked': the act is covered only from `knownFrom` (built from an official consolidated text), so nothing is claimed before that day. Only existence and force on the date are checked, not whether the provision says what the text claims.",
+    note: "'invented': no version of the act ever had this provision. 'uncovered': the act is outside the corpus, so nothing is claimed. 'unchecked': the act is covered only from `knownFrom` (built from an official consolidated text), so nothing is claimed before that day; with reason 'unknown-unit', the act's earliest text is not available and no amendment names the provision, so nothing is claimed about it. Only existence and force on the date are checked, not whether the provision says what the text claims.",
   });
 }

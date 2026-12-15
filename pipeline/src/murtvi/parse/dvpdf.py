@@ -78,8 +78,12 @@ def fix_cp1251(text: str) -> str:
     return out.decode("cp1251", errors="replace")
 
 
+#: The running head, also as the 1996–1999 issues set it, letter-spaced ("ДЪР Ж А В ЕН",
+#: "В ЕСТНИК", ДВ бр. 12/1996 and 67/1999)
+_DV = r"Д\s*Ъ\s*Р\s*Ж\s*А\s*В\s*Е\s*Н"
+_VESTNIK = r"В\s*Е\s*С\s*Т\s*Н\s*И\s*К"
 _FURNITURE_RE = re.compile(
-    r"^(?:С\s*Т\s*Р\s*\.\s*\d+|ДЪРЖАВЕН|ВЕСТНИК|ДЪРЖАВЕН\s+ВЕСТНИК|Б\s*Р\s*О\s*Й\s+\d+|"
+    rf"^(?:С\s*Т\s*Р\s*\.\s*\d+|{_DV}|{_VESTNIK}|{_DV}\s*{_VESTNIK}|Б\s*Р\s*О\s*Й\s+\d+|"
     r"[^\w\s]{1,6})$"
 )
 _SPACED_RE = re.compile(r"^(?:[А-Яа-я]\s){2,}[А-Яа-я]$")
@@ -93,7 +97,9 @@ _START_RE = re.compile(
     # "Глава трета, раздел I от Закона за администра-" (ДВ бр. 8/2003, ЗКФН чл. 15, ал. 3,
     # at a page break) continues a sentence: a heading names no more than itself
     r"(?:Глава|Раздел)\s(?!\S+,)|"
-    r"Приложение\s|Законът\s+е\s+приет|Председател\s+на\s+Народното|" + _ZONE + ")"
+    r"Приложение\s|Законът\s+е\s+приет|Председател\s+на\s+Народното|"
+    # "Параграф единствен. В преходните …" (ДВ бр. 89/1998) after the title's last line
+    r"(?:Параграф|Член)\s+единствен\b|" + _ZONE + ")"
 )
 #: An abbreviation that a wrapped number continues ("по чл. 5, ал." + "2. …").
 _ABBREV_END_RE = re.compile(r"(?:\b(?:чл|ал|т|бр|б|изр|г|ст|№)\.?|№)\s*$")

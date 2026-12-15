@@ -198,7 +198,7 @@ function reportText(r: DecreeCheck, t: ReturnType<typeof useTranslations>, tc: R
       for (const x of l.later) line += `; ${laterLine(x, t, tc, lang)}`;
       if (!res.kernel?.agrees && !res.finding) line += ` [${tc("uncertified")}]`;
     } else if (res.type === "uncovered") line += t("uncovered");
-    else if (res.type === "before-seed") line += t("beforeSeed", { from: formatDate(res.knownFrom, lang) });
+    else if (res.type === "before-seed") line += res.reason === "unknown-unit" ? t("unknownUnit") : t("beforeSeed", { from: formatDate(res.knownFrom, lang) });
     else if (res.type === "no-act") line += t("noAct");
     else if (res.type === "ambiguous") line += t("ambiguous");
     lines.push(line);
@@ -226,7 +226,9 @@ function LinkRow({ link, lang }: { link: DecreeLink; lang: Lang }) {
       r.type === "uncovered"
         ? t("uncovered")
         : r.type === "before-seed"
-          ? t("beforeSeed", { from: formatDate(r.knownFrom, lang) })
+          ? r.reason === "unknown-unit"
+            ? t("unknownUnit")
+            : t("beforeSeed", { from: formatDate(r.knownFrom, lang) })
           : r.type === "no-act"
             ? t("noAct")
             : r.type === "ambiguous"

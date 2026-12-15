@@ -93,10 +93,14 @@ export function getConsolidation(act: string): ConsolidationFile | undefined {
   return existsSync(file) ? (readJson(file) as ConsolidationFile) : undefined;
 }
 
-/** The first day a seeded act is known (#110): its seed's entry into force; undefined for acts rebuilt from ДВ. */
+/**
+ * The first day a seeded act is known (#110): its seed's entry into force, or for an act whose
+ * earliest text is not available (#138) its first amendment we hold; undefined for acts rebuilt
+ * from ДВ.
+ */
 export function knownFrom(act: string): string | undefined {
   const c = getConsolidation(act);
-  return c?.seed ? c.baseInForce : undefined;
+  return c?.seed || c?.unknownBase ? c.baseInForce : undefined;
 }
 
 export function getIndex(): Index {

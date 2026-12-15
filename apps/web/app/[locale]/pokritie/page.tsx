@@ -64,6 +64,11 @@ export default async function CoveragePage({ params }: { params: Params }) {
                 <td className="py-3 pr-4">
                   {r.source === "dv" ? (
                     t("fromDv", { issue: dv(r.promulgated) })
+                  ) : r.source === "unknown" ? (
+                    <>
+                      {t("fromAmendments", { issue: dv(r.unknownFrom) })}
+                      <span className="block text-[12px] text-text-tertiary">{t("unknownCap")}</span>
+                    </>
                   ) : (
                     <>
                       {t("fromSeed", { publisher: r.seed?.publisher ?? "—", issue: dv(r.seed?.through) })}

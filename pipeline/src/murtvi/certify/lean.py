@@ -129,10 +129,13 @@ def build_corpus(acts: list[Act]) -> sem.Corpus:
     act_recs: list[sem.ActRec] = []
     recs: list[sem.Rec] = []
     seeded: set[str] = set()
+    unknown: set[str] = set()
     for a in acts:
         slug = a.summary.slug
         if any(v.cause.type == "seed" for u in a.units for v in u.versions[:1]):
             seeded.add(slug)
+        if any(unknown_text(v) for u in a.units for v in u.versions[:1]):
+            unknown.add(slug)
         root = [u for u in a.units if not u.path]
         if root:
             for v in root[0].versions:
@@ -159,7 +162,14 @@ def build_corpus(acts: list[Act]) -> sem.Corpus:
                         v.lineage if v.lineage is not None else _fallback_lineage(slug, u.slug),
                     )
                 )
-    return sem.Corpus(tuple(act_recs), tuple(recs), frozenset(seeded))
+    return sem.Corpus(tuple(act_recs), tuple(recs), frozenset(seeded), frozenset(unknown))
+
+
+def unknown_text(v: Any) -> bool:
+    """A unit's first version whose words no source we hold prints: put in by the
+    amendments of an act whose earliest text is not available (a "seed" cause, partial,
+    no text; a seed's own units are "derived" and have their text)."""
+    return bool(v.cause.type == "seed" and v.consolidation == "partial" and not v.text)
 
 
 def _opt(d: str | None) -> int | None:
@@ -385,7 +395,12 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
                 unit_key(r.src.act, r.src.path),
                 unit_key(r.tgt.act, r.tgt.path),
                 r.kind,
-                sem.checkable(corpus, r.tgt.act, sem.Span(sem.day(r.live.from_), _opt(r.live.to))),
+                sem.checkable(
+                    corpus,
+                    r.tgt.act,
+                    sem.Span(sem.day(r.live.from_), _opt(r.live.to)),
+                    unit_key(r.tgt.act, r.tgt.path),
+                ),
                 r.intended,
             )
             verdict = sem.check(corpus, sr, sem.day(f.asOf))
@@ -505,7 +520,12 @@ def emit_refs(
                 unit_key(r.src.act, r.src.path),
                 unit_key(r.tgt.act, r.tgt.path),
                 r.kind,
-                sem.checkable(corpus, r.tgt.act, sem.Span(sem.day(r.live.from_), _opt(r.live.to))),
+                sem.checkable(
+                    corpus,
+                    r.tgt.act,
+                    sem.Span(sem.day(r.live.from_), _opt(r.live.to)),
+                    unit_key(r.tgt.act, r.tgt.path),
+                ),
                 r.intended,
             )
             v = sem.check(corpus, sr, d)

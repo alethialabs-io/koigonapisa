@@ -97,9 +97,14 @@ export type CheckResult =
   | BeforeSeedResult
   | CheckVerdictResult;
 
-/** A covered act built from a seed, cited on a day before the seed: not checked (#110). */
+/**
+ * A covered act built from a seed, cited on a day before the seed: not checked (#110). Also a
+ * provision we cannot place in an act whose earliest text is not available (`reason:
+ * "unknown-unit"`, ЗАНН before 1990, #138): none of its amendments names it.
+ */
 export interface BeforeSeedResult {
   type: "before-seed";
+  reason?: "unknown-unit";
   input: string;
   date: string;
   act: CoveredAct;
@@ -227,6 +232,18 @@ export function checkCitation(ds: CheckDataset, input: string, date: string | un
   return checkParsed(ds, text, parsed, d);
 }
 
+/**
+ * An act rebuilt from its amendments alone, its earliest text not available (#138): its first
+ * versions put in by those amendments have no text (`lean.unknown_text` in the pipeline). A
+ * provision none of them names is unknown to us, not missing.
+ */
+export function unknownInventory(act: Act): boolean {
+  return act.units.some((u) => {
+    const v = u.versions[0];
+    return !!v && v.cause.type === "seed" && v.consolidation === "partial" && !v.text;
+  });
+}
+
 /** The verdict for an already parsed citation on an ISO day `d`. Shared with the decree check. */
 export function checkParsed(ds: CheckDataset, text: string, parsed: ParsedCitation, d: string): CheckResult {
   const covered = coveredActs(ds);
@@ -259,6 +276,18 @@ export function checkParsed(ds: CheckDataset, text: string, parsed: ParsedCitati
       label: pathLabel(path, short),
       knownFrom,
       href: `/akt/${act.summary.slug}${unit ? `/${unit.slug}` : ""}?den=${knownFrom}`,
+    };
+  }
+  if (unknownInventory(act) && !act.units.some((u) => u.path.length > 0 && samePath(u.path, path))) {
+    return {
+      type: "before-seed",
+      reason: "unknown-unit",
+      input: text,
+      date: d,
+      act: actInfo,
+      label: pathLabel(path, short),
+      knownFrom: knownFrom ?? d,
+      href: `/akt/${act.summary.slug}`,
     };
   }
   const zoneAssumed = path === parsed.path ? undefined : path.find((s) => s.t === "sec")?.zone;

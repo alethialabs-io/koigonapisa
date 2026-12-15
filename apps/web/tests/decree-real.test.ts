@@ -90,8 +90,8 @@ describe("real penalty decrees, checked end to end", () => {
   const acts = index.acts.map((a) => readJson(path.join(REPO, "data/export/acts", `${a.slug}.json`)) as Act);
   const seeds = Object.fromEntries(
     index.acts.map((a) => {
-      const c = readJson(path.join(REPO, "data/export/consolidation", `${a.slug}.json`)) as { seed?: unknown; baseInForce?: string };
-      return [a.slug, c.seed ? c.baseInForce : undefined];
+      const c = readJson(path.join(REPO, "data/export/consolidation", `${a.slug}.json`)) as { seed?: unknown; unknownBase?: unknown; baseInForce?: string };
+      return [a.slug, c.seed || c.unknownBase ? c.baseInForce : undefined];
     }),
   );
   const ds = { index: index as unknown as Index, acts, knownFrom: (act: string) => seeds[act] };
@@ -99,17 +99,31 @@ describe("real penalty decrees, checked end to end", () => {
 
   // Round np-0 (review/rounds/np-0, D1): ЗАНН and ДОПК cited before their seeds were reported
   // „absent“; the courts applied them as law in force. Before the seed nothing is checked (#110).
-  it.each([
-    ["09", "zann"],
-    ["10", "zann"],
-    ["23", "dopk"],
-  ])("%s: %s cited before its seed is not checked, and never a defect", (id, act) => {
+  it.each([["23", "dopk"]])("%s: %s cited before its seed is not checked, and never a defect", (id, act) => {
     const r = checkDecree(ds, readFileSync(path.join(DIR, `${id}.txt`), "utf8"), undefined, today) as DecreeCheck;
     const mine = r.links.filter((l) => l.citation.act === act);
     expect(mine.length).toBeGreaterThan(0);
     for (const l of mine) expect(l.result.type).toBe("before-seed");
     expect(r.counts.defects).toBe(0);
     expect(r.counts.unchecked).toBe(mine.length);
+  });
+
+  // #138: ЗАНН is rebuilt from its amendments in ДВ from бр. 94/1990 on. The provisions these
+  // decrees cite (чл. 36, ал. 2; чл. 53) are named by those amendments: in force, words partly known.
+  it.each([
+    ["09", "zann"],
+    ["10", "zann"],
+  ])("%s: %s is checked from 1990 on, in force, its text rebuilt in part", (id, act) => {
+    const r = checkDecree(ds, readFileSync(path.join(DIR, `${id}.txt`), "utf8"), undefined, today) as DecreeCheck;
+    const mine = r.links.filter((l) => l.citation.act === act);
+    expect(mine.length).toBeGreaterThan(0);
+    for (const l of mine) {
+      expect(l.result.type).toBe("verdict");
+      if (l.result.type !== "verdict") continue;
+      expect(l.result.verdict).toBe("ok");
+      expect(l.result.version?.partial).toBe(true);
+    }
+    expect(r.counts.defects).toBe(0);
   });
 
   it("a covered act whose title is written with or without the article is still covered (D2)", () => {

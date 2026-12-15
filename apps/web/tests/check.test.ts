@@ -225,3 +225,29 @@ describe("share card content", async () => {
     expect(cardContent(findings[0]!, false).demo).toBe(false);
   });
 });
+
+describe("an act whose earliest text is not available (#138)", () => {
+  // the demo ЗПП with one unit put in by its amendments: a first version with no text
+  const base = demoDataset();
+  const zpp = base.acts.find((a) => a.summary.slug === "zpp")!;
+  const unknownUnit: Unit = {
+    slug: "chl-1",
+    path: [{ t: "art", n: 1, s: 0, sup: 0 }],
+    label: "чл. 1",
+    versions: [{ span: { from: "1990-11-23" }, status: "live", cause: { type: "seed" }, consolidation: "partial" }],
+  } as Unit;
+  const acts: Act[] = base.acts.map((a) => (a === zpp ? { ...a, units: [...a.units.filter((u) => u.slug !== "chl-1"), unknownUnit] } : a));
+  const ds2 = { ...base, acts, index: base.index as Index };
+
+  it("a provision none of the amendments names is not checked, never dangling", () => {
+    const r = checkCitation(ds2, "чл. 999 от ЗПП", undefined, asOf);
+    expect(r.type).toBe("before-seed");
+    if (r.type === "before-seed") expect(r.reason).toBe("unknown-unit");
+  });
+
+  it("a provision they name is checked, its text rebuilt in part", () => {
+    const r = verdict(checkCitation(ds2, "чл. 1 от ЗПП", undefined, asOf));
+    expect(r.verdict).toBe("ok");
+    expect(r.version?.partial).toBe(true);
+  });
+});

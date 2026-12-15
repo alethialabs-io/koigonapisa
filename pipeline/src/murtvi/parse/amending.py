@@ -955,6 +955,22 @@ def about_spans(clause: str) -> list[tuple[int, int]]:
 
 
 _STRAY_AND_RE = regex.compile(r"(след\s+(?:думите|думата)\s+„[^„“]*“)\s+и\s+(се\s+добавя)")
+#: "Отменя се чл. 38 от Закона за административните нарушения и наказания (обн., …)." (ДВ
+#: бр. 94/1990, § 3): the verb first, the act after the units it repeals
+_REPEAL_FIRST_RE = regex.compile(
+    r"^Отменя(?P<pl>т)?\s+се\s+(?P<units>.+?)\s+(?:от|на)\s+(?P<act>[А-Я].*?)\.?\s*$"
+)
+#: "Алинея 2 става ал. 3." (ДВ бр. 12/1996, § 9, т. 2, ЗАНН чл. 34): "досегашната" left out
+_BARE_RENUMBER_RE = regex.compile(r"^(?:Алинея|Ал\.)\s*(?=\d+[а-я]?\s+става\s+ал\.)")
+#: "числото „10 000“ се заменя с „40 000“, а числото „100 000“ – с „300 000“" (ДВ бр.
+#: 11/1998, § 3, ЗАНН чл. 32, ал. 2): the second replacement without its verb
+_SECOND_REPLACE_RE = regex.compile(
+    r"\b(?:числото|числата|думата|думите|цифрата)\s+„(?P<o1>[^„“]*)“\s+се\s+заменя(?:т)?\s+"
+    r"с(?:ъс)?\s+„(?P<n1>[^„“]*)“,\s+а\s+(?:числото|думата|думите|цифрата)\s+"
+    r"„(?P<o2>[^„“]*)“\s*(?:[–—-]\s*)?с(?:ъс)?\s+„(?P<n2>[^„“]*)“\.?\s*$"
+)
+#: "буква „б“ на чл. 28": the unit of the unit named after it
+_OF_UNIT_RE = regex.compile(r"^(?P<x>.+?)\s+на\s+(?P<y>(?:чл\.|§).+)$")
 _WORD_NUMBER_RE = regex.compile(
     r"(?<![а-яА-Я])((?:[Тт]очк|[Аа]лине|[Чч]лен|[Пп]араграф)[а-я]{0,2})(?=\d)"
 )
@@ -971,9 +987,28 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # "а след думите „Регламент 1060/2009“ и се добавя „както и в …“" (ДВ бр. 103/2012, §
     # 82, ЗКФН чл. 15, ал. 1, т. 15): a stray "и" before the verb
     text = _STRAY_AND_RE.sub(r"\1 \2", text)
+    said = text
+    text = _BARE_RENUMBER_RE.sub("Досегашната ал. ", text)
+    if (rf := _REPEAL_FIRST_RE.match(text)) is not None:
+        # read as "В Закона … (обн., …) в чл. 28 буква „б“ се отменя"
+        units = rf["units"]
+        if (of := _OF_UNIT_RE.match(units)) is not None:
+            units = f"в {of['y']} {of['x']}"
+        text = f"В {rf['act']} {units} се отменя{rf['pl'] or ''}."
     _LETTERED.clear()
     ops, out = _classify_text(text, ctx, unit=unit, payload=payload,
                               in_supplementary=in_supplementary)  # fmt: skip
+    if (
+        (sr := _SECOND_REPLACE_RE.search(text)) is not None
+        and len(ops) == 1
+        and ops[0].kind == "replace-words"
+        and (ops[0].old, ops[0].new) == (sr["o1"], sr["n1"])
+    ):
+        ops.append(replace(ops[0], old=sr["o2"], new=sr["n2"], near=None))
+    if text != said:
+        for o in ops:
+            if o.raw == text:
+                o.raw = said  # the words as ДВ prints them
     for o in ops:
         for a, b in _LETTERED:
             ta = next((t for t in o.targets if t[len(t) - len(a) :] == a), None)

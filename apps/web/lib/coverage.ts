@@ -16,6 +16,8 @@ export interface ConsolidationFile {
   complete?: { through?: string; evidence?: string };
   seed?: { publisher?: string; original?: string; url?: string; through?: { year: number; number: number } };
   baseInForce?: string;
+  /** The act's earliest text is not available: rebuilt from this ДВ issue on (ЗАНН, #138). */
+  unknownBase?: { from?: { year: number; number: number } };
   /** "not-modelled": the act's annexes are not consolidated (ППЗДДС, #28). */
   annexes?: string;
   steps?: unknown[];
@@ -25,8 +27,12 @@ export interface CoveredRow {
   slug: string;
   short: string;
   title: string;
-  /** "dv": rebuilt from the promulgated text in ДВ; "seed": from an official consolidated text, then ДВ. */
-  source: "dv" | "seed";
+  /**
+   * "dv": rebuilt from the promulgated text in ДВ; "seed": from an official consolidated text, then
+   * ДВ; "unknown": from its amendments in ДВ alone, its earliest text not available (#138).
+   */
+  source: "dv" | "seed" | "unknown";
+  unknownFrom?: { year: number; number: number };
   promulgated?: { year: number; number: number };
   seed?: { publisher?: string; through?: { year: number; number: number }; url?: string };
   completeThrough?: string;
@@ -42,7 +48,8 @@ export function coveredRow(s: ActSummary, c: ConsolidationFile | undefined): Cov
     slug: s.slug,
     short: s.short,
     title: s.title,
-    source: c?.seed ? "seed" : "dv",
+    source: c?.seed ? "seed" : c?.unknownBase ? "unknown" : "dv",
+    ...(c?.unknownBase?.from ? { unknownFrom: { year: c.unknownBase.from.year, number: c.unknownBase.from.number } } : {}),
     ...(s.promulgated ? { promulgated: { year: s.promulgated.year, number: s.promulgated.number } } : {}),
     ...(c?.seed ? { seed: { publisher: c.seed.publisher, through: c.seed.through, url: c.seed.original ?? c.seed.url } } : {}),
     ...(c?.complete?.through ? { completeThrough: c.complete.through } : {}),

@@ -929,41 +929,308 @@ acts:
         are not detected.
 
   zann:
-    # Seed (issue #6). The ДВ archive starts in 1989: neither the act (ДВ бр. 92/1969) nor
-    # its amendments of 1978–1987 are there, so ЗАНН starts from a consolidated text. No
-    # public authority publishes one of its own; the copies on ministry, agency and court
-    # sites are APIS or lex.bg exports. This one is hosted by ИА „Автомобилна
-    # администрация“ and is current through ДВ бр. 64/2025. Everything after it is rebuilt
-    # from ДВ. The PDF and the text are pinned by sha256.
-    seed:
-      url: "https://www.rta.government.bg/upload/15543/zann.pdf"
-      original: "https://www.rta.government.bg/upload/15543/zann.pdf"
-      publisher: "ИА „Автомобилна администрация“, копие от АПИС"
-      origin: >-
-        APIS-derived copy hosted by rta.government.bg, not a text of the authority's own.
-        The PDF is "Microsoft: Print To PDF" of a .docx (CreationDate 2025-11-18; its
-        Author field names a person, not APIS). Its history line and notes are in the
-        APIS layout ("Обн., ДВ, бр. 92 от 28.11.1969 г., изм., бр. 54 от 11.07.1978 г.,
-        доп., …"), identical to the court-hosted copies whose PDF Author is "Apis
-        Bulgaria LTD" / "Apis Europa JSC" (pernik-adms, kyustendil-adms, radnevo-rs,
-        dryanovo-rs .justice.bg). Chosen by the maintainer (#6) because no independent
-        public text exists.
-      captured: "2025-11-18"
-      fetched: "2026-12-11"
-      sha256: 67550ecfb881a68f7c93da3c7c204a5fbed70f084f388169c79ddd1f13544bd0
-      format: "application/pdf"
-      converter: "pdftotext 26.09.0 (no -layout), then murtvi.parse.seed.unwrap_apis_pdf_text"
-      text: seeds/zann.txt
-      textSha256: 631adcf395142165b3e26d3b4d795a16cf32f96e5842a0e968ca9369bd1eb722
-      through: {year: 2025, number: 64}
-      # The seed prints every change promulgated up to бр. 64/2025, in force or not. Its
-      # notes give 31.10.2025 for most of бр. 61/2025, and 31.01.2026 for one phrase only:
-      # "по чл. 114а – 114с" in the text before т. 1 of чл. 83а, ал. 1. The seed is taken
-      # as in force from 31.10.2025, so that phrase shows three months early; бр. 115/2025
-      # (в сила от 3.01.2026) amends the same text and must apply after the seed.
-      inForce: "2025-10-31"
-    base: {}
+    # Rebuilt from official sources only (issue #138); before, it started from an APIS
+    # copy hosted by rta.government.bg (#6). The act (ДВ бр. 92/1969) and its amendments of
+    # 1973–1987 are not online at any public institution: dv.parliament.bg starts with бр.
+    # 1 of 3.01.1989; Народна библиотека „Иван Вазов“ (digital.libplovdiv.com) has ДВ only
+    # to бр. 105/1962; the НБКМ digital library's periodicals stop at 1944; no authority
+    # publishes a text of its own (the copies on ministry, agency and court sites are APIS
+    # or lex.bg exports). So ЗАНН starts from its first amendment in the ДВ archive, бр.
+    # 94/1990 (base: unknown). Every unit an amendment names that no amendment creates was
+    # in the act before it: it is put in with its words unknown (consolidation "partial", no
+    # text), and gets words only when a law rewrites it whole. An op on the words of such a
+    # unit is logged as not applied. A citation of a unit no amendment names is not judged
+    # (semantics.checkable), and a finding that rests on a unit with unknown words is at
+    # most a signal (export.build.tier). Issues 1990–2002 are read from the issue PDFs:
+    # 1990–1992 are scans without a text layer, transcribed from the page images and
+    # checked against them; 1995–2002 are cut out with `murtvi parse dv-pdf`. Later issues
+    # are ДВ materials.
+    base:
+      unknown:
+        from: {year: 1990, number: 94, date: "1990-11-23", idObj: 8842}
+        url: "https://dv.parliament.bg/DVWeb/fileUploadShowing.jsp?idFileAtt=331419&allowCache=true&openDirectly=false"
+        sha256: 1c7040b12f04c2bd335266fee2a57a678fea99bb3a30f1e13a0c7d72c8a89f79
+        # the day of the first issue we hold; no law amended ЗАНН between бр. 24/1987 and
+        # бр. 94/1990 (history note of ДВ бр. 17/2026)
+        inForce: "1990-11-23"
+    promulgated: {year: 1969, number: 92, date: "1969-11-28"}
     amendments:
+      # бр. 94/1990: § 3 repeals чл. 38. The issue PDF is a scan without a text layer: transcribed from the page image (OCR by macOS Vision, ru-RU, then checked word by word against the scan)
+      - short: ЗОЗДНК
+        act: "Закон за отмяна на Закона за държавен и народен контрол"
+        pdf: {idFileAtt: 331419, sha256: 1c7040b12f04c2bd335266fee2a57a678fea99bb3a30f1e13a0c7d72c8a89f79,
+              year: 1990, number: 94, date: "1990-11-23", idObj: 8842,
+              text: dvpdf/zozdnk-1990-94.txt,
+              textSha256: 24981eadedc5971cff51a7c15d2f5a2942c626e079158a5c646553f1510695f8}
+      # бр. 105/1991: § 2 repeals чл. 28, б. „б“. Scan without a text layer: transcribed as бр. 94/1990
+      - short: ЗОЗДС
+        act: "Закон за отмяна на Закона за другарските съдилища"
+        pdf: {idFileAtt: 288762, sha256: bd7351405cfd8118572d243e329f21c537de6a66a7ef0807df2aa409f09ca738,
+              year: 1991, number: 105, date: "1991-12-19", idObj: 7705,
+              text: dvpdf/zozds-1991-105.txt,
+              textSha256: 342b55dfc4d4a2d54f1d79d3f50b185fe13ff37e0a5a6723c055fa07c745d23c}
+      # бр. 59/1992: scan without a text layer: transcribed as бр. 94/1990. ДВ prints „бр. 27 от 1987 г.“ in the history note for бр. 24
+      - short: ЗИД на ЗАНН
+        act: "Закон за изменение и допълнение на Закона за административните нарушения и наказания"
+        pdf: {idFileAtt: 269454, sha256: dd65c0ab357f6ccc4faa94b4ea492a919193dbdf65be716407938e1637f817e0,
+              year: 1992, number: 59, date: "1992-07-21", idObj: 7179,
+              text: dvpdf/zid-zann-1992-59.txt,
+              textSha256: a1712a824fb655576a2012e67ec5024b2992bbea43406e8db72ac324c6daae27}
+      # бр. 102/1995
+      - short: ЗИД на ЗАНН
+        act: "Закон за изменение и допълнение на Закона за административните нарушения и наказания"
+        pdf: {idFileAtt: 205796, sha256: 6c54a8bfa5f0d8da8e4b257fa4b6379bebdbabe6082a7f0db3a3aabaf44b274c,
+              year: 1995, number: 102, date: "1995-11-21", idObj: 5614,
+              text: dvpdf/zid-zann-1995-102.txt,
+              textSha256: 9ce0a82a284e60d84049960a0fd852f179a25a263450c0252c6f2cc9ba89f77f}
+      # бр. 12/1996: § 9
+      - short: ЗДФК
+        act: "Закон за държавния финансов контрол"
+        pdf: {idFileAtt: 190822, sha256: 834f6082580a0884fac670a60372301d1b0f165c7de203ad9c34f79b1c046a6d,
+              year: 1996, number: 12, date: "1996-02-09", idObj: 4993,
+              text: dvpdf/zdfk-1996-12.txt,
+              textSha256: 0bf7aae6034fbaf321fa67d1806c62509d598ddd0f5892d690f79a356c53cbba}
+      # бр. 110/1996: § 52
+      - short: ЗИД на ЗБППМН
+        act: "Закон за изменение и допълнение на Закона за борба срещу противообществените прояви на малолетните и непълнолетните"
+        pdf: {idFileAtt: 205317, sha256: 10ebf092e328549a147bde510c8b8142e9147c573e5a3ac2758aeb2de050c027,
+              year: 1996, number: 110, date: "1996-12-30", idObj: 5571,
+              text: dvpdf/zid-zbppmn-1996-110.txt,
+              textSha256: 9a15fcdd848462546fe4c33079562208752814aabe66650728055780e309e624}
+      # бр. 11/1998
+      - short: ЗИД на ЗАНН
+        act: "Закон за изменение и допълнение на Закона за административните нарушения и наказания"
+        pdf: {idFileAtt: 173618, sha256: 0a297b55b83a7d84756a7bcca5d51b939b08adc3f913bca62fcf1a1e9b97d53a,
+              year: 1998, number: 11, date: "1998-01-29", idObj: 4661,
+              text: dvpdf/zid-zann-1998-11.txt,
+              textSha256: 14fba8e4785212608f0328a1aeaf1a8da17bcc65b4d15ee21294163d924d71e5}
+      # бр. 15/1998: § 6 of the ПЗР, in force 1.01.1999 after бр. 89/1998
+      - short: ЗМ
+        act: "Закон за митниците"
+        pdf: {idFileAtt: 190343, sha256: 2c3989031935fa6947acbd93af4478f5657286af11066cd02327c20ef0ecee58,
+              year: 1998, number: 15, date: "1998-02-06", idObj: 4665,
+              text: dvpdf/zm-1998-15.txt,
+              textSha256: 41ae2918425af8f89046c55a142a853c58431df3aac3525ebc1c43401926e0bc}
+      # бр. 59/1998
+      - short: ЗИД на ЗАНН
+        act: "Закон за изменение на Закона за административните нарушения и наказания"
+        pdf: {idFileAtt: 190385, sha256: 0b4fb0e87d88fd80c3f9e74ef0f6453315db1c48af0a997b4a48078380c47561,
+              year: 1998, number: 59, date: "1998-05-26", idObj: 4970,
+              text: dvpdf/zid-zann-1998-59.txt,
+              textSha256: 2b8da9abe37367da58e1ee0d764b0c2f912329000ee9e7afbe9fdc5faa0455d7}
+      # бр. 85/1998
+      - short: ЗМСИП
+        act: "Закон за мерките срещу изпирането на пари"
+        pdf: {idFileAtt: 199445, sha256: 745c6dbc672a9e476e729d9bf68f8f594b9cec288c5cb341c1e36a4b2ec15c1a,
+              year: 1998, number: 85, date: "1998-07-24", idObj: 5290,
+              text: dvpdf/zmsip-1998-85.txt,
+              textSha256: 530b238dd8a4b7c73b4cab0f528bef2ff3b0cb94b598ba76e607e6d85db11778}
+      # бр. 89/1998: moves the entry into force of бр. 15/1998 to 1.01.1999
+      - short: ЗИД на ЗМ
+        act: "Закон за изменение на Закона за митниците"
+        pdf: {idFileAtt: 201566, sha256: 6dea0e6826b282eb85d78c5b1cecb5ab4273351bf4f08f569a384a322f0f0c0d,
+              year: 1998, number: 89, date: "1998-08-03", idObj: 5375,
+              text: dvpdf/zid-zm-1998-89.txt,
+              textSha256: af8c6e414995c3acfd6384b0a18d7d45f4cab73ff0ee0fa2c447443a14c8ac1b}
+      # бр. 51/1999: § 5
+      - short: ЗХ
+        act: "Закон за хазарта"
+        pdf: {idFileAtt: 189725, sha256: 1815630d85d3ef19471f63b66a86323d552e681e1532003f95b5903d4114d174,
+              year: 1999, number: 51, date: "1999-06-04", idObj: 4900,
+              text: dvpdf/zh-1999-51.txt,
+              textSha256: d2fdf0844f28046efe4c41de87bff0ad3d698fda65a890c10b462d3f7135484e}
+      # бр. 67/1999: § 16
+      - short: ЗДСл
+        act: "Закон за държавния служител"
+        pdf: {idFileAtt: 192189, sha256: 8ec264d1d0c4eeb2eb21fba0d47168be4396732c52448f54d250fd6ad593a371,
+              year: 1999, number: 67, date: "1999-07-27", idObj: 5092,
+              text: dvpdf/zdsl-1999-67.txt,
+              textSha256: 2eb8d85a8df9a4af6f41c128fd0d344fa578bcfe06bbac8d5d25a468e9beb3cd}
+      # бр. 114/1999: § 14
+      - short: ЗППЦК
+        act: "Закон за публичното предлагане на ценни книжа"
+        pdf: {idFileAtt: 204329, sha256: a9c1894ce52ad4b7cb19fa01f1360135dc9b03b5a600df95bea30c6a80a34057,
+              year: 1999, number: 114, date: "1999-12-30", idObj: 5493,
+              text: dvpdf/zppck-1999-114.txt,
+              textSha256: 1e0a1cebad2a3e4b939f671f8c98ccfc3ed29c8c8c9132a7035bfbb9964abfbf}
+      # бр. 92/2000: § 17
+      - short: ЗДВФК
+        act: "Закон за държавния вътрешен финансов контрол"
+        pdf: {idFileAtt: 162431, sha256: a9db9642d2827bfd947e5df9be898403af068cb0dfea964a18f9c89ab4ed1d55,
+              year: 2000, number: 92, date: "2000-11-10", idObj: 4381,
+              text: dvpdf/zdvfk-2000-92.txt,
+              textSha256: f7149ff5fae8ba736df2500f914d0fcdbe4e052638404a50ee1d666edc8d6c0b}
+        overrides:
+          - {instruction: "§ 17", quoted: "чл. 36, ал. 1, т. 1 от Закона за държавния финансов контрол",
+             old: "чл. 36, ал. 1, точка 1 от Закона за държавния финансов контрол",
+             reason: "ДВ бр. 12/1996 created ал. 2 with „точка 1“; the § quotes it as „т. 1“"}
+      # бр. 25/2002
+      - short: ЗИД на ЗАНН
+        act: "Закон за изменение на Закона за административните нарушения и наказания"
+        pdf: {idFileAtt: 130809, sha256: bab1ecd5b550dd15e8621305cb4b694ac22155494d991c2f9351b20aa0af1426,
+              year: 2002, number: 25, date: "2002-03-08", idObj: 3570,
+              text: dvpdf/zid-zann-2002-25.txt,
+              textSha256: b95f3297d1dbe10f8ec03561bcb4ee1b8b23f44f09976894eb05f3e26009740b}
+        overrides:
+          - {instruction: "§ 1, т. 2", quoted: "от 40 до 300", old: "от 40 000 до 300 000",
+             reason: "ДВ бр. 11/1998 wrote the amounts in old leva; from 5.07.1999 they read as
+               denominated (Закон за деноминация на лева, ДВ бр. 20/1999, чл. 1–2), as the §
+               quotes them"}
+      # бр. 61/2002: § 96
+      - short: ЗИД на ЗППЦК
+        act: "Закон за изменение и допълнение на Закона за публичното предлагане на ценни книжа"
+        pdf: {idFileAtt: 131468, sha256: 937e35f66be80df06b373e0e174cd664f1ba6b83bb7c2bf6f07ecae5458ffcca,
+              year: 2002, number: 61, date: "2002-06-21", idObj: 3607,
+              text: dvpdf/zid-zppck-2002-61.txt,
+              textSha256: 0a9bd14673cbbf52b6cdea5a7b4e571be97c7052a7734279818e2a65fcf0ad8b}
+      # бр. 101/2002: § 23
+      - short: ЗИД на ЗДВФК
+        act: "Закон за изменение и допълнение на Закона за държавния вътрешен финансов контрол"
+        pdf: {idFileAtt: 140860, sha256: 168b965eda05c2b4a37f3012778797f354cd447abaef1f6fea200eabc9f7e259,
+              year: 2002, number: 101, date: "2002-10-29", idObj: 3920,
+              text: dvpdf/zid-zdvfk-2002-101.txt,
+              textSha256: 7ccf0aa761b5e54d9d6d7a1fb48c30cc1302201985540b08d47a4f4e8ebdacef}
+      # бр. 96/2004
+      - {idMat: 18469, idObj: 1185, parliament: null, short: ЗООРПСМ,
+         act: "Закон за опазване на обществения ред при провеждането на спортни мероприятия"}
+      # бр. 39/2005
+      - {idMat: 181, idObj: 182, parliament: null, short: ЗРБ,
+         act: "Закон за регистър БУЛСТАТ"}
+      # бр. 79/2005
+      - {idMat: 893, idObj: 222, parliament: null, short: ЗИД на ЗАНН,
+         act: "Закон за изменение и допълнение на Закона за административните нарушения и наказания"}
+      # бр. 30/2006
+      - {idMat: 1655, idObj: 279, parliament: null, short: АПК,
+         act: "Административнопроцесуален кодекс"}
+      # бр. 33/2006
+      - {idMat: 1708, idObj: 282, parliament: null, short: ЗДФИ,
+         act: "Закон за държавната финансова инспекция"}
+      # бр. 69/2006
+      - {idMat: 2408, idObj: 318, parliament: null, short: ЗИД на ЗМСМА,
+         act: "Закон за изменение и допълнение на Закона за местното самоуправление и местната администрация"}
+      # бр. 108/2006
+      - {idMat: 3060, idObj: 357, parliament: null, short: ЗДБРБ за 2007 г.,
+         act: "Закон за държавния бюджет на Република България за 2007 г."}
+      # бр. 51/2007
+      - {idMat: 3860, idObj: 408, parliament: null, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
+      # бр. 59/2007
+      - {idMat: 3951, idObj: 416, parliament: null, short: ГПК,
+         act: "Граждански процесуален кодекс"}
+      # бр. 97/2007
+      - {idMat: 4440, idObj: 454, parliament: null, short: ЗИД на КЗ,
+         act: "Закон за изменение и допълнение на Кодекса за застраховането"}
+      # бр. 12/2009
+      - {idMat: 16044, idObj: 983, parliament: null, short: ЗИД на ДОПК,
+         act: "Закон за изменение и допълнение на Данъчно-осигурителния процесуален кодекс"}
+      # бр. 27/2009
+      - {idMat: 18861, idObj: 1048, parliament: null, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 32/2009
+      - {idMat: 19420, idObj: 1052, parliament: null, short: ЗИД на ДОПК,
+         act: "Закон за допълнение на Данъчно-осигурителния процесуален кодекс"}
+      # бр. 10/2011
+      - {idMat: 43538, idObj: 2541, parliament: 10071, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
+      # бр. 33/2011
+      - {idMat: 48730, idObj: 2643, parliament: 12690, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 39/2011
+      - {idMat: 50214, idObj: 2665, parliament: 9859, short: ЗИД на АПК,
+         act: "Закон за изменение и допълнение на Административнопроцесуалния кодекс"}
+      # бр. 60/2011
+      - {idMat: 55422, idObj: 2742, parliament: 12713, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 77/2011
+      - {idMat: 57010, idObj: 2783, parliament: 13584, short: ЗДКИСДПКИ,
+         act: "Закон за дейността на колективните инвестиционни схеми и на други предприятия за колективно инвестиране"}
+      # бр. 19/2012
+      - {idMat: 61950, idObj: 2963, parliament: 13771, short: ЗИД на НК,
+         act: "Закон за допълнение на Наказателния кодекс"}
+      # бр. 54/2012
+      - {idMat: 66287, idObj: 3035, parliament: 13822, short: ЗИД на ЗЕ,
+         act: "Закон за изменение и допълнение на Закона за енергетиката"}
+      # бр. 77/2012
+      - {idMat: 68830, idObj: 3074, parliament: 14074, short: ЗИД на ЗАНН,
+         act: "Закон за изменение на Закона за административните нарушения и наказания"}
+      # бр. 17/2013
+      - {idMat: 73360, idObj: 3374, parliament: 14096, short: ЗИД на ИК,
+         act: "Закон за изменение и допълнение на Изборния кодекс"}
+      # бр. 98/2014
+      - {idMat: 90169, idObj: 4393, parliament: 15055, short: ЗИД на ЗДБРБГ,
+         act: "Закон за изменение и допълнение на Закона за държавния бюджет на Република България за 2014 г."}
+      # бр. 107/2014
+      - {idMat: 90899, idObj: 4478, parliament: 15087, short: ЗБДООГ,
+         act: "Закон за бюджета на Държавното обществено осигуряване за 2015 г."}
+      # бр. 81/2015
+      - {idMat: 97964, idObj: 5169, parliament: 15277, short: ЗИД на ЗАНН,
+         act: "Закон за изменение и допълнение на Закона за административните нарушения и наказания"}
+      # бр. 76/2016
+      - {idMat: 107955, idObj: 6123, parliament: 42247, short: ЗПМСПЗФИ,
+         act: "Закон за прилагане на мерките срещу пазарните злоупотреби с финансови инструменти"}
+      # бр. 101/2016
+      - {idMat: 110202, idObj: 6417, parliament: 42023, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
+      # бр. 63/2017
+      - {idMat: 116789, idObj: 7107, parliament: 75326, short: ЗИД на НПК,
+         act: "Закон за изменение и допълнение на Наказателно-процесуалния кодекс"}
+      # бр. 101/2017
+      - {idMat: 120729, idObj: 7641, parliament: 77751, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 20/2018
+      - {idMat: 123581, idObj: 7858, parliament: 77832, short: ЗПУПС,
+         act: "Закон за платежните услуги и платежните системи"}
+      # бр. 38/2018
+      - {idMat: 125942, idObj: 7978, parliament: 78019, short: ЗИД на ЗЕ,
+         act: "Закон за изменение и допълнение на Закона за енергетиката"}
+      # бр. 83/2019
+      - {idMat: 142052, idObj: 9800, parliament: 157182, short: ЗИД на НПК,
+         act: "Закон за допълнение на Наказателно-процесуалния кодекс"}
+      # бр. 94/2019
+      - {idMat: 143213, idObj: 9849, parliament: 157025, short: ЗИД на ЗОДОВ,
+         act: "Закон за изменение и допълнение на Закона за отговорността на държавата и общините за вреди"}
+      # бр. 13/2020
+      - {idMat: 145830, idObj: 10000, parliament: 157216, short: ЗИД на ЗПУПС,
+         act: "Закон за изменение и допълнение на Закона за платежните услуги и платежните системи"}
+      # бр. 109/2020
+      - {idMat: 154573, idObj: 10298, parliament: 163283, short: ЗИД на ЗАНН,
+         act: "Закон за изменение и допълнение на Закона за административните нарушения и наказания"}
+      # бр. 21/2021
+      - {idMat: 156333, idObj: 10362, parliament: 163480, short: ЗДСИЦДС,
+         act: "Закон за дружествата със специална инвестиционна цел и за дружествата за секюритизация"}
+      # бр. 25/2022
+      - {idMat: 171270, idObj: 10785, parliament: 163890, short: ЗИД на ЗПФИ,
+         act: "Закон за изменение и допълнение на Закона за пазарите на финансови инструменти"}
+      # бр. 51/2022
+      - {idMat: 174424, idObj: 10859, parliament: 164136, short: ЗИД на ЗППЦК,
+         act: "Закон за изменение и допълнение на Закона за публичното предлагане на ценни книжа"}
+      # бр. 80/2023
+      - {idMat: 199540, idObj: 11323, parliament: 164748, short: ЗИД на ЗЕУ,
+         act: "Закон за изменение и допълнение на Закона за електронното управление"}
+      # бр. 84/2023
+      - {idMat: 199877, idObj: 11359, parliament: 165056, short: ЗИД на ЗМСИП,
+         act: "Закон за изменение и допълнение на Закона за мерките срещу изпирането на пари"}
+      # бр. 106/2023
+      - {idMat: 201970, idObj: 11404, parliament: null, short: ЗИД на ЗКПО,
+         act: "Закон за изменение и допълнение на Закона за корпоративното подоходно облагане"}
+      # бр. 39/2024
+      - {idMat: 214104, idObj: 11598, parliament: null, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 79/2024
+      - {idMat: 227620, idObj: 11762, parliament: 165596, short: ЗИД на ЗНФО,
+         act: "Закон за изменение и допълнение на Закона за независимия финансов одит"}
+      # бр. 50/2025
+      - {idMat: 235337, idObj: 12023, parliament: 165829, short: ЗЛОККК,
+         act: "Закон за лицата, обслужващи кредити, и купувачите на кредити"}
+      # бр. 54/2025
+      - {idMat: 235621, idObj: 12039, parliament: null, short: ЗПКА,
+         act: "Закон за пазарите на криптоактиви"}
+      # бр. 61/2025
+      - {idMat: 236209, idObj: 12046, parliament: 166498, short: ЗИД на НК,
+         act: "Закон за изменение и допълнение на Наказателния кодекс"}
+      # бр. 64/2025
+      - {idMat: 236331, idObj: 12059, parliament: 166333, short: ЗИД на ЗДвП,
+         act: "Закон за изменение и допълнение на Закона за движението по пътищата"}
       # бр. 115/2025
       - {idMat: 240236, idObj: 12225, parliament: 166578, short: ЗИД на НК,
          act: "Закон за изменение и допълнение на Наказателния кодекс"}
@@ -973,17 +1240,22 @@ acts:
     complete:
       through: "2026-12-11"
       evidence: >-
-        History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): the issues up to бр.
-        64/2025 are exactly the seed's own history (which adds бр. 89/1998, a postponement),
-        then бр. 115/2025 (ЗИД на НК) and бр. 17/2026 itself; both found with `murtvi
-        discover`. Checked against ДВ itself (#121): every one of the 162 issues from бр.
-        65/2025 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue
-        list (broeveList.faces) and every page of each issue's contents, and every law of the
-        Народно събрание in them (164 laws, 47 of them ratifications) and every
-        Constitutional Court act (37) was searched for the act's name. 11 laws name ЗАНН:
-        бр. 115/2025 (§ 7) and 17/2026 (§ 27) amend it, the rest only refer to it. КС: 4
-        acts name ЗАНН; none voids a provision (Решение № 12/2025, бр. 104/2025, rejects on
-        чл. 79б, ал. 2).
+        History note of ЗАНН in ДВ бр. 17/2026 (idMat=241067, ЗИД на ЗА): after бр. 24/1987
+        it lists бр. 94/1990, 105/1991, 59/1992, 102/1995, 12 and 110/1996, 11, 15, 59, 85
+        and 89/1998, 51, 67 and 114/1999, 92/2000, 25, 61 and 101/2002, then 2004–2026. The
+        1990–2009 issues were found with the ДВ issue search (broeveList.faces) and their
+        PDFs or contents; the law in each that names ЗАНН was read. бр. 89/1998 (ЗИД на ЗМ)
+        and 32/2009 (ЗД на ДОПК) only move the entry into force of бр. 15/1998 and 12/2009
+        (applied as postponements). бр. 54/2025 (ЗПКА, § 21) names "Закона на
+        административните нарушения" and is read as "за". Later ones with `murtvi
+        discover`. After бр. 17/2026, checked against ДВ itself (#121): every one of the
+        162 issues from бр. 65/2025 to бр. 111/2026 (11.12.2026) was read on
+        dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each
+        issue's contents, and every law of the Народно събрание in them (164 laws, 47 of
+        them ratifications) and every Constitutional Court act (37) was searched for the
+        act's name. 11 laws name ЗАНН: бр. 115/2025 (§ 7) and 17/2026 (§ 27) amend it, the
+        rest only refer to it. КС: 4 acts name ЗАНН; none voids a provision (Решение №
+        12/2025, бр. 104/2025, rejects on чл. 79б, ал. 2).
 
   nk:
     # Seed (issue #15). The ДВ HTML archive starts in 2005: the act (ДВ бр. 26/1968) and
@@ -3187,7 +3459,7 @@ acts:
       pdf: {idFileAtt: 148822, sha256: ae0421cdceec47b9438cd0b6877a96a17f844295695ef7ed7b80799047c59f66,
             year: 2000, number: 26, date: "2000-03-29", idObj: 4144,
             text: dvpdf/zp-2000-26.txt,
-            textSha256: 3a0f79b33f97148c0a97a65b2a9a2ebaa08061885c4e62acecc891fa00782665}
+              textSha256: 3a0f79b33f97148c0a97a65b2a9a2ebaa08061885c4e62acecc891fa00782665}
     amendments:
       # бр. 88/2000
       - short: ЗИД на ЗП
@@ -4054,7 +4326,7 @@ acts:
       pdf: {idFileAtt: 154650, sha256: 527ef8edfb0d929380dcdbc0da3a2158e7256847fb3bc49f94225aee901cc5b6,
             year: 2000, number: 48, date: "2000-06-13", idObj: 4251,
             text: dvpdf/zzdet-2000-48.txt,
-            textSha256: c333e344aa6ebbd497581cfd3a30941779d431259d8642314bb0b48041f7b37f}
+              textSha256: c333e344aa6ebbd497581cfd3a30941779d431259d8642314bb0b48041f7b37f}
     amendments:
       # бр. 75/2002: § 38 of the ЗИД на Закона за физическото възпитание и спорта (чл. 18, ал. 1)
       - short: ЗИД на ЗФВС
@@ -4231,7 +4503,7 @@ acts:
       pdf: {idFileAtt: 123639, sha256: 86630bea1bf9df68ddbf55a7cdfd195bf592fd381e2a3e330eb2428cb830ddd9,
             year: 2003, number: 8, date: "2003-01-28", idObj: 3149,
             text: dvpdf/zkfn-2003-8.txt,
-            textSha256: e80a1b18ab17d54ace89d876ae37cc7a214a979d44c2ae9a1d026fa6c0cb634d}
+              textSha256: e80a1b18ab17d54ace89d876ae37cc7a214a979d44c2ae9a1d026fa6c0cb634d}
     amendments:
       # бр. 31/2003
       - {idMat: 103944, idObj: 3171, parliament: null, short: ЗИД на ЗМИП,

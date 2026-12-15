@@ -80,6 +80,9 @@ class Node:
     #: The day an amending law put the unit under its number, by creating or renumbering
     #: it ("" for the base text's units where they stand).
     since: str = ""
+    #: The unit's own words are not known: an act whose earliest text is not available
+    #: (:attr:`ActState.unknown_base`) has the unit, but no source we hold prints it.
+    unknown: bool = False
 
     @property
     def slug(self) -> str:
@@ -480,6 +483,19 @@ class ActState:
     today: str = ""
     #: Units kept aside because their number was taken (see :class:`Held`).
     held: list[Held] = field(default_factory=list)
+    #: The act's earliest text is not available (ЗАНН: ДВ бр. 92/1969 and its amendments to
+    #: 1987 are not online). A unit an op names that is not in the state, under a parent
+    #: whose words are not known either, stood in the act before its first amendment we
+    #: hold: it is put in, its words unknown (:meth:`_assume`). A number an amendment has
+    #: already given a unit of its own (``created``) is never put in this way.
+    unknown_base: bool = False
+    #: Whether :meth:`_assume` puts units in (off for a trial run that only finds what the
+    #: amendments create).
+    assume: bool = True
+    unknown_source: str = ""
+    created: set[str] = field(default_factory=set)
+    #: The paths put in by :meth:`_assume`, in order.
+    assumed: list[Path] = field(default_factory=list)
 
     # -- construction ---------------------------------------------------------------
 
@@ -601,11 +617,22 @@ class ActState:
             handler = _HANDLERS.get(op.kind)
             if handler is None:
                 raise StepError(f"op kind '{op.kind}' cannot be applied")
-            handler(self, self._resolved(self._zoned(op), step), change, step)
+            zoned = self._zoned(op)
+            if self.unknown_base:
+                if self.assume:
+                    self._assume(zoned)
+                self._needs_words(zoned)
+            handler(self, self._resolved(zoned, step), change, step)
         except StepError as e:
             step.ok = False
             step.reason = str(e)
             self.mark_partial(op, change, step)
+        if self.unknown_base:
+            self.created.update(
+                s for s in step.touched
+                if (n := self.nodes.get(s)) is not None and n.change is not None
+                and n.change.type in ("inserted", "renumbered")
+            )  # fmt: skip
         return step
 
     def _zoned(self, op: AmendOp) -> AmendOp:
@@ -622,6 +649,10 @@ class ActState:
 
         def fill(p: Path, zone: str | None = None) -> Path:
             if not p or p[0].t != "sec" or p[0].zone is not None:
+                return p
+            if zone is None and self.get(p[:1]) is not None:
+                # a § of the act's body, outside any zone ("§ 1" of ЗАНН's глава
+                # „Изменение на други закони“, beside the ДР's § 1 of 2011)
                 return p
             if zone is None:
                 zones = zones_of(p[0].n, p[0].s)
@@ -808,6 +839,53 @@ class ActState:
                     )
                     return cands[0]
         return t
+
+    def _assume(self, op: AmendOp) -> None:
+        """Put in the units ``op`` names that the act had before its first text we hold
+        (see :attr:`unknown_base`): an insertion's parent, any other op's targets. A unit is
+        put in only where its nearest unit in the state has unknown words (or it is an
+        article, a § or a heading of the act itself), so a unit a known text left out stays
+        missing and the op fails as it should."""
+        if op.kind == "insert" and not op.sentence:
+            paths = [t[:-1] for t in op.targets if len(t) > 1]
+        else:
+            paths = list(op.targets)
+        for p in paths:
+            if not p or self.get(p) is not None or path_slug(p) in self.created:
+                continue
+            k = len(p) - 1
+            while k > 0 and self.get(p[:k]) is None:
+                k -= 1
+            top = self.get(p[:k]) if k else None
+            if top is not None and not (top.unknown and top.status == "live"):
+                continue
+            for j in range(max(k, 0) + 1, len(p) + 1):
+                q = p[:j]
+                if path_slug(q) in self.created:
+                    break
+                self.put_unknown(q)
+                self.assumed.append(q)
+
+    def put_unknown(self, q: Path) -> None:
+        """Put in a unit of the act whose words are unknown (see :attr:`unknown_base`)."""
+        self.nodes[path_slug(q)] = Node(
+            path=q,
+            text="",
+            lineage=self._fresh(),
+            consolidation="partial",
+            change=Change("seed", self.unknown_source),
+            parent=path_slug(q[:-1]) if len(q) > 1 else None,
+            unknown=True,
+        )
+
+    def _needs_words(self, op: AmendOp) -> None:
+        """An op on words cannot be checked or applied in a unit whose words are unknown."""
+        if not (op.kind.endswith("-words") or op.sentence):
+            return
+        for t in op.targets:
+            n = self.get(t)
+            if n is not None and n.unknown:
+                raise StepError(f"the words of {n.slug} before the earliest text held are unknown")
 
     def mark_partial(self, op: AmendOp, change: Change, step: Step) -> None:
         """The op could not be applied: what we hold for its target is now stale."""
@@ -1450,6 +1528,9 @@ class ActState:
             raise StepError(f"new text is for {path_slug(pn[0].path)}, not {n.slug}")
         n.text = _tidy(pn[0].text if pn else line)
         n.enactment = self._enact()
+        if n.unknown:
+            n.unknown = False
+            n.consolidation = "derived"
         self._touch(n, change, step)
 
     def _next_sibling(self, t: Path) -> bool:
@@ -1831,6 +1912,24 @@ class ActState:
                     and n.status == "live"]  # fmt: skip
             if z is not None and len(secs) == 1:
                 op = replace(op, targets=[(*secs[0], *t) for t in op.targets])
+        if (
+            op.targets[0]
+            and op.targets[0][0].t == "sec"
+            and op.targets[0][0].zone is None
+            and (
+                (pz := parse_zone(payload[0].lstrip("„").strip()) if payload else None)
+                or (
+                    (zr := re.search(r"се\s+създава(?:т)?\s+„([^“]*разпоредб[аи])“", op.raw))
+                    and (pz := parse_zone(zr.group(1)))
+                )
+            )
+        ):
+            # "След чл. 87 се създава „Допълнителна разпоредба“ с § 1:" (ДВ бр. 10/2011, § 10,
+            # ЗАНН): the new § is in the zone its text opens, not beside the act's own §§
+            op = replace(op, targets=[
+                (t[0].model_copy(update={"zone": pz}), *t[1:]) if t and t[0].t == "sec" else t
+                for t in op.targets
+            ])  # fmt: skip
         anchor = op.targets[0][:-1]
         if anchor and self.live(anchor) is None:
             raise StepError(f"parent {path_slug(anchor)} does not exist")
@@ -2157,18 +2256,20 @@ class ActState:
         kids = [k for k in kids if k.slug not in fresh]
         if any(len(k.path) == len(art.path) + 1 and k.path[-1].t == "para" for k in kids):
             raise StepError(f"{art.slug} already has paragraphs")
-        if not art.text and not kids:
+        if not art.text and not kids and not art.unknown:
             raise StepError(f"{art.slug} has no text")
         al = Node(
             path=dst,
             text=art.text,
             lineage=self._fresh(),
-            consolidation="derived",
+            consolidation="partial" if art.unknown else "derived",
             change=replace(change, type="renumbered"),
             parent=art.slug,
             enactment=art.enactment,
+            unknown=art.unknown,
         )
         art.text = ""
+        art.unknown = False
         self._touch(art, change, step)
         for k in kids:
             del self.nodes[k.slug]
@@ -2474,6 +2575,25 @@ def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[
         # a unit under the new number counts too ("ал. 7, т. 1" after "ал. 6 става ал. 7")
         return any(is_prefix(d, t) for t in op.targets for d in w.to)
 
+    ops = list(ops)
+    if state.unknown_base and state.assume:
+        # the units the § names that the act had before its first text we hold are there
+        # before any op of the § runs, so its insertions wait for its renumberings
+        made = [
+            d
+            for op, _ in ops
+            for d in (op.to if op.kind == "renumber" else op.targets if op.kind == "insert" else [])
+        ]
+        for op, _ in ops:
+            try:
+                zoned = state._zoned(op)
+            except StepError:
+                continue
+            # never a number the § itself gives (a later op may name a unit by it)
+            if op.kind == "renumber" or not any(
+                is_prefix(d, t) for t in zoned.targets for d in made
+            ):
+                state._assume(zoned)
     steps: list[Step] = []
     waiting: list[tuple[AmendOp, Change]] = []
     for op, ch in ops:

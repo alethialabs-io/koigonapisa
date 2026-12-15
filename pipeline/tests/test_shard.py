@@ -152,3 +152,19 @@ def test_judging_in_shards_writes_what_one_judge_writes(registry: Registry, tmp_
         a = p.read_text(encoding="utf-8")
         b = (tmp_path / "many" / p.relative_to(tmp_path / "one")).read_text(encoding="utf-8")
         assert re.sub(r'"generatedAt": "[^"]+"', "", a) == re.sub(r'"generatedAt": "[^"]+"', "", b)
+
+
+def test_a_wrapped_axiom_report_is_read() -> None:
+    out = (
+        "'Corpus.A.f_a' depends on axioms: [propext, Quot.sound]\n"
+        "'Corpus.Zmdvipornsmg.f_zmdvipornsmg_pzr_par_25_al_1__r4_blame' depends on axioms: "
+        "[propext,\n"
+        " Classical.choice,\n Quot.sound]\n"
+        "'Corpus.B.t0' does not depend on any axioms\n"
+    )
+    assert run.parse_axioms(out) == {
+        "Corpus.A.f_a": ["propext", "Quot.sound"],
+        "Corpus.Zmdvipornsmg.f_zmdvipornsmg_pzr_par_25_al_1__r4_blame": [
+            "propext", "Classical.choice", "Quot.sound"],
+        "Corpus.B.t0": [],
+    }  # fmt: skip

@@ -402,14 +402,24 @@ def audit_axioms(
     )
     if r.returncode != 0:
         raise CertifyError(f"axiom audit failed: {r.stdout}\n{r.stderr}")
+    return _axioms_of(r.stdout, proofs, timelines)
+
+
+def parse_axioms(out: str) -> dict[str, list[str]]:
+    """``#print axioms`` reports. Lean wraps a long one over lines (``'Corpus.X.f_…_blame'
+    depends on axioms: [propext,⏎ Classical.choice, Quot.sound]``)."""
     found: dict[str, list[str]] = {}
-    for line in r.stdout.splitlines():
-        m = re.match(r"'(.+?)' depends on axioms: \[(.*)\]", line)
-        if m:
-            found[m.group(1)] = [x.strip() for x in m.group(2).split(",") if x.strip()]
-        m2 = re.match(r"'(.+?)' does not depend on any axioms", line)
-        if m2:
-            found[m2.group(1)] = []
+    for m in re.finditer(r"'([^'\n]+)'\s+depends on axioms:\s*\[(.*?)\]", out, re.S):
+        found[m.group(1)] = [x.strip() for x in m.group(2).split(",") if x.strip()]
+    for m in re.finditer(r"'([^'\n]+)'\s+does not depend on any axioms", out):
+        found[m.group(1)] = []
+    return found
+
+
+def _axioms_of(
+    stdout: str, proofs: list[dict[str, str]], timelines: list[str]
+) -> dict[str, list[str]]:
+    found = parse_axioms(stdout)
     # theorem-level: report the union over a finding's theorems under its main theorem name
     out: dict[str, list[str]] = {}
     for p in proofs:

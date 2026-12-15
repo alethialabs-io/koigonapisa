@@ -4,7 +4,7 @@
 # Export and certification split across runners (docs/SCALE.md). Nothing is pushed; the
 # certified export is an artifact (and, with publish=true, a release asset).
 #
-# certify — certify <ref>'s data/export, sharded
+# certify — certify <ref>'s export, sharded (with from_run: the uncertified export of that scale run)
 # export  — export <acts> (in corpus order) sharded by act, then certify it, sharded
 # compare — the certified export of scale run <from_run> against <compare>'s export
 # batch   — every law in force with a ДВ HTML base: recipes generated from the law index of
@@ -421,8 +421,16 @@ jobs:
         with:
           name: scale-export-uncertified
           path: scalework
+      - name: The export to certify (an earlier scale run's)
+        if: needs.params.outputs.job == 'certify' && needs.params.outputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: scale-export-uncertified
+          path: scalework
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
       - name: The export to certify (the branch's)
-        if: needs.params.outputs.job == 'certify'
+        if: needs.params.outputs.job == 'certify' && needs.params.outputs.from_run == ''
         run: |
           mkdir -p "$W"
           if [ -f data/export/index.json ]; then cp -r data/export "$W/export"
@@ -646,8 +654,16 @@ jobs:
         with:
           name: scale-export-uncertified
           path: scalework
+      - name: The export to certify (an earlier scale run's)
+        if: needs.params.outputs.job == 'certify' && needs.params.outputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: scale-export-uncertified
+          path: scalework
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
       - name: The export to certify (the branch's)
-        if: needs.params.outputs.job == 'certify'
+        if: needs.params.outputs.job == 'certify' && needs.params.outputs.from_run == ''
         run: |
           if [ -f data/export/index.json ]; then cp -r data/export "$W/export"
           else python3 scripts/export-store.py fetch --dir "$W/export"; fi

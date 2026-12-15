@@ -16,12 +16,12 @@ official gazette (Държавен вестник) broke it. Texts are rebuilt o
 and the Lean 4 kernel checks every finding.
 
 <!-- stats: update with each data release -->
-| Актове / Acts | Препратки / References | Мъртви препратки / Dead references | Медиана откога са мъртви / Median time dead | Мъртви над 10 години / Dead over 10 years |
+| Актове / Acts | Препратки / References | Неработещи препратки / Broken references | Медиана откога не работят / Median time broken | Над 10 години / Broken over 10 years |
 |---:|---:|---:|---:|---:|
-| **32** | **40 865** | **103** in 22 acts | **3,9** years | **30** (oldest 23,7 years) |
+| **33** | **43 103** | **129** in 23 acts | **2,3** years | **30** (oldest 23,7 years) |
 
-Data as of 15.12.2026. The 103 are „Вероятно“: kernel-checked, but not yet confirmed by a lawyer.
-Another 53 references are „За проверка“ and are not counted. Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
+Data as of 15.12.2026. The 129 are „Вероятно“: kernel-checked, but not yet confirmed by a lawyer.
+Another 58 references are „За проверка“ and are not counted. Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
 
 ## Why it matters
 

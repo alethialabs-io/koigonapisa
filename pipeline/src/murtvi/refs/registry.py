@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -61,9 +62,13 @@ class NameMatch:
 @dataclass
 class Registry:
     acts: list[RegistryAct]
+    #: names of laws in force that are not in the registry (the census, docs/SCALE.md):
+    #: a citation that names one is of an act outside the corpus, never of the citing act
+    outside: tuple[str, ...] = ()
     _by_slug: dict[str, RegistryAct] = field(init=False, repr=False)
     _surface: dict[str, str] = field(init=False, repr=False)
     _rx: re.Pattern[str] = field(init=False, repr=False)
+    _orx: re.Pattern[str] | None = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         self._by_slug = {a.slug: a for a in self.acts}
@@ -75,6 +80,12 @@ class Registry:
                     raise ValueError(f"registry name {name!r} is ambiguous: {prev} / {a.slug}")
         alts = sorted(self._surface, key=len, reverse=True)
         self._rx = re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, alts)) + r")(?![\w-])")
+        out = sorted({n for n in self.outside if n not in self._surface}, key=len, reverse=True)
+        self._orx = (
+            re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, out)) + r")(?![\w-])")
+            if out
+            else None
+        )
 
     def get(self, slug: str) -> RegistryAct:
         return self._by_slug[slug]
@@ -87,6 +98,12 @@ class Registry:
         if not m:
             return None
         return NameMatch(m.start(), m.end(), self._surface[m.group(0)], m.group(0))
+
+    def match_outside(self, text: str, pos: int) -> str | None:
+        """The name of a law in force outside the registry at ``pos``, if one starts there."""
+        if self._orx is None or (m := self._orx.match(text, pos)) is None:
+            return None
+        return m.group(0)
 
     def find_all(self, text: str) -> list[NameMatch]:
         return [
@@ -111,8 +128,28 @@ def _titles(items: Any) -> tuple[str, ...]:
     return tuple(out)
 
 
+def census_names(path: Path) -> tuple[str, ...]:
+    """Titles and the inflected forms ДВ prints of every law in the census (``in-force.jsonl``,
+    written by ``murtvi.bulk census``)."""
+    out: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        out += [str(r["title"]), *(str(n) for n in r.get("names") or [])]
+    # one word is no name ("Конституцията" is in the registry)
+    return tuple(" ".join(n.split()) for n in out if len(n.split()) > 1)
+
+
 def load_registry(path: Path | None = None) -> Registry:
-    data = yaml.safe_load((path or registry_path()).read_text(encoding="utf-8"))
+    path = path or registry_path()
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    # the batch's census next to its data, else the one in git (data/bulk)
+    census = next(
+        (c for c in (path.parent.parent / "in-force.jsonl", path.parent.parent / "bulk" /
+                     "in-force.jsonl") if c.exists()),
+        None,
+    )  # fmt: skip
     acts: list[RegistryAct] = []
     for a in data["acts"]:
         prom = a.get("promulgated")
@@ -131,7 +168,7 @@ def load_registry(path: Path | None = None) -> Registry:
                 curation=a.get("curation") or "curated",
             )
         )
-    return Registry(acts)
+    return Registry(acts, outside=census_names(census) if census else ())
 
 
-__all__ = ["NameMatch", "Promulgation", "Registry", "RegistryAct", "load_registry"]
+__all__ = ["NameMatch", "Promulgation", "Registry", "RegistryAct", "census_names", "load_registry"]

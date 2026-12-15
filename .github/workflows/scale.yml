@@ -8,7 +8,8 @@
 # export  — export <acts> (in corpus order) sharded by act, then certify it, sharded
 # compare — the certified export of scale run <from_run> against <compare>'s export
 # sample  — a precision sample of the automatic acts' „Вероятно“ findings in the certified export
-#           of scale run <from_run> (seed, n), with the ДВ lines on each target, for a reader;
+#           of scale run <from_run> (seed, n; pool=finer: those „Вероятно“ under the finer rule
+#           even with the cap on, and n_signal of the others), with the ДВ lines on each target;
 #           <data_run> is the scale run whose scale-data (recipes, raw store) built that export
 # batch   — every law in force with a ДВ HTML base: recipes generated from the law index of
 #           bulk run <from_run> (bulk.yml crawl), exported with the curated acts, certified
@@ -83,6 +84,8 @@ jobs:
       data_run: ${{ steps.p.outputs.data_run }}
       seed: ${{ steps.p.outputs.seed }}
       n: ${{ steps.p.outputs.n }}
+      pool: ${{ steps.p.outputs.pool }}
+      n_signal: ${{ steps.p.outputs.n_signal }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -98,7 +101,8 @@ jobs:
             {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: ((.as_of // "") | if . == "" then (now | strftime("%Y-%m-%d")) else . end),
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
              exclude: (.exclude // "Закон за собствеността"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
-             data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring)}
+             data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
+             pool: (.pool // "probable"), n_signal: (.n_signal // "0" | tostring)}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   compare:
@@ -171,8 +175,16 @@ jobs:
           mkdir -p "$W/sample"
           uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
             --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n }}" \
+            --pool "${{ needs.params.outputs.pool }}" \
             --out "$W/sample/sample.md" --ids "$W/sample/sample.json"
           cat "$W/sample/sample.json"
+          # n_signal > 0: the findings „За проверка“ under the finer rule too, same seed
+          if [ "${{ needs.params.outputs.n_signal }}" != 0 ]; then
+            uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
+              --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n_signal }}" \
+              --pool signal --out "$W/sample/signal.md" --ids "$W/sample/signal.json"
+            cat "$W/sample/signal.json"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: precision-sample

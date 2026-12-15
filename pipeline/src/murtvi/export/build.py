@@ -1836,6 +1836,66 @@ def build_references(
         named = [(m.act, m.act_text) for m in found if m.path and m.act != c.slug]
         return named[-1] if named else None
 
+    memo: dict[tuple[str, str], list[Any]] = {}
+
+    def refs_of(text: str, path: Path) -> list[Any]:
+        k = (text, path_slug(path))
+        if k not in memo:
+            memo[k] = extract_refs(text, act=c.slug, src=path, registry=registry)
+        return memo[k]
+
+    def text_on(path: Path, date: str) -> str | None:
+        u = by_slug.get(path_slug(path))
+        if u is None:
+            return None
+        v = next(
+            (x for x in u.versions
+             if x.span.from_ <= date and (x.span.to is None or date < x.span.to)),
+            None,
+        )  # fmt: skip
+        return v.text if v is not None else None
+
+    def lead_act(path: Path, date: str) -> tuple[str, str | None] | None:
+        """The one other act the lead-in of the citing point names: "8. … по Закона за
+        опазване на околната среда: … в) решение по чл. 116ж, ал. 4"; "… обвиняем за
+        престъпление по: … 24. член 337, ал. 1 – 4, …" (the Наказателния кодекс)."""
+        for k in (1, 2):
+            if len(path) <= k or path[-1].t not in ("item", "letter"):
+                return None
+            text = text_on(path[:-k], date)
+            if not text or not text.rstrip().endswith(":"):
+                continue
+            if _CRIMES_LEAD_RE.search(text):
+                nk = registry.resolve("Наказателния кодекс")
+                if nk == c.slug:
+                    return None
+                return (nk, None) if nk else ("unresolved", "Наказателния кодекс")
+            found = refs_of(text, path[:-k])
+            if any(m.act == c.slug for m in found):
+                return None
+            named = {(m.act, m.act_text) for m in found if m.act != c.slug}
+            return named.pop() if len({a for a, _ in named}) == 1 else None
+        return None
+
+    def closing_act(path: Path, date: str) -> tuple[str, str | None] | None:
+        """The act the last point of the list names at its very end: "1. членове 108а, 109
+        …; … 27. член 354а, ал. 1 – 3 от Наказателния кодекс." closes every point's list."""
+        if not path or path[-1].t != "item":
+            return None
+        last = None
+        for n in range(path[-1].n + 1, path[-1].n + 80):
+            sib = (*path[:-1], Segment(t="item", n=n))
+            if path_slug(sib) in by_slug:
+                last = sib
+        if last is None or not (text := text_on(last, date)):
+            return None
+        found = refs_of(text, last)
+        if not found or found[-1].act == c.slug or not found[-1].path:
+            return None
+        if text[found[-1].end :].strip(" .;") != "":
+            return None
+        return found[-1].act, found[-1].act_text
+
     for slug, recs in c.history.versions.items():
         if slug in spent:
             continue
@@ -1851,7 +1911,11 @@ def build_references(
                 registry=registry,
                 exists=exists,
                 bases=lead_bases(rec.node.path, rec.start),
-                sibling=sibling_act(rec.node.path, rec.start),
+                sibling=(
+                    sibling_act(rec.node.path, rec.start)
+                    or lead_act(rec.node.path, rec.start)
+                    or closing_act(rec.node.path, rec.start)
+                ),
                 names_crimes=names_crimes,
                 basis_has=law_has(rec.start),
             ):
@@ -1941,6 +2005,11 @@ def build_references(
     return refs, origin
 
 
+#: "… привлечено като обвиняем за престъпление по:" (ЗОПДНПИ чл. 22, ал. 1 of 2012): the
+#: points below list articles of the Наказателния кодекс, the only act that defines crimes
+_CRIMES_LEAD_RE = re.compile(r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+[^\s:;.]+){0,6}?\s+по\s*:\s*$")
+
+
 #: "Законът влиза в сила от 1 септември 1999 г., с изключение на разпоредбите на чл. 143,
 #: ал. 6 …" (ЗДвП, § 13): it names units as numbered when it was enacted and is spent once
 #: they are in force, so a later renumbering does not misdirect it.
@@ -1981,6 +2050,9 @@ _REPEALS_ACTS_RE = re.compile(
 )
 
 
+_GLUED_IN_RE = re.compile(r"^(Във|В)(?=(?:Закона|Кодекса|Указа|Наредбата|Правилника)\b)")
+
+
 def _amending_units(c: Consolidated) -> set[str]:
     """§§ of the act that amend *other* acts ("В Закона за … (обн., …) се правят …")
     and everything under them. Their citations point into the amended act and they
@@ -1990,13 +2062,16 @@ def _amending_units(c: Consolidated) -> set[str]:
     out: set[str] = set()
     for slug, recs in c.history.versions.items():
         n = recs[-1].node
+        # "§ 4. ВЗакона за данъците върху доходите …" (ЗНСО, ДВ бр. 61/2015): a space lost
+        # in ДВ's own HTML
+        text = _GLUED_IN_RE.sub(r"\1 ", n.text or "")
         if (
             n.path[0].t == "sec"
             and (len(n.path) == 1 or (len(n.path) == 2 and n.path[1].t == "para"))
             and (
-                _CTX_ACT_RE.match(n.text)
-                or _OTHER_ACT_LEAD_RE.match(n.text)
-                or _REPEALS_ACTS_RE.match(n.text)
+                _CTX_ACT_RE.match(text)
+                or _OTHER_ACT_LEAD_RE.match(text)
+                or _REPEALS_ACTS_RE.match(text)
             )
         ):
             out.add(slug)
@@ -3189,11 +3264,15 @@ def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]
 
 
 def _touched_by_failed(c: Consolidated) -> tuple[bool, set[str]]:
+    return touched_by_failed_steps(c.step_log())
+
+
+def touched_by_failed_steps(steps: list[dict[str, Any]]) -> tuple[bool, set[str]]:
     """(a failed step names no unit, so it may have touched any; the units failed steps
-    name)."""
+    name). ``steps``: an act's step log, as ``consolidation/<act>.json`` holds it."""
     anywhere = False
     slugs: set[str] = set()
-    for s in c.step_log():
+    for s in steps:
         if s["ok"]:
             continue
         ts = [t["slug"] for t in s["op"].get("targets") or [] if t.get("slug")]
@@ -3217,6 +3296,28 @@ _AUTOMATIC_EN = (
 )
 
 
+def finer_rule_holds(
+    src: tuple[str, str],
+    tgt: tuple[str, str],
+    touched: dict[str, tuple[bool, set[str]]],
+    unresolved: set[str],
+) -> bool:
+    """The finer rule for a finding that involves an automatic act (docs/SCALE.md): no
+    amendment step failed for the citing or the cited unit or a parent of either, and no
+    automatic act involved has an unresolved history issue. ``touched``: per automatic act,
+    :func:`touched_by_failed_steps`; ``unresolved``: the automatic acts with such an issue."""
+
+    def clean(act: str, slug: str) -> bool:
+        if act not in touched:
+            return True
+        anywhere, slugs = touched[act]
+        if anywhere:
+            return False
+        return not any(slug == t or slug.startswith(f"{t}/") for t in slugs)
+
+    return all(clean(*x) and x[0] not in unresolved for x in (src, tgt))
+
+
 def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
     """METHODOLOGY §4 for automatic acts (docs/SCALE.md): a finding that involves an automatic
     act (citing or cited) is at most „За проверка“ (signal). With ``AUTOMATIC_PROBABLE`` it may
@@ -3225,27 +3326,17 @@ def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
     never „Потвърдено от юрист“ (proven). Returns how many findings were lowered."""
     auto = {s for s, p in by_slug.items() if p.summary.curation == "automatic"}
     touched = {s: _touched_by_failed(by_slug[s].c) for s in auto}
-
-    def clean(act: str, slug: str) -> bool:
-        if act not in by_slug:
-            return True
-        anywhere, slugs = touched.get(act) or _touched_by_failed(by_slug[act].c)
-        if anywhere:
-            return False
-        return not any(slug == t or slug.startswith(f"{t}/") for t in slugs)
-
-    def settled(act: str) -> bool:
-        return act not in auto or not by_slug[act].c.recipe.complete.get("unresolved")
+    unresolved = {s for s in auto if by_slug[s].c.recipe.complete.get("unresolved")}
 
     lowered = 0
     for f in a.findings:
         if not {f.src.act, f.tgt.act} & auto:
             continue
-        ok = AUTOMATIC_PROBABLE and (
-            clean(f.src.act, f.src.slug)
-            and clean(f.tgt.act, f.tgt.slug)
-            and settled(f.src.act)
-            and settled(f.tgt.act)
+        for x in (f.src.act, f.tgt.act):
+            if x in by_slug and x not in touched:
+                touched[x] = _touched_by_failed(by_slug[x].c)  # a curated act's too
+        ok = AUTOMATIC_PROBABLE and finer_rule_holds(
+            (f.src.act, f.src.slug), (f.tgt.act, f.tgt.slug), touched, unresolved
         )
         tier = f.tier
         if tier == "proven":

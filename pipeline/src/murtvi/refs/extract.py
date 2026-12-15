@@ -67,6 +67,11 @@ _DEFINITION_RE = re.compile(r"по\s+смисъла\s+на\s+$", re.IGNORECASE)
 _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление|Указа|Указ|"
+    # "по смисъла на чл. 1, ал. 3 от Конвенция FUND’92" (ЗЗМФОЩПЗН, § 1, т. 1 ДР)
+    r"Конвенция|Договор|Споразумение|Протокол|"
+    # "член 226 от Митническия кодекс на Съюза" (ЗЕКПСОИТДУ, § 2, т. 7а ДР): a code not in
+    # the registry (the registry's codes are matched before this)
+    r"[А-Я][а-я]+(?:ия|ния)\s+кодекс(?:\s+на\s+Съюза)?|"
     # "т. 111 – 118 от Насоките за регионална държавна помощ" (ЗКПО чл. 189, т. 1)
     r"Насоките|Насоки|"
     # "чл. 28, точки 1 и 4 от Наказателния закон от 1951 г." (НК чл. 421)
@@ -80,7 +85,7 @@ _UNKNOWN_ACT_RE = re.compile(
     r"(?:(?!\s+(?:или|се|не|както)\s)(?!\s+\w+\s+(?:чл\.|ал\.|т\.|§|член\s))[^,;.()])*)?"
     r"|[А-Я]{2,}[а-я]?[А-Я]+(?![\w-])"
     # "на FATCA споразумението", "от Многостранното споразумение", "от спогодбата"
-    r"|(?:[A-ZА-Я][\w-]*\s+){0,2}(?:споразумени|спогодба|спогодбата|конвенция|договора|"
+    r"|(?:[A-ZА-Я][\w-]*\s+){0,2}(?i:споразумени|спогодба|спогодбата|конвенция|договора|"
     r"регламента|директивата|протокола)\w*)"
 )
 #: After "предложение първо" or "във връзка с", an алинея is of the article just cited
@@ -110,7 +115,11 @@ _LATER_SAME_ACT_RE = re.compile(
 #: "от отменения Граждански процесуален кодекс": the act this one replaced, which may
 #: share its title; never the citing act, and not in the registry.
 _FORMER_ACT_RE = re.compile(
-    r"(?:отменения|отменената|отмененото|отменените|досегашния|предишния)\s+[А-Я][^,;.()]*"
+    # "по чл. 26, ал. 1, т. 3 от отменения Закон за народната просвета могат да се
+    # преобразуват в обединени училища по чл. 38, ал. 1, т. 4 от този закон" (ЗПУО, ПЗР § 8,
+    # ал. 4): the name stops before the next citation, as _UNKNOWN_ACT_RE's does
+    r"(?:отменения|отменената|отмененото|отменените|досегашния|предишния)\s+[А-Я]"
+    r"(?:(?!\s+(?:или|се|не|както|могат|може)\s)(?!\s+\w+\s+(?:чл\.|ал\.|т\.|§|член\s))[^,;.()])*"
     # "в чл. 91 и 92 и в приложение № 10 от отменения правилник" (ППЗДДС ПЗР § 4, ал. 3)
     r"|(?:отменения|отменената|отмененото|досегашния|предишния)\s+"
     r"(?:правилник|закон|кодекс|наредба|указ)\b[^,;.()]*"
@@ -140,8 +149,16 @@ _BEFORE_ACT_RE = re.compile(
 #: annexes are not units of the act
 _OF_ANNEX_RE = re.compile(
     r"\s*,?\s*(?:от|на|в|към)\s+(?:(?:раздел|част)\s+[IVXLCDM\d]+[А-Яа-я]?\s*,?\s+(?:от|на|към)\s+)?"
-    r"(?:приложение|приложения)(?:\s+№\s*\d+[а-я]?)?"
+    # "т. 3 – 10 от Приложение І на Регламент (ЕО) № 110/2008" (ЗВСН чл. 129): an EU act's
+    # annex, capitalised and numbered in Roman
+    r"(?:[Пп]риложение|[Пп]риложения)(?:\s+№\s*\d+[а-я]?|\s+[IVXІ]+[A-ZА-Я]?(?![\w-]))?"
     r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
+)
+#: "задълженията по приложение № 2, раздел IV, буква „а“" (ЗИДПУ, ПЗР § 4, ал. 4): parts of
+#: an annex named before them; annexes are not units of the act
+_ANNEX_BEFORE_RE = re.compile(
+    r"[Пп]риложение\s+(?:№\s*\d+[а-я]?|[IVXІ]+)"
+    r"(?:\s*,\s*(?:раздел|част|глава)\s+[\wІ„“]+)*\s*,\s*$"
 )
 _RESPECTIVELY_RE = re.compile(r"(?<=[\dа-я],)\s*съответно(?=\s+(?:ал\.|т\.)\s*\d)")
 _AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|ал\.|т\.))")
@@ -281,6 +298,10 @@ def _act_tail(
                 # т. 8): an earlier act with the same title, not the one in the registry
                 return UNRESOLVED, nm.text + my.group(0), my.end(), False
         return nm.slug, nm.text, nm.end, False
+    if (on := registry.match_outside(text, at)) is not None:
+        # "… и глава шеста на Закона за концесиите" (ЗУЧК чл. 8м, ал. 4): a law in force the
+        # corpus does not hold, by its full name
+        return UNRESOLVED, on, at + len(on), False
     if mu := _UNKNOWN_ACT_RE.match(text, at):
         return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
     return None
@@ -324,28 +345,64 @@ def _sentence_start(text: str, pos: int) -> int:
     return ends[-1] if ends else 0
 
 
+#: Parts of an act listed with the articles of a list ("…, чл. 231, ал. 3 и 4, разпоредбите
+#: относно преобразуване съгласно глава шестнадесета, раздел II и раздел V от Търговския
+#: закон", ЗВПКИИП ДР § 3; "с изключение на чл. 116 и чл. 117, ал. 2 и 3, и глава шеста на
+#: Закона за концесиите", ЗУЧК чл. 8м, ал. 4): the act after them closes the list
+_PARTS_THEN_ACT_RE = re.compile(
+    r"\b(?:глава|глави|раздел|раздели|дял|дялове|част|части)\s+(?:№\s*)?[\wІ„“-]+"
+    r"(?:\s*(?:,|\bи\b|\bили\b|–|-)\s*(?:(?:глава|глави|раздел|раздели|дял|част)\s+)?"
+    r"(?:№\s*)?[\wІ„“-]+)*(?=\s*,?\s+(?:от|на)\s)"
+)
+
+
 def _next_act(
-    text: str, pos: int, registry: Registry, self_slug: str
+    text: str,
+    pos: int,
+    registry: Registry,
+    self_slug: str,
+    same: tuple[str, str | None] | None = None,
 ) -> tuple[str, str | None] | None:
-    """The foreign act named after the next citation in the same sentence, if that
-    citation is followed by one: (slug, text)."""
+    """The foreign act that closes the list a citation is part of, in the same sentence:
+    named after the next citation that names an act, "от същия закон" after it (``same``,
+    the act cited before), or named after parts of it ("глава шеста на Закона за …") with
+    no citation in between: (slug, text)."""
     stop = len(text)
     if (ms := re.compile(r"[;:]|\.(?:\s+[А-Я]|$)").search(text, pos)) is not None:
         stop = ms.start()
+
+    def parts_act(a: int, b: int) -> tuple[str, str | None] | None:
+        for mp in _PARTS_THEN_ACT_RE.finditer(text, a, b):
+            tail = _act_tail(text, mp.end(), registry, self_slug)
+            if tail is None:
+                continue
+            if tail[3] or tail[0] == self_slug:
+                return None
+            return tail[0], tail[1]
+        return None
+
     k = _KW_START.search(text, pos, stop)
+    at = pos
     while k is not None:
         cm = parse_citation(text, k.start())
         if cm is None:
             k = _KW_START.search(text, k.end(), stop)
             continue
+        if (got := parts_act(at, k.start())) is not None:
+            return got
+        at = cm.end
         tail = _act_tail(text, cm.end, registry, self_slug)
+        if tail is None and same is not None and _SAME_ACT_RE.match(text, cm.end):
+            # "… по чл. 5, ал. 2, т. 1 – 6, т. 7, предложение първо, т. 10 – 13 и 17 от същия
+            # закон" (ЗЕЕ чл. 30а, ал. 1, after a citation of the ЗОП)
+            return same
         if tail is None:
             k = _KW_START.search(text, cm.end, stop)
             continue
         if tail[3] or tail[0] == self_slug:
             return None
         return tail[0], tail[1]
-    return None
+    return parts_act(at, stop)
 
 
 #: A unit named relative to another after the citation: "по буква „б“ на предходната
@@ -547,7 +604,10 @@ def extract_refs(
                 end = mskip.end()
         tail = _act_tail(text, end, registry, act)
         target_act, act_text, is_self = act, None, False
-        if tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
+        if tail is None and (mab := _ANNEX_BEFORE_RE.search(text, 0, k.start())) is not None:
+            target_act, act_text = UNRESOLVED, mab.group(0).strip(" ,")
+            tail = (target_act, act_text, end, False)
+        elif tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
             tail = (target_act, act_text, mx.end(), False)
         elif tail is None and _LATER_BASIS_RE.match(text, end) is not None and basis:
@@ -636,7 +696,7 @@ def extract_refs(
             and cm.targets[0].start
             and cm.targets[0].start[0].t == "art"
             and (ma := _ASIDE_IN_LIST_RE.match(text, end)) is not None
-            and (ahead := _next_act(text, ma.end(), registry, act)) is not None
+            and (ahead := _next_act(text, ma.end(), registry, act, last_other)) is not None
         ):
             # "доставчик на стоки и услуги по чл. 6, ал. 3 (включително за безвъзмездни
             # вътреобщностни доставки), чл. 7, ал. 4 и чл. 9, ал. 3 от закона" (ППЗДДС чл. 81,
@@ -648,7 +708,7 @@ def extract_refs(
             # "производства по чл. 126, ал. 2, чл. 127а, и чл. 130, ал. 3 от Семейния
             # кодекс": a list the act name closes further on in the sentence. Read it so
             # only when the self-reading names a unit that never existed.
-            ahead = _next_act(text, end, registry, act)
+            ahead = _next_act(text, end, registry, act, last_other)
             if ahead is not None and not all(
                 exists(_complete(src, p)) for t in cm.targets for p in t.expand()
             ):

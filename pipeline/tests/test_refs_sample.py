@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Another act's provisions read as the citing act's own: the patterns of the precision
+sample of 2026-12-15 (docs/SCALE.md, seed 20261215), each from the ДВ text it was found in."""
+
+from __future__ import annotations
+
+from murtvi.legal.paths import parse_path, path_slug
+from murtvi.refs.extract import UNRESOLVED, extract_refs
+from murtvi.refs.registry import Registry, RegistryAct, census_names
+
+
+def got(text, registry, src="чл. 1", act="auto", exists=lambda p: False, **kw):
+    rs = extract_refs(text, act=act, src=parse_path(src), registry=registry, exists=exists, **kw)
+    return [(r.act, path_slug(r.path)) for r in rs if r.path]
+
+
+def test_a_list_closed_by_parts_of_another_act(registry):
+    # ЗВПКИИП, § 3 ДР (ДВ бр. 62/2015): the list closes with chapters of the Търговския закон
+    text = ("не се прилагат чл. 72, 150, чл. 192, ал. 2 и 3, чл. 196, ал. 1, чл. 199, 200, "
+            "разпоредбите относно преобразуване съгласно глава шестнадесета, раздел II и "
+            "раздел V от Търговския закон.")  # fmt: skip
+    rs = got(text, registry, src="§ 3")
+    assert rs and {a for a, _ in rs} == {"tz"}
+    # ЗУЧК чл. 8м, ал. 4 (ДВ бр. 60/2019): "… и глава шеста на Закона за концесиите"
+    text = ("се прилагат правилата на раздел XI от глава трета, с изключение на чл. 116 и "
+            "чл. 117, ал. 2 и 3, и глава шеста на Закона за концесиите.")  # fmt: skip
+    rs = got(text, registry, src="чл. 8м, ал. 4")
+    assert rs == [(UNRESOLVED, "chl-116"), (UNRESOLVED, "chl-117/al-2"),
+                  (UNRESOLVED, "chl-117/al-3")]  # fmt: skip
+    # a unit of the act itself stays its own
+    assert {a for a, _ in got(text, registry, exists=lambda p: True)} == {"auto"}
+
+
+def test_same_act_after_a_proposal_closes_the_list(registry):
+    # ЗЕЕ чл. 30а, ал. 1 (ДВ бр. 105/2016): "от същия закон" is the ЗОП cited before
+    text = ("посочените в чл. 20, ал. 1, т. 1, буква „б“ от Закона за обществените поръчки, "
+            "публичният възложител по чл. 5, ал. 2, т. 1 – 6, т. 7, предложение първо, т. 10 – "
+            "13 и 17 от същия закон закупува")  # fmt: skip
+    assert {a for a, _ in got(text, registry, src="чл. 30а, ал. 1")} == {"zop"}
+
+
+def test_an_eu_annex_capitalised_and_in_roman(registry):
+    # ЗВСН чл. 129 (ДВ бр. 45/2012)
+    text = ("освен посочените в т. 3 – 10 от Приложение І на Регламент (ЕО) № 110/2008, са "
+            "разрешени и технологични практики")  # fmt: skip
+    rs = got(text, registry, src="чл. 129")
+    assert rs and {a for a, _ in rs} == {UNRESOLVED}
+
+
+def test_parts_of_an_annex_named_before_them(registry):
+    # ЗИДПУ, ПЗР § 4, ал. 4 (ДВ бр. 31/2025)
+    text = "задълженията по приложение № 2, раздел IV, буква „а“ по отношение на спешните"
+    assert got(text, registry, src="§ 4, ал. 4") == [(UNRESOLVED, "b-a")]
+
+
+def test_a_convention_and_a_union_code_by_name(registry):
+    # ЗЗМФОЩПЗН, § 1, т. 1 ДР (ДВ бр. 34/2005)
+    text = "„Облагаем нефт“ е облагаемият нефт по смисъла на чл. 1, ал. 3 от Конвенция FUND’92."
+    assert got(text, registry, src="§ 1, т. 1") == [(UNRESOLVED, "chl-1/al-3")]
+    # ЗЕКПСОИТДУ, § 2, т. 6, б. „в“ ДР (ДВ бр. 41/2024)
+    text = "режим пасивно усъвършенстване по смисъла на член 259 от Митническия кодекс на Съюза"
+    assert got(text, registry, src="§ 2, т. 6, б. „в“") == [(UNRESOLVED, "chl-259")]
+
+
+def test_the_name_of_a_repealed_act_stops_before_the_next_citation(registry):
+    # ЗПУО, ПЗР § 8, ал. 4 (ДВ бр. 79/2015): "чл. 38" is not swallowed into the name
+    text = ("Заварените основни училища по чл. 26, ал. 1, т. 3 от отменения Закон за народната "
+            "просвета могат да се преобразуват в обединени училища по чл. 38, ал. 1, т. 4 от "
+            "този закон след анализ")  # fmt: skip
+    assert got(text, registry, src="§ 8, ал. 4") == [
+        (UNRESOLVED, "chl-26/al-1/t-3"), ("auto", "chl-38/al-1/t-4")]  # fmt: skip
+
+
+def test_a_law_of_the_census_outside_the_registry():
+    reg = Registry([RegistryAct(slug="auto", kind="zakon", title="Закон за А", short="ЗА")],
+                   outside=("Изборния кодекс",))  # fmt: skip
+    assert got("по чл. 5 и 6 от Изборния кодекс", reg) == [
+        (UNRESOLVED, "chl-5"), (UNRESOLVED, "chl-6")]  # fmt: skip
+
+
+def test_census_names(tmp_path):
+    p = tmp_path / "in-force.jsonl"
+    p.write_text('{"title": "Закон за концесиите", "names": ["Закона за концесиите"]}\n'
+                 '{"title": "Конституция", "names": []}\n', encoding="utf-8")  # fmt: skip
+    assert census_names(p) == ("Закон за концесиите", "Закона за концесиите")
+
+
+def test_points_under_a_lead_in_of_crimes_and_an_amending_section_glued():
+    from murtvi.export.build import _CRIMES_LEAD_RE, _GLUED_IN_RE
+
+    # ЗОПДНПИ чл. 22, ал. 1 (ДВ бр. 38/2012): its points list the Наказателния кодекс's articles
+    assert _CRIMES_LEAD_RE.search("когато лице е привлечено като обвиняем за престъпление по:")
+    assert not _CRIMES_LEAD_RE.search("престъпление по чл. 5, ал. 1:")
+    # ЗНСО, ПЗР § 4 (ДВ бр. 61/2015): "ВЗакона за данъците …" amends another act
+    assert _GLUED_IN_RE.sub(r"\1 ", "ВЗакона за данъците") == "В Закона за данъците"
+    assert _GLUED_IN_RE.sub(r"\1 ", "Въведените") == "Въведените"

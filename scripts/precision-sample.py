@@ -7,8 +7,12 @@ Usage (from pipeline/, for murtvi's fetcher):
   uv run python ../scripts/precision-sample.py --export EXPORT --data WORKDATA \\
       --seed 20261215 --n 40 --out sample.md --ids sample.json
 
-The sample: every finding with tier "probable" whose citing act is automatic, sorted by id,
-then ``random.Random(seed).sample(…, n)``. For each it writes what a reader needs to say
+The sample (``--pool``): ``probable``, every finding with tier "probable" whose citing act is
+automatic (the sample of seed 20261215); ``finer``, every finding that involves an automatic act
+(citing or cited) and would be „Вероятно“ under the finer rule (``build.finer_rule_holds``),
+computed from the export's step logs whether or not ``AUTOMATIC_PROBABLE`` is on; ``signal``,
+the other findings that involve an automatic act („За проверка“ either way). Sorted by id, then
+``random.Random(seed).sample(…, n)``. For each it writes what a reader needs to say
 whether the cited unit is really gone, absent or misdirected on the finding's date: the
 finding, the citing provision's text, the target article as rebuilt and its history, and,
 from the official ДВ materials of the target act's recipe (the promulgated text and every
@@ -28,6 +32,7 @@ from typing import Any
 
 import yaml
 
+from murtvi.export.build import finer_rule_holds, touched_by_failed_steps
 from murtvi.sources.dv import decode_html, material_url, parse_material
 from murtvi.sources.fetcher import Fetcher
 from murtvi.sources.http import PoliteClient
@@ -146,20 +151,45 @@ def main() -> int:
     ap.add_argument("--live", type=int, default=300, help="at most this many pages fetched live")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--ids", type=Path, required=True)
+    ap.add_argument("--pool", choices=["probable", "finer", "signal"], default="probable")
     a = ap.parse_args()
 
     index = json.loads((a.export / "index.json").read_text("utf-8"))
     auto = [s["slug"] for s in index["acts"] if s.get("curation") == "automatic"]
     cache: dict[str, Any] = {}
-    cands = sorted((f for s in auto for f in (load_act(a.export, s, cache) or {}).get("findings", [])
-                    if f["tier"] == "probable"), key=lambda f: f["id"])
+    if a.pool == "probable":
+        cands = sorted((f for s in auto for f in (load_act(a.export, s, cache) or {}).get("findings", [])
+                        if f["tier"] == "probable"), key=lambda f: f["id"])
+    else:
+        touched: dict[str, tuple[bool, set[str]]] = {}
+        unresolved: set[str] = set()
+        for p in sorted((a.export / "consolidation").glob("*.json")):
+            doc = json.loads(p.read_text("utf-8"))
+            touched[doc["act"]] = touched_by_failed_steps(doc.get("steps") or [])
+            if doc["act"] in auto and (doc.get("complete") or {}).get("unresolved"):
+                unresolved.add(doc["act"])
+        autos = set(auto)
+        every = [f for s in index["acts"] for f in (load_act(a.export, s["slug"], cache) or {}).get("findings", [])
+                 if {f["src"]["act"], f["tgt"]["act"]} & autos]
+
+        def finer(f: dict) -> bool:
+            # „Вероятно“ before the cap: a finding on a partly rebuilt act (no ДВ text before its
+            # first amendment held) is „За проверка“ anyway (build.tier)
+            if " is not online;" in f["explanation"]["en"]:
+                return False
+            return finer_rule_holds((f["src"]["act"], f["src"]["slug"]), (f["tgt"]["act"], f["tgt"]["slug"]),
+                                    touched, unresolved)
+
+        cands = sorted((f for f in every if finer(f) == (a.pool == "finer")), key=lambda f: f["id"])
     sample = random.Random(a.seed).sample(cands, min(a.n, len(cands)))
     recipes = yaml.safe_load((a.data / "registry" / "consolidation.yaml").read_text("utf-8"))["acts"]
     fx = Fetcher(RawStore(a.data / "raw"), a.data / "manifests", PoliteClient(min_interval=2.5),
                  refetch_missing=True)
     live = [a.live]
 
-    md = [f"# Precision sample: seed {a.seed}, {len(sample)} of {len(cands)} „Вероятно“ findings of "
+    what = {"probable": "„Вероятно“", "finer": "„Вероятно“ under the finer rule",
+            "signal": "„За проверка“ under the finer rule"}[a.pool]
+    md = [f"# Precision sample: seed {a.seed}, {len(sample)} of {len(cands)} {what} findings of "
           f"{len(auto)} automatic acts\n"]
     for k, f in enumerate(sample, 1):
         src_act = load_act(a.export, f["act"], cache)
@@ -208,7 +238,7 @@ def main() -> int:
         md.append("")
         print(f"{k}/{len(sample)} {f['id']}", file=sys.stderr)
     a.out.write_text("\n".join(md) + "\n", "utf-8")
-    a.ids.write_text(json.dumps({"seed": a.seed, "candidates": len(cands),
+    a.ids.write_text(json.dumps({"seed": a.seed, "pool": a.pool, "candidates": len(cands),
                                  "ids": [f["id"] for f in sample]}, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"{len(cands)} candidates, {len(sample)} sampled, {a.live - live[0]} pages fetched live", file=sys.stderr)
     return 0

@@ -30,7 +30,7 @@ def main() -> int:
     args = ap.parse_args()
     cur = curation_of(args.registry)
     index = json.loads((args.export / "index.json").read_text(encoding="utf-8"))
-    held = {h["slug"]: h for h in index.get("heldBack") or []}
+    held = {h["slug"]: h for h in index.get("heldBack") or [] if h.get("slug")}
     rows = []
     for p in sorted((args.export / "acts").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -61,10 +61,15 @@ def main() -> int:
         print(f"| {r['short']} ({r['slug']}) | {r['curation']} | {r['units']} | "
               f"{r['references']} | {r['steps']} | {r['failedPct']} | {f} | "
               f"{r['heldBack'] or ''} |")  # fmt: skip
-    tot = Counter()
+    tot: Counter[str] = Counter()
     for r in rows:
         tot[r["curation"]] += 1
-    print(f"\n{len(rows)} acts: {dict(tot)}")
+    print(f"\n{len(rows)} acts published: {dict(tot)}")
+    why = Counter(h["reason"] for h in index.get("heldBack") or [])
+    print(f"held back or not built: {sum(why.values())} {dict(why)}")
+    for h in index.get("heldBack") or []:
+        if h.get("slug"):
+            print(f"- {h['short']} ({h['slug']}): {h['reason']}: {h.get('detail', '')}")
     return 0
 
 

@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.8,
-      "references": 3815,
+      "references": 3824,
       "findings": {
         "proven": 0,
         "probable": 9,
@@ -27,12 +27,12 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
-      "checked": 4876,
-      "ok": 3180,
+      "asOf": "2026-12-15",
+      "checked": 4892,
+      "ok": 3196,
       "inactive": 1669,
       "defect": 27,
-      "outOfScope": 672,
+      "outOfScope": 666,
       "unchecked": 0,
       "modules": [
         "Corpus.KsoRefs0",
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 5548,
-      "inScope": 4876,
-      "outside": 460,
-      "wholeAct": 212,
+      "extracted": 5558,
+      "inScope": 4892,
+      "outside": 444,
+      "wholeAct": 222,
       "steps": 624,
       "failedSteps": 11,
       "failedAnnexSteps": 0,
@@ -295181,6 +295181,50 @@
         "slug": "chl-4/al-1/t-4"
       },
       "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 19,
+      "end": 79,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-4-al-1-t-4--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 4, ал. 1, т. 4 от КСО",
+        "slug": "chl-4/al-1/t-4"
+      },
+      "tgt": {
         "act": "zmvr",
         "path": [],
         "label": "ЗМВР",
@@ -295198,7 +295242,7 @@
       }
     },
     {
-      "id": "kso-chl-4-al-1-t-4--r2",
+      "id": "kso-chl-4-al-1-t-4--r3",
       "src": {
         "act": "kso",
         "path": [
@@ -296080,6 +296124,44 @@
         "theorem": "Corpus.KsoRefs0.v5000002048_5_0",
         "index": 27,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "kso-chl-4-al-7--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 7,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 4, ал. 7 от КСО",
+        "slug": "chl-4/al-7"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 197,
+      "end": 257,
+      "live": {
+        "from": "2026-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -312024,7 +312106,7 @@
         "slug": "chl-26a/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -312033,7 +312115,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 230 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 230 от ЗОВСРБ",
         "slug": "chl-230"
       },
       "kind": "explicit",
@@ -312044,7 +312126,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000117760_5_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -312069,7 +312153,7 @@
         "slug": "chl-26a/t-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -312084,7 +312168,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 231, ал. 1 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 231, ал. 1 от ЗОВСРБ",
         "slug": "chl-231/al-1"
       },
       "kind": "explicit",
@@ -312095,7 +312179,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000118272_5_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -312114,7 +312200,7 @@
         "slug": "chl-26b"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -312123,7 +312209,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 230 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 230 от ЗОВСРБ",
         "slug": "chl-230"
       },
       "kind": "explicit",
@@ -312134,7 +312220,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000117760_5_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -312153,7 +312241,7 @@
         "slug": "chl-26b"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -312168,7 +312256,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 231, ал. 1 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 231, ал. 1 от ЗОВСРБ",
         "slug": "chl-231/al-1"
       },
       "kind": "explicit",
@@ -312179,7 +312267,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000118272_5_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -312887,7 +312977,7 @@
         "slug": "chl-33/al-5/t-20/b-a/b-aa"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -312902,7 +312992,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 230, ал. 1 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 230, ал. 1 от ЗОВСРБ",
         "slug": "chl-230/al-1"
       },
       "kind": "explicit",
@@ -312913,7 +313003,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000117760_5_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -312956,7 +313048,7 @@
         "slug": "chl-33/al-5/t-20/b-a/b-aa"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -312971,7 +313063,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 231, ал. 1 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 231, ал. 1 от ЗОВСРБ",
         "slug": "chl-231/al-1"
       },
       "kind": "explicit",
@@ -312982,7 +313074,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000118272_5_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -324151,7 +324245,7 @@
         "slug": "chl-54b/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -324172,7 +324266,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 162, ал. 1, т. 1 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 162, ал. 1, т. 1 от ЗОВСРБ",
         "slug": "chl-162/al-1/t-1"
       },
       "kind": "explicit",
@@ -324183,7 +324277,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -324208,7 +324304,7 @@
         "slug": "chl-54b/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -324229,7 +324325,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 162, ал. 1, т. 6 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 162, ал. 1, т. 6 от ЗОВСРБ",
         "slug": "chl-162/al-1/t-6"
       },
       "kind": "explicit",
@@ -324240,7 +324336,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -324265,7 +324363,7 @@
         "slug": "chl-54b/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -324274,7 +324372,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 163 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 163 от ЗОВСРБ",
         "slug": "chl-163"
       },
       "kind": "explicit",
@@ -324285,7 +324383,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000083456_5_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -324310,11 +324410,17 @@
         "slug": "chl-54b/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
             "n": 165,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -324325,8 +324431,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 165, т. 2 от Закона за отбраната и въоръжените сили на Република България",
-        "slug": "chl-165/t-2"
+        "label": "чл. 165, ал. 1, т. 2 от ЗОВСРБ",
+        "slug": "chl-165/al-1/t-2"
       },
       "kind": "explicit",
       "quote": "чл. 162, ал. 1, т. 1 и 6, чл. 163 и чл. 165, т. 2 и 3 от Закона за отбраната и въоръжените сили на Република България",
@@ -324336,7 +324442,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -324361,11 +324469,17 @@
         "slug": "chl-54b/al-3"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
             "n": 165,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -324376,8 +324490,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 165, т. 3 от Закона за отбраната и въоръжените сили на Република България",
-        "slug": "chl-165/t-3"
+        "label": "чл. 165, ал. 1, т. 3 от ЗОВСРБ",
+        "slug": "chl-165/al-1/t-3"
       },
       "kind": "explicit",
       "quote": "чл. 162, ал. 1, т. 1 и 6, чл. 163 и чл. 165, т. 2 и 3 от Закона за отбраната и въоръжените сили на Република България",
@@ -324387,7 +324501,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -324851,7 +324967,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -324910,7 +325026,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -324969,7 +325085,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -325022,7 +325138,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -325075,7 +325191,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -325128,7 +325244,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -328307,6 +328423,44 @@
         "slug": "chl-68a/al-3"
       },
       "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 164,
+      "end": 224,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-68a-al-3--r4",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 68,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 68а, ал. 3 от КСО",
+        "slug": "chl-68a/al-3"
+      },
+      "tgt": {
         "act": "zmvr",
         "path": [],
         "label": "ЗМВР",
@@ -328316,6 +328470,44 @@
       "quote": "Закона за Министерството на вътрешните работи",
       "start": 254,
       "end": 299,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-69-al-1--r1",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 69,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 69, ал. 1 от КСО",
+        "slug": "chl-69/al-1"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 194,
+      "end": 254,
       "live": {
         "from": "2025-07-08"
       },
@@ -328509,13 +328701,52 @@
         "to": "2026-06-05"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000200192_5_0",
-        "index": 0,
+        "theorem": "Corpus.KsoRefs1.v24000200192_5_0",
+        "index": 1,
         "verdict": "inactive"
       }
     },
     {
       "id": "kso-chl-69-al-2--r5",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 69,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 69, ал. 2 от КСО",
+        "slug": "chl-69/al-2"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 730,
+      "end": 790,
+      "live": {
+        "from": "2025-07-08",
+        "to": "2026-06-05"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-69-al-2--r6",
       "src": {
         "act": "kso",
         "path": [
@@ -328553,7 +328784,7 @@
       }
     },
     {
-      "id": "kso-chl-69-al-2--r6",
+      "id": "kso-chl-69-al-2--r7",
       "src": {
         "act": "kso",
         "path": [
@@ -328598,7 +328829,7 @@
       }
     },
     {
-      "id": "kso-chl-69-al-2--r7",
+      "id": "kso-chl-69-al-2--r8",
       "src": {
         "act": "kso",
         "path": [
@@ -328655,7 +328886,7 @@
       }
     },
     {
-      "id": "kso-chl-69-al-2--r8",
+      "id": "kso-chl-69-al-2--r9",
       "src": {
         "act": "kso",
         "path": [
@@ -328712,7 +328943,7 @@
       }
     },
     {
-      "id": "kso-chl-69-al-2--r9",
+      "id": "kso-chl-69-al-2--r10",
       "src": {
         "act": "kso",
         "path": [
@@ -328753,9 +328984,47 @@
         "from": "2026-06-05"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000200192_5_0",
-        "index": 1,
+        "theorem": "Corpus.KsoRefs1.v24000200192_5_0",
+        "index": 0,
         "verdict": "ok"
+      }
+    },
+    {
+      "id": "kso-chl-69-al-2--r11",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 69,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 69, ал. 2 от КСО",
+        "slug": "chl-69/al-2"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 730,
+      "end": 790,
+      "live": {
+        "from": "2026-06-05"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -447904,6 +448173,56 @@
         "slug": "chl-230/al-3/t-3/b-v"
       },
       "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 19,
+      "end": 79,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-230-al-3-t-3-b-v--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 230,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 230, ал. 3, т. 3, б. „в“ от КСО",
+        "slug": "chl-230/al-3/t-3/b-v"
+      },
+      "tgt": {
         "act": "zmvr",
         "path": [],
         "label": "ЗМВР",
@@ -462555,6 +462874,50 @@
         "slug": "chl-262/al-1/t-4"
       },
       "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 19,
+      "end": 79,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-262-al-1-t-4--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 262,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 4,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 262, ал. 1, т. 4 от КСО",
+        "slug": "chl-262/al-1/t-4"
+      },
+      "tgt": {
         "act": "zmvr",
         "path": [],
         "label": "ЗМВР",
@@ -463281,6 +463644,56 @@
         "slug": "chl-282/al-1/t-3/b-v"
       },
       "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 19,
+      "end": 79,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-chl-282-al-1-t-3-b-v--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "art",
+            "n": 282,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "item",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 282, ал. 1, т. 3, б. „в“ от КСО",
+        "slug": "chl-282/al-1/t-3/b-v"
+      },
+      "tgt": {
         "act": "zmvr",
         "path": [],
         "label": "ЗМВР",
@@ -463802,7 +464215,7 @@
         "slug": "chl-287/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -463823,7 +464236,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 162, ал. 1, т. 1 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 162, ал. 1, т. 1 от ЗОВСРБ",
         "slug": "chl-162/al-1/t-1"
       },
       "kind": "explicit",
@@ -463834,7 +464247,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -463859,7 +464274,7 @@
         "slug": "chl-287/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -463880,7 +464295,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 162, ал. 1, т. 6 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 162, ал. 1, т. 6 от ЗОВСРБ",
         "slug": "chl-162/al-1/t-6"
       },
       "kind": "explicit",
@@ -463891,7 +464306,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000082944_5_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -463916,7 +464333,7 @@
         "slug": "chl-287/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
@@ -463925,7 +464342,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 163 от Закона за отбраната и въоръжените сили на Република България",
+        "label": "чл. 163 от ЗОВСРБ",
         "slug": "chl-163"
       },
       "kind": "explicit",
@@ -463936,7 +464353,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000083456_5_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -463961,11 +464380,17 @@
         "slug": "chl-287/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
             "n": 165,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -463976,8 +464401,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 165, т. 2 от Закона за отбраната и въоръжените сили на Република България",
-        "slug": "chl-165/t-2"
+        "label": "чл. 165, ал. 1, т. 2 от ЗОВСРБ",
+        "slug": "chl-165/al-1/t-2"
       },
       "kind": "explicit",
       "quote": "чл. 162, ал. 1, т. 1 и 6, чл. 163 и чл. 165, т. 2 и 3 от Закона за отбраната и въоръжените сили на Република България",
@@ -463987,7 +464412,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -464012,11 +464439,17 @@
         "slug": "chl-287/al-2"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zovsrb",
         "path": [
           {
             "t": "art",
             "n": 165,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
             "s": 0,
             "sup": 0
           },
@@ -464027,8 +464460,8 @@
             "sup": 0
           }
         ],
-        "label": "чл. 165, т. 3 от Закона за отбраната и въоръжените сили на Република България",
-        "slug": "chl-165/t-3"
+        "label": "чл. 165, ал. 1, т. 3 от ЗОВСРБ",
+        "slug": "chl-165/al-1/t-3"
       },
       "kind": "explicit",
       "quote": "чл. 162, ал. 1, т. 1 и 6, чл. 163 и чл. 165, т. 2 и 3 от Закона за отбраната и въоръжените сили на Република България",
@@ -464038,7 +464471,9 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KsoRefs1.v22000084480_5_0",
+        "index": 1,
+        "verdict": "ok"
       }
     },
     {
@@ -464331,7 +464766,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464390,7 +464825,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464449,7 +464884,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000084480_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000084480_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -464502,7 +464937,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -464555,7 +464990,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -464608,7 +465043,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v23000138752_5_0",
+        "theorem": "Corpus.KsoRefs1.v24000138752_5_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -543483,7 +543918,7 @@
         "from": "2025-07-08"
       },
       "kernel": {
-        "theorem": "Corpus.KsoRefs1.v25000182784_5_0",
+        "theorem": "Corpus.KsoRefs1.v26000182784_5_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -557612,6 +558047,39 @@
       "quote": "този кодекс",
       "start": 28,
       "end": 39,
+      "live": {
+        "from": "2025-07-08"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kso-pzr-par-8a--r2",
+      "src": {
+        "act": "kso",
+        "path": [
+          {
+            "t": "sec",
+            "n": 8,
+            "s": 1,
+            "sup": 0,
+            "zone": "pzr"
+          }
+        ],
+        "label": "§ 8а от ПЗР на КСО",
+        "slug": "pzr/par-8a"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закон за отбраната и въоръжените сили на Република България",
+      "start": 97,
+      "end": 156,
       "live": {
         "from": "2025-07-08"
       },
@@ -607057,7 +607525,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08"
       },
@@ -607079,14 +607547,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_122a_al_1_t_7__r14",
-        "statement": "check corpus r_kso_chl_122a_al_1_t_7__r14 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_kso_chl_122a_al_1_t_7__r14 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 122а, ал. 1, т. 7 от КСО → чл. 121д, ал. 2, т. 2 от КСО -/\ndef r_kso_chl_122a_al_1_t_7__r14 : Reference :=\n  ⟨⟨5, [.art 122 1 0, .para 1 0 0, .item 7 0 0]⟩, ⟨5, [.art 121 5 0, .para 2 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_122a_al_1_t_7__r14 : check corpus r_kso_chl_122a_al_1_t_7__r14 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000061992, g5000061992)) (mem_join in_bk_Kso_7s0 (List.mem_of_getElem? (i := 21) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_122a_al_1_t_7__r14_blame : firstBreak corpus r_kso_chl_122a_al_1_t_7__r14 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000061992, g5000061992)) (mem_join in_bk_Kso_7s0 (List.mem_of_getElem? (i := 21) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_122a_al_1_t_7__r14 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_kso_chl_122a_al_1_t_7__r14 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 122а, ал. 1, т. 7 от КСО → чл. 121д, ал. 2, т. 2 от КСО -/\ndef r_kso_chl_122a_al_1_t_7__r14 : Reference :=\n  ⟨⟨5, [.art 122 1 0, .para 1 0 0, .item 7 0 0]⟩, ⟨5, [.art 121 5 0, .para 2 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_122a_al_1_t_7__r14 : check corpus r_kso_chl_122a_al_1_t_7__r14 (ymd 2026 12 15) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000061992, g5000061992)) (mem_join in_bk_Kso_7s0 (List.mem_of_getElem? (i := 21) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_122a_al_1_t_7__r14_blame : firstBreak corpus r_kso_chl_122a_al_1_t_7__r14 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000061992, g5000061992)) (mem_join in_bk_Kso_7s0 (List.mem_of_getElem? (i := 21) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607150,7 +607618,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08"
       },
@@ -607172,14 +607640,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_192b_al_8__r3",
-        "statement": "check corpus r_kso_chl_192b_al_8__r3 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_kso_chl_192b_al_8__r3 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 192б, ал. 8 от КСО → чл. 192б, ал. 5, т. 2 от КСО -/\ndef r_kso_chl_192b_al_8__r3 : Reference :=\n  ⟨⟨5, [.art 192 2 0, .para 8 0 0]⟩, ⟨5, [.art 192 2 0, .para 5 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_192b_al_8__r3 : check corpus r_kso_chl_192b_al_8__r3 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000098320, g5000098320)) (mem_join in_bk_Kso_12 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_192b_al_8__r3_blame : firstBreak corpus r_kso_chl_192b_al_8__r3 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000098320, g5000098320)) (mem_join in_bk_Kso_12 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_192b_al_8__r3 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_kso_chl_192b_al_8__r3 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 192б, ал. 8 от КСО → чл. 192б, ал. 5, т. 2 от КСО -/\ndef r_kso_chl_192b_al_8__r3 : Reference :=\n  ⟨⟨5, [.art 192 2 0, .para 8 0 0]⟩, ⟨5, [.art 192 2 0, .para 5 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, none⟩\ntheorem f_kso_chl_192b_al_8__r3 : check corpus r_kso_chl_192b_al_8__r3 (ymd 2026 12 15) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (5000098320, g5000098320)) (mem_join in_bk_Kso_12 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_192b_al_8__r3_blame : firstBreak corpus r_kso_chl_192b_al_8__r3 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000098320, g5000098320)) (mem_join in_bk_Kso_12 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607231,7 +607699,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-21",
         "cause": {
@@ -607276,14 +607744,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_193_al_11__r19",
-        "statement": "check corpus r_kso_chl_193_al_11__r19 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_193_al_11__r19 = some (ymd 2026 3 21)",
-        "source": "/-- чл. 193, ал. 11 от КСО → чл. 180в от КСО -/\ndef r_kso_chl_193_al_11__r19 : Reference :=\n  ⟨⟨5, [.art 193 0 0, .para 11 0 0]⟩, ⟨5, [.art 180 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2611⟩\ntheorem f_kso_chl_193_al_11__r19 : check corpus r_kso_chl_193_al_11__r19 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_193_al_11__r19_blame : firstBreak corpus r_kso_chl_193_al_11__r19 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_193_al_11__r19 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_chl_193_al_11__r19 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 193, ал. 11 от КСО → чл. 180в от КСО -/\ndef r_kso_chl_193_al_11__r19 : Reference :=\n  ⟨⟨5, [.art 193 0 0, .para 11 0 0]⟩, ⟨5, [.art 180 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2611⟩\ntheorem f_kso_chl_193_al_11__r19 : check corpus r_kso_chl_193_al_11__r19 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_193_al_11__r19_blame : firstBreak corpus r_kso_chl_193_al_11__r19 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607335,7 +607803,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-21",
         "cause": {
@@ -607380,14 +607848,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_193a_al_7__r18",
-        "statement": "check corpus r_kso_chl_193a_al_7__r18 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_193a_al_7__r18 = some (ymd 2026 3 21)",
-        "source": "/-- чл. 193а, ал. 7 от КСО → чл. 180в от КСО -/\ndef r_kso_chl_193a_al_7__r18 : Reference :=\n  ⟨⟨5, [.art 193 1 0, .para 7 0 0]⟩, ⟨5, [.art 180 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2611⟩\ntheorem f_kso_chl_193a_al_7__r18 : check corpus r_kso_chl_193a_al_7__r18 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_193a_al_7__r18_blame : firstBreak corpus r_kso_chl_193a_al_7__r18 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_193a_al_7__r18 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_chl_193a_al_7__r18 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 193а, ал. 7 от КСО → чл. 180в от КСО -/\ndef r_kso_chl_193a_al_7__r18 : Reference :=\n  ⟨⟨5, [.art 193 1 0, .para 7 0 0]⟩, ⟨5, [.art 180 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2611⟩\ntheorem f_kso_chl_193a_al_7__r18 : check corpus r_kso_chl_193a_al_7__r18 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_193a_al_7__r18_blame : firstBreak corpus r_kso_chl_193a_al_7__r18 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607445,7 +607913,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-21",
         "cause": {
@@ -607490,14 +607958,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_249_al_4_t_2__r11",
-        "statement": "check corpus r_kso_chl_249_al_4_t_2__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_249_al_4_t_2__r11 = some (ymd 2026 3 21)",
-        "source": "/-- чл. 249, ал. 4, т. 2 от КСО → чл. 180в от КСО -/\ndef r_kso_chl_249_al_4_t_2__r11 : Reference :=\n  ⟨⟨5, [.art 249 0 0, .para 4 0 0, .item 2 0 0]⟩, ⟨5, [.art 180 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2611⟩\ntheorem f_kso_chl_249_al_4_t_2__r11 : check corpus r_kso_chl_249_al_4_t_2__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_249_al_4_t_2__r11_blame : firstBreak corpus r_kso_chl_249_al_4_t_2__r11 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_249_al_4_t_2__r11 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_chl_249_al_4_t_2__r11 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 249, ал. 4, т. 2 от КСО → чл. 180в от КСО -/\ndef r_kso_chl_249_al_4_t_2__r11 : Reference :=\n  ⟨⟨5, [.art 249 0 0, .para 4 0 0, .item 2 0 0]⟩, ⟨5, [.art 180 3 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 2611⟩\ntheorem f_kso_chl_249_al_4_t_2__r11 : check corpus r_kso_chl_249_al_4_t_2__r11 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_249_al_4_t_2__r11_blame : firstBreak corpus r_kso_chl_249_al_4_t_2__r11 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000092184, g5000092184)) (mem_join in_bk_Kso_11 (List.mem_of_getElem? (i := 14) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607561,7 +608029,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08",
         "cause": {
@@ -607585,14 +608053,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r8",
-        "statement": "check corpus r_kso_chl_351_al_1_t_2__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r8 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 123в, ал. 3 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r8 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 123 3 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 1744⟩\ntheorem f_kso_chl_351_al_1_t_2__r8 : check corpus r_kso_chl_351_al_1_t_2__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r8_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r8 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_351_al_1_t_2__r8 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r8 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 123в, ал. 3 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r8 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 123 3 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 1744⟩\ntheorem f_kso_chl_351_al_1_t_2__r8 : check corpus r_kso_chl_351_al_1_t_2__r8 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r8_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r8 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063000, g5000063000)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607657,7 +608125,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08",
         "cause": {
@@ -607681,14 +608149,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_351_al_1_t_2__r38",
-        "statement": "check corpus r_kso_chl_351_al_1_t_2__r38 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r38 = some (ymd 2025 7 8)",
-        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 123и, ал. 2 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r38 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 123 9 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 1947⟩\ntheorem f_kso_chl_351_al_1_t_2__r38 : check corpus r_kso_chl_351_al_1_t_2__r38 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000063048, g5000063048)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r38_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r38 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063048, g5000063048)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_351_al_1_t_2__r38 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_chl_351_al_1_t_2__r38 = some (ymd 2025 7 8)",
+        "source": "/-- чл. 351, ал. 1, т. 2 от КСО → чл. 123и, ал. 2 от КСО -/\ndef r_kso_chl_351_al_1_t_2__r38 : Reference :=\n  ⟨⟨5, [.art 351 0 0, .para 1 0 0, .item 2 0 0]⟩, ⟨5, [.art 123 9 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), some (ymd 2027 1 1)⟩, some 1947⟩\ntheorem f_kso_chl_351_al_1_t_2__r38 : check corpus r_kso_chl_351_al_1_t_2__r38 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000063048, g5000063048)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_351_al_1_t_2__r38_blame : firstBreak corpus r_kso_chl_351_al_1_t_2__r38 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000063048, g5000063048)) (mem_join in_bk_Kso_7s1 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607753,7 +608221,7 @@
       },
       "kind": "pending",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-21",
         "cause": {
@@ -607812,14 +608280,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_chl_351g_al_2_t_4__r2",
-        "statement": "check corpus r_kso_chl_351g_al_2_t_4__r2 (ymd 2026 12 14) = .defect .pending\nfirstBreak corpus r_kso_chl_351g_al_2_t_4__r2 = some (ymd 2026 3 21)",
-        "source": "/-- чл. 351г, ал. 2, т. 4 от КСО → чл. 214а, ал. 9 от КСО -/\ndef r_kso_chl_351g_al_2_t_4__r2 : Reference :=\n  ⟨⟨5, [.art 351 4 0, .para 2 0 0, .item 4 0 0]⟩, ⟨5, [.art 214 1 0, .para 9 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 2860⟩\ntheorem f_kso_chl_351g_al_2_t_4__r2 : check corpus r_kso_chl_351g_al_2_t_4__r2 (ymd 2026 12 14) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_chl_351g_al_2_t_4__r2_blame : firstBreak corpus r_kso_chl_351g_al_2_t_4__r2 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_chl_351g_al_2_t_4__r2 (ymd 2026 12 15) = .defect .pending\nfirstBreak corpus r_kso_chl_351g_al_2_t_4__r2 = some (ymd 2026 3 21)",
+        "source": "/-- чл. 351г, ал. 2, т. 4 от КСО → чл. 214а, ал. 9 от КСО -/\ndef r_kso_chl_351g_al_2_t_4__r2 : Reference :=\n  ⟨⟨5, [.art 351 4 0, .para 2 0 0, .item 4 0 0]⟩, ⟨5, [.art 214 1 0, .para 9 0 0]⟩, .explicit, ⟨(ymd 2026 3 21), none⟩, some 2860⟩\ntheorem f_kso_chl_351g_al_2_t_4__r2 : check corpus r_kso_chl_351g_al_2_t_4__r2 (ymd 2026 12 15) = .defect .pending :=\n  (check_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_chl_351g_al_2_t_4__r2_blame : firstBreak corpus r_kso_chl_351g_al_2_t_4__r2 = some (ymd 2026 3 21) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000109576, g5000109576)) (mem_join in_bk_Kso_13 (List.mem_of_getElem? (i := 10) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607879,7 +608347,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08",
         "cause": {
@@ -607903,14 +608371,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_dr_par_1_al_1_t_11__r7",
-        "statement": "check corpus r_kso_dr_par_1_al_1_t_11__r7 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_dr_par_1_al_1_t_11__r7 = some (ymd 2025 7 8)",
-        "source": "/-- § 1, ал. 1, т. 11 от ДР на КСО → § 5 от ПЗР на КСО -/\ndef r_kso_dr_par_1_al_1_t_11__r7 : Reference :=\n  ⟨⟨5, [.sec .dr 1 0 0, .para 1 0 0, .item 11 0 0]⟩, ⟨5, [.sec .pzr 5 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 4331⟩\ntheorem f_kso_dr_par_1_al_1_t_11__r7 : check corpus r_kso_dr_par_1_al_1_t_11__r7 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5203602560, g5203602560)) (mem_join in_bk_Kso_24853 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_dr_par_1_al_1_t_11__r7_blame : firstBreak corpus r_kso_dr_par_1_al_1_t_11__r7 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5203602560, g5203602560)) (mem_join in_bk_Kso_24853 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_dr_par_1_al_1_t_11__r7 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_dr_par_1_al_1_t_11__r7 = some (ymd 2025 7 8)",
+        "source": "/-- § 1, ал. 1, т. 11 от ДР на КСО → § 5 от ПЗР на КСО -/\ndef r_kso_dr_par_1_al_1_t_11__r7 : Reference :=\n  ⟨⟨5, [.sec .dr 1 0 0, .para 1 0 0, .item 11 0 0]⟩, ⟨5, [.sec .pzr 5 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 4331⟩\ntheorem f_kso_dr_par_1_al_1_t_11__r7 : check corpus r_kso_dr_par_1_al_1_t_11__r7 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5203602560, g5203602560)) (mem_join in_bk_Kso_24853 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_dr_par_1_al_1_t_11__r7_blame : firstBreak corpus r_kso_dr_par_1_al_1_t_11__r7 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5203602560, g5203602560)) (mem_join in_bk_Kso_24853 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -607969,7 +608437,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08",
         "cause": {
@@ -607993,14 +608461,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_pzr_par_9a__r1",
-        "statement": "check corpus r_kso_pzr_par_9a__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_9a__r1 = some (ymd 2025 7 8)",
-        "source": "/-- § 9а от ПЗР на КСО → чл. 20, ал. 2, т. 9 от КСО -/\ndef r_kso_pzr_par_9a__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 9 1 0]⟩, ⟨5, [.art 20 0 0, .para 2 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 349⟩\ntheorem f_kso_pzr_par_9a__r1 : check corpus r_kso_pzr_par_9a__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000010240, g5000010240)) (mem_join in_bk_Kso_1 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_9a__r1_blame : firstBreak corpus r_kso_pzr_par_9a__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000010240, g5000010240)) (mem_join in_bk_Kso_1 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_pzr_par_9a__r1 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_9a__r1 = some (ymd 2025 7 8)",
+        "source": "/-- § 9а от ПЗР на КСО → чл. 20, ал. 2, т. 9 от КСО -/\ndef r_kso_pzr_par_9a__r1 : Reference :=\n  ⟨⟨5, [.sec .pzr 9 1 0]⟩, ⟨5, [.art 20 0 0, .para 2 0 0, .item 9 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 349⟩\ntheorem f_kso_pzr_par_9a__r1 : check corpus r_kso_pzr_par_9a__r1 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000010240, g5000010240)) (mem_join in_bk_Kso_1 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_9a__r1_blame : firstBreak corpus r_kso_pzr_par_9a__r1 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000010240, g5000010240)) (mem_join in_bk_Kso_1 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -608059,7 +608527,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2025-07-08",
         "cause": {
@@ -608083,14 +608551,14 @@
       "proof": {
         "module": "Corpus.Kso",
         "theorem": "Corpus.Kso.f_kso_pzr_par_23_t_2__r2",
-        "statement": "check corpus r_kso_pzr_par_23_t_2__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_23_t_2__r2 = some (ymd 2025 7 8)",
-        "source": "/-- § 23, т. 2 от ПЗР на КСО → чл. 64, ал. 4 от КСО -/\ndef r_kso_pzr_par_23_t_2__r2 : Reference :=\n  ⟨⟨5, [.sec .pzr 23 0 0, .item 2 0 0]⟩, ⟨5, [.art 64 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 848⟩\ntheorem f_kso_pzr_par_23_t_2__r2 : check corpus r_kso_pzr_par_23_t_2__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000032768, g5000032768)) (mem_join in_bk_Kso_4 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_23_t_2__r2_blame : firstBreak corpus r_kso_pzr_par_23_t_2__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000032768, g5000032768)) (mem_join in_bk_Kso_4 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kso_pzr_par_23_t_2__r2 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kso_pzr_par_23_t_2__r2 = some (ymd 2025 7 8)",
+        "source": "/-- § 23, т. 2 от ПЗР на КСО → чл. 64, ал. 4 от КСО -/\ndef r_kso_pzr_par_23_t_2__r2 : Reference :=\n  ⟨⟨5, [.sec .pzr 23 0 0, .item 2 0 0]⟩, ⟨5, [.art 64 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2025 7 8), none⟩, some 848⟩\ntheorem f_kso_pzr_par_23_t_2__r2 : check corpus r_kso_pzr_par_23_t_2__r2 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (5000032768, g5000032768)) (mem_join in_bk_Kso_4 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kso_pzr_par_23_t_2__r2_blame : firstBreak corpus r_kso_pzr_par_23_t_2__r2 = some (ymd 2025 7 8) :=\n  (firstBreak_member parts_ok parts_asc (p := (5000032768, g5000032768)) (mem_join in_bk_Kso_4 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

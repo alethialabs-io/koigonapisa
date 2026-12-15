@@ -1,6 +1,6 @@
 {
   "act": "npk",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "complete": {
     "through": "2026-12-11",
     "evidence": "History note of НПК in ДВ бр. 51/2026 (idMat=243769, ЗПКСЛЗПД, § 17): 70 issues that amend it from бр. 46/2007 to бр. 32/2026, and the КС rulings Решение № 10/2011 (бр. 93/2011), № 14/2018 (бр. 87/2018), № 7/2021 (бр. 41/2021) and № 13/2021 (бр. 85/2021). `murtvi discover` resolved 59 materials. Every Народно събрание law of every issue of the note was then read for the code's name followed by \"(обн.\" / \"(ДВ\", in any spelling: бр. 46/2007 ЗИД на ЗОВСРБ (§ 67), бр. 109/2007 ЗДАНС (§ 28, \"Наказателнопроцесуалния\"), бр. 69/2008 ЗИД на ЗМВР (§ 145), бр. 109/2008 ЗИД на НПК, бр. 12/2009 ЗИД на ДОПК (§ 39), бр. 27/2009 ЗИД на НК (§ 64, \"Наказателнопроцесуалния\"), бр. 33/2009 ЗИД на ЗСВ (§ 122) and бр. 20/2021 ЗИД на ЗЕС (§ 345, \"Наказателно-процесуалня\") were found so, and the second laws of бр. 21/2014 (ЗИД на ЗЗЛЗВНП, § 22) and бр. 65/2025 (ЗД на НК, § 2). бр. 32/2009 has no law that names НПК: its ЗД на ДОПК adds to § 68 of the ЗИД на ДОПК of бр. 12/2009 \"§ … 37 - 51 …, които влизат в сила от 1 януари 2010 г.\", so § 39 of that law, on НПК чл. 416, ал. 3, takes effect on 1.01.2010 (applied as a postponement). After the note: бр. 51/2026 (the ЗПКСЛЗПД itself) and бр. 59/2026 (ЗИД на НПК); every law of ДВ бр. 33–111/2026 was read, and no other amends НПК. The base (бр. 86/2005, idObj 229) is the ДВ material \"Наказателно-процесуален кодекс\" in the issue's TOC. КС (constcourt.bg index; every решение since 2005-10, 253, read by its диспозитив or its page): the four rulings of the note void provisions of НПК, and no other does."
@@ -7314,7 +7314,7 @@
       "inForce": "2012-01-01",
       "inForceRule": "от 2012-01-01",
       "op": {
-        "kind": "delete-words",
+        "kind": "replace-words",
         "unit": "§ 15, т. 1",
         "targets": [
           {
@@ -7322,7 +7322,8 @@
             "label": "чл. 422, ал. 1, т. 2"
           }
         ],
-        "old": "прокурор",
+        "old": "прокурор,",
+        "new": "прокурор",
         "raw": "В т. 2 запетаята след думата „прокурор“ се заличава и думите „следовател или разследващ полицай“ се заменят с „или разследващ орган“."
       },
       "ok": true,
@@ -7358,9 +7359,7 @@
       "touched": [
         "chl-422/al-1/t-2"
       ],
-      "warnings": [
-        "chl-422/al-1/t-2: the comma before „следовател или разследващ полицай“ gives way to the conjunction"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",

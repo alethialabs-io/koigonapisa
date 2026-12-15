@@ -1,6 +1,6 @@
 {
   "act": "ppzdds",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "complete": {
     "through": "2026-12-11",
     "evidence": "History note of the Правилник in the amending правилник of ДВ бр. 54/2024 (idMat=219200): 29 issues from бр. 101/2006 to бр. 99/2023, among them 2 corrections (бр. 16/2012, 5/2019) and ВАС Решение № 10037/2019 (бр. 57/2020). Every material of the Министерство на финансите, the Министерски съвет, the Народно събрание and the courts in each issue, on every page of its contents, was read for \"Правилника за прилагане на Закона за данък върху добавената стойност\" followed by \"(обн.\" / \"(ДВ\": one material in each, the amending правилник, correction or ruling of the note. After бр. 54/2024, the contents of every ДВ issue to бр. 111/2026 (the #121 reading) list no material that amends the Правилник. The base (бр. 76/2006, idObj 325) is the ДВ material \"Правилник за прилагане на Закона за данък върху добавената стойност\" of the Министерство на финансите in the issue's TOC."
@@ -13313,7 +13313,7 @@
       "inForce": "2012-02-21",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "unparsed",
+        "kind": "insert-words",
         "unit": "§ 4",
         "targets": [
           {
@@ -13321,11 +13321,13 @@
             "label": "чл. 73, ал. 4"
           }
         ],
-        "note": "words instruction not understood",
+        "new": "буква „а“.",
+        "anchor": "чл. 107, т. 3",
+        "note": "след",
         "raw": "В чл. 73, ал. 4 след думите „ чл. 107, т. 3“ се добавят думите „буква „а“.“"
       },
       "ok": false,
-      "reason": "op kind 'unparsed' cannot be applied",
+      "reason": "text not found: „чл. 107, т. 3“",
       "touched": [
         "chl-73/al-4"
       ],

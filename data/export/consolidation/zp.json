@@ -1,6 +1,6 @@
 {
   "act": "zp",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "complete": {
     "through": "2026-12-11",
     "evidence": "History note of ЗП in ДВ бр. 63/2025 (idMat=236330, ЗИД на ЗП): 64 amending issues, бр. 88/2000 to бр. 26/2025, plus бр. 63/2025 itself. The four issues before 2003 (бр. 88/2000, 111/2001, 47/2002, 118/2002) are read from the issue PDFs; in each, the law that names ЗП followed by \"(обн.\" / \"(ДВ\" was found in the issue text. For the 61 issues of 2003–2025 (the note's and бр. 63/2025), every law of the Народно събрание and every КС act of each issue (every page of its contents) was searched for \"Закона за пътищата\" followed by \"(обн.\" / \"(ДВ\": one material in each, two in бр. 69/2008 (ЗИД на ЗП, ЗИД на ЗМВР). Not found: бр. 32/2009 is in every note from бр. 41/2009 on, but none of the three laws of the issue names ЗП, and the issue PDF (idFileAtt=80011) does not name it either. бр. 60/2020 (ЗИД на Закона за автомобилните превози, § 62) amends § 33 of the ПЗР of the ЗИД на ЗП (бр. 80/2018), not ЗП: no step. After бр. 63/2025 (#121): every law of the Народно събрание and every КС act in the 163 issues from бр. 64/2025 to бр. 111/2026 (11.12.2026, the latest) was read: one amends ЗП, the ЗИД на ЗДвП of бр. 64/2025 (§ 110)."
@@ -11682,7 +11682,7 @@
       "inForce": "2015-12-22",
       "inForceRule": "от деня на обнародването",
       "op": {
-        "kind": "delete-words",
+        "kind": "replace-words",
         "unit": "§ 16",
         "targets": [
           {
@@ -11690,7 +11690,8 @@
             "label": "чл. 30, ал. 2"
           }
         ],
-        "old": "изграждането",
+        "old": "изграждането,",
+        "new": "изграждането",
         "raw": "В чл. 30, ал. 2 запетаята след думата „изграждането“ се заличава, а думите „ремонта и поддържането на автомагистралите“ се заменят с „на обектите“."
       },
       "ok": true,

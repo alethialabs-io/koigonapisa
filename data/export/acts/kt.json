@@ -26,7 +26,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 794,
       "ok": 787,
       "inactive": 0,
@@ -140318,7 +140318,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-11-03",
         "cause": {
@@ -140342,14 +140342,14 @@
       "proof": {
         "module": "Corpus.Kt",
         "theorem": "Corpus.Kt.f_kt_chl_163_al_14__r2",
-        "statement": "check corpus r_kt_chl_163_al_14__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r2 = some (ymd 2026 11 3)",
-        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 2 от КТ -/\ndef r_kt_chl_163_al_14__r2 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1089⟩\ntheorem f_kt_chl_163_al_14__r2 : check corpus r_kt_chl_163_al_14__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r2_blame : firstBreak corpus r_kt_chl_163_al_14__r2 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kt_chl_163_al_14__r2 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r2 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 2 от КТ -/\ndef r_kt_chl_163_al_14__r2 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1089⟩\ntheorem f_kt_chl_163_al_14__r2 : check corpus r_kt_chl_163_al_14__r2 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r2_blame : firstBreak corpus r_kt_chl_163_al_14__r2 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140408,7 +140408,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-11-03",
         "cause": {
@@ -140432,14 +140432,14 @@
       "proof": {
         "module": "Corpus.Kt",
         "theorem": "Corpus.Kt.f_kt_chl_163_al_14__r6",
-        "statement": "check corpus r_kt_chl_163_al_14__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r6 = some (ymd 2026 11 3)",
-        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 6 от КТ -/\ndef r_kt_chl_163_al_14__r6 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1093⟩\ntheorem f_kt_chl_163_al_14__r6 : check corpus r_kt_chl_163_al_14__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r6_blame : firstBreak corpus r_kt_chl_163_al_14__r6 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kt_chl_163_al_14__r6 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r6 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 6 от КТ -/\ndef r_kt_chl_163_al_14__r6 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 6 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1093⟩\ntheorem f_kt_chl_163_al_14__r6 : check corpus r_kt_chl_163_al_14__r6 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r6_blame : firstBreak corpus r_kt_chl_163_al_14__r6 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140498,7 +140498,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-11-03",
         "cause": {
@@ -140522,14 +140522,14 @@
       "proof": {
         "module": "Corpus.Kt",
         "theorem": "Corpus.Kt.f_kt_chl_163_al_14__r9",
-        "statement": "check corpus r_kt_chl_163_al_14__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r9 = some (ymd 2026 11 3)",
-        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 9 от КТ -/\ndef r_kt_chl_163_al_14__r9 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 9 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1096⟩\ntheorem f_kt_chl_163_al_14__r9 : check corpus r_kt_chl_163_al_14__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r9_blame : firstBreak corpus r_kt_chl_163_al_14__r9 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kt_chl_163_al_14__r9 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r9 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 9 от КТ -/\ndef r_kt_chl_163_al_14__r9 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 9 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1096⟩\ntheorem f_kt_chl_163_al_14__r9 : check corpus r_kt_chl_163_al_14__r9 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r9_blame : firstBreak corpus r_kt_chl_163_al_14__r9 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140588,7 +140588,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-11-03",
         "cause": {
@@ -140612,14 +140612,14 @@
       "proof": {
         "module": "Corpus.Kt",
         "theorem": "Corpus.Kt.f_kt_chl_163_al_14__r11",
-        "statement": "check corpus r_kt_chl_163_al_14__r11 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r11 = some (ymd 2026 11 3)",
-        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 11 от КТ -/\ndef r_kt_chl_163_al_14__r11 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 11 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1098⟩\ntheorem f_kt_chl_163_al_14__r11 : check corpus r_kt_chl_163_al_14__r11 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r11_blame : firstBreak corpus r_kt_chl_163_al_14__r11 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kt_chl_163_al_14__r11 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kt_chl_163_al_14__r11 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 163, ал. 14 от КТ → чл. 163, ал. 11 от КТ -/\ndef r_kt_chl_163_al_14__r11 : Reference :=\n  ⟨⟨6, [.art 163 0 0, .para 14 0 0]⟩, ⟨6, [.art 163 0 0, .para 11 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1098⟩\ntheorem f_kt_chl_163_al_14__r11 : check corpus r_kt_chl_163_al_14__r11 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kt_chl_163_al_14__r11_blame : firstBreak corpus r_kt_chl_163_al_14__r11 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000083456, g6000083456)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 3) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140672,7 +140672,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-11-03",
         "cause": {
@@ -140696,14 +140696,14 @@
       "proof": {
         "module": "Corpus.Kt",
         "theorem": "Corpus.Kt.f_kt_chl_167b_al_6__r7",
-        "statement": "check corpus r_kt_chl_167b_al_6__r7 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kt_chl_167b_al_6__r7 = some (ymd 2026 11 3)",
-        "source": "/-- чл. 167б, ал. 6 от КТ → чл. 165 от КТ -/\ndef r_kt_chl_167b_al_6__r7 : Reference :=\n  ⟨⟨6, [.art 167 2 0, .para 6 0 0]⟩, ⟨6, [.art 165 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1136⟩\ntheorem f_kt_chl_167b_al_6__r7 : check corpus r_kt_chl_167b_al_6__r7 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000084480, g6000084480)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 8) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kt_chl_167b_al_6__r7_blame : firstBreak corpus r_kt_chl_167b_al_6__r7 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000084480, g6000084480)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 8) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kt_chl_167b_al_6__r7 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kt_chl_167b_al_6__r7 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 167б, ал. 6 от КТ → чл. 165 от КТ -/\ndef r_kt_chl_167b_al_6__r7 : Reference :=\n  ⟨⟨6, [.art 167 2 0, .para 6 0 0]⟩, ⟨6, [.art 165 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1136⟩\ntheorem f_kt_chl_167b_al_6__r7 : check corpus r_kt_chl_167b_al_6__r7 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000084480, g6000084480)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 8) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kt_chl_167b_al_6__r7_blame : firstBreak corpus r_kt_chl_167b_al_6__r7 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000084480, g6000084480)) (mem_join in_bk_Kt_10 (List.mem_of_getElem? (i := 8) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140768,7 +140768,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-11-03",
         "cause": {
@@ -140792,14 +140792,14 @@
       "proof": {
         "module": "Corpus.Kt",
         "theorem": "Corpus.Kt.f_kt_chl_354_al_2__r4",
-        "statement": "check corpus r_kt_chl_354_al_2__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_kt_chl_354_al_2__r4 = some (ymd 2026 11 3)",
-        "source": "/-- чл. 354, ал. 2 от КТ → чл. 354, ал. 1, т. 4 от КТ -/\ndef r_kt_chl_354_al_2__r4 : Reference :=\n  ⟨⟨6, [.art 354 0 0, .para 2 0 0]⟩, ⟨6, [.art 354 0 0, .para 1 0 0, .item 4 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1927⟩\ntheorem f_kt_chl_354_al_2__r4 : check corpus r_kt_chl_354_al_2__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000181248, g6000181248)) (mem_join in_bk_Kt_22 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_kt_chl_354_al_2__r4_blame : firstBreak corpus r_kt_chl_354_al_2__r4 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000181248, g6000181248)) (mem_join in_bk_Kt_22 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_kt_chl_354_al_2__r4 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_kt_chl_354_al_2__r4 = some (ymd 2026 11 3)",
+        "source": "/-- чл. 354, ал. 2 от КТ → чл. 354, ал. 1, т. 4 от КТ -/\ndef r_kt_chl_354_al_2__r4 : Reference :=\n  ⟨⟨6, [.art 354 0 0, .para 2 0 0]⟩, ⟨6, [.art 354 0 0, .para 1 0 0, .item 4 0 0]⟩, .explicit, ⟨(ymd 2026 11 3), none⟩, some 1927⟩\ntheorem f_kt_chl_354_al_2__r4 : check corpus r_kt_chl_354_al_2__r4 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (6000181248, g6000181248)) (mem_join in_bk_Kt_22 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kt_chl_354_al_2__r4_blame : firstBreak corpus r_kt_chl_354_al_2__r4 = some (ymd 2026 11 3) :=\n  (firstBreak_member parts_ok parts_asc (p := (6000181248, g6000181248)) (mem_join in_bk_Kt_22 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

@@ -26,7 +26,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 44,
       "ok": 41,
       "inactive": 0,
@@ -9487,7 +9487,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-31",
         "cause": {
@@ -9511,14 +9511,14 @@
       "proof": {
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r2",
-        "statement": "check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨20, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨20, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000014848, g20000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000014848, g20000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 29, ал. 2 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r2 : Reference :=\n  ⟨⟨20, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨20, [.art 29 0 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, none⟩\ntheorem f_zna_pzr_par_2_al_1__r2 : check corpus r_zna_pzr_par_2_al_1__r2 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000014848, g20000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r2_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r2 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000014848, g20000014848)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9571,7 +9571,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-31",
         "cause": {
@@ -9595,14 +9595,14 @@
       "proof": {
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_1__r3",
-        "statement": "check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 30 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r3 : Reference :=\n  ⟨⟨20, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨20, [.art 30 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 104⟩\ntheorem f_zna_pzr_par_2_al_1__r3 : check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000015360, g20000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r3_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000015360, g20000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31)",
+        "source": "/-- § 2, ал. 1 от ПЗР на ЗНА → чл. 30 от ЗНА -/\ndef r_zna_pzr_par_2_al_1__r3 : Reference :=\n  ⟨⟨20, [.sec .pzr 2 0 0, .para 1 0 0]⟩, ⟨20, [.art 30 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 104⟩\ntheorem f_zna_pzr_par_2_al_1__r3 : check corpus r_zna_pzr_par_2_al_1__r3 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000015360, g20000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_1__r3_blame : firstBreak corpus r_zna_pzr_par_2_al_1__r3 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000015360, g20000015360)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -9655,7 +9655,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-03-31",
         "cause": {
@@ -9679,14 +9679,14 @@
       "proof": {
         "module": "Corpus.Zna",
         "theorem": "Corpus.Zna.f_zna_pzr_par_2_al_2__r1",
-        "statement": "check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31)",
-        "source": "/-- § 2, ал. 2 от ПЗР на ЗНА → чл. 31 от ЗНА -/\ndef r_zna_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨20, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨20, [.art 31 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 105⟩\ntheorem f_zna_pzr_par_2_al_2__r1 : check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000015872, g20000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000015872, g20000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31)",
+        "source": "/-- § 2, ал. 2 от ПЗР на ЗНА → чл. 31 от ЗНА -/\ndef r_zna_pzr_par_2_al_2__r1 : Reference :=\n  ⟨⟨20, [.sec .pzr 2 0 0, .para 2 0 0]⟩, ⟨20, [.art 31 0 0]⟩, .explicit, ⟨(ymd 2026 3 31), none⟩, some 105⟩\ntheorem f_zna_pzr_par_2_al_2__r1 : check corpus r_zna_pzr_par_2_al_2__r1 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (20000015872, g20000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zna_pzr_par_2_al_2__r1_blame : firstBreak corpus r_zna_pzr_par_2_al_2__r1 = some (ymd 2026 3 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (20000015872, g20000015872)) (mem_join in_bk_Zna_1 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

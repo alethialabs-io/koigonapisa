@@ -26,7 +26,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 33,
       "ok": 33,
       "inactive": 0,
@@ -38073,7 +38073,7 @@
       },
       "intended": 319,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000057344_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000057344_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38127,7 +38127,7 @@
       },
       "intended": 883,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000182784_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000182784_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38225,7 +38225,7 @@
       },
       "intended": 319,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000057344_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000057344_26_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -38273,7 +38273,7 @@
       },
       "intended": 336,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000058880_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000058880_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38321,7 +38321,7 @@
       },
       "intended": 354,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000060416_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000060416_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38369,7 +38369,7 @@
       },
       "intended": 276,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000049664_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000049664_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38423,7 +38423,7 @@
       },
       "intended": 408,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000068608_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000068608_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38477,7 +38477,7 @@
       },
       "intended": 412,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000069120_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000069120_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38543,7 +38543,7 @@
       },
       "intended": 422,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000069632_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000069632_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38603,7 +38603,7 @@
       },
       "intended": 424,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000069632_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000069632_26_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -38663,7 +38663,7 @@
       },
       "intended": 425,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000069632_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000069632_26_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -38723,7 +38723,7 @@
       },
       "intended": 425,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000069632_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000069632_26_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -38783,7 +38783,7 @@
       },
       "intended": 420,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000069632_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000069632_26_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -38824,7 +38824,7 @@
         "from": "2021-06-02"
       },
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v3000214016_25_0",
+        "theorem": "Corpus.ZzdRefs0.v3000214016_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38872,7 +38872,7 @@
       },
       "intended": 473,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000079872_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000079872_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -38913,7 +38913,7 @@
         "from": "2021-06-02"
       },
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v3000214016_25_0",
+        "theorem": "Corpus.ZzdRefs0.v3000214016_26_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -38955,7 +38955,7 @@
       },
       "intended": 480,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000081920_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000081920_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39009,7 +39009,7 @@
       },
       "intended": 494,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000085504_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000085504_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39094,7 +39094,7 @@
         "from": "2021-06-02"
       },
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v3000214016_25_0",
+        "theorem": "Corpus.ZzdRefs0.v3000214016_26_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -39136,7 +39136,7 @@
       },
       "intended": 528,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000092160_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000092160_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39178,7 +39178,7 @@
       },
       "intended": 531,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000092672_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000092672_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39226,7 +39226,7 @@
       },
       "intended": 239,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000044544_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000044544_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39274,7 +39274,7 @@
       },
       "intended": 568,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000098816_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000098816_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39322,7 +39322,7 @@
       },
       "intended": 575,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000099840_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000099840_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39370,7 +39370,7 @@
       },
       "intended": 239,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000044544_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000044544_26_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -39424,7 +39424,7 @@
       },
       "intended": 671,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000117760_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000117760_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39472,7 +39472,7 @@
       },
       "intended": 248,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000045568_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000045568_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39520,7 +39520,7 @@
       },
       "intended": 714,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000126464_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000126464_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39562,7 +39562,7 @@
       },
       "intended": 680,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000119296_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000119296_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39610,7 +39610,7 @@
       },
       "intended": 707,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000124928_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000124928_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39664,7 +39664,7 @@
       },
       "intended": 710,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000124928_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000124928_26_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -39718,7 +39718,7 @@
       },
       "intended": 738,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25000131584_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26000131584_26_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -39762,7 +39762,7 @@
       },
       "intended": 1020,
       "kernel": {
-        "theorem": "Corpus.ZzdRefs0.v25101202048_25_0",
+        "theorem": "Corpus.ZzdRefs0.v26101202048_26_0",
         "index": 0,
         "verdict": "ok"
       }

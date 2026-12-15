@@ -28,7 +28,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 407,
       "ok": 330,
       "inactive": 74,
@@ -56808,7 +56808,7 @@
         "from": "2009-10-01"
       },
       "kernel": {
-        "theorem": "Corpus.SkRefs0.v25000044544_11_0",
+        "theorem": "Corpus.SkRefs0.v26000044544_11_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -58328,7 +58328,7 @@
         "from": "2009-10-01"
       },
       "kernel": {
-        "theorem": "Corpus.SkRefs0.v25000121344_11_0",
+        "theorem": "Corpus.SkRefs0.v26000121344_11_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -78892,7 +78892,7 @@
       },
       "kind": "absent",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2023-12-22",
         "cause": {
@@ -78937,19 +78937,19 @@
       "proof": {
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_106_al_1_t_1__r7",
-        "statement": "check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 15) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22)",
+        "source": "/-- чл. 106, ал. 1, т. 1 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_1_t_1__r7 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 1 0 0, .item 1 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_1_t_1__r7 : check corpus r_sk_chl_106_al_1_t_1__r7 (ymd 2026 12 15) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_1_t_1__r7_blame : firstBreak corpus r_sk_chl_106_al_1_t_1__r7 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 106(1), item 1 of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 106, ал. 1, т. 1 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 15.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 106(1), item 1 of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-15. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       },
       "timing": {
         "case": "ended-after-source",
@@ -79008,7 +79008,7 @@
       },
       "kind": "absent",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2023-12-22",
         "cause": {
@@ -79053,19 +79053,19 @@
       "proof": {
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_106_al_3__r1",
-        "statement": "check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 3 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 15) = .defect .absent\nfirstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22)",
+        "source": "/-- чл. 106, ал. 3 от СК → чл. 82, ал. 1, т. 1 от СК -/\ndef r_sk_chl_106_al_3__r1 : Reference :=\n  ⟨⟨11, [.art 106 0 0, .para 3 0 0]⟩, ⟨11, [.art 82 0 0, .para 1 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 305⟩\ntheorem f_sk_chl_106_al_3__r1 : check corpus r_sk_chl_106_al_3__r1 (ymd 2026 12 15) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_sk_chl_106_al_3__r1_blame : firstBreak corpus r_sk_chl_106_al_3__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000041984, g11000041984)) (mem_join in_bk_Sk_5 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "Art. 106(3) of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "чл. 106, ал. 3 от СК препраща към чл. 82, ал. 1, т. 1 от СК, която към 15.12.2026 не съществува. Не е отменена изрично: отпаднала е от 22.12.2023, когато ДВ, бр. 106 от 2023 г. дава нов текст на чл. 82, ал. 1, в който я няма. Фактите са прочетени дословно от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "Art. 106(3) of СК cites Art. 82(1), item 1 of СК, which does not exist on 2026-12-15. It was not repealed as such: it ceased on 2023-12-22, when State Gazette No. 106/2023 gave Art. 82(1) of СК a new text without it. The facts were read verbatim from ДВ. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       },
       "timing": {
         "case": "ended-after-source",
@@ -79118,7 +79118,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2023-12-22",
         "cause": {
@@ -79163,14 +79163,14 @@
       "proof": {
         "module": "Corpus.Sk",
         "theorem": "Corpus.Sk.f_sk_chl_130_al_5__r1",
-        "statement": "check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22)",
-        "source": "/-- чл. 130, ал. 5 от СК → чл. 6, ал. 4 от СК -/\ndef r_sk_chl_130_al_5__r1 : Reference :=\n  ⟨⟨11, [.art 130 0 0, .para 5 0 0]⟩, ⟨11, [.art 6 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 21⟩\ntheorem f_sk_chl_130_al_5__r1 : check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000003072, g11000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_sk_chl_130_al_5__r1_blame : firstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000003072, g11000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22)",
+        "source": "/-- чл. 130, ал. 5 от СК → чл. 6, ал. 4 от СК -/\ndef r_sk_chl_130_al_5__r1 : Reference :=\n  ⟨⟨11, [.art 130 0 0, .para 5 0 0]⟩, ⟨11, [.art 6 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2009 10 1), none⟩, some 21⟩\ntheorem f_sk_chl_130_al_5__r1 : check corpus r_sk_chl_130_al_5__r1 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (11000003072, g11000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_sk_chl_130_al_5__r1_blame : firstBreak corpus r_sk_chl_130_al_5__r1 = some (ymd 2023 12 22) :=\n  (firstBreak_member parts_ok parts_asc (p := (11000003072, g11000003072)) (mem_join in_bk_Sk_0 (List.mem_of_getElem? (i := 6) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

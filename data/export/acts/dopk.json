@@ -27,7 +27,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 2102,
       "ok": 1938,
       "inactive": 158,
@@ -283535,7 +283535,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000068608_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000068608_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283582,7 +283582,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000069120_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000069120_2_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -283635,7 +283635,7 @@
         "from": "2021-05-01"
       },
       "kernel": {
-        "theorem": "Corpus.DopkRefs1.v25000069120_2_0",
+        "theorem": "Corpus.DopkRefs1.v26000069120_2_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -342420,7 +342420,7 @@
       },
       "kind": "misdirected",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-01-01",
         "cause": {
@@ -342465,14 +342465,14 @@
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_142g_al_1__r2",
-        "statement": "check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 14) = .defect .misdirected\nfirstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 142г, ал. 1 от ДОПК → § 1а, т. 39, б. „ж“ от ДР на ДОПК -/\ndef r_dopk_chl_142g_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 142 4 0, .para 1 0 0]⟩, ⟨2, [.sec .dr 1 1 0, .item 39 0 0, .letter 7]⟩, .explicit, ⟨(ymd 2021 5 1), none⟩, some 3252⟩\ntheorem f_dopk_chl_142g_al_1__r2 : check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 14) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (2050000520, g2050000520)) (mem_join in_bk_Dopk_6103 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_dopk_chl_142g_al_1__r2_blame : firstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2050000520, g2050000520)) (mem_join in_bk_Dopk_6103 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 142г, ал. 1 от ДОПК → § 1а, т. 39, б. „ж“ от ДР на ДОПК -/\ndef r_dopk_chl_142g_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 142 4 0, .para 1 0 0]⟩, ⟨2, [.sec .dr 1 1 0, .item 39 0 0, .letter 7]⟩, .explicit, ⟨(ymd 2021 5 1), none⟩, some 3252⟩\ntheorem f_dopk_chl_142g_al_1__r2 : check corpus r_dopk_chl_142g_al_1__r2 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (2050000520, g2050000520)) (mem_join in_bk_Dopk_6103 (List.mem_of_getElem? (i := 1) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_dopk_chl_142g_al_1__r2_blame : firstBreak corpus r_dopk_chl_142g_al_1__r2 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2050000520, g2050000520)) (mem_join in_bk_Dopk_6103 (List.mem_of_getElem? (i := 1) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342530,7 +342530,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-01-01",
         "cause": {
@@ -342575,14 +342575,14 @@
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_143ya10_al_11__r5",
-        "statement": "check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 143я10, ал. 11 от ДОПК → чл. 143я10, ал. 5 от ДОПК -/\ndef r_dopk_chl_143ya10_al_11__r5 : Reference :=\n  ⟨⟨2, [.art 143 30 10, .para 11 0 0]⟩, ⟨2, [.art 143 30 10, .para 5 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, some 4048⟩\ntheorem f_dopk_chl_143ya10_al_11__r5 : check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (2000073466, g2000073466)) (mem_join in_bk_Dopk_8s2 (List.mem_of_getElem? (i := 8) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_dopk_chl_143ya10_al_11__r5_blame : firstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000073466, g2000073466)) (mem_join in_bk_Dopk_8s2 (List.mem_of_getElem? (i := 8) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 143я10, ал. 11 от ДОПК → чл. 143я10, ал. 5 от ДОПК -/\ndef r_dopk_chl_143ya10_al_11__r5 : Reference :=\n  ⟨⟨2, [.art 143 30 10, .para 11 0 0]⟩, ⟨2, [.art 143 30 10, .para 5 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, some 4048⟩\ntheorem f_dopk_chl_143ya10_al_11__r5 : check corpus r_dopk_chl_143ya10_al_11__r5 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (2000073466, g2000073466)) (mem_join in_bk_Dopk_8s2 (List.mem_of_getElem? (i := 8) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_dopk_chl_143ya10_al_11__r5_blame : firstBreak corpus r_dopk_chl_143ya10_al_11__r5 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000073466, g2000073466)) (mem_join in_bk_Dopk_8s2 (List.mem_of_getElem? (i := 8) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342641,7 +342641,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2023-01-01"
       },
@@ -342663,14 +342663,14 @@
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r2",
-        "statement": "check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 143¹¹, ал. 1 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 143 0 11, .para 1 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r2 : check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r2_blame : firstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "statement": "check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1)",
+        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 143¹¹, ал. 1 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r2 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 143 0 11, .para 1 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r2 : check corpus r_dopk_chl_278d_al_1__r2 (ymd 2026 12 15) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r2_blame : firstBreak corpus r_dopk_chl_278d_al_1__r2 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342728,7 +342728,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2023-01-01"
       },
@@ -342750,14 +342750,14 @@
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_278d_al_1__r3",
-        "statement": "check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1)",
-        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 143¹¹, ал. 4 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r3 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 143 0 11, .para 4 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r3 : check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r3_blame : firstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "statement": "check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1)",
+        "source": "/-- чл. 278д, ал. 1 от ДОПК → чл. 143¹¹, ал. 4 от ДОПК -/\ndef r_dopk_chl_278d_al_1__r3 : Reference :=\n  ⟨⟨2, [.art 278 5 0, .para 1 0 0]⟩, ⟨2, [.art 143 0 11, .para 4 0 0]⟩, .explicit, ⟨(ymd 2023 1 1), none⟩, none⟩\ntheorem f_dopk_chl_278d_al_1__r3 : check corpus r_dopk_chl_278d_al_1__r3 (ymd 2026 12 15) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_dopk_chl_278d_al_1__r3_blame : firstBreak corpus r_dopk_chl_278d_al_1__r3 = some (ymd 2023 1 1) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -342821,7 +342821,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-01-01"
       },
@@ -342843,14 +342843,14 @@
       "proof": {
         "module": "Corpus.Dopk",
         "theorem": "Corpus.Dopk.f_dopk_chl_142ya7_al_6__r1",
-        "statement": "check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1)",
-        "source": "/-- чл. 142я7, ал. 6 от ДОПК → чл. 142, ал. 2, т. 2 от ДОПК -/\ndef r_dopk_chl_142ya7_al_6__r1 : Reference :=\n  ⟨⟨2, [.art 142 30 7, .para 6 0 0]⟩, ⟨2, [.art 142 0 0, .para 2 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_dopk_chl_142ya7_al_6__r1 : check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (2000072704, g2000072704)) (mem_join in_bk_Dopk_8s0 (List.mem_of_getElem? (i := 35) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_dopk_chl_142ya7_al_6__r1_blame : firstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000072704, g2000072704)) (mem_join in_bk_Dopk_8s0 (List.mem_of_getElem? (i := 35) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1)",
+        "source": "/-- чл. 142я7, ал. 6 от ДОПК → чл. 142, ал. 2, т. 2 от ДОПК -/\ndef r_dopk_chl_142ya7_al_6__r1 : Reference :=\n  ⟨⟨2, [.art 142 30 7, .para 6 0 0]⟩, ⟨2, [.art 142 0 0, .para 2 0 0, .item 2 0 0]⟩, .explicit, ⟨(ymd 2026 1 1), none⟩, none⟩\ntheorem f_dopk_chl_142ya7_al_6__r1 : check corpus r_dopk_chl_142ya7_al_6__r1 (ymd 2026 12 15) = .defect .dangling :=\n  (check_member parts_ok parts_asc (p := (2000072704, g2000072704)) (mem_join in_bk_Dopk_8s0 (List.mem_of_getElem? (i := 35) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_dopk_chl_142ya7_al_6__r1_blame : firstBreak corpus r_dopk_chl_142ya7_al_6__r1 = some (ymd 2026 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (2000072704, g2000072704)) (mem_join in_bk_Dopk_8s0 (List.mem_of_getElem? (i := 35) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

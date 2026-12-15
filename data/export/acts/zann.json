@@ -27,7 +27,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 577,
       "ok": 484,
       "inactive": 92,
@@ -62231,7 +62231,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -62255,14 +62255,14 @@
       "proof": {
         "module": "Corpus.Zann",
         "theorem": "Corpus.Zann.f_zann_chl_83a_al_1__r162",
-        "statement": "check corpus r_zann_chl_83a_al_1__r162 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zann_chl_83a_al_1__r162 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 83а, ал. 1 от ЗАНН → чл. 303 от НК -/\ndef r_zann_chl_83a_al_1__r162 : Reference :=\n  ⟨⟨13, [.art 83 1 0, .para 1 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_chl_83a_al_1__r162 : check corpus r_zann_chl_83a_al_1__r162 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zann_chl_83a_al_1__r162_blame : firstBreak corpus r_zann_chl_83a_al_1__r162 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zann_chl_83a_al_1__r162 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zann_chl_83a_al_1__r162 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 83а, ал. 1 от ЗАНН → чл. 303 от НК -/\ndef r_zann_chl_83a_al_1__r162 : Reference :=\n  ⟨⟨13, [.art 83 1 0, .para 1 0 0]⟩, ⟨7, [.art 303 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, none⟩\ntheorem f_zann_chl_83a_al_1__r162 : check corpus r_zann_chl_83a_al_1__r162 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zann_chl_83a_al_1__r162_blame : firstBreak corpus r_zann_chl_83a_al_1__r162 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000155136, g7000155136)) (mem_join in_bk_Nk_18 (List.mem_of_getElem? (i := 18) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

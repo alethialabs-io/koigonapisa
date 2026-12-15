@@ -1,6 +1,6 @@
 {
   "act": "nk",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "complete": {
     "through": "2026-12-11",
     "evidence": "The seed's history line ends with бр. 55/2026; the history note of ДВ бр. 115/2025 (idMat=240236) lists the same issues up to бр. 87/2025, and бр. 115/2025, 27/2026 (idMat=241833), 32/2026 (idMat=242222) and 55/2026 (idMat=243857, ЗИД на ЗНИ) were found with `murtvi discover`. Checked against ДВ: 848 ops of the 58 post-2005 amending materials that `murtvi discover` resolves; every new text either appears in the seed or was replaced by a later op (the 23 issues of 2005–2009 that parliament.bg does not list were not checked). After бр. 55/2026 (#121): every one of the 56 issues from бр. 56/2026 to бр. 111/2026 (11.12.2026) was read on dv.parliament.bg, from the ДВ issue list (broeveList.faces) and every page of each issue's contents, and every law of the Народно събрание in them (63 laws, 19 of them ratifications) and every Constitutional Court act (15) was searched for the act's name: 2 laws name НК and neither amends it. КС: 3 acts name НК; none voids a provision (Решение № 18/2026, бр. 100/2026, rejects on чл. 53, ал. 1, б. „а“). Voided units are taken from the seed's own notes (РКС № 14/2000, 12/2016, 13/2022, 7/2025 whole units; partial voids are printed in full)."

@@ -26,7 +26,7 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 1313,
       "ok": 1311,
       "inactive": 0,
@@ -183820,7 +183820,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000069120_12_0",
+        "theorem": "Corpus.TzRefs1.v26000069120_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205322,7 +205322,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000117760_12_0",
+        "theorem": "Corpus.TzRefs1.v26000117760_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205369,7 +205369,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000118784_12_0",
+        "theorem": "Corpus.TzRefs1.v26000118784_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205422,7 +205422,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000119296_12_0",
+        "theorem": "Corpus.TzRefs1.v26000119296_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205475,7 +205475,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000117248_12_0",
+        "theorem": "Corpus.TzRefs1.v26000117248_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205528,7 +205528,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000118272_12_0",
+        "theorem": "Corpus.TzRefs1.v26000118272_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205581,7 +205581,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000118272_12_0",
+        "theorem": "Corpus.TzRefs1.v26000118272_12_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -205634,7 +205634,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000119296_12_0",
+        "theorem": "Corpus.TzRefs1.v26000119296_12_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -205681,7 +205681,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000120320_12_0",
+        "theorem": "Corpus.TzRefs1.v26000120320_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205734,7 +205734,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000120832_12_0",
+        "theorem": "Corpus.TzRefs1.v26000120832_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205781,7 +205781,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000121344_12_0",
+        "theorem": "Corpus.TzRefs1.v26000121344_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205828,7 +205828,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000121856_12_0",
+        "theorem": "Corpus.TzRefs1.v26000121856_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205875,7 +205875,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000122368_12_0",
+        "theorem": "Corpus.TzRefs1.v26000122368_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -219318,7 +219318,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000069120_12_0",
+        "theorem": "Corpus.TzRefs1.v26000069120_12_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -219479,7 +219479,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000069120_12_0",
+        "theorem": "Corpus.TzRefs1.v26000069120_12_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -225167,7 +225167,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000143360_12_0",
+        "theorem": "Corpus.TzRefs1.v26000143360_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225208,7 +225208,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000143872_12_0",
+        "theorem": "Corpus.TzRefs1.v26000143872_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225249,7 +225249,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000144384_12_0",
+        "theorem": "Corpus.TzRefs1.v26000144384_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225290,7 +225290,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000144896_12_0",
+        "theorem": "Corpus.TzRefs1.v26000144896_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225331,7 +225331,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000145408_12_0",
+        "theorem": "Corpus.TzRefs1.v26000145408_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225372,7 +225372,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000145920_12_0",
+        "theorem": "Corpus.TzRefs1.v26000145920_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225413,7 +225413,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000146432_12_0",
+        "theorem": "Corpus.TzRefs1.v26000146432_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225454,7 +225454,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000146944_12_0",
+        "theorem": "Corpus.TzRefs1.v26000146944_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225495,7 +225495,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000147456_12_0",
+        "theorem": "Corpus.TzRefs1.v26000147456_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225536,7 +225536,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000147968_12_0",
+        "theorem": "Corpus.TzRefs1.v26000147968_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225577,7 +225577,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000148480_12_0",
+        "theorem": "Corpus.TzRefs1.v26000148480_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225618,7 +225618,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000148992_12_0",
+        "theorem": "Corpus.TzRefs1.v26000148992_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225659,7 +225659,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000149504_12_0",
+        "theorem": "Corpus.TzRefs1.v26000149504_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225964,7 +225964,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000056320_12_0",
+        "theorem": "Corpus.TzRefs1.v26000056320_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -230115,7 +230115,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000056320_12_0",
+        "theorem": "Corpus.TzRefs1.v26000056320_12_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -231506,7 +231506,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000094720_12_0",
+        "theorem": "Corpus.TzRefs1.v26000094720_12_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -243038,7 +243038,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v25000056320_12_0",
+        "theorem": "Corpus.TzRefs1.v26000056320_12_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -246316,7 +246316,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-07-31",
         "cause": {
@@ -246340,14 +246340,14 @@
       "proof": {
         "module": "Corpus.Tz",
         "theorem": "Corpus.Tz.f_tz_chl_47_al_5__r1",
-        "statement": "check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31)",
-        "source": "/-- чл. 47, ал. 5 от ТЗ → чл. 4 от ТЗ -/\ndef r_tz_chl_47_al_5__r1 : Reference :=\n  ⟨⟨12, [.art 47 0 0, .para 5 0 0]⟩, ⟨12, [.art 4 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, some 30⟩\ntheorem f_tz_chl_47_al_5__r1 : check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000002048, g12000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_47_al_5__r1_blame : firstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000002048, g12000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31)",
+        "source": "/-- чл. 47, ал. 5 от ТЗ → чл. 4 от ТЗ -/\ndef r_tz_chl_47_al_5__r1 : Reference :=\n  ⟨⟨12, [.art 47 0 0, .para 5 0 0]⟩, ⟨12, [.art 4 0 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, some 30⟩\ntheorem f_tz_chl_47_al_5__r1 : check corpus r_tz_chl_47_al_5__r1 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (12000002048, g12000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_tz_chl_47_al_5__r1_blame : firstBreak corpus r_tz_chl_47_al_5__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (12000002048, g12000002048)) (mem_join in_bk_Tz_0 (List.mem_of_getElem? (i := 4) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -246399,7 +246399,7 @@
       },
       "kind": "dangling",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-07-31"
       },
@@ -246421,14 +246421,14 @@
       "proof": {
         "module": "Corpus.Tz",
         "theorem": "Corpus.Tz.f_tz_chl_262r_al_2__r1",
-        "statement": "check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 14) = .defect .dangling\nfirstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31)",
-        "source": "/-- чл. 262р, ал. 2 от ТЗ → чл. 488а от ГПК -/\ndef r_tz_chl_262r_al_2__r1 : Reference :=\n  ⟨⟨12, [.art 262 17 0, .para 2 0 0]⟩, ⟨3, [.art 488 1 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, none⟩\ntheorem f_tz_chl_262r_al_2__r1 : check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 14) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_tz_chl_262r_al_2__r1_blame : firstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
+        "statement": "check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 15) = .defect .dangling\nfirstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31)",
+        "source": "/-- чл. 262р, ал. 2 от ТЗ → чл. 488а от ГПК -/\ndef r_tz_chl_262r_al_2__r1 : Reference :=\n  ⟨⟨12, [.art 262 17 0, .para 2 0 0]⟩, ⟨3, [.art 488 1 0]⟩, .explicit, ⟨(ymd 2026 7 31), none⟩, none⟩\ntheorem f_tz_chl_262r_al_2__r1 : check corpus r_tz_chl_262r_al_2__r1 (ymd 2026 12 15) = .defect .dangling :=\n  (check_absent parts_ok (by decide +kernel) (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_tz_chl_262r_al_2__r1_blame : firstBreak corpus r_tz_chl_262r_al_2__r1 = some (ymd 2026 7 31) :=\n  (firstBreak_absent parts_ok (by decide +kernel)).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

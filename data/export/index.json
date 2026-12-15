@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T23:44:52Z",
-  "asOf": "2026-12-14",
+  "generatedAt": "2026-12-15T00:17:34Z",
+  "asOf": "2026-12-15",
   "demo": false,
   "acts": [
     {
@@ -31,7 +31,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 478,
         "ok": 377,
         "inactive": 99,
@@ -84,7 +84,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 2102,
         "ok": 1938,
         "inactive": 158,
@@ -130,7 +130,7 @@
       "consolidation": "partial",
       "health": {
         "score": 100.0,
-        "references": 1158,
+        "references": 1157,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -138,9 +138,9 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
-        "checked": 1149,
-        "ok": 958,
+        "asOf": "2026-12-15",
+        "checked": 1148,
+        "ok": 957,
         "inactive": 189,
         "defect": 2,
         "outOfScope": 247,
@@ -153,8 +153,8 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1396,
-        "inScope": 1149,
+        "extracted": 1395,
+        "inScope": 1148,
         "outside": 211,
         "wholeAct": 36,
         "steps": 593,
@@ -191,7 +191,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 47,
         "ok": 47,
         "inactive": 0,
@@ -236,7 +236,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 3815,
+        "references": 3824,
         "findings": {
           "proven": 0,
           "probable": 9,
@@ -244,12 +244,12 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
-        "checked": 4876,
-        "ok": 3180,
+        "asOf": "2026-12-15",
+        "checked": 4892,
+        "ok": 3196,
         "inactive": 1669,
         "defect": 27,
-        "outOfScope": 672,
+        "outOfScope": 666,
         "unchecked": 0,
         "modules": [
           "Corpus.KsoRefs0",
@@ -259,10 +259,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 5548,
-        "inScope": 4876,
-        "outside": 460,
-        "wholeAct": 212,
+        "extracted": 5558,
+        "inScope": 4892,
+        "outside": 444,
+        "wholeAct": 222,
         "steps": 624,
         "failedSteps": 11,
         "failedAnnexSteps": 0,
@@ -297,7 +297,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 794,
         "ok": 787,
         "inactive": 0,
@@ -341,7 +341,7 @@
       "consolidation": "complete",
       "health": {
         "score": 99.9,
-        "references": 1449,
+        "references": 1452,
         "findings": {
           "proven": 0,
           "probable": 0,
@@ -349,12 +349,12 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 1400,
         "ok": 1392,
         "inactive": 0,
         "defect": 8,
-        "outOfScope": 49,
+        "outOfScope": 52,
         "unchecked": 0,
         "modules": [
           "Corpus.NkRefs0",
@@ -364,10 +364,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1449,
+        "extracted": 1452,
         "inScope": 1400,
         "outside": 10,
-        "wholeAct": 39,
+        "wholeAct": 42,
         "steps": 0,
         "failedSteps": 0,
         "failedAnnexSteps": 0,
@@ -404,12 +404,12 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 3499,
         "ok": 1570,
         "inactive": 1923,
         "defect": 6,
-        "outOfScope": 152,
+        "outOfScope": 153,
         "unchecked": 0,
         "modules": [
           "Corpus.NpkRefs0",
@@ -420,10 +420,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 3651,
+        "extracted": 3652,
         "inScope": 3499,
         "outside": 50,
-        "wholeAct": 102,
+        "wholeAct": 103,
         "steps": 1036,
         "failedSteps": 3,
         "failedAnnexSteps": 0,
@@ -460,7 +460,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 2729,
         "ok": 1831,
         "inactive": 877,
@@ -515,7 +515,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 1336,
         "ok": 630,
         "inactive": 706,
@@ -569,7 +569,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 407,
         "ok": 330,
         "inactive": 74,
@@ -621,7 +621,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 1313,
         "ok": 1311,
         "inactive": 0,
@@ -675,7 +675,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 577,
         "ok": 484,
         "inactive": 92,
@@ -721,7 +721,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.9,
-        "references": 2767,
+        "references": 2765,
         "findings": {
           "proven": 0,
           "probable": 2,
@@ -729,9 +729,9 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
-        "checked": 3871,
-        "ok": 2374,
+        "asOf": "2026-12-15",
+        "checked": 3869,
+        "ok": 2372,
         "inactive": 1488,
         "defect": 9,
         "outOfScope": 582,
@@ -744,8 +744,8 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 4453,
-        "inScope": 3871,
+        "extracted": 4451,
+        "inScope": 3869,
         "outside": 188,
         "wholeAct": 394,
         "steps": 1589,
@@ -775,21 +775,21 @@
       "status": "in-force",
       "consolidation": "partial",
       "health": {
-        "score": 99.9,
-        "references": 927,
+        "score": 99.8,
+        "references": 929,
         "findings": {
           "proven": 0,
-          "probable": 1,
+          "probable": 2,
           "signal": 2
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
-        "checked": 1673,
-        "ok": 762,
-        "inactive": 908,
-        "defect": 3,
-        "outOfScope": 387,
+        "asOf": "2026-12-15",
+        "checked": 1723,
+        "ok": 771,
+        "inactive": 948,
+        "defect": 4,
+        "outOfScope": 341,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdflRefs0"
@@ -798,10 +798,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2060,
-        "inScope": 1673,
-        "outside": 222,
-        "wholeAct": 165,
+        "extracted": 2064,
+        "inScope": 1723,
+        "outside": 172,
+        "wholeAct": 169,
         "steps": 660,
         "failedSteps": 6,
         "failedAnnexSteps": 3,
@@ -837,12 +837,12 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
-        "checked": 323,
-        "ok": 303,
+        "asOf": "2026-12-15",
+        "checked": 324,
+        "ok": 304,
         "inactive": 14,
         "defect": 6,
-        "outOfScope": 60,
+        "outOfScope": 59,
         "unchecked": 0,
         "modules": [
           "Corpus.ZdslRefs0"
@@ -852,8 +852,8 @@
       },
       "coverage": {
         "extracted": 383,
-        "inScope": 323,
-        "outside": 18,
+        "inScope": 324,
+        "outside": 17,
         "wholeAct": 42,
         "steps": 59,
         "failedSteps": 2,
@@ -891,7 +891,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 1514,
         "ok": 984,
         "inactive": 528,
@@ -945,7 +945,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 2482,
         "ok": 1731,
         "inactive": 743,
@@ -992,7 +992,7 @@
       "consolidation": "partial",
       "health": {
         "score": 99.8,
-        "references": 1243,
+        "references": 1244,
         "findings": {
           "proven": 0,
           "probable": 3,
@@ -1000,9 +1000,9 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
-        "checked": 1469,
-        "ok": 1025,
+        "asOf": "2026-12-15",
+        "checked": 1470,
+        "ok": 1026,
         "inactive": 439,
         "defect": 5,
         "outOfScope": 281,
@@ -1014,10 +1014,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 1750,
-        "inScope": 1469,
-        "outside": 152,
-        "wholeAct": 129,
+        "extracted": 1751,
+        "inScope": 1470,
+        "outside": 151,
+        "wholeAct": 130,
         "steps": 715,
         "failedSteps": 7,
         "failedAnnexSteps": 5,
@@ -1052,7 +1052,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 44,
         "ok": 41,
         "inactive": 0,
@@ -1106,7 +1106,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 2801,
         "ok": 1731,
         "inactive": 1051,
@@ -1130,6 +1130,60 @@
         "failedAnnexSteps": 1,
         "signalRanges": 2,
         "deliberate": 1
+      }
+    },
+    {
+      "slug": "zovsrb",
+      "kind": "zakon",
+      "title": "Закон за отбраната и въоръжените сили на Република България",
+      "short": "ЗОВСРБ",
+      "promulgated": {
+        "year": 2009,
+        "number": 35,
+        "date": "2009-05-12",
+        "idObj": 1053
+      },
+      "lastAmended": {
+        "year": 2026,
+        "number": 55,
+        "date": "2026-06-16",
+        "idObj": 12562
+      },
+      "status": "in-force",
+      "consolidation": "partial",
+      "health": {
+        "score": 99.9,
+        "references": 627,
+        "findings": {
+          "proven": 0,
+          "probable": 1,
+          "signal": 1
+        }
+      },
+      "kernel": {
+        "asOf": "2026-12-15",
+        "checked": 858,
+        "ok": 535,
+        "inactive": 321,
+        "defect": 2,
+        "outOfScope": 132,
+        "unchecked": 0,
+        "modules": [
+          "Corpus.ZovsrbRefs0"
+        ],
+        "lemma": "Murtvi.ok_of_map",
+        "leanVersion": "4.36.0"
+      },
+      "coverage": {
+        "extracted": 990,
+        "inScope": 858,
+        "outside": 21,
+        "wholeAct": 111,
+        "steps": 891,
+        "failedSteps": 7,
+        "failedAnnexSteps": 0,
+        "signalRanges": 1,
+        "deliberate": 0
       }
     },
     {
@@ -1161,7 +1215,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 609,
         "ok": 322,
         "inactive": 287,
@@ -1207,7 +1261,7 @@
       "consolidation": "partial",
       "health": {
         "score": 98.6,
-        "references": 1196,
+        "references": 1197,
         "findings": {
           "proven": 0,
           "probable": 16,
@@ -1215,12 +1269,12 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 1959,
         "ok": 1060,
         "inactive": 852,
         "defect": 47,
-        "outOfScope": 133,
+        "outOfScope": 134,
         "unchecked": 0,
         "modules": [
           "Corpus.ZsvRefs0",
@@ -1230,10 +1284,10 @@
         "leanVersion": "4.36.0"
       },
       "coverage": {
-        "extracted": 2092,
+        "extracted": 2093,
         "inScope": 1959,
         "outside": 43,
-        "wholeAct": 90,
+        "wholeAct": 91,
         "steps": 1796,
         "failedSteps": 6,
         "failedAnnexSteps": 0,
@@ -1268,7 +1322,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 1334,
         "ok": 1330,
         "inactive": 0,
@@ -1320,7 +1374,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 33,
         "ok": 33,
         "inactive": 0,
@@ -1374,7 +1428,7 @@
         }
       },
       "kernel": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "checked": 180,
         "ok": 154,
         "inactive": 25,
@@ -1401,19 +1455,19 @@
     }
   ],
   "totals": {
-    "acts": 26,
-    "references": 30413,
+    "acts": 27,
+    "references": 31053,
     "proven": 0,
-    "probable": 79,
-    "signal": 91,
-    "extracted": 43561,
-    "inScope": 38999,
-    "checked": 38999,
-    "outside": 2267,
-    "wholeAct": 2295,
-    "steps": 13731,
-    "failedSteps": 536,
-    "signalRanges": 47,
+    "probable": 81,
+    "signal": 92,
+    "extracted": 44568,
+    "inScope": 39922,
+    "checked": 39922,
+    "outside": 2220,
+    "wholeAct": 2426,
+    "steps": 14622,
+    "failedSteps": 543,
+    "signalRanges": 48,
     "deliberate": 22
   }
 }

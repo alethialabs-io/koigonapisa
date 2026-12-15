@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 2767,
+      "references": 2765,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -28,9 +28,9 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
-      "checked": 3871,
-      "ok": 2374,
+      "asOf": "2026-12-15",
+      "checked": 3869,
+      "ok": 2372,
       "inactive": 1488,
       "defect": 9,
       "outOfScope": 582,
@@ -43,8 +43,8 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 4453,
-      "inScope": 3871,
+      "extracted": 4451,
+      "inScope": 3869,
       "outside": 188,
       "wholeAct": 394,
       "steps": 1589,
@@ -336487,7 +336487,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 36,
+        "index": 34,
         "verdict": "ok"
       }
     },
@@ -336547,7 +336547,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 37,
+        "index": 35,
         "verdict": "ok"
       }
     },
@@ -336775,7 +336775,7 @@
       "intended": 2739,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 38,
+        "index": 36,
         "verdict": "inactive"
       }
     },
@@ -336836,7 +336836,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 39,
+        "index": 37,
         "verdict": "inactive"
       }
     },
@@ -336950,7 +336950,7 @@
       "intended": 2739,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 40,
+        "index": 38,
         "verdict": "ok"
       }
     },
@@ -337010,7 +337010,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 41,
+        "index": 39,
         "verdict": "ok"
       }
     },
@@ -337233,7 +337233,7 @@
       "intended": 2739,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 42,
+        "index": 40,
         "verdict": "ok"
       }
     },
@@ -337293,7 +337293,7 @@
       "intended": 2744,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 43,
+        "index": 41,
         "verdict": "ok"
       }
     },
@@ -337401,7 +337401,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 44,
+        "index": 42,
         "verdict": "ok"
       }
     },
@@ -337522,7 +337522,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 45,
+        "index": 43,
         "verdict": "ok"
       }
     },
@@ -408957,7 +408957,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 27,
+        "index": 25,
         "verdict": "ok"
       }
     },
@@ -409023,7 +409023,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 28,
+        "index": 26,
         "verdict": "ok"
       }
     },
@@ -410572,7 +410572,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 31,
+        "index": 29,
         "verdict": "ok"
       }
     },
@@ -410790,7 +410790,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 32,
+        "index": 30,
         "verdict": "ok"
       }
     },
@@ -483443,7 +483443,7 @@
       "intended": 2748,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 34,
+        "index": 32,
         "verdict": "ok"
       }
     },
@@ -483551,7 +483551,7 @@
       "intended": 2749,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 35,
+        "index": 33,
         "verdict": "ok"
       }
     },
@@ -513098,7 +513098,7 @@
         "from": "2020-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZddsRefs1.v24000032768_14_0",
+        "theorem": "Corpus.ZddsRefs1.v25000032768_14_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -515518,9 +515518,9 @@
         "slug": "chl-14a/al-5/t-1"
       },
       "kind": "explicit",
-      "quote": "по ал. 5, т. 1 – 3",
+      "quote": "по ал. 5, т. 1",
       "start": 78,
-      "end": 96,
+      "end": 92,
       "live": {
         "from": "2021-07-01"
       },
@@ -515528,126 +515528,6 @@
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
         "index": 19,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdds-chl-14a-al-6--r3",
-      "src": {
-        "act": "zdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 14,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 14а, ал. 6 от ЗДДС",
-        "slug": "chl-14a/al-6"
-      },
-      "tgt": {
-        "act": "zdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 14,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 2,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 14а, ал. 5, т. 2 от ЗДДС",
-        "slug": "chl-14a/al-5/t-2"
-      },
-      "kind": "explicit",
-      "quote": "по ал. 5, т. 1 – 3",
-      "start": 78,
-      "end": 96,
-      "live": {
-        "from": "2021-07-01"
-      },
-      "intended": 2739,
-      "kernel": {
-        "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 20,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "zdds-chl-14a-al-6--r4",
-      "src": {
-        "act": "zdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 14,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 6,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 14а, ал. 6 от ЗДДС",
-        "slug": "chl-14a/al-6"
-      },
-      "tgt": {
-        "act": "zdds",
-        "path": [
-          {
-            "t": "art",
-            "n": 14,
-            "s": 1,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 5,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "item",
-            "n": 3,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 14а, ал. 5, т. 3 от ЗДДС",
-        "slug": "chl-14a/al-5/t-3"
-      },
-      "kind": "explicit",
-      "quote": "по ал. 5, т. 1 – 3",
-      "start": 78,
-      "end": 96,
-      "live": {
-        "from": "2021-07-01"
-      },
-      "intended": 2740,
-      "kernel": {
-        "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 21,
         "verdict": "ok"
       }
     },
@@ -515714,7 +515594,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 22,
+        "index": 20,
         "verdict": "ok"
       }
     },
@@ -515780,7 +515660,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 23,
+        "index": 21,
         "verdict": "inactive"
       }
     },
@@ -515834,7 +515714,7 @@
       "intended": 2742,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 24,
+        "index": 22,
         "verdict": "ok"
       }
     },
@@ -515888,7 +515768,7 @@
       "intended": 2745,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 25,
+        "index": 23,
         "verdict": "ok"
       }
     },
@@ -515987,7 +515867,7 @@
       "intended": 2737,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 26,
+        "index": 24,
         "verdict": "ok"
       }
     },
@@ -518603,7 +518483,7 @@
       "intended": 2743,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 46,
+        "index": 44,
         "verdict": "ok"
       }
     },
@@ -520354,7 +520234,7 @@
       "intended": 2738,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 29,
+        "index": 27,
         "verdict": "ok"
       }
     },
@@ -520426,7 +520306,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 30,
+        "index": 28,
         "verdict": "ok"
       }
     },
@@ -527364,7 +527244,7 @@
       "intended": 2740,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 33,
+        "index": 31,
         "verdict": "ok"
       }
     },
@@ -530147,7 +530027,7 @@
       "intended": 2750,
       "kernel": {
         "theorem": "Corpus.ZddsRefs0.v14000007176_14_0",
-        "index": 47,
+        "index": 45,
         "verdict": "ok"
       }
     },
@@ -570569,7 +570449,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2010-01-01",
         "cause": {
@@ -570614,14 +570494,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_168_al_8__r5",
-        "statement": "check corpus r_zdds_chl_168_al_8__r5 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_168_al_8__r5 = some (ymd 2010 1 1)",
-        "source": "/-- чл. 168, ал. 8 от ЗДДС → чл. 114, ал. 1, т. 6 от ЗДДС -/\ndef r_zdds_chl_168_al_8__r5 : Reference :=\n  ⟨⟨14, [.art 168 0 0, .para 8 0 0]⟩, ⟨14, [.art 114 0 0, .para 1 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 874⟩\ntheorem f_zdds_chl_168_al_8__r5 : check corpus r_zdds_chl_168_al_8__r5 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000058368, g14000058368)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_168_al_8__r5_blame : firstBreak corpus r_zdds_chl_168_al_8__r5 = some (ymd 2010 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000058368, g14000058368)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_168_al_8__r5 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_168_al_8__r5 = some (ymd 2010 1 1)",
+        "source": "/-- чл. 168, ал. 8 от ЗДДС → чл. 114, ал. 1, т. 6 от ЗДДС -/\ndef r_zdds_chl_168_al_8__r5 : Reference :=\n  ⟨⟨14, [.art 168 0 0, .para 8 0 0]⟩, ⟨14, [.art 114 0 0, .para 1 0 0, .item 6 0 0]⟩, .explicit, ⟨(ymd 2007 1 1), none⟩, some 874⟩\ntheorem f_zdds_chl_168_al_8__r5 : check corpus r_zdds_chl_168_al_8__r5 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000058368, g14000058368)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 2) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_168_al_8__r5_blame : firstBreak corpus r_zdds_chl_168_al_8__r5 = some (ymd 2010 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000058368, g14000058368)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 2) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570704,7 +570584,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -570749,14 +570629,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_m__r8",
-        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r8 = some (ymd 2015 1 1)",
-        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r8 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 8]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1764⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r8 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r8_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r8 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r8 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r8 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r8 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 8]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1764⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r8 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r8 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r8_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r8 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570839,7 +570719,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -570884,14 +570764,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_m__r9",
-        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r9 = some (ymd 2015 1 1)",
-        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r9 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 9]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1765⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r9 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r9_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r9 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r9 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r9 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r9 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 9]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1765⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r9 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r9 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r9_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r9 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -570974,7 +570854,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -571019,14 +570899,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_m__r10",
-        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r10 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r10 = some (ymd 2015 1 1)",
-        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r10 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 11]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1766⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r10 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r10 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r10_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r10 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_m__r10 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r10 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „м“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_m__r10 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 13]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 11]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1766⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r10 : check corpus r_zdds_chl_21_al_5_t_2_b_m__r10 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_m__r10_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_m__r10 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571109,7 +570989,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -571154,14 +571034,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_n__r8",
-        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r8 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r8 = some (ymd 2015 1 1)",
-        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r8 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 8]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1764⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r8 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r8 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r8_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r8 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r8 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r8 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „з“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r8 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 8]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1764⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r8 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r8 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r8_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r8 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571244,7 +571124,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -571289,14 +571169,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_n__r9",
-        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r9 = some (ymd 2015 1 1)",
-        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r9 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 9]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1765⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r9 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r9_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r9 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r9 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r9 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „и“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r9 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 9]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1765⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r9 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r9 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r9_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r9 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571379,7 +571259,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -571424,14 +571304,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_chl_21_al_5_t_2_b_n__r10",
-        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r10 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r10 = some (ymd 2015 1 1)",
-        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r10 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 11]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1766⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r10 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r10 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r10_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r10 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_chl_21_al_5_t_2_b_n__r10 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r10 = some (ymd 2015 1 1)",
+        "source": "/-- чл. 21, ал. 5, т. 2, б. „н“ от ЗДДС → чл. 21, ал. 5, т. 2, б. „к“ от ЗДДС -/\ndef r_zdds_chl_21_al_5_t_2_b_n__r10 : Reference :=\n  ⟨⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 14]⟩, ⟨14, [.art 21 0 0, .para 5 0 0, .item 2 0 0, .letter 11]⟩, .explicit, ⟨(ymd 2010 1 1), none⟩, some 1766⟩\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r10 : check corpus r_zdds_chl_21_al_5_t_2_b_n__r10 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_chl_21_al_5_t_2_b_n__r10_blame : firstBreak corpus r_zdds_chl_21_al_5_t_2_b_n__r10 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000010752, g14000010752)) (mem_join in_bk_Zdds_1 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571485,7 +571365,7 @@
       },
       "kind": "repealed",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2016-01-01",
         "cause": {
@@ -571531,14 +571411,14 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_pzr_par_15b__r3",
-        "statement": "check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1)",
-        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 7 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r3 : Reference :=\n  ⟨⟨14, [.sec .pzr 15 2 0]⟩, ⟨14, [.art 118 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1893⟩\ntheorem f_zdds_pzr_par_15b__r3 : check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r3_blame : firstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1)",
+        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 7 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r3 : Reference :=\n  ⟨⟨14, [.sec .pzr 15 2 0]⟩, ⟨14, [.art 118 0 0, .para 7 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1893⟩\ntheorem f_zdds_pzr_par_15b__r3 : check corpus r_zdds_pzr_par_15b__r3 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r3_blame : firstBreak corpus r_zdds_pzr_par_15b__r3 = some (ymd 2016 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -571597,7 +571477,7 @@
       },
       "kind": "absent",
       "tier": "probable",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2015-01-01",
         "cause": {
@@ -571643,19 +571523,19 @@
       "proof": {
         "module": "Corpus.Zdds",
         "theorem": "Corpus.Zdds.f_zdds_pzr_par_15b__r5",
-        "statement": "check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .absent\nfirstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1)",
-        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 9, т. 1 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r5 : Reference :=\n  ⟨⟨14, [.sec .pzr 15 2 0]⟩, ⟨14, [.art 118 0 0, .para 9 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1947⟩\ntheorem f_zdds_pzr_par_15b__r5 : check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 14) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r5_blame : firstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 15) = .defect .absent\nfirstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1)",
+        "source": "/-- § 15б от ПЗР на ЗДДС → чл. 118, ал. 9, т. 1 от ЗДДС -/\ndef r_zdds_pzr_par_15b__r5 : Reference :=\n  ⟨⟨14, [.sec .pzr 15 2 0]⟩, ⟨14, [.art 118 0 0, .para 9 0 0, .item 1 0 0]⟩, .explicit, ⟨(ymd 2013 3 8), none⟩, some 1947⟩\ntheorem f_zdds_pzr_par_15b__r5 : check corpus r_zdds_pzr_par_15b__r5 (ymd 2026 12 15) = .defect .absent :=\n  (check_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zdds_pzr_par_15b__r5_blame : firstBreak corpus r_zdds_pzr_par_15b__r5 = some (ymd 2015 1 1) :=\n  (firstBreak_member parts_ok parts_asc (p := (14000060416, g14000060416)) (mem_join in_bk_Zdds_7s0 (List.mem_of_getElem? (i := 7) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
-        "bg": "§ 15б от ПЗР на ЗДДС препраща към чл. 118, ал. 9, т. 1 от ЗДДС, която към 14.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2015, когато ДВ, бр. 107 от 2014 г. дава нов текст на чл. 118, ал. 9, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 15б of the Transitional and Final Provisions of ЗДДС cites Art. 118(9), item 1 of ЗДДС, which does not exist on 2026-12-14. It was not repealed as such: it ceased on 2015-01-01, when State Gazette No. 107/2014 gave Art. 118(9) of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
+        "bg": "§ 15б от ПЗР на ЗДДС препраща към чл. 118, ал. 9, т. 1 от ЗДДС, която към 15.12.2026 не съществува. Не е отменена изрично: отпаднала е от 01.01.2015, когато ДВ, бр. 107 от 2014 г. дава нов текст на чл. 118, ал. 9, в който я няма. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
+        "en": "§ 15б of the Transitional and Final Provisions of ЗДДС cites Art. 118(9), item 1 of ЗДДС, which does not exist on 2026-12-15. It was not repealed as such: it ceased on 2015-01-01, when State Gazette No. 107/2014 gave Art. 118(9) of ЗДДС a new text without it. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
       },
       "timing": {
         "case": "ended-after-source",

@@ -19,7 +19,7 @@
     "consolidation": "partial",
     "health": {
       "score": 100.0,
-      "references": 1158,
+      "references": 1157,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -27,9 +27,9 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
-      "checked": 1149,
-      "ok": 958,
+      "asOf": "2026-12-15",
+      "checked": 1148,
+      "ok": 957,
       "inactive": 189,
       "defect": 2,
       "outOfScope": 247,
@@ -42,8 +42,8 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1396,
-      "inScope": 1149,
+      "extracted": 1395,
+      "inScope": 1148,
       "outside": 211,
       "wholeAct": 36,
       "steps": 593,
@@ -224188,9 +224188,9 @@
         "slug": "chl-140a"
       },
       "kind": "explicit",
-      "quote": "по чл. 140а – 85",
+      "quote": "по чл. 140а",
       "start": 348,
-      "end": 364,
+      "end": 359,
       "live": {
         "from": "2025-07-12"
       },
@@ -224198,54 +224198,6 @@
       "kernel": {
         "theorem": "Corpus.GpkRefs0.v3000071688_3_0",
         "index": 27,
-        "verdict": "ok"
-      }
-    },
-    {
-      "id": "gpk-chl-78-al-9--r4",
-      "src": {
-        "act": "gpk",
-        "path": [
-          {
-            "t": "art",
-            "n": 78,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 9,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 78, ал. 9 от ГПК",
-        "slug": "chl-78/al-9"
-      },
-      "tgt": {
-        "act": "gpk",
-        "path": [
-          {
-            "t": "art",
-            "n": 85,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 85 от ГПК",
-        "slug": "chl-85"
-      },
-      "kind": "explicit",
-      "quote": "по чл. 140а – 85",
-      "start": 348,
-      "end": 364,
-      "live": {
-        "from": "2025-07-12"
-      },
-      "intended": 303,
-      "kernel": {
-        "theorem": "Corpus.GpkRefs0.v3000043520_3_0",
-        "index": 0,
         "verdict": "ok"
       }
     },
@@ -224551,7 +224503,7 @@
       "intended": 303,
       "kernel": {
         "theorem": "Corpus.GpkRefs0.v3000043520_3_0",
-        "index": 1,
+        "index": 0,
         "verdict": "ok"
       }
     },
@@ -224893,7 +224845,7 @@
       "intended": 303,
       "kernel": {
         "theorem": "Corpus.GpkRefs0.v3000043520_3_0",
-        "index": 2,
+        "index": 1,
         "verdict": "ok"
       }
     },
@@ -229055,7 +229007,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092160_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -229102,7 +229054,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092672_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -236222,7 +236174,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000009728_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000009728_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -236810,7 +236762,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092160_3_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -236863,7 +236815,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092672_3_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -237391,7 +237343,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092160_3_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -237438,7 +237390,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092672_3_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -239917,7 +239869,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v23000004608_3_0",
+        "theorem": "Corpus.GpkRefs1.v24000004608_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -240568,7 +240520,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000081920_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000081920_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -240622,7 +240574,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000088576_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000088576_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -241456,7 +241408,7 @@
         "to": "2017-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092160_3_0",
         "index": 5,
         "verdict": "inactive"
       }
@@ -241504,7 +241456,7 @@
         "to": "2017-12-22"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092672_3_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -242101,7 +242053,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092160_3_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -242149,7 +242101,7 @@
         "to": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092672_3_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -242736,7 +242688,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092160_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092160_3_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -242783,7 +242735,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000092672_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000092672_3_0",
         "index": 5,
         "verdict": "ok"
       }
@@ -245239,7 +245191,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000023040_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000023040_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -245281,7 +245233,7 @@
         "to": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000023040_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000023040_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -245323,7 +245275,7 @@
         "to": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000025088_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000025088_3_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -247416,7 +247368,7 @@
         "from": "2008-03-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000094720_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000094720_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -270803,7 +270755,7 @@
         "to": "2018-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v23000168448_3_0",
+        "theorem": "Corpus.GpkRefs1.v24000168448_3_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -270857,7 +270809,7 @@
         "to": "2018-09-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v23000168448_3_0",
+        "theorem": "Corpus.GpkRefs1.v24000168448_3_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -273444,7 +273396,7 @@
         "from": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000023040_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000023040_3_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -273491,7 +273443,7 @@
         "from": "2017-10-31"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000025088_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000025088_3_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -279582,7 +279534,7 @@
         "from": "2021-06-30"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v23000184376_3_0",
+        "theorem": "Corpus.GpkRefs1.v24000184376_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -286922,7 +286874,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000081920_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000081920_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -286981,7 +286933,7 @@
         "from": "2025-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.GpkRefs1.v25000088576_3_0",
+        "theorem": "Corpus.GpkRefs1.v26000088576_3_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -291513,7 +291465,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2017-10-31",
         "cause": {
@@ -291558,14 +291510,14 @@
       "proof": {
         "module": "Corpus.Gpk",
         "theorem": "Corpus.Gpk.f_gpk_chl_47_al_7__r4",
-        "statement": "check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31)",
-        "source": "/-- чл. 47, ал. 7 от ГПК → чл. 47, ал. 4 от ГПК -/\ndef r_gpk_chl_47_al_7__r4 : Reference :=\n  ⟨⟨3, [.art 47 0 0, .para 7 0 0]⟩, ⟨3, [.art 47 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, some 159⟩\ntheorem f_gpk_chl_47_al_7__r4 : check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (3000024064, g3000024064)) (mem_join in_bk_Gpk_2 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_gpk_chl_47_al_7__r4_blame : firstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000024064, g3000024064)) (mem_join in_bk_Gpk_2 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31)",
+        "source": "/-- чл. 47, ал. 7 от ГПК → чл. 47, ал. 4 от ГПК -/\ndef r_gpk_chl_47_al_7__r4 : Reference :=\n  ⟨⟨3, [.art 47 0 0, .para 7 0 0]⟩, ⟨3, [.art 47 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2008 3 1), none⟩, some 159⟩\ntheorem f_gpk_chl_47_al_7__r4 : check corpus r_gpk_chl_47_al_7__r4 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (3000024064, g3000024064)) (mem_join in_bk_Gpk_2 (List.mem_of_getElem? (i := 17) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_gpk_chl_47_al_7__r4_blame : firstBreak corpus r_gpk_chl_47_al_7__r4 = some (ymd 2017 10 31) :=\n  (firstBreak_member parts_ok parts_asc (p := (3000024064, g3000024064)) (mem_join in_bk_Gpk_2 (List.mem_of_getElem? (i := 17) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

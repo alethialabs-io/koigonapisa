@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 1449,
+      "references": 1452,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -26,12 +26,12 @@
       }
     },
     "kernel": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "checked": 1400,
       "ok": 1392,
       "inactive": 0,
       "defect": 8,
-      "outOfScope": 49,
+      "outOfScope": 52,
       "unchecked": 0,
       "modules": [
         "Corpus.NkRefs0",
@@ -41,10 +41,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1449,
+      "extracted": 1452,
       "inScope": 1400,
       "outside": 10,
-      "wholeAct": 39,
+      "wholeAct": 42,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -162573,6 +162573,44 @@
         "slug": "chl-274a/al-1"
       },
       "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 127,
+      "end": 187,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "nk-chl-274a-al-1--r3",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 274,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 274а, ал. 1 от НК",
+        "slug": "chl-274a/al-1"
+      },
+      "tgt": {
         "act": "zsv",
         "path": [],
         "label": "ЗСВ",
@@ -162683,6 +162721,44 @@
     },
     {
       "id": "nk-chl-274a-al-3--r2",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 274,
+            "s": 1,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 274а, ал. 3 от НК",
+        "slug": "chl-274a/al-3"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 197,
+      "end": 257,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "nk-chl-274a-al-3--r3",
       "src": {
         "act": "nk",
         "path": [
@@ -188714,6 +188790,44 @@
       }
     },
     {
+      "id": "nk-chl-371-b-a--r1",
+      "src": {
+        "act": "nk",
+        "path": [
+          {
+            "t": "art",
+            "n": 371,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 371, б. „а“ от НК",
+        "slug": "chl-371/b-a"
+      },
+      "tgt": {
+        "act": "zovsrb",
+        "path": [],
+        "label": "ЗОВСРБ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за отбраната и въоръжените сили на Република България",
+      "start": 19,
+      "end": 79,
+      "live": {
+        "from": "2026-06-20"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
       "id": "nk-chl-378-al-1--r1",
       "src": {
         "act": "nk",
@@ -193309,7 +193423,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193333,14 +193447,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_58a_al_5__r9",
-        "statement": "check corpus r_nk_chl_58a_al_5__r9 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_58a_al_5__r9 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 58а, ал. 5 от НК → чл. 37, ал. 1, т. 5 от НК -/\ndef r_nk_chl_58a_al_5__r9 : Reference :=\n  ⟨⟨7, [.art 58 1 0, .para 5 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 5 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 153⟩\ntheorem f_nk_chl_58a_al_5__r9 : check corpus r_nk_chl_58a_al_5__r9 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_58a_al_5__r9_blame : firstBreak corpus r_nk_chl_58a_al_5__r9 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_58a_al_5__r9 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_58a_al_5__r9 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 58а, ал. 5 от НК → чл. 37, ал. 1, т. 5 от НК -/\ndef r_nk_chl_58a_al_5__r9 : Reference :=\n  ⟨⟨7, [.art 58 1 0, .para 5 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 5 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 153⟩\ntheorem f_nk_chl_58a_al_5__r9 : check corpus r_nk_chl_58a_al_5__r9 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_58a_al_5__r9_blame : firstBreak corpus r_nk_chl_58a_al_5__r9 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193405,7 +193519,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193429,14 +193543,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_58a_al_5__r12",
-        "statement": "check corpus r_nk_chl_58a_al_5__r12 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_58a_al_5__r12 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 58а, ал. 5 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_58a_al_5__r12 : Reference :=\n  ⟨⟨7, [.art 58 1 0, .para 5 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_58a_al_5__r12 : check corpus r_nk_chl_58a_al_5__r12 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_58a_al_5__r12_blame : firstBreak corpus r_nk_chl_58a_al_5__r12 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_58a_al_5__r12 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_58a_al_5__r12 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 58а, ал. 5 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_58a_al_5__r12 : Reference :=\n  ⟨⟨7, [.art 58 1 0, .para 5 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_58a_al_5__r12 : check corpus r_nk_chl_58a_al_5__r12 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_58a_al_5__r12_blame : firstBreak corpus r_nk_chl_58a_al_5__r12 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193495,7 +193609,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193519,14 +193633,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_78a_al_7__r2",
-        "statement": "check corpus r_nk_chl_78a_al_7__r2 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_78a_al_7__r2 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 78а, ал. 7 от НК → чл. 78а, ал. 2 от НК -/\ndef r_nk_chl_78a_al_7__r2 : Reference :=\n  ⟨⟨7, [.art 78 1 0, .para 7 0 0]⟩, ⟨7, [.art 78 1 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 398⟩\ntheorem f_nk_chl_78a_al_7__r2 : check corpus r_nk_chl_78a_al_7__r2 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_78a_al_7__r2_blame : firstBreak corpus r_nk_chl_78a_al_7__r2 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_78a_al_7__r2 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_78a_al_7__r2 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 78а, ал. 7 от НК → чл. 78а, ал. 2 от НК -/\ndef r_nk_chl_78a_al_7__r2 : Reference :=\n  ⟨⟨7, [.art 78 1 0, .para 7 0 0]⟩, ⟨7, [.art 78 1 0, .para 2 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 398⟩\ntheorem f_nk_chl_78a_al_7__r2 : check corpus r_nk_chl_78a_al_7__r2 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_78a_al_7__r2_blame : firstBreak corpus r_nk_chl_78a_al_7__r2 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193585,7 +193699,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193609,14 +193723,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_78a_al_7__r3",
-        "statement": "check corpus r_nk_chl_78a_al_7__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_78a_al_7__r3 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 78а, ал. 7 от НК → чл. 78а, ал. 3 от НК -/\ndef r_nk_chl_78a_al_7__r3 : Reference :=\n  ⟨⟨7, [.art 78 1 0, .para 7 0 0]⟩, ⟨7, [.art 78 1 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 399⟩\ntheorem f_nk_chl_78a_al_7__r3 : check corpus r_nk_chl_78a_al_7__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_78a_al_7__r3_blame : firstBreak corpus r_nk_chl_78a_al_7__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_78a_al_7__r3 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_78a_al_7__r3 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 78а, ал. 7 от НК → чл. 78а, ал. 3 от НК -/\ndef r_nk_chl_78a_al_7__r3 : Reference :=\n  ⟨⟨7, [.art 78 1 0, .para 7 0 0]⟩, ⟨7, [.art 78 1 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 399⟩\ntheorem f_nk_chl_78a_al_7__r3 : check corpus r_nk_chl_78a_al_7__r3 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_78a_al_7__r3_blame : firstBreak corpus r_nk_chl_78a_al_7__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000039944, g7000039944)) (mem_join in_bk_Nk_4 (List.mem_of_getElem? (i := 16) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193681,7 +193795,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193705,14 +193819,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_114_al_1__r3",
-        "statement": "check corpus r_nk_chl_114_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_114_al_1__r3 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 114, ал. 1 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_114_al_1__r3 : Reference :=\n  ⟨⟨7, [.art 114 0 0, .para 1 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_114_al_1__r3 : check corpus r_nk_chl_114_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_114_al_1__r3_blame : firstBreak corpus r_nk_chl_114_al_1__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_114_al_1__r3 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_114_al_1__r3 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 114, ал. 1 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_114_al_1__r3 : Reference :=\n  ⟨⟨7, [.art 114 0 0, .para 1 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_114_al_1__r3 : check corpus r_nk_chl_114_al_1__r3 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_114_al_1__r3_blame : firstBreak corpus r_nk_chl_114_al_1__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193777,7 +193891,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193801,14 +193915,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_114u_al_1__r3",
-        "statement": "check corpus r_nk_chl_114u_al_1__r3 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_114u_al_1__r3 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 114у, ал. 1 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_114u_al_1__r3 : Reference :=\n  ⟨⟨7, [.art 114 20 0, .para 1 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_114u_al_1__r3 : check corpus r_nk_chl_114u_al_1__r3 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_114u_al_1__r3_blame : firstBreak corpus r_nk_chl_114u_al_1__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_114u_al_1__r3 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_114u_al_1__r3 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 114у, ал. 1 от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_114u_al_1__r3 : Reference :=\n  ⟨⟨7, [.art 114 20 0, .para 1 0 0]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_114u_al_1__r3 : check corpus r_nk_chl_114u_al_1__r3 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_114u_al_1__r3_blame : firstBreak corpus r_nk_chl_114u_al_1__r3 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193867,7 +193981,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193891,14 +194005,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_142_al_6__r4",
-        "statement": "check corpus r_nk_chl_142_al_6__r4 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_142_al_6__r4 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 142, ал. 6 от НК → чл. 142, ал. 4 от НК -/\ndef r_nk_chl_142_al_6__r4 : Reference :=\n  ⟨⟨7, [.art 142 0 0, .para 6 0 0]⟩, ⟨7, [.art 142 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 883⟩\ntheorem f_nk_chl_142_al_6__r4 : check corpus r_nk_chl_142_al_6__r4 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000072704, g7000072704)) (mem_join in_bk_Nk_8 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_142_al_6__r4_blame : firstBreak corpus r_nk_chl_142_al_6__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000072704, g7000072704)) (mem_join in_bk_Nk_8 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_142_al_6__r4 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_142_al_6__r4 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 142, ал. 6 от НК → чл. 142, ал. 4 от НК -/\ndef r_nk_chl_142_al_6__r4 : Reference :=\n  ⟨⟨7, [.art 142 0 0, .para 6 0 0]⟩, ⟨7, [.art 142 0 0, .para 4 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 883⟩\ntheorem f_nk_chl_142_al_6__r4 : check corpus r_nk_chl_142_al_6__r4 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000072704, g7000072704)) (mem_join in_bk_Nk_8 (List.mem_of_getElem? (i := 15) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_142_al_6__r4_blame : firstBreak corpus r_nk_chl_142_al_6__r4 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000072704, g7000072704)) (mem_join in_bk_Nk_8 (List.mem_of_getElem? (i := 15) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -193969,7 +194083,7 @@
       },
       "kind": "repealed",
       "tier": "signal",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "brokenSince": {
         "date": "2026-06-20",
         "cause": {
@@ -193993,14 +194107,14 @@
       "proof": {
         "module": "Corpus.Nk",
         "theorem": "Corpus.Nk.f_nk_chl_341b_al_4_b_v__r6",
-        "statement": "check corpus r_nk_chl_341b_al_4_b_v__r6 (ymd 2026 12 14) = .defect .repealed\nfirstBreak corpus r_nk_chl_341b_al_4_b_v__r6 = some (ymd 2026 6 20)",
-        "source": "/-- чл. 341б, ал. 4, б. „в“ от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_341b_al_4_b_v__r6 : Reference :=\n  ⟨⟨7, [.art 341 2 0, .para 4 0 0, .letter 3]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_341b_al_4_b_v__r6 : check corpus r_nk_chl_341b_al_4_b_v__r6 (ymd 2026 12 14) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 14)).trans (by decide +kernel)\ntheorem f_nk_chl_341b_al_4_b_v__r6_blame : firstBreak corpus r_nk_chl_341b_al_4_b_v__r6 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
+        "statement": "check corpus r_nk_chl_341b_al_4_b_v__r6 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_nk_chl_341b_al_4_b_v__r6 = some (ymd 2026 6 20)",
+        "source": "/-- чл. 341б, ал. 4, б. „в“ от НК → чл. 37, ал. 1, т. 8 от НК -/\ndef r_nk_chl_341b_al_4_b_v__r6 : Reference :=\n  ⟨⟨7, [.art 341 2 0, .para 4 0 0, .letter 3]⟩, ⟨7, [.art 37 0 0, .para 1 0 0, .item 8 0 0]⟩, .explicit, ⟨(ymd 2026 6 20), none⟩, some 156⟩\ntheorem f_nk_chl_341b_al_4_b_v__r6 : check corpus r_nk_chl_341b_al_4_b_v__r6 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_nk_chl_341b_al_4_b_v__r6_blame : firstBreak corpus r_nk_chl_341b_al_4_b_v__r6 = some (ymd 2026 6 20) :=\n  (firstBreak_member parts_ok parts_asc (p := (7000018944, g7000018944)) (mem_join in_bk_Nk_2 (List.mem_of_getElem? (i := 5) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-14T23:51:27+00:00",
+        "checked": "2026-12-15T00:46:44+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

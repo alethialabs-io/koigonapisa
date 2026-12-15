@@ -17,6 +17,8 @@ on:
       - "data/registry/**"
       - "data/export.json"
       - ".github/workflows/pipeline.yml"
+  # a branch's head before it has a pull request (gh workflow run pipeline.yml --ref <branch>)
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

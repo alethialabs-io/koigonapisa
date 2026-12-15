@@ -231,5 +231,72 @@ def dryrun(
         typer.echo(json.dumps({k: r.get(k) for k in keys}, ensure_ascii=False))
 
 
+@app.command()
+def batch(
+    *,
+    index: Annotated[Path, typer.Option()],
+    census_file: Annotated[Path, typer.Option("--census")],
+    work: Annotated[Path, typer.Option(help="Work data dir (MURTVI_DATA for the export).")],
+    repo_data: Annotated[Path, typer.Option()] = Path("data"),
+    exclude: Annotated[str, typer.Option(help="Shorts curated elsewhere, comma-separated.")] = "",
+    shorts: Annotated[Path | None, typer.Option(help="Census id -> short name (JSON).")] = None,
+    limit: Annotated[int, typer.Option(help="At most this many (0: all).")] = 0,
+    out: Annotated[Path, typer.Option()] = Path("batch.json"),
+    order: Annotated[Path, typer.Option(help="The act list, curated first, one per line.")] = Path(
+        "order.txt"
+    ),
+) -> None:
+    """Every law in force with a ДВ HTML base that is not curated: a registry entry
+    (``curation: automatic``) and a generated recipe each, in a work copy of data/; the act
+    list in corpus order (the curated acts in the order of the committed export first)."""
+    from murtvi.bulk import dryrun as dr  # noqa: PLC0415
+
+    recs, by, ks = _index(index)
+    acts = census_mod.build(recs)
+    acts_by_id = {a.id: a for a in acts}
+    keep = [
+        census_mod.InForce(**json.loads(x))
+        for x in census_file.read_text("utf-8").splitlines()
+        if x
+    ]
+    reg = yaml.safe_load((repo_data / "registry" / "acts.yaml").read_text("utf-8"))["acts"]
+    curated_keys = {scan_mod.name_key(a["title"]) for a in reg}
+    for a in reg:
+        curated_keys |= {scan_mod.name_key(f) for f in a.get("forms") or []}
+        curated_keys |= {scan_mod.name_key(f if isinstance(f, str) else f["title"])
+                         for f in a.get("former") or []}  # fmt: skip
+    chosen, passed = dr.pick_all(keep, curated_keys=curated_keys,
+                                 exclude=set(filter(None, exclude.split(","))))  # fmt: skip
+    if limit:
+        chosen = chosen[:limit]
+    dr.prepare_data(repo_data, work)
+    through = max(r["date"] for r in recs if r.get("date"))
+    names = json.loads(shorts.read_text("utf-8")) if shorts else {}
+    added = dr.add_acts(work, chosen, acts_by_id, by, ks, through=through,
+                        curation="automatic", shorts=names)  # fmt: skip
+    curated = curated_order(repo_data, [a["slug"] for a in reg])
+    order.write_text("\n".join([*curated, *(a["slug"] for a in added)]) + "\n", "utf-8")
+    doc = {"added": added, "notBuilt": passed, "curated": curated}
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    reasons = Counter(x["reason"] for x in passed)
+    typer.echo(f"{len(added)} laws added (automatic), {len(curated)} curated; "
+               f"not built: {dict(reasons)}")  # fmt: skip
+
+
+def curated_order(repo_data: Path, slugs: list[str]) -> list[str]:
+    """The curated acts in corpus order: a law before its правилник (``basis``), otherwise
+    the registry's order."""
+    reg = yaml.safe_load((repo_data / "registry" / "acts.yaml").read_text("utf-8"))["acts"]
+    basis = {a["slug"]: a.get("basis") for a in reg}
+    out: list[str] = []
+    for s in slugs:
+        b = basis.get(s)
+        if b and b in slugs and b not in out:
+            out.append(b)
+        if s not in out:
+            out.append(s)
+    return out
+
+
 if __name__ == "__main__":
     app()

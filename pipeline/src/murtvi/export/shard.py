@@ -25,6 +25,7 @@ import typer
 
 from murtvi import config
 from murtvi.export.build import Prepared, judge_all, load_recipes, prepare_all
+from murtvi.model import HeldBack
 from murtvi.refs.registry import Registry, load_registry
 from murtvi.sources.dv import issue_pdf_url, material_url
 from murtvi.sources.fetcher import Fetcher
@@ -127,11 +128,19 @@ def prepare(
     doc = json.loads(plan_file.read_text(encoding="utf-8"))
     slugs = doc["shards"][shard]
     t0 = time.monotonic()
+    errors: dict[str, str] = {}
     prepared = prepare_all(
         slugs,
         as_of=doc["asOf"],
         fetcher=Fetcher(RawStore(config.raw_dir()), config.manifests_dir()),
         registry=load_registry(),
+        errors=errors,
+    )
+    for slug, err in errors.items():
+        typer.echo(f"{slug}: not built: {err}")
+    (out.parent / f"errors-{shard}.json").parent.mkdir(parents=True, exist_ok=True)
+    (out.parent / f"errors-{shard}.json").write_text(
+        json.dumps(errors, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     for p in prepared:
         typer.echo(f"{p.c.slug}: {len(p.units)} units, {len(p.refs)} references, "
@@ -149,20 +158,41 @@ def judge(
     plan_file: Annotated[Path, typer.Option("--plan")],
     prep: Annotated[Path, typer.Option(help="Directory with every shard's pickle.")],
     out: Annotated[Path, typer.Option(help="Export directory to write.")],
+    batch: Annotated[Path | None, typer.Option(help="bulk batch's batch.json")] = None,
 ) -> None:
-    """Judge every act against all of them and write the export (as ``murtvi export``)."""
+    """Judge every act against all of them and write the export (as ``murtvi export``).
+    Automatic acts that failed to build, or were not built (``batch``), are listed in the
+    index as held back."""
     doc = json.loads(plan_file.read_text(encoding="utf-8"))
+    reg = load_registry()
+    held: list[HeldBack] = []
+    for e in sorted(prep.rglob("errors-*.json")):
+        for slug, err in json.loads(e.read_text(encoding="utf-8")).items():
+            ra = reg.get(slug)
+            held.append(HeldBack(slug=slug, title=ra.title, short=ra.short,
+                                 reason="build-error", detail=err))  # fmt: skip
+    if batch is not None:
+        for x in json.loads(batch.read_text(encoding="utf-8")).get("notBuilt", []):
+            why = x["reason"]
+            if why.startswith("promulgated"):
+                held.append(HeldBack(title=x["title"], short=x["short"],
+                                     reason="no-html-base", detail=why))  # fmt: skip
+            elif why.startswith("promulgation not found"):
+                held.append(HeldBack(title=x["title"], short=x["short"],
+                                     reason="no-base", detail=why))  # fmt: skip
+    failed = {h.slug for h in held if h.reason == "build-error"}
     sys.setrecursionlimit(max(sys.getrecursionlimit(), 100000))
     by: dict[str, Prepared] = {}
     for pkl in sorted(prep.rglob("*.pkl")):
         with pkl.open("rb") as fh:
             for p in pickle.load(fh):  # our own pickles, from this run
                 by[p.c.slug] = p
-    missing = [s for s in doc["order"] if s not in by]
+    missing = [s for s in doc["order"] if s not in by and s not in failed]
     if missing:
         raise typer.BadParameter(f"no prepared act for {missing}")
     t0 = time.monotonic()
-    res = judge_all([by[s] for s in doc["order"]], out=out, as_of=doc["asOf"])
+    order = [s for s in doc["order"] if s in by]
+    res = judge_all([by[s] for s in order], out=out, as_of=doc["asOf"], extra_held=held)
     for a, c in zip(res.acts, res.consolidated, strict=True):
         kinds: dict[str, int] = {}
         for f in a.findings:
@@ -173,6 +203,9 @@ def judge(
             f"{len(a.references)} references, findings {kinds or 'none'}, "
             f"deliberate {len(a.deliberate or [])}, health {a.summary.health.score}"
         )
+    index = json.loads((out / "index.json").read_text(encoding="utf-8"))
+    for h in index.get("heldBack") or []:
+        typer.echo(f"held back: {h.get('slug') or h['short']}: {h['reason']}: {h.get('detail')}")
     typer.echo(f"judged {len(res.acts)} acts in {time.monotonic() - t0:.0f} s; wrote {res.out}")
 
 

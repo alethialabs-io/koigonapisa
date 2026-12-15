@@ -87,10 +87,14 @@ GRAPH = m.Graph(
     edges=[m.GraphEdge(source="gpk/chl-1", target="gpk/chl-2", status="ok",
                        live=m.Interval(**{"from": "2007-07-21", "to": "2026-10-09"}))],
 )  # fmt: skip
+HELD = m.HeldBack(slug="zx", title="Закон за X", short="ЗX", reason="failed-steps", steps=40,
+                  failedSteps=9, detail="9 of 40 steps not applied (22.5 %)")  # fmt: skip
 INDEX = m.Index(
     generatedAt="2026-12-10T12:00:00Z", asOf="2026-12-10", demo=False, acts=[SUMMARY],
     totals=m.Totals(acts=1, references=40, proven=1, probable=0, signal=0, extracted=44,
                     inScope=40, checked=38, deliberate=1),
+    totalsAutomatic=m.Totals(acts=0, references=0, proven=0, probable=0, signal=0),
+    heldBack=[HELD],
 )  # fmt: skip
 
 SAMPLES: dict[str, Any] = {
@@ -125,6 +129,8 @@ SAMPLES: dict[str, Any] = {
     ),
     "Act": ACT,
     "Graph": GRAPH,
+    "HeldBack": HELD,
+    "Totals": INDEX.totals,
     "Index": INDEX,
 }
 

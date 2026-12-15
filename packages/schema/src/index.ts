@@ -256,6 +256,8 @@ export const ActSummary = z
     lastAmended: DvIssue,
     status: z.enum(["in-force", "repealed", "pending"]).optional(),
     consolidation: z.enum(["complete", "partial"]),
+    /** Absent: curated. Automatic acts' findings are capped (docs/SCALE.md). */
+    curation: z.enum(["curated", "automatic"]).optional(),
     health: Health,
     kernel: ActKernel.optional(),
     coverage: Coverage.optional(),
@@ -306,30 +308,48 @@ export const Graph = z
   })
   .strict();
 
+export const Totals = z
+  .object({
+    acts: z.number().int(),
+    references: z.number().int(),
+    proven: z.number().int(),
+    probable: z.number().int(),
+    signal: z.number().int(),
+    extracted: z.number().int().min(0).optional(),
+    inScope: z.number().int().min(0).optional(),
+    checked: z.number().int().min(0).optional(),
+    outside: z.number().int().min(0).optional(),
+    wholeAct: z.number().int().min(0).optional(),
+    steps: z.number().int().min(0).optional(),
+    failedSteps: z.number().int().min(0).optional(),
+    signalRanges: z.number().int().min(0).optional(),
+    deliberate: z.number().int().min(0).optional(),
+  })
+  .strict();
+
+/** A law in force not built or not published (docs/SCALE.md). */
+export const HeldBack = z
+  .object({
+    slug: ActSlug.optional(),
+    title: z.string(),
+    short: z.string(),
+    reason: z.enum(["failed-steps", "no-html-base", "no-base", "build-error"]),
+    steps: z.number().int().min(0).optional(),
+    failedSteps: z.number().int().min(0).optional(),
+    detail: z.string().optional(),
+  })
+  .strict();
+
 export const Index = z
   .object({
     generatedAt: z.string(),
     asOf: DateStr,
     demo: z.boolean(),
     acts: z.array(ActSummary),
-    totals: z
-      .object({
-        acts: z.number().int(),
-        references: z.number().int(),
-        proven: z.number().int(),
-        probable: z.number().int(),
-        signal: z.number().int(),
-        extracted: z.number().int().min(0).optional(),
-        inScope: z.number().int().min(0).optional(),
-        checked: z.number().int().min(0).optional(),
-        outside: z.number().int().min(0).optional(),
-        wholeAct: z.number().int().min(0).optional(),
-        steps: z.number().int().min(0).optional(),
-        failedSteps: z.number().int().min(0).optional(),
-        signalRanges: z.number().int().min(0).optional(),
-        deliberate: z.number().int().min(0).optional(),
-      })
-      .strict(),
+    /** Over the curated acts only (the headline counts). */
+    totals: Totals,
+    totalsAutomatic: Totals.optional(),
+    heldBack: z.array(HeldBack).optional(),
   })
   .strict();
 
@@ -364,3 +384,5 @@ export type Act = z.infer<typeof Act>;
 export type EdgeStatus = z.infer<typeof EdgeStatus>;
 export type Graph = z.infer<typeof Graph>;
 export type Index = z.infer<typeof Index>;
+export type Totals = z.infer<typeof Totals>;
+export type HeldBack = z.infer<typeof HeldBack>;

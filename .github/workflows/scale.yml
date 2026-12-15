@@ -55,6 +55,7 @@ permissions:
   actions: read
 env:
   W: ${{ github.workspace }}/scalework
+  PYTHONUNBUFFERED: "1"
 jobs:
   params:
     runs-on: ubuntu-latest
@@ -244,8 +245,9 @@ jobs:
         working-directory: pipeline
         run: |
           set -o pipefail
+          batch=(); [ -f "$W/data/batch.json" ] && batch=(--batch "$W/data/batch.json")
           /usr/bin/time -v uv run python -m murtvi.export.shard judge --plan "$W/data/export-plan.json" \
-            --prep "$W/prep" --out "$W/export" 2>&1 | { grep -v '^cached' || true; } | tee "$W/judge.log"
+            --prep "$W/prep" --out "$W/export" "${batch[@]}" 2>&1 | { grep -v '^cached' || true; } | tee "$W/judge.log"
           { echo '```'; grep -E "^\w+: |judged|Maximum resident|Elapsed" "$W/judge.log" | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

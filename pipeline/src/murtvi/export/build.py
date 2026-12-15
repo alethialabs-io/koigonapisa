@@ -67,6 +67,7 @@ from murtvi.model import (
     GraphEdge,
     GraphNode,
     Health,
+    HeldBack,
     Index,
     LexifinaKind,
     Path,
@@ -98,7 +99,12 @@ from murtvi.parse.ks import is_vas_ruling, ks_ops
 from murtvi.parse.normalize import normalize_inline
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
 from murtvi.parse.structure import ParsedAct, parse_structure, text_sha256
-from murtvi.refs.extract import PREVIOUS_ARTICLE_RE, extract_refs, previous_article
+from murtvi.refs.extract import (
+    PREVIOUS_ARTICLE_RE,
+    UNRESOLVED,
+    extract_refs,
+    previous_article,
+)
 from murtvi.refs.registry import Registry, load_registry
 from murtvi.sources.dv import Material, fetch_material, issue_pdf_url, material_url
 from murtvi.sources.fetcher import Fetcher
@@ -2937,6 +2943,8 @@ def prepare_act(
         consolidation="partial" if c.failed else "complete",
         health=health(0, []),
     )
+    if c.slug in registry and registry.get(c.slug).curation == "automatic":
+        summary.curation = "automatic"
     return Prepared(c, units, refs, origin, summary)
 
 
@@ -3112,6 +3120,120 @@ def complete_seeded(prepared: list[Prepared]) -> None:
                                 parent=anc.slug, versions=versions))  # fmt: skip
 
 
+def place_zoneless_secs(prepared: list[Prepared]) -> int:
+    """A § cited without its zone ("по § 4", from an article) is the cited act's § in the
+    one zone (ДР, ПР, ЗР, ПЗР, ПДР) that has it, or in the act's only zone. When several
+    zones have it, or the act has several zones and none has it, the citation does not say
+    which § it means: it is left unresolved, never judged (the kernel, like the law, knows
+    a § only in its zone). Returns how many were left."""
+    by_act = {p.c.slug: p for p in prepared}
+    left = 0
+    for p in prepared:
+        for i, r in enumerate(p.refs):
+            path = tuple(r.tgt.path)
+            t = by_act.get(r.tgt.act)
+            if t is None or not path or path[0].t != "sec" or path[0].zone is not None:
+                continue
+            head = path[0]
+            secs = [u.path[0] for u in t.units if u.path and u.path[0].t == "sec"]
+            num = (head.n, head.s, head.sup)
+            zones = sorted({x.zone for x in secs if x.zone and (x.n, x.s, x.sup) == num})
+            if not zones and len(every := {x.zone for x in secs if x.zone}) == 1:
+                zones = sorted(every)  # the act's one zone, which lacks that §: dangling there
+            if len(zones) == 1:
+                to = (head.model_copy(update={"zone": zones[0]}), *path[1:])
+                tgt = UnitRef(act=r.tgt.act, path=list(to), slug=path_slug(to),
+                              label=unit_label(to, t.c.short))  # fmt: skip
+            else:
+                left += 1
+                label = f"{format_path(path)} от {t.c.short} (без посочен раздел)"
+                tgt = UnitRef(act=UNRESOLVED, path=list(path), slug=path_slug(path), label=label)
+            p.refs[i] = r.model_copy(update={"tgt": tgt, "intended": None})
+    return left
+
+
+HOLD_BACK_FAILED = 0.10
+"""An automatic act with more than this share of its amendment steps not applied is not
+published (docs/SCALE.md)."""
+
+
+def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]:
+    """The acts to judge and publish, and the automatic acts held back: more than
+    ``HOLD_BACK_FAILED`` of their steps not applied. A held-back act is left out of the
+    corpus too, so no published act's reference is judged against it."""
+    keep: list[Prepared] = []
+    held: list[HeldBack] = []
+    for p in prepared:
+        log = p.c.step_log()
+        bad = sum(1 for s in log if not s["ok"])
+        if p.summary.curation == "automatic" and log and bad / len(log) > HOLD_BACK_FAILED:
+            held.append(HeldBack(
+                slug=p.c.slug, title=p.c.title, short=p.c.short, reason="failed-steps",
+                steps=len(log), failedSteps=bad,
+                detail=f"{bad} of {len(log)} amendment steps not applied "
+                       f"({100 * bad / len(log):.1f} %)",
+            ))  # fmt: skip
+        else:
+            keep.append(p)
+    return keep, held
+
+
+def _touched_by_failed(c: Consolidated) -> tuple[bool, set[str]]:
+    """(a failed step names no unit, so it may have touched any; the units failed steps
+    name)."""
+    anywhere = False
+    slugs: set[str] = set()
+    for s in c.step_log():
+        if s["ok"]:
+            continue
+        ts = [t["slug"] for t in s["op"].get("targets") or [] if t.get("slug")]
+        if not ts:
+            anywhere = True
+        slugs.update(ts)
+    return anywhere, slugs
+
+
+def cap_automatic(a: Act, by_slug: dict[str, Prepared]) -> int:
+    """METHODOLOGY §4 for automatic acts (docs/SCALE.md): a finding that involves an automatic
+    act (citing or cited) is at most „За проверка“ (signal); it may stay „Вероятно“ (probable)
+    only when no amendment step failed for the citing or the cited unit or a parent of either,
+    and the automatic act's history has no issue left unresolved; it is never „Потвърдено от
+    юрист“ (proven). Returns how many findings were lowered."""
+    auto = {s for s, p in by_slug.items() if p.summary.curation == "automatic"}
+    touched = {s: _touched_by_failed(by_slug[s].c) for s in auto}
+
+    def clean(act: str, slug: str) -> bool:
+        if act not in by_slug:
+            return True
+        anywhere, slugs = touched.get(act) or _touched_by_failed(by_slug[act].c)
+        if anywhere:
+            return False
+        return not any(slug == t or slug.startswith(f"{t}/") for t in slugs)
+
+    def settled(act: str) -> bool:
+        return act not in auto or not by_slug[act].c.recipe.complete.get("unresolved")
+
+    lowered = 0
+    for f in a.findings:
+        if not {f.src.act, f.tgt.act} & auto:
+            continue
+        ok = (
+            clean(f.src.act, f.src.slug)
+            and clean(f.tgt.act, f.tgt.slug)
+            and settled(f.src.act)
+            and settled(f.tgt.act)
+        )
+        tier = f.tier
+        if tier == "proven":
+            tier = "probable"
+        if tier == "probable" and not ok:
+            tier = "signal"
+        if tier != f.tier:
+            f.tier = tier
+            lowered += 1
+    return lowered
+
+
 def build_act(c: Consolidated, registry: Registry, as_of: str) -> Act:
     """One act judged alone (its references into other acts are not judged)."""
     p = prepare_act(c, registry, as_of)
@@ -3171,13 +3293,23 @@ def totals(summaries: list[ActSummary]) -> Totals:
     )  # fmt: skip
 
 
+def split_totals(summaries: list[ActSummary]) -> tuple[Totals, Totals | None]:
+    """The headline totals over the curated acts, and the automatic acts' apart (None when
+    there are none; docs/SCALE.md)."""
+    auto = [s for s in summaries if s.curation == "automatic"]
+    cur = [s for s in summaries if s.curation != "automatic"]
+    return totals(cur), (totals(auto) if auto else None)
+
+
 def build_index(acts: list[Act], as_of: str) -> Index:
+    head, auto = split_totals([a.summary for a in acts])
     return Index(
         generatedAt=_now(),
         asOf=as_of,
         demo=False,
         acts=[a.summary for a in acts],
-        totals=totals([a.summary for a in acts]),
+        totals=head,
+        totalsAutomatic=auto,
     )
 
 
@@ -3220,37 +3352,60 @@ def prepare_all(
     fetcher: Fetcher,
     registry: Registry,
     recipes: dict[str, Recipe] | None = None,
+    errors: dict[str, str] | None = None,
 ) -> list[Prepared]:
     """Rebuild each act from ДВ and extract its references (the costly part; one act does
     not need another, except a правилник, which reads its law's units when the law comes
-    before it in ``slugs``)."""
+    before it in ``slugs``). With ``errors``, an automatic act that fails is recorded there
+    and left out; a curated act that fails always stops the export."""
     recipes = recipes if recipes is not None else load_recipes()
     prepared: list[Prepared] = []
     for slug in slugs:
         if slug not in recipes:
             raise KeyError(f"no consolidation recipe for '{slug}' in consolidation.yaml")
-        c = consolidate(slug, fetcher, registry, recipes[slug])
-        # a правилник after its law in the list reads its law's units (the full list
-        # orders every law before its правилник)
-        basis = next((a.basis for a in registry.acts if a.slug == slug), None)
-        law = next((p.units for p in prepared if p.c.slug == basis), None)
-        prepared.append(prepare_act(c, registry, as_of, law))
+        try:
+            c = consolidate(slug, fetcher, registry, recipes[slug])
+            # a правилник after its law in the list reads its law's units (the full list
+            # orders every law before its правилник)
+            basis = next((a.basis for a in registry.acts if a.slug == slug), None)
+            law = next((p.units for p in prepared if p.c.slug == basis), None)
+            prepared.append(prepare_act(c, registry, as_of, law))
+        except Exception as exc:
+            if errors is None or registry.get(slug).curation != "automatic":
+                raise
+            errors[slug] = f"{type(exc).__name__}: {exc}"[:400]
     return prepared
 
 
-def judge_all(prepared: list[Prepared], *, out: FsPath, as_of: str) -> ExportResult:
+def judge_all(
+    prepared: list[Prepared],
+    *,
+    out: FsPath,
+    as_of: str,
+    extra_held: list[HeldBack] | None = None,
+) -> ExportResult:
     """Judge every act's references against all the prepared acts (#112) and write the
-    export: acts, consolidation logs, index and graph."""
+    export: acts, consolidation logs, index and graph. Automatic acts with too many failed
+    steps are held back (``hold_back``); ``extra_held`` lists laws not built at all."""
     acts: list[Act] = []
     cons: list[Consolidated] = []
+    prepared, held = hold_back(prepared)
+    place_zoneless_secs(prepared)
     complete_seeded(prepared)
     # #112: every act's references are judged against all the acts rebuilt in this run
     corpus = lean.build_corpus([p.act() for p in prepared])
     targets = {p.c.slug: (p.c, p.units) for p in prepared}
+    by_slug = {p.c.slug: p for p in prepared}
     for p in prepared:
         c = p.c
         slug = c.slug
         a = finish_act(p, as_of, corpus=corpus, targets=targets)
+        if cap_automatic(a, by_slug):
+            a.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), a.findings)
+            if a.summary.coverage is not None:
+                a.summary.coverage = coverage(
+                    p.c, p.refs, a.findings, a.deliberate or [], set(targets)
+                )
         doc = dump(a)
         validate(doc, "Act")
         write_json(out / "acts" / f"{slug}.json", doc)
@@ -3271,7 +3426,9 @@ def judge_all(prepared: list[Prepared], *, out: FsPath, as_of: str) -> ExportRes
         cons.append(c)
     present = sorted((out / "acts").glob("*.json"))
     all_acts = [Act.model_validate_json(p.read_text(encoding="utf-8")) for p in present]
-    index, graph = dump(build_index(all_acts, as_of)), dump(build_graph(all_acts, as_of))
+    built = build_index(all_acts, as_of)
+    built.heldBack = [*held, *(extra_held or [])] or None
+    index, graph = dump(built), dump(build_graph(all_acts, as_of))
     validate(index, "Index")
     validate(graph, "Graph")
     write_json(out / "index.json", index)

@@ -302,6 +302,8 @@ class ActSummary(_Model):
     lastAmended: DvIssue  # noqa: N815
     status: Literal["in-force", "repealed", "pending"] | None = None
     consolidation: Literal["complete", "partial"]
+    #: None: curated (written only for automatic acts, docs/SCALE.md)
+    curation: Literal["curated", "automatic"] | None = None
     health: Health
     kernel: ActKernel | None = None
     coverage: Coverage | None = None
@@ -361,12 +363,27 @@ class Totals(_Model):
     deliberate: int | None = None
 
 
+class HeldBack(_Model):
+    """A law in force not built or not published (docs/SCALE.md)."""
+
+    slug: ActSlug | None = None
+    title: str
+    short: str
+    reason: Literal["failed-steps", "no-html-base", "no-base", "build-error"]
+    steps: int | None = Field(default=None, ge=0)
+    failedSteps: int | None = Field(default=None, ge=0)  # noqa: N815
+    detail: str | None = None
+
+
 class Index(_Model):
     generatedAt: str  # noqa: N815
     asOf: Date  # noqa: N815
     demo: bool
     acts: list[ActSummary]
+    #: over the curated acts only (the headline counts)
     totals: Totals
+    totalsAutomatic: Totals | None = None  # noqa: N815
+    heldBack: list[HeldBack] | None = None  # noqa: N815
 
 
 def dump(model: BaseModel) -> dict[str, Any]:
@@ -396,6 +413,8 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "ActSummary": ActSummary,
     "Act": Act,
     "Graph": Graph,
+    "HeldBack": HeldBack,
+    "Totals": Totals,
     "Index": Index,
 }
 
@@ -415,6 +434,7 @@ __all__ = [
     "Finding",
     "Graph",
     "Health",
+    "HeldBack",
     "Index",
     "Interval",
     "Path",

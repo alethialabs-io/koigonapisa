@@ -15,6 +15,7 @@ import re
 import shutil
 import traceback
 from collections import Counter, defaultdict
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -90,6 +91,29 @@ def pick(
     return chosen, passed
 
 
+def pick_all(
+    in_force: list[InForce], *, curated_keys: set[str], exclude: set[str]
+) -> tuple[list[InForce], list[dict[str, Any]]]:
+    """Every law in force that is not curated and has its base in ДВ HTML (docs/SCALE.md);
+    and the rest, each with the reason it is not built."""
+    chosen: list[InForce] = []
+    passed: list[dict[str, Any]] = []
+    for a in in_force:
+        keys = {name_key(a.title), *(name_key(n) for n in a.names)}
+        if keys & curated_keys:
+            continue
+        row = {"id": a.id, "title": a.title, "short": a.short, "status": a.status}
+        if a.short in exclude or name_key(a.title) in exclude:
+            passed.append({**row, "reason": "curated on another branch"})
+        elif not a.base.get("idMat"):
+            year = a.base.get("year")
+            why = f"promulgated in ДВ бр. {a.base.get('number')}/{year}, before ДВ HTML"
+            passed.append({**row, "reason": why if year else "promulgation not found in ДВ"})
+        else:
+            chosen.append(a)
+    return chosen, passed
+
+
 def slug_for(a: InForce, taken: set[str]) -> str:
     s = re.sub(r"[^a-z0-9]+", "", transliterate(a.short).lower()) or "act"
     base = s
@@ -119,8 +143,12 @@ def add_acts(
     ks: list[dict[str, Any]],
     *,
     through: str,
+    curation: str | None = None,
+    shorts: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Append registry entries and generated recipes for ``chosen`` to the work copy."""
+    """Append registry entries and generated recipes for ``chosen`` to the work copy. With
+    ``curation`` each entry says how it was built (``automatic``); ``shorts`` gives an act's
+    short name by its census id where a common one is known (``bulk.shorts``)."""
     reg_path = work / "registry" / "acts.yaml"
     rec_path = work / "registry" / "consolidation.yaml"
     reg = yaml.safe_load(reg_path.read_text(encoding="utf-8"))
@@ -133,15 +161,19 @@ def add_acts(
     taken = {a["slug"] for a in reg["acts"]}
     added: list[dict[str, Any]] = []
     for a in chosen:
-        slug = slug_for(a, taken)
-        short = a.short if a.short not in names else f"{a.short} ({a.base.get('year')})"
+        a_short = (shorts or {}).get(a.id) or a.short
+        slug = slug_for(replace(a, short=a_short), taken)
+        short = a_short if a_short not in names else f"{a_short} ({a.base.get('year')})"
         forms = [n for n in a.names if n not in names and n != a.title]
         names |= {a.title, short, *forms}
-        reg["acts"].append({
+        entry = {
             "slug": slug, "kind": a.kind, "title": a.title, "short": short, "forms": forms,
             "promulgated": {"year": a.base["year"], "number": a.base["number"], "verified": True,
                             "evidence": f"ДВ idMat={a.base['idMat']} (generated, murtvi.bulk)"},
-        })  # fmt: skip
+        }  # fmt: skip
+        if curation:
+            entry["curation"] = curation
+        reg["acts"].append(entry)
         g = generate(acts_by_id[a.id], records, ks, through=through)
         rec["acts"][slug] = g.recipe()
         n_ks = sum(1 for x in g.amendments if x.get("ks"))
@@ -228,4 +260,13 @@ def curated_delta(before: Path, after: Path) -> list[dict[str, Any]]:
     return out
 
 
-__all__ = ["add_acts", "citations", "curated_delta", "pick", "precheck", "prepare_data", "report"]
+__all__ = [
+    "add_acts",
+    "citations",
+    "curated_delta",
+    "pick",
+    "pick_all",
+    "precheck",
+    "prepare_data",
+    "report",
+]

@@ -224,4 +224,45 @@ describe("cross-act findings", () => {
     expect(f, "ЗМИП чл. 46, ал. 1, т. 5 → ал. 5").toBeDefined();
     expect(f!.tier).toBe("probable");
   });
+
+  it("ЗКПО's and ЗПФИ's citations of the accounting act resolve to ЗСч's own provisions", () => {
+    const zkpo = getAct("zkpo")!;
+    const zpfi = getAct("zpfi")!;
+    const zsch = getAct("zsch")!;
+    expect(zsch, "ЗСч is in the corpus").toBeDefined();
+    const units = new Set(zsch.units.map((u) => u.slug));
+    // ЗКПО чл. 92, ал. 8 "по чл. 52б, ал. 1 или 4 от Закона за счетоводството"
+    const r = zkpo.references.find((x) => x.src.slug === "chl-92/al-8" && x.tgt.act === "zsch");
+    expect(r, "ЗКПО чл. 92, ал. 8 → ЗСч").toBeDefined();
+    expect(units.has(r!.tgt.slug)).toBe(true);
+    // ЗПФИ ДР § 1, ал. 1, т. 26 "по смисъла на § 1, т. 2 от Закона за счетоводството": the ДР
+    const d = zpfi.references.find((x) => x.src.slug === "dr/par-1/al-1/t-26" && x.tgt.act === "zsch");
+    expect(d, "ЗПФИ ДР § 1, ал. 1, т. 26 → ЗСч").toBeDefined();
+    expect(d!.tgt.slug).toBe("dr/par-1/t-2");
+  });
+
+  it("ЗСч чл. 76, ал. 1 keeps the title of the audit act whole (ДВ бр. 72/2024, § 27; бр. 79/2024, § 124)", () => {
+    const zsch = getAct("zsch")!;
+    const u = zsch.units.find((x) => x.slug === "chl-76/al-1")!;
+    const text = u.versions.at(-1)!.text ?? "";
+    expect(text).toContain("независим финансов одит или ангажимент за изразяване на сигурност");
+    expect(text).toContain(
+      "Закона за независимия финансов одит и изразяването на сигурност по устойчивостта, се наказва",
+    );
+  });
+
+  it("ЗСч чл. 48 – 52 enter into force on 1.01.2017, a year after the act (ДВ бр. 95/2015, § 29)", () => {
+    const zsch = getAct("zsch")!;
+    const u = zsch.units.find((x) => x.slug === "chl-49")!;
+    const first = u.versions.find((v) => v.status === "live")!;
+    expect(first.span.from).toBe("2017-01-01");
+  });
+
+  it("ЗСч ПЗР § 11, ал. 2 still cites чл. 34, ал. 2, renumbered by ДВ бр. 37/2019", () => {
+    const zsch = getAct("zsch")!;
+    const f = zsch.findings.find((x) => x.src.slug === "pzr/par-11/al-2" && x.tgt.slug === "chl-34/al-2");
+    expect(f, "ЗСч ПЗР § 11, ал. 2 → чл. 34, ал. 2").toBeDefined();
+    expect(f!.kind).toBe("misdirected");
+    expect(f!.tier).toBe("probable");
+  });
 });

@@ -111,7 +111,9 @@ const COPY = {
     figure: num(dead),
     figureLabel: deadWord,
     acts: actsWith === t.acts ? `в ${num(t.acts)} ${actWord}` : `в ${num(actsWith)} от ${num(t.acts)} ${actWord}`,
-    checked: `${num(t.references)} проверени препратки · данни към ${date(asOf)}`,
+    // totals.references counts every extracted reference, not only the machine-checked ones,
+    // so no "проверени" here.
+    checked: `${num(t.references)} препратки · данни към ${date(asOf)}`,
   },
   close: { cta: "Проверете всяка препратка.", address: ADDRESS },
 };

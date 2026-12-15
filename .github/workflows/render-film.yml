@@ -13,8 +13,13 @@ on:
         description: "h264 CRF (higher is smaller)"
         default: "26"
       address:
-        description: "Address on the last card"
-        default: "koigonapisa.bg"
+        description: "Address on the last card (koigonapisa.bg once the domain resolves)"
+        default: "zakon.alethialabs.io"
+  # Temporary, until this workflow is on main (workflow_dispatch needs it there): render on pushes
+  # to the film branch. Removed again after the render.
+  push:
+    branches: [home-film]
+    paths: ["apps/film/**", ".github/workflows/render-film.yml"]
 permissions:
   contents: write
 concurrency:
@@ -26,7 +31,7 @@ jobs:
     timeout-minutes: 30
     env:
       CRF: ${{ inputs.crf || '26' }}
-      FILM_ADDRESS: ${{ inputs.address || 'koigonapisa.bg' }}
+      FILM_ADDRESS: ${{ inputs.address || 'zakon.alethialabs.io' }}
       OUT: ${{ github.workspace }}/apps/web/public/film
       MAX_BYTES: "8000000"
     defaults:

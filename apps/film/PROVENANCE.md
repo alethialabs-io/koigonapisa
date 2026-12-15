@@ -36,8 +36,8 @@ in `.units[]`.
 | | | | машинно проверено | `F.proof.theorem` present: Lean 4 theorem `Corpus.Sk.f_sk_chl_130_al_5__r1`, stating the reference is `.defect .repealed` on the export day and first broke on 22.12.2023; `F.basis` = `proved` |
 | 6 | 37–45 s | `Scale` | 103 мъртви препратки | `index.json` `.totals.proven + .totals.probable` (the home page's own headline count) |
 | | | | в 22 от 31 акта, one cell per act, filled where it has any | `.acts[]` with `health.findings.proven + probable > 0`; `.totals.acts`; cell text `.acts[].short` |
-| | | | 40 582 проверени препратки · данни към 15.12.2026 | `.totals.references`; `.asOf` |
-| 7 | 45–51.5 s | `Close` | Проверете всяка препратка. koigonapisa.bg | Fixed call; address from `FILM_ADDRESS` (default `koigonapisa.bg`, the site's `SITE_URL`) |
+| | | | 40 582 препратки · данни към 15.12.2026 | `.totals.references`; `.asOf`. Not called „проверени“: the total counts every extracted reference, including those to other acts or to a whole act, which are not machine-checked |
+| 7 | 45–51.5 s | `Close` | Проверете всяка препратка. zakon.alethialabs.io | Fixed call; address from `FILM_ADDRESS`: the workflow's `address` input, default `zakon.alethialabs.io` (the live site) until koigonapisa.bg resolves |
 
 The numbers above are those of the export of 15.12.2026; a later render shows the export it is
 rendered from, and the commit message names its date.
@@ -47,7 +47,7 @@ rendered from, and the commit message names its date.
 Not from the export, all per `.claude/skills/bulgarian-copy/SKILL.md`: „Къде води законът?“,
 „в сила от“, „отменена от“, „е в сила към“, „Държавен вестник“, „Мъртва препратка.“,
 „Сочи към отменена разпоредба.“, „машинно проверено“, „мъртви препратки“, „в … от … акта“,
-„проверени препратки · данни към“, „Проверете всяка препратка.“; in the captions only,
+„препратки · данни към“, „Проверете всяка препратка.“; in the captions only,
 „Препратката води към …:“.
 
 ## Sound, fonts, assets

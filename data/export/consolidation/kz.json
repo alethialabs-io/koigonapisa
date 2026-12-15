@@ -12629,12 +12629,10 @@
       "ok": true,
       "reason": null,
       "touched": [
-        "dr/par-7/t-9",
-        "dr/par-7/t-10"
+        "dr/par-7/al-1/t-9",
+        "dr/par-7/al-1/t-10"
       ],
-      "warnings": [
-        "dr/par-7/t-9 created, but dr/par-7/t-8 does not exist"
-      ]
+      "warnings": []
     },
     {
       "scope": "annex",
@@ -13164,9 +13162,7 @@
       "touched": [
         "dr/par-7/al-1/t-11"
       ],
-      "warnings": [
-        "dr/par-7/al-1/t-11 created, but dr/par-7/al-1/t-10 does not exist"
-      ]
+      "warnings": []
     },
     {
       "scope": "body",

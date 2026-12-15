@@ -19,7 +19,7 @@
     "consolidation": "complete",
     "health": {
       "score": 100.0,
-      "references": 544,
+      "references": 545,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -32,7 +32,7 @@
       "ok": 484,
       "inactive": 92,
       "defect": 1,
-      "outOfScope": 60,
+      "outOfScope": 61,
       "unchecked": 0,
       "modules": [
         "Corpus.ZannRefs0"
@@ -41,10 +41,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 637,
+      "extracted": 638,
       "inScope": 577,
       "outside": 23,
-      "wholeAct": 37,
+      "wholeAct": 38,
       "steps": 4,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -30651,6 +30651,50 @@
         "slug": "chl-34/al-1/b-v"
       },
       "tgt": {
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 426,
+      "end": 469,
+      "live": {
+        "from": "2025-10-31"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zann-chl-34-al-1-b-v--r2",
+      "src": {
+        "act": "zann",
+        "path": [
+          {
+            "t": "art",
+            "n": 34,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 34, ал. 1, б. „в“ от ЗАНН",
+        "slug": "chl-34/al-1/b-v"
+      },
+      "tgt": {
         "act": "kso",
         "path": [],
         "label": "КСО",
@@ -30668,7 +30712,7 @@
       }
     },
     {
-      "id": "zann-chl-34-al-1-b-v--r2",
+      "id": "zann-chl-34-al-1-b-v--r3",
       "src": {
         "act": "zann",
         "path": [
@@ -62306,7 +62350,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

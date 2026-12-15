@@ -20,7 +20,7 @@
     "consolidation": "partial",
     "health": {
       "score": 99.9,
-      "references": 1941,
+      "references": 1942,
       "findings": {
         "proven": 0,
         "probable": 3,
@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 2482,
-      "ok": 1731,
-      "inactive": 743,
+      "checked": 2489,
+      "ok": 1734,
+      "inactive": 747,
       "defect": 8,
-      "outOfScope": 302,
+      "outOfScope": 298,
       "unchecked": 0,
       "modules": [
         "Corpus.ZkpoRefs0",
@@ -43,10 +43,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2784,
-      "inScope": 2482,
-      "outside": 182,
-      "wholeAct": 120,
+      "extracted": 2787,
+      "inScope": 2489,
+      "outside": 175,
+      "wholeAct": 123,
       "steps": 1081,
       "failedSteps": 34,
       "failedAnnexSteps": 17,
@@ -300921,7 +300921,7 @@
         "from": "2007-01-01",
         "to": "2019-01-01"
       },
-      "intended": 225,
+      "intended": 1738,
       "kernel": {
         "theorem": "Corpus.ZkpoRefs0.v20000022016_20_0",
         "index": 3,
@@ -301085,7 +301085,7 @@
         "from": "2007-01-01",
         "to": "2019-01-01"
       },
-      "intended": 225,
+      "intended": 1738,
       "kernel": {
         "theorem": "Corpus.ZkpoRefs0.v20000022016_20_0",
         "index": 6,
@@ -320070,7 +320070,7 @@
         "from": "2007-01-01",
         "to": "2014-01-01"
       },
-      "intended": 804,
+      "intended": 1602,
       "kernel": {
         "theorem": "Corpus.ZkpoRefs0.v20000096256_20_0",
         "index": 21,
@@ -332467,28 +332467,21 @@
         "slug": "dr/par-1/t-21/b-a"
       },
       "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "art",
-            "n": 73,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 73 от Закона за пазарите на финансови инструменти",
-        "slug": "chl-73"
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
       },
-      "kind": "definition",
-      "quote": "по смисъла на чл. 73 от Закона за пазарите на финансови инструменти",
-      "start": 88,
-      "end": 155,
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 79,
+      "end": 122,
       "live": {
-        "from": "2009-01-01",
-        "to": "2018-02-16"
+        "from": "2007-11-01",
+        "to": "2009-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "scope": "act"
       }
     },
     {
@@ -332520,34 +332513,30 @@
         "slug": "dr/par-1/t-21/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
-            "n": 152,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
+            "n": 73,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 1 от Закона за пазарите на финансови инструменти",
-        "slug": "chl-152/al-1"
+        "label": "чл. 73 от ЗПФИ",
+        "slug": "chl-73"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 152, ал. 1 и 2 от Закона за пазарите на финансови инструменти",
-      "start": 156,
-      "end": 235,
+      "quote": "по смисъла на чл. 73 от Закона за пазарите на финансови инструменти",
+      "start": 88,
+      "end": 155,
       "live": {
-        "from": "2018-02-16",
-        "to": "2026-01-01"
+        "from": "2009-01-01",
+        "to": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZkpoRefs1.v26000037376_20_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -332579,7 +332568,68 @@
         "slug": "dr/par-1/t-21/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
+        "path": [
+          {
+            "t": "art",
+            "n": 152,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 152, ал. 1 от ЗПФИ",
+        "slug": "chl-152/al-1"
+      },
+      "kind": "definition",
+      "quote": "по смисъла на чл. 152, ал. 1 и 2 от Закона за пазарите на финансови инструменти",
+      "start": 156,
+      "end": 235,
+      "live": {
+        "from": "2018-02-16",
+        "to": "2026-01-01"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZkpoRefs1.v26000077824_20_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
+    },
+    {
+      "id": "zkpo-dr-par-1-t-21-b-a--r4",
+      "src": {
+        "act": "zkpo",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 21, б. „а“ от ДР на ЗКПО",
+        "slug": "dr/par-1/t-21/b-a"
+      },
+      "tgt": {
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -332594,7 +332644,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 2 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 2 от ЗПФИ",
         "slug": "chl-152/al-2"
       },
       "kind": "definition",
@@ -332606,7 +332656,55 @@
         "to": "2026-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZkpoRefs1.v26000077824_20_0",
+        "index": 1,
+        "verdict": "inactive"
+      }
+    },
+    {
+      "id": "zkpo-dr-par-1-t-21-b-b--r1",
+      "src": {
+        "act": "zkpo",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 21,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 21, б. „б“ от ДР на ЗКПО",
+        "slug": "dr/par-1/t-21/b-b"
+      },
+      "tgt": {
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 250,
+      "end": 293,
+      "live": {
+        "from": "2007-11-01",
+        "to": "2009-01-01"
+      },
+      "kernel": {
+        "scope": "act"
       }
     },
     {
@@ -332796,6 +332894,51 @@
       "end": 179,
       "live": {
         "from": "2007-01-01"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "zkpo-dr-par-1-t-26-b-v--r1",
+      "src": {
+        "act": "zkpo",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 26,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 3,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 26, б. „в“ от ДР на ЗКПО",
+        "slug": "dr/par-1/t-26/b-v"
+      },
+      "tgt": {
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 30,
+      "end": 73,
+      "live": {
+        "from": "2007-11-01"
       },
       "kernel": {
         "scope": "act"
@@ -351128,7 +351271,7 @@
         "slug": "dr/par-1/t-70"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -351137,7 +351280,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 73 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 73 от ЗПФИ",
         "slug": "chl-73"
       },
       "kind": "definition",
@@ -351149,7 +351292,9 @@
         "to": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZkpoRefs1.v26000037376_20_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -351175,7 +351320,7 @@
         "slug": "dr/par-1/t-70"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -351190,7 +351335,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 1 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 1 от ЗПФИ",
         "slug": "chl-152/al-1"
       },
       "kind": "definition",
@@ -351201,7 +351346,9 @@
         "from": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZkpoRefs1.v26000077824_20_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -351227,7 +351374,7 @@
         "slug": "dr/par-1/t-70"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -351242,7 +351389,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 2 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 2 от ЗПФИ",
         "slug": "chl-152/al-2"
       },
       "kind": "definition",
@@ -351253,7 +351400,9 @@
         "from": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZkpoRefs1.v26000077824_20_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -374994,7 +375143,7 @@
         "from": "2020-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZkpoRefs1.v27000032768_20_0",
+        "theorem": "Corpus.ZkpoRefs1.v28000032768_20_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -429999,7 +430148,7 @@
         "slug": "dr/par-1/t-70a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -430014,7 +430163,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 122, ал. 1 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 122, ал. 1 от ЗПФИ",
         "slug": "chl-122/al-1"
       },
       "kind": "definition",
@@ -430025,7 +430174,9 @@
         "from": "2026-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZkpoRefs1.v26000062464_20_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -445000,7 +445151,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -445125,7 +445276,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -445250,7 +445401,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -445350,7 +445501,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -445462,7 +445613,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -445546,7 +445697,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -445628,7 +445779,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

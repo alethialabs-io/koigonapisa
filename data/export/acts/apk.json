@@ -132009,7 +132009,7 @@
         "from": "2006-07-12",
         "to": "2021-02-23"
       },
-      "intended": 562,
+      "intended": 1715,
       "kernel": {
         "theorem": "Corpus.ApkRefs0.v1000069120_1_0",
         "index": 3,
@@ -132611,7 +132611,7 @@
         "from": "2019-10-10"
       },
       "kernel": {
-        "theorem": "Corpus.ApkRefs0.v26000184368_1_0",
+        "theorem": "Corpus.ApkRefs0.v27000184368_1_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -154469,7 +154469,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -154574,7 +154574,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

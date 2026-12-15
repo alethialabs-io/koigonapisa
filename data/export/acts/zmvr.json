@@ -215161,7 +215161,7 @@
         "from": "2014-07-01",
         "to": "2019-03-02"
       },
-      "intended": 155,
+      "intended": 2283,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000014336_21_0",
         "index": 2,
@@ -215310,7 +215310,7 @@
         "from": "2019-03-02",
         "to": "2020-07-11"
       },
-      "intended": 155,
+      "intended": 2283,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000014336_21_0",
         "index": 4,
@@ -227933,7 +227933,7 @@
         "from": "2014-07-01",
         "to": "2025-07-01"
       },
-      "intended": 456,
+      "intended": 2434,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000036864_21_0",
         "index": 40,
@@ -228689,7 +228689,7 @@
         "from": "2017-12-09",
         "to": "2020-07-11"
       },
-      "intended": 2195,
+      "intended": 2284,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000039424_21_0",
         "index": 2,
@@ -229532,7 +229532,7 @@
         "from": "2014-07-01",
         "to": "2025-07-01"
       },
-      "intended": 456,
+      "intended": 2434,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000036864_21_0",
         "index": 53,
@@ -236247,7 +236247,7 @@
         "from": "2014-07-01",
         "to": "2018-01-01"
       },
-      "intended": 795,
+      "intended": 2233,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000065536_21_0",
         "index": 2,
@@ -236627,7 +236627,7 @@
         "from": "2014-07-01",
         "to": "2018-01-01"
       },
-      "intended": 795,
+      "intended": 2233,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000065536_21_0",
         "index": 9,
@@ -246825,7 +246825,7 @@
         "from": "2015-02-24",
         "to": "2025-01-01"
       },
-      "intended": 1067,
+      "intended": 2433,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000090624_21_0",
         "index": 3,
@@ -250142,7 +250142,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZmvrRefs0.v26000150528_21_0",
+        "theorem": "Corpus.ZmvrRefs0.v27000150528_21_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -257379,7 +257379,7 @@
         "from": "2016-10-14",
         "to": "2019-01-01"
       },
-      "intended": 2056,
+      "intended": 2341,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 9,
@@ -257565,7 +257565,7 @@
         "from": "2019-01-01",
         "to": "2020-07-11"
       },
-      "intended": 2056,
+      "intended": 2341,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 1,
@@ -269264,7 +269264,7 @@
         "from": "2016-10-14",
         "to": "2020-07-11"
       },
-      "intended": 2056,
+      "intended": 2341,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 33,
@@ -272354,7 +272354,7 @@
         "from": "2014-07-01",
         "to": "2015-02-24"
       },
-      "intended": 929,
+      "intended": 1954,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000077312_21_0",
         "index": 9,
@@ -274779,7 +274779,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZmvrRefs0.v26000073728_21_0",
+        "theorem": "Corpus.ZmvrRefs0.v27000073728_21_0",
         "index": 0,
         "verdict": "defect:repealed"
       }
@@ -283672,7 +283672,7 @@
         "from": "2016-10-14",
         "to": "2020-07-11"
       },
-      "intended": 2056,
+      "intended": 2341,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000109568_21_0",
         "index": 30,
@@ -287009,7 +287009,7 @@
         "from": "2022-08-09"
       },
       "kernel": {
-        "theorem": "Corpus.ZmvrRefs0.v26000071176_21_0",
+        "theorem": "Corpus.ZmvrRefs0.v27000071176_21_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -289516,7 +289516,7 @@
         "from": "2019-03-02",
         "to": "2020-07-11"
       },
-      "intended": 155,
+      "intended": 2283,
       "kernel": {
         "theorem": "Corpus.ZmvrRefs0.v21000014336_21_0",
         "index": 6,
@@ -306680,7 +306680,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306779,7 +306779,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306879,13 +306879,13 @@
         "module": "Corpus.Zmvr",
         "theorem": "Corpus.Zmvr.f_zmvr_pzr_par_30__r1",
         "statement": "check corpus r_zmvr_pzr_par_30__r1 (ymd 2026 12 15) = .defect .repealed\nfirstBreak corpus r_zmvr_pzr_par_30__r1 = some (ymd 2015 2 24)",
-        "source": "/-- § 30 от ПЗР на ЗМВР → чл. 144, ал. 3 от ЗСВ -/\ndef r_zmvr_pzr_par_30__r1 : Reference :=\n  ⟨⟨21, [.sec .pzr 30 0 0]⟩, ⟨26, [.art 144 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2014 7 1), none⟩, none⟩\ntheorem f_zmvr_pzr_par_30__r1 : check corpus r_zmvr_pzr_par_30__r1 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (26000073728, g26000073728)) (mem_join in_bk_Zsv_9 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zmvr_pzr_par_30__r1_blame : firstBreak corpus r_zmvr_pzr_par_30__r1 = some (ymd 2015 2 24) :=\n  (firstBreak_member parts_ok parts_asc (p := (26000073728, g26000073728)) (mem_join in_bk_Zsv_9 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
+        "source": "/-- § 30 от ПЗР на ЗМВР → чл. 144, ал. 3 от ЗСВ -/\ndef r_zmvr_pzr_par_30__r1 : Reference :=\n  ⟨⟨21, [.sec .pzr 30 0 0]⟩, ⟨27, [.art 144 0 0, .para 3 0 0]⟩, .explicit, ⟨(ymd 2014 7 1), none⟩, none⟩\ntheorem f_zmvr_pzr_par_30__r1 : check corpus r_zmvr_pzr_par_30__r1 (ymd 2026 12 15) = .defect .repealed :=\n  (check_member parts_ok parts_asc (p := (27000073728, g27000073728)) (mem_join in_bk_Zsv_9 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_zmvr_pzr_par_30__r1_blame : firstBreak corpus r_zmvr_pzr_par_30__r1 = some (ymd 2015 2 24) :=\n  (firstBreak_member parts_ok parts_asc (p := (27000073728, g27000073728)) (mem_join in_bk_Zsv_9 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -306983,7 +306983,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

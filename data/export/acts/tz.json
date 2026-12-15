@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 1490,
+      "references": 1491,
       "findings": {
         "proven": 0,
         "probable": 2,
@@ -27,11 +27,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 1315,
-      "ok": 1313,
+      "checked": 1317,
+      "ok": 1315,
       "inactive": 0,
       "defect": 2,
-      "outOfScope": 175,
+      "outOfScope": 174,
       "unchecked": 0,
       "modules": [
         "Corpus.TzRefs0",
@@ -41,10 +41,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 1490,
-      "inScope": 1315,
-      "outside": 106,
-      "wholeAct": 69,
+      "extracted": 1491,
+      "inScope": 1317,
+      "outside": 104,
+      "wholeAct": 70,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -183820,7 +183820,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000069120_13_0",
+        "theorem": "Corpus.TzRefs1.v29000069120_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205322,7 +205322,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000117760_13_0",
+        "theorem": "Corpus.TzRefs1.v29000117760_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205369,7 +205369,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000118784_13_0",
+        "theorem": "Corpus.TzRefs1.v29000118784_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205422,7 +205422,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000119296_13_0",
+        "theorem": "Corpus.TzRefs1.v29000119296_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205475,7 +205475,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000117248_13_0",
+        "theorem": "Corpus.TzRefs1.v29000117248_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205528,7 +205528,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000118272_13_0",
+        "theorem": "Corpus.TzRefs1.v29000118272_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205581,7 +205581,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000118272_13_0",
+        "theorem": "Corpus.TzRefs1.v29000118272_13_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -205634,7 +205634,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000119296_13_0",
+        "theorem": "Corpus.TzRefs1.v29000119296_13_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -205681,7 +205681,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000120320_13_0",
+        "theorem": "Corpus.TzRefs1.v29000120320_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205734,7 +205734,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000120832_13_0",
+        "theorem": "Corpus.TzRefs1.v29000120832_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205781,7 +205781,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000121344_13_0",
+        "theorem": "Corpus.TzRefs1.v29000121344_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205828,7 +205828,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000121856_13_0",
+        "theorem": "Corpus.TzRefs1.v29000121856_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -205875,7 +205875,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000122368_13_0",
+        "theorem": "Corpus.TzRefs1.v29000122368_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -219318,7 +219318,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000069120_13_0",
+        "theorem": "Corpus.TzRefs1.v29000069120_13_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -219479,7 +219479,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000069120_13_0",
+        "theorem": "Corpus.TzRefs1.v29000069120_13_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -225167,7 +225167,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000143360_13_0",
+        "theorem": "Corpus.TzRefs1.v29000143360_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225208,7 +225208,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000143872_13_0",
+        "theorem": "Corpus.TzRefs1.v29000143872_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225249,7 +225249,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000144384_13_0",
+        "theorem": "Corpus.TzRefs1.v29000144384_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225290,7 +225290,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000144896_13_0",
+        "theorem": "Corpus.TzRefs1.v29000144896_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225331,7 +225331,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000145408_13_0",
+        "theorem": "Corpus.TzRefs1.v29000145408_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225372,7 +225372,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000145920_13_0",
+        "theorem": "Corpus.TzRefs1.v29000145920_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225413,7 +225413,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000146432_13_0",
+        "theorem": "Corpus.TzRefs1.v29000146432_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225454,7 +225454,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000146944_13_0",
+        "theorem": "Corpus.TzRefs1.v29000146944_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225495,7 +225495,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000147456_13_0",
+        "theorem": "Corpus.TzRefs1.v29000147456_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225536,7 +225536,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000147968_13_0",
+        "theorem": "Corpus.TzRefs1.v29000147968_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225577,7 +225577,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000148480_13_0",
+        "theorem": "Corpus.TzRefs1.v29000148480_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225618,7 +225618,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000148992_13_0",
+        "theorem": "Corpus.TzRefs1.v29000148992_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225659,7 +225659,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000149504_13_0",
+        "theorem": "Corpus.TzRefs1.v29000149504_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -225964,7 +225964,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000056320_13_0",
+        "theorem": "Corpus.TzRefs1.v29000056320_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -230115,7 +230115,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000056320_13_0",
+        "theorem": "Corpus.TzRefs1.v29000056320_13_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -231506,7 +231506,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000094720_13_0",
+        "theorem": "Corpus.TzRefs1.v29000094720_13_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -234781,6 +234781,38 @@
         "slug": "chl-722a"
       },
       "tgt": {
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 57,
+      "end": 100,
+      "live": {
+        "from": "2026-07-31"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "tz-chl-722a--r2",
+      "src": {
+        "act": "tz",
+        "path": [
+          {
+            "t": "art",
+            "n": 722,
+            "s": 1,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 722а от ТЗ",
+        "slug": "chl-722a"
+      },
+      "tgt": {
         "act": "tz",
         "path": [
           {
@@ -234820,7 +234852,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r2",
+      "id": "tz-chl-722a--r3",
       "src": {
         "act": "tz",
         "path": [
@@ -234871,7 +234903,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r3",
+      "id": "tz-chl-722a--r4",
       "src": {
         "act": "tz",
         "path": [
@@ -234922,7 +234954,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r4",
+      "id": "tz-chl-722a--r5",
       "src": {
         "act": "tz",
         "path": [
@@ -234973,7 +235005,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r5",
+      "id": "tz-chl-722a--r6",
       "src": {
         "act": "tz",
         "path": [
@@ -235024,7 +235056,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r6",
+      "id": "tz-chl-722a--r7",
       "src": {
         "act": "tz",
         "path": [
@@ -235075,7 +235107,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r7",
+      "id": "tz-chl-722a--r8",
       "src": {
         "act": "tz",
         "path": [
@@ -235126,7 +235158,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r8",
+      "id": "tz-chl-722a--r9",
       "src": {
         "act": "tz",
         "path": [
@@ -235177,7 +235209,7 @@
       }
     },
     {
-      "id": "tz-chl-722a--r9",
+      "id": "tz-chl-722a--r10",
       "src": {
         "act": "tz",
         "path": [
@@ -238007,7 +238039,7 @@
         "slug": "chl-764/t-4"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -238022,7 +238054,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 7, ал. 1 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 7, ал. 1 от ЗПФИ",
         "slug": "chl-7/al-1"
       },
       "kind": "definition",
@@ -238033,7 +238065,9 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.TzRefs1.v26000003584_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -243042,7 +243076,7 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "theorem": "Corpus.TzRefs1.v28000056320_13_0",
+        "theorem": "Corpus.TzRefs1.v29000056320_13_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -245040,7 +245074,7 @@
         "slug": "dr/par-1e"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "sec",
@@ -245050,14 +245084,20 @@
             "zone": "dr"
           },
           {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          },
+          {
             "t": "item",
             "n": 2,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "§ 1, т. 2 от ДР на Закона за пазарите на финансови инструменти",
-        "slug": "dr/par-1/t-2"
+        "label": "§ 1, ал. 1, т. 2 от ДР на ЗПФИ",
+        "slug": "dr/par-1/al-1/t-2"
       },
       "kind": "definition",
       "quote": "по смисъла на § 1, т. 2 от допълнителните разпоредби на Закона за пазарите на финансови инструменти",
@@ -245067,7 +245107,9 @@
         "from": "2026-07-31"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.TzRefs1.v26050000512_13_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -246351,7 +246393,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -246432,7 +246474,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

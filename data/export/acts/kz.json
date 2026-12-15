@@ -23,17 +23,17 @@
       "references": 4147,
       "findings": {
         "proven": 0,
-        "probable": 5,
+        "probable": 4,
         "signal": 6
       }
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 3850,
-      "ok": 3453,
-      "inactive": 386,
-      "defect": 11,
-      "outOfScope": 797,
+      "checked": 3857,
+      "ok": 3457,
+      "inactive": 390,
+      "defect": 10,
+      "outOfScope": 790,
       "unchecked": 0,
       "modules": [
         "Corpus.KzRefs0",
@@ -45,8 +45,8 @@
     },
     "coverage": {
       "extracted": 4647,
-      "inScope": 3850,
-      "outside": 552,
+      "inScope": 3857,
+      "outside": 545,
       "wholeAct": 245,
       "steps": 903,
       "failedSteps": 13,
@@ -1033,8 +1033,8 @@
         "dr/par-1/t-55",
         "dr/par-4/al-2",
         "dr/par-4/al-4",
-        "dr/par-7/t-9",
-        "dr/par-7/t-10",
+        "dr/par-7/al-1/t-9",
+        "dr/par-7/al-1/t-10",
         "chl-597/al-2",
         "chl-597/al-3",
         "chl-19/al-2",
@@ -355624,6 +355624,128 @@
       ]
     },
     {
+      "slug": "dr/par-7/al-1/t-9",
+      "path": [
+        {
+          "t": "sec",
+          "n": 7,
+          "s": 0,
+          "sup": 0,
+          "zone": "dr"
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 9,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "§ 7, ал. 1, т. 9 от ДР",
+      "parent": "dr/par-7/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-12-07"
+          },
+          "published": "2018-12-07",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 101,
+              "date": "2018-12-07",
+              "idObj": 8680
+            },
+            "by": {
+              "act": "zid-kz-2018-101",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 92,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 92 от ЗИД на КЗ (ДВ, бр. 101 от 2018 г.)",
+              "slug": "par-92"
+            }
+          },
+          "text": "Директива (ЕС) 2016/97 на Европейския парламент и Съвета от 20 януари 2016 г. относно разпространението на застрахователни продукти (OB, L 26/19 от 2 февруари 2016 г.).",
+          "textSha256": "dcc24ac89da56769b9c091c2672506a9e5dd20b32c85b390853738ec264e429b",
+          "consolidation": "derived",
+          "lineage": 4912
+        }
+      ]
+    },
+    {
+      "slug": "dr/par-7/al-1/t-10",
+      "path": [
+        {
+          "t": "sec",
+          "n": 7,
+          "s": 0,
+          "sup": 0,
+          "zone": "dr"
+        },
+        {
+          "t": "para",
+          "n": 1,
+          "s": 0,
+          "sup": 0
+        },
+        {
+          "t": "item",
+          "n": 10,
+          "s": 0,
+          "sup": 0
+        }
+      ],
+      "label": "§ 7, ал. 1, т. 10 от ДР",
+      "parent": "dr/par-7/al-1",
+      "versions": [
+        {
+          "span": {
+            "from": "2018-12-07"
+          },
+          "published": "2018-12-07",
+          "status": "live",
+          "cause": {
+            "type": "inserted",
+            "dv": {
+              "year": 2018,
+              "number": 101,
+              "date": "2018-12-07",
+              "idObj": 8680
+            },
+            "by": {
+              "act": "zid-kz-2018-101",
+              "path": [
+                {
+                  "t": "sec",
+                  "n": 92,
+                  "s": 0,
+                  "sup": 0
+                }
+              ],
+              "label": "§ 92 от ЗИД на КЗ (ДВ, бр. 101 от 2018 г.)",
+              "slug": "par-92"
+            }
+          },
+          "text": "Директива (ЕС) 2018/411 на Европейския парламент и на Съвета от 14 март 2018 г. за изменение на Директива (ЕС) 2016/97 по отношение на началната дата на прилагане на мерките за транспониране от страна на държавите членки (OB, L 76/28 от 19 март 2018 г.).",
+          "textSha256": "663b274a060c154dad4426d64e4cfe7b83ecf162aad047a1cfea962882ae2e06",
+          "consolidation": "derived",
+          "lineage": 4913
+        }
+      ]
+    },
+    {
       "slug": "dr/par-7/al-1/t-11",
       "path": [
         {
@@ -356981,116 +357103,6 @@
           "textSha256": "166e21ea729c5027d9b1ee71a32e042752d0663c4a356cf83a7332c7d1e42722",
           "consolidation": "derived",
           "lineage": 4916
-        }
-      ]
-    },
-    {
-      "slug": "dr/par-7/t-9",
-      "path": [
-        {
-          "t": "sec",
-          "n": 7,
-          "s": 0,
-          "sup": 0,
-          "zone": "dr"
-        },
-        {
-          "t": "item",
-          "n": 9,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "§ 7, т. 9 от ДР",
-      "parent": "dr/par-7",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-12-07"
-          },
-          "published": "2018-12-07",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 101,
-              "date": "2018-12-07",
-              "idObj": 8680
-            },
-            "by": {
-              "act": "zid-kz-2018-101",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 92,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 92 от ЗИД на КЗ (ДВ, бр. 101 от 2018 г.)",
-              "slug": "par-92"
-            }
-          },
-          "text": "Директива (ЕС) 2016/97 на Европейския парламент и Съвета от 20 януари 2016 г. относно разпространението на застрахователни продукти (OB, L 26/19 от 2 февруари 2016 г.).",
-          "textSha256": "dcc24ac89da56769b9c091c2672506a9e5dd20b32c85b390853738ec264e429b",
-          "consolidation": "derived",
-          "lineage": 4912
-        }
-      ]
-    },
-    {
-      "slug": "dr/par-7/t-10",
-      "path": [
-        {
-          "t": "sec",
-          "n": 7,
-          "s": 0,
-          "sup": 0,
-          "zone": "dr"
-        },
-        {
-          "t": "item",
-          "n": 10,
-          "s": 0,
-          "sup": 0
-        }
-      ],
-      "label": "§ 7, т. 10 от ДР",
-      "parent": "dr/par-7",
-      "versions": [
-        {
-          "span": {
-            "from": "2018-12-07"
-          },
-          "published": "2018-12-07",
-          "status": "live",
-          "cause": {
-            "type": "inserted",
-            "dv": {
-              "year": 2018,
-              "number": 101,
-              "date": "2018-12-07",
-              "idObj": 8680
-            },
-            "by": {
-              "act": "zid-kz-2018-101",
-              "path": [
-                {
-                  "t": "sec",
-                  "n": 92,
-                  "s": 0,
-                  "sup": 0
-                }
-              ],
-              "label": "§ 92 от ЗИД на КЗ (ДВ, бр. 101 от 2018 г.)",
-              "slug": "par-92"
-            }
-          },
-          "text": "Директива (ЕС) 2018/411 на Европейския парламент и на Съвета от 14 март 2018 г. за изменение на Директива (ЕС) 2016/97 по отношение на началната дата на прилагане на мерките за транспониране от страна на държавите членки (OB, L 76/28 от 19 март 2018 г.).",
-          "textSha256": "663b274a060c154dad4426d64e4cfe7b83ecf162aad047a1cfea962882ae2e06",
-          "consolidation": "derived",
-          "lineage": 4913
         }
       ]
     },
@@ -394631,7 +394643,7 @@
         "slug": "chl-68/al-6"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -394652,7 +394664,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 5, ал. 2, т. 6 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 5, ал. 2, т. 6 от ЗПФИ",
         "slug": "chl-5/al-2/t-6"
       },
       "kind": "explicit",
@@ -394664,7 +394676,9 @@
         "to": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000002560_7_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -394740,7 +394754,7 @@
         "slug": "chl-68/al-6"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -394761,7 +394775,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 6, ал. 2, т. 6 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 6, ал. 2, т. 6 от ЗПФИ",
         "slug": "chl-6/al-2/t-6"
       },
       "kind": "explicit",
@@ -394772,7 +394786,9 @@
         "from": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000003072_7_0",
+        "index": 0,
+        "verdict": "ok"
       }
     },
     {
@@ -498966,7 +498982,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000025088_7_0",
+        "theorem": "Corpus.KzRefs2.v29000025088_7_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -499019,7 +499035,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000025600_7_0",
+        "theorem": "Corpus.KzRefs2.v29000025600_7_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -502210,7 +502226,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000182784_7_0",
+        "theorem": "Corpus.KzRefs2.v29000182784_7_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -508844,7 +508860,7 @@
         "from": "2016-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.KzRefs2.v28000025600_7_0",
+        "theorem": "Corpus.KzRefs2.v29000025600_7_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -515759,7 +515775,7 @@
         "from": "2016-01-01",
         "to": "2025-08-01"
       },
-      "intended": 3606,
+      "intended": 5152,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000284160_7_0",
         "index": 1,
@@ -559271,7 +559287,7 @@
         "slug": "dr/par-1/t-30/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -559280,7 +559296,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 73 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 73 от ЗПФИ",
         "slug": "chl-73"
       },
       "kind": "definition",
@@ -559292,7 +559308,9 @@
         "to": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000037376_7_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -559324,7 +559342,7 @@
         "slug": "dr/par-1/t-30/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -559339,7 +559357,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 1 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 1 от ЗПФИ",
         "slug": "chl-152/al-1"
       },
       "kind": "definition",
@@ -559351,7 +559369,9 @@
         "to": "2023-10-10"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000077824_7_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -559383,7 +559403,7 @@
         "slug": "dr/par-1/t-30/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -559398,7 +559418,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 2 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 2 от ЗПФИ",
         "slug": "chl-152/al-2"
       },
       "kind": "definition",
@@ -559410,7 +559430,9 @@
         "to": "2023-10-10"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000077824_7_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -559820,7 +559842,7 @@
         "slug": "dr/par-1/t-31/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -559835,7 +559857,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 1 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 1 от ЗПФИ",
         "slug": "chl-152/al-1"
       },
       "kind": "definition",
@@ -559846,7 +559868,9 @@
         "from": "2023-10-10"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000077824_7_0",
+        "index": 2,
+        "verdict": "ok"
       }
     },
     {
@@ -559878,7 +559902,7 @@
         "slug": "dr/par-1/t-31/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -559893,7 +559917,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 2 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 2 от ЗПФИ",
         "slug": "chl-152/al-2"
       },
       "kind": "definition",
@@ -559904,7 +559928,9 @@
         "from": "2023-10-10"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.KzRefs2.v26000077824_7_0",
+        "index": 3,
+        "verdict": "ok"
       }
     },
     {
@@ -560651,11 +560677,11 @@
       "live": {
         "from": "2023-10-10"
       },
-      "intended": 4353,
+      "intended": 4352,
       "kernel": {
         "theorem": "Corpus.KzRefs2.v7050000512_7_0",
         "index": 41,
-        "verdict": "defect:misdirected"
+        "verdict": "ok"
       }
     },
     {
@@ -599879,6 +599905,7 @@
       "live": {
         "from": "2023-10-10"
       },
+      "intended": 4346,
       "kernel": {
         "theorem": "Corpus.KzRefs2.v7050000512_7_0",
         "index": 39,
@@ -600553,6 +600580,7 @@
       "live": {
         "from": "2023-10-10"
       },
+      "intended": 4663,
       "kernel": {
         "theorem": "Corpus.KzRefs1.v7000146432_7_0",
         "index": 2,
@@ -623742,7 +623770,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623829,7 +623857,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -623933,7 +623961,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624016,7 +624044,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624100,7 +624128,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624184,7 +624212,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624268,7 +624296,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624282,134 +624310,6 @@
       "basis": "proved",
       "lexifinaKind": "refToInactive",
       "range": "chl-622/al-2@124-299"
-    },
-    {
-      "id": "kz-dr-par-1-t-35--r1",
-      "act": "kz",
-      "reference": "kz-dr-par-1-t-35--r1",
-      "src": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "sec",
-            "n": 1,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          },
-          {
-            "t": "item",
-            "n": 35,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 1, т. 35 от ДР на КЗ",
-        "slug": "dr/par-1/t-35"
-      },
-      "tgt": {
-        "act": "kz",
-        "path": [
-          {
-            "t": "sec",
-            "n": 1,
-            "s": 0,
-            "sup": 0,
-            "zone": "dr"
-          },
-          {
-            "t": "item",
-            "n": 35,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "§ 1, т. 35 от ДР на КЗ",
-        "slug": "dr/par-1/t-35"
-      },
-      "kind": "misdirected",
-      "tier": "probable",
-      "asOf": "2026-12-15",
-      "brokenSince": {
-        "date": "2023-10-10",
-        "cause": {
-          "type": "renumbered",
-          "dv": {
-            "year": 2023,
-            "number": 84,
-            "date": "2023-10-06",
-            "idObj": 11359
-          },
-          "by": {
-            "act": "zid-zmsip-2023-84",
-            "path": [
-              {
-                "t": "sec",
-                "n": 76,
-                "s": 0,
-                "sup": 0,
-                "zone": "pzr"
-              }
-            ],
-            "label": "§ 76 от ЗИД на ЗМСИП (ДВ, бр. 84 от 2023 г.)",
-            "slug": "pzr/par-76"
-          },
-          "from": [
-            {
-              "t": "sec",
-              "n": 1,
-              "s": 0,
-              "sup": 0,
-              "zone": "dr"
-            },
-            {
-              "t": "item",
-              "n": 34,
-              "s": 0,
-              "sup": 0
-            }
-          ]
-        }
-      },
-      "anchors": [
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199877",
-          "sha256": "15d3531ff4c64c5432e5aa57f8956991ea7ee18911e46fb77fbb969f0300ec8c",
-          "quote": "по т. 35",
-          "fact": "§ 1, т. 35 от ДР на КЗ препраща към § 1, т. 35 от ДР на КЗ"
-        },
-        {
-          "source": "dv",
-          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=199877",
-          "sha256": "15d3531ff4c64c5432e5aa57f8956991ea7ee18911e46fb77fbb969f0300ec8c",
-          "quote": "Досегашните т. 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55 и 56 стават съответно т. 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56 и 57.",
-          "fact": "§ 1, т. 35 от ДР на КЗ: renumbered, ДВ, бр. 84 от 2023 г."
-        }
-      ],
-      "proof": {
-        "module": "Corpus.Kz",
-        "theorem": "Corpus.Kz.f_kz_dr_par_1_t_35__r1",
-        "statement": "check corpus r_kz_dr_par_1_t_35__r1 (ymd 2026 12 15) = .defect .misdirected\nfirstBreak corpus r_kz_dr_par_1_t_35__r1 = some (ymd 2023 10 10)",
-        "source": "/-- § 1, т. 35 от ДР на КЗ → § 1, т. 35 от ДР на КЗ -/\ndef r_kz_dr_par_1_t_35__r1 : Reference :=\n  ⟨⟨7, [.sec .dr 1 0 0, .item 35 0 0]⟩, ⟨7, [.sec .dr 1 0 0, .item 35 0 0]⟩, .explicit, ⟨(ymd 2023 10 10), none⟩, some 4353⟩\ntheorem f_kz_dr_par_1_t_35__r1 : check corpus r_kz_dr_par_1_t_35__r1 (ymd 2026 12 15) = .defect .misdirected :=\n  (check_member parts_ok parts_asc (p := (7050000512, g7050000512)) (mem_join in_bk_Kz_6103 (List.mem_of_getElem? (i := 0) rfl)) rfl (ymd 2026 12 15)).trans (by decide +kernel)\ntheorem f_kz_dr_par_1_t_35__r1_blame : firstBreak corpus r_kz_dr_par_1_t_35__r1 = some (ymd 2023 10 10) :=\n  (firstBreak_member parts_ok parts_asc (p := (7050000512, g7050000512)) (mem_join in_bk_Kz_6103 (List.mem_of_getElem? (i := 0) rfl)) rfl).trans (by decide +kernel)",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "checked": "2026-12-15T05:41:38+00:00",
-        "leanVersion": "4.36.0"
-      },
-      "explanation": {
-        "bg": "§ 1, т. 35 от ДР на КЗ препраща към § 1, т. 35 от ДР на КЗ. Когато препратката е приета, там е стоял друг текст; след преномериране той е § 1, т. 36 от ДР (от 10.10.2023, ДВ, бр. 84 от 2023 г.). Препратката вероятно трябва да бъде актуализирана. Фактите са получени чрез прилагане на измененията от ДВ. Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“.",
-        "en": "§ 1, item 35 of the Additional Provisions of КЗ cites § 1, item 35 of the Additional Provisions of КЗ. When the reference was enacted, a different text stood there; after renumbering it is now § 1, item 36 of the Additional Provisions of КЗ (since 2023-10-10, State Gazette No. 84/2023). The reference probably needs updating. The facts were derived by applying the ДВ amendments. Not yet reviewed by a lawyer: capped at Probable until the first human review round."
-      },
-      "timing": {
-        "case": "born-broken",
-        "enacted": "2023-10-10"
-      },
-      "basis": "proved",
-      "lexifinaKind": "wrongReference"
     },
     {
       "id": "kz-pzr-par-16--r1",
@@ -624502,7 +624402,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624618,7 +624518,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -624735,7 +624635,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

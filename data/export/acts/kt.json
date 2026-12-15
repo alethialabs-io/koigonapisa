@@ -18,7 +18,7 @@
     "consolidation": "complete",
     "health": {
       "score": 99.9,
-      "references": 895,
+      "references": 896,
       "findings": {
         "proven": 0,
         "probable": 0,
@@ -31,7 +31,7 @@
       "ok": 792,
       "inactive": 0,
       "defect": 7,
-      "outOfScope": 96,
+      "outOfScope": 97,
       "unchecked": 0,
       "modules": [
         "Corpus.KtRefs0"
@@ -40,10 +40,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 895,
+      "extracted": 896,
       "inScope": 799,
       "outside": 34,
-      "wholeAct": 62,
+      "wholeAct": 63,
       "steps": 0,
       "failedSteps": 0,
       "failedAnnexSteps": 0,
@@ -110513,7 +110513,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v29000013312_6_0",
+        "theorem": "Corpus.KtRefs0.v30000013312_6_0",
         "index": 2,
         "verdict": "ok"
       }
@@ -110668,7 +110668,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v29000013312_6_0",
+        "theorem": "Corpus.KtRefs0.v30000013312_6_0",
         "index": 0,
         "verdict": "ok"
       }
@@ -110823,7 +110823,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v29000013312_6_0",
+        "theorem": "Corpus.KtRefs0.v30000013312_6_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -112004,7 +112004,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v29000013312_6_0",
+        "theorem": "Corpus.KtRefs0.v30000013312_6_0",
         "index": 3,
         "verdict": "ok"
       }
@@ -114931,7 +114931,7 @@
         "from": "2026-11-03"
       },
       "kernel": {
-        "theorem": "Corpus.KtRefs0.v29000013312_6_0",
+        "theorem": "Corpus.KtRefs0.v30000013312_6_0",
         "index": 4,
         "verdict": "ok"
       }
@@ -118512,6 +118512,44 @@
         "slug": "chl-187/al-2"
       },
       "tgt": {
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
+      },
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 284,
+      "end": 327,
+      "live": {
+        "from": "2026-11-03"
+      },
+      "kernel": {
+        "scope": "act"
+      }
+    },
+    {
+      "id": "kt-chl-187-al-2--r2",
+      "src": {
+        "act": "kt",
+        "path": [
+          {
+            "t": "art",
+            "n": 187,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 2,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 187, ал. 2 от КТ",
+        "slug": "chl-187/al-2"
+      },
+      "tgt": {
         "act": "kz",
         "path": [],
         "label": "КЗ",
@@ -118529,7 +118567,7 @@
       }
     },
     {
-      "id": "kt-chl-187-al-2--r2",
+      "id": "kt-chl-187-al-2--r3",
       "src": {
         "act": "kt",
         "path": [
@@ -118567,7 +118605,7 @@
       }
     },
     {
-      "id": "kt-chl-187-al-2--r3",
+      "id": "kt-chl-187-al-2--r4",
       "src": {
         "act": "kt",
         "path": [
@@ -140397,7 +140435,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140487,7 +140525,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140577,7 +140615,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140667,7 +140705,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140751,7 +140789,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -140847,7 +140885,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

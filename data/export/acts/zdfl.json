@@ -29,11 +29,11 @@
     },
     "kernel": {
       "asOf": "2026-12-15",
-      "checked": 1724,
+      "checked": 1727,
       "ok": 771,
-      "inactive": 949,
+      "inactive": 952,
       "defect": 4,
-      "outOfScope": 356,
+      "outOfScope": 354,
       "unchecked": 0,
       "modules": [
         "Corpus.ZdflRefs0"
@@ -42,10 +42,10 @@
       "leanVersion": "4.36.0"
     },
     "coverage": {
-      "extracted": 2080,
-      "inScope": 1724,
-      "outside": 171,
-      "wholeAct": 185,
+      "extracted": 2081,
+      "inScope": 1727,
+      "outside": 168,
+      "wholeAct": 186,
       "steps": 660,
       "failedSteps": 6,
       "failedAnnexSteps": 3,
@@ -113517,7 +113517,7 @@
         "from": "2007-01-01",
         "to": "2008-01-01"
       },
-      "intended": 272,
+      "intended": 691,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000016896_16_0",
         "index": 1,
@@ -122175,7 +122175,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000071200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000071200_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122241,7 +122241,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000071216_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000071216_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122307,7 +122307,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000071216_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000071216_16_0",
         "index": 1,
         "verdict": "inactive"
       }
@@ -122367,7 +122367,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000080392_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000080392_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -122421,7 +122421,7 @@
         "to": "2007-08-11"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000096376_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000096376_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -123651,7 +123651,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123711,7 +123711,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -123765,7 +123765,7 @@
         "to": "2008-03-18"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
         "index": 2,
         "verdict": "inactive"
       }
@@ -125105,7 +125105,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -125165,7 +125165,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -125219,7 +125219,7 @@
         "to": "2009-05-12"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
         "index": 3,
         "verdict": "inactive"
       }
@@ -126559,7 +126559,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126619,7 +126619,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -126673,7 +126673,7 @@
         "to": "2010-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
         "index": 4,
         "verdict": "inactive"
       }
@@ -128013,7 +128013,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -128073,7 +128073,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -128127,7 +128127,7 @@
         "to": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -129805,7 +129805,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000115200_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000115200_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129864,7 +129864,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000141824_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000141824_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -129917,7 +129917,7 @@
         "from": "2014-07-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v26000181248_16_0",
+        "theorem": "Corpus.ZdflRefs0.v27000181248_16_0",
         "index": 1,
         "verdict": "ok"
       }
@@ -155154,7 +155154,7 @@
         "from": "2015-01-01",
         "to": "2017-01-01"
       },
-      "intended": 492,
+      "intended": 978,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000034304_16_0",
         "index": 10,
@@ -159432,7 +159432,7 @@
         "from": "2007-01-01",
         "to": "2008-01-01"
       },
-      "intended": 300,
+      "intended": 694,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000018944_16_1",
         "index": 13,
@@ -159487,7 +159487,7 @@
         "from": "2007-01-01",
         "to": "2008-01-01"
       },
-      "intended": 301,
+      "intended": 695,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000018944_16_1",
         "index": 21,
@@ -170566,28 +170566,21 @@
         "slug": "dr/par-1/t-11/b-a"
       },
       "tgt": {
-        "act": "unresolved",
-        "path": [
-          {
-            "t": "art",
-            "n": 73,
-            "s": 0,
-            "sup": 0
-          }
-        ],
-        "label": "чл. 73 от Закона за пазарите на финансови инструменти",
-        "slug": "chl-73"
+        "act": "zpfi",
+        "path": [],
+        "label": "ЗПФИ",
+        "slug": ""
       },
-      "kind": "definition",
-      "quote": "по смисъла на чл. 73 от Закона за пазарите на финансови инструменти",
-      "start": 88,
-      "end": 155,
+      "kind": "explicit",
+      "quote": "Закона за пазарите на финансови инструменти",
+      "start": 79,
+      "end": 122,
       "live": {
-        "from": "2009-01-01",
-        "to": "2018-02-16"
+        "from": "2007-11-01",
+        "to": "2009-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "scope": "act"
       }
     },
     {
@@ -170619,34 +170612,30 @@
         "slug": "dr/par-1/t-11/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
-            "n": 152,
-            "s": 0,
-            "sup": 0
-          },
-          {
-            "t": "para",
-            "n": 1,
+            "n": 73,
             "s": 0,
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 1 от Закона за пазарите на финансови инструменти",
-        "slug": "chl-152/al-1"
+        "label": "чл. 73 от ЗПФИ",
+        "slug": "chl-73"
       },
       "kind": "definition",
-      "quote": "по смисъла на чл. 152, ал. 1 и 2 от Закона за пазарите на финансови инструменти",
-      "start": 156,
-      "end": 235,
+      "quote": "по смисъла на чл. 73 от Закона за пазарите на финансови инструменти",
+      "start": 88,
+      "end": 155,
       "live": {
-        "from": "2018-02-16",
-        "to": "2026-01-01"
+        "from": "2009-01-01",
+        "to": "2018-02-16"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v26000037376_16_0",
+        "index": 0,
+        "verdict": "inactive"
       }
     },
     {
@@ -170678,7 +170667,68 @@
         "slug": "dr/par-1/t-11/b-a"
       },
       "tgt": {
-        "act": "unresolved",
+        "act": "zpfi",
+        "path": [
+          {
+            "t": "art",
+            "n": 152,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "para",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "чл. 152, ал. 1 от ЗПФИ",
+        "slug": "chl-152/al-1"
+      },
+      "kind": "definition",
+      "quote": "по смисъла на чл. 152, ал. 1 и 2 от Закона за пазарите на финансови инструменти",
+      "start": 156,
+      "end": 235,
+      "live": {
+        "from": "2018-02-16",
+        "to": "2026-01-01"
+      },
+      "kernel": {
+        "theorem": "Corpus.ZdflRefs0.v26000077824_16_0",
+        "index": 0,
+        "verdict": "inactive"
+      }
+    },
+    {
+      "id": "zdfl-dr-par-1-t-11-b-a--r4",
+      "src": {
+        "act": "zdfl",
+        "path": [
+          {
+            "t": "sec",
+            "n": 1,
+            "s": 0,
+            "sup": 0,
+            "zone": "dr"
+          },
+          {
+            "t": "item",
+            "n": 11,
+            "s": 0,
+            "sup": 0
+          },
+          {
+            "t": "letter",
+            "n": 1,
+            "s": 0,
+            "sup": 0
+          }
+        ],
+        "label": "§ 1, т. 11, б. „а“ от ДР на ЗДДФЛ",
+        "slug": "dr/par-1/t-11/b-a"
+      },
+      "tgt": {
+        "act": "zpfi",
         "path": [
           {
             "t": "art",
@@ -170693,7 +170743,7 @@
             "sup": 0
           }
         ],
-        "label": "чл. 152, ал. 2 от Закона за пазарите на финансови инструменти",
+        "label": "чл. 152, ал. 2 от ЗПФИ",
         "slug": "chl-152/al-2"
       },
       "kind": "definition",
@@ -170705,7 +170755,9 @@
         "to": "2026-01-01"
       },
       "kernel": {
-        "scope": "outside"
+        "theorem": "Corpus.ZdflRefs0.v26000077824_16_0",
+        "index": 1,
+        "verdict": "inactive"
       }
     },
     {
@@ -171523,7 +171575,7 @@
         "to": "2009-01-01"
       },
       "kernel": {
-        "theorem": "Corpus.ZdflRefs0.v29000015872_16_0",
+        "theorem": "Corpus.ZdflRefs0.v30000015872_16_0",
         "index": 0,
         "verdict": "inactive"
       }
@@ -172047,7 +172099,7 @@
         "from": "2007-01-01",
         "to": "2008-01-01"
       },
-      "intended": 272,
+      "intended": 691,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000016896_16_0",
         "index": 20,
@@ -190221,7 +190273,7 @@
         "from": "2012-01-01",
         "to": "2019-01-01"
       },
-      "intended": 706,
+      "intended": 987,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000024576_16_0",
         "index": 15,
@@ -194173,7 +194225,7 @@
         "from": "2013-01-01",
         "to": "2015-01-01"
       },
-      "intended": 84,
+      "intended": 1017,
       "kernel": {
         "theorem": "Corpus.ZdflRefs0.v16000006656_16_1",
         "index": 5,
@@ -223824,7 +223876,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -223929,7 +223981,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -224040,7 +224092,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {
@@ -224152,7 +224204,7 @@
           "Quot.sound",
           "propext"
         ],
-        "checked": "2026-12-15T05:41:38+00:00",
+        "checked": "2026-12-15T07:23:18+00:00",
         "leanVersion": "4.36.0"
       },
       "explanation": {

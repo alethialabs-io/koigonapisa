@@ -3213,21 +3213,18 @@ class ExportResult:
     out: FsPath
 
 
-def export(
+def prepare_all(
     slugs: list[str],
     *,
-    out: FsPath | None = None,
-    as_of: str | None = None,
-    fetcher: Fetcher | None = None,
-    registry: Registry | None = None,
-) -> ExportResult:
-    out = out or config.data_dir() / "export"
-    as_of = as_of or dt.date.today().isoformat()
-    registry = registry or load_registry()
-    fetcher = fetcher or Fetcher(RawStore(config.raw_dir()), config.manifests_dir())
-    recipes = load_recipes()
-    acts: list[Act] = []
-    cons: list[Consolidated] = []
+    as_of: str,
+    fetcher: Fetcher,
+    registry: Registry,
+    recipes: dict[str, Recipe] | None = None,
+) -> list[Prepared]:
+    """Rebuild each act from ДВ and extract its references (the costly part; one act does
+    not need another, except a правилник, which reads its law's units when the law comes
+    before it in ``slugs``)."""
+    recipes = recipes if recipes is not None else load_recipes()
     prepared: list[Prepared] = []
     for slug in slugs:
         if slug not in recipes:
@@ -3238,6 +3235,14 @@ def export(
         basis = next((a.basis for a in registry.acts if a.slug == slug), None)
         law = next((p.units for p in prepared if p.c.slug == basis), None)
         prepared.append(prepare_act(c, registry, as_of, law))
+    return prepared
+
+
+def judge_all(prepared: list[Prepared], *, out: FsPath, as_of: str) -> ExportResult:
+    """Judge every act's references against all the prepared acts (#112) and write the
+    export: acts, consolidation logs, index and graph."""
+    acts: list[Act] = []
+    cons: list[Consolidated] = []
     complete_seeded(prepared)
     # #112: every act's references are judged against all the acts rebuilt in this run
     corpus = lean.build_corpus([p.act() for p in prepared])
@@ -3274,6 +3279,22 @@ def export(
     return ExportResult(acts, cons, out)
 
 
+def export(
+    slugs: list[str],
+    *,
+    out: FsPath | None = None,
+    as_of: str | None = None,
+    fetcher: Fetcher | None = None,
+    registry: Registry | None = None,
+) -> ExportResult:
+    out = out or config.data_dir() / "export"
+    as_of = as_of or dt.date.today().isoformat()
+    registry = registry or load_registry()
+    fetcher = fetcher or Fetcher(RawStore(config.raw_dir()), config.manifests_dir())
+    prepared = prepare_all(slugs, as_of=as_of, fetcher=fetcher, registry=registry)
+    return judge_all(prepared, out=out, as_of=as_of)
+
+
 __all__ = [
     "Consolidated",
     "ExportResult",
@@ -3283,7 +3304,9 @@ __all__ = [
     "export",
     "finish_act",
     "health",
+    "judge_all",
     "load_recipes",
     "prepare_act",
+    "prepare_all",
     "validate",
 ]

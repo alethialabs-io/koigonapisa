@@ -3,9 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Whether two exports are the same apart from when the kernel checked them (#82).
 
-    same-certificate.py <committed export> <re-certified export>
+    same-certificate.py [--ignore KEY …] <committed export> <re-certified export>
 
-Every JSON file is compared as data with the ``checked`` timestamps removed; anything else
+Every JSON file is compared as data with the ``checked`` timestamps removed (and any other
+key given with ``--ignore``, e.g. ``generatedAt`` for an export written again); anything else
 that differs (a proof, an axiom list, a Lean version, a finding, a file) fails the release.
 """
 
@@ -14,9 +15,12 @@ import sys
 from pathlib import Path
 
 
+IGNORED = {"checked"}
+
+
 def strip(v: object) -> object:
     if isinstance(v, dict):
-        return {k: strip(x) for k, x in v.items() if k != "checked"}
+        return {k: strip(x) for k, x in v.items() if k not in IGNORED}
     if isinstance(v, list):
         return [strip(x) for x in v]
     return v
@@ -39,4 +43,8 @@ def main(a: Path, b: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2])))
+    argv = sys.argv[1:]
+    while argv and argv[0] == "--ignore":
+        IGNORED.add(argv[1])
+        argv = argv[2:]
+    sys.exit(main(Path(argv[0]), Path(argv[1])))

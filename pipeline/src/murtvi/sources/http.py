@@ -6,7 +6,8 @@ Etiquette, enforced here rather than by convention:
 
 * a fixed, generic User-Agent naming the project (:data:`USER_AGENT`);
 * at most one request per host every ``min_interval`` seconds (default 2 s,
-  i.e. ≤ 0.5 req/s), including robots.txt and retries;
+  i.e. ≤ 0.5 req/s), including robots.txt and retries; ``MURTVI_MIN_INTERVAL`` raises the
+  default (runners of one sharded job share the budget: docs/SCALE.md);
 * robots.txt is fetched once per host and honored (404 → no restrictions,
   unreachable/5xx → everything disallowed, per RFC 9309);
 * bounded retries with exponential backoff on connection errors, 429 and 5xx,
@@ -17,6 +18,7 @@ Etiquette, enforced here rather than by convention:
 
 from __future__ import annotations
 
+import os
 import time
 from collections.abc import Callable
 from urllib.parse import urlsplit
@@ -58,7 +60,7 @@ class PoliteClient:
     def __init__(
         self,
         *,
-        min_interval: float = 2.0,
+        min_interval: float | None = None,
         max_retries: int = 4,
         backoff: float = 2.0,
         timeout: float = 90.0,
@@ -67,7 +69,8 @@ class PoliteClient:
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
-        self.min_interval = min_interval
+        floor = float(os.environ.get("MURTVI_MIN_INTERVAL") or 0)
+        self.min_interval = max(floor, 2.0 if min_interval is None else min_interval)
         self.max_retries = max_retries
         self.backoff = backoff
         self.respect_robots = respect_robots

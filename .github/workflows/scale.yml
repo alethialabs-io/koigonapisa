@@ -1,0 +1,571 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Export and certification split across runners (docs/SCALE.md). Nothing is pushed; the
+# certified export is an artifact (and, with publish=true, a release asset).
+#
+# certify — certify <ref>'s data/export, sharded
+# export  — export <acts> (in corpus order) sharded by act, then certify it, sharded
+# batch   — every law in force with a ДВ HTML base: recipes generated from the law index of
+#           bulk run <from_run> (bulk.yml crawl), exported with the curated acts, certified
+#
+# compare=<ref>: the result against <ref>'s data/export (same-certificate.py: equal apart from
+# when the kernel checked; and byte for byte).
+#
+# workflow_dispatch needs the file on the default branch. Until then a run on bulk-ingest is
+# requested by committing .github/scale-request.json there, with the inputs' keys.
+name: scale
+on:
+  push:
+    branches: [bulk-ingest]
+    paths: [.github/scale-request.json]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to run on
+        required: true
+        default: bulk-ingest
+      job:
+        description: What to run
+        required: true
+        type: choice
+        options: [certify, export, batch]
+      acts:
+        description: "export: act slugs, space-separated, in corpus order"
+        required: false
+        default: ""
+      as_of:
+        description: "export/batch: the day references are judged on (default today)"
+        required: false
+        default: ""
+      compare:
+        description: "Ref whose data/export the result is compared with"
+        required: false
+        default: ""
+      from_run:
+        description: "batch: bulk.yml run whose bulk-index and bulk-raw to use"
+        required: false
+        default: ""
+      shards:
+        description: "Runners per sharded stage"
+        required: false
+        default: "16"
+permissions:
+  contents: read
+  actions: read
+env:
+  W: ${{ github.workspace }}/scalework
+jobs:
+  params:
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ steps.p.outputs.ref }}
+      job: ${{ steps.p.outputs.job }}
+      acts: ${{ steps.p.outputs.acts }}
+      as_of: ${{ steps.p.outputs.as_of }}
+      compare: ${{ steps.p.outputs.compare }}
+      from_run: ${{ steps.p.outputs.from_run }}
+      shards: ${{ steps.p.outputs.shards }}
+      exclude: ${{ steps.p.outputs.exclude }}
+      limit: ${{ steps.p.outputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with:
+          sparse-checkout: .github
+      - id: p
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+          REF: ${{ github.ref_name }}
+        run: |
+          if [ -f .github/scale-request.json ]; then src=.github/scale-request.json; else echo "$INPUTS" > /tmp/in.json; src=/tmp/in.json; fi
+          jq -r --arg ref "$REF" '
+            {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: ((.as_of // "") | if . == "" then (now | strftime("%Y-%m-%d")) else . end),
+             compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
+             exclude: (.exclude // "ЗС"), limit: (.limit // "0")}
+            | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
+
+  # ------------------------------------------------------------------ export, sharded by act
+  export-plan:
+    needs: params
+    if: needs.params.outputs.job == 'export' || needs.params.outputs.job == 'batch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            data/registry
+            data/manifests
+            data/seeds
+            data/dvpdf
+            data/demo
+            data/bulk
+      - uses: astral-sh/setup-uv@v5
+      - name: Restore the raw store of the curated acts (restored only; the cache is shared)
+        uses: actions/cache/restore@v4
+        with:
+          path: scalework/data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Work copy of data/
+        run: |
+          mkdir -p "$W/data/raw"
+          for d in registry manifests seeds dvpdf demo; do [ -d "data/$d" ] && cp -r "data/$d" "$W/data/"; done
+          du -sh "$W/data/raw"
+      - name: The bulk index and its fetched bytes
+        if: needs.params.outputs.job == 'batch'
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-index
+          path: scalework/index
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: needs.params.outputs.job == 'batch'
+        with:
+          name: bulk-raw
+          path: scalework/bulkdata
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Registry entries and recipes of every law in force not curated
+        if: needs.params.outputs.job == 'batch'
+        working-directory: pipeline
+        run: |
+          cp -rn "$W/bulkdata/raw/." "$W/data/raw/"
+          for m in "$W"/bulkdata/manifests/*.jsonl; do cat "$m" >> "$W/data/manifests/$(basename "$m")"; done
+          rm -rf "$W/bulkdata"
+          uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
+          uv run python -m murtvi.bulk batch --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
+            --work "$W/data" --repo-data ../data --exclude "${{ needs.params.outputs.exclude }}" \
+            --limit "${{ needs.params.outputs.limit }}" --out "$W/batch.json" --order "$W/order.txt"
+          cp "$W/batch.json" "$W/data/batch.json"
+      - name: Act list
+        if: needs.params.outputs.job == 'export'
+        env:
+          ACTS: ${{ needs.params.outputs.acts }}
+        run: |
+          test -n "$ACTS" || { echo "::error::give the acts"; exit 1; }
+          echo "$ACTS" | tr ' ' '\n' | grep -v '^$' > "$W/order.txt"
+      - name: Plan the shards
+        id: plan
+        working-directory: pipeline
+        env:
+          MURTVI_DATA: ${{ env.W }}/data
+        run: |
+          # shellcheck disable=SC2046
+          uv run python -m murtvi.export.shard plan --out "$W/data/export-plan.json" \
+            --shards "${{ needs.params.outputs.shards }}" --as-of "${{ needs.params.outputs.as_of }}" $(cat "$W/order.txt")
+          n=$(jq '.shards | length' "$W/data/export-plan.json")
+          echo "shards=$(jq -c '[range(0; .shards | length)]' "$W/data/export-plan.json")" >> "$GITHUB_OUTPUT"
+          echo "$n shards" >> "$GITHUB_STEP_SUMMARY"
+      - name: Fetch what the raw store lacks, one runner, one request every 2.5 s
+        working-directory: pipeline
+        env:
+          MURTVI_DATA: ${{ env.W }}/data
+        run: uv run python -m murtvi.export.shard prefetch --plan "$W/data/export-plan.json" --interval 2.5 | tail -20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-data
+          path: scalework/data
+          retention-days: 14
+
+  export-prepare:
+    needs: [params, export-plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJSON(needs.export-plan.outputs.shards) }}
+    env:
+      MURTVI_DATA: ${{ github.workspace }}/scalework/data
+      # the prefetch read every page; a miss is fetched again, slowly enough that all
+      # shards together stay at about one request every 2.5 s
+      MURTVI_REFETCH_MISSING: "1"
+      MURTVI_MIN_INTERVAL: "40"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: scale-data
+          path: scalework/data
+      - name: Rebuild this shard's acts
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          mkdir -p "$W/prep"
+          uv run python -m murtvi.export.shard prepare --plan "$W/data/export-plan.json" \
+            --shard "${{ matrix.shard }}" --out "$W/prep/${{ matrix.shard }}.pkl" 2>&1 \
+            | { grep -v '^cached' || true; } | tee "$W/prep/log-${{ matrix.shard }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-prep-${{ matrix.shard }}
+          path: scalework/prep
+          retention-days: 3
+          compression-level: 1
+
+  export-judge:
+    needs: [params, export-plan, export-prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      MURTVI_DATA: ${{ github.workspace }}/scalework/data
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: scale-data
+          path: scalework/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-prep-*
+          path: scalework/prep
+          merge-multiple: true
+      - name: Judge every act against all of them, write the export
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          /usr/bin/time -v uv run python -m murtvi.export.shard judge --plan "$W/data/export-plan.json" \
+            --prep "$W/prep" --out "$W/export" 2>&1 | { grep -v '^cached' || true; } | tee "$W/judge.log"
+          { echo '```'; grep -E "^\w+: |judged|Maximum resident|Elapsed" "$W/judge.log" | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-export-uncertified
+          path: |
+            scalework/export
+            scalework/judge.log
+          retention-days: 7
+
+  # ------------------------------------------------------------------ certify, sharded by module
+  certify-plan:
+    needs: [params, export-judge]
+    if: >-
+      always() && (needs.params.outputs.job == 'certify' || needs.export-judge.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      layer1: ${{ steps.plan.outputs.layer1 }}
+      layer3: ${{ steps.plan.outputs.layer3 }}
+      core: ${{ steps.core.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            kernel
+            ${{ needs.params.outputs.job == 'certify' && 'data/export' || 'pipeline' }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - id: core
+        run: echo "key=kcore-${{ hashFiles('kernel/lean-toolchain', 'kernel/lake-manifest.json', 'kernel/lakefile.toml', 'kernel/Murtvi.lean', 'kernel/Murtvi/**/*.lean') }}" >> "$GITHUB_OUTPUT"
+      - name: Restore the kernel's own build
+        id: corecache
+        uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: ${{ steps.core.outputs.key }}
+      - name: Build the kernel library (Murtvi), once for every shard
+        if: steps.corecache.outputs.cache-hit != 'true'
+        working-directory: kernel
+        run: lake build Murtvi
+      - uses: actions/cache/save@v4
+        if: steps.corecache.outputs.cache-hit != 'true'
+        with:
+          path: kernel/.lake
+          key: ${{ steps.core.outputs.key }}
+      - name: The export to certify
+        if: needs.params.outputs.job != 'certify'
+        uses: actions/download-artifact@v4
+        with:
+          name: scale-export-uncertified
+          path: scalework
+      - name: The export to certify (the branch's)
+        if: needs.params.outputs.job == 'certify'
+        run: mkdir -p "$W" && cp -r data/export "$W/export"
+      - name: Emit the Lean modules and cut them into shards
+        id: plan
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          mkdir -p "$W/cert"
+          uv run python -m murtvi.certify.shard plan --export "$W/export" --kernel ../kernel \
+            --work "$W/cert" --shards1 "${{ needs.params.outputs.shards }}" --shards3 "${{ needs.params.outputs.shards }}" \
+            --github-output "$GITHUB_OUTPUT" | tee "$W/cert/plan.log"
+          { echo '```'; head -3 "$W/cert/plan.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certify-work
+          path: |
+            scalework/cert
+            kernel/Corpus
+          retention-days: 3
+
+  certify-l1:
+    needs: [params, certify-plan]
+    if: always() && needs.certify-plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: true
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJSON(needs.certify-plan.outputs.layer1) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            kernel
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: ${{ needs.certify-plan.outputs.core }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: certify-work
+          path: .
+      - name: This shard's sources, for its cache key
+        id: src
+        run: |
+          key=$(jq -r --argjson i "${{ matrix.shard }}" '.layers["1"][$i][]' scalework/cert/plan.json \
+            | sed 's|^|kernel/Corpus/|; s|$|.lean|' | xargs cat | sha256sum | cut -c1-40)
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      # each shard keeps the same acts from run to run: its buckets are rebuilt only when
+      # they change (or when Acts.lean, which every bucket imports, does)
+      - name: Restore this shard's build
+        id: shardcache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            kernel/.lake/build/lib/lean/Corpus
+            kernel/.lake/build/ir/Corpus
+          key: kl1-${{ needs.certify-plan.outputs.core }}-${{ matrix.shard }}-${{ steps.src.outputs.key }}
+          restore-keys: kl1-${{ needs.certify-plan.outputs.core }}-${{ matrix.shard }}-
+      - name: Build layer 1 (acts, buckets, their verdict lists)
+        working-directory: pipeline
+        run: |
+          if ! uv run python -m murtvi.certify.shard build --work "$W/cert" --kernel ../kernel \
+            --layer 1 --shard "${{ matrix.shard }}" --out "$W/out" > "$W/build.log" 2>&1; then
+            tail -80 "$W/build.log"; exit 1
+          fi
+          grep -v "Built Corpus" "$W/build.log" | tail -40
+      - uses: actions/cache/save@v4
+        if: steps.shardcache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            kernel/.lake/build/lib/lean/Corpus
+            kernel/.lake/build/ir/Corpus
+          key: kl1-${{ needs.certify-plan.outputs.core }}-${{ matrix.shard }}-${{ steps.src.outputs.key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certify-l1-${{ matrix.shard }}
+          path: scalework/out
+          retention-days: 3
+          compression-level: 1
+
+  certify-facts:
+    needs: [params, certify-plan, certify-l1]
+    if: always() && needs.certify-l1.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            kernel
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: ${{ needs.certify-plan.outputs.core }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: certify-work
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: certify-l1-*
+          path: scalework/products
+          merge-multiple: true
+      - name: Build layer 2 (the corpus, joined from every bucket)
+        working-directory: pipeline
+        run: |
+          if ! uv run python -m murtvi.certify.shard build --work "$W/cert" --kernel ../kernel \
+            --layer 2 --shard 0 --products "$W/products" --out "$W/out" > "$W/build.log" 2>&1; then
+            tail -80 "$W/build.log"; exit 1
+          fi
+          grep -v "Built Corpus" "$W/build.log" | tail -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certify-l2
+          path: scalework/out
+          retention-days: 3
+          compression-level: 1
+
+  certify-l3:
+    needs: [params, certify-plan, certify-facts]
+    if: always() && needs.certify-facts.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: true
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJSON(needs.certify-plan.outputs.layer3) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            kernel
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: kernel/.lake
+          key: ${{ needs.certify-plan.outputs.core }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: certify-work
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: certify-l[12]*
+          path: scalework/products
+          merge-multiple: true
+      - name: Build layer 3 (findings, timelines, verdict lists) and audit its axioms
+        working-directory: pipeline
+        run: |
+          if ! uv run python -m murtvi.certify.shard build --work "$W/cert" --kernel ../kernel \
+            --layer 3 --shard "${{ matrix.shard }}" --products "$W/products" --out "$W/out" > "$W/build.log" 2>&1; then
+            tail -80 "$W/build.log"; exit 1
+          fi
+          grep -v "Built Corpus" "$W/build.log" | tail -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certify-l3-${{ matrix.shard }}
+          path: scalework/out/result-*.json
+          retention-days: 3
+
+  certify-join:
+    needs: [params, certify-plan, certify-l1, certify-facts, certify-l3]
+    if: always() && needs.certify-l3.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            scripts
+            data/registry
+            ${{ needs.params.outputs.job == 'certify' && 'data/export' || 'pipeline' }}
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: certify-work
+          path: .
+      - name: Every shard's result
+        uses: actions/download-artifact@v4
+        with:
+          pattern: certify-l*
+          path: scalework/results
+          merge-multiple: true
+      - name: The export to certify
+        if: needs.params.outputs.job != 'certify'
+        uses: actions/download-artifact@v4
+        with:
+          name: scale-export-uncertified
+          path: scalework
+      - name: The export to certify (the branch's)
+        if: needs.params.outputs.job == 'certify'
+        run: cp -r data/export "$W/export"
+      - name: Join the shards, write the proofs into the export
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          uv run python -m murtvi.certify.shard join --work "$W/cert" --results "$W/results" \
+            --export "$W/export" | tee "$W/join.log"
+          { echo '```'; cat "$W/join.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Per act
+        run: |
+          uv run --no-project --with pyyaml python scripts/scale-report.py "$W/export" "$W/report.json" \
+            --registry data/registry/acts.yaml > "$W/report.md"
+          cat "$W/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: The compared ref's export
+        if: needs.params.outputs.compare != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.compare }}
+          path: cmp
+          sparse-checkout: data/export
+      - name: Compare
+        if: needs.params.outputs.compare != ''
+        run: |
+          {
+            echo "### Against ${{ needs.params.outputs.compare }}'s data/export"
+            echo '```'
+            python3 scripts/same-certificate.py --ignore generatedAt cmp/data/export "$W/export" | tail -40 || true
+            echo "byte for byte:"
+            diff -rq cmp/data/export "$W/export" | head -40 || true
+            echo "$(diff -rq cmp/data/export "$W/export" | wc -l) files differ in bytes"
+            echo '```'
+          } | tee "$W/compare.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-export
+          path: |
+            scalework/export
+            scalework/report.json
+            scalework/report.md
+            scalework/compare.md
+            scalework/join.log
+          retention-days: 14

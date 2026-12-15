@@ -58,8 +58,13 @@ def disk_guard(path: Path) -> None:
         raise CertifyError(f"only {free:.1f} GiB free (< {MIN_FREE_GIB:g} GiB); free space first")
 
 
-def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = False) -> lean.Emitted:
-    disk_guard(kernel)
+def lake_env() -> tuple[str, dict[str, str]]:
+    lake = _lake()
+    return lake, {**os.environ, "PATH": f"{Path(lake).parent}:{os.environ.get('PATH', '')}"}
+
+
+def emit(export: Path, kernel: Path) -> tuple[Index, list[Act], lean.Emitted]:
+    """Load the export and write its Lean modules under ``kernel/Corpus``."""
     index, acts = load_export(export)
     out = kernel / "Corpus"
     if out.exists():
@@ -68,11 +73,12 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
     lean.write(em)
     if em.mismatches:
         raise CertifyError("findings disagree with the data:\n  " + "\n  ".join(em.mismatches))
-    if not build:
-        return em
-    lake = _lake()
-    env = {**os.environ, "PATH": f"{Path(lake).parent}:{os.environ.get('PATH', '')}"}
-    mods = sorted(f"Corpus.{p.stem}" for p in em.files)
+    return index, acts, em
+
+
+def build_modules(kernel: Path, mods: list[str], lake: str, env: dict[str, str]) -> set[str]:
+    """``lake build`` the modules; the verdict-list modules among them that failed. Any
+    other module that fails stops certification."""
     # #6: time and peak memory of the build, and each module's own time, in the log
     timed = (
         ["/usr/bin/time", "-v"]
@@ -105,13 +111,10 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
         # says so. Findings, timelines and the corpus itself must always build.
         print(f"certify: {len(failed)} verdict-list modules failed: {', '.join(sorted(failed))}")
         print(r.stdout[-4000:])
-    unchecked = drop_failed(em, failed)
-    t1 = time.monotonic()
-    axioms = audit_axioms(kernel, em, lake, env, unchecked)
-    print(f"certify: axiom audit {time.monotonic() - t1:.0f} s")
-    bad = {t: a for t, a in axioms.items() if not set(a) <= ALLOWED_AXIOMS}
-    if bad:
-        raise CertifyError(f"non-standard axioms: {bad}")
+    return failed
+
+
+def lean_version(kernel: Path, lake: str, env: dict[str, str]) -> str:
     version = subprocess.run(
         [lake, "env", "lean", "--version"],
         cwd=kernel,
@@ -121,55 +124,91 @@ def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = Fal
         check=False,
     ).stdout.strip()
     m = re.search(r"version (\S+?),", version)
+    return m.group(1) if m else version
+
+
+def certify(export: Path, kernel: Path, *, build: bool = True, write: bool = False) -> lean.Emitted:
+    disk_guard(kernel)
+    index, acts, em = emit(export, kernel)
+    if not build:
+        return em
+    lake, env = lake_env()
+    mods = sorted(f"Corpus.{p.stem}" for p in em.files)
+    failed = build_modules(kernel, mods, lake, env)
+    unchecked = drop_failed(em, failed)
+    t1 = time.monotonic()
+    axioms = audit_axioms(kernel, em, lake, env, unchecked=unchecked)
+    print(f"certify: axiom audit {time.monotonic() - t1:.0f} s")
+    bad = {t: a for t, a in axioms.items() if not set(a) <= ALLOWED_AXIOMS}
+    if bad:
+        raise CertifyError(f"non-standard axioms: {bad}")
+    version = lean_version(kernel, lake, env)
     checked = dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat()
     if write:
-        for a in acts:
-            lean.annotate(a.findings, em, m.group(1) if m else version, checked, axioms)
-            for f in a.findings:
-                p = em.proofs.get(f.id)
-                if p and p["brokenSince"]:
-                    cause = f.brokenSince.cause if f.brokenSince else None
-                    f.brokenSince = BrokenSince(date=p["brokenSince"], cause=cause)
-            rows = em.timelines.get(a.summary.slug, [])
-            if rows:
-                tl = export / "timelines" / f"{a.summary.slug}.json"
-                tl.parent.mkdir(parents=True, exist_ok=True)
-                doc = {
-                    "act": a.summary.slug,
-                    "lean": m.group(1) if m else version,
-                    "checked": checked,
-                    "lemma": "Murtvi.timeline_at",
-                    "units": [
-                        {
-                            "unit": r["unit"],
-                            "theorem": r["theorem"],
-                            "timeline": [
-                                [
-                                    (sem.EPOCH + dt.timedelta(days=b)).isoformat(),
-                                    v if isinstance(v, str) else f"defect:{v[1]}",
-                                ]
-                                for b, v in r["table"]
-                            ],
-                        }
-                        for r in rows
-                    ],
-                }
-                _write_if_changed(tl, doc)
-            annotate_refs(a, em, index.asOf, unchecked, m.group(1) if m else version)
-            path = export / "acts" / f"{a.summary.slug}.json"
-            text = json.dumps(dump(a), ensure_ascii=False, indent=2) + "\n"
-            if not path.exists() or path.read_text(encoding="utf-8") != text:
-                path.write_text(text, encoding="utf-8")
-        kernels = {a.summary.slug: a.summary.kernel for a in acts}
-        for s in index.acts:
-            s.kernel = kernels.get(s.slug, s.kernel)
-        index.totals = totals(index.acts)
-        ipath = export / "index.json"
-        itext = json.dumps(dump(index), ensure_ascii=False, indent=2) + "\n"
-        if ipath.read_text(encoding="utf-8") != itext:
-            ipath.write_text(itext, encoding="utf-8")
+        write_back(export, index=index, acts=acts, em=em, version=version, checked=checked,
+                   axioms=axioms, unchecked=unchecked)  # fmt: skip
     report_refs(em, unchecked)
     return em
+
+
+def write_back(
+    export: Path,
+    *,
+    index: Index,
+    acts: list[Act],
+    em: lean.Emitted,
+    version: str,
+    checked: str,
+    axioms: dict[str, list[str]],
+    unchecked: dict[str, str],
+) -> None:
+    """Proofs, timelines, reference verdicts and the act and index totals, into the export.
+    A file is rewritten only when its content changes."""
+    for a in acts:
+        lean.annotate(a.findings, em, version, checked, axioms)
+        for f in a.findings:
+            p = em.proofs.get(f.id)
+            if p and p["brokenSince"]:
+                cause = f.brokenSince.cause if f.brokenSince else None
+                f.brokenSince = BrokenSince(date=p["brokenSince"], cause=cause)
+        rows = em.timelines.get(a.summary.slug, [])
+        if rows:
+            tl = export / "timelines" / f"{a.summary.slug}.json"
+            tl.parent.mkdir(parents=True, exist_ok=True)
+            doc = {
+                "act": a.summary.slug,
+                "lean": version,
+                "checked": checked,
+                "lemma": "Murtvi.timeline_at",
+                "units": [
+                    {
+                        "unit": r["unit"],
+                        "theorem": r["theorem"],
+                        "timeline": [
+                            [
+                                (sem.EPOCH + dt.timedelta(days=b)).isoformat(),
+                                v if isinstance(v, str) else f"defect:{v[1]}",
+                            ]
+                            for b, v in r["table"]
+                        ],
+                    }
+                    for r in rows
+                ],
+            }
+            _write_if_changed(tl, doc)
+        annotate_refs(a, em, index.asOf, unchecked, version)
+        path = export / "acts" / f"{a.summary.slug}.json"
+        text = json.dumps(dump(a), ensure_ascii=False, indent=2) + "\n"
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+    kernels = {a.summary.slug: a.summary.kernel for a in acts}
+    for s in index.acts:
+        s.kernel = kernels.get(s.slug, s.kernel)
+    index.totals = totals(index.acts)
+    ipath = export / "index.json"
+    itext = json.dumps(dump(index), ensure_ascii=False, indent=2) + "\n"
+    if ipath.read_text(encoding="utf-8") != itext:
+        ipath.write_text(itext, encoding="utf-8")
 
 
 def report_refs(em: lean.Emitted, unchecked: dict[str, str]) -> None:
@@ -330,13 +369,22 @@ def audit_axioms(
     em: lean.Emitted,
     lake: str,
     env: dict[str, str],
+    *,
     unchecked: dict[str, str] | None = None,
+    modules: set[str] | None = None,
 ) -> dict[str, list[str]]:
+    """The axioms of every theorem the export cites, by ``#print axioms``; with ``modules``,
+    only of the theorems in those modules (a shard of the build, ``certify.shard``)."""
+
+    def mine(theorem: str) -> bool:
+        return modules is None or theorem.rsplit(".", 1)[0] in modules
+
     timelines = [r["theorem"] for rows in em.timelines.values() for r in rows]
     skip = unchecked or {}
     lists = sorted({p["theorem"] for rid, p in em.refs.items() if rid not in skip})
-    timelines += lists
-    theorems = [t for p in em.proofs.values() for t in p["theorems"].split()] + timelines
+    timelines = [t for t in timelines + lists if mine(t)]
+    proofs = [p for p in em.proofs.values() if mine(p["theorem"])]
+    theorems = [t for p in proofs for t in p["theorems"].split()] + timelines
     if not theorems:
         return {}
     mods = sorted({t.rsplit(".", 1)[0] for t in theorems})
@@ -364,7 +412,7 @@ def audit_axioms(
             found[m2.group(1)] = []
     # theorem-level: report the union over a finding's theorems under its main theorem name
     out: dict[str, list[str]] = {}
-    for p in em.proofs.values():
+    for p in proofs:
         ax: set[str] = set()
         for t in p["theorems"].split():
             if t not in found:

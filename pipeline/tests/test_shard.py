@@ -121,3 +121,34 @@ def test_a_prepared_act_survives_the_trip_between_runners(
     two = judge_all([tripped], out=tmp_path / "two", as_of="2026-12-15")
     assert one.acts[0].model_dump() == two.acts[0].model_dump()
     assert one.acts[0].findings
+
+
+def test_judging_in_shards_writes_what_one_judge_writes(registry: Registry, tmp_path: Path) -> None:
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 5. Пет.", "Чл. 6. Виж чл. 5 и чл. 9.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 1. Законът влиза в сила."]  # fmt: skip
+
+    def two() -> list[Prepared]:
+        return [
+            prepare_act(
+                consolidate_sources(
+                    slug=s,
+                    short=s.upper(),
+                    title=TITLE,
+                    kind="zakon",
+                    base=(src(s, 12, "2019-02-08"), base),
+                    amendments=[],
+                ),
+                registry,
+                "2026-12-15",
+            )
+            for s in ("zpp", "zqq")
+        ]
+
+    judge_all(two(), out=tmp_path / "one", as_of="2026-12-15")
+    for only in ({"zpp"}, {"zqq"}):
+        judge_all(two(), out=tmp_path / "many", as_of="2026-12-15", only=only, write_index=False)
+    judge_all(two(), out=tmp_path / "many", as_of="2026-12-15", only=set())
+    for p in sorted((tmp_path / "one").rglob("*.json")):
+        a = p.read_text(encoding="utf-8")
+        b = (tmp_path / "many" / p.relative_to(tmp_path / "one")).read_text(encoding="utf-8")
+        assert re.sub(r'"generatedAt": "[^"]+"', "", a) == re.sub(r'"generatedAt": "[^"]+"', "", b)

@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -100,7 +101,26 @@ class Materials:
         return res
 
 
-def evidence(mats: Materials, recipe: dict, title: str, label: str) -> list[str]:
+#: a heading repealed with its articles ("Глава девета с чл. 67 - 86 се отменя")
+_HEADING_REPEAL_RE = re.compile(r"(?i)(?:глава|раздел|дял)\b[^.;]{0,240}?се\s+отменя")
+
+
+def article_text(units: dict, top: str, day: str) -> str:
+    """The article's own words, else its алинеи, точки and букви on ``day``, one per line
+    (an article with алинеи has no text of its own)."""
+    art = units.get(top)
+    own = (ps.at(art, day) or {}).get("text") if art else None
+    if own:
+        return own
+    lines = []
+    for slug, u in units.items():
+        if slug.startswith(top + "/") and (v := ps.at(u, day)) and v.get("text"):
+            lines.append(f"{u['label']}: {v['text']}")
+    return "\n".join(lines) or "(no text)"
+
+
+def evidence(mats: Materials, recipe: dict, title: str, label: str,
+             repealed_in: set[tuple[str, str]] | None = None) -> list[str]:
     """precision-sample.evidence, with each material under a heading naming its issue."""
     pats = ps.art_patterns(label)
     if not pats:
@@ -126,6 +146,11 @@ def evidence(mats: Materials, recipe: dict, title: str, label: str) -> list[str]
                 if any(p.match(b[0]) or p.match(b[0].replace("Чл.", "чл.")) for p in pats):
                     hits.append(text)
             elif any(p.search(" / ".join(b)) for p in pats) and (own or hint in " / ".join(b)):
+                hits.append(text)
+            elif (str(number), str(date)[:4]) in (repealed_in or set()) and _HEADING_REPEAL_RE.search(
+                " / ".join(b)
+            ):
+                # the ДВ block that repealed the target with its глава or раздел (AI review)
                 hits.append(text)
         if hits:
             year = date[:4]
@@ -215,7 +240,7 @@ def dossier(
         if art and (av := ps.at(art, day)):
             md.append(f"#### Article text on {day}, as rebuilt ({dv_label(av['cause'].get('dv'))})")
             md.append("")
-            md += quote_block(ps.cut(av.get("text") or "(no text)"))
+            md += quote_block(ps.cut(article_text(units, top, day)))
             md.append("")
         if seen[key] == f["id"]:
             rec = recipes.get(f["tgt"]["act"])
@@ -224,7 +249,13 @@ def dossier(
                       + (f" ({len(rec.get('amendments') or [])} amending materials in the recipe)" if rec else " (no recipe)"))
             md.append("")
             if rec:
-                md += evidence(mats, rec, tgt_act["summary"]["title"], lbl)
+                gone = {
+                    (str(v["cause"]["dv"]["number"]), str(v["cause"]["dv"]["year"]))
+                    for u in (tu, art) if u
+                    for v in u["versions"]
+                    if v["status"] in ("repealed", "voided") and (v["cause"].get("dv") or {}).get("number")
+                }
+                md += evidence(mats, rec, tgt_act["summary"]["title"], lbl, gone)
                 md.append("")
     md.append("### Checklist")
     md.append("")

@@ -1156,6 +1156,25 @@ class ActState:
             op.kind == "replace-words"
             and op.old
             and op.new is not None
+            and len(_SLASH_FORM_RE.findall(op.old)) == 1
+            and not _SLASH_FORM_RE.search(op.new)
+        ):
+            # "навсякъде думите „и консумативи/те“ се заменят с „медицински изделия и …“" (ДВ
+            # бр. 111/2004, § 7, ЗЗО чл. 55, ал. 2, т. 7): both forms of the words, one new text
+            done = False
+            for k in (1, 0):
+                try:
+                    self._words_any(replace(op, old=_slash_form(op.old, k)), change, step)
+                    done = True
+                except StepError:
+                    pass
+            if not done:
+                raise StepError(f"text not found: „{op.old}“ (neither form)")
+            return
+        if (
+            op.kind == "replace-words"
+            and op.old
+            and op.new is not None
             and _SLASH_FORM_RE.search(op.old)
             and len(_SLASH_FORM_RE.findall(op.old)) == len(_SLASH_FORM_RE.findall(op.new))
         ):

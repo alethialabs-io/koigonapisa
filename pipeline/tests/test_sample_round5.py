@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
+
 from murtvi.legal.paths import format_path, path_slug
 from murtvi.parse.amending import _Ctx, classify_text
 from murtvi.parse.structure import parse_structure
@@ -92,3 +94,98 @@ def test_a_point_of_a_lead_in_whose_list_the_text_lacks(registry: Registry) -> N
     got = {f.tgt.slug: _PARTIAL_EN in f.explanation.en for f in act.findings}
     # чл. 2, ал. 1 has a point: its т. 3 is missing on full facts
     assert got == {"chl-1/al-1/t-2": True, "chl-2/al-1/t-3": False}
+
+
+ZID_TITLE = "Закон за изменение и допълнение на Закона за примерните препратки"
+
+
+def test_new_words_that_open_a_list_with_its_points() -> None:
+    """ДВ бр. 30/2018, § 31, т. 2 on ЗРАСРБ чл. 30: „В ал. 2 накрая думите „заинтересована
+    страна“ се заменят със „заинтересовано лице, като обхваща:“ and т. 1 – 4 inside the same
+    quote; ал. 11 later cites „ал. 2, т. 2, 3 и 4“."""
+    from murtvi.export.build import consolidate_sources
+    from murtvi.model import DvIssue
+    from murtvi.timeline import Source
+
+    def src(sid: str, n: int, date: str, title: str) -> Source:
+        return Source(id=sid, title=title, short="ЗПП",
+                      dv=DvIssue(year=int(date[:4]), number=n, date=date),
+                      url=f"https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat={n}",
+                      sha256="0" * 64, id_mat=n)  # fmt: skip
+
+    title = "Закон за примерните препратки"
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 30. (1) Едно.",
+            "(2) Сигнал може да подаде всяка заинтересована страна.", "(3) Три.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2009 г.)",
+           "§ 1. В чл. 30 се правят следните изменения и допълнения:",
+           "1. В ал. 2 накрая думите „заинтересована страна“ се заменят със „заинтересовано"
+           " лице, като обхваща:",
+           "1. нарушения при провежданите процедури;", "2. конфликт на интереси;",
+           "3. наличие на плагиатство;", "4. недостоверност на представените научни данни.“",
+           "2. Алинея 3 се изменя така:", "„(3) Сигналът по ал. 2, т. 4 трябва.“",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+           "§ 2. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+           "Законът е приет от 44-тото Народно събрание."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=title, kind="zakon",
+        base=(src("zpp", 12, "2009-02-08", title), base),
+        amendments=[(src("zid", 30, "2018-04-03", ZID_TITLE), zid)],
+    )  # fmt: skip
+    assert c.failed == []
+    now = {s: v[-1].node.text for s, v in c.history.versions.items() if s.startswith("chl-30/al-2")}
+    assert now == {
+        "chl-30/al-2": "Сигнал може да подаде всяка заинтересовано лице, като обхваща:",
+        "chl-30/al-2/t-1": "нарушения при провежданите процедури;",
+        "chl-30/al-2/t-2": "конфликт на интереси;",
+        "chl-30/al-2/t-3": "наличие на плагиатство;",
+        "chl-30/al-2/t-4": "недостоверност на представените научни данни.",
+    }
+
+
+def _src(sid: str, n: int, date: str, title: str) -> Any:
+    from murtvi.model import DvIssue
+    from murtvi.timeline import Source
+
+    return Source(id=sid, title=title, short="ЗПП",
+                  dv=DvIssue(year=int(date[:4]), number=n, date=date),
+                  url=f"https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat={n}",
+                  sha256="0" * 64, id_mat=n)  # fmt: skip
+
+
+def _consolidate(base: list[str], *zids: tuple[int, str, list[str]]) -> Any:
+    from murtvi.export.build import consolidate_sources
+
+    title = "Закон за примерните препратки"
+    return consolidate_sources(
+        slug="zpp", short="ЗПП", title=title, kind="zakon",
+        base=(_src("zpp", 12, "2009-02-08", title), base),
+        amendments=[(_src(f"zid{n}", n, d, ZID_TITLE), z) for n, d, z in zids],
+    )  # fmt: skip
+
+
+ZID_HEAD = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+            "(обн., ДВ, бр. 12 от 2009 г.)"]  # fmt: skip
+ZID_TAIL = ["ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 9. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+            "Законът е приет от 51-вото Народно събрание."]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "lead",
+    ["§ 1. В допълнителната разпоредба се правят следните изменения и допълнения:",
+     "§ 1. В допълнителната разпоредба:"],
+)  # fmt: skip
+def test_a_zone_heading_made_plural(lead: str) -> None:
+    """ДВ бр. 88/2026, § 2 on ЗРЖМ: „Наименованието се изменя така: „Допълнителни
+    разпоредби“.“ of a „Допълнителна разпоредба“; a zone is no unit."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", "Допълнителна разпоредба",
+            "§ 1. По смисъла на този закон „едно“ е едно.", "Заключителни разпоредби",
+            "§ 2. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, lead, "1. Наименованието се изменя така: „Допълнителни разпоредби“.",
+           "2. Създава се § 1а:", "„§ 1а. Нов.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (88, "2026-10-20", zid))
+    assert c.failed == []
+    assert "dr/par-1a" in c.history.versions

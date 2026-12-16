@@ -55,6 +55,13 @@ def main() -> None:
                 badper: Counter[str] = Counter(s["dv"] for s in bad)
                 print("steps per issue (failed/all): " + ", ".join(
                     f"{k} {badper[k]}/{v}" for k, v in per.items()))  # fmt: skip
+                # materials of the recipe that gave the act no step at all: an amendment
+                # read as nothing is a silent miss
+                stepped = {g.source.id_mat for g, _ in c.history.steps}
+                for e in c.recipe.amendments:
+                    if e.get("idMat") and int(e["idMat"]) not in stepped and not e.get("ks"):
+                        print(f"no step from https://dv.parliament.bg/DVWeb/showMaterialDV.jsp"
+                              f"?idMat={e['idMat']} ({_short(e.get('act'), 120)})")  # fmt: skip
                 raws = [st.op.raw for _, st in c.history.steps]
                 loose = [u for u in p.units if any(x.t == "sec" and x.zone is None
                                                     for x in u.path)]  # fmt: skip
@@ -86,7 +93,7 @@ def main() -> None:
                     if raw not in seen_raw and (op.get("kind") == "unparsed" or not
                                                 op.get("targets") or a.raw):  # fmt: skip
                         seen_raw.add(raw)
-                        print(f"    > {_short(raw, 700)}")
+                        print(f"    > {_short(raw, 700)} ({s['url']})")
                     reasons[re.sub(r"\d+|„[^“]*“|\S+/\S+", "#", str(s["reason"]))[:90]] += 1
     print("\n## reasons")
     for r, n in reasons.most_common(60):

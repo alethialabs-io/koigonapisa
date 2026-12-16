@@ -86,11 +86,14 @@ def art_patterns(label: str) -> list[re.Pattern[str]]:
             re.compile(rf"[Чч]ленове\s+[^.]*?\b{n}{suf}{end}")]
 
 
-def blocks(lines: list[str]) -> list[list[str]]:
-    """Lines grouped by § of an amending law (or by article of a promulgated one)."""
+def blocks(lines: list[str], *, articles: bool = True) -> list[list[str]]:
+    """Lines grouped by § of an amending law (or by article of a promulgated one). In an
+    amending law an article opens no block: „Чл. 105. …“ is the new text a § gives (ДВ бр.
+    87/2025, § 14 on ЗНФЛ), and the § goes on after it."""
     out: list[list[str]] = []
+    head = r"(§\s*\d+[а-я]?\.|Чл\.\s*\d+[а-я]?\.)" if articles else r"§\s*\d+[а-я]?\."
     for ln in lines:
-        if re.match(r"(§\s*\d+[а-я]?\.|Чл\.\s*\d+[а-я]?\.)", ln) or not out:
+        if re.match(head, ln) or not out:
             out.append([ln])
         else:
             out[-1].append(ln)
@@ -99,7 +102,7 @@ def blocks(lines: list[str]) -> list[list[str]]:
 
 def name_hint(title: str) -> str:
     """„Закон за горите“ → „Закона за горите“, as another act's ПЗР names it."""
-    t = re.sub(r"^Закон ", "Закона ", title)
+    t = re.sub(r"^(Закон|Кодекс) ", r"\1а ", title)
     return t[:40]
 
 
@@ -146,7 +149,7 @@ def evidence(
             lines, number, date, m_title = m.lines, str(m.issue_number), str(m.issue_date), m.title
         own = role == "base" or (title.split(" ", 2)[-1][:30] in (e.get("act") or ""))
         hits = []
-        for b in blocks(lines):
+        for b in blocks(lines, articles=role == "base"):
             text = " / ".join(b)
             if role == "base":
                 if any(p.match(b[0]) or p.match(b[0].replace("Чл.", "чл.")) for p in pats):

@@ -45,6 +45,7 @@ from murtvi.legal.paths import (
     in_annex,
     parse_citation,
     parse_heading,
+    parse_zone,
     path_slug,
     seg_rank,
     zone_from_match,
@@ -1094,6 +1095,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     ops, out = _classify_text(text, ctx, unit=unit, payload=payload,
                               in_supplementary=in_supplementary)  # fmt: skip
     if (
+        len(ops) == 1
+        and ops[0].kind == "unparsed"
+        and payload
+        and (wp := _words_then_points(text, payload, ctx, unit, in_supplementary)) is not None
+    ):
+        ops, out = wp
+    if (
         (sr := _SECOND_REPLACE_RE.search(text)) is not None
         and len(ops) == 1
         and ops[0].kind == "replace-words"
@@ -1111,6 +1119,16 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             if ta is not None and tb is not None and ta[:-1] == tb[:-1]:
                 o.ranges.append((ta, tb))
     _LETTERED.clear()
+    for o in ops:
+        if o.kind == "replace" and o.heading and not o.targets and o.note is None:
+            # "В допълнителната разпоредба: 1. Наименованието се изменя така: „Допълнителни
+            # разпоредби“." (ДВ бр. 88/2026, § 2, ЗРЖМ): a zone's heading, singular made
+            # plural; a zone is no unit, and its §§ stay where they are
+            new = o.payload[0] if o.payload else text[text.rfind(":") + 1 :]
+            zm = _ZONE_RX.search(text[: text.rfind(":")]) if ":" in text else None
+            zone = ctx.zone or (zone_from_match(zm) if zm else None)
+            if zone is not None and parse_zone(new.strip(" „“.;")) == zone:
+                o.note = "zone heading"
     if len(ops) == 1 and ops[0].kind == "renumber" and payload and text.rstrip().endswith(":"):
         # "в чл. 4 досегашната ал. 4 „(отм., …)“ става ал. 6: „(6) …“" (ДВ бр. 103/2017, §
         # 37): the unit's new text comes with its new number
@@ -1124,6 +1142,52 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "В т. 29:" heads instructions on the points of т. 29's own list
         out = replace(out, inner=True)
     return ops, out
+
+
+_POINT_LINE_RE = regex.compile(r"^(\d+)\.\s*\S")
+_WORDS_KINDS = ("replace-words", "append-words", "insert-words")
+
+
+def _words_then_points(
+    text: str, payload: list[str], ctx: _Ctx, unit: str, in_supplementary: bool
+) -> tuple[list[AmendOp], _Ctx] | None:
+    """New words that open a list, its points inside the same quote: "В ал. 2 накрая думите
+    „заинтересована страна“ се заменят със „заинтересовано лице, като обхваща:" + "1. …;"
+    … "4. … данни.“" (ДВ бр. 30/2018, § 31, ЗРАСРБ чл. 30). The words change, and the
+    points are created under the unit, as "Създават се т. 1 – 4: „…“" would."""
+    if payload[0].startswith("„") and text.rstrip().endswith(payload[0].strip()):
+        payload = payload[1:]  # the new words, where the quote opened mid-line
+    if not payload:
+        return None
+    last = payload[-1].rstrip(" .;,")
+    if not (
+        text.count("„") > text.count("“")
+        and text.rstrip().endswith(":")
+        and last.endswith("“")
+        and _POINT_LINE_RE.match(payload[0])
+        and "„" not in payload[0][:1]
+    ):
+        return None
+    nums = [int(m[1]) for ln in payload if (m := _POINT_LINE_RE.match(ln))]
+    if nums != list(range(1, len(nums) + 1)):
+        return None
+    ops, out = _classify_text(f"{text.rstrip()}“.", ctx, unit=unit,
+                              in_supplementary=in_supplementary)  # fmt: skip
+    if not ops or any(o.kind not in _WORDS_KINDS for o in ops):
+        return None
+    targets = {tuple(o.targets) for o in ops}
+    if len(targets) != 1 or len(ops[-1].targets) != 1:
+        return None
+    at = ops[-1].targets[0]
+    points = replace(
+        ops[-1], kind="insert", old=None, new=None, anchor=None, near=None, everywhere=False,
+        sentence=None, heading=False, ranges=[],
+        targets=[(*at, Segment(t="item", n=k)) for k in nums],
+        payload=[f"„{payload[0]}", *payload[1:-1], last],
+    )  # fmt: skip
+    for o in (*ops, points):
+        o.raw = text
+    return [*ops, points], out
 
 
 def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,

@@ -489,6 +489,9 @@ def _tidy(text: str) -> str:
     # а разноските … се заплащат …" with those words struck, ДВ бр. 55/2025)
     t = re.sub(r",(?=[.;])", "", t)
     t = re.sub(r"([;,:])\1+", r"\1", t)
+    # new words that open a list replace the last words of a sentence: "… всяка заинтересовано
+    # лице, като обхваща:" keeps no full stop after its colon (ДВ бр. 30/2018, § 31, ЗРАСРБ)
+    t = re.sub(r":\s*[.;]$", ":", t)
     # the first item of a list struck: "по чл. 95 – 110, 115" with „95 – 110“ deleted (ДВ
     # бр. 74/2015, § 10) reads "по чл. 115"
     t = re.sub(r"\b(чл|ал)\.,\s*", r"\1. ", t)
@@ -1696,6 +1699,11 @@ class ActState:
         return bool(sibs) and max((p.n, p.s) for p in sibs) == (last.n - 1, 0)
 
     def _replace(self, op: AmendOp, change: Change, step: Step) -> None:
+        if op.heading and not op.targets and op.note == "zone heading":
+            # a zone renamed within its kind ("Допълнителна разпоредба" → "Допълнителни
+            # разпоредби"): zones are no units, nothing to change
+            step.warnings.append("a zone's heading renamed within its kind: nothing to apply")
+            return
         if not op.targets:
             raise StepError("no target unit")
         for t in op.targets:

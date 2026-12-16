@@ -1,1 +1,1 @@
-{"job": "sample", "from_run": "49810066946", "data_run": "49810066946", "seed": "20261221", "try": 2, "n": "40", "pool": "finer", "n_signal": "20"}
+{"job": "diagnose", "from_run": "49791664849"}

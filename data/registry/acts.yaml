@@ -468,3 +468,13 @@ acts:
       number: 114
       verified: true
       evidence: "ДВ бр. 114/1999 (30.12.1999), idObj=5493, issue PDF idFileAtt=204329 — the promulgated text; history note in ДВ бр. 104/2026, idMat=247341 (ЗИД на ЗППЦК)"
+  - slug: zlz
+    kind: zakon
+    title: Закон за лечебните заведения
+    short: ЗЛЗ
+    forms: [Закона за лечебните заведения, Законът за лечебните заведения]
+    promulgated:
+      year: 1999
+      number: 62
+      verified: true
+      evidence: "ДВ бр. 62/1999 (9.07.1999), idObj=5030, issue PDF idFileAtt=191072 — the promulgated text (УКАЗ № 181); history note in ДВ бр. 74/2025, idMat=237242 (ЗИД на ЗДС)"

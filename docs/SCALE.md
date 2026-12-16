@@ -105,6 +105,7 @@ rule** (below), computed from the export's step logs with the cap on (`pool=fine
 | 5 | 49791664849 (held-back laws, 177 automatic) | 20261220 | finer, other | **31** (77.5 %) | 8 (40 %) |
 | 6 | 49810066946 (laws before 2003, 190 automatic) | 20261221 | finer, other | **33** (82.5 %) | 8 (40 %) |
 | 6b | 49837124565 (round-5 fixes, held-back phase 4, on a750d03) | 20261222 | 148 finer, 369 other | **29** (72.5 %) | 11 (55 %) |
+| 7 | 49907600692 (round 2 of precision, on 2956e0e) | 20261223 | 60 finer, 302 other | **36** (90 %; 0 false, 4 unsettled) | 17 (85 %) |
 
 Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555, 49801051726, 49823721438 (artifact
 `precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
@@ -493,6 +494,25 @@ Fixed, each general and tested (`pipeline/tests/test_sample_round5.py`), from sa
 
 Tried and left out: a раздел repealed „с чл. 69 – 103“ keeping to the listed articles (ЗЗП
 чл. 103б – 103в): it contradicts ДВ бр. 32/2010 (ЗПП), where the глава's repeal took чл. 369а.
+
+Batch of round 2: scale run 49907600692, `export-2026-12-16-49907600692`, on main 2956e0e
+(AI review rounds 1 and 2); compare run 49923061349 against 2956e0e. **Held back now only
+ЗУЗСО and ЗПК** (annex-table steps count) of the 11: ЗДКИСДПКИ 32 of 1319 steps not applied
+(was 362), ЗОАРАКСД 4 of 89 (was 24), both published. **Curated acts: no finding new or
+changed, no provision with a new version.** Healed in curated acts: findings the AI review
+judged false (ЗДСл ×3, ЗКПО чл. 43 and 260я39, ППЗДДС чл. 12, ЗППЦК чл. 110, ЗОВСРБ, ЗДДФЛ
+чл. 22г, ЗМИП чл. 96) and range members whose gap predates the range (`range-gap`: ЗМИП ×37,
+КСО, КЗ, ЗКИ, ЗПФИ, ЗСВ, ЗППЦК чл. 221, ЗДвП). One new: ЗМИП ПЗР § 22 → ЗДКИСДПКИ чл. 197,
+ал. 13 (misdirected, „За проверка“), the newly published law. Automatic acts: 14 new, 63
+healed, 28 changed in 20 acts.
+
+Sample on it (seed 20261223, sample run 49923092039; an AI reader): **36 of 40 „Вероятно“
+under the finer rule hold, none false, 4 unsettled** (ЗДСл and ТЗ rebuilt from a seed: a
+citation older than the seed called dangling where the unit probably existed; an НК repeal
+resting on a seed's note; ЗДД чл. 40а whose amendment is not shown); „За проверка“ 17 of
+20 (false: „по буква „й“ от същия параграф“ of a directive; „т. 1 – 3 и буква „б““ inside
+т. 4, б. „а“ read as т. 3, б. „б“). At the bar, not above it: the cap stays, for the
+coordinator to decide.
 
 ## Decisions
 

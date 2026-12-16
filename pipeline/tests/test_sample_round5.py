@@ -693,3 +693,20 @@ def test_misprinted_instructions(text: str, kind: str) -> None:
 
     (o,) = classify_text(text, _Ctx(), unit="§ 1", payload=["„Чл. 5. Нов текст.“"])[0]
     assert o.kind == kind
+
+
+def test_old_articles_repealed_by_their_old_numbers_before_new_ones_take_them() -> None:
+    """ДВ бр. 95/2009 on ЗАДС: § 43 creates раздели VIа – VIв with new чл. 74 – 76, § 44
+    repeals „досегашните чл. 74, 75 и 76“: the old ones, not the new (3 false)."""
+    base = ["ЗАКОН", "за примерните препратки", "Глава четвърта", "Акцизи", "Раздел VI",
+            "Склад", "Чл. 73. Едно.", "Чл. 74. Старо 74.", "Чл. 75. Старо 75.", "Раздел VII",
+            "Друго", "Чл. 77. Две.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 43. В глава четвърта след чл. 73 се създават раздели VIа и VIб:",
+           "„Раздел VIа", "Първи", "Чл. 74. Ново 74.", "Раздел VIб", "Втори",
+           "Чл. 75. Ново 75.“", "§ 44. В раздел VI досегашните чл. 74 и 75 се отменят.",
+           *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (95, "2009-12-01", zid))
+    assert c.failed == []
+    v = c.history.versions
+    assert [(x.status, x.node.text) for x in v["chl-74"]][-1] == ("live", "Ново 74.")

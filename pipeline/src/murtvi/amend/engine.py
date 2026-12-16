@@ -2939,6 +2939,13 @@ def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[
         return any(is_prefix(d, t) for t in op.targets for d in w.to)
 
     ops = list(ops)
+    if any(op.kind == "insert" and op.targets and all(RANK[t[-1].t] < 0 for t in op.targets)
+           for op, _ in ops):  # fmt: skip
+        # "§ 43. … се създават раздели VIа – VIв" with new чл. 74 – 76, "§ 44. В раздел VI
+        # досегашните чл. 74, 75 и 76 се отменят" (ДВ бр. 95/2009, ЗАДС): the units named
+        # by their old numbers go first, before the new ones take the numbers
+        old = [(o, c) for o, c in ops if o.kind == "repeal" and "досегашн" in o.raw.lower()]
+        ops = old + [(o, c) for o, c in ops if not any(o is x for x, _ in old)]
     if state.unknown_base and state.assume:
         # the units the § names that the act had before its first text we hold are there
         # before any op of the § runs, so its insertions wait for its renumberings

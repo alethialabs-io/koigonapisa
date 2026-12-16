@@ -665,7 +665,11 @@ def test_three_razdeli_created_at_once() -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["по чл. 2 от посочената директива;", "по смисъла на чл. 8 от Хагския акт от 1960 г.;"],
+    [
+        "по чл. 2 от посочената директива;",
+        "по смисъла на чл. 8 от Хагския акт от 1960 г.;",
+        "по буква „й“ от същия параграф;",
+    ],  # ЗДКИСДПКИ чл. 161а
 )
 def test_acts_named_by_a_description_are_not_the_citing_act(text: str, registry: Registry) -> None:
     """AI review round 1: „от посочената директива“ (Директива 2009/72), „от Хагския акт от

@@ -215,7 +215,8 @@ RE_REPLACE_WORDS_LIST_LOOSE = _rx(
 #: or „, а“.
 _SHARED_END = r"(?=\s*(?:[.;]|,\s*а\s|,\s*и\s+(?:думите|думата)\s|$))"
 RE_REPLACE_WORDS_SHARED = _rx(
-    _WORDS + r"\s+„(?P<olds>[^„“]*„[^“]*“(?:\s*(?:,|и)\s*„[^“]*“)*)\s+се\s+заменя(?:т)?\s+"
+    _WORDS + r"\s+„(?P<olds>[^„“]*(?:„[^“]*“)?(?:“?\s*(?:,|и)\s*„[^„“]*(?:„[^“]*“)?)*)“?\s+"
+    r"се\s+заменя(?:т)?\s+"
     r"(?P<resp>съответно\s+)?(?:с|със)\s*„(?P<news>.+?)“" + _SHARED_END
 )
 #: "думите „A“, „B“ и „C“ се заличават" / "думите „A“ и „B“ се заличават" / "думите „A“ и
@@ -1233,7 +1234,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     for m in RE_REPLACE_WORDS_SHARED.finditer(rest):
         if not free(m):
             continue
-        olds = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("olds"))]
+        items = regex.split(r"“?\s*(?:,|и)\s*„", m.group("olds"))
+        if len(items) == 1 and "„" not in m.group("olds"):
+            continue  # one plain quote: the strict patterns read it
+        olds = [_unquote(f"„{q.removesuffix('“')}“") for q in items]
         news = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("news"))]
         if len(news) == 1:
             news = news * len(olds)

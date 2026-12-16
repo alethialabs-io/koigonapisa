@@ -1260,6 +1260,18 @@ class ActState:
                 hits = self._occurrences(scope, got, op)
                 needle = got
                 op = replace(op, old=got)
+        if not hits and re.search(r"\S–|–\S", needle):
+            # "„неплащане на членския внос за повече от три месеца –когато …“" (ДВ бр.
+            # 49/2010, § 1, ЗНО чл. 11, ал. 1, т. 7): a dash the quote sets without its space;
+            # the text has " – "
+            spaced = re.sub(r"\s*–\s*", " – ", needle).strip()
+            if spaced != needle and (got_hits := self._occurrences(scope, spaced, op)):
+                step.warnings.append(f"„{needle}“ read as „{spaced}“ (a dash spaced)")
+                hits, needle = got_hits, spaced
+                if op.kind in ("delete-words", "replace-words"):
+                    op = replace(op, old=spaced)
+                else:
+                    op = replace(op, anchor=spaced)
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if op.kind == "insert-words" and len(hits) > 1:

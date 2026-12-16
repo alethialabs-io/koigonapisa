@@ -1223,3 +1223,27 @@ def test_act_wide_words_the_act_does_not_hold_change_nothing() -> None:
     assert steps[0].touched == [] and "no occurrence in the act" in steps[0].warnings[0]
     text = {s: v[-1].node.text for s, v in c.history.versions.items()}
     assert text["chl-1"] == "Министерството на земеделието и храните води регистъра."
+
+
+def test_a_quoted_dash_without_its_space() -> None:
+    """ЗНО, ДВ бр. 49/2010, § 1: „… три месеца –когато …“ in a text that has „месеца – когато“."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Членството се прекратява при неплащане на членския внос за повече от три "
+            "месеца – когато това е предвидено в устава.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 думите „ при неплащане на членския внос за повече от три месеца "
+           "–когато това е предвидено в устава“ се заличават.",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 2. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-1"] == "Членството се прекратява."

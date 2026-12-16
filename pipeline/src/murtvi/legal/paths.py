@@ -424,12 +424,15 @@ def _is_article_in_list(
         return False
     if level == "para" and _THEN_PARA_RE.match(text, d[1]):
         return True
-    if d[0].n == art and d[0].s > prefix[0].s:
+    if d[0].n == art and prefix[0].s and d[0].s > prefix[0].s and art >= 10:
         # "чл. 38г, ал. 1, 38д, 38е и 38ж" (ЗЕ чл. 207б, ал. 1): a later lettered article of
         # the same number; no алинея is numbered "38д"
         return True
     # no алинея or точка of an article runs past 40; articles do
     return art >= 30 and d[0].n > _MAX_SUBUNIT
+
+
+_PERCENT_RE = re.compile(r"\s*(?:на\s+сто|%|процента)")
 
 
 def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
@@ -485,6 +488,8 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
                 d2 = _match_designator(level, text, m_enum.end())
                 if d2 is not None and is_subletter(d2[0]) != is_subletter(seg):
                     d2 = None
+                if d2 is not None and _PERCENT_RE.match(text, d2[1]):
+                    d2 = None  # "т. 1, 2 и 3, 50 на сто": a share, not a точка
                 if d2 is not None:
                     targets.append(last)
                     if _is_article_in_list(level, group_prefix, d2, text):

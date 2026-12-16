@@ -672,3 +672,12 @@ def test_acts_named_by_a_description_are_not_the_citing_act(text: str, registry:
     1960 г.“ read as the citing act's own."""
     refs = extract_refs(text, act="zpp", src=parse_slug("chl-1"), registry=registry)
     assert refs and all(m.act != "zpp" for m in refs)
+
+
+def test_a_share_after_a_list_of_points_is_no_point() -> None:
+    """AI review round 1: „по т. 1, 2 и 3, 50 на сто“: the 50 is a share, not т. 50."""
+    from murtvi.legal.paths import parse_citation
+
+    cm = parse_citation("т. 1, 2 и 3, 50 на сто от дохода", 0)
+    assert cm is not None
+    assert [path_slug(p) for t in cm.targets for p in t.expand()] == ["t-1", "t-2", "t-3"]

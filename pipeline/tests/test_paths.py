@@ -240,6 +240,15 @@ def sibling_targets(draw: st.DrawFn) -> list[Target]:
         # an article's алинеи and точки stop well before 40; "чл. 372, ал. 1, 373" lists
         # articles (paths._is_article_in_list)
         n = draw(sub if child_t in ("para", "item") and parent and parent[0].t == "art" else nums)
+        if (
+            child_t == "para"
+            and parent
+            and parent[0].t == "art"
+            and parent[0].s
+            and n == parent[0].n
+        ):
+            # "чл. 38г, ал. 1, 38д" lists a later lettered article (paths._is_article_in_list)
+            n = n + 1 if n < 40 else n - 1
         return S(t=child_t, n=n, s=draw(suffixes), zone=z if zone is None else None)
 
     first = seg()

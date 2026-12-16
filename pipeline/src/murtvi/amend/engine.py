@@ -1140,13 +1140,22 @@ class ActState:
         if op.everywhere and op.kind == "replace-words" and op.old and op.old[:1].islower():
             # "Навсякъде в закона думите „министърът на …“ се заменят с „министърът на …“"
             # also reaches a sentence that starts with them: "Министърът на …"
-            cap = replace(op, old=op.old[:1].upper() + op.old[1:],
-                          new=(op.new or "")[:1].upper() + (op.new or "")[1:])  # fmt: skip
-            try:
-                self._words_once(cap, change, step)
-                found = True
-            except StepError:
-                found = False
+            found = False
+            full = _full_article(op.old, op.new or "")
+            # "Навсякъде … думите „районния център по здравеопазване“ се заменят с
+            # „регионалния център по здравеопазване“" (ДВ бр. 70/2004, § 22, т. 5, ЗЛЗ) also
+            # reaches "районният център …", the full article of the same words where they are
+            # the subject (чл. 42): ДВ бр. 98/2010 (§ 107, т. 8, б. „г“) quotes the result
+            variants = [op] + ([replace(op, old=full[0], new=full[1])] if full else [])
+            for k, v in enumerate(variants):
+                cap = replace(v, old=(v.old or "")[:1].upper() + (v.old or "")[1:],
+                              new=(v.new or "")[:1].upper() + (v.new or "")[1:])  # fmt: skip
+                for w in (cap, v) if k else (cap,):
+                    try:
+                        self._words_once(w, change, step)
+                        found = True
+                    except StepError:
+                        pass
             try:
                 self._words_once(op, change, step)
             except StepError:
@@ -2749,6 +2758,29 @@ def _comma_put(raw: str, anchor: str, new: str) -> Literal["before", "after"] | 
 
 
 _NEW_TEXT_RAW_RE = re.compile(r"\b(?:изменя(?:т)?(?:\s+и\s+допълва(?:т)?)?\s+така|създава(?:т)?)\b")
+
+
+_FULL_ARTICLE_RE = re.compile(r"^(?P<w>[а-я]+ия)(?=\s)")
+
+
+def _full_article(old: str, new: str) -> tuple[str, str] | None:
+    """The words with the full article for the short one of their first word, a masculine
+    adjective: "районния център" → "районният център"; the new words take it too
+    ("регионалния" → "регионалният"), or keep theirs when it is not masculine
+    ("регионалната здравна инспекция"). ``None`` when the first word is not such a form."""
+    mo = _FULL_ARTICLE_RE.match(old)
+    if mo is None:
+        return None
+    mn = re.match(r"^(?P<w>[а-яА-Я]+)(?=\s|$)", new)
+    if mn is None:
+        return None
+    if mn["w"].endswith("ия"):
+        new_full = mn["w"] + "т" + new[mn.end() :]
+    elif mn["w"].endswith(("та", "то", "те")):
+        new_full = new
+    else:
+        return None
+    return mo["w"] + "т" + old[mo.end() :], new_full
 
 
 def _written_by(n: Node, change: Change | None) -> bool:

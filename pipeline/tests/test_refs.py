@@ -714,3 +714,13 @@ def test_zppck_citations(registry):
     # чл. 100к, ал. 2, т. 1, б. „а“, подб. „бб“: "съгласно буква „в“ и е разкрил": "е" is a verb
     got = refs("съгласно буква „в“ и е разкрил публично този избор", registry, act="zppck")
     assert [path_slug(r.path) for r in got] == ["b-v"]
+
+
+def test_a_bare_sec_this_act_has_is_not_the_act_the_sec_before_amends(registry):
+    # ЗПКОНПИ (ДВ бр. 7/2018), ПЗР § 67, ал. 1, after § 66 amends ЗППЦК: "наредбите по § 2,
+    # ал. 6" are of its own ДР § 2, ал. 6
+    units = {"dr/par-2", "dr/par-2/al-6"}
+    got = extract_refs("приемат наредбите по § 2, ал. 6 в тримесечен срок", act="self",
+                       src=(), registry=registry, exists=lambda p: path_slug(p) in units,
+                       sibling=("zppck", None))  # fmt: skip
+    assert [r.act for r in got] == ["self"]

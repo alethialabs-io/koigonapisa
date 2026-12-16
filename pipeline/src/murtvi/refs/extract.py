@@ -53,6 +53,7 @@ _SELF_RE = re.compile(
     re.IGNORECASE,
 )
 #: "… и 393 от особената част на Наказателния кодекс" (НПК чл. 172, ал. 2): the act still
+_ZONES = ("dr", "pr", "zr", "pzr", "pdr")
 _LINK_RE = re.compile(
     # "т. 19 (3) от Насоките за регионална държавна помощ" (ЗКПО чл. 189, т. 4): an EU
     # text's own sub-number between the citation and the act
@@ -897,6 +898,17 @@ def extract_refs(
             )
             and not any(
                 exists(_complete(b, p)) for b in bases for t in cm.targets for p in t.expand()
+            )
+            # "§ 66. В Закона за публичното предлагане … § 67. (1) … приемат наредбите по
+            # § 2, ал. 6 …" (ЗПКОНПИ, ДВ бр. 7/2018): a § named without its zone that one of
+            # this act's zones has is this act's
+            and not any(
+                p
+                and p[0].t == "sec"
+                and p[0].zone is None
+                and any(exists((p[0].model_copy(update={"zone": z}), *p[1:])) for z in _ZONES)
+                for t in cm.targets
+                for p in t.expand()
             )
         ):
             # "1. … чл. 182, ал. 1, т. 1 от ЗОП …; 2. чл. 79, ал. 1, т. 7 и 8 …" (ППЗОП чл.

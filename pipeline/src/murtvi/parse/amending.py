@@ -1820,7 +1820,7 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # chapter goes with its articles (a new one may be created in its place); "В част
             # трета дял първи с чл. 171 – 193 се отменя" (ДВ бр. 109/2013, § 55, ЗДКИСДПКИ):
             # a дял of its част
-            hp: Path = (h[0],)
+            rep_head: Path = (h[0],)
             if h[0].t == "division":
                 mp = regex.search(r"\b(?:на|от)\s+(част\s+\S+)", subject)
                 pp = parse_heading(mp.group(1)) if mp else None
@@ -1829,8 +1829,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                     if pp and pp[0].t == "part"
                     else tuple(x for x in ctx.path if x.t == "part")[:1]
                 )
-                hp = (*part, h[0])
-            kw_rep["targets"] = [hp, *kw_rep.get("targets", [])]
+                rep_head = (*part, h[0])
+            kw_rep["targets"] = [rep_head, *kw_rep.get("targets", [])]
         elif (
             in_chapter
             and regex.match(r"\s*[Рр]аздел\b", subject)

@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from murtvi.legal.paths import format_path, path_slug
+from murtvi.legal.paths import format_path, parse_slug, path_slug
 from murtvi.parse.amending import _Ctx, classify_text
 from murtvi.parse.structure import parse_structure
 from murtvi.refs.extract import extract_refs
@@ -390,3 +390,31 @@ def test_a_dyal_repealed_created_anew_and_headings_renumbered() -> None:
         "Дружества", "chast-2/dyal-3")  # fmt: skip
     assert (nodes["chl-4"].parent, nodes["chl-2"].text) == ("glava-4", "Нова две.")
     assert "glava-3" not in nodes and "chast-2/dyal-2" not in nodes
+
+
+def test_an_acts_name_straight_after_the_citation(registry: Registry) -> None:
+    """ЗТМТМ чл. 59, ал. 2: „наредбата по чл. 28, ал. 8 Закона за насърчаване на заетостта“,
+    no „от“: the citation is that law's (rounds 3, 4 and 6b)."""
+    refs = extract_refs("съгласно наредбата по чл. 28, ал. 8 Закона за насърчаване на "
+                        "заетостта.", act="ztmtm", src=(), registry=registry)  # fmt: skip
+    assert refs and all(m.act != "ztmtm" for m in refs)
+
+
+def test_a_crime_of_the_acts_own_general_article(registry: Registry) -> None:
+    """ЗПФКПП чл. 4: „престъпленията по чл. 3, ал. 3“; crimes are defined in НК's special
+    part, from чл. 95, so a lower article is the citing act's own."""
+    (m,) = extract_refs("при извършване на престъпленията по чл. 3, ал. 3;", act="zpfkpp",
+                        src=(), registry=registry)  # fmt: skip
+    assert m.act == "zpfkpp"
+    (n,) = extract_refs("за престъпление по чл. 321, ал. 2;", act="zpfkpp", src=(),
+                        registry=registry)  # fmt: skip
+    assert n.act != "zpfkpp"
+
+
+def test_a_note_of_the_combined_nomenclature(registry: Registry) -> None:
+    """ЗЗНН ДР § 1, т. 29: „т. 2, буква „е“ от допълнителните забележки на глава 27 от
+    Комбинираната номенклатура“ is not ЗЗНН's § 1, т. 2."""
+    refs = extract_refs("по смисъла на т. 2, буква „е“ от допълнителните забележки на глава 27 "
+                        "от Комбинираната номенклатура;", act="zznn",
+                        src=parse_slug("dr/par-1/t-29"), registry=registry)  # fmt: skip
+    assert refs and all(m.act != "zznn" for m in refs)

@@ -80,6 +80,8 @@ _UNKNOWN_ACT_RE = re.compile(
     r"[А-Я][а-я]+(?:ия|ния)\s+кодекс(?:\s+на\s+Съюза)?|"
     # "т. 111 – 118 от Насоките за регионална държавна помощ" (ЗКПО чл. 189, т. 1)
     r"Насоките|Насоки|"
+    # "от Комбинираната номенклатура" (Регламент (ЕИО) № 2658/87, ЗЗНН ДР § 1, т. 29)
+    r"Комбинираната\s+номенклатура|Комбинирана\s+номенклатура|"
     # "чл. 28, точки 1 и 4 от Наказателния закон от 1951 г." (НК чл. 421)
     r"[А-Я][а-я]+ия\s+закон(?:\s+от\s+\d{4}\s*г\.)?)"
     r"(?:\s*\((?:ЕС|ЕО|ЕИО|Евратом)\)\s*(?:№\s*)?\d+/\d+(?:/[А-Я]+)?"
@@ -145,6 +147,10 @@ _BEFORE_ACT_RE = re.compile(
     # "чл. 4, буква б), подточка i) от Делегиран регламент (ЕС) 2016/161" (ЗЛПХМ чл. 217,
     # т. 6): an EU act's Roman sub-point
     r"(?:,?\s*подточк[аи]\s*\(?[ivx]{1,5}\)(?:\s*(?:,|и|или)\s*\(?[ivx]{1,5}\))*)?"
+    # "т. 2, буква „е“ от допълнителните забележки на глава 27 от Комбинираната
+    # номенклатура" (ЗЗНН ДР § 1, т. 29): the notes of a chapter of another act
+    r"(?:\s+от\s+(?:допълнителните\s+)?забележки(?:те)?\s+(?:на|към)\s+(?:глава|раздел)\s+"
+    r"[\dIVX]+)?"
     r"(?:,?\s*(?:изр\.|изречение)\s+\w+)?(?:,?\s*подбуква\s*„\w{1,4}“)?(?:\s*„[а-я]{1,2}“)*"
     # "по чл. 130, ал. 8, т. 4, предложение първо от Конституцията" (ЗСВ, чл. 312, ал. 3)
     r"(?:,?\s*(?:предл\.|предложение)\s+\w+)?"
@@ -284,6 +290,17 @@ def _act_tail(
         # "съгласно чл. 346 ДФЕС": an acronym straight after the citation
         ma = re.match(r"\s+(?=[А-Я]{2,}[а-я]?[А-Я]*(?![\w-]))", text[pos:])
         if ma is None:
+            # "наредбата по чл. 28, ал. 8 Закона за насърчаване на заетостта" (ЗТМТМ чл. 59,
+            # ал. 2): the act's name straight after the citation, its "от" left out
+            mg = re.match(r",?\s+(?=(?:Закона|Кодекса)\s+(?:за|на)\s)", text[pos:])
+            if mg is not None:
+                at = pos + mg.end()
+                if nm := registry.match_at(text, at):
+                    return nm.slug, nm.text, nm.end, nm.slug == self_slug
+                if (on := registry.match_outside(text, at)) is not None:
+                    return on[1] or UNRESOLVED, on[0], at + len(on[0]), False
+                if mu := _UNKNOWN_ACT_RE.match(text, at):
+                    return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
             return None
         at = pos + ma.end()
         if nm := registry.match_at(text, at):
@@ -340,6 +357,8 @@ _ABOUT_RE = re.compile(
 #: "делата за престъпления от общ характер по чл. 201 – 205, чл. 212, ал. 1 – 4, чл.
 #: 212а, 226, …" (НПК чл. 35, ал. 3): crimes are defined only in the Наказателния кодекс,
 #: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
+#: НК's special part ("Особена част", чл. 95 onward) defines the crimes
+_NK_SPECIAL_PART = 95
 _CRIME_CTX_RE = re.compile(
     r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+(?!по\b|списъ)[^\s.;:,]+){0,5}\s+по\s+"
     # possessive: a long list ("по чл. 95 - 110, 115, 116, …", НПК чл. 35, ал. 2) must not
@@ -812,6 +831,9 @@ def extract_refs(
             tail is None
             and cm.targets[0].start
             and cm.targets[0].start[0].t == "art"
+            # crimes are defined in НК's special part, чл. 95 onward: "престъпленията по чл.
+            # 3, ал. 3" (ЗПФКПП чл. 4) is the citing act's own list
+            and cm.targets[0].start[0].n >= _NK_SPECIAL_PART
             and _CRIME_CTX_RE.search(text[_clause_start(text, k.start()) : k.start()])
             # "престъплението по чл. 83а, ал. 1 или 2" (ЗАНН чл. 83б), "престъпление по чл.
             # 172, ал. 2" (НПК чл. 177): a paragraph of this act that itself names crimes

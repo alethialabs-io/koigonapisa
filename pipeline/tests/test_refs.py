@@ -194,7 +194,7 @@ def test_crime_by_an_article_of_this_act_stays_in_it(registry):
 
 def test_crime_with_no_criminal_code_registered_is_out_of_scope(registry, monkeypatch):
     monkeypatch.setattr(registry, "resolve", lambda name: None)
-    refs = extract_refs("за престъпление по чл. 5", act="zsv", src=parse_slug("chl-1"),
+    refs = extract_refs("за престъпление по чл. 115", act="zsv", src=parse_slug("chl-1"),
                         registry=registry)  # fmt: skip
     assert [r.act for r in refs] == [UNRESOLVED]
 

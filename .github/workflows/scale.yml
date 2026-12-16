@@ -178,12 +178,14 @@ jobs:
             --pool "${{ needs.params.outputs.pool }}" \
             --out "$W/sample/sample.md" --ids "$W/sample/sample.json"
           cat "$W/sample/sample.json"
+          echo "=== sample.md"; cat "$W/sample/sample.md"
           # n_signal > 0: the findings „За проверка“ under the finer rule too, same seed
           if [ "${{ needs.params.outputs.n_signal }}" != 0 ]; then
             uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
               --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n_signal }}" \
               --pool signal --out "$W/sample/signal.md" --ids "$W/sample/signal.json"
             cat "$W/sample/signal.json"
+            echo "=== signal.md"; cat "$W/sample/signal.md"
           fi
       - uses: actions/upload-artifact@v4
         with:

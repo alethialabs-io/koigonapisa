@@ -380,6 +380,31 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(zlz.references.some((x) => x.src.slug === "chl-81a" && x.tgt.act === "kt")).toBe(true);
   });
 
+  it("ЗВО чл. 42, ал. 9 still cites ал. 7, which ДВ бр. 41/2007 renumbered as ал. 8", () => {
+    const zvo = getAct("zvo")!;
+    expect(zvo, "ЗВО is in the corpus").toBeDefined();
+    for (const t of ["chl-42/al-9/t-1", "chl-42/al-9/t-5"]) {
+      const f = zvo.findings.find((x) => x.src.slug === t && x.tgt.slug === "chl-42/al-7");
+      expect(f, t).toBeDefined();
+      expect(f!.kind).toBe("misdirected");
+    }
+    // ДР § 4к, ал. 8 (ДВ бр. 17/2020) cites a чл. 57а the law never had
+    const d = zvo.findings.find((x) => x.src.slug === "dr/par-4k/al-8" && x.tgt.slug === "chl-57a");
+    expect(d?.kind).toBe("dangling");
+    expect(zvo.units.some((u) => u.slug === "chl-57a")).toBe(false);
+  });
+
+  it("ЗВО: the chapter on accreditation of ДВ бр. 60/1999 replaces the base's, and the 2004 renames reach чл. 10", () => {
+    const zvo = getAct("zvo")!;
+    const last = (slug: string) => zvo.units.find((u) => u.slug === slug)!.versions.at(-1)!;
+    expect(zvo.units.find((u) => u.slug === "glava-10")).toBeDefined();
+    // § 64 of бр. 60/1999 and § 6 of бр. 48/2004: „министърът на образованието и науката“
+    expect(last("chl-10/al-1").text).toContain("министърът на образованието и науката");
+    // „Алинея 2 се заличава“ (бр. 60/1999, § 40, т. 2): чл. 63, ал. 2 repealed in 1999
+    const al2 = zvo.units.find((u) => u.slug === "chl-63/al-2");
+    expect(al2?.versions.some((v) => v.status === "repealed" && v.span.from === "1999-07-02")).toBe(true);
+  });
+
   it("ЗППЦК: units the ДВ reads otherwise than word for word (ДВ бр. 39/2005, 52/2007, 42/2016, 64/2020)", () => {
     const zppck = getAct("zppck")!;
     const unit = (slug: string) => zppck.units.find((u) => u.slug === slug)!;

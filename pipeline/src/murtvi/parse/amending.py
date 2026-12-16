@@ -679,6 +679,9 @@ class _Ctx:
     #: "Навсякъде в закона думите:" + "1. „председателят на …“ и „…“ се заменят съответно с
     #: …" (ДВ бр. 80/2009, § 71, ЗП): the words the points below begin with
     words: str | None = None
+    #: "В останалите текстове на закона:" / "Навсякъде в закона:" (ДВ бр. 8/2011, § 7, ЗВД):
+    #: the points below change words throughout the act
+    everywhere: bool = False
 
 
 _ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложени", regex.I)
@@ -1057,6 +1060,13 @@ _WORDS_LEAD_RE = regex.compile(
 )
 
 
+#: "В останалите текстове на закона:", "Навсякъде в закона:": a lead, points below
+_EVERYWHERE_LEAD_RE = regex.compile(
+    r"^(?:[Нн]авсякъде\s+в\s+(?:закона|кодекса)|[Вв]\s+останалите\s+(?:текстове|разпоредби)"
+    r"\s+(?:на|от)\s+(?:закона|кодекса))\s*:\s*$"
+)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
@@ -1072,6 +1082,8 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     text = _STRAY_AND_RE.sub(r"\1 \2", text)
     if (wl := _WORDS_LEAD_RE.match(text.strip())) is not None:
         return [], replace(ctx, words=wl["w"])
+    if "„" not in text and _EVERYWHERE_LEAD_RE.match(text.strip()) is not None:
+        return [], replace(ctx, everywhere=True)
     if ctx.words and text.lstrip().startswith("„"):
         text = f"{ctx.words} {text.lstrip()}"
     said = text
@@ -1119,6 +1131,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             if ta is not None and tb is not None and ta[:-1] == tb[:-1]:
                 o.ranges.append((ta, tb))
     _LETTERED.clear()
+    if ctx.everywhere:
+        for o in ops:
+            if o.kind in ("replace-words", "delete-words") and not o.targets:
+                o.everywhere = True
     for o in ops:
         if o.kind == "replace" and o.heading and not o.targets and o.note is None:
             # "В допълнителната разпоредба: 1. Наименованието се изменя така: „Допълнителни

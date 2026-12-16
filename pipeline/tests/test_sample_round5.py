@@ -189,3 +189,53 @@ def test_a_zone_heading_made_plural(lead: str) -> None:
     c = _consolidate(base, (88, "2026-10-20", zid))
     assert c.failed == []
     assert "dr/par-1a" in c.history.versions
+
+
+def test_a_lead_for_word_changes_throughout_the_act() -> None:
+    """ДВ бр. 8/2011, § 7, т. 30 on ЗВД: „В останалите текстове на закона:“ and points with
+    no unit named, „Абревиатурата „РВМС“ се заменя с „ОДБХ“;“: throughout the act."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Контролът се упражнява от РВМС.",
+            "Чл. 2. (1) Директорът на РВМС решава.", "(2) Генералният директор утвърждава.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В закона се правят следните изменения:",
+           "1. В чл. 2, ал. 2 думата „Генералният“ се заменя с „Изпълнителният“.",
+           "2. В останалите текстове на закона:", "а) абревиатурата „РВМС“ се заменя с „ОДБХ“;",
+           "б) думите „генералния“ и „генералният“ се заменят съответно с „изпълнителния“ и"
+           " „изпълнителният“.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (8, "2011-01-25", zid))
+    assert c.failed == []
+    now = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert now["chl-1"] == "Контролът се упражнява от ОДБХ."
+    assert now["chl-2/al-1"] == "Директорът на ОДБХ решава."
+    assert now["chl-2/al-2"] == "Изпълнителният директор утвърждава."
+
+
+def test_an_amending_law_titled_by_another_form_of_the_acts_name() -> None:
+    """The census sorts an automatic act's forms: ЗПП (2005)'s first is „Закона за правна
+    помощ“, and its own ЗИД of ДВ бр. 28/2013 („… на Закона за правната помощ“) gave it no
+    step (nor 3 more; 9 of ЗВД, 5 of ЗДКИСДПКИ)."""
+    from murtvi.export.build import amends_by_title
+
+    names = ["Закона за правна помощ", "Закона за правната помощ"]
+    assert amends_by_title("Закон за изменение и допълнение на Закона за правната помощ", names)
+    assert amends_by_title("Закон за изменение и допълнение на Наказателно-процесуалния кодекс",
+                           ["Наказателнопроцесуалния кодекс"])  # fmt: skip
+    assert not amends_by_title(
+        "Закон за изменение и допълнение на Закона за данъците върху доходите на физическите"
+        " лица", ["Закона за данъците"])  # fmt: skip
+    base = ["ЗАКОН", "за правната помощ", "Чл. 1. Изречение първо. Изречение второ в същия срок.",
+            "Заключителни разпоредби", "§ 1. Законът влиза в сила от 1 януари 2006 г."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за правната помощ (обн., ДВ, бр. 79 от"
+           " 2005 г.)", "§ 1. В чл. 1, изречение второ думите „същия срок“ се заменят със „срок"
+           " три години“.", *ZID_TAIL[1:]]  # fmt: skip
+    from murtvi.export.build import consolidate_sources
+
+    title = "Закон за правната помощ"
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=title, kind="zakon", genitive=names[0], ks_names=names,
+        base=(_src("zpp", 79, "2005-09-30", title), base),
+        amendments=[(_src("zid", 28, "2013-03-22",
+                          "Закон за изменение и допълнение на Закона за правната помощ"), zid)],
+    )  # fmt: skip
+    assert [v.node.text for v in c.history.versions["chl-1"]][-1].endswith("срок три години.")

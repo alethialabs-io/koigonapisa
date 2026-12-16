@@ -354,7 +354,10 @@ _HEADING_RUN_IN_RE = re.compile(
     r"^(?P<head>[А-Я][^.;:!?()]{2,160}?[^\s.;:,])\s+(?P<art>Чл\.\s*\d+[а-я]?\.\s+\S.*)$"
 )
 #: "Чл. 27. (1) Комисията събира такси за: 1. издаване на …", the next line "2. …"
-_FIRST_POINT_RUN_IN_RE = re.compile(r"^(?P<lead>.*\S:)\s+(?P<pt>1\.\s*\S.*)$")
+_FIRST_POINT_RUN_IN_RE = re.compile(r"^(?P<lead>.*\S:)\s+(?P<pt>1 ?\.\s*\S.*)$")
+#: "1 . В чл. 257, ал. 1 се създава т. 5:" (ДВ бр. 31/2006, § 93 on ЗВД): a point's number
+#: and its dot apart
+_SPACED_POINT_RE = re.compile(r"^(\d+) \.(?=\s+\S)")
 #: the split points before "а) " / "аа) " right after a colon
 _FIRST_LETTER_RUN_IN_RE = re.compile(r"(?<=:)\s+(?=аа?\)\s)")
 
@@ -371,9 +374,10 @@ def _split_run_ins(lines: list[str]) -> list[str]:
             line = m["art"]
         nxt = lines[k + 1] if k + 1 < len(lines) else ""
         p = _FIRST_POINT_RUN_IN_RE.match(line)
-        if p and re.match(r"^2\.\s*\S", nxt) and "„" not in p["lead"]:
-            out += [p["lead"], p["pt"]]
+        if p and re.match(r"^2 ?\.\s*\S", nxt) and "„" not in p["lead"]:
+            out += [p["lead"], _SPACED_POINT_RE.sub(r"\1.", p["pt"])]
             continue
+        line = _SPACED_POINT_RE.sub(r"\1.", line)
         # "3. В чл. 13: а) в ал. 1:" + "аа) в т.4 …" (ДВ бр. 67/2003, § 121): the first
         # буква, and its first подбуква, typed on the line of the точка above them
         if "„" not in line.split(":", 1)[0] and re.match(r"^(?:аа|бб|б)\)\s*\S", nxt):

@@ -18,7 +18,7 @@ import copy
 import datetime as dt
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path as FsPath
 from typing import Any, Literal
@@ -33,6 +33,7 @@ from murtvi.amend.engine import ActState, Change, is_prefix, order_key, parse_pa
 from murtvi.amend.instructions import (
     Instruction,
     Located,
+    _norm_name,
     act_genitive,
     ops_for_act,
     split_instructions,
@@ -1311,7 +1312,7 @@ def consolidate_sources(
                     g.in_force = max(later)
             groups += kgroups
             continue
-        own = target_gen in src.title
+        own = amends_by_title(src.title, names)
         located, clauses = ops_for_act(
             split_instructions(am_lines),
             own=own,
@@ -1389,6 +1390,22 @@ def consolidate_sources(
         seed=seed,
         voided_before=voided_before or {},
     )
+
+
+def amends_by_title(title: str, names: Sequence[str]) -> bool:
+    """Whether an amending law's title names the act by one of its forms: „Закон за
+    изменение и допълнение на Закона за правната помощ“ amends the act whose forms include
+    „Закона за правна помощ“ first (the census sorts them) and „Закона за правната помощ“;
+    case, spacing, quotes and a hyphen inside a word aside. The form must end the name: not
+    „Закона за данъците“ inside „Закона за данъците върху доходите“."""
+    t = _norm_name(title)
+    for n in names:
+        k = _norm_name(n)
+        if len(k.split()) > 1 and re.search(
+            rf"(?<!\w){re.escape(k)}(?=\s*(?:\(|,|$|\s+и\s+(?:на\s+|за\s+)))", t
+        ):
+            return True
+    return False
 
 
 def assume_units(

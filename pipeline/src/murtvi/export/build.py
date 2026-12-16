@@ -1114,7 +1114,9 @@ _CORRECTION_RE = re.compile(
     r"\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)"
     # "… (ДВ, бр. 15 от 2012 г.) се прави следната поправка: В § 20 думите …" (ДВ бр. 16/2012)
     r"(?:\s+се\s+прав(?:и|ят)\s+следн\w+\s+поправк\w+)?\s*:\s*"
-    r"В\s+§\s*(?P<sec>\d+[а-я]?)\b[^„]*?думите\s+„(?P<old>.+?)\s+да\s+се\s+четат\s+„(?P<new>.+?)\.?\s*$"
+    # "В § 5, т. 1, буква „б“, ал. 3 думите …" (ДВ бр. 114/1999): a quoted letter on the way
+    r"В\s+§\s*(?P<sec>\d+[а-я]?)\b(?:[^„]|„[а-я]“)*?думите\s+„(?P<old>.+?)\s+да\s+се\s+"
+    r"четат\s+„(?P<new>.+?)\.?\s*$"
 )
 
 
@@ -1148,10 +1150,15 @@ def apply_corrections(
         for k, (src, lines) in enumerate(out):
             if (src.dv.number, src.dv.year) != (n, y):
                 continue
-            hit = next(
-                (i for i, x in enumerate(lines) if re.match(rf"§\s*{sec}\.\s", x) and old in x),
-                None,
-            )
+            # the words are in the § or in a line it quotes, before the next §: "§ 5. В Закона
+            # за лечебните заведения …" / "„(3) Лекарите … в помещенията на съответното
+            # лечебно заведение или на учредени от тях …" (ДВ бр. 113/1999, corrected in 114)
+            top = next((i for i, x in enumerate(lines) if re.match(rf"§\s*{sec}\.\s", x)), None)
+            end = next(
+                (i for i in range(top + 1, len(lines)) if re.match(r"§\s*\d+[а-я]?\.\s", lines[i])),
+                len(lines),
+            ) if top is not None else 0  # fmt: skip
+            hit = next((i for i in range(top or 0, end) if old in lines[i]), None)
             if hit is None:
                 raise ValueError(f"{fsrc.url}: „{old}“ not found in § {sec} of {src.url}")
             fixed = list(lines)

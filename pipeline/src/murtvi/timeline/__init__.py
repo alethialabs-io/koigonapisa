@@ -188,7 +188,9 @@ _WHOLE = ("art", "chapter", "part", "division")
 def _headings_only(g: Group) -> bool:
     """The § edits headings only (a раздел's title): it moves nothing and names no article."""
     return bool(g.ops) and all(
-        loc.op.targets and all(t and t[-1].t in ("part", "division", "chapter", "section")
+        loc.op.kind not in ("renumber", "insert")
+        and loc.op.targets
+        and all(t and t[-1].t in ("part", "division", "chapter", "section")
                                for t in loc.op.targets)
         for loc in g.ops
     )  # fmt: skip
@@ -201,7 +203,9 @@ def _moves_articles(g: Group, *, some: bool = False) -> bool:
     152 – 159 се отменя", ДВ бр. 105/2014, § 18, after § 17 created the new one)."""
 
     def whole(loc: Located) -> bool:
-        return all(len(t) == 1 and t[0].t in _WHOLE for t in loc.op.targets)
+        # "В част трета се създава нов дял втори с нови чл. 194 – 262" (ДВ бр. 109/2013, §
+        # 57, ЗДКИСДПКИ, before § 58 moves the old дял втори): a дял is (част, дял)
+        return all(t and all(s.t in _WHOLE for s in t) for t in loc.op.targets)
 
     if some:
         return any(

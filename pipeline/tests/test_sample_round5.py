@@ -555,3 +555,22 @@ def test_an_exception_inside_the_point_just_cited(registry: Registry) -> None:
                         "„аа“ и „бб“;", act="zpoopzpes", src=src, registry=registry)  # fmt: skip
     assert [path_slug(m.path) for m in refs] == [
         "chl-18/al-4/t-4", "chl-18/al-4/t-4/b-b/b-aa", "chl-18/al-4/t-4/b-b/b-bb"]  # fmt: skip
+
+
+def test_a_new_dyal_before_the_old_one_moves_in_a_later_paragraph() -> None:
+    """ДВ бр. 109/2013 on ЗДКИСДПКИ: „§ 57. В част трета се създава нов дял втори с нови чл.
+    194 – 262:“, „§ 58. Досегашният дял втори на част трета става дял трети.“: the new дял
+    waits for the old one to move, as whole articles do across §§."""
+    base = ["ЗАКОН", "за примерните препратки", "ЧАСТ ВТОРА", "ДРУГИ", "Дял първи", "Фондове",
+            "Чл. 2. Две.", "Дял втори", "Дружества", "Чл. 4. Четири.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В част втора се създава нов дял втори с нов чл. 3:", "„Дял втори",
+           "Нови", "Чл. 3. Три.“", "§ 2. Досегашният дял втори на част втора става дял трети.",
+           *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (109, "2013-12-20", zid))
+    assert c.failed == []
+    nodes = c.history.final.nodes
+    assert (nodes["chast-2/dyal-2"].heading, nodes["chast-2/dyal-3"].heading) == (
+        "Нови", "Дружества")  # fmt: skip
+    assert (nodes["chl-3"].parent, nodes["chl-4"].parent) == ("chast-2/dyal-2", "chast-2/dyal-3")

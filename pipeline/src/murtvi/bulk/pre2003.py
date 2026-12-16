@@ -549,6 +549,9 @@ def build_one(a: InForce, act: Act, rd: Reader) -> Result:
         res.reason = f"base issue бр. {n}/{y}: cut not reliable ({'; '.join(base.problems[:3])})"
         return res
     res.base = {"pdf": rd.keep(ip, base)}
+    # the laws that amended it before 2003 name it as it was promulgated (a law renamed since:
+    # „Закона за нотариусите“ until 2005)
+    keys = keys | {name_key(base.title)}
     after = sorted(i for i in act.note_issues if i[1] <= 2002 and (i[1], i[0]) > (y, n))
     after = sorted(after, key=lambda i: (i[1], i[0]))
     for an, ay in after:

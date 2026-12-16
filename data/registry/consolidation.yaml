@@ -6638,3 +6638,18 @@ acts:
       # бр. 85/2026
       - {idMat: 245803, idObj: 12643, parliament: null, short: ЗИД на ЗВО,
          act: "Закон за изменение и допълнение на Закона за висшето образование"}
+    complete:
+      through: "2026-12-16"
+      evidence: >-
+        History note of ЗВО in ДВ бр. 85/2026 (idMat=245803, ЗИД на ЗВО): 78 issues from бр.
+        28/1996 to бр. 69/2026, plus бр. 85/2026 itself (the note leaves out „бр.“ before
+        „77, 83 и 103 от 2005 г.“). Each issue was read: the laws that name the act followed by
+        "(обн." / "(ДВ" and amend it, two in бр. 113/1999 (ЗИД на ЗВО, ЗНЦАН), 30/2006 (ЗИД
+        на ЗЛЗ, АПК) and 39/2024 (ЗИД на ЗВО, ЗИД на ЗСОМСААМСЗПФ). 1996 – 2002 from the issue
+        PDFs (бр. 22/2001 by OCR); the corrections of бр. 66/1999 are read into § 25 of the
+        ЗИД of бр. 60/1999. бр. 57/1997 only corrects the title of the law of бр. 56/1997, and
+        бр. 111/1999 (§ 18 of the ЗИД на ЗОДФЛ), 22/2001 (§ 1) and 53/2002 (§ 22) amend the
+        transitional provisions of the ЗИД of бр. 60/1999, not the act. 2003 – 2009 from the ДВ
+        issue search. After бр. 85/2026: every law of the Народно събрание in бр. 86 –
+        113/2026 (28 issues, each issue's contents, 39 laws) was searched for the act's name
+        followed by "(обн." / "(ДВ": none names it.

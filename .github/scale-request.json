@@ -1,1 +1,1 @@
-{"job": "compare", "from_run": "49907600692", "compare": "2956e0e0e7e6bd76feea9d8f6bd1c4249474056c"}
+{"job": "sample", "from_run": "49907600692", "data_run": "49907600692", "seed": "20261223", "n": "40", "pool": "finer", "n_signal": "20"}

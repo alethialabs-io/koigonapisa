@@ -484,7 +484,9 @@ Fixed, each general and tested (`pipeline/tests/test_sample_round5.py`), from sa
   the act's own (ЗПФКПП, ЗУБ); notes of the Combined Nomenclature; „…, с изключение на …,
   съгласно Регламент (ЕС) № 952/2013“; „от посочената директива“, „от Хагския акт“; „ал 2“
   without its dot in a citation; „чл. 38г, ал. 1, 38д“ (articles); „50 на сто“ (no point);
-  the буква of the point just cited („…, с изключение на буква „б““).
+  the буква of the point just cited („…, с изключение на буква „б““); an exception after an
+  act named is that act's („… от Закона за задълженията и договорите, с изключение на чл.
+  359, ал. 2“, „по чл. 3 от Регламент (ЕС) 2017/625, с изключение на т. 16“).
 - **Not defects.** A range written across a gap already there (deliberate rule
   `range-gap`); a unit not yet in force cited by words of the same ДВ issue (`deferred-together`,
   ЗППИ ПЗР § 8, 15 findings); the same words put back at the cited number (ЗЗНН).

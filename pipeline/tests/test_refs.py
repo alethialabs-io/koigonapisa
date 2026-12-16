@@ -736,3 +736,25 @@ def test_zlz_cites_the_labour_code_misprinted(registry):
         registry, act="zlz",
     )  # fmt: skip
     assert (r.act, format_path(r.path)) == ("kt", "чл. 137")
+
+
+def test_a_law_known_by_its_title_only_is_cited_with_the_article(registry):
+    # ДВ бр. 51/2026: "Закон за противодействие на корупцията сред лица, заемащи публични
+    # длъжности", an automatic act whose census has no inflected name; КТ and 14 other acts
+    # cite "по чл. 35 от Закона за противодействие на корупцията сред лица, заемащи публични
+    # длъжности", which stayed unresolved at the comma
+    from murtvi.refs.registry import Registry, RegistryAct
+
+    act = RegistryAct(
+        slug="zpkslzpd", kind="zakon", short="ЗПКСЛЗПД", curation="automatic",
+        title="Закон за противодействие на корупцията сред лица, заемащи публични длъжности",
+    )  # fmt: skip
+    reg = Registry([*registry.acts, act], outside=registry.outside, outside_of=registry.outside_of)
+    (r,) = refs(
+        "по чл. 35 от Закона за противодействие на корупцията сред лица, заемащи публични "
+        "длъжности, се прилага",
+        reg, act="kt",
+    )  # fmt: skip
+    assert (r.act, format_path(r.path)) == ("zpkslzpd", "чл. 35")
+    # the title of a registry act that has its forms keeps them
+    assert reg.resolve("Закона за задълженията и договорите") == "zzd"

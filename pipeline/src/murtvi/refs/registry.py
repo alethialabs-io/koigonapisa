@@ -81,6 +81,15 @@ class Registry:
                 prev = self._surface.setdefault(name, a.slug)
                 if prev != a.slug:
                     raise ValueError(f"registry name {name!r} is ambiguous: {prev} / {a.slug}")
+        # "Закона за противодействие на корупцията сред лица, заемащи публични длъжности"
+        # (ДВ бр. 51/2026): a law the census has seen under its title only is cited with the
+        # articled "Закона"/"Законът" ("Кодекса"/"Кодексът"); a form another act owns stays
+        # its own
+        for a in self.acts:
+            mt = re.match(r"(Закон|Кодекс)(\s+(?:за|на)\s.+)$", a.title)
+            if mt is not None:
+                for art in ("а", "ът"):
+                    self._surface.setdefault(mt[1] + art + mt[2], a.slug)
         alts = sorted(self._surface, key=len, reverse=True)
         self._rx = re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, alts)) + r")(?![\w-])")
         out = sorted({n for n in self.outside if n not in self._surface}, key=len, reverse=True)

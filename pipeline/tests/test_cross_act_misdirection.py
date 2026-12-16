@@ -37,8 +37,12 @@ CITING = ["ЗАКОН", "за примерните препратки",
 
 
 def _findings(registry: Registry, tmp_path: Path, *, new_six: bool) -> list[dict[str, str]]:
-    zid = src("zid-zbn-2015-22", 22, "2015-03-24",
-              "Закон за изменение и допълнение на Закона за банковата несъстоятелност")
+    zid = src(
+        "zid-zbn-2015-22",
+        22,
+        "2015-03-24",
+        "Закон за изменение и допълнение на Закона за банковата несъстоятелност",
+    )
     zbn = consolidate_sources(slug="zbn", short="ЗБН", title=ZBN, kind="zakon",
                               base=(src("zbn", 92, "2002-09-27", ZBN), BASE),
                               amendments=[(zid, _zid(new_six))])  # fmt: skip

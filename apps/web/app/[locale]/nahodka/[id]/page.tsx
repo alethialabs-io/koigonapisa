@@ -97,6 +97,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
           <TierMark tier={f.tier} label={tt(f.tier)} />
           <span className="text-[14px] text-text-secondary">{tk(f.kind)}</span>
+          {f.review?.verdict === "holds" ? <span className="text-[14px] text-text-secondary">{tt("aiChecked")}</span> : null}
           {f.brokenSince ? (
             <span className="text-[14px]">
               {f.brokenSince.cause?.dv ? t("blame", { dv: formatDv(f.brokenSince.cause.dv, lang) }) : `${t("brokenSince")} ${formatDate(f.brokenSince.date, lang)}`}

@@ -602,6 +602,40 @@
         "range": {
           "type": "string",
           "description": "For a member strictly inside a range (a Сигнал): the range's key, shared by its members, so a range is counted once."
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "Review": {
+      "type": "object",
+      "description": "A recorded check of a finding against the official ДВ text (data/review/ai, docs/REVIEW-AI.md). 'ai': an AI reviewer; it can make a finding Вероятно, never Потвърдено от юрист.",
+      "required": [
+        "by",
+        "date",
+        "verdict"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "enum": [
+            "ai"
+          ]
+        },
+        "date": {
+          "$ref": "#/$defs/Date"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "holds",
+            "false"
+          ]
+        },
+        "reason": {
+          "type": "string"
         }
       }
     },
@@ -975,6 +1009,13 @@
           "description": "Deliberate references to defective text: never findings, never in the counts or the score.",
           "items": {
             "$ref": "#/$defs/Deliberate"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "description": "Findings a review found false against ДВ (review.verdict 'false'): never in the counts or the score; kept for the engine's fixes.",
+          "items": {
+            "$ref": "#/$defs/Finding"
           }
         }
       }

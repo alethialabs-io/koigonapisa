@@ -160,6 +160,16 @@ export const Proof = z
   })
   .strict();
 
+/** A recorded check of a finding against the official ДВ text (docs/REVIEW-AI.md): "ai" never makes it „Потвърдено от юрист“. */
+export const Review = z
+  .object({
+    by: z.enum(["ai"]),
+    date: DateStr,
+    verdict: z.enum(["holds", "false"]),
+    reason: z.string().optional(),
+  })
+  .strict();
+
 export const Finding = z
   .object({
     id: z.string(),
@@ -179,6 +189,7 @@ export const Finding = z
     lexifinaKind: LexifinaKind.optional(),
     /** A member inside a range (a Сигнал): the range's key, shared by its members. */
     range: z.string().optional(),
+    review: Review.optional(),
   })
   .strict();
 
@@ -276,6 +287,8 @@ export const Act = z
     references: z.array(Reference),
     findings: z.array(Finding),
     deliberate: z.array(Deliberate).optional(),
+    /** Findings a review found false against ДВ: never counted; kept for the engine's fixes. */
+    rejected: z.array(Finding).optional(),
   })
   .strict();
 
@@ -375,6 +388,7 @@ export type TimingCase = z.infer<typeof TimingCase>;
 export type Timing = z.infer<typeof Timing>;
 export type DeliberateRule = z.infer<typeof DeliberateRule>;
 export type Deliberate = z.infer<typeof Deliberate>;
+export type Review = z.infer<typeof Review>;
 export type Coverage = z.infer<typeof Coverage>;
 export type Health = z.infer<typeof Health>;
 export type ActKernel = z.infer<typeof ActKernel>;

@@ -39,6 +39,7 @@ from murtvi.amend.instructions import (
 )
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
+from murtvi.export import aireview
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
 from murtvi.legal.ordinals import from_roman
 from murtvi.legal.paths import (
@@ -3724,12 +3725,14 @@ def judge_all(
     extra_held: list[HeldBack] | None = None,
     only: set[str] | None = None,
     write_index: bool = True,
+    verdicts: aireview.Verdicts | None = None,
 ) -> ExportResult:
     """Judge every act's references against all the prepared acts (#112) and write the
     export: acts, consolidation logs, index and graph. Automatic acts with too many failed
     steps are held back (``hold_back``); ``extra_held`` lists laws not built at all. With
     ``only``, just those acts are judged and written (one shard of the judging; every act is
-    still in the corpus); ``write_index=False`` leaves the index and graph to the last shard."""
+    still in the corpus); ``write_index=False`` leaves the index and graph to the last shard.
+    ``verdicts``: the AI review's (default: ``data/review/ai``, :mod:`murtvi.export.aireview`)."""
     acts: list[Act] = []
     cons: list[Consolidated] = []
     prepared, held = hold_back(prepared)
@@ -3743,13 +3746,24 @@ def judge_all(
     corpus = lean.build_corpus([p.act() for p in prepared])
     targets = {p.c.slug: (p.c, p.units) for p in prepared}
     by_slug = {p.c.slug: p for p in prepared}
+    verdicts = aireview.load() if verdicts is None else verdicts
+    auto = {s for s, p in by_slug.items() if p.summary.curation == "automatic"}
+    unit_maps: dict[str, dict[str, Unit]] = {}
+
+    def units_of(act: str) -> dict[str, Unit] | None:
+        if act not in unit_maps and act in by_slug:
+            unit_maps[act] = {u.slug: u for u in by_slug[act].units}
+        return unit_maps.get(act)
+
     for p in prepared:
         c = p.c
         slug = c.slug
         if only is not None and slug not in only:
             continue
         a = finish_act(p, as_of, corpus=corpus, targets=targets)
-        if cap_automatic(a, by_slug):
+        changed = cap_automatic(a, by_slug)
+        changed += aireview.apply(a, verdicts, units_of, auto)  # docs/REVIEW-AI.md
+        if changed:
             a.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), a.findings)
             if a.summary.coverage is not None:
                 a.summary.coverage = coverage(

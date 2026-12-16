@@ -208,6 +208,17 @@ class Timing(_Model):
     enacted: Date | None = None
 
 
+class Review(_Model):
+    """A recorded check of a finding against the official ДВ text (``data/review/ai``,
+    docs/REVIEW-AI.md). ``ai``: an AI reviewer; it may make a finding „Вероятно“, never
+    „Потвърдено от юрист“."""
+
+    by: Literal["ai"]
+    date: Date
+    verdict: Literal["holds", "false"]
+    reason: str | None = None
+
+
 class Finding(_Model):
     id: str
     act: ActSlug
@@ -226,6 +237,7 @@ class Finding(_Model):
     lexifinaKind: LexifinaKind | None = None  # noqa: N815
     #: A member inside a range („чл. 164, ал. 1 – 7“): the range's key, shared by its members
     range: str | None = None
+    review: Review | None = None
 
 
 class Deliberate(_Model):
@@ -323,6 +335,8 @@ class Act(_Model):
     references: list[Reference]
     findings: list[Finding]
     deliberate: list[Deliberate] | None = None
+    #: findings a review found false against ДВ: out of the counts, kept for the engine's fixes
+    rejected: list[Finding] | None = None
 
 
 class GraphNode(_Model):
@@ -405,6 +419,7 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "Reference": Reference,
     "Proof": Proof,
     "Finding": Finding,
+    "Review": Review,
     "Timing": Timing,
     "Deliberate": Deliberate,
     "Coverage": Coverage,
@@ -442,6 +457,7 @@ __all__ = [
     "RefKernel",
     "Reference",
     "ReferenceKind",
+    "Review",
     "SegType",
     "Segment",
     "Timing",

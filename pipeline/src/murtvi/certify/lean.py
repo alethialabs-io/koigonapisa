@@ -507,7 +507,10 @@ def emit_refs(
     for a in acts:
         slug = a.summary.slug
         found = {f.reference for f in a.findings}
-        kept = {d.reference: d.rule for d in a.deliberate or []}
+        kept: dict[str, str] = {d.reference: d.rule for d in a.deliberate or []}
+        # a finding an AI review found false against ДВ (docs/REVIEW-AI.md): out of the
+        # findings, its kernel verdict stays on the reference
+        kept |= {f.reference: "ai-rejected" for f in a.rejected or []}
         for r in sorted(a.references, key=lambda r: r.id):
             if r.tgt.act not in ids:
                 em.scope[r.id] = "outside"

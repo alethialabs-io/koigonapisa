@@ -11,6 +11,12 @@
 #           of scale run <from_run> (seed, n; pool=finer: those „Вероятно“ under the finer rule
 #           even with the cap on, and n_signal of the others), with the ДВ lines on each target;
 #           <data_run> is the scale run whose scale-data (recipes, raw store) built that export
+# dossiers — one dossier per finding of export release <release> (default: data/export.json's), for
+#           the AI review against ДВ (docs/REVIEW-AI.md): pool all | automatic | curated |
+#           unreviewed (default: findings without a current verdict in data/review/ai), files of
+#           25, sharded; artifact `dossiers` and release asset dossiers-<release>.tar.gz. The
+#           recipes and raw store are the scale-data of <data_run> (default <from_run>, else the
+#           run id the release's tag ends with)
 # batch   — every law in force with a ДВ HTML base: recipes generated from the law index of
 #           bulk run <from_run> (bulk.yml crawl), exported with the curated acts, certified;
 #           and every law promulgated before 2003 that data/bulk/pre2003.json cut from the PDFs
@@ -42,7 +48,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [certify, export, batch, compare, sample, pre2003, diagnose]
+        options: [certify, export, batch, compare, sample, pre2003, diagnose, dossiers]
       acts:
         description: "export: act slugs, space-separated, in corpus order"
         required: false
@@ -63,6 +69,14 @@ on:
         description: "Runners per sharded stage"
         required: false
         default: "16"
+      release:
+        description: "dossiers: the export release (default: data/export.json's)"
+        required: false
+        default: ""
+      pool:
+        description: "sample: probable | finer | signal; dossiers: all | automatic | curated | unreviewed"
+        required: false
+        default: ""
       publish:
         description: "Publish the certified export as a release asset and push data/export.json to <ref>"
         required: false
@@ -97,6 +111,7 @@ jobs:
       only: ${{ steps.p.outputs.only }}
       probe: ${{ steps.p.outputs.probe }}
       unit: ${{ steps.p.outputs.unit }}
+      release: ${{ steps.p.outputs.release }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -113,8 +128,8 @@ jobs:
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
              data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
-             pool: (.pool // "probable"), n_signal: (.n_signal // "0" | tostring),
-             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // "")}
+             pool: ((.pool // "") as $p | if $p != "" then $p elif .job == "dossiers" then "unreviewed" else "probable" end), n_signal: (.n_signal // "0" | tostring),
+             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   compare:
@@ -259,6 +274,119 @@ jobs:
           name: diagnose
           path: scalework/diag
           retention-days: 14
+
+  # ------------------------------------------------------------------ dossiers for the AI review
+  dossiers-plan:
+    needs: params
+    if: needs.params.outputs.job == 'dossiers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      release: ${{ steps.p.outputs.release }}
+      data_run: ${{ steps.p.outputs.data_run }}
+      shards: ${{ steps.p.outputs.shards }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: data/export.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        env:
+          REL: ${{ needs.params.outputs.release }}
+          RUN: ${{ needs.params.outputs.data_run }}
+          FROM: ${{ needs.params.outputs.from_run }}
+          N: ${{ needs.params.outputs.shards }}
+        run: |
+          [ -n "$REL" ] || REL=$(jq -r .release data/export.json)
+          [ -n "$RUN" ] || RUN="$FROM"
+          [ -n "$RUN" ] || RUN="${REL##*-}"
+          # each shard downloads the run's scale-data (about 0.5 GB): a few shards are enough
+          [ "$N" -gt 6 ] && N=6
+          { echo "release=$REL"; echo "data_run=$RUN"; echo "n=$N"
+            echo "shards=$(jq -cn --argjson n "$N" '[range(0; $n)]')"; } | tee -a "$GITHUB_OUTPUT"
+
+  dossiers:
+    needs: [params, dossiers-plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.dossiers-plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            scripts
+            data/review
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: scale-data
+          path: scalework/data
+          run-id: ${{ needs.dossiers-plan.outputs.data_run }}
+          github-token: ${{ github.token }}
+      - name: The export of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL: ${{ needs.dossiers-plan.outputs.release }}
+        run: |
+          gh release download "$REL" --repo "$GITHUB_REPOSITORY" -p koigonapisa-export.tar.gz -D "$W"
+          tar -xzf "$W/koigonapisa-export.tar.gz" -C "$W" && rm "$W/koigonapisa-export.tar.gz"
+          jq -r '"\(.asOf), \(.acts | length) acts"' "$W/export/index.json"
+      - name: Dossiers
+        working-directory: pipeline
+        env:
+          REL: ${{ needs.dossiers-plan.outputs.release }}
+          N: ${{ needs.dossiers-plan.outputs.n }}
+        run: |
+          uv run python ../scripts/dossiers.py --export "$W/export" --data "$W/data" \
+            --review ../data/review/ai --pool "${{ needs.params.outputs.pool }}" --per-file 25 \
+            --shard "${{ matrix.shard }}" --shards "$N" --interval "$((N * 3))" --live 60 \
+            --release "$REL" --out "$W/dossiers"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dossiers-${{ matrix.shard }}
+          path: scalework/dossiers
+          retention-days: 3
+
+  dossiers-join:
+    needs: [params, dossiers-plan, dossiers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dossiers-*
+          path: scalework/dossiers
+          merge-multiple: true
+      - name: One tarball, as an artifact and a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL: ${{ needs.dossiers-plan.outputs.release }}
+        run: |
+          cd "$W"
+          cat dossiers/manifest-*.jsonl > dossiers/manifest.jsonl && rm dossiers/manifest-*.jsonl
+          files=$(find dossiers -name 'batch-*.md' | wc -l)
+          n=$(wc -l < dossiers/manifest.jsonl)
+          tar -czf "dossiers-$REL.tar.gz" dossiers
+          gh release upload "$REL" "dossiers-$REL.tar.gz" --repo "$GITHUB_REPOSITORY" --clobber
+          { echo "$n dossiers in $files files (pool ${{ needs.params.outputs.pool }}), export $REL"
+            echo "release asset dossiers-$REL.tar.gz ($(du -h "dossiers-$REL.tar.gz" | cut -f1))"
+            echo; echo "largest batch files:"; echo '```'; find dossiers -name 'batch-*.md' -printf '%s %p\n' | sort -rn | head -3; echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dossiers
+          path: scalework/dossiers
+          retention-days: 30
 
   # ------------------------------------------------------------------ laws before ДВ HTML
   pre2003:
@@ -518,6 +646,7 @@ jobs:
             pipeline
             packages/schema
             data/registry
+            data/review
       - uses: astral-sh/setup-uv@v5
       - uses: actions/download-artifact@v4
         with:
@@ -558,6 +687,7 @@ jobs:
             pipeline
             packages/schema
             data/registry
+            data/review
       - uses: astral-sh/setup-uv@v5
       - uses: actions/download-artifact@v4
         with:

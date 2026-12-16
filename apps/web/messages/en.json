@@ -44,7 +44,8 @@
   "tier": {
     "proven": "Proven",
     "probable": "Probable",
-    "signal": "Signal"
+    "signal": "Signal",
+    "aiChecked": "checked against the State Gazette"
   },
   "status": {
     "ok": "Leads to a provision in force",

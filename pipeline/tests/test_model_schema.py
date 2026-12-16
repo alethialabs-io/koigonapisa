@@ -64,6 +64,7 @@ FINDING = m.Finding(
     explanation=m.Explanation(bg="пример", en="example"),
     timing=m.Timing(case="ended-after-source", enacted="2007-07-21"), basis="proved",
     lexifinaKind="refToInactive",
+    review=m.Review(by="ai", date="2026-12-16", verdict="holds", reason="Чл. 388т е отменен."),
 )  # fmt: skip
 DELIBERATE = m.Deliberate(
     reference="chl-388ts/al-1--r2", src=SRC, tgt=TGT, quote="по отменения чл. 388т",
@@ -81,6 +82,8 @@ ACT = m.Act(
     timeline=[m.TimelineEntry(dv=DV, change="ЗИД", by=ref("zid-gpk-2026-92", "§ 1"),
                               units=["chl-388s"])],
     units=[UNIT], references=[REFERENCE], findings=[FINDING], deliberate=[DELIBERATE],
+    rejected=[FINDING.model_copy(update={"review": m.Review(by="ai", date="2026-12-16",
+                                                            verdict="false")})],
 )  # fmt: skip
 GRAPH = m.Graph(
     nodes=[m.GraphNode(id="gpk/chl-1", act="gpk", label="чл. 1 ГПК", inDegree=3, depth=1)],
@@ -110,6 +113,7 @@ SAMPLES: dict[str, Any] = {
     "RefKernel": m.RefKernel(theorem="Corpus.GpkRefs0.v1_1_0", index=3, verdict="ok"),
     "Proof": FINDING.proof,
     "Finding": FINDING,
+    "Review": FINDING.review,
     "Timing": FINDING.timing,
     "Deliberate": DELIBERATE,
     "Coverage": SUMMARY.coverage,

@@ -617,6 +617,13 @@ _ROMAN_RE = re.compile(r"^([IVXLCDMІХ]+)([а-яa])?(?![a-zA-Zа-яА-Я\d])\s*
 
 
 _UNSPACED_ORDINALS = {k.replace(" ", ""): k for k in _WORD_TO_INT}
+
+
+def unspaced_ordinal(run: str) -> str | None:
+    """An ordinal written without its word breaks ("двадесетипърва") → its words."""
+    return _UNSPACED_ORDINALS.get(run)
+
+
 _SPACED_RE = re.compile(r"^(?:[А-Яа-я] ){3,}[А-Яа-я](?=\s|$)")
 
 

@@ -24,6 +24,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from murtvi.legal.paths import unspaced_ordinal
 from murtvi.parse.normalize import normalize_text
 
 #: ``pdftotext`` is run with ``-tsv``: its plain-text mode joins the lines of a block
@@ -79,14 +80,29 @@ def fix_cp1251(text: str) -> str:
 
 
 #: The running head, also as the 1996–1999 issues set it, letter-spaced ("ДЪР Ж А В ЕН",
-#: "В ЕСТНИК", ДВ бр. 12/1996 and 67/1999)
+#: "В ЕСТНИК", ДВ бр. 12/1996 and 67/1999), and the page number, its digits spaced too
+#: ("СТР. 1 2", ДВ бр. 114/1999)
 _DV = r"Д\s*Ъ\s*Р\s*Ж\s*А\s*В\s*Е\s*Н"
 _VESTNIK = r"В\s*Е\s*С\s*Т\s*Н\s*И\s*К"
 _FURNITURE_RE = re.compile(
-    rf"^(?:С\s*Т\s*Р\s*\.\s*\d+|{_DV}|{_VESTNIK}|{_DV}\s*{_VESTNIK}|Б\s*Р\s*О\s*Й\s+\d+|"
+    rf"^(?:С\s*Т\s*Р\s*\.\s*\d(?:\s?\d)*|{_DV}|{_VESTNIK}|{_DV}\s*{_VESTNIK}|Б\s*Р\s*О\s*Й\s+\d+|"
     r"[^\w\s]{1,6})$"
 )
 _SPACED_RE = re.compile(r"^(?:[А-Яа-я]\s){2,}[А-Яа-я]$")
+_HEADING_KIND_RE = re.compile(r"^(част|дял|глава|раздел)(.+)$", re.IGNORECASE)
+
+
+def _closed_up(line: str) -> str:
+    """A letter-spaced line closed up. Its word breaks are lost; a heading's kind and its
+    ordinal are told apart by the ordinal's vocabulary ("Д Я Л П Ъ Р В И" → "ДЯЛ ПЪРВИ",
+    "Г л а в а п е т н а д е с е т а" → "Глава петнадесета", ДВ бр. 114/1999)."""
+    run = line.replace(" ", "")
+    m = _HEADING_KIND_RE.match(run)
+    if m and unspaced_ordinal(m.group(2).lower()):
+        return f"{m.group(1)} {m.group(2)}"
+    return run
+
+
 #: A zone heading set in lower case ("Заключителна разпоредба").
 _ZONE = (
     r"(?:Преходн|Заключителн|Допълнителн|Отменителн)[а-я]*(?:\s+и\s+[а-я]+)?\s+разпоредб[аи]\s*$"
@@ -166,9 +182,20 @@ def pdf_material_lines(text: str, *, start: str, end: str) -> list[str]:
     vocab = _vocabulary(raw)
     # letter-spaced headings: "Г л а в а" + "п ъ р в а" → "Глава първа"
     merged: list[str] = []
-    for x in src:
+    for k, x in enumerate(src):
+        if (
+            x == "и"
+            and merged
+            and merged[-1].startswith("\x00")
+            and k + 1 < len(src)
+            and _SPACED_RE.match(src[k + 1])
+        ):
+            # "Г л а в а" / "д в а д е с е т" / "и" / "п ъ р в а" (ДВ бр. 114/1999): the
+            # conjunction of a compound ordinal on a line of its own
+            merged[-1] += " и"
+            continue
         if _SPACED_RE.match(x):
-            word = x.replace(" ", "")
+            word = _closed_up(x)
             if merged and merged[-1].startswith("\x00"):
                 merged[-1] += " " + word
             else:
@@ -211,7 +238,13 @@ def pdf_material_lines(text: str, *, start: str, end: str) -> list[str]:
             out[-1] = (out[-1] if _keeps_hyphen(head, x, vocab) else head) + x
             continue
         if caps and not starts and out and _is_heading_caps(out[-1]):
-            out[-1] += " " + x  # a heading wrapped over two lines
+            # a heading wrapped over two lines, maybe inside a word ("АДМИНИСТРАТИВНОНАКАЗА-"
+            # / "ТЕЛНА ОТГОВОРНОСТ", ДВ бр. 114/1999)
+            if out[-1].endswith("-"):
+                head = out[-1][:-1]
+                out[-1] = (out[-1] if _keeps_hyphen(head, x, vocab) else head) + x
+            else:
+                out[-1] += " " + x
             continue
         if new_para or starts or caps or not out:
             out.append(x)

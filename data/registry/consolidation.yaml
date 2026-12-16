@@ -1054,7 +1054,7 @@ acts:
         pdf: {idFileAtt: 204329, sha256: a9c1894ce52ad4b7cb19fa01f1360135dc9b03b5a600df95bea30c6a80a34057,
               year: 1999, number: 114, date: "1999-12-30", idObj: 5493,
               text: dvpdf/zppck-1999-114.txt,
-              textSha256: 1e0a1cebad2a3e4b939f671f8c98ccfc3ed29c8c8c9132a7035bfbb9964abfbf}
+              textSha256: bd5408b3953b484c99b7a9d5cd8a091c40f2d9d4de8d0495e92c756c7571f2bf}
       # бр. 92/2000: § 17
       - short: ЗДВФК
         act: "Закон за държавния вътрешен финансов контрол"

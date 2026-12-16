@@ -5377,6 +5377,8 @@ acts:
       # бр. 67/2026: § 100 of the ПЗР of the ЗИД на ЗКИ
       - {idMat: 244694, idObj: 12604, parliament: 167078, short: ЗИД на ЗКИ,
          act: "Закон за изменение и допълнение на Закона за кредитните институции"}
+      # ДВ idObj 12779 (2026-12-16): added by the ДВ watcher on 2026-12-16; check before merging
+      - {idMat: 248403, idObj: 12779, parliament: null, short: "ЗИД на ЗС", act: "Закон за изменение и допълнение на Закона за счетоводството"}
     complete:
       through: "2026-12-15"
       evidence: >-

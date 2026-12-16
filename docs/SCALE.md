@@ -101,8 +101,9 @@ rule** (below), computed from the export's step logs with the cap on (`pool=fine
 | 1 | 49657484113 (census fixed, resolver round 1) | 20261216 | 144 finer, 366 other | **18** (45 %) | 11 (55 %) |
 | 2 | 49669929607 (resolver round 2) | 20261217 | 86 finer, 387 other | **28** (70 %) | 13 (65 %) |
 | 3 | 49682329454 (resolver round 3, published) | 20261218 | 80 finer, 387 other | **35** (87.5 %) | 11 (55 %) |
+| 4 | 49707107166 (cross-act misdirection, #143) | 20261219 | 102 finer, other | **35** (87.5 %) | 7 (35 %) |
 
-Sample runs: 49652184560, 49668414486, 49680690388, 49691396452 (artifact
+Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555 (artifact
 `precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
 every finding that involves an automatic act is „За проверка“** (`AUTOMATIC_PROBABLE =
 False`).
@@ -139,6 +140,15 @@ What each round found and what changed after it:
   „(4 )“ with a space not read as ал. 4 (ЗПУО чл. 283), a unit the citing law itself
   recreates from a later date (ЗЕВИ чл. 67а). 25 of the 35 true ones are spent transitional
   or entry-into-force provisions.
+- **Round 4** (the batch with cross-act misdirection, phase 3): 5 of 40 not true, 1
+  unsettled. Rebuild: a „навсякъде“ replacement applied to one occurrence (ЗГ чл. 56), the
+  points of a 2016 rewrite missed (ЗППК чл. 51); resolver: „чл. 28, ал. 8 Закона за
+  насърчаване на заетостта“ without „от“, „§ 1, т. 6“ of ЗКИ meaning § 1, ал. 1, т. 6;
+  unsettled: the ДВ text of a 2026 КМЧП amendment not shown. „За проверка“ 7 of 20: 5 range
+  members with a gap already there when the range was written, 5 rebuild misses (points
+  created inside a word replacement, ЗРАСРБ ×3; a re-creation, ЗЗНН; ЗЕС чл. 251г1), one §
+  of the citing act read as another's, one article list read as алинеи, one НК seed number.
+  Below 90 %: the cap stays.
 - **„За проверка“**: 11, 13 and 11 of 20 hold (round 3: 9 false, none unsettled: 4 units
   the rebuild missed, 2 paths that dropped „от раздел I“ of an annex, one law's own чл. 3
   read as the НК's, one citation a later law struck, one garbled range „ал. 14“).

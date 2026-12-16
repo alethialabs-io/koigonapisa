@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 name: web
 on:
+  # by hand too: export pointers pushed by other workflows start no run
+  workflow_dispatch:
   # every branch: corpus branches change the export (data/export.json) without a PR, and the web parses it
   push:
     paths: ["apps/**", "packages/**", "data/demo/**", "data/export.json", "scripts/export-store.py", "pnpm-lock.yaml", ".github/workflows/web.yml"]

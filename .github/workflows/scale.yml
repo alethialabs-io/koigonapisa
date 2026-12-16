@@ -96,6 +96,7 @@ jobs:
       ocr: ${{ steps.p.outputs.ocr }}
       only: ${{ steps.p.outputs.only }}
       probe: ${{ steps.p.outputs.probe }}
+      unit: ${{ steps.p.outputs.unit }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -113,7 +114,7 @@ jobs:
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
              data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
              pool: (.pool // "probable"), n_signal: (.n_signal // "0" | tostring),
-             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring)}
+             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   compare:
@@ -250,6 +251,7 @@ jobs:
         run: |
           mkdir -p "$W/diag"
           sel=(--held); [ -n "$ACTS" ] && sel=(--slugs "$(echo "$ACTS" | tr ' ' ',')")
+          [ -n "${{ needs.params.outputs.unit }}" ] && sel+=(--unit "${{ needs.params.outputs.unit }}")
           uv run python ../scripts/failed-steps.py --prep "$W/prep" "${sel[@]}" --raw > "$W/diag/failed-steps.md"
           cat "$W/diag/failed-steps.md"
       - uses: actions/upload-artifact@v4

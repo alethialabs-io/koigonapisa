@@ -30,6 +30,7 @@ def main() -> None:
     ap.add_argument("--slugs", default="")
     ap.add_argument("--held", action="store_true")
     ap.add_argument("--raw", action="store_true", help="the ДВ text of every failed step")
+    ap.add_argument("--unit", default="", help="also every step on units under this slug")
     a = ap.parse_args()
     want = set(filter(None, a.slugs.split(",")))
     reasons: Counter[str] = Counter()
@@ -65,6 +66,14 @@ def main() -> None:
                         v = u.versions[0] if u.versions else None
                         txt = (v.text or "") if v else ""
                         print(f"    {u.slug}: {_short(txt, 120)}")
+                if a.unit:
+                    for s, (_, st) in zip(log, c.history.steps, strict=True):
+                        ts = [t.get("slug") or "" for t in s["op"].get("targets") or []]
+                        if any(t.startswith(a.unit) for t in ts):
+                            print(f"  * {s['dv']} {s['instruction']} {s['op'].get('kind')} "
+                                  f"{ts} ok={s['ok']}: {_short(st.op.raw, 300)}")  # fmt: skip
+                            for line in st.op.payload or []:
+                                print(f"      | {_short(line, 200)}")
                 seen_raw: set[str] = set()
                 for s, raw in zip(log, raws, strict=True):
                     if s["ok"]:

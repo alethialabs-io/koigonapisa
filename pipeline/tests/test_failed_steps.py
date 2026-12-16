@@ -1479,3 +1479,26 @@ def test_a_range_rewritten_enacts_anew_a_repealed_unit_inside_it() -> None:
     assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
     last = {s: v[-1] for s, v in c.history.versions.items()}
     assert last["chl-1/al-3"].status == "live" and last["chl-1/al-3"].node.text == "Нова три."
+
+
+def test_words_put_at_the_start_of_a_sentence_open_it() -> None:
+    # ДВ бр. 43/2002, § 75 (ЗДвП ДР § 1, ал. 3): "в началото се добавят думите „Съставът,
+    # финансирането“" before "Функциите, задачите и редът …"
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Функциите и редът се определят от Министерския съвет.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 в началото се добавят думите „Съставът, финансирането“.",
+           "§ 2. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zi-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-1"] == (
+        "Съставът, финансирането, функциите и редът се определят от Министерския съвет."
+    )

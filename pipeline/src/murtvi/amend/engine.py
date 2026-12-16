@@ -1581,7 +1581,22 @@ class ActState:
             if not seg:
                 raise StepError("target has no text to extend")
             if op.kind == "prepend-words":
-                out = new + " " + seg
+                if (
+                    re.match(r"[А-Я][а-я]", seg)
+                    and new[:1].isupper()
+                    and "," in new
+                    and not re.search(r"[.;:,]$", new)
+                ):
+                    # "в началото се добавят думите „Съставът, финансирането“" before
+                    # "Функциите, задачите и редът …" (ДВ бр. 43/2002, § 75, ЗДвП ДР § 1, ал. 3):
+                    # the words open a list that the old first word joins, in lower case (a
+                    # phrase put before a comma, "Във връзка с …, Българската народна банка …",
+                    # ЗКИ чл. 134, ал. 1, keeps the word as it is)
+                    sep = ", "
+                    seg = seg[:1].lower() + seg[1:]
+                    out = new + sep + seg
+                else:
+                    out = new + " " + seg
             else:
                 m = re.search(r"[.;:,]$", seg)
                 trail = m.group(0) if m else ""

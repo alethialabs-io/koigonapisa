@@ -495,3 +495,11 @@ def test_a_short_exception_between_the_citation_and_its_act(registry: Registry) 
                         "952/2013 на Европейския парламент;", act="zf", src=(),
                         registry=registry)  # fmt: skip
     assert refs and all(m.act != "zf" for m in refs)
+
+
+def test_a_citation_with_the_dot_of_al_left_out(registry: Registry) -> None:
+    """ЗЕС чл. 93, ал. 1: „по чл. 90, ал 2, т. 4“ is чл. 90, ал. 2, т. 4; the quote keeps the
+    act's own words."""
+    src = parse_slug("chl-93/al-1")
+    (m,) = extract_refs("на лицата по чл. 90, ал 2, т. 4;", act="zes", src=src, registry=registry)
+    assert (path_slug(m.path), m.quote) == ("chl-90/al-2/t-4", "по чл. 90, ал 2, т. 4")

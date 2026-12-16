@@ -281,6 +281,7 @@ def _complete(src: Path, cited: Path) -> Path:
     return (*prefix, *cited)
 
 
+_NO_DOT_CIT_RE = re.compile(r"(?<![а-яА-Я])(ал|чл)\s(?=\d)")
 _NOTE_BEFORE_ACT_RE = re.compile(r"\s*\((?:отм|изм|нов|доп|обн|ДВ)\.?[^()]*\)")
 
 
@@ -598,6 +599,9 @@ def extract_refs(
     an ал. 7 is the law's, when the law's чл. 99 has one that day.
     """
     original = text
+    # "по чл. 90, ал 2, т. 4" (ЗЕС чл. 93, ал. 1): the dot of „ал.“ left out; the same
+    # length, so every offset into the text stays
+    text = _NO_DOT_CIT_RE.sub(r"\1.", text)
     basis = next((a.basis for a in registry.acts if a.slug == act), None)
 
     def law_para(path: Path) -> bool:

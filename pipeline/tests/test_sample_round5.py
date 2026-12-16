@@ -449,3 +449,20 @@ def test_new_alinei_without_their_opening_quote() -> None:
     v = c.history.versions
     assert [v[k][-1].node.text for k in ("chl-65/al-8/t-2", "chl-65/al-10")] == ["б.", "Десета."]
     assert v["chl-65/al-7"][-1].status == "repealed"
+
+
+def test_a_range_written_across_a_gap_is_deliberate(registry: Registry) -> None:
+    """ЗРБ чл. 10, ал. 5: „т. 1 – 8“ written in ДВ бр. 8/2016 across a т. 2 repealed in
+    2006: no finding on т. 2, a deliberate reference („range-gap“)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Видове:", "1. едно;", "2. две;",
+            "3. три;", "4. четири.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    rep = [*ZID_HEAD, "§ 1. В чл. 1, ал. 1 т. 2 се отменя.", *ZID_TAIL]
+    rng = [*ZID_HEAD, "§ 1. В чл. 1 се създава ал. 2:", "„(2) Лицата по ал. 1, т. 1 – 4 плащат.“",
+           *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (30, "2006-04-07", rep), (8, "2016-01-26", rng))
+    act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
+    assert [f.tgt.slug for f in act.findings] == []
+    assert [(d.tgt.slug, d.rule) for d in act.deliberate or []] == [("chl-1/al-1/t-2", "range-gap")]

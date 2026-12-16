@@ -84,6 +84,7 @@ export const DELIBERATE_RULE: Record<DeliberateRule, { bg: string; en: string }>
   "recreated-together": { bg: "създадена отново със същия акт", en: "re-created by the same act" },
   "predecessor-act": { bg: "назовава предшественика на акта", en: "names the act's predecessor" },
   "no-overlap": { bg: "цитиращият текст отпада преди целта да влезе в сила", en: "the citing text ends before the target starts" },
+  "range-gap": { bg: "вътре в диапазон, написан след отпадането ѝ", en: "inside a range written after it ceased" },
 };
 
 /** Every act's deliberate references, with the act they belong to. */

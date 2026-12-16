@@ -2486,6 +2486,12 @@ DELIBERATE_REASON: dict[str, tuple[str, str]] = {
         "The citing text ceases before the cited provision enters into force: the words never"
         " meant it.",
     ),
+    "range-gap": (
+        "Разпоредбата е вътре в диапазон, написан, когато тя вече не е действала: диапазонът"
+        " я прескача умишлено, а другите му разпоредби действат.",
+        "The provision lies inside a range written when it had already ceased: the range"
+        " spans the gap on purpose, and its other members work.",
+    ),
 }
 
 
@@ -2620,7 +2626,7 @@ def build_findings(
                 }
             )
         )
-    return _range_members_as_signals(out, refs)
+    return _range_members_as_signals(out, refs, kept)
 
 
 #: Lexifina's reference fault kinds (STANDARDS §2), from the kernel's defect kind.
@@ -2805,7 +2811,9 @@ def _between_ends(last: Segment, quote: str) -> bool:
     return False
 
 
-def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) -> list[Finding]:
+def _range_members_as_signals(
+    findings: list[Finding], refs: list[Reference], kept: list[Deliberate] | None = None
+) -> list[Finding]:
     """A range („чл. 164, ал. 1 – 7“) expands to one reference per member, all with the same
     span of the citing text. A defect in a member strictly inside the range (ал. 2–6 here)
     whose range still has a working member is a signal: the text never names that unit, and
@@ -2826,7 +2834,21 @@ def _range_members_as_signals(findings: list[Finding], refs: list[Reference]) ->
         inside = last is not None and (
             (last.t, last.n, last.s, last.sup) in _range_interior(q) or _between_ends(last, q)
         )
-        if inside and len(group) > 1 and any(m not in bad for m in group) and f.tier != "signal":
+        working = len(group) > 1 and any(m not in bad for m in group)
+        if (
+            inside
+            and working
+            and kept is not None
+            and f.timing is not None
+            and f.timing.case == "born-broken"
+        ):
+            # "т. 1 – 8" written (ДВ бр. 8/2016, ЗРБ чл. 10, ал. 5) across a т. 2 repealed in
+            # 2006: the gap was there when the legislator wrote the range around it
+            r = next(r for r in refs if r.id == f.reference)
+            since = f.brokenSince.date if f.brokenSince is not None else None
+            kept.append(_deliberate(r, f.kind, "range-gap", since))
+            continue
+        if inside and working and f.tier != "signal":
             f = found.model_copy(
                 update={
                     "tier": "signal",

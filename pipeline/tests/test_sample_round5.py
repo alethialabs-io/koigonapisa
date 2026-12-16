@@ -864,3 +864,19 @@ def test_a_ruling_that_voids_one_wording_does_not_void_the_unit() -> None:
              "Председател: Борис Велчев"]  # fmt: skip
     ops = ks_ops(lines, ["Закона за държавния служител"])
     assert [o.kind for o in ops] == ["unparsed"] and ops[0].note == "voids a wording"
+
+
+def test_a_repeal_that_strikes_the_references_too(registry: Registry) -> None:
+    """ДВ бр. 8/2003, § 8 on ЗППЦК: „Член 18 се отменя, както и срещаните в закона
+    позовавания на него“: a remaining citation of чл. 18 is no finding."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Прилага се чл. 18.", "Чл. 18. Б.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    rep = [*ZID_HEAD, "§ 8. Член 18 се отменя, както и срещаните в закона позовавания на него.",
+           *ZID_TAIL]  # fmt: skip
+    act = finish_act(prepare_act(_consolidate(base, (8, "2003-01-24", rep)), registry,
+                                 "2026-12-14"), "2026-12-14")  # fmt: skip
+    assert act.findings == []
+    assert [d.rule for d in act.deliberate or []] == ["repealed-together"]

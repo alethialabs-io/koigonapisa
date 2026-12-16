@@ -2288,6 +2288,22 @@ def _where_now(units: list[Unit], lineage: int | None, as_of: str) -> Unit | Non
     return None
 
 
+def _references_struck_too(tc: Consolidated, slug: str) -> bool:
+    """The law that repealed the unit struck the act's references to it as well: „Член 18
+    се отменя, както и срещаните в закона позовавания на него“ (ДВ бр. 8/2003, § 8, ЗППЦК;
+    AI review round 2)."""
+    recs = tc.history.versions.get(slug) or []
+    for rec in recs:
+        ch = rec.node.change
+        if (
+            rec.status == "repealed"
+            and ch is not None
+            and re.search(r"позовавания(?:та)?\s+на\s+(?:тях|него|нея)", ch.raw or "")
+        ):
+            return True
+    return False
+
+
 def _moved_within_range(r: Reference, tunits: list[Unit], as_of: str) -> bool:
     """A member of a range („ал. 1 – 6“) whose meant text was renumbered but is still
     inside the range: the range still names it (ЗКПО чл. 43, ал. 7; ЗМИП чл. 96, ал. 5;
@@ -2637,6 +2653,9 @@ def build_findings(
             continue
         if kind == "pending" and _never_meets(r, tgt_unit):
             kept.append(_deliberate(r, kind, "no-overlap", broken))
+            continue
+        if kind == "repealed" and _references_struck_too(tc, r.tgt.slug):
+            kept.append(_deliberate(r, kind, "repealed-together", broken))
             continue
         if kind == "misdirected" and _moved_within_range(r, tunits, as_of):
             kept.append(_deliberate(r, kind, "moved-within-range", broken))

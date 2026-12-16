@@ -2417,8 +2417,17 @@ def _named_as_repealed(r: Reference, src_unit: Unit) -> bool:
     for v in src_unit.versions:
         text = v.text or ""
         if r.quote and text[r.start : r.start + len(r.quote)] == r.quote:
-            return bool(_REPEALED_ADJ_RE.search(text[max(0, r.start - 30) : r.start]))
+            if _REPEALED_ADJ_RE.search(text[max(0, r.start - 30) : r.start]):
+                return True
+            # "по чл. 76г, ал. 1 (отм. – ДВ, бр. 95 от 2015 г.) от Закона за акцизите …"
+            # (ЗВНАУА чл. 3): the citation carries its own repeal note (AI review round 2)
+            return bool(_OWN_REPEAL_NOTE_RE.match(text, r.start + len(r.quote))) or bool(
+                re.search(r"\((?:отм|отменен)", r.quote)
+            )
     return False
+
+
+_OWN_REPEAL_NOTE_RE = re.compile(r"\s*\((?:отм|отменен\w*)\b")
 
 
 def _kept_on_purpose(

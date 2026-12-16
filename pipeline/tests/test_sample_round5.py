@@ -823,3 +823,18 @@ def test_a_range_member_renumbered_within_the_range(registry: Registry) -> None:
     kept = sorted(d.tgt.slug for d in act.deliberate or [] if d.rule == "moved-within-range")
     assert mis == ["chl-1/al-6"]
     assert kept == ["chl-1/al-3", "chl-1/al-4", "chl-1/al-5"]
+
+
+def test_a_citation_with_its_own_repeal_note_is_deliberate(registry: Registry) -> None:
+    """ЗВНАУА чл. 3: „по чл. 2 (отм. – ДВ, бр. 95 от 2015 г.)“: the text says the cited unit
+    is repealed; no finding (AI review round 2)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Лицата по чл. 2 (отм. – ДВ, бр. 95 от"
+            " 2015 г.) плащат.", "Чл. 2. Две.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    rep = [*ZID_HEAD, "§ 1. Член 2 се отменя.", *ZID_TAIL]
+    act = finish_act(prepare_act(_consolidate(base, (95, "2015-12-04", rep)), registry,
+                                 "2026-12-14"), "2026-12-14")  # fmt: skip
+    assert act.findings == []
+    assert [d.rule for d in act.deliberate or []] == ["named-repealed"]

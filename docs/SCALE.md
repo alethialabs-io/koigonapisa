@@ -103,8 +103,9 @@ rule** (below), computed from the export's step logs with the cap on (`pool=fine
 | 3 | 49682329454 (resolver round 3, published) | 20261218 | 80 finer, 387 other | **35** (87.5 %) | 11 (55 %) |
 | 4 | 49707107166 (cross-act misdirection, #143) | 20261219 | 102 finer, other | **35** (87.5 %) | 7 (35 %) |
 | 5 | 49791664849 (held-back laws, 177 automatic) | 20261220 | finer, other | **31** (77.5 %) | 8 (40 %) |
+| 6 | 49810066946 (laws before 2003, 190 automatic) | 20261221 | finer, other | **33** (82.5 %) | 8 (40 %) |
 
-Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555, 49801051726 (artifact
+Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555, 49801051726, 49823721438 (artifact
 `precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
 every finding that involves an automatic act is „За проверка“** (`AUTOMATIC_PROBABLE =
 False`).
@@ -160,6 +161,15 @@ What each round found and what changed after it:
   regulations read as the act's own, three range members whose gap predates the range. The
   newly published acts add false findings of the kinds already known; below 90 %, the cap
   stays.
+- **Round 6** (13 laws from the issue PDFs added): 7 of 40 not true, one unsettled. Five
+  are one ЗВНАУА fault (ЗАДС articles quoted with an „(отм., ДВ, бр. 44 от 2009 г.)“ note,
+  read as ЗВНАУА's: the round-5 lane's fix), one the ЗНЗ наредба without „от“ (ЗТМТМ), one
+  unsettled (a ТЗ seed text not shown). One finding involves a law cut from the PDFs (ЗЗНСРПЖ
+  § 3, ал. 3 → ал. 10, renumbered in 1998): it holds. 13 of the 40 are ЗППИ „pending“
+  findings, 8 of them its own deferral clause: true, by design, until 28.12.2026. „За
+  проверка“ 8 of 20: 6 units the rebuild missed (ЗРАСРБ ×3, ЗА чл. 19г, ЗЕС чл. 251г1, НК
+  чл. 108а), 2 range members, 2 EU acts read as the act's own, one false „ambiguous“, one
+  unsettled. Below 90 %: the cap stays.
 - **„За проверка“**: 11, 13 and 11 of 20 hold (round 3: 9 false, none unsettled: 4 units
   the rebuild missed, 2 paths that dropped „от раздел I“ of an annex, one law's own чл. 3
   read as the НК's, one citation a later law struck, one garbled range „ал. 14“).
@@ -311,6 +321,50 @@ Against main's export (`export-2026-12-16-49707107166`, compare run 49800480799)
 - **Automatic acts:** besides the 13 newly published, findings move from the ДР to the
   ПЗР of ЗЗ, ЗОД, ЗООРПСМ and ЗПУПС (same targets, new ids); ЗПУПС § 28 now reads ЗПКОНПИ's
   ПЗР and 6 dangling findings into it are gone.
+
+## Laws promulgated before ДВ HTML (phase 3)
+
+ДВ publishes its materials as HTML from 2003; older issues only as the PDF of the whole
+issue. `bulk.pre2003` (scale.yml `job=pre2003`) builds the laws in force from those PDFs
+without a person, as ЗАНН (#138) and ЗБН (#141) were built by hand:
+
+1. **The issue PDF.** An issue's contents page links no file. The issue list's „Изтегли
+   броя“ is a JSF postback that answers with a redirect to
+   `fileUploadShowing.jsp?idFileAtt=…`: the redirect is read, not followed (бр. 92/2002 →
+   138024, the file ЗБН's recipe pins), and the PDF fetched cache-first, at the polite rate,
+   pinned by sha256 (`data/bulk/pre2003-fetches.jsonl`). It must name its issue („БРОЙ
+   92“).
+2. **The act.** `pdftotext -tsv` as `parse.dvpdf` reads it. Each act of the Народно
+   събрание opens with its УКАЗ („Да се обнародва … Законът за …, приет …“) and ends with
+   the chair's line; the law is the block whose promulgated name is one of its names (a
+   law renamed since: the issue's one new law, „Законът за нотариусите“). Its amending acts
+   before 2003 are the blocks of its history note's issues whose title or text amends it.
+3. **Checks.** A cut is used only if its articles, and its §§ within each zone, run 1, 2,
+   3, …; a cut that fails in pdftotext's order is read again in column order
+   (`tsv_text_columns`). The texts go to `data/dvpdf/auto`, pinned by sha256 in
+   `data/bulk/pre2003.json`, which also gives each law held back its reason (shown in
+   `index.heldBack`). A law is held back when more than a third of its amending issues
+   before 2003 cannot be read, like an HTML-based law with too many failed steps.
+
+Run 49806112053 (pre2003): of 133 laws without an HTML base, **21 cut**; held back: 36 with
+more than a third of the amending issues before 2003 not read, 25 a cut that fails the
+checks (articles out of order, the act running into the next), 19 a scan without a text
+layer, 4 the УКАЗ not found, 1 no PDF; 11 promulgated before 1989 (the oldest issue
+dv.parliament.bg lists), 16 with no promulgation found in ДВ at all. OCR of the scans
+(`bulk.ocr`, tesseract on the runner, `ocr=true`) made the issues of 1990–1993 readable as
+text, but the УКАЗ blocks were not found in it; it is off.
+
+Batch of scale run 49810066946 (`export-2026-12-16-49810066946`): of the 21, **13 are
+published** (ЗДД, ЗКСНС, ЗЛЗ, ЗНЦАН, ЗПД, ЗРКЗГТ, ЗСБТ, ЗТДСОГГ, ЗТИС, ЗУБ, ЗЖ, ЗЗНСРПЖ,
+ЗЗТ: 20 findings, all „За проверка“), 8 held back with more than 10 % of steps not applied
+(ЗДПНЗРБ, ЗЕЗ, ЗИ, ЗМ, ЗПСК, ЗСКИ, ЗЗДПДПОРДМУ, ЗЗВВХВС). 190 automatic laws published, 36
+curated. Against main (compare run 49822593267): no curated finding new, healed or
+changed; one automatic finding new, ЗОД § 5 ПЗР → ЗДД чл. 39 (repealed, „За проверка“), the
+cited law now in the corpus.
+
+A generated recipe now records the issues of its history note it could not match
+(`complete.unresolved`); the finer rule reads them (they were never set before, so the
+rule's „unresolved history issue“ condition never held).
 
 ## Decisions
 

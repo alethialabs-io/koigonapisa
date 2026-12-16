@@ -175,7 +175,7 @@ RE_REPLACE_WORDS = _rx(
     + _Q
     # "думите „чл. 15, ал. 6“ се заменят „чл. 15, ал. 7“" (ДВ бр. 17/2026, § 39, ЗК): the
     # "с" left out before the new words
-    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:(?:с|със)\s*|(?=„))"
+    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:(?P<with>с|със)\s*|(?=„))"
     # "се заменят със съюза „или“" (ДВ бр. 17/2021, § 79)
     + r"(?:числото\s+|думите\s+|думата\s+|съюза\s+)?(?P<new>"
     + _Q
@@ -1238,21 +1238,6 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         for old_w, new_w in zip(olds, news, strict=True):
             found.append((m.start(), m.end(), "replace-words", {"old": old_w, "new": new_w}))
-    for m in RE_REPLACE_WORDS_SHARED.finditer(rest):
-        if not free(m):
-            continue
-        items = regex.split(r"“?\s*(?:,|и)\s*„", m.group("olds"))
-        if len(items) == 1 and "„" not in m.group("olds"):
-            continue  # one plain quote: the strict patterns read it
-        olds = [_unquote(f"„{q.removesuffix('“')}“") for q in items]
-        news = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("news"))]
-        if len(news) == 1:
-            news = news * len(olds)
-        if len(olds) != len(news) or (len(olds) > 1 and not m.group("resp") and len(set(news)) > 1):
-            continue
-        consumed.append(m.span())
-        for old_w, new_w in zip(olds, news, strict=True):
-            found.append((m.start(), m.end(), "replace-words", {"old": old_w, "new": new_w}))
     for m in RE_DELETE_WORDS_LIST.finditer(rest):
         if not free(m):
             continue
@@ -1270,7 +1255,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         if not free(m):
             continue
         consumed.append(m.span())
-        kw_rw: dict[str, Any] = {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}
+        new_w = _unquote(m.group("new"))
+        if m.group("with") is None and (wm := regex.match(r"(?:с|със)\s+", new_w)) is not None:
+            # "думите „…“ се заменят „с ал. 2, т. 9 …“" (ДВ бр. 104/2026, § 23, ЗПФИ чл. 290): the
+            # "с" set inside the quote
+            new_w = new_w[wm.end() :]
+        kw_rw: dict[str, Any] = {"old": _unquote(m.group("old")), "new": new_w}
         found.append((m.start(), m.end(), "replace-words", kw_rw))
     for m in RE_READ_AS.finditer(rest):
         if not free(m):
@@ -1278,6 +1268,21 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         kw_ra = {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}
         found.append((m.start(), m.end(), "replace-words", kw_ra))
+    for m in RE_REPLACE_WORDS_SHARED.finditer(rest):
+        if not free(m):
+            continue
+        items = regex.split(r"“?\s*(?:,|и)\s*„", m.group("olds"))
+        if len(items) == 1 and "„" not in m.group("olds"):
+            continue  # one plain quote: the strict patterns read it
+        olds = [_unquote(f"„{q.removesuffix('“')}“") for q in items]
+        news = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("news"))]
+        if len(news) == 1:
+            news = news * len(olds)
+        if len(olds) != len(news) or (len(olds) > 1 and not m.group("resp") and len(set(news)) > 1):
+            continue
+        consumed.append(m.span())
+        for old_w, new_w in zip(olds, news, strict=True):
+            found.append((m.start(), m.end(), "replace-words", {"old": old_w, "new": new_w}))
     if not consumed and (ml := RE_REPLACE_WORDS_LOOSE.search(rest)):
         consumed.append(ml.span())
         found.append((ml.start(), ml.end(), "replace-words",

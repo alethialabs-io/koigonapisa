@@ -311,6 +311,15 @@ def test_word_changes_the_held_back_acts_wrote():
     # ДВ бр. 17/2026, § 39 (ЗК): the "с" left out
     o = one("В ал. 4, думите „чл. 15, ал. 6“ се заменят „чл. 15, ал. 7“.")
     assert (o.kind, o.old, o.new) == ("replace-words", "чл. 15, ал. 6", "чл. 15, ал. 7")
+    # ДВ бр. 104/2026, § 23 (ЗПФИ): the "с" set inside the quote
+    o = one("В ал. 16 думите „ал. 2, т. 9“ се заменят „с ал. 2, т. 9 и 10“.")
+    assert (o.old, o.new) == ("ал. 2, т. 9", "ал. 2, т. 9 и 10")
+    # ДВ бр. 54/2010, § 28 (ЗДвП): a balanced inner quote is not the shared-quote form
+    got, _ = _words_ops("В чл. 117, ал. 1 думите „чл. 171, т. 5, буква „а““ се заменят с „чл. "
+                        "171, т. 5, буква „а“ и т. 6“ и след думата „компетентност“ се добавя "
+                        "„или от оправомощени лица“.")  # fmt: skip
+    assert got == [("replace-words", "чл. 171, т. 5, буква „а“", "чл. 171, т. 5, буква „а“ и т. 6"),
+                   ("insert-words", None, "или от оправомощени лица")]  # fmt: skip
     # ДВ бр. 31/2018, § 2 (ЗУЗСО): a zone's index; a word and an index in one list
     assert one("В т. 1 индексът „(Ж)“ се заличава;").old == "(Ж)"
     got, _ = _words_ops("В т. 5 думата „самостоятелни“ и индексът „(З)“ се заличават;")

@@ -354,13 +354,14 @@ dv.parliament.bg lists), 16 with no promulgation found in ДВ at all. OCR of th
 (`bulk.ocr`, tesseract on the runner, `ocr=true`) made the issues of 1990–1993 readable as
 text, but the УКАЗ blocks were not found in it; it is off.
 
-Batch of scale run 49810066946 (`export-2026-12-16-49810066946`): of the 21, **13 are
-published** (ЗДД, ЗКСНС, ЗЛЗ, ЗНЦАН, ЗПД, ЗРКЗГТ, ЗСБТ, ЗТДСОГГ, ЗТИС, ЗУБ, ЗЖ, ЗЗНСРПЖ,
-ЗЗТ: 20 findings, all „За проверка“), 8 held back with more than 10 % of steps not applied
-(ЗДПНЗРБ, ЗЕЗ, ЗИ, ЗМ, ЗПСК, ЗСКИ, ЗЗДПДПОРДМУ, ЗЗВВХВС). 190 automatic laws published, 36
-curated. Against main (compare run 49822593267): no curated finding new, healed or
-changed; one automatic finding new, ЗОД § 5 ПЗР → ЗДД чл. 39 (repealed, „За проверка“), the
-cited law now in the corpus.
+Batch of scale run 49827738351 (`export-2026-12-16-49827738351`, on main with ЗППЦК
+curated): of the 21, **13 are published** (ЗДД, ЗКСНС, ЗЛЗ, ЗНЦАН, ЗПД, ЗРКЗГТ, ЗСБТ,
+ЗТДСОГГ, ЗТИС, ЗУБ, ЗЖ, ЗЗНСРПЖ, ЗЗТ: 21 findings, all „За проверка“), 8 held back with
+more than 10 % of steps not applied (ЗДПНЗРБ, ЗЕЗ, ЗИ, ЗМ, ЗПСК, ЗСКИ, ЗЗДПДПОРДМУ,
+ЗЗВВХВС). 190 automatic laws published, 37 curated. Against main (compare run
+49844988457): no curated finding new, healed or changed; one automatic finding new, ЗОД § 5
+ПЗР → ЗДД чл. 39 (repealed, „За проверка“), the cited law now in the corpus. (The precision
+sample below, round 6, is of the same build before the rebase, scale run 49810066946.)
 
 A generated recipe now records the issues of its history note it could not match
 (`complete.unresolved`); the finer rule reads them (they were never set before, so the

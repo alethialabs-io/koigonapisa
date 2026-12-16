@@ -1405,6 +1405,8 @@ def consolidate_sources(
         located = split_by_clauses(located, ops, src.promulgated)
         seen[(src.dv.number, src.dv.year)] = located
         groups += build_groups(src, located, ops, order0=i * 100_000)
+    if base_later:
+        _postpone_base_later(base_later, groups)
     groups = defer_to_pending(groups)
     if unknown is not None:
         state = assume_units(state, base_src, base_in_force, groups)
@@ -1438,6 +1440,30 @@ def amends_by_title(title: str, names: Sequence[str]) -> bool:
         ):
             return True
     return False
+
+
+def _words_date(words: str) -> str | None:
+    """„1 януари 2022 г.“ → "2022-01-01", read as an in-force clause reads it."""
+    ops, _ = classify_text(f"Законът влиза в сила от {words.strip()}.", _Ctx())
+    return next((o.in_force for o in ops if o.kind == "set-in-force" and o.in_force), None)
+
+
+def _postpone_base_later(base_later: dict[str, str], groups: list[Group]) -> None:
+    """A later law moves the day the base puts some of its units in force: „В параграф 14 от
+    преходните и заключителните разпоредби думите „1 януари 2022 г.“ се заменят с „31
+    декември 2023 г.““ (ДВ бр. 85/2020, § 11, Закон за киберсигурност; AI review round 2)."""
+    for g in groups:
+        for loc in g.ops:
+            o = loc.op
+            if not (o.kind == "replace-words" and o.old and o.new and o.targets
+                    and all(t and t[0].t == "sec" and t[0].zone for t in o.targets)):  # fmt: skip
+                continue
+            was, now = _words_date(o.old), _words_date(o.new)
+            if was is None or now is None or g.in_force > was:
+                continue
+            for k, day in list(base_later.items()):
+                if day == was:
+                    base_later[k] = now
 
 
 def assume_units(

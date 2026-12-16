@@ -884,3 +884,17 @@ def test_a_repeal_that_strikes_the_references_too(registry: Registry) -> None:
                                  "2026-12-14"), "2026-12-14")  # fmt: skip
     assert act.findings == []
     assert [d.rule for d in act.deliberate or []] == ["repealed-together"]
+
+
+def test_a_later_law_moves_the_day_the_base_puts_units_in_force() -> None:
+    """ДВ бр. 85/2020, § 11 on the Закон за киберсигурност: „В параграф 14 от преходните и
+    заключителните разпоредби думите „1 януари 2022 г.“ се заменят с „31 декември 2023 г.““
+    (AI review round 2: the start date 01.01.2022 was wrong)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", "Чл. 2. Две.",
+            "Преходни и заключителни разпоредби",
+            "§ 14. Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с"
+            " изключение на чл. 2, който влиза в сила от 1 януари 2022 г."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 11. В параграф 14 от преходните и заключителните разпоредби думите"
+           " „1 януари 2022 г.“ се заменят с „31 декември 2023 г.“.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (85, "2020-10-02", zid))
+    assert [(v.status, v.start) for v in c.history.versions["chl-2"]][-1] == ("live", "2023-12-31")

@@ -326,4 +326,46 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
       "2005-10-09",
     );
   });
+
+  it("ЗКФН's citations of the public offering act resolve to ЗППЦК's own provisions", () => {
+    const zkfn = getAct("zkfn")!;
+    const zppck = getAct("zppck")!;
+    expect(zppck, "ЗППЦК is in the corpus").toBeDefined();
+    const units = new Set(zppck.units.map((u) => u.slug));
+    const r = zkfn.references.filter((x) => x.tgt.act === "zppck" && x.tgt.slug);
+    expect(r.length).toBeGreaterThan(0);
+    for (const x of r) expect(units.has(x.tgt.slug), x.tgt.slug).toBe(true);
+  });
+
+  it("ЗППЦК чл. 221, ал. 1, т. 3 cites чл. 89к, ал. 4, which ДВ бр. 64/2020 wrote with two алинеи", () => {
+    const zppck = getAct("zppck")!;
+    const f = zppck.findings.find((x) => x.src.slug === "chl-221/al-1/t-3" && x.tgt.slug === "chl-89k/al-4");
+    expect(f).toBeDefined();
+    expect(f!.kind).toBe("dangling");
+    // чл. 124, ал. 3 "по ал. 1, т. 5": the balance sheet is ал. 2, т. 5 (ДВ бр. 39/2005)
+    expect(zppck.findings.some((x) => x.src.slug === "chl-124/al-3" && x.tgt.slug === "chl-124/al-1/t-5")).toBe(true);
+  });
+
+  it("ЗППЦК: no finding on words the same law wrote ahead of the cited text, nor on „буква „в“ и е разкрил“", () => {
+    const zppck = getAct("zppck")!;
+    // чл. 120 "по чл. 115, ал. 5 и 8": бр. 26/2020 wrote both (§§ 9 and 16)
+    expect(zppck.findings.some((x) => x.src.slug === "chl-120")).toBe(false);
+    // чл. 221, ал. 1, т. 4 "чл. 115, ал. 13": the same law renumbered ал. 11 as ал. 13
+    expect(zppck.findings.some((x) => x.src.slug === "chl-221/al-1/t-4")).toBe(false);
+    expect(zppck.findings.some((x) => x.src.slug === "chl-100k/al-2/t-1/b-a/b-bb")).toBe(false);
+  });
+
+  it("ЗППЦК: units the ДВ reads otherwise than word for word (ДВ бр. 39/2005, 52/2007, 42/2016, 64/2020)", () => {
+    const zppck = getAct("zppck")!;
+    const unit = (slug: string) => zppck.units.find((u) => u.slug === slug)!;
+    const last = (slug: string) => unit(slug).versions.at(-1)!;
+    // a раздел created among the articles of глава пета is that глава's
+    expect(unit("glava-5/razdel-2a")).toBeDefined();
+    // the first words of чл. 221, ал. 1, т. 4 struck leave no comma
+    expect(last("chl-221/al-1/t-4").text).toMatch(/^член 100м/);
+    // "Алинеи 3 – 7 се изменят така" enacts anew ал. 5, repealed in 2007
+    expect(last("chl-110/al-5").status).toBe("live");
+    // § 40, т. 1, б. „б“ of бр. 42/2016 rewrites ДР § 1, т. 8 and 9
+    expect(last("dr/par-1/t-9").text).toContain("Емитент");
+  });
 });

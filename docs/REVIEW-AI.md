@@ -41,7 +41,8 @@ gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=dossiers \
   another. The artifact is kept for 14 days. After that, rebuild the export with `job=batch`.
 - The job writes the artifact `dossiers` and attaches `dossiers-<release>.tar.gz` to the
   release. The tarball unpacks to `dossiers/`, which holds:
-  - `batch-0001.md`, `batch-0002.md`, … with 25 findings each, sorted by citing act;
+  - `batch-0001.md`, `batch-0002.md`, … sorted by citing act, each with at most 25
+    findings and at most 150 kB, so one agent can read a whole file;
   - `manifest.jsonl`, with one line per finding: file, id, act, fingerprint.
 
 ```

@@ -43,8 +43,8 @@ assert _spec and _spec.loader
 ps = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ps)
 
-HIT_CAP = 2500  # characters of one ДВ block
-EVIDENCE_CAP = 30000  # characters of ДВ blocks per article; later materials by link only
+HIT_CAP = 2000  # characters of one ДВ block
+EVIDENCE_CAP = 15000  # characters of ДВ blocks per article; later materials by link only
 
 CHECKLIST = (
     "1. Is the cited unit really absent, repealed or misdirected on {day}, as the finding says?",
@@ -274,6 +274,7 @@ def main() -> int:
     ap.add_argument("--review", type=Path, default=aireview.review_dir())
     ap.add_argument("--pool", choices=["all", "automatic", "curated", "unreviewed"], default="unreviewed")
     ap.add_argument("--per-file", type=int, default=25)
+    ap.add_argument("--max-bytes", type=int, default=150_000, help="a file closes before this size")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--live", type=int, default=100, help="at most this many pages fetched live")
@@ -284,28 +285,43 @@ def main() -> int:
 
     cache: dict[str, Any] = {}
     items = pool(a.export, a.pool, a.review, cache)
-    files = [items[i:i + a.per_file] for i in range(0, len(items), a.per_file)]
-    lo, hi = a.shard * len(files) // a.shards, (a.shard + 1) * len(files) // a.shards
-    print(f"{len(items)} findings in the pool {a.pool}, {len(files)} files; shard {a.shard}: files {lo + 1}–{hi}",
-          file=sys.stderr)
     recipes = yaml.safe_load((a.data / "registry" / "consolidation.yaml").read_text("utf-8"))["acts"]
     fx = Fetcher(RawStore(a.data / "raw"), a.data / "manifests", PoliteClient(min_interval=a.interval),
                  refetch_missing=True)
     mats = Materials(fx, a.data, a.live)
+    # every shard cuts the whole pool the same way (a file closes at --per-file findings or
+    # --max-bytes, whichever comes first) and writes its contiguous run of the files
+    files: list[list[tuple[dict, str, list[str]]]] = []
+    seen: dict = {}
+    size = 0
+    for f, fp in items:
+        if files and len(files[-1]) < a.per_file:
+            md = dossier(f, a.export, cache, recipes, mats, fp, seen)
+            n = sum(len(x.encode("utf-8")) + 1 for x in md)
+            if size + n <= a.max_bytes:
+                files[-1].append((f, fp, md))
+                size += n
+                continue
+        seen = {}
+        md = dossier(f, a.export, cache, recipes, mats, fp, seen)
+        files.append([(f, fp, md)])
+        size = sum(len(x.encode("utf-8")) + 1 for x in md)
+    lo, hi = a.shard * len(files) // a.shards, (a.shard + 1) * len(files) // a.shards
+    print(f"{len(items)} findings in the pool {a.pool}, {len(files)} files; shard {a.shard}: files {lo + 1}–{hi}",
+          file=sys.stderr)
     a.out.mkdir(parents=True, exist_ok=True)
     manifest: list[str] = []
     for k in range(lo, hi):
         name = f"batch-{k + 1:04d}.md"
-        md = [f"# Dossiers {k + 1} of {len(files)}: {len(files[k])} findings (pool {a.pool}"
-              + (f", export {a.release}" if a.release else "") + ")", "",
-              "How to review: docs/REVIEW-AI.md. One verdict line per finding; quotes verbatim from "
-              "the ДВ blocks below, at most 200 characters, under the issue they come from.", ""]
-        seen: dict = {}
-        for f, fp in files[k]:
-            md += dossier(f, a.export, cache, recipes, mats, fp, seen)
+        out = [f"# Dossiers {k + 1} of {len(files)}: {len(files[k])} findings (pool {a.pool}"
+               + (f", export {a.release}" if a.release else "") + ")", "",
+               "How to review: docs/REVIEW-AI.md. One verdict line per finding; quotes verbatim from "
+               "the ДВ blocks below, at most 200 characters, under the issue they come from.", ""]
+        for f, fp, md in files[k]:
+            out += md
             manifest.append(json.dumps({"file": name, "id": f["id"], "act": f["act"], "fingerprint": fp},
                                        ensure_ascii=False))
-        (a.out / name).write_text("\n".join(md) + "\n", "utf-8")
+        (a.out / name).write_text("\n".join(out) + "\n", "utf-8")
         print(f"{name}: {len(files[k])} dossiers", file=sys.stderr)
     (a.out / f"manifest-{a.shard:02d}.jsonl").write_text("".join(m + "\n" for m in manifest), "utf-8")
     print(f"{a.live - mats.live} pages fetched live", file=sys.stderr)

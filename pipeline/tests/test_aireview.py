@@ -239,3 +239,28 @@ def test_a_dossier_that_says_same_as_reads_the_first_ones_blocks(tmp_path: Path)
     blocks, _ = ar.dossier_blocks(tmp_path)
     v = verdict("b", "0" * 16, "holds", evidence=[{"dv": "ДВ бр. 5/2020", "quote": "Виж чл. 9."}])
     assert ar.quote_errors(v, blocks) == ([], [])
+
+
+def test_the_dossiers_script_cuts_files_by_count_and_size(
+    tmp_path: Path, judged: tuple[Path, dict[str, tuple[str, str]]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    export, fps = judged
+    ds = _script("dossiers")
+    data = tmp_path / "data"
+    (data / "registry").mkdir(parents=True)
+    (data / "registry" / "consolidation.yaml").write_text("acts: {}\n", "utf-8")
+    for shard in (0, 1):
+        argv = ["dossiers.py", "--export", str(export), "--data", str(data), "--review",
+                str(tmp_path / "none"), "--max-bytes", "10", "--shard", str(shard), "--shards", "2",
+                "--out", str(tmp_path / "out")]  # fmt: skip
+        monkeypatch.setattr("sys.argv", argv)
+        assert ds.main() == 0
+    out = tmp_path / "out"
+    assert sorted(p.name for p in out.glob("batch-*.md")) == ["batch-0001.md", "batch-0002.md"]
+    rows = [
+        json.loads(x)
+        for m in sorted(out.glob("manifest-*.jsonl"))
+        for x in m.read_text().split("\n")
+        if x
+    ]
+    assert sorted(r["id"] for r in rows) == sorted(fid for fid, _ in fps.values())

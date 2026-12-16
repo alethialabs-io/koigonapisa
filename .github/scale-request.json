@@ -1,1 +1,1 @@
-{"job": "diagnose", "from_run": "49872242221", "acts": "zoaraksd zdkisdpki", "unit": "pril"}
+{"job": "batch", "from_run": "49656831806", "as_of": "2026-12-16", "compare": "main", "shards": "16", "publish": true, "try": 4}

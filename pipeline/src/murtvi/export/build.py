@@ -3325,10 +3325,10 @@ def touched_by_failed_steps(steps: list[dict[str, Any]]) -> tuple[bool, set[str]
     return anywhere, slugs
 
 
-#: Whether a finding that involves an automatic act may stay „Вероятно“ at all. Off since the
-#: precision sample of 2026-12-15 (docs/SCALE.md: seed 20261215, 40 automatic „Вероятно“
-#: findings, 7 confirmed against ДВ): every such finding is „За проверка“ until a sample
-#: shows at least 90 % precision.
+#: Whether a finding that involves an automatic act may stay „Вероятно“ at all. Off: the
+#: precision samples of docs/SCALE.md (seeds 20261215–20261218: 7, 18, 28 and 35 of 40
+#: confirmed against ДВ, the last three under the finer rule) never reached 90 %; every such
+#: finding is „За проверка“ until one does.
 AUTOMATIC_PROBABLE = False
 
 _AUTOMATIC_BG = (

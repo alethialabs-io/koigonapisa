@@ -6,37 +6,64 @@ automatically and published as **automatic**.
 
 ## Numbers
 
-Batch of 2026-12-15 (export: scale run 49629502198; certify: 49639880833; per act:
+Batch of 2026-12-15 (export and certify: scale run 49682329454, prerelease
+`export-2026-12-15-49682329454`, named by `data/export.json`; per act:
 `data/bulk/batch-report.md`).
 
 | | |
 |---|---:|
-| Laws and codes in force (census, ДВ law index of bulk run 49593760674) | 371 |
+| Laws and codes in force (census, ДВ law index of bulk run 49656831806) | 358 |
 | matched to a curated act (the 34 curated acts include 2 правилници) | 32 |
-| built automatically (ДВ HTML base, not curated; ЗС left to `corpus-zs`) | 196 |
+| built automatically (ДВ HTML base, not curated; ЗС left to `corpus-zs`) | 190 |
 | held back: more than 10 % of steps not applied | 20 |
 | held back: a § outside any zone (4), build error (1, a ЗИД the census took for a law) | 5 |
-| **published automatic** | **171** |
-| not built: promulgated before ДВ HTML (2003) / promulgation not found | 138 / 4 |
+| **published automatic** | **165** |
+| not built: promulgated before ДВ HTML (2003) / promulgation not found | 131 / 4 |
 
-Automatic acts published: 114,049 units, 81,958 references, 29,476 amendment steps; failed
-steps per act median 0.7 % (78 acts 0 %, max 10.0 %). Findings 761: dangling 438, repealed
-252, misdirected 37, absent 26, ambiguous 7, КС-voided 1; by tier „За проверка“ 482,
-„Вероятно“ 279, „Потвърдено от юрист“ 0. A § cited without its zone: 28 placed, 5 left
-unresolved.
+The census of the first batch had 371: it missed repeals written as a list, „Този закон
+отменя: 1. Закона за … (обн., …);“ (the acts in the accusative). Read since bulk run
+49656831806, 13 laws leave it, among them the ЗОПДНПИ of 2012 (repealed by ЗПКОНПИ, ДВ бр.
+7/2018, § 3, т. 1: 13 of the 40 findings of the first sample were its чл. 22, a list of НК
+articles) and the Закон за управление при кризи (repealed by ЗОВСРБ, ДВ бр. 35/2009, § 2,
+т. 3), the election laws the Изборен кодекс repealed, ЗПЧП and ЗПРКИ. The ЗПКОНПИ itself is
+in force under the title ДВ бр. 84/2023 gave it (Закон за отнемане в полза на държавата на
+незаконно придобито имущество); no ДВ note names it so yet, so the census keeps its old
+title (known limit).
 
-Whole corpus (205 acts): 1,055 findings and 127,118 reference verdicts kernel-checked,
-0 unchecked; 4,870 Lean modules (184 MiB).
+Automatic acts published: 111,254 units, 80,808 references, 29,062 amendment steps; failed
+steps per act median 0.8 % (74 acts 0 %, max 10.0 %). Findings 461: repealed 240, dangling
+152, misdirected 37, absent 24, ambiguous 7, КС-voided 1; all „За проверка“ (the cap; 80
+of the findings that involve an automatic act would be „Вероятно“ under the finer rule),
+„Потвърдено от юрист“ 0. A § cited without its zone: 25 placed, 4 left unresolved.
 
-Curated acts: findings unchanged except 7 new ones, all „За проверка“, where a citation
+Whole corpus (199 acts): 747 findings and 126,155 reference verdicts kernel-checked,
+0 unchecked; 4,762 Lean modules (181 MiB).
+
+Curated acts, against main's export: 7 new findings, all „За проверка“, where a citation
 that used to point outside the corpus now resolves into an automatic act (ГПК → ЗТР чл. 19,
 ал. 6 and ЗЗП чл. 186, ал. 4–5 ×3; ЗДДС § 15е → ЗВЕРБ чл. 46, т. 4; ЗДДФЛ § 10а, ал. 2 → ЗЗ
-§ 3 ПЗР), and one ЗКИ finding whose reference id moved (чл. 76, ал. 9, r3 → r5: two more
-citations in that provision now resolve to acts of the larger registry).
+§ 3 ПЗР), one ЗКИ finding whose reference id moved (чл. 76, ал. 9, r3 → r5), and the 8
+findings the resolver fixes healed. Against the batch before them (d149efa, scale run
+49653142030, compare run 49691400665): 0 new, 8 healed, 0 changed:
+
+| finding | was | why it is gone |
+|---|---|---|
+| ЗПФИ чл. 191к r8, r17, r18, r19 → чл. 192а; чл. 222, ал. 3; чл. 231, ал. 3, 4 | dangling / repealed, „Вероятно“ | the list „не се прилагат чл. 72, …, чл. 231, ал. 3 и 4 и разпоредбите относно преобразуване съгласно глава шестнадесета, раздели II и V от Търговския закон“ is the ТЗ's: the act after parts of it closes the list |
+| ЗПФИ ДР § 1, ал. 1, т. 14 → чл. 4, ал. 1, т. 6 | dangling, „Вероятно“ | ЗПФИ чл. 4 has points and no алинеи: „чл. 4, ал. 1, т. 6“ is чл. 4, т. 6, which exists |
+| ЗПФИ ДР § 1, ал. 2 → § 1, ал. 1, т. 42 | repealed, „За проверка“ | deliberate (`repealed-together`): the ДВ issue that wrote ал. 2 repealed т. 42 |
+| ЗКИ чл. 103б, ал. 4 → чл. 103, ал. 3 | repealed, „Вероятно“ | deliberate (`repealed-together`): the ДВ issue that wrote чл. 103б, ал. 4 („чл. 103, ал. 3 – 6 и 19“) repealed ал. 3 |
+| ЗМИП чл. 123а, ал. 2 → чл. 14 | repealed, „За проверка“ | deliberate (`repealed-together`): the ДВ issue that wrote ал. 2 („чл. 12 – 15“) repealed чл. 14 |
+
+The last three are a judgement: the rule `repealed-together` now also covers a citing unit
+written by the ДВ issue that repealed the cited one (the legislator wrote both at once). A
+reviewer who reads such a list as a slip rather than intent can narrow it back
+(`_kept_on_purpose` in `export/build.py`). Round 2 had also added three ЗДДФЛ findings („т.
+23, 24, 27 от КСО“ in чл. 73, ал. 1, т. 4, really ЗДДФЛ чл. 13, ал. 1's points); round 3
+removed them again and they are not in this export.
 
 Wall time on free runners (16 per sharded stage):
 
-| Stage | 34 curated acts | 230 acts |
+| Stage | 34 curated acts | 230 acts (first batch) |
 |---|---:|---:|
 | plan + prefetch (raw cache hit) | 0.5 min | 1.5 min |
 | prepare (rebuild from ДВ), 16 shards | 1 min | 3 min |
@@ -45,16 +72,83 @@ Wall time on free runners (16 per sharded stage):
 | layer 1 / Facts / layer 3 | 7 / 1 / 3 min | 13 (cold) / 3 / 12 min |
 | **export + certify** | **15 min** (one runner: 86 min) | **about 1 h** |
 
-Short names: 109 of 371 laws get their form from ДВ texts; 10 differ from the initials
+The final batch (199 acts, scale run 49682329454): 56 min from request to published asset.
+
+Short names (first census): 109 of 371 laws get their form from ДВ texts; 10 differ from the initials
 (ЗДвП, ЗДСл, ЗДДС, ЗДДФЛ, ЗСмП, ЗОбС, ЗИНЗС, ЗЗДете, ЗОАРАКСД, ЗЗЛЗНП). Forms seen only in
 правилници, наредби or court practice (e.g. ЗСч) are not in the crawl, which read laws and
 КС decisions only; such acts keep their initials, marked `from: initials` in `shorts.json`.
 
-Known limits: the census took one ЗИД for a law; dangling findings dominate automatic acts
-and are mostly „За проверка“; the web loads every act into memory (bounded loading is on
+Known limits: the census took one ЗИД for a law; the renamed ЗПКОНПИ keeps its old title;
+a step the rebuild misses (a „навсякъде“ replacement applied once, points after a „:“ lost,
+„(4 )“ with a space) still makes a few dangling findings; the web loads every act into memory (bounded loading is on
 `web-scale`); held-back acts are listed in `index.heldBack`, not yet on /pokritie.
 
 ## Precision of the automatic findings
+
+Four samples, each of 40 findings drawn at random (`scripts/precision-sample.py`, scale.yml
+`job=sample`), each finding read by an AI reader (no lawyer) against the ДВ lines the job
+prints: the citing provision, the target article in the promulgated text and in every
+amending law of the target act's recipe. Unsettled counts as false. Nothing becomes
+„Потвърдено от юрист“. Rounds 1–3 draw from what would be „Вероятно“ under the **finer
+rule** (below), computed from the export's step logs with the cap on (`pool=finer`), and
+20 more from the other findings that involve an automatic act, „За проверка“ either way
+(`n_signal`).
+
+| Round | Export (scale run) | Seed | Pool | „Вероятно“: true / 40 | „За проверка“: true / 20 |
+|---|---|---|---|---:|---:|
+| 0 | 49639880833 (first batch) | 20261215 | 279 „Вероятно“, citing act automatic | **7** (17.5 %) | — |
+| 1 | 49657484113 (census fixed, resolver round 1) | 20261216 | 144 finer, 366 other | **18** (45 %) | 11 (55 %) |
+| 2 | 49669929607 (resolver round 2) | 20261217 | 86 finer, 387 other | **28** (70 %) | 13 (65 %) |
+| 3 | 49682329454 (resolver round 3, published) | 20261218 | 80 finer, 387 other | **35** (87.5 %) | 11 (55 %) |
+
+Sample runs: 49652184560, 49668414486, 49680690388, 49691396452 (artifact
+`precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
+every finding that involves an automatic act is „За проверка“** (`AUTOMATIC_PROBABLE =
+False`).
+
+What each round found and what changed after it:
+
+- **Round 0** (table below): 27 of 30 false ones were another act's provisions read as the
+  citing act's own. Fixed for round 1: the census reads repeal lists (ЗОПДНПИ, ЗУК and 11
+  more out); a list closed by parts of another act („… и глава шеста на Закона за
+  концесиите“) or by „от същия закон“ after a proposal is that act's; points under a
+  lead-in naming one other act or crimes („престъпление по:“), and before a last point
+  ending in an act, are that act's; EU annexes („Приложение І на Регламент …“), parts
+  named after „приложение № 2, раздел IV,“, „Конвенция FUND'92“, „Митническия кодекс на
+  Съюза“ and every law of the census outside the registry are out of scope; a repealed
+  act's name stops before the next citation (ЗПУО); „ВЗакона за …“ (a space lost in ДВ's
+  HTML) still amends another act (ЗНСО).
+- **Round 1**: 20 false, 2 unsettled. Points of another act lost their article („т. 10 – 13
+  и 17 от същия закон“ after „чл. 5, ал. 2“ of the ЗОП, 3; ТЗ чл. 165, 4); lead-ins naming a
+  law outside the corpus (ЗООС, 2); a chapter of the АПК taken to close a list it did not
+  (ЗРАСРБ); „букви е, както следва“ read as a буква (ЗТ); a § of the ДР cited from the ПЗР
+  (ЗПО); „чл. 27, ал. 1, т. 3“ of an article without алинеи (ЗКС); transitional rules of a
+  law that repealed what they name (ЗПК, 2); a point recreated after a failed step (ЗЗНН);
+  and 5 of the 40 were range members, already „За проверка“ (a pool bug, fixed). Fixed for
+  round 2, and the finer rule now also leaves out findings on partial facts.
+- **Round 2**: 8 false, 4 unsettled (three because the sample cut long ДВ texts: it shows
+  up to 4,000 characters since). False: „от същата наредба“ read as the law cited in
+  between; „чл. 44, втори параграф“ of an EU regulation; „по ал. 1 съгласно този закон“ not
+  completed to the citing article; a bare „е“ after quoted letters read as a буква; three
+  rebuild faults (a renumbering read as a drop, a recreation). Fixed for round 3, except the
+  rebuild faults.
+- **Round 3**: 5 false, none unsettled. One is the resolver („наредбата по чл. 28, ал. 8
+  Закона за насърчаване на заетостта“, no „от“); four are the rebuild: a „навсякъде“
+  replacement applied to one occurrence (ЗГ чл. 56), points after a „:“ lost (ЗППК чл. 51),
+  „(4 )“ with a space not read as ал. 4 (ЗПУО чл. 283), a unit the citing law itself
+  recreates from a later date (ЗЕВИ чл. 67а). 25 of the 35 true ones are spent transitional
+  or entry-into-force provisions.
+- **„За проверка“**: 11, 13 and 11 of 20 hold (round 3: 9 false, none unsettled: 4 units
+  the rebuild missed, 2 paths that dropped „от раздел I“ of an annex, one law's own чл. 3
+  read as the НК's, one citation a later law struck, one garbled range „ал. 14“).
+
+The finer rule (behind `AUTOMATIC_PROBABLE`, `build.finer_rule_holds`): a finding that
+involves an automatic act may be „Вероятно“ only when no amendment step failed for the
+citing or the cited unit or a parent of either, no fact of it is partial, it is no range
+member, and no automatic act involved has an unresolved history issue.
+
+### Round 0
 
 Sample of 2026-12-15, before publishing: the certified batch of scale run 49639880833, every
 „Вероятно“ finding whose citing act is automatic (279), sorted by id,
@@ -125,9 +219,10 @@ instruction for another act (ЗНСО). The sample clusters (13 from one article
   `summary.curation: "automatic"` for automatic acts only (absent = curated, so curated files
   do not change).
 - **Tier cap.** A finding that involves an automatic act (citing or cited) is „За проверка“
-  (the precision sample above: 7 of 40). Behind `AUTOMATIC_PROBABLE`, for a later sample, the
-  finer rule: „Вероятно“ only when no amendment step failed for the citing or the cited unit
-  or a parent of either, and the automatic act's history has no unresolved issue (an issue
+  (the precision samples above: 7, 18, 28 and 35 of 40, never 90 %). Behind
+  `AUTOMATIC_PROBABLE`, for a later sample, the finer rule: „Вероятно“ only when no
+  amendment step failed for the citing or the cited unit or a parent of either, no fact of
+  the finding is partial, and the automatic act's history has no unresolved issue (an issue
   its ДВ history note names that the generator could not match to an amending law); a failed
   step that names no unit counts against every unit of its act. Never „Потвърдено от
   юрист“; AI review never promotes.

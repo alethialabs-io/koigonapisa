@@ -730,7 +730,18 @@ def _annex_of_end(text: str, pos: int) -> int | None:
         return pos
     if (cm := parse_citation(text, mo.end())) is not None:
         cut = _COMMALESS_TAIL_RE.search(text, mo.end(), cm.end)
-        return cut.start() if cut is not None else cm.end
+        end = cut.start() if cut is not None else cm.end
+        # "в приложението към чл. 9, ал. 1, т. 2, т. 26 се отменя" (ДВ бр. 82/2012, § 143,
+        # ЗОАРАКСД): a second "т." after the point the annex is attached to is the annex's
+        if (
+            again := regex.search(
+                r"(?<=\bт\.\s*\d+[а-я]?),\s*(?:т\.|точка)\s*\d+[а-я]?"
+                r"(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)*$",
+                text[mo.end() : end],
+            )
+        ) is not None:
+            end = mo.end() + again.start()
+        return end
     if (h := parse_heading(text[mo.end() :])) is not None:
         return len(text) - len(h[1]) if h[1] else len(text)
     return None

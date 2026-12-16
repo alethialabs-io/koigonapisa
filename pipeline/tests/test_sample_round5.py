@@ -724,3 +724,16 @@ def test_a_missing_sentence_deleted_fails_without_crashing() -> None:
            " заличава.", *ZID_TAIL]  # fmt: skip
     c = _consolidate(base, (17, "2020-02-25", zid))
     assert len(c.failed) == 1
+
+
+def test_a_point_of_an_annex_attached_to_a_point_named_after_a_comma() -> None:
+    """ДВ бр. 82/2012, § 143 on ЗОАРАКСД: „в приложението към чл. 9, ал. 1, т. 2, т. 26 се
+    отменя“ repealed the whole annex (its later points then „did not exist“: 11 of 24 failed
+    steps)."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    text = ("В Закона за ограничаване на административното регулиране и административния контрол"
+            " върху стопанската дейност (обн., ДВ, бр. 55 от 2003 г.) в приложението към чл. 9,"
+            " ал. 1, т. 2, т. 26 се отменя.")  # fmt: skip
+    (o,) = classify_text(text, _Ctx(), unit="§ 143")[0]
+    assert (o.kind, [path_slug(t) for t in o.targets]) == ("repeal", ["pril/t-26"])

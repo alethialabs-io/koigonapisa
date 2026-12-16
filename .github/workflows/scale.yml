@@ -23,7 +23,7 @@
 name: scale
 on:
   push:
-    branches: [bulk-ingest]
+    branches: [bulk-ingest, "scale-*"]
     paths: [.github/scale-request.json]
   workflow_dispatch:
     inputs:

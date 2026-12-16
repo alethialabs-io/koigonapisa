@@ -1693,13 +1693,19 @@ class _Span:
 
 
 def _reaffirmed(
-    units: dict[str, Unit], src: str, tgt: str, intended: int | None, stop: str | None
+    units: dict[str, Unit],
+    src: str,
+    tgt: str,
+    intended: int | None,
+    stop: str | None,
+    *,
+    src_units: dict[str, Unit] | None = None,
 ) -> int | None:
     """ "за нарушения по ал. 1, т. 15 – от …" (ЗПФИ чл. 290, ал. 2, т. 12, of 2018): бр.
     25/2022 repealed т. 15; бр. 99/2025 created a new т. 15 and, in the same law, rewrote the
     fines of the points that cite it. A law that creates the unit now at the cited number and
     amends the citing unit on or after that day means the new unit."""
-    tu, su = units.get(tgt), units.get(src)
+    tu, su = units.get(tgt), (units if src_units is None else src_units).get(src)
     if intended is None or tu is None or su is None or not tu.versions:
         return intended
     now = tu.versions[-1].lineage
@@ -1737,10 +1743,16 @@ def _slug_at(by_lineage: dict[int, list[tuple[str, str, str | None]]], lineage: 
 
 
 def build_references(
-    c: Consolidated, units: list[Unit], registry: Registry, law: list[Unit] | None = None
+    c: Consolidated,
+    units: list[Unit],
+    registry: Registry,
+    law: list[Unit] | None = None,
+    enacted: dict[str, str] | None = None,
 ) -> tuple[list[Reference], dict[str, VersionRec]]:
     """``law`` are the units of the law a правилник implements, when rebuilt in the same
-    run: an алинея its own article never had is read against them."""
+    run: an алинея its own article never had is read against them. ``enacted`` gets, for
+    each reference to a unit of another act, the day its words were enacted (read against
+    that act's history when every act is rebuilt: :func:`intend_cross_act`)."""
     by_slug = {u.slug: u for u in units}
     law_slug = {u.slug: u for u in law or []}
 
@@ -1994,6 +2006,14 @@ def build_references(
                 else (m.act_text if m.act == "unresolved" else registry.get(m.act).short)
             )
             intended = None
+            if (
+                enacted is not None
+                and m.act not in (c.slug, "unresolved")
+                and m.path
+                and not _COMMENCEMENT_RE.match(sp.rec.node.text)
+            ):
+                enacted[rid] = words_since((sp.rec.node.lineage, sp.rec.node.enactment), m.quote,
+                                         sp.start)  # fmt: skip
             if m.act == c.slug and m.path and not _COMMENCEMENT_RE.match(sp.rec.node.text):
                 since = words_since((sp.rec.node.lineage, sp.rec.node.enactment), m.quote,
                                     sp.start)  # fmt: skip
@@ -3055,6 +3075,9 @@ class Prepared:
     refs: list[Reference]
     origin: dict[str, VersionRec]
     summary: ActSummary
+    #: per reference to another act's unit: the day its words were enacted
+    #: (:func:`build_references`, :func:`intend_cross_act`)
+    since: dict[str, str] = field(default_factory=dict)
 
     def act(self) -> Act:
         return Act(summary=self.summary, timeline=[], units=self.units,
@@ -3097,7 +3120,8 @@ def prepare_act(
     c: Consolidated, registry: Registry, as_of: str, law: list[Unit] | None = None
 ) -> Prepared:
     units = build_units(c)
-    refs, origin = build_references(c, units, registry, law)
+    since: dict[str, str] = {}
+    refs, origin = build_references(c, units, registry, law, since)
     refs = _from_deferral(c, refs, origin)
     last = max((s.dv for s in c.history.sources.values()), key=lambda d: d.date)
     status = "in-force" if c.history.base_in_force <= as_of else "pending"
@@ -3114,7 +3138,7 @@ def prepare_act(
     )
     if c.slug in registry and registry.get(c.slug).curation == "automatic":
         summary.curation = "automatic"
-    return Prepared(c, units, refs, origin, summary)
+    return Prepared(c, units, refs, origin, summary, since)
 
 
 def finish_act(
@@ -3234,6 +3258,50 @@ def read_through_first_para(prepared: list[Prepared]) -> None:
                                label=unit_label(to, t.c.short)),
                 "intended": intended,
             })  # fmt: skip
+
+
+def intend_cross_act(prepared: list[Prepared]) -> int:
+    """Which unit a citation of another act's unit meant: the one that stood at the cited
+    number on the day the citing words were enacted (#143), as for a citation within one
+    act (:func:`build_references`). „произход от банката“ (ЗКИ чл. 62, ал. 12, т. 4, б. „г“)
+    cites ЗБН ДР § 1, т. 6, which бр. 22/2015 moved to т. 7: the reference is misdirected
+    when another unit now holds т. 6. A unit the cited act did not have that day (the act
+    later than the words, or the unit created since) leaves the reference without an
+    intended unit, as before; so does a unit repealed with another later created at its
+    number (only a renumbering is read as moving the intent). Returns how many references
+    got one."""
+    by_act = {p.c.slug: p for p in prepared}
+    units = {p.c.slug: {u.slug: u for u in p.units} for p in prepared}
+    moved: dict[str, dict[int, list[tuple[str, str]]]] = {}
+    for p in prepared:
+        m = moved.setdefault(p.c.slug, {})
+        for u in p.units:
+            for v in u.versions:
+                if v.lineage is not None:
+                    m.setdefault(v.lineage, []).append((u.slug, v.span.from_))
+    n = 0
+    for p in prepared:
+        for i, r in enumerate(p.refs):
+            day = p.since.get(r.id)
+            t = by_act.get(r.tgt.act)
+            if day is None or t is None or t is p or r.intended is not None or not r.tgt.path:
+                continue
+            tu = units[t.c.slug]
+            if day < (t.c.promulgated or t.c.base.dv).date:
+                continue  # words older than the act: they named its predecessor
+            intended = _lineage_at(tu, r.tgt.slug, day)
+            intended = _reaffirmed(tu, r.src.slug, r.tgt.slug, intended, r.live.to,
+                                   src_units=units[p.c.slug])  # fmt: skip
+            # only a unit renumbered since: one repealed and another created at its number
+            # is read as before (the later one, or the repeal), the legislator's intent
+            # being open
+            if intended is None or not any(
+                s != r.tgt.slug and a > day for s, a in moved[t.c.slug].get(intended, [])
+            ):
+                continue
+            p.refs[i] = r.model_copy(update={"intended": intended})
+            n += 1
+    return n
 
 
 def zone_cross_act_sections(prepared: list[Prepared]) -> None:
@@ -3650,6 +3718,8 @@ def judge_all(
     if placed or left:
         print(f"export: a § cited without its zone: {placed} placed, {left} left unresolved")
     complete_seeded(prepared)
+    print(f"export: {intend_cross_act(prepared)} citations of another act's unit read as of "
+          "the day their words were enacted")  # fmt: skip
     # #112: every act's references are judged against all the acts rebuilt in this run
     corpus = lean.build_corpus([p.act() for p in prepared])
     targets = {p.c.slug: (p.c, p.units) for p in prepared}

@@ -269,6 +269,9 @@ def _complete(src: Path, cited: Path) -> Path:
     return (*prefix, *cited)
 
 
+_NOTE_BEFORE_ACT_RE = re.compile(r"\s*\((?:отм|изм|нов|доп|обн|ДВ)\.?[^()]*\)")
+
+
 def _act_tail(
     text: str, pos: int, registry: Registry, self_slug: str
 ) -> tuple[str, str | None, int, bool] | None:
@@ -335,7 +338,7 @@ _ABOUT_RE = re.compile(
 #: 212а, 226, …" (НПК чл. 35, ал. 3): crimes are defined only in the Наказателния кодекс,
 #: so an article cited after "престъпление(я) … по", with no act named, is an article of НК
 _CRIME_CTX_RE = re.compile(
-    r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+(?!по\b)[^\s.;:,]+){0,5}\s+по\s+"
+    r"\bпрестъплени(?:е|я|ето|ята)\b(?:\s+(?!по\b|списъ)[^\s.;:,]+){0,5}\s+по\s+"
     # possessive: a long list ("по чл. 95 - 110, 115, 116, …", НПК чл. 35, ал. 2) must not
     # be tried every way its numbers and spaces can be split
     r"(?:чл\.|ал\.|т\.|б\.|буква\b|букви\b|или\b|и\b|\d+[а-я]?(?![\dа-я])|„[а-я]“|[–-]|,|\s+)*+$",
@@ -672,6 +675,12 @@ def extract_refs(
             tail = _act_tail(text, mskip.end(), registry, act)
             if tail is not None:
                 end = mskip.end()
+        if (mnote := _NOTE_BEFORE_ACT_RE.match(text, end)) and _act_tail(
+            text, mnote.end(), registry, act
+        ) is not None:
+            # "по чл. 76г, ал. 1 (отм. – ДВ, бр. 95 от 2015 г.) от Закона за акцизите и
+            # данъчните складове" (ЗВНАУА чл. 3, т. 2): a note on the unit before its act
+            end = mnote.end()
         tail = _act_tail(text, end, registry, act)
         target_act, act_text, is_self = act, None, False
         if tail is None and (mab := _ANNEX_BEFORE_RE.search(text, 0, k.start())) is not None:

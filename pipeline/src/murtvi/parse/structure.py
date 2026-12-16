@@ -146,7 +146,7 @@ _ART_SOLE_RE = re.compile(r"^Член\s+единствен\.\s*(.*)$")
 #: "Параграф единствен. …" (ЗЗД, заключителна разпоредба of ДВ бр. 50/2008): § 1 of its zone
 _SEC_SOLE_RE = re.compile(r"^Параграф\s+единствен\.\s*(.*)$")
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
-_PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
+_PARA_RE = re.compile(r"^\(\s*(\d+)([а-я])?\s*\)\s*(.*)$")  # "(4 )" with a space (ДВ, ЗПУО чл. 283)
 # The space after "1." / "а)" is sometimes missing in ДВ HTML ("1.пълнотата …").
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")

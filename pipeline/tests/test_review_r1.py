@@ -159,12 +159,11 @@ def test_a_line_of_a_pdf_cut_is_read_as_the_recipe_records_it() -> None:
         def get(self, url: str) -> _F:
             return _F()
 
-    line = next(
-        x for x in build.load_pdf_lines({
-            "text": "dvpdf/zid-zlz-2000-36.txt",
-            "textSha256": "f98d2a94be4f4f0d8ac9fbdfa3105bf1fcec9c4b4fdc38936daa0f352d036281",
-        }) if "медикосоциални" in x  # fmt: skip
-    )
+    cut = {
+        "text": "dvpdf/zid-zlz-2000-36.txt",
+        "textSha256": "f98d2a94be4f4f0d8ac9fbdfa3105bf1fcec9c4b4fdc38936daa0f352d036281",
+    }
+    line = next(x for x in build.load_pdf_lines(cut) if "медикосоциални" in x)
     spec: dict[str, Any] = {
         "short": "ЗИД на ЗЛЗ",
         "pdf": {"idFileAtt": 151066, "sha256": _F.sha256, "year": 2000, "number": 36,

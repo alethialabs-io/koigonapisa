@@ -355,6 +355,31 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(zppck.findings.some((x) => x.src.slug === "chl-100k/al-2/t-1/b-a/b-bb")).toBe(false);
   });
 
+  it("ЗЛЗ чл. 101, ал. 6 cites ал. 5, which Решение № 11 на КС (ДВ бр. 51/2001) voided", () => {
+    const zlz = getAct("zlz")!;
+    expect(zlz, "ЗЛЗ is in the corpus").toBeDefined();
+    const al5 = zlz.units.find((u) => u.slug === "chl-101/al-5")!;
+    expect(al5.versions.at(-1)!.status).toBe("voided");
+    expect(al5.versions.at(-1)!.span.from).toBe("2001-06-09");
+    const f = zlz.findings.find((x) => x.src.slug === "chl-101/al-6" && x.tgt.slug === "chl-101/al-5");
+    expect(f).toBeDefined();
+    expect(f!.kind).toBe("ks-voided");
+    // the same ruling struck words of чл. 109, ал. 1, т. 3, not the point
+    const t3 = zlz.units.find((u) => u.slug === "chl-109/al-1/t-3")!;
+    const in2001 = t3.versions.find((v) => v.span.from === "2001-06-09");
+    expect(in2001?.text ?? "").not.toContain("след одобрение или по предложение на министъра");
+  });
+
+  it("ЗЛЗ: the base's amounts read as denominated, and „Кодека на труда“ is КТ (ДВ бр. 108/2000, 72/2015)", () => {
+    const zlz = getAct("zlz")!;
+    // чл. 111, ал. 4 "300 млн. лв." in old leva is „300 хил. лв.“, which бр. 108/2000 replaces
+    const v = zlz.units.find((u) => u.slug === "chl-111/al-4")!.versions;
+    expect(v.some((x) => (x.text ?? "").includes("1 млн. лв."))).toBe(true);
+    // чл. 81а "съгласно чл. 137 от Кодека на труда": no dangling чл. 137 of ЗЛЗ
+    expect(zlz.findings.some((x) => x.src.slug === "chl-81a")).toBe(false);
+    expect(zlz.references.some((x) => x.src.slug === "chl-81a" && x.tgt.act === "kt")).toBe(true);
+  });
+
   it("ЗППЦК: units the ДВ reads otherwise than word for word (ДВ бр. 39/2005, 52/2007, 42/2016, 64/2020)", () => {
     const zppck = getAct("zppck")!;
     const unit = (slug: string) => zppck.units.find((u) => u.slug === slug)!;

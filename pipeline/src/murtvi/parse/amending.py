@@ -1440,8 +1440,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         if not free(m):
             continue
         consumed.append(m.span())
-        found.append((m.start(), m.end(), "replace-words",
-                      {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}))  # fmt: skip
+        kw_el = {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}
+        found.append((m.start(), m.end(), "replace-words", kw_el))
     for m in RE_READ_AS.finditer(rest):
         if not free(m):
             continue

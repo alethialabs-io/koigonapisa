@@ -725,3 +725,13 @@ def test_a_bare_sec_this_act_has_is_not_the_act_the_sec_before_amends(registry):
                        src=(), registry=registry, exists=lambda p: path_slug(p) in units,
                        sibling=("zppck", None))  # fmt: skip
     assert [r.act for r in got] == ["self"]
+
+
+def test_zlz_cites_the_labour_code_misprinted(registry):
+    # ДВ бр. 72/2015, § 46 (ЗЛЗ чл. 81а): "съгласно чл. 137 от Кодека на труда" — „Кодека“ so
+    # printed; the article is КТ's, not a чл. 137 of ЗЛЗ
+    (r,) = refs(
+        "намалено работно време съгласно чл. 137 от Кодека на труда, могат да полагат труд",
+        registry, act="zlz",
+    )  # fmt: skip
+    assert (r.act, format_path(r.path)) == ("kt", "чл. 137")

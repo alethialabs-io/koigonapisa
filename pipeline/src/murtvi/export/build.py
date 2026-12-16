@@ -241,7 +241,8 @@ def apply_reads(lines: list[str], spec: dict[str, Any]) -> list[str]:
     for r in spec.get("reads") or []:
         hits = [i for i, x in enumerate(out) if x.strip() == r["line"].strip()]
         if len(hits) != 1:
-            where = f"idMat={spec['idMat']}" if spec.get("idMat") else spec.get("pdf", {}).get("text")
+            pdf = spec.get("pdf") or {}
+            where = f"idMat={spec['idMat']}" if spec.get("idMat") else pdf.get("text")
             raise ValueError(f"{where}: read „{r['line']}“ found {len(hits)}×")
         out[hits[0]] = r["as"]
     return out

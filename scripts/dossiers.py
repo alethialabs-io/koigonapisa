@@ -43,6 +43,9 @@ assert _spec and _spec.loader
 ps = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ps)
 
+HIT_CAP = 2500  # characters of one ДВ block
+EVIDENCE_CAP = 30000  # characters of ДВ blocks per article; later materials by link only
+
 CHECKLIST = (
     "1. Is the cited unit really absent, repealed or misdirected on {day}, as the finding says?",
     "2. Is the citation read as the right act (not another act named before or after it, an EU act, an annex)?",
@@ -108,6 +111,7 @@ def evidence(mats: Materials, recipe: dict, title: str, label: str) -> list[str]
         entries.append(("base", recipe["base"]))
     entries += [("amend", a) for a in recipe.get("amendments") or []]
     hint = ps.name_hint(title)
+    size, rest = 0, []
     for role, e in entries:
         got = mats.get(e, title)
         if isinstance(got, str):
@@ -125,16 +129,28 @@ def evidence(mats: Materials, recipe: dict, title: str, label: str) -> list[str]
                 hits.append(text)
         if hits:
             year = date[:4]
+            if size > EVIDENCE_CAP:  # a long history: the rest by issue and link only
+                rest.append(f"{issue(number, year)} <{url}>")
+                continue
             out.append(f"#### {issue(number, year)} от {date} ({'обнародване' if role == 'base' else 'изменение'}): {m_title[:110]}")
             out.append(f"<{url}>")
             out.append("")
-            for h in hits[:4]:
-                out += quote_block(ps.cut(h, 4000))
+            for h in hits[:3]:
+                out += quote_block(ps.cut(h, HIT_CAP))
                 out.append("")
+                size += min(len(h), HIT_CAP)
+    if rest:
+        out.append(f"- {len(rest)} more ДВ materials name this article; open them to quote them: " + "; ".join(rest))
     return out or ["(no ДВ material of the recipe names this article)"]
 
 
-def dossier(f: dict, export: Path, cache: dict, recipes: dict, mats: Materials, fp: str) -> list[str]:
+def dossier(
+    f: dict, export: Path, cache: dict, recipes: dict, mats: Materials, fp: str, seen: dict | None = None
+) -> list[str]:
+    """One finding's dossier. ``seen``: per batch file, which finding first showed a citing
+    provision or a target article; a later one says „same as `<id>`“ instead (ai-review.py
+    reads that line and checks quotes against the first one's blocks)."""
+    seen = {} if seen is None else seen
     src_act = ps.load_act(export, f["act"], cache)
     tgt_act = ps.load_act(export, f["tgt"]["act"], cache)
     day = f["asOf"]
@@ -163,7 +179,12 @@ def dossier(f: dict, export: Path, cache: dict, recipes: dict, mats: Materials, 
     md.append(f"### Citing provision: {f['src']['label']} {src_act['summary']['short']} "
               f"({dv_label(v['cause'].get('dv')) if v else 'no text on that day'})")
     md.append("")
-    md += quote_block(ps.cut((v or {}).get("text") or "(no text)", 3000))
+    key = ("cite", f["act"], f["src"]["slug"], day)
+    if key in seen:
+        md.append(f"- same as `{seen[key]}` above")
+    else:
+        seen[key] = f["id"]
+        md += quote_block(ps.cut((v or {}).get("text") or "(no text)", 3000))
     md.append("")
     if tgt_act is None:
         md += ["### Target", "", "Target act not in the export.", ""]
@@ -185,19 +206,26 @@ def dossier(f: dict, export: Path, cache: dict, recipes: dict, mats: Materials, 
             near = [s for s in units if s.split("/")[0].rsplit("-", 1)[0] == top.rsplit("-", 1)[0]]
             md.append(f"- no unit {top}; units of that kind: {len(near)}, last ones: {', '.join(near[-6:])}")
         md.append("")
+        key = ("tgt", f["tgt"]["act"], top, day)
+        if key in seen:
+            md += [f"### Article text and ДВ on {top}", "", f"- same as `{seen[key]}` above", ""]
+            art = None
+        else:
+            seen[key] = f["id"]
         if art and (av := ps.at(art, day)):
             md.append(f"#### Article text on {day}, as rebuilt ({dv_label(av['cause'].get('dv'))})")
             md.append("")
             md += quote_block(ps.cut(av.get("text") or "(no text)"))
             md.append("")
-        rec = recipes.get(f["tgt"]["act"])
-        lbl = art["label"] if art else f["tgt"]["label"].split(",")[0].split(" от ")[0]
-        md.append(f"### ДВ on {lbl} {tgt_act['summary']['short']}"
-                  + (f" ({len(rec.get('amendments') or [])} amending materials in the recipe)" if rec else " (no recipe)"))
-        md.append("")
-        if rec:
-            md += evidence(mats, rec, tgt_act["summary"]["title"], lbl)
+        if seen[key] == f["id"]:
+            rec = recipes.get(f["tgt"]["act"])
+            lbl = art["label"] if art else f["tgt"]["label"].split(",")[0].split(" от ")[0]
+            md.append(f"### ДВ on {lbl} {tgt_act['summary']['short']}"
+                      + (f" ({len(rec.get('amendments') or [])} amending materials in the recipe)" if rec else " (no recipe)"))
             md.append("")
+            if rec:
+                md += evidence(mats, rec, tgt_act["summary"]["title"], lbl)
+                md.append("")
     md.append("### Checklist")
     md.append("")
     md += [c.format(day=day) for c in CHECKLIST]
@@ -272,8 +300,9 @@ def main() -> int:
               + (f", export {a.release}" if a.release else "") + ")", "",
               "How to review: docs/REVIEW-AI.md. One verdict line per finding; quotes verbatim from "
               "the ДВ blocks below, at most 200 characters, under the issue they come from.", ""]
+        seen: dict = {}
         for f, fp in files[k]:
-            md += dossier(f, a.export, cache, recipes, mats, fp)
+            md += dossier(f, a.export, cache, recipes, mats, fp, seen)
             manifest.append(json.dumps({"file": name, "id": f["id"], "act": f["act"], "fingerprint": fp},
                                        ensure_ascii=False))
         (a.out / name).write_text("\n".join(md) + "\n", "utf-8")

@@ -108,9 +108,14 @@ def dossier_blocks(dossiers: Path) -> tuple[dict[str, list[tuple[str, str]]], di
                 parts.append((parts[-1][0], ln, []))
             else:
                 parts[-1][2].append(ln[1:].lstrip() if ln.startswith(">") else ln)
+        same: list[tuple[str, str]] = []
         for fid, head, buf in parts:
             if fid is not None:
                 blocks.setdefault(fid, []).append((head, norm(" ".join(buf))))
+                same += [(fid, m.group(1)) for ln in buf if (m := re.match(r"- same as `([^`]+)` above", ln))]
+        # „same as `<id>` above“: that finding's blocks are this one's too
+        for fid, first in same:
+            blocks[fid] = blocks[fid] + [b for b in blocks.get(first, []) if b not in blocks[fid]]
     return blocks, acts
 
 

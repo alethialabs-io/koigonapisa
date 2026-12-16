@@ -227,3 +227,15 @@ def test_the_store_is_valid() -> None:
     files = sorted(ar.STORE.glob("*.jsonl"))
     errors, _ = ar.check(files, None, None)
     assert not errors
+
+
+def test_a_dossier_that_says_same_as_reads_the_first_ones_blocks(tmp_path: Path) -> None:
+    ar = _script("ai-review")
+    (tmp_path / "batch-0001.md").write_text(
+        "## `a`\n\n### Citing provision: чл. 1 (ДВ бр. 5/2020)\n\n> Виж чл. 9.\n\n"
+        "## `b`\n\n### Citing provision: чл. 1 (ДВ бр. 5/2020)\n\n- same as `a` above\n",
+        "utf-8",
+    )
+    blocks, _ = ar.dossier_blocks(tmp_path)
+    v = verdict("b", "0" * 16, "holds", evidence=[{"dv": "ДВ бр. 5/2020", "quote": "Виж чл. 9."}])
+    assert ar.quote_errors(v, blocks) == ([], [])

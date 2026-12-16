@@ -59,6 +59,10 @@ says, and write `/tmp/review/out/batch-NNNN.jsonl`.“*
    - the target as rebuilt (its history and the article text on that day);
    - the ДВ lines that create, amend, renumber or repeal the target article, each under a
      heading `#### ДВ бр. N/YYYY …` with a link to dv.parliament.bg.
+   When findings of one file share a citing provision or a target article, only the first
+   shows the text; later ones say „same as `<id>` above“. Quotes from that block count for
+   them too. An article with a long history shows its first ДВ blocks; later materials are
+   listed only by issue and link.
 2. For each finding, answer the checklist using only what the dossier shows. If you need more
    of the ДВ text, open the linked dv.parliament.bg page. Use official sources only
    (dv.parliament.bg, parliament.bg, constcourt.bg).

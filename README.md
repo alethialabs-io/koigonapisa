@@ -18,11 +18,11 @@ and the Lean 4 kernel checks every finding.
 <!-- stats: update with each data release -->
 | Актове / Acts | Препратки / References | Неработещи препратки / Broken references | Медиана откога не работят / Median time broken | Над 10 години / Broken over 10 years |
 |---:|---:|---:|---:|---:|
-| **37** | **49 161** | **152** in 27 acts | **3,8** years | **47** (oldest 24,5 years) |
+| **37** | **49 190** | **152** in 27 acts | **3,8** years | **47** (oldest 24,5 years) |
 
 Data as of 16.12.2026. The 152 are „Вероятно“: kernel-checked, but not yet confirmed by a lawyer.
-Another 72 references are „За проверка“ and are not counted.
-These are the 37 acts we rebuild and check by hand. Another **190 laws in force** are built automatically from ДВ (64 234 references); their 513 findings stay „За проверка“ until checked ([docs/SCALE.md](docs/SCALE.md)). Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
+Another 67 references are „За проверка“ and are not counted.
+These are the 37 acts we rebuild and check by hand. Another **197 laws in force** are built automatically from ДВ (67 789 references). Of their findings, 197 were checked against ДВ by AI and are „Вероятно“, and 187 stay „За проверка“ ([docs/SCALE.md](docs/SCALE.md)). Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
 
 ## Why it matters
 

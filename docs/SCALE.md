@@ -104,6 +104,7 @@ rule** (below), computed from the export's step logs with the cap on (`pool=fine
 | 4 | 49707107166 (cross-act misdirection, #143) | 20261219 | 102 finer, other | **35** (87.5 %) | 7 (35 %) |
 | 5 | 49791664849 (held-back laws, 177 automatic) | 20261220 | finer, other | **31** (77.5 %) | 8 (40 %) |
 | 6 | 49810066946 (laws before 2003, 190 automatic) | 20261221 | finer, other | **33** (82.5 %) | 8 (40 %) |
+| 6b | 49837124565 (round-5 fixes, held-back phase 4, on a750d03) | 20261222 | 148 finer, 369 other | **29** (72.5 %) | 11 (55 %) |
 
 Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555, 49801051726, 49823721438 (artifact
 `precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
@@ -366,6 +367,85 @@ sample below, round 6, is of the same build before the rebase, scale run 4981006
 A generated recipe now records the issues of its history note it could not match
 (`complete.unresolved`); the finer rule reads them (they were never set before, so the
 rule's „unresolved history issue“ condition never held).
+
+## Round 5's false findings and held-back laws, phase 4
+
+Fixed after sample round 5 (each general and tested, `pipeline/tests/test_sample_round5.py`):
+
+- **Rebuild and parse.** „става ал 7“ without its dot (ЗВР); „(4 )“ with a space (ЗПУО); new
+  words that open a list with its points in one quote („думите „…“ се заменят със
+  „заинтересовано лице, като обхваща:“ + т. 1 – 4, ЗРАСРБ чл. 30); a lead „В останалите
+  текстове на закона:“ / „Навсякъде в закона:“ over points that change words throughout
+  the act (ЗВД); „1 . В чл. 257 …“, a point's number apart from its dot, run in after „се
+  правят следните изменения:“ (ЗВД); a zone's heading made plural („Допълнителна
+  разпоредба“ → „Допълнителни разпоредби“, a zone is no unit: ЗРЖМ, ЗЗБ); an annex
+  attached to a point named after the act („В Закона за … (обн., …) в приложението към
+  чл. 9, ал. 1, т. 2, в т. 25 …“) or after the point („Точка 28 от приложението към …“,
+  ЗОАРАКСД).
+- **An own amending law named by another form of the act's title.** The census sorts an
+  automatic act's forms and the first is its genitive; ЗПП (2005)'s is „Закона за правна
+  помощ“, so its own ЗИД „… на Закона за правната помощ“ was read as another act's law and
+  gave **no step at all**. The title is now matched against every form. 4 laws of ЗПП
+  (2005), 9 of ЗВД, 5 of ЗДКИСДПКИ, 2 of ЗПООПЗПЕС and one of ЗИФОДРЮПДРСТЛТДС were missing
+  whole; other automatic acts gain the steps of theirs. (`scripts/failed-steps.py` now
+  lists a recipe's materials that give an act no step.)
+- **A name whose inner and outer quotes close with one mark** („Главна дирекция „Национална
+  служба „Гражданска защита“ осъществява:“, ЗЗБ чл. 71) opened a quoted block that took the
+  rest of the law (42 units under a § outside any zone, the ДР lost). A quote left open
+  starts new text only after an instruction's verb.
+- **A КС ruling that voids a whole amending law** („Обявява за противоконституционен
+  Закона за изменение на Закона за Националния архивен фонд (обн., ДВ, бр. 103 от 2009 г.
+  …)“): the units that law changed take back their earlier words, those it created are
+  voided (ЗНАФ).
+- **Resolver.** A note between a citation and its act („по чл. 76г, ал. 1 (отм. – ДВ, бр.
+  95 от 2015 г.) от Закона за акцизите …“, ЗВНАУА); „престъпление от списъка по чл. 10, ал.
+  2“ is the act's own list (ЗЕЗР); „§ 1, т. 6“ of a § whose ал. 1 is the definitions is §
+  1, ал. 1, т. 6 (ЗКИ); an EU act's Roman sub-point and its delegated and implementing
+  regulations („чл. 4, буква б), подточка i) от Делегиран регламент (ЕС) 2016/161“,
+  ЗЛПХМ).
+- **A point of a lead-in whose list the text lacks** (ЗППК чл. 51: „… предшестващи датата
+  на издаване на свидетелството:“, the points a picture in ДВ's HTML): a citation of such a
+  point rests on partial facts („За проверка“, out of the finer rule's pool).
+- **The sample** shows an amending law's § past the new article text it gives (ЗНФЛ, ДВ бр.
+  87/2025, § 14) and finds a code named „Кодекса …“ in another act's law (КМЧП): the two
+  unsettled of round 5.
+
+Batch of scale run 49837124565 (`export-2026-12-16-49837124565`, on main a750d03): **7 of
+the 11 held-back laws clear the bar** and are published: ЗИФОДРЮПДРСТЛТДС (2 of 70 steps not
+applied, was 9 of 22), ЗЗБ (4 of 378), ЗВД (16 of 1446, was 59 of 298), ЗПООПЗПЕС (12 of
+517), ЗРЖМ (0 of 3), ЗПП (2005) (0 of 145, was 7 of 52) and ЗНАФ (0 of 52). Still held
+back (4): ЗДКИСДПКИ (27.4 %: ДВ бр. 109/2013 repeals a дял and creates it anew and renumbers
+дялове and глави, which the engine did not do; addressed on `scale-precision-2`), ЗОАРАКСД (27
+%: points of its annex), ЗУЗСО (41 %: 64 of its 70 failed steps are columns of the zones'
+table, an annex the engine does not model) and ЗПК (13.8 %: 9 of its 13 are columns of
+annex tables).
+
+Against a750d03's export (`export-2026-12-16-49811449036`, compare run 49852403881):
+**curated acts: no finding new, healed or changed.** Two curated provisions read better:
+ЗСВ чл. 149 (ДВ бр. 62/2016, § 74: „в чл. 149, ал 2 се създава изречение второ“, the dot of
+„ал.“ left out, now puts the sentence in ал. 2, not in the article's own text) and ЗДвП
+чл. 99а, ал. 1 (ДВ бр. 17/2018, § 8 changes words „в приложението към чл. 99а, ал. 1, т.
+2“: the annex, not the алинея, which no longer gets a version from a step not applied).
+Automatic acts: 15 findings new, 38 healed, 5 changed, in 11 acts (ЗРАСРБ 23 healed: the
+points created inside a word change; ЗВНАУА, ЗК (2018), ЗЗНН, ЗАРПТОДМДНСОАПСМП, ЗЛПХМ,
+ЗЕС, ЗЕЗР, ЗПО, ЗПУО, ЗВР), besides the 7 newly published laws.
+
+Precision sample on this batch (seed 20261222, sample run 49851998756; an AI reader, no
+lawyer): **29 of 40 „Вероятно“ under the finer rule hold, 9 false, 2 unsettled; „За
+проверка“ 11 of 20.** Below 90 %: the cap stays (`AUTOMATIC_PROBABLE = False`). The false
+ones: another act's units read as the citing act's own (5: „т. 2, буква „е“ от
+допълнителните забележки на глава 27 от Комбинираната номенклатура“, ЗЗНН; „наредбата по
+чл. 28, ал. 8 Закона за насърчаване на заетостта“ without „от“, ЗТМТМ; „престъпленията по
+чл. 3, ал. 3“, the act's own чл. 3 read as the НК's, ЗПФКПП ×2; „чл. 5, точка 16, буква
+„б“ … съгласно Регламент (ЕС) № 952/2013“, ЗФ); a „навсякъде“ change applied to one of two
+places (ЗГ чл. 56 ×2); an annex replaced as „Приложенията … се изменят така“ (ЗК (2018));
+identical words put back read as a new text (ЗЗНН, misdirected). Unsettled: a renumbering
+whose new ал. 9 is not shown (ЗК (2018)), an НК repeal that rests on a seed's note (ЗПТ).
+„За проверка“, false: range members whose gap predates the range (3), „Чл. 251г.1“ with a
+dot and „Създават се ал. 8 – 11“ without opening quote (missed amendments), „ал 2“ without
+its dot in a citation, „чл. 38г, ал. 1, 38д“ read as алинеи, a буква attached to the wrong
+point. A preliminary sample of the batch before the rebase (run 49836323043, seed 20261221)
+was read 39 of 40 by another reader: the readers differ, and the stricter reading counts.
 
 ## Decisions
 

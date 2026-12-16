@@ -155,3 +155,11 @@ def test_in_force_most_specific_clause_wins() -> None:
     clauses = [o for o in ops if o.kind == "set-in-force"]
     assert resolve_in_force("2022-12-16", clauses, parse_slug("par-4"))[0] == "2024-01-01"
     assert resolve_in_force("2022-12-16", clauses, parse_slug("par-5"))[0] == "2023-01-01"
+
+
+def test_history_note_without_br_before_a_year_group() -> None:
+    # ДВ бр. 85/2026 (ЗИД на ЗВО): "… бр. 48 и 70 от 2004 г., 77, 83 и 103 от 2005 г., бр. 30 …"
+    note = "(обн., ДВ, бр. 112 от 1995 г.; изм., бр. 48 и 70 от 2004 г., 77, 83 и 103 от 2005 г., бр. 30 от 2006 г.)"  # noqa: E501
+    got = [(n.number, n.year) for n in parse_history_note(note)]
+    assert got == [(112, 1995), (48, 2004), (70, 2004), (77, 2005), (83, 2005), (103, 2005),
+                   (30, 2006)]  # fmt: skip

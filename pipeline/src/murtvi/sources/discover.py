@@ -34,7 +34,9 @@ from murtvi.parse.normalize import normalize_inline
 from murtvi.sources import dv, parliament
 from murtvi.sources.fetcher import Fetcher
 
-_ISSUES_RE = re.compile(r"бр\.\s*((?:\d+\s*(?:,|и)\s*)*\d+)\s+от\s+(\d{4})\s*г")
+#: "бр. 48 и 70 от 2004 г., 77, 83 и 103 от 2005 г." (ДВ бр. 85/2026, note of ЗВО): the "бр."
+#: of a year's group may be left out after the year before
+_ISSUES_RE = re.compile(r"(?:бр\.\s*|(?<=г\.,\s))((?:\d+\s*(?:,|и)\s*)*\d+)\s+от\s+(\d{4})\s*г")
 
 
 @dataclass(frozen=True)

@@ -479,3 +479,13 @@ acts:
       number: 62
       verified: true
       evidence: "ДВ бр. 62/1999 (9.07.1999), idObj=5030, issue PDF idFileAtt=191072 — the promulgated text (УКАЗ № 181); history note in ДВ бр. 74/2025, idMat=237242 (ЗИД на ЗДС)"
+  - slug: zvo
+    kind: zakon
+    title: Закон за висшето образование
+    short: ЗВО
+    forms: [Закона за висшето образование, Законът за висшето образование]
+    promulgated:
+      year: 1995
+      number: 112
+      verified: true
+      evidence: "ДВ бр. 112/1995 (27.12.1995), idObj=5530, issue PDF idFileAtt=204493 — the promulgated text (УКАЗ № 304); history note in ДВ бр. 85/2026, idMat=245803 (ЗИД на ЗВО)"

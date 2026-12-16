@@ -1124,6 +1124,15 @@ _CORRECTION_RE = re.compile(
 )
 
 
+_CORRECTIONS_HEAD_RE = re.compile(
+    r"В\s+§\s*(?P<sec>\d+[а-я]?)\s+от\s+.*?\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)"
+    r"\s+се\s+прав(?:и|ят)\s+следн\w+\s+поправк\w+\s*:\s*$"
+)
+_CORRECTION_ITEM_RE = re.compile(
+    r"^\d+\.\s.*?думите\s+„(?P<old>.+?)\s+да\s+се\s+четат\s+„(?P<new>.+?)\.?\s*$"
+)
+
+
 def _close_quote(s: str) -> str:
     """ "т. 27, буква „в“" stays; "т. 27, буква „в" gains its collapsed closing quote."""
     s = s.strip()
@@ -1141,16 +1150,26 @@ def apply_corrections(
     recipe: its words are read as corrected (the correction does not amend our act
     itself, so it yields no ops). A correction whose words are not found raises."""
     out: list[tuple[Source, list[str]]] = []
-    fixes: list[tuple[Source, re.Match[str]]] = []
+    fixes: list[tuple[Source, int, int, str, str, str]] = []
     for src, lines in amendments:
         hits = [m for x in lines if (m := _CORRECTION_RE.search(x))]
+        head = _CORRECTIONS_HEAD_RE.search(lines[0]) if lines else None
+        items = [m for x in lines[1:] if (m := _CORRECTION_ITEM_RE.search(x))]
         if lines and lines[0].startswith("Поправка") and hits:
-            fixes.extend((src, m) for m in hits)
+            fixes.extend(
+                (src, int(m["n"]), int(m["y"]), m["sec"], m["old"], m["new"]) for m in hits
+            )
+        elif lines and lines[0].startswith("Поправка") and head is not None and items:
+            # "Поправка. В § 25 от Закона … (ДВ, бр. 60 от 1999 г.) се правят следните
+            # поправки:" / "1. В т. 1, буква „б“ … думите „…“ да се четат „…“." (ДВ бр. 66/1999)
+            fixes.extend(
+                (src, int(head["n"]), int(head["y"]), head["sec"], m["old"], m["new"])
+                for m in items
+            )
         else:
             out.append((src, lines))
-    for fsrc, m in fixes:
-        n, y, sec = int(m.group("n")), int(m.group("y")), m.group("sec")
-        old, new = _close_quote(m.group("old")), _close_quote(m.group("new"))
+    for fsrc, n, y, sec, old_raw, new_raw in fixes:
+        old, new = _close_quote(old_raw), _close_quote(new_raw)
         for k, (src, lines) in enumerate(out):
             if (src.dv.number, src.dv.year) != (n, y):
                 continue

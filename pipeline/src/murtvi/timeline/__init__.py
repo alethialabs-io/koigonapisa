@@ -185,6 +185,15 @@ def build_groups(
 _WHOLE = ("art", "chapter", "part", "division")
 
 
+def _headings_only(g: Group) -> bool:
+    """The § edits headings only (a раздел's title): it moves nothing and names no article."""
+    return bool(g.ops) and all(
+        loc.op.targets and all(t and t[-1].t in ("part", "division", "chapter", "section")
+                               for t in loc.op.targets)
+        for loc in g.ops
+    )  # fmt: skip
+
+
 def _moves_articles(g: Group, *, some: bool = False) -> bool:
     """The § only creates or renumbers whole articles or chapters (``some``: it renumbers
     one, and may then amend it: "Досегашният чл. 148б става чл. 148в и в него …"; or it
@@ -274,13 +283,34 @@ def run(
             # whole articles spread over §§ of one act is one group for ordering
             run_ = [ordered[i]]
             while (
-                _moves_articles(run_[-1])
+                (
+                    _moves_articles(run_[-1])
+                    # "§ 24. Досегашният чл. 69д става чл. 69ж и в него ал. 3 се отменя. § 25.
+                    # Досегашният чл. 69е става чл. 69з …" (ДВ бр. 86/2006): the cascade goes on
+                    or (len(run_) > 1 and _moves_articles(run_[-1], some=True))
+                    or (len(run_) > 1 and _headings_only(run_[-1]))
+                )
                 and i + len(run_) < len(ordered)
                 and (nx := ordered[i + len(run_)]).in_force == date
                 and nx.source.id == run_[0].source.id
-                and (_moves_articles(nx) or _moves_articles(nx, some=True))
+                and (
+                    _moves_articles(nx)
+                    or _moves_articles(nx, some=True)
+                    # "§ 21. Създава се нов чл. 69д … § 22. В глава пета в заглавието на
+                    # раздел IIб думите … се заличават. § 23. Досегашният чл. 69г става чл.
+                    # 69е …" (ДВ бр. 86/2006, ЗППЦК): a § on a heading inside the cascade
+                    or (
+                        _headings_only(nx)
+                        and i + len(run_) + 1 < len(ordered)
+                        and (nn := ordered[i + len(run_) + 1]).in_force == date
+                        and nn.source.id == run_[0].source.id
+                        and (_moves_articles(nn) or _moves_articles(nn, some=True))
+                    )
+                )
             ):
                 run_.append(nx)
+            while run_ and _headings_only(run_[-1]) and len(run_) > 1:
+                run_.pop()
             if len(run_) == 1 or not _moves_articles(run_[0]):
                 run_ = run_[:1]
             owner: dict[int, Group] = {}

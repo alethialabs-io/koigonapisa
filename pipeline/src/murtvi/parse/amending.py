@@ -95,6 +95,9 @@ class AmendOp:
     #: Lettered ranges among the targets ("чл. 388с – 388ч"): (first, last), whose
     #: members the engine reads off the act (#33)
     ranges: list[tuple[Path, Path]] = field(default_factory=list)
+    #: Headings an op "everywhere" leaves out ("… с изключение на глава втора, …"): their
+    #: units are not in its scope
+    exclude: list[Path] = field(default_factory=list)
 
     def to_json(self) -> dict[str, Any]:
         def p(path: Path) -> dict[str, str]:
@@ -112,6 +115,8 @@ class AmendOp:
                 d[k] = v
         if self.everywhere:
             d["everywhere"] = True
+        if self.exclude:
+            d["exclude"] = [p(t) for t in self.exclude]
         if self.heading:
             d["heading"] = True
         if self.payload:
@@ -203,7 +208,10 @@ RE_REPLACE_WORDS_LIST = _rx(
 #: „Комисия „Професионална етика и превенция на корупцията“ и „Комисията по …“ се заменят
 #: съответно с „…“ и „…“" (ДВ бр. 28/2016, § 47).
 RE_REPLACE_WORDS_LIST_LOOSE = _rx(
-    _WORDS + r"\s+„(?P<olds>[^“]*„[^“]*“(?:\s*(?:,|и)\s*„[^„“]*)+)““?\s+се\s+заменят\s+"
+    # each later item may hold an inner quote too: "думите „заместник-председателя, ръководещ
+    # управление „Надзор …“ и „заместник-председателят, ръководещ управление „Надзор …“ се
+    # заменят съответно със „…“ и „…“" (ДВ бр. 39/2005, § 135, ЗИД на ЗППЦК)
+    _WORDS + r"\s+„(?P<olds>[^“]*„[^“]*“(?:\s*(?:,|и)\s*„[^„“]*(?:„[^„“]*)?)+)““?\s+се\s+заменят\s+"
     r"съответно\s+(?:с|със)\s*(?P<news>" + _QLIST + r")"
 )
 #: ДВ closes an inner and the outer quote with one “ in every item of a list: "думите
@@ -275,8 +283,11 @@ RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + _APPEND + _Q + ")")
 #: "В чл. 127, ал. 5 се добавя „както и нейните временни или извънредни управители“." (ДВ бр.
 #: 62/2015, § 6, ЗКИ): words added with no place named go at the end of the unit
 RE_APPEND_BARE = _rx(r"(?<=^|\s)се\s+добавя(?:т)?\s+(?P<new>" + _Q + r")\s*[.;]?\s*$")
+#: "В т. 2 в началото се добавят думите „справедливата цена …“ и се поставя запетая;" (ДВ
+#: бр. 61/2002, § 60, т. 2, ЗППЦК чл. 122, ал. 5): "думите", and a comma after them
 RE_PREPEND_WORDS = _rx(
-    r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+(?P<new>" + _Q + ")"
+    r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+"
+    r"(?:(?:думите|думата)\s+)?(?P<new>" + _Q + r")(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
 )
 #: "след думите „изцяло с лично имущество“ се поставя точка и текстът докрая се заличава"
 #: (ДВ бр. 100/2010, § 2): the unit's text ends after the words, with that mark if one is
@@ -638,7 +649,12 @@ def _expand(targets: list[Target]) -> list[Path]:
     out: list[Path] = []
     for t in targets:
         got = t.expand()
-        if t.end is not None and got == [t.start, t.end]:
+        if t.end is not None and (
+            got == [t.start, t.end]
+            # "В дял трети „Сделки с ценни книжа“ членове 54 - 77 се отменят" (ДВ бр.
+            # 52/2007, § 7, т. 5, ЗПФИ on ЗППЦК): чл. 68а, 74а – 74в … are between them
+            or (len(t.start) == 1 and t.start[0].t == "art" and len(got) > 2)
+        ):
             _LETTERED.append((t.start, t.end))
         out.extend(got)
     return out
@@ -755,7 +771,18 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         # (обн., …) се създава § 7а" (ДВ бр. 22/2003, § 32): new §§ go into that zone
         zm_ = None if "§" in rest[: zo.start("act")] else _ZONE_RX.search(rest, 0, zo.start("act"))
         zone = zone_from_match(zm_) if zm_ is not None else None
-        ctx = _Ctx(act=" ".join(zo.group("act").split()), path=(), zone=zone)
+        path: Path = ()
+        if (
+            "§" in rest[: zo.start("act")]
+            and (cz := parse_citation(rest[: zo.start("act")], rest.find("§"))) is not None
+            and cz.targets
+            and cz.zone is not None
+        ):
+            # "В § 16 от преходните и заключителните разпоредби на Закона за публичното
+            # предлагане на ценни книжа (обн., …) ал. 3 се отменя" (ДВ бр. 93/2002, ЗДД,
+            # § 2): the § and its zone are the context of what follows
+            path = _apply_zone(cz.targets[-1].start, cz.zone)
+        ctx = _Ctx(act=" ".join(zo.group("act").split()), path=path, zone=zone)
         paren = rest.find("(", zo.start("act"))
         return ctx, rest[_skip_parens(rest, paren) :].strip()
     mv = regex.match(r"^(?:Във|В)\s+", rest)
@@ -993,8 +1020,21 @@ _STRAY_AND_RE = regex.compile(r"(след\s+(?:думите|думата)\s+„[
 _REPEAL_FIRST_RE = regex.compile(
     r"^Отменя(?P<pl>т)?\s+се\s+(?P<units>.+?)\s+(?:от|на)\s+(?P<act>[А-Я].*?)\.?\s*$"
 )
-#: "Алинея 2 става ал. 3." (ДВ бр. 12/1996, § 9, т. 2, ЗАНН чл. 34): "досегашната" left out
-_BARE_RENUMBER_RE = regex.compile(r"^(?:Алинея|Ал\.)\s*(?=\d+[а-я]?\s+става\s+ал\.)")
+#: "Алинея 2 става ал. 3." (ДВ бр. 12/1996, § 9, т. 2, ЗАНН чл. 34); "Точки 2, 2а, 3 и 4
+#: стават съответно т. 3, 4, 5 и 6." (ДВ бр. 63/2006, § 21, ЗППЦК чл. 71, ал. 6):
+#: "досегашната" left out
+_BARE_RENUMBER_RE = regex.compile(
+    r"^(?P<w>Алинеи|Алинея|Ал\.|Точки|Точка|Т\.)\s*(?=\d+[а-я]?(?:(?:,\s*|\s+и\s+)\d+[а-я]?)*"
+    r"\s+(?:става|стават)\s+(?:съответно\s+)?(?:ал|т)\.)"
+)
+_NEW_LAST_RE = regex.compile(
+    r"(\bстават\s+(?:съответно\s+)?(?:ал|т)\.\s*\d+[а-я]?(?:(?:,\s*|\s+и\s+)\d+[а-я]?)*)\s+и\s+"
+    r"нов[аи]?\s+"
+    r"((?:ал|т)\.\s*\d)"
+)
+_BARE_RENUMBER_AS = {"Алинеи": "Досегашните ал. ", "Алинея": "Досегашната ал. ",
+                     "Ал.": "Досегашната ал. ", "Точки": "Досегашните т. ",
+                     "Точка": "Досегашната т. ", "Т.": "Досегашната т. "}  # fmt: skip
 #: "числото „10 000“ се заменя с „40 000“, а числото „100 000“ – с „300 000“" (ДВ бр.
 #: 11/1998, § 3, ЗАНН чл. 32, ал. 2): the second replacement without its verb
 _SECOND_REPLACE_RE = regex.compile(
@@ -1037,7 +1077,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "се отменя" / "се заличават"
         head = dr["head"]
         text = f"{head} се заличават." if "„" in head else f"{head} се отменя."
-    text = _BARE_RENUMBER_RE.sub("Досегашната ал. ", text)
+    text = _BARE_RENUMBER_RE.sub(lambda m: _BARE_RENUMBER_AS[m["w"]], text)
+    # "Досегашните ал. 4, 5, 6 и 7 стават съответно ал. 5, 6, 7 и нова ал. 8." (ДВ бр.
+    # 103/2012, § 53, т. 5, ЗППЦК чл. 119): the last new number is called new
+    text = _NEW_LAST_RE.sub(r"\1 и \2", text)
     if (rf := _REPEAL_FIRST_RE.match(text)) is not None:
         # read as "В Закона … (обн., …) в чл. 28 буква „б“ се отменя"
         units = rf["units"]
@@ -1317,7 +1360,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         if not free(m):
             continue
         consumed.append(m.span())
-        found.append((m.start(), m.end(), "prepend-words", {"new": _unquote(m.group("new"))}))
+        lead = _unquote(m.group("new")) + ("," if m.group("comma") else "")
+        found.append((m.start(), m.end(), "prepend-words", {"new": lead}))
     if (
         not consumed
         and (mb := RE_APPEND_BARE.search(rest)) is not None
@@ -1772,6 +1816,17 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             op("provision")
         else:
             op("unparsed", targets=here)
+    ops = _with_exceptions(ops)
+    mh = _EVERYWHERE_IN_RE.match(text)
+    in_heads = _heading_list(mh.group("h")) if mh is not None else None
+    if in_heads:
+        # "Навсякъде в глава трета, раздели I и II, глава четвърта, … думите „разрешение“ и
+        # „разрешението“ се заменят съответно с „лиценз“ и „лиценза/ът“." (ДВ бр. 39/2005,
+        # § 137, ЗППЦК): everywhere in those headings
+        for o in ops:
+            if o.everywhere and not o.targets and o.kind.endswith("-words"):
+                o.targets = list(in_heads)
+                o.note = "; ".join(x for x in (o.note, EXCEPTED_NOTE) if x)
     if annex is not None:
         for o in ops:
             if o.kind == "replace" and any(len(t) == 1 for t in o.targets):
@@ -1788,6 +1843,87 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     ):
         ctx = _Ctx(ctx.act, ren[-1].to[0], ctx.zone, ctx.stacked)
     return ops, ctx
+
+
+_EXCEPT_RE = regex.compile(
+    r"^(?P<new>.*?)“?,\s+с\s+изключение\s+на\s+(?P<units>.+?),\s+където\s+"
+    r"(?:думата|думите)\s+„(?P<old>[^“]+)“?$"
+)
+_EXCEPT_NEW_RE = regex.compile(
+    r",\s+където\s+(?:думата|думите)\s+„(?P<old>[^“]+)“\s+се\s+заменя(?:т)?\s+с(?:ъс)?\s+"
+    r"„(?P<new>.+?)“?\.?$"
+)
+
+
+def _heading_list(text: str) -> list[Path] | None:
+    """ "глава втора, глава трета, раздели II и IV, глава пета" → глава 2, глава 3 раздел
+    II, глава 3 раздел IV, глава 5: a раздел is of the глава named before it, and a глава
+    followed by its раздели stands for those раздели only."""
+    out: list[Path] = []
+    chapter: Path | None = None
+    pending = False  # the last глава named, not yet taken whole
+    for tok in regex.split(r",\s*|\s+и\s+(?=глава|раздел)", text.strip()):
+        m = regex.match(r"^(глава|раздели?)\s+(.+)$", tok.strip())
+        if m is None:
+            return None
+        if m.group(1) == "глава":
+            if pending and chapter is not None:
+                out.append(chapter)
+            h = parse_heading(f"Глава {m.group(2)}")
+            if h is None:
+                return None
+            chapter, pending = (h[0],), True
+            continue
+        if chapter is None:
+            return None
+        for r in regex.split(r"\s+и\s+|,\s*", m.group(2)):
+            h = parse_heading(f"Раздел {r}")
+            if h is None:
+                return None
+            out.append((*chapter, h[0]))
+        pending = False
+    if pending and chapter is not None:
+        out.append(chapter)
+    return out
+
+
+_EVERYWHERE_IN_RE = regex.compile(
+    r"^Навсякъде\s+в\s+(?P<h>(?:глава|раздел)\s.+?)\s+(?:думите|думата)\s+„"
+)
+#: The second op of "… с изключение на <headings>, където …", or the ops of "Навсякъде в
+#: <headings> думите …": the headings named; one the
+#: act does not have is passed over (ДВ бр. 8/2003, § 8, т. 3 names "глава трета, раздели
+#: II и IV" of ЗППЦК, whose глава трета has раздели I – III)
+EXCEPTED_NOTE = "the headings excepted"
+
+
+def _with_exceptions(ops: list[AmendOp]) -> list[AmendOp]:
+    """ "Навсякъде в закона думата „комисията“ се заменя със „заместник-председателя, …“,
+    с изключение на глава втора, …, където думата „комисията“ се заменя с „Комисията за
+    финансов надзор“" (ДВ бр. 8/2003, § 8, т. 3, ЗКФН on ЗППЦК): two ops, one everywhere
+    but in those headings, one in them."""
+    out: list[AmendOp] = []
+    for o in ops:
+        m = _EXCEPT_RE.match(o.new or "") if o.kind == "replace-words" and o.everywhere else None
+        m2 = _EXCEPT_NEW_RE.search(o.raw) if m else None
+        heads = _heading_list(m.group("units")) if m else None
+        if m is None or m2 is None or not heads or o.targets:
+            out.append(o)
+            continue
+        new = m.group("new")
+        if new.count("„") > new.count("“"):
+            new += "“"
+        out.append(replace(o, new=new, exclude=heads))
+        out.append(
+            replace(
+                o,
+                old=m2.group("old"),
+                new=m2.group("new"),
+                targets=heads,
+                note="; ".join(x for x in (o.note, EXCEPTED_NOTE) if x),
+            )
+        )
+    return out
 
 
 def classify_act(act: ParsedAct) -> list[AmendOp]:

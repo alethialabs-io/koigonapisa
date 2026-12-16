@@ -22,7 +22,7 @@ def test_registry_covers_the_slice(registry):
     # and the acts the corpus cites most (ЗП)
     assert {a.slug for a in registry.acts} == SLICE | {
         "zzlpspoin", "zdvp", "zann", "zp", "zmvr", "zdsl", "zovsrb", "kz", "zzdet",
-        "zkfn", "zpfi", "zikrsmp", "zki", "zmip", "zsch", "zbn"
+        "zkfn", "zpfi", "zikrsmp", "zki", "zmip", "zsch", "zbn", "zppck"
     }  # fmt: skip
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
@@ -57,6 +57,7 @@ def test_registry_covers_the_slice(registry):
         "zmip",
         "zsch",
         "zbn",
+        "zppck",
         "zna",
         "zsv",
         "tz",
@@ -694,3 +695,30 @@ def test_a_bare_paragraph_sign_of_another_act_cited_before(registry):
     assert got(own) == [(UNRESOLVED, "pzr/par-46"), (UNRESOLVED, "par-46/al-7")]
     # a § this act has stays its own
     assert got(own | {"pzr/par-46", "pzr/par-46/al-7"})[1] == ("zbn", "pzr/par-46/al-7")
+
+
+def test_zppck_citations(registry):
+    # ЗППЦК, ДР § 1, т. 27: an EU delegated regulation; чл. 115в, ал. 8 and чл. 127а, ал. 1:
+    # a part of an EU regulation's annex
+    for text in (
+        "по чл. 11 от Делегиран регламент (ЕС) 2017/565 на Комисията",
+        "по т. 2, буква „а“ от раздел „Б“ на приложението към Регламент (ЕС) № 909/2014",
+        "в раздел „А“, точка 3 от Приложението към Регламент (ЕС) № 909/2014",
+    ):
+        (r,) = refs(text, registry, act="zppck")
+        assert r.act == UNRESOLVED, text
+    # чл. 221, ал. 1, т. 2: "100т" after "чл. 100п, ал. 2 и 3" is the next lettered article
+    got = refs("чл. 100п, ал. 2 и 3, 100т, ал. 1 – 5, 100ф", registry, act="zppck")
+    assert [path_slug(r.path) for r in got][-1] == "chl-100f"
+    assert "chl-100t/al-1" in {path_slug(r.path) for r in got}
+    # чл. 100к, ал. 2, т. 1, б. „а“, подб. „бб“: "съгласно буква „в“ и е разкрил": "е" is a verb
+    got = refs("съгласно буква „в“ и е разкрил публично този избор", registry, act="zppck")
+    assert [path_slug(r.path) for r in got] == ["b-v"]
+
+
+def test_a_bare_paragraph_is_of_the_one_zone_that_has_it(registry):
+    # ЗППЦК чл. 112, ал. 2: "се издават права по § 1, т. 3" (ДР § 1, т. 3)
+    units = {"dr/par-1", "dr/par-1/t-3", "pzr/par-2"}
+    (r,) = extract_refs("се издават права по § 1, т. 3", act="self", src=(),
+                        registry=registry, exists=lambda p: path_slug(p) in units)  # fmt: skip
+    assert path_slug(r.path) == "dr/par-1/t-3"

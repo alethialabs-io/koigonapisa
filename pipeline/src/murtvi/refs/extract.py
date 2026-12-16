@@ -57,7 +57,10 @@ _LINK_RE = re.compile(
     # "т. 19 (3) от Насоките за регионална държавна помощ" (ЗКПО чл. 189, т. 4): an EU
     # text's own sub-number between the citation and the act
     r"(?:\s*\(\d+\))?"
-    r"\s*,?\s*(?:от|на|по|съгласно|към)\s+(?:(?:общата|особената)\s+част\s+(?:на\s+)?)?"
+    r"\s*,?\s*(?:от|на|по|съгласно|към)\s+(?:(?:общата|особената)\s+част\s+(?:на\s+)?"
+    # "по т. 2, буква „а“ от раздел „Б“ на приложението към Регламент (ЕС) № 909/2014"
+    # (ЗППЦК чл. 115в, ал. 8): a part of an EU act's annex, then the act
+    r"|(?:раздел\s+„[^„“]{1,4}“\s+(?:на|от)\s+)?[Пп]риложението\s+(?:към|на)\s+)?"
 )
 _PREP_RE = re.compile(
     r"(?:по|съгласно|съобразно|на основание|при условията на|по реда на)\s+$", re.IGNORECASE
@@ -65,7 +68,9 @@ _PREP_RE = re.compile(
 _DEFINITION_RE = re.compile(r"по\s+смисъла\s+на\s+$", re.IGNORECASE)
 #: Act-like names outside the registry: capture up to punctuation.
 _UNKNOWN_ACT_RE = re.compile(
-    r"(?:(?:Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
+    # "по чл. 11 от Делегиран регламент (ЕС) 2017/565" (ЗППЦК, § 1, т. 27 от ДР)
+    r"(?:(?:Делегиран(?:ия)?\s+регламент|Делегирана(?:та)?\s+директива|"
+    r"Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление|Указа|Указ|"
     # "по смисъла на чл. 1, ал. 3 от Конвенция FUND’92" (ЗЗМФОЩПЗН, § 1, т. 1 ДР)
     r"Конвенция|Договор|Споразумение|Протокол|"
@@ -1080,6 +1085,23 @@ def extract_refs(
                         for z in _ALL_ZONES
                         if z != path[0].zone
                         and exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
+                    ]
+                    path = zalts[0] if len(zalts) == 1 else path
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and path
+                    and path[0].t == "sec"
+                    and path[0].zone is None
+                    and not exists(path)
+                ):
+                    # "се издават права по § 1, т. 3" (ЗППЦК чл. 112, ал. 2): a bare § of an
+                    # article is the § of the one zone that has it (the ДР's)
+                    zalts = [
+                        q
+                        for z in ("dr", "pr", "zr", "pzr", "pdr")
+                        if exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
                     ]
                     path = zalts[0] if len(zalts) == 1 else path
                 last = path[-1] if path else None

@@ -382,9 +382,10 @@ def _match_designator(t: Level, text: str, pos: int) -> tuple[Segment, int] | No
         if not m:
             return None
         quoted = text[pos] in '„"“'
-        if not quoted and m.group(1) in "иавсоук" and not _BARE_LETTER_END_RE.match(text, m.end()):
+        if not quoted and m.group(1) in "иавсоуке" and not _BARE_LETTER_END_RE.match(text, m.end()):
             # "буква „е“, и предоставящата …": a bare "и" (or "а", "в", "с") followed by
-            # a word is the conjunction or preposition, not a буква
+            # a word is the conjunction or preposition, not a буква; "съгласно буква „в“ и е
+            # разкрил …" (ЗППЦК чл. 100к, ал. 2, т. 1, б. „а“): "е" is the verb
             return None
         if not quoted and re.search(r"[“\"”],?\s*$", text[max(0, pos - 4) : pos]):
             # "с изключение на тези по буква „з“, и" (ЗДДС, § 1, т. 83, б. „а“ от ДР): after a
@@ -417,8 +418,10 @@ def _is_article_in_list(
     if level not in ("para", "item") or not prefix or prefix[0].t != "art":
         return False
     art = prefix[0].n
-    if d[0].n <= art:
-        return False  # "чл. 118, ал. 7, 8, ал. 9, т. 1" (ЗДДС, § 15б): ал. 8
+    if d[0].n < art or (d[0].n == art and d[0].s <= prefix[0].s):
+        # "чл. 118, ал. 7, 8, ал. 9, т. 1" (ЗДДС, § 15б): ал. 8; but "чл. 100п, ал. 2 и 3,
+        # 100т, ал. 1 – 5, 100ф" (ЗППЦК чл. 221, ал. 1, т. 2): a later lettered article
+        return False
     if level == "para" and _THEN_PARA_RE.match(text, d[1]):
         return True
     # no алинея or точка of an article runs past 40; articles do

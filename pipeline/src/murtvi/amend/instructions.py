@@ -314,6 +314,10 @@ def _own_everywhere(o: AmendOp) -> list[AmendOp]:
     return out
 
 
+_DR_EDITS = ("replace-words", "insert-words", "delete-words", "append-words", "prepend-words")
+_DR_EDIT_RE = re.compile(r"^(?:В\s+чл\.\s*\d|Навсякъде\s+в\s+(?:глава|раздел|дял|чл\.))")
+
+
 def ops_for_act(
     tops: list[Instruction],
     *,
@@ -359,6 +363,16 @@ def ops_for_act(
                     and own
                     and o.everywhere
                     and _IN_THE_ACT_RE.match(text) is not None
+                )
+                # "ДОПЪЛНИТЕЛНИ РАЗПОРЕДБИ § 133. В чл. 100, ал. 3 и 4 … след думата
+                # „регистъра“ се добавя …" (ДВ бр. 39/2005, ЗИД на ЗППЦК): a ЗИД's own ДР
+                # that edits the act's words by its articles
+                or (
+                    o.act is None
+                    and own
+                    and ins.zone == "dr"
+                    and o.kind in _DR_EDITS
+                    and _DR_EDIT_RE.match(text) is not None
                 )
             )
             if targets_us:

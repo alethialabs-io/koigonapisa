@@ -1700,6 +1700,7 @@ def _reaffirmed(
     stop: str | None,
     *,
     src_units: dict[str, Unit] | None = None,
+    since: str | None = None,
 ) -> int | None:
     """ "за нарушения по ал. 1, т. 15 – от …" (ЗПФИ чл. 290, ал. 2, т. 12, of 2018): бр.
     25/2022 repealed т. 15; бр. 99/2025 created a new т. 15 and, in the same law, rewrote the
@@ -1710,6 +1711,22 @@ def _reaffirmed(
         return intended
     now = tu.versions[-1].lineage
     born = next((v for v in tu.versions if v.lineage == now), None)
+    if (
+        born is not None
+        and now != intended
+        and born.cause is not None
+        and born.cause.type in ("amended", "renumbered")
+        and born.cause.by is not None
+        and (stop is None or stop > born.span.from_)
+        and since is not None
+        and any(v.span.from_ == since and v.cause is not None and v.cause.by is not None
+                and v.cause.by.act == born.cause.by.act for v in su.versions)
+    ):  # fmt: skip
+        # "информацията по чл. 115, ал. 5 и 8" (ЗППЦК чл. 120, бр. 26/2020, § 16, in force
+        # on promulgation) and the new text of чл. 115, ал. 8 (§ 9 of the same law, in force
+        # five months later): the law that rewrote, or renumbered, the cited unit wrote the
+        # citing words themselves
+        return now
     if born is None or now == intended or born.cause is None or born.cause.type != "inserted":
         return intended
     if stop is not None and stop <= born.span.from_:
@@ -2039,7 +2056,8 @@ def build_references(
                     ):
                         tgt_then = (*wp[:nk], *m.path[nk:])
                 intended = _lineage_at(by_slug, path_slug(tgt_then), since)
-                intended = _reaffirmed(by_slug, slug, path_slug(m.path), intended, sp.stop)
+                intended = _reaffirmed(by_slug, slug, path_slug(m.path), intended, sp.stop,
+                                       since=since)  # fmt: skip
             refs.append(
                 Reference.model_validate(
                     {
@@ -3291,7 +3309,7 @@ def intend_cross_act(prepared: list[Prepared]) -> int:
                 continue  # words older than the act: they named its predecessor
             intended = _lineage_at(tu, r.tgt.slug, day)
             intended = _reaffirmed(tu, r.src.slug, r.tgt.slug, intended, r.live.to,
-                                   src_units=units[p.c.slug])  # fmt: skip
+                                   src_units=units[p.c.slug], since=day)  # fmt: skip
             # only a unit renumbered since: one repealed and another created at its number
             # is read as before (the later one, or the repeal), the legislator's intent
             # being open

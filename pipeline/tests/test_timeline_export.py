@@ -748,3 +748,34 @@ def test_annex_steps_are_scoped_for_acts_whose_annexes_are_not_modelled(tmp_path
     p.write_text("acts:\n  x:\n    annexes: not-modelled\n    base: {}\n    amendments: []\n",
                  encoding="utf-8")  # fmt: skip
     assert load_recipes(p)["x"].annexes == "not-modelled"
+
+
+def test_a_citation_written_ahead_of_the_renumbering_of_the_same_law(
+    registry: Registry,
+) -> None:
+    # ДВ бр. 26/2020 (ЗППЦК): § 18 (in force on promulgation) makes чл. 221 cite "чл. 115,
+    # ал. 13"; § 9 (in force five months later) renumbers чл. 115, ал. 11 as ал. 13. The
+    # words mean the unit the same law moves there, not the one there before
+    base = [*BASE[:2], "Чл. 1. (1) Първа.", "(2) Втора.", "(3) Трета.",
+            "Чл. 2. Глоба за нарушение по чл. 1, ал. 2.", *BASE[7:]]  # fmt: skip
+    zid = [
+        *ZID[:3],
+        "§ 1. В чл. 1 се правят следните изменения:",
+        "1. Създава се нова ал. 2:",
+        "„(2) Нова втора.“",
+        "2. Досегашните ал. 2 и 3 стават съответно ал. 3 и 4.",
+        "§ 2. В чл. 2 думите „чл. 1, ал. 2“ се заменят с „чл. 1, ал. 3“.",
+        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+        "§ 3. Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с "
+        "изключение на § 1, който влиза в сила от 1 януари 2024 г.",
+        ZID[-1],
+    ]
+    zid_title = "Закон за изменение и допълнение на Закона за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid_title), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    act = build_act(c, registry, "2026-12-10")
+    assert [(f.src.slug, f.tgt.slug, f.kind) for f in act.findings] == []

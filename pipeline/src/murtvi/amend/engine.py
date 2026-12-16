@@ -35,7 +35,7 @@ from murtvi.legal.paths import (
     path_slug,
 )
 from murtvi.model import DvIssue, Path, Segment, Zone
-from murtvi.parse.amending import AmendOp
+from murtvi.parse.amending import EXCEPTED_NOTE, AmendOp
 from murtvi.parse.structure import (
     _SUBSECTION_RE,
     SUBLETTER_RE,
@@ -180,6 +180,15 @@ def _balanced(x: str) -> bool:
     return depth == 0
 
 
+#: The word a slash form stands for, and a verb after it that makes it the subject
+_SUBJECT_AFTER_RE = re.compile(
+    r"\x01(?P<v>\s+(?:се|е|бъде|бива|може|не|трябва|съдържа|включва|подлежи|важи|има|дава|"
+    r"отнема|издава|прекратява|влиза|уведомява|одобрява|отказва|разрешава|определя|приема|"
+    r"извършва|упражнява|утвърждава|изпраща|вписва|разглежда|налага|взема|потвърждава|"
+    r"поддържа|води|публикува|оповестява|задължава|поставя|изисква|прилага|назначава)\b)?"
+)
+
+
 def _slash_form(text: str, k: int) -> str:
     """The short (k=0) or the alternative (k=1) form of every "word/suffix" in ``text``:
     "общински/те" → "общински" / "общинските", "ръководителя/ят" → "ръководителя" /
@@ -189,7 +198,10 @@ def _slash_form(text: str, k: int) -> str:
         a, s = m.group("a"), m.group("s")
         if k == 0:
             return a
-        return a[:-1] + s if a[-1:] == s[:1] else a + s
+        if a[-1:] == s[:1] or (a[-1:] == "а" and s == "ът"):
+            # "лиценза/ът" → "лицензът" (ДВ бр. 39/2005, § 137): the full article for the short
+            return a[:-1] + s
+        return a + s
 
     return _SLASH_FORM_RE.sub(one, text)
 
@@ -480,6 +492,9 @@ def _tidy(text: str) -> str:
     # the first item of a list struck: "по чл. 95 – 110, 115" with „95 – 110“ deleted (ДВ
     # бр. 74/2015, § 10) reads "по чл. 115"
     t = re.sub(r"\b(чл|ал)\.,\s*", r"\1. ", t)
+    # the first words of a unit struck: "думите „член 68а, ал. 1 и 2, …“ се заличават" (ДВ
+    # бр. 52/2007, § 7, т. 98, ЗППЦК чл. 221, ал. 1, т. 4) leaves the comma after them
+    t = re.sub(r"^\s*,\s*", "", t)
     return t.strip()
 
 
@@ -936,16 +951,26 @@ class ActState:
 
     # -- op implementations -----------------------------------------------------------
 
-    def _scope(self, op: AmendOp) -> list[Node]:
+    def _scope(self, op: AmendOp, change: Change | None = None) -> list[Node]:
         if op.everywhere and not op.targets:
-            return [n for n in self.ordered() if n.status == "live"]
+            left = {n.slug for e in op.exclude for n in [*self.subtree(e), *self._members(e)]}
+            return [n for n in self.ordered() if n.status == "live" and n.slug not in left
+                    and not _written_by(n, change)]  # fmt: skip
         if not op.targets:
             raise StepError("no target unit")
         out: list[Node] = []
-        for t in op.targets:
+        targets = op.targets
+        if op.everywhere and op.note and EXCEPTED_NOTE in op.note:
+            targets = [t for t in op.targets if self.live(t) is not None] or op.targets
+        for t in targets:
             if self.live(t) is None:
                 raise StepError(f"target {path_slug(t)} does not exist")
             out += [n for n in self.subtree(t) if n.status == "live"]
+            if op.everywhere:
+                # "в глава втора навсякъде думата …": the units under the heading too
+                out += [n for n in self._members(t) if n.status == "live"]
+        if op.everywhere:
+            out = [n for n in out if not _written_by(n, change)]
         return out
 
     def _occurrences(self, nodes: list[Node], needle: str, op: AmendOp) -> list[tuple[Node, int]]:
@@ -1085,6 +1110,30 @@ class ActState:
             if not done:
                 raise StepError(f"text not found: „{op.old}“ (neither form)")
             return
+        if (
+            op.kind == "replace-words"
+            and op.old
+            and op.new
+            and not _SLASH_FORM_RE.search(op.old)
+            and len(_SLASH_FORM_RE.findall(op.new)) == 1
+        ):
+            # "думите „разрешение“ и „разрешението“ се заменят съответно с „лиценз“ и
+            # „лиценза/ът“" (ДВ бр. 39/2005, § 137, ЗИД на ЗППЦК): one word for two forms;
+            # the full article where the word is the subject (a verb follows it), else the short
+            new = op.new
+            marked = new.replace("/", "\x00")
+            self._words(replace(op, new=marked), change, step)
+            for mk in {marked, marked[:1].upper() + marked[1:]}:
+                plain = mk.replace("\x00", "/")
+                forms = (_slash_form(plain, 0), _slash_form(plain, 1))
+
+                def pick(m: re.Match[str], forms: tuple[str, str] = forms) -> str:
+                    return forms[1 if m.group("v") else 0] + (m.group("v") or "")
+
+                for n in self.nodes.values():
+                    if mk in n.text:
+                        n.text = _SUBJECT_AFTER_RE.sub(pick, n.text.replace(mk, "\x01"))
+            return
         if op.everywhere and op.kind == "replace-words" and op.old and op.old[:1].islower():
             # "Навсякъде в закона думите „министърът на …“ се заменят с „министърът на …“"
             # also reaches a sentence that starts with them: "Министърът на …"
@@ -1111,7 +1160,7 @@ class ActState:
                 return re.sub(r"\s+,", ",", x) if x else x
 
             op = replace(op, old=unspace(op.old), new=unspace(op.new), anchor=unspace(op.anchor))
-        scope = self._scope(op)
+        scope = self._scope(op, change)
         if op.note == "amount" and op.old is None:
             # the change of a fine's amount alone, ahead of the rest of the new text
             # (export.build.split_partial): the one amount in leva the unit names
@@ -1643,6 +1692,17 @@ class ActState:
                 # "В чл. 351 ал. 2 се изменя така:" (ДВ бр. 96/2018), a month after КС
                 # Решение № 14/2018 voided it: the legislator enacts it anew
                 step.warnings.append(f"{n.slug} enacted anew after the КС voided it")
+            elif (
+                n is not None
+                and n.status == "repealed"
+                and len(op.targets) > 1
+                and t not in (op.targets[0], op.targets[-1])
+                and not (op.heading or op.sentence or op.note)
+            ):
+                # "Алинеи 3 – 7 се изменят така: „(3) … (7) …“" (ДВ бр. 64/2020, § 21, т. 2,
+                # ЗППЦК чл. 110), where ал. 5 went in 2007: a range's new text enacts anew
+                # the repealed unit inside it
+                step.warnings.append(f"{n.slug} enacted anew within the range")
             elif self.live(t) is None:
                 if (
                     len(op.targets) == 1
@@ -2063,6 +2123,20 @@ class ActState:
                     )
         enact = self._enact()
         prev_parent = self._parent_for(pnodes[0].path)
+        if pnodes[0].path and len(pnodes[0].path) == 1 and pnodes[0].path[0].t == "section":
+            # "След чл. 69 се създават раздел IIа с чл. 69а – 69в и раздел IIб …" (ДВ бр.
+            # 39/2005, § 34, ЗППЦК): a раздел among articles of a глава is that глава's, as
+            # its other раздели are ("В глава пета в заглавието на раздел IIа …", бр. 86/2006)
+            first_art = next((q.path for q in pnodes if len(q.path) == 1 and q.path[0].t == "art"),
+                             None)  # fmt: skip
+            chap = self._chapter_of(self._parent_for(first_art)) if first_art else None
+            if chap is not None:
+                pnodes = [replace(q, path=(*chap, *q.path))
+                          if len(q.path) == 1 and q.path[0].t == "section" else q
+                          for q in pnodes]  # fmt: skip
+                if any((n := self.get(q.path)) is not None and n.status == "live"
+                       for q in pnodes if len(q.path) == 2):  # fmt: skip
+                    raise StepError(f"{path_slug(pnodes[0].path)} already exists")
         aside: dict[Path, list[Node]] = {r: [] for r in clash}
         for p in pnodes:
             node = Node(
@@ -2130,6 +2204,20 @@ class ActState:
         if not head or head[0].t != "chapter":
             raise StepError(f"раздел placed by {article}: its глава is not known")
         return (head[0], *section)
+
+    def _chapter_of(self, slug: str | None) -> Path | None:
+        """The глава a heading (or a unit under it) sits in, if any."""
+        seen: set[str] = set()
+        while slug and slug not in seen:
+            seen.add(slug)
+            n = self.nodes.get(slug)
+            if n is None or not n.path:
+                return None
+            for k in range(len(n.path), 0, -1):
+                if n.path[k - 1].t == "chapter":
+                    return n.path[:k]
+            slug = n.parent
+        return None
 
     def _parent_for(self, path: Path) -> str | None:
         """Heading parent of a new top-level unit: that of its predecessor."""
@@ -2377,8 +2465,18 @@ class ActState:
             n = self.get(t)
             if n is None:
                 raise StepError(f"{path_slug(t)} does not exist")
-            if n.status != "live" and not (n.change and n.change.source == change.source):
+            with_heading = any(x and RANK[x[-1].t] < 0 for x in op.targets) and len(t) == 1
+            if (
+                n.status != "live"
+                and not (n.change and n.change.source == change.source)
+                and not with_heading
+            ):
                 raise StepError(f"{n.slug} is already {n.status}")
+            if n.status != "live" and with_heading:
+                # "В глава шеста раздел II с чл. 81 – 89 се отменя." (ДВ бр. 64/2020, § 5,
+                # ЗППЦК), where чл. 88 went in 2017: the раздел's articles, as the law counts
+                step.warnings.append(f"{n.slug} already {n.status}")
+                continue
             if n.status != "live":
                 # "Глава двадесет и шеста с чл. 368 и 369 се отменя" (§ 54), then "Член 369а
                 # се отменя" (§ 55, ДВ бр. 32/2010): the chapter took the article with it
@@ -2627,6 +2725,27 @@ def _comma_put(raw: str, anchor: str, new: str) -> Literal["before", "after"] | 
     return "before" if any(re.match(put, raw[e:]) for e in ends) else None
 
 
+_NEW_TEXT_RAW_RE = re.compile(r"\b(?:изменя(?:т)?(?:\s+и\s+допълва(?:т)?)?\s+така|създава(?:т)?)\b")
+
+
+def _written_by(n: Node, change: Change | None) -> bool:
+    """``n``'s text is new text of the § that makes ``change``: "Навсякъде в закона думата
+    „комисията“ се заменя …" (ДВ бр. 8/2003, § 8, т. 3, ЗКФН) does not reach the „комисията“
+    of чл. 8, ал. 1 as т. 1 of the same § wrote it. A § of its own does ("§ 137. Навсякъде в
+    глава трета, … думите „разрешение“ … се заменят …", ДВ бр. 39/2005, ЗИД на ЗППЦК, on the
+    texts its §§ 100 – 110 wrote)."""
+    c = n.change
+    return (
+        change is not None
+        and c is not None
+        and c.source == change.source
+        and c.raw != change.raw
+        and bool(change.by)
+        and c.by[:1] == change.by[:1]
+        and (c.type == "inserted" or _NEW_TEXT_RAW_RE.search(c.raw) is not None)
+    )
+
+
 def _blocked(state: ActState, op: AmendOp) -> bool:
     """The op's destination is still taken by a unit that the same § moves away later."""
     if state.unknown_base:
@@ -2643,6 +2762,43 @@ def _blocked(state: ActState, op: AmendOp) -> bool:
     return False
 
 
+def _swap(state: ActState, waiting: list[tuple[AmendOp, Change]]) -> list[Step] | None:
+    """ "1. Досегашната ал. 2 става ал. 1 … 2. Досегашната ал. 1 става ал. 2 и се изменя
+    така: …" (ДВ бр. 39/2005, § 70, ЗППЦК чл. 129): two units trade numbers. Each waits for
+    the other; both move at once, each with its own instruction."""
+    for i, (w1, ch1) in enumerate(waiting):
+        for j, (w2, ch2) in enumerate(waiting):
+            if (
+                j <= i
+                or w1.kind != "renumber"
+                or w2.kind != "renumber"
+                or len(w1.targets) != 1
+                or len(w2.targets) != 1
+                or len(w1.to) != 1
+                or len(w2.to) != 1
+                or w1.targets != w2.to
+                or w2.targets != w1.to
+            ):
+                continue
+            both = replace(w1, targets=[*w1.targets, *w2.targets], to=[*w1.to, *w2.to])
+            st = state.apply(both, ch1)
+            if not st.ok:
+                return None
+            for n in state.subtree(w2.to[0]):
+                if n.change is not None:
+                    n.change = replace(n.change, by=ch2.by, by_label=ch2.by_label, raw=ch2.raw)
+            del waiting[j]
+            del waiting[i]
+            mine = [x for x in st.touched if is_prefix(w1.to[0], parse_slug(x))]
+            note = f"{path_slug(w1.targets[0])} and {path_slug(w2.targets[0])} trade numbers"
+            return [
+                Step(w1, st.source, True, touched=mine, warnings=[*st.warnings, note]),
+                Step(w2, st.source, True, touched=[x for x in st.touched if x not in mine],
+                     warnings=[note]),
+            ]  # fmt: skip
+    return None
+
+
 def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[Step]:
     """Apply the ops of one amending § in order. Drafters do not always order a § so that
     every slot is free when it is used ("досегашните ал. 3 – 6 стават ал. 5 – 8" before
@@ -2656,8 +2812,17 @@ def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[
         """``op`` must run after the waiting renumbering ``w``: it follows it in one
         instruction ("… става ал. 6 и се изменя така"), or it names a unit by the number
         ``w`` gives it. A renumbering's own sources are old numbers ("досегашната ал. 7")."""
-        if w.kind != "renumber" or op.kind == "renumber":
+        if w.kind != "renumber":
             return False
+        if op.kind == "renumber":
+            # "в) Досегашната т. 2 става т. 3 и в нея: … вв) Досегашните букви „в“ и „г“
+            # стават съответно букви „г“ и „д“" (ДВ бр. 103/2012, § 28, ЗППЦК чл. 100ж): the
+            # letters of the new т. 3, moved after it
+            return (
+                bool(op.targets)
+                and all(any(len(t) > len(d) and is_prefix(d, t) for d in w.to) for t in op.targets)
+                and op.raw != w.raw
+            )
         if op.raw and op.raw == w.raw:
             return True
         if "досегашн" in op.raw.lower():
@@ -2701,6 +2866,29 @@ def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[
                 del waiting[i]
                 progress = True
                 break
+        else:
+            if (sw := _swap(state, waiting)) is not None:
+                steps += sw
+                progress = True
+                continue
+            # "4. Досегашната ал. 4 става ал. 5 … 5. Алинея 5 се отменя." (ДВ бр. 61/2002,
+            # § 88, ЗППЦК чл. 221): the renumbering cannot run while the old ал. 5 is
+            # there, so the ал. 5 repealed is the old one, in the way
+            for i, (op, ch) in enumerate(waiting):
+                if (
+                    op.kind == "repeal"
+                    and not _blocked(state, op)
+                    and any(
+                        w.kind == "renumber"
+                        and _blocked(state, w)
+                        and set(map(path_slug, w.to)) & set(map(path_slug, op.targets))
+                        for w, _ in waiting[:i]
+                    )
+                ):
+                    steps.append(state.apply(op, ch))
+                    del waiting[i]
+                    progress = True
+                    break
     steps += [state.apply(op, ch) for op, ch in waiting]
     return steps
 

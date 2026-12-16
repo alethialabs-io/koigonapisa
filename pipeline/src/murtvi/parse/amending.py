@@ -1060,6 +1060,11 @@ _WORDS_LEAD_RE = regex.compile(
 )
 
 
+#: "Точка 28 от приложението към чл. 9, ал. 1, т. 2 се изменя така:": a unit of an annex
+_UNIT_OF_ANNEX_RE = regex.compile(
+    r"^(?P<unit>(?:[Тт]очк[аи]|т\.)\s*\d+[а-я]?(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)*)\s+от\s+"
+    r"(?P<annex>приложение(?:то)?(?:\s+№\s*\d+[а-я]?)?\s+към\s+[^„]+?)\s+(?P<rest>се\s.*)$"
+)
 #: "В останалите текстове на закона:", "Навсякъде в закона:": a lead, points below
 _EVERYWHERE_LEAD_RE = regex.compile(
     r"^(?:[Нн]авсякъде\s+в\s+(?:закона|кодекса)|[Вв]\s+останалите\s+(?:текстове|разпоредби)"
@@ -1093,6 +1098,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "се отменя" / "се заличават"
         head = dr["head"]
         text = f"{head} се заличават." if "„" in head else f"{head} се отменя."
+    if (ua := _UNIT_OF_ANNEX_RE.match(text.strip())) is not None:
+        # "Точка 28 от приложението към чл. 9, ал. 1, т. 2 се изменя така:" (ДВ бр.
+        # 107/2003, § 29, ЗОАРАКСД) = "В приложението към … точка 28 се изменя така:"
+        unit_ = regex.sub(r"^[Тт]очк[аи]\s*", "т. ", ua["unit"])
+        text = f"В {ua['annex']} {unit_} {ua['rest']}"
     text = _BARE_RENUMBER_RE.sub(lambda m: _BARE_RENUMBER_AS[m["w"]], text)
     # "Досегашните ал. 4, 5, 6 и 7 стават съответно ал. 5, 6, 7 и нова ал. 8." (ДВ бр.
     # 103/2012, § 53, т. 5, ЗППЦК чл. 119): the last new number is called new
@@ -1235,8 +1245,21 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         ctx, rest = annex
         if (mi := regex.match(r"^(?:във|в)\s+", rest, regex.I)) is not None:
             ctx, rest = _read_context("В " + rest[mi.end() :], ctx)
+        # "В приложение № 2 към чл. 3 точка 5 се отменя.": the point, not the whole annex
+        rest = regex.sub(r"^[Тт]очк[аи]\s+(?=\d)", "т. ", rest)
     else:
         ctx, rest = _read_context(text, ctx)
+        if (
+            ctx.act is not None
+            and not ctx.path
+            and (bare := rest.lstrip(" ,"))
+            and (an := _read_annex(bare[:1].upper() + bare[1:], ctx)) is not None
+        ):
+            # "В Закона за ограничаване на … (обн., …) в приложението към чл. 9, ал. 1, т. 2,
+            # в т. 25 след думата …" (ДВ бр. 87/2005, § 17, ЗОАРАКСД): the annex after the act
+            ctx, rest = an
+            if (mi := regex.match(r"^(?:във|в)\s+", rest, regex.I)) is not None:
+                ctx, rest = _read_context("В " + rest[mi.end() :], ctx)
     rest = regex.sub(r"\bбувка\b", "буква", rest)  # "се създава бувка „г“" (ДВ бр. 88/2023, § 30)
     rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
     rest = _close_nested(rest)

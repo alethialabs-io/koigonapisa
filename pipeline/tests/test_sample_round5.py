@@ -297,3 +297,28 @@ def test_a_roman_sub_point_of_an_eu_act(registry: Registry) -> None:
                         "Делегиран регламент (ЕС) 2016/161 за лекарствените продукти;",
                         act="zlphm", src=(), registry=registry)  # fmt: skip
     assert refs and all(m.act != "zlphm" for m in refs)
+
+
+@pytest.mark.parametrize(
+    ("text", "want"),
+    [
+        # ДВ бр. 87/2005, § 17 on ЗОАРАКСД: the annex named after the act
+        ("В Закона за ограничаване на административното регулиране и административния контрол"
+         " върху стопанската дейност (обн., ДВ, бр. 55 от 2003 г.; изм., бр. 31 от 2005 г.), в"
+         " приложението към чл. 9, ал. 1, т. 2, в т. 25 след думата „производство“ се добавя"
+         " „и търговия“.", ("insert-words", ["pril/t-25"])),
+        ("В Закона за ограничаване на административното регулиране и административния контрол"
+         " върху стопанската дейност (обн., ДВ, бр. 55 от 2003 г.) в приложението към чл. 9, ал."
+         " 1, т. 2 се създава т. 40:", ("insert", ["pril/t-40"])),
+        # ДВ бр. 107/2003, § 29: a point of the annex, the annex after it
+        ("Точка 28 от приложението към чл. 9, ал. 1, т. 2 се изменя така:",
+         ("replace", ["pril/t-28"])),
+    ],
+)  # fmt: skip
+def test_an_annex_attached_to_a_point_after_the_acts_name(
+    text: str, want: tuple[str, list[str]]
+) -> None:
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    (o,) = classify_text(text, _Ctx(), unit="§ 1", payload=["„40. Нова дейност.“"])[0]
+    assert (o.kind, [path_slug(t) for t in o.targets]) == want

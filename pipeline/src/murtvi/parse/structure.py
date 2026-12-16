@@ -473,6 +473,16 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             continue
 
         zone = parse_zone(line)
+        nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        if (
+            zone is None
+            and re.fullmatch(r"\s*РАЗПОРЕДБ[АИ]\s*", nxt)
+            and (joined := parse_zone(f"{line.strip()} {nxt.strip()}")) is not None
+        ):
+            # "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ" / "РАЗПОРЕДБИ" on two lines (ДВ бр. 110/2004, Закон
+            # за медиацията; бр. 37/2004, ЗГВРСНР): one heading
+            zone = joined
+            i += 1
         if zone is not None:
             b.zone = zone
             b.top = b.para = b.item = b.letter = b.subletter = None

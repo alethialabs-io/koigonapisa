@@ -142,3 +142,14 @@ def test_an_article_with_a_superscript_on_bare_digits() -> None:
         "chl-166", "chl-166_1", "chl-166_1/al-1", "chl-166_1/al-2", "chl-167a",
     ]  # fmt: skip
     assert format_path(a.unit("chl-166_1/al-2").path) == "чл. 166¹, ал. 2"
+
+
+def test_zone_headings_split_or_glued_in_dv_html():
+    """„ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ“ / „РАЗПОРЕДБИ“ on two lines (ДВ бр. 110/2004, Закон за
+    медиацията) and „ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИРАЗПОРЕДБИ“ (ДВ бр. 54/2003, Закон за ордените и
+    медалите): a zone heading either way, never a § outside any zone."""
+    for heading in (["ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ", "РАЗПОРЕДБИ"],
+                    ["ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИРАЗПОРЕДБИ"]):  # fmt: skip
+        act = parse_structure(["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", *heading,
+                               "§ 1. Законът влиза в сила."])[0]  # fmt: skip
+        assert [u.slug for u in act.units] == ["chl-1", "pzr/par-1"]

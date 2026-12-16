@@ -32,7 +32,9 @@ from murtvi.bulk.scan import Note, correction_target, name_key, title_kind, zid_
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources.discover import acronym
 
-_ZID_KEY_RE = re.compile(r"^закон за (?:изменение|допълнение|отмяна|отменяне)")
+#: „Закон изменение и допълнение на Закона за отбраната …“ (ДВ бр. 24/2015, idMat 93234): ДВ
+#: left out the „за“; still an amending law, not a law in force of its own
+_ZID_KEY_RE = re.compile(r"^закон (?:за )?(?:изменение|допълнение|отмяна|отменяне)")
 #: laws that do one thing once and have no provisions to cite in force: ratifications,
 #: declarations, amnesties, censuses, closures, budget bridges
 _ONE_OFF_RE = re.compile(

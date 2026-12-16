@@ -130,7 +130,8 @@ def _rx(pattern: str) -> regex.Pattern[str]:
     return regex.compile(_DEFINE + pattern, regex.IGNORECASE | regex.V1)
 
 
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
+#: "В т. 1 индексът „(Ж)“ се заличава" (ДВ бр. 31/2018, ЗУЗСО, the zones' indices)
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|индексът|индекса|индексите|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
@@ -172,7 +173,9 @@ RE_REPLACE_WORDS = _rx(
     _WORDS
     + r"\s+(?P<old>"
     + _Q
-    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:с|със)\s*"
+    # "думите „чл. 15, ал. 6“ се заменят „чл. 15, ал. 7“" (ДВ бр. 17/2026, § 39, ЗК): the
+    # "с" left out before the new words
+    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:(?:с|със)\s*|(?=„))"
     # "се заменят със съюза „или“" (ДВ бр. 17/2021, § 79)
     + r"(?:числото\s+|думите\s+|думата\s+|съюза\s+)?(?P<new>"
     + _Q
@@ -203,6 +206,18 @@ RE_REPLACE_WORDS_LIST_LOOSE = _rx(
     _WORDS + r"\s+„(?P<olds>[^“]*„[^“]*“(?:\s*(?:,|и)\s*„[^„“]*)+)““?\s+се\s+заменят\s+"
     r"съответно\s+(?:с|със)\s*(?P<news>" + _QLIST + r")"
 )
+#: ДВ closes an inner and the outer quote with one “ in every item of a list: "думите
+#: „председателя на Държавна агенция „Електронно управление“ и „Държавна агенция „Електронно
+#: управление“ се заменят съответно с „министъра на …“ и „Министерството на …“, а думите
+#: „председателят на Държавна агенция „Електронно управление“ се заменят с „министърът на …“"
+#: (ДВ бр. 15/2022, § 14, ЗК). The items are split where one closes and the next opens; each
+#: gets back the “ its inner quote lost (:func:`_unquote`). The new words end before „.“, „;“
+#: or „, а“.
+_SHARED_END = r"(?=\s*(?:[.;]|,\s*а\s|,\s*и\s+(?:думите|думата)\s|$))"
+RE_REPLACE_WORDS_SHARED = _rx(
+    _WORDS + r"\s+„(?P<olds>[^„“]*„[^“]*“(?:\s*(?:,|и)\s*„[^“]*“)*)\s+се\s+заменя(?:т)?\s+"
+    r"(?P<resp>съответно\s+)?(?:с|със)\s*„(?P<news>.+?)“" + _SHARED_END
+)
 #: "думите „A“, „B“ и „C“ се заличават" / "думите „A“ и „B“ се заличават" / "думите „A“ и
 #: думите „B“ се заличават" (ДВ бр. 62/2016, § 33).
 RE_DELETE_WORDS_LIST = _rx(
@@ -210,8 +225,9 @@ RE_DELETE_WORDS_LIST = _rx(
     # not "запетаята след думата „документ“ и думите „…“ се заличават" (ДВ бр. 100/2010,
     # ГПК чл. 133) nor "запетаята пред думата „освен“ и думите …" (ДВ бр. 64/2025, ЗДвП
     # чл. 104а): there "думата" is only the place of the comma
+    # "думата „самостоятелни“ и индексът „(З)“ се заличават" (ДВ бр. 31/2018, ЗУЗСО)
     r"|(?<!(?:след|пред)\s+)(?:думите|думата)\s+(?P<olds>" + _Q
-    + r"\s+и\s+(?:думите|думата)\s+" + _Q + r")\s+се\s+заличават"
+    + r"\s+и\s+" + _WORDS + r"\s+" + _Q + r")\s+се\s+заличават"
 )  # fmt: skip
 #: "В ал. 3 думите „съответно Национална компания „Стратегически инфраструктурни
 #: проекти“ и изречение второ се заличават." (ДВ бр. 10/2015, § 1, ЗП чл. 30)
@@ -252,7 +268,8 @@ _END = (
 #: "… като в него накрая се добавят думите „на осиновяващия с детето“" (ДВ бр. 106/2023,
 #: § 15): "думите" may stand before the words added; "В наименованието на глава пета накрая се
 #: добавя: „и ангажименти …“" (ДВ бр. 72/2024, § 7, ЗСч): a colon may stand before them
-_APPEND = r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата)\s+)?(?P<new>"
+#: "В чл. 30, ал. 2 накрая се добавя числото „112“." (ДВ бр. 80/2011, ЗЗБ): a number too
+_APPEND = r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата|числото|числата)\s+)?(?P<new>"
 RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + _APPEND + _Q + ")")
 #: "В чл. 127, ал. 5 се добавя „както и нейните временни или извънредни управители“." (ДВ бр.
 #: 62/2015, § 6, ЗКИ): words added with no place named go at the end of the unit
@@ -641,6 +658,9 @@ class _Ctx:
     #: below it names one of that list's points ("1. В т. 29: … б) точка 4 се изменя така",
     #: ДВ бр. 99/2022, § 5 on ЗКПО ДР § 1, т. 29): not the т. 4 beside т. 29.
     inner: bool = False
+    #: "Навсякъде в закона думите:" + "1. „председателят на …“ и „…“ се заменят съответно с
+    #: …" (ДВ бр. 80/2009, § 71, ЗП): the words the points below begin with
+    words: str | None = None
 
 
 _ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложени", regex.I)
@@ -988,6 +1008,11 @@ _WORD_NUMBER_RE = regex.compile(
 )
 
 
+_WORDS_LEAD_RE = regex.compile(
+    r"^(?P<w>(?:[Нн]авсякъде\s+(?:в\s+(?:закона|кодекса)\s+)?)?думите)\s*:\s*$"
+)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
@@ -999,6 +1024,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # "а след думите „Регламент 1060/2009“ и се добавя „както и в …“" (ДВ бр. 103/2012, §
     # 82, ЗКФН чл. 15, ал. 1, т. 15): a stray "и" before the verb
     text = _STRAY_AND_RE.sub(r"\1 \2", text)
+    if (wl := _WORDS_LEAD_RE.match(text.strip())) is not None:
+        return [], replace(ctx, words=wl["w"])
+    if ctx.words and text.lstrip().startswith("„"):
+        text = f"{ctx.words} {text.lstrip()}"
     said = text
     text = _BARE_RENUMBER_RE.sub("Досегашната ал. ", text)
     if (rf := _REPEAL_FIRST_RE.match(text)) is not None:
@@ -1197,6 +1226,18 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         olds = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("olds"))]
         news = [_unquote(q) for q in _top_quotes(m.group("news"))]
         if len(olds) != len(news):
+            continue
+        consumed.append(m.span())
+        for old_w, new_w in zip(olds, news, strict=True):
+            found.append((m.start(), m.end(), "replace-words", {"old": old_w, "new": new_w}))
+    for m in RE_REPLACE_WORDS_SHARED.finditer(rest):
+        if not free(m):
+            continue
+        olds = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("olds"))]
+        news = [_unquote(f"„{q}“") for q in regex.split(r"“\s*(?:,|и)\s*„", m.group("news"))]
+        if len(news) == 1:
+            news = news * len(olds)
+        if len(olds) != len(news) or (len(olds) > 1 and not m.group("resp") and len(set(news)) > 1):
             continue
         consumed.append(m.span())
         for old_w, new_w in zip(olds, news, strict=True):

@@ -1192,3 +1192,34 @@ def test_a_recipe_override_renumbers_the_units_later_laws_count() -> None:
         "„Произход“ е произход.",
         "„Система“ е система.",
     ]
+
+
+def test_act_wide_words_the_act_does_not_hold_change_nothing() -> None:
+    """ЗЦОРХВ, ДВ бр. 102/2022, § 104: "Навсякъде в закона думите „Министерството на
+    земеделието, храните и горите“ се заменят с „Министерството на земеделието“" in an act
+    whose text still reads "Министерството на земеделието и храните" (renamed by a general
+    rule, no ДВ amendment of the act): applied as nothing, with a warning. A targeted
+    change of words a unit lacks still fails."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Министерството на земеделието и храните води регистъра.",
+            "Чл. 2. Министърът на земеделието и храните издава наредба.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+            "вестник“."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. Навсякъде в закона думите „Министерството на земеделието, храните и горите“ "
+           "се заменят с „Министерството на земеделието“.",
+           "§ 2. В чл. 2 думите „министъра на икономиката“ се заменят с „министъра“.",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА", "§ 3. Законът влиза в сила от 1 юли 2023 г.",
+           "Законът е приет от 49-ото Народно събрание на 1 юни 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    steps = [s for _, s in c.history.steps if s.op.kind == "replace-words"]
+    assert [s.ok for s in steps] == [True, False]
+    assert steps[0].touched == [] and "no occurrence in the act" in steps[0].warnings[0]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-1"] == "Министерството на земеделието и храните води регистъра."

@@ -206,3 +206,12 @@ def test_repeal_list_in_accusative() -> None:
         ("ref", "закон за хазарта", ""),
         ("repeal", "закон за водите", ""),
     ]
+
+
+def test_an_amending_law_without_its_za_is_still_amending() -> None:
+    """ДВ бр. 24/2015 (idMat 93234) titles a ЗИД „Закон изменение и допълнение на Закона за
+    отбраната и въоръжените сили на Република България“: not a law in force of its own."""
+    target = "Закона за отбраната и въоръжените сили на Република България"
+    t = f"Закон изменение и допълнение на {target}"
+    assert scan.title_kind("Народно събрание", t) == "zid"
+    assert scan.zid_target(t) == target

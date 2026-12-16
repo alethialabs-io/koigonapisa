@@ -284,3 +284,54 @@ def test_a_list_of_sentences_deleted() -> None:
     assert [(o.kind, o.sentence) for o in ops] == [
         ("delete-words", "четвърто"), ("delete-words", "трето"), ("delete-words", "второ")
     ]  # fmt: skip
+
+
+def _words_ops(text, ctx=None):
+    ops, out = classify_text(text, ctx or _Ctx(), unit="x")
+    return [(o.kind, o.old, o.new) for o in ops], out
+
+
+def test_word_changes_the_held_back_acts_wrote():
+    # ДВ бр. 15/2022, § 14 (ЗК): one “ closes an inner and the outer quote in every item
+    got, _ = _words_ops(
+        "Навсякъде в закона думите „председателя на Държавна агенция „Електронно управление“ "
+        "и „Държавна агенция „Електронно управление“ се заменят съответно с „министъра на "
+        "електронното управление“ и „Министерството на електронното управление“, а думите "
+        "„председателят на Държавна агенция „Електронно управление“ се заменят с „министърът "
+        "на електронното управление“."
+    )
+    assert sorted(got) == sorted([
+        ("replace-words", "председателя на Държавна агенция „Електронно управление“",
+         "министъра на електронното управление"),
+        ("replace-words", "Държавна агенция „Електронно управление“",
+         "Министерството на електронното управление"),
+        ("replace-words", "председателят на Държавна агенция „Електронно управление“",
+         "министърът на електронното управление"),
+    ])  # fmt: skip
+    # ДВ бр. 17/2026, § 39 (ЗК): the "с" left out
+    o = one("В ал. 4, думите „чл. 15, ал. 6“ се заменят „чл. 15, ал. 7“.")
+    assert (o.kind, o.old, o.new) == ("replace-words", "чл. 15, ал. 6", "чл. 15, ал. 7")
+    # ДВ бр. 31/2018, § 2 (ЗУЗСО): a zone's index; a word and an index in one list
+    assert one("В т. 1 индексът „(Ж)“ се заличава;").old == "(Ж)"
+    got, _ = _words_ops("В т. 5 думата „самостоятелни“ и индексът „(З)“ се заличават;")
+    assert got == [("delete-words", "самостоятелни", None), ("delete-words", "(З)", None)]
+    # ДВ бр. 80/2011 (ЗЗБ): a number added at the end
+    o = one("В чл. 30, ал. 2 накрая се добавя числото „112“.")
+    assert (o.kind, o.new) == ("append-words", "112")
+
+
+def test_a_words_lead_in_and_its_points():
+    """ДВ бр. 80/2009, § 71 (ЗП): "Навсякъде в закона думите:" and points that begin with
+    the quoted words."""
+    got, ctx = _words_ops("Навсякъде в закона думите:")
+    assert got == [] and ctx.words == "Навсякъде в закона думите"
+    ops, _ = classify_text(
+        "„министърът на земеделието и продоволствието“ и „министъра на земеделието и "
+        "продоволствието“ се заменят съответно с „министърът на земеделието и храните“ и "
+        "„министъра на земеделието и храните“.", ctx, unit="x")  # fmt: skip
+    assert [(o.old, o.new, o.everywhere) for o in ops] == [
+        ("министърът на земеделието и продоволствието", "министърът на земеделието и храните",
+         True),
+        ("министъра на земеделието и продоволствието", "министъра на земеделието и храните",
+         True),
+    ]  # fmt: skip

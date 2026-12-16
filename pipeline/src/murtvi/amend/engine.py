@@ -166,6 +166,20 @@ _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶
 _SLASH_FORM_RE = re.compile(r"(?P<a>[А-Яа-я]{4,})/(?P<s>те|та|то|ят|ът|я|а)(?![а-я])")
 
 
+def _balanced(x: str) -> bool:
+    """Whether every „ in a quoted text is closed before the next opens past it: a quote
+    the parser cut wrongly („A“, „B…) is not taken for words the act does not hold."""
+    depth = 0
+    for ch in x:
+        if ch == "„":
+            depth += 1
+        elif ch == "“":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
+
+
 def _slash_form(text: str, k: int) -> str:
     """The short (k=0) or the alternative (k=1) form of every "word/suffix" in ``text``:
     "общински/те" → "общински" / "общинските", "ръководителя/ят" → "ръководителя" /
@@ -1029,6 +1043,28 @@ class ActState:
 
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
         if (
+            op.everywhere
+            and not op.targets
+            and op.kind in ("replace-words", "delete-words")
+            and op.old
+            and _balanced(op.old)
+        ):
+            # "Навсякъде в закона думите „Министерството на земеделието, храните и горите“ се
+            # заменят с „Министерството на земеделието“" (ДВ бр. 102/2022, § 104, ЗЦОРХВ) in an
+            # act whose text never got the name the words quote (a renaming made by a general
+            # rule, or one form of several the instruction lists): there is nothing to change.
+            # The step is applied as nothing and says so; it touches no unit.
+            try:
+                self._words_any(op, change, step)
+            except StepError as e:
+                if not str(e).startswith("text not found"):
+                    raise
+                step.warnings.append(f"no occurrence in the act, nothing changed: {e}")
+            return
+        self._words_any(op, change, step)
+
+    def _words_any(self, op: AmendOp, change: Change, step: Step) -> None:
+        if (
             op.kind == "replace-words"
             and op.old
             and op.new is not None
@@ -1042,7 +1078,7 @@ class ActState:
             for k in (0, 1):
                 variant = replace(op, old=_slash_form(op.old, k), new=_slash_form(op.new, k))
                 try:
-                    self._words(variant, change, step)
+                    self._words_any(variant, change, step)
                     done = True
                 except StepError:
                     pass

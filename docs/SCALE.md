@@ -213,6 +213,36 @@ instruction for another act (ЗНСО). The sample clusters (13 from one article
 | 39 | `zopdnpi-chl-22-al-1-t-13--r1` | dangling | false | НК чл. 219 |
 | 40 | `znfl-zr-par-2-al-4--r1` | misdirected | unsettled | the ДВ бр. 87/2025 text that renumbered § 2 not among the lines shown |
 
+## Cross-act misdirection (#143)
+
+A citation of another corpus act's unit is now read, like one within an act, as the unit
+that stood at the cited number on the day the citing words were enacted
+(`intend_cross_act` in `export/build.py`; the day is kept per reference at prepare time,
+`Prepared.since`, and read against the cited act's history when every act is rebuilt).
+When that unit has since been renumbered and another holds the number, the reference is
+**misdirected**; when nothing holds the number, the finding (absent) names where the text
+went. A unit repealed with another later created at its number keeps the old reading (only
+a renumbering moves the intent). Words older than the cited act (its predecessor) are left
+alone. The kernel's `misdirected` check never looked at which act a reference is in; certify
+emits the intended lineage for every reference, so the new findings are proved like the
+others.
+
+Batch of scale run 49707107166 (`export-2026-12-16-49707107166`) against main's export
+(`export-2026-12-16-49693418292`, compare run 49762078096): 100 references got an intended
+unit; **6 new findings, 0 healed, 0 changed**, all misdirected:
+
+| finding | tier | where the cited text is now |
+|---|---|---|
+| ЗКИ чл. 62, ал. 12, т. 4, б. „г“ → ЗБН ДР § 1, т. 6 | Вероятно | now т. 7 (ДВ бр. 62/2015, from 14.08.2015): the case of #143 |
+| ЗДДС чл. 188, ал. 1 → АПК чл. 60, ал. 6 | За проверка (range member, „ал. 1 – 7“) | now ал. 8 (ДВ бр. 63/2025, from 05.08.2025) |
+| ЗДДС чл. 188, ал. 1 → АПК чл. 60, ал. 7 | Вероятно | now ал. 9 (same law) |
+| ППЗДДС чл. 12, ал. 8 → ЗДДС чл. 25, ал. 8 | Вероятно (a curated правилник's rule: partial facts noted) | now ал. 9 (ДВ бр. 95/2009, from 01.01.2010) |
+| ЗМДВИПОРНСМГ чл. 8, ал. 2 → ЗМВР чл. 187, ал. 7 | За проверка (automatic) | now ал. 8 (ДВ бр. 60/2020, from 11.07.2020) |
+| ЗЗНН чл. 39, ал. 1, т. 5 → ЗАРИДСНПНП чл. 23, ал. 4 | За проверка (automatic) | now ал. 5 (ДВ бр. 9/2020, from 25.01.2020) |
+
+The other acts whose files differ carry only the new `intended` of their references (and
+the index and graph their counts).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

@@ -6887,8 +6887,19 @@ acts:
       - {idMat: 1458, idObj: 266, parliament: null, short: ЗМВР,
          act: "Закон за Министерството на вътрешните работи"}
       # бр. 18/2006
-      - {idMat: 1470, idObj: 267, parliament: null, short: ЗИД на ЗЗО,
-         act: "Закон за изменение и допълнение на Закона за здравното осигуряване"}
+      - idMat: 1470
+        idObj: 267
+        parliament: null
+        short: ЗИД на ЗЗО
+        act: "Закон за изменение и допълнение на Закона за здравното осигуряване"
+        overrides:
+          - {instruction: "§ 3, т. 1, б. „а“", targets: ["chl-40/al-3/t-3"],
+             reason: "the law was adopted in March 2006 and is in force from 1.01.2007; meanwhile ДВ бр. 95/2006 (§ 13, in force 24.11.2006) created a new ал. 2 of чл. 40, and the ал. 2 this § means became ал. 3"}
+          - {instruction: "§ 3, т. 1, б. „б“", targets: ["chl-40/al-3/t-3", "chl-40/al-3/t-4", "chl-40/al-3/t-5", "chl-40/al-3/t-6", "chl-40/al-3/t-7", "chl-40/al-3/t-8", "chl-40/al-3/t-9"],
+             to: ["chl-40/al-3/t-4", "chl-40/al-3/t-5", "chl-40/al-3/t-6", "chl-40/al-3/t-7", "chl-40/al-3/t-8", "chl-40/al-3/t-9", "chl-40/al-3/t-10"],
+             reason: "as т. 1, б. „а“: the points of the former ал. 2, now ал. 3"}
+          - {instruction: "§ 3, т. 2", targets: ["chl-40/al-4"],
+             reason: "as т. 1: the former ал. 3, now ал. 4, which reads „по ал. 2, т. 2 - 9“"}
       # бр. 30/2006
       - {idMat: 1654, idObj: 279, parliament: null, short: ЗИД на ЗЛЗ,
          act: "Закон за изменение и допълнение на Закона за лечебните заведения"}
@@ -6914,8 +6925,18 @@ acts:
       - {idMat: 2858, idObj: 344, parliament: null, short: ЗДВДФЛ,
          act: "Закон за данъците върху доходите на физическите лица"}
       # бр. 105/2006
-      - {idMat: 3008, idObj: 354, parliament: null, short: ЗБНЗОК за 2007 г.,
-         act: "Закон за бюджета на Националната здравноосигурителна каса за 2007 г."}
+      - idMat: 3008
+        idObj: 354
+        parliament: null
+        short: ЗБНЗОК за 2007 г.
+        act: "Закон за бюджета на Националната здравноосигурителна каса за 2007 г."
+        reads:
+          - {line: "вв) думите“2009 г. и следващите години - 50:50“ се заменят с „2009 г. - 55:45“;",
+             as: "вв) думите „2009 г. и следващите години - 50:50“ се заменят с „2009 г. - 55:45“;",
+             reason: "§ 13, т. 2, б. „а“, вв): ДВ opens the quote with a closing one"}
+          - {line: "гг) създава се нов ред “ - 2010 г. и следващите години - 50:50“;",
+             as: "гг) след думите „2009 г. - 55:45“ се добавя „; - 2010 г. и следващите години - 50:50“;",
+             reason: "§ 13, т. 2, б. „а“, гг): a new line of the list of ratios in чл. 40, ал. 1, т. 1, after the one вв) wrote; the list is one text, its lines parted by „;“"}
       # бр. 11/2007
       - {idMat: 3218, idObj: 368, parliament: null, short: ЗИД на ЗЗО,
          act: "Закон за допълнение на Закона за здравното осигуряване"}

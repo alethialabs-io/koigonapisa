@@ -190,6 +190,11 @@ RE_REPLACE_WORDS = _rx(
     + _Q
     + ")"
 )
+#: "В ал. 1 думите „и/или“ се заменят със запетая …" (ДВ бр. 48/2015, § 19, т. 1, ЗЗО чл. 59):
+#: the words give way to a comma
+RE_WORDS_TO_COMMA = _rx(
+    _WORDS + r"\s+(?P<old>" + _Q + r")\s+се\s+заменя(?:т)?\s+(?:със|с)\s+запетая\b"
+)
 #: "…, а думите „Министерството на транспорта“ – с „Министерството на транспорта и
 #: съобщенията“" (ДВ бр. 36/2000, § 3, т. 1, ЗЛЗ): the second pair of a replacement, its
 #: verb left out after a dash
@@ -1558,6 +1563,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             new_w = new_w[wm.end() :]
         kw_rw: dict[str, Any] = {"old": _unquote(m.group("old")), "new": new_w}
         found.append((m.start(), m.end(), "replace-words", kw_rw))
+    for m in RE_WORDS_TO_COMMA.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        found.append((m.start(), m.end(), "replace-words",
+                      {"old": _unquote(m.group("old")), "new": ","}))  # fmt: skip
     for m in RE_REPLACE_WORDS_ELLIPTIC.finditer(rest):
         if not free(m):
             continue

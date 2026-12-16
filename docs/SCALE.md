@@ -447,6 +447,19 @@ its dot in a citation, „чл. 38г, ал. 1, 38д“ read as алинеи, a �
 point. A preliminary sample of the batch before the rebase (run 49836323043, seed 20261221)
 was read 39 of 40 by another reader: the readers differ, and the stricter reading counts.
 
+Final batch on main 20f2440 (with AI review round 1): scale run 49867038274,
+`export-2026-12-16-49867038274`; compare run 49878745542 against main
+(`export-2026-12-16-49827738351`). The same 7 laws clear; still held back: ЗДКИСДПКИ,
+ЗОАРАКСД, ЗУЗСО, ЗПК (annex-table steps keep counting toward the 10 % threshold), and the
+pre-2003 laws main already held back. **Curated acts: no finding new or changed;** 5 healed,
+each a finding AI review round 1 judged false (`data/review/ai`, applied from this batch on:
+ГПК → ЗТР чл. 19, ал. 6 and ЗЗП чл. 186, ал. 4 – 5 ×3; ЗДДС § 15е → ЗВЕРБ чл. 46, т. 4); the
+two curated provisions that read better are those above (ЗСВ чл. 149, ЗДвП чл. 99а, ал. 1).
+Automatic acts: 15 new, 188 healed, 202 changed in 80 acts, most of the healed and changed
+the review's verdicts (a false one removes the finding, a holding one changes its tier).
+(The cancelled batch 49855503574 on e428666 still published `export-2026-12-16-49855503574`;
+it is superseded.)
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

@@ -390,12 +390,17 @@ _FIRST_LETTER_RUN_IN_RE = re.compile(r"(?<=:)\s+(?=аа?\)\s)")
 _STACKED_DOT_RE = re.compile(r"^(„?(?:Чл\.|Член)\s*\d+[а-я])\.(\d{1,2})(?=\.)")
 
 
+_SPACED_LETTER_ART_RE = re.compile(r"^(„?(?:Чл\.|Член)\s*\d{1,3}) ([а-я])\.(?=\s)")
+
+
 def _split_run_ins(lines: list[str]) -> list[str]:
     """Put an article heading and a first point that the HTML runs into the line before
     on lines of their own."""
     out: list[str] = []
     for k, raw in enumerate(lines):
         line = _STACKED_DOT_RE.sub(r"\1\2", raw)
+        # "Чл. 19 г. (1) …" (ДВ бр. 97/2012, § 16, ЗА): the article's letter set apart
+        line = _SPACED_LETTER_ART_RE.sub(r"\1\2.", line)
         m = _HEADING_RUN_IN_RE.match(raw)
         if m and " – " not in m["head"] and " - " not in m["head"]:
             out.append(m["head"])

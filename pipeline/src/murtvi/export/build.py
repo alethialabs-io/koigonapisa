@@ -2288,6 +2288,23 @@ def _where_now(units: list[Unit], lineage: int | None, as_of: str) -> Unit | Non
     return None
 
 
+def _deferred_together(r: Reference, src_unit: Unit | None, tgt_unit: Unit | None) -> bool:
+    """A citation of a unit not yet in force, both written by the same ДВ issue: the law
+    put the cited unit in force later on purpose ("чл. 12 – 23 … влизат в сила 9 месеца след
+    обнародването", ЗППИ ПЗР § 8); the citation waits for it."""
+    if src_unit is None or tgt_unit is None:
+        return False
+    pend = next((v for v in tgt_unit.versions if v.status == "pending"), None)
+    cit = _version_at(src_unit, r.live.from_)
+    return (
+        pend is not None
+        and cit is not None
+        and pend.cause.dv is not None
+        and cit.cause.dv is not None
+        and (pend.cause.dv.number, pend.cause.dv.year) == (cit.cause.dv.number, cit.cause.dv.year)
+    )
+
+
 def _version_at(u: Unit | None, date: str) -> Version | None:
     if u is None:
         return None
@@ -2497,6 +2514,12 @@ DELIBERATE_REASON: dict[str, tuple[str, str]] = {
         "The citing text ceases before the cited provision enters into force: the words never"
         " meant it.",
     ),
+    "deferred-together": (
+        "Цитираната разпоредба още не е влязла в сила, но е приета със същия брой на ДВ като"
+        " цитиращия текст: законът нарочно я пуска по-късно.",
+        "The cited provision is not yet in force, but came with the citing text in the same"
+        " ДВ issue: the law puts it in force later on purpose.",
+    ),
     "range-gap": (
         "Разпоредбата е вътре в диапазон, написан, когато тя вече не е действала: диапазонът"
         " я прескача умишлено, а другите му разпоредби действат.",
@@ -2574,6 +2597,9 @@ def build_findings(
             continue
         if kind == "pending" and _never_meets(r, tgt_unit):
             kept.append(_deliberate(r, kind, "no-overlap", broken))
+            continue
+        if kind == "pending" and _deferred_together(r, by_slug.get(r.src.slug), tgt_unit):
+            kept.append(_deliberate(r, kind, "deferred-together", broken))
             continue
         tgt_v = _version_at(tgt_unit, broken) if broken else None
         if kind == "absent" and tgt_v is None and broken:

@@ -574,3 +574,33 @@ def test_a_new_dyal_before_the_old_one_moves_in_a_later_paragraph() -> None:
     assert (nodes["chast-2/dyal-2"].heading, nodes["chast-2/dyal-3"].heading) == (
         "Нови", "Дружества")  # fmt: skip
     assert (nodes["chl-3"].parent, nodes["chl-4"].parent) == ("chast-2/dyal-2", "chast-2/dyal-3")
+
+
+def test_an_articles_letter_set_apart() -> None:
+    """ДВ бр. 97/2012, § 16 on ЗА: „Създават се чл. 19б, 19в и 19 г:“ + „Чл. 19 г. (1) …“
+    (nine false findings into чл. 19г)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 19а. Едно.", "Чл. 20. Две.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. Създават се чл. 19б, 19в и 19 г:", "„Чл. 19б. Б.", "Чл. 19в. В.",
+           "Чл. 19 г. (1) Г.", "(2) Д.“", "§ 2. В чл. 19 г ал. 2 се отменя.",
+           *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (97, "2012-12-07", zid))
+    assert c.failed == []
+    v = c.history.versions
+    assert (v["chl-19g/al-1"][-1].node.text, v["chl-19g/al-2"][-1].status) == ("Г.", "repealed")
+
+
+def test_a_pending_unit_cited_by_the_law_that_defers_it(registry: Registry) -> None:
+    """ЗППИ ПЗР § 8: „чл. 12 – 23 … влизат в сила 9 месеца след обнародването“, cited from
+    articles in force now: no finding, a deliberate reference („deferred-together“)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Прилага се чл. 2.", "Чл. 2. Две.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с"
+            " изключение на чл. 2, който влиза в сила от 1 януари 2030 г."]  # fmt: skip
+    act = finish_act(prepare_act(_consolidate(base), registry, "2026-12-14"), "2026-12-14")
+    assert act.findings == []
+    assert [(d.tgt.slug, d.rule) for d in act.deliberate or []] == [
+        ("chl-2", "deferred-together")]  # fmt: skip

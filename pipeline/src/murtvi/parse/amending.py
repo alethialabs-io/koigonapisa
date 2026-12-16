@@ -1144,6 +1144,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     head, tail = (text, "") if q < 0 else (text[:q], text[q:])
     # "Досегашната ал. 6 става ал 7." (ДВ бр. 71/2019, § 1, ЗВР чл. 24): the dot left out
     head = _NO_DOT_RE.sub(r"\1. ", head)
+    # "Създават се чл. 19б, 19в и 19 г:" (ДВ бр. 97/2012, § 16, ЗА): a letter set apart
+    head = regex.sub(
+        r"(\b(?:[Чч]л\.|[Чч]ленове)\s*[^:;]*?\d{1,3}) ([а-я])"
+        r"(?=\s*[:,;]|\s+и\s|\s+(?:ал|т)\.|\s+се\s|\s*$)",
+        r"\1\2",
+        head,
+    )
     # "Създава се чл. 251г.1:" (ДВ бр. 103/2016, ЗЕС): a stacked suffix printed with a dot
     head = regex.sub(r"(\b[Чч]л\.\s*\d+[а-я])\.(\d{1,2})\b(?![.,]\d)", r"\1\2", head)
     text = _WORD_NUMBER_RE.sub(r"\1 ", head) + tail

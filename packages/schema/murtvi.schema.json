@@ -676,7 +676,8 @@
             "recreated-together",
             "predecessor-act",
             "no-overlap",
-            "range-gap"
+            "range-gap",
+            "deferred-together"
           ]
         },
         "brokenSince": {

@@ -6355,8 +6355,8 @@ acts:
               text: dvpdf/zid-zvo-1999-60.txt,
               textSha256: 110ebfc2e6ac3604d3560462774201a5c3bff4994aa612e21b961a71857d65b3}
         reads:
-          - {line: "§ 49. Глава десета „Акредитация на висшите училища“ се изменя така: “ Г л а в а", as: "§ 49. Глава десета „Акредитация на висшите училища“ се изменя така:",
-             reason: "§ 49: the cut runs the opening quote and the letter-spaced „Г л а в а“ of the new heading into the instruction"}
+          - {line: "§ 49. Глава десета „Акредитация на висшите училища“ се изменя така: “ Г л а в а", as: "§ 49. Глава десета с чл. 75 – 88 се изменя така:",
+             reason: "§ 49: the cut runs the opening quote and the letter-spaced „Г л а в а“ of the new heading into the instruction; read as replacing the chapter with its articles, чл. 75 – 88 both in the old chapter and in the new"}
           - {line: "десета", as: "„Глава десета",
              reason: "§ 49: the rest of the new heading's first line (see the line before)"}
           - {line: "(2) Акредитацията е с валидност 5 години, когато получената оценка е „много добра“ или „добра“ и с валидност до 3 години при – “задоволителна“ оценка.",

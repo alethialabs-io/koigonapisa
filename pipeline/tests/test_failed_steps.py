@@ -1634,3 +1634,26 @@ def test_a_paragraph_struck_out_is_repealed() -> None:
     )  # fmt: skip
     assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
     assert c.history.versions["chl-1/al-2"][-1].status == "repealed"
+
+
+def test_a_chapter_replaced_with_its_articles() -> None:
+    # ДВ бр. 60/1999, § 49 (ЗВО): "Глава десета … се изменя така: „Глава десета
+    # АКРЕДИТАЦИЯ НА ВИСШИТЕ УЧИЛИЩА Чл. 75. … Чл. 88. …“", read as "Глава десета с чл. 75 – 88"
+    base = ["ЗАКОН", "за примерните препратки", "Глава първа", "ОБЩИ", "Чл. 1. Едно.",
+            "Глава втора", "АКРЕДИТАЦИЯ", "Чл. 2. Две.", "Чл. 3. Три.", "Глава трета", "ДРУГИ",
+            "Чл. 4. Четири.", "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)", "§ 1. Глава втора с чл. 2 – 3 се изменя така:",
+           "„Глава втора", "АКРЕДИТАЦИЯ НА ВИСШИТЕ УЧИЛИЩА", "Чл. 2. (1) Нова две.", "(2) Още.",
+           "Чл. 3. Нова три.“", "§ 2. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zi-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    last = {s: v[-1].node for s, v in c.history.versions.items()}
+    assert last["glava-2"].heading == "АКРЕДИТАЦИЯ НА ВИСШИТЕ УЧИЛИЩА"
+    assert last["chl-2/al-1"].text == "Нова две." and last["chl-2/al-1"].parent == "chl-2"
+    assert last["chl-4"].text == "Четири."

@@ -1572,6 +1572,15 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # "Приложение № 1 към чл. 8, ал. 4 се изменя така:" (ДВ бр. 17/2019, § 2, т.
             # 100): an annex, which our paths do not model; never the unit it is attached to
             found.append((mr.start(), mr.end(), "unparsed", {"targets": [], "note": "annex"}))
+        elif (
+            hm := regex.match(r"\s*((?:Глава|Раздел)\s.*?)\s+с\s+(?=чл\.)", rest[: mr.start()])
+        ) and (h := parse_heading(hm.group(1).strip())) is not None:
+            # "Глава десета с чл. 75 – 88 се изменя така: „Глава десета …“" (ДВ бр. 60/1999,
+            # § 49, ЗВО): the heading is replaced with its articles
+            hp = (*ctx.path, h[0]) if h[0].t == "section" and ctx.path else (h[0],)
+            arts = _resolve(ctx, _citations(rest[hm.end() : mr.start()]))
+            found.append((mr.start(), mr.end(), "replace",
+                          {"payload": payload, "targets": [hp, *arts]}))  # fmt: skip
         else:
             found.append((mr.start(), mr.end(), "replace", {"payload": payload}))
     if (

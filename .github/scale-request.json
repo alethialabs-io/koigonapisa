@@ -1,1 +1,1 @@
-{"job": "compare", "from_run": "49886243304", "compare": "62560b26d7c9ddfa8628373c3873c6dd44496169"}
+{"job": "batch", "from_run": "49656831806", "as_of": "2026-12-16", "compare": "main", "shards": "16", "publish": true, "try": 6}

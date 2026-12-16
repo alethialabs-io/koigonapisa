@@ -1657,10 +1657,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             heading = parse_heading(what)
             headings = [heading] if heading is not None else []
             if heading is None and (
-                mh := regex.match(r"^раздели\s+(\S+)\s+и\s+(\S+)$", what.strip(), regex.I)
+                mh := regex.match(
+                    r"^раздели\s+((?:\S+,\s*)*\S+)\s+и\s+(\S+)$", what.strip(), regex.I
+                )
             ):
-                # "В глава девета се създават раздели Iа и Iб:" (ДВ бр. 62/2016, § 86)
-                hs = [parse_heading(f"раздел {x}") for x in mh.groups()]
+                # "В глава девета се създават раздели Iа и Iб:" (ДВ бр. 62/2016, § 86); "…
+                # след чл. 73 се създават раздели VIа, VIб и VIв:" (ДВ бр. 95/2009, § 43, ЗАДС)
+                names = [*regex.split(r",\s*", mh.group(1)), mh.group(2)]
+                hs = [parse_heading(f"раздел {x}") for x in names]
                 headings = [h for h in hs if h is not None] if all(hs) else []
             named = regex.match(
                 r"^наименование(?:\s+(?P<h>(?:раздел|глава)\s+\S+))?$", what.strip(), regex.I

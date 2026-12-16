@@ -645,3 +645,19 @@ def test_a_second_sentence_in_the_letters_of_a_point() -> None:
     c = _consolidate(base, (17, "2020-02-25", zid))
     assert c.failed == []
     assert "по смисъла на т. 90, букви" in c.history.versions["dr/par-1/t-68a/b-b"][-1].node.text
+
+
+def test_three_razdeli_created_at_once() -> None:
+    """ДВ бр. 95/2009, § 43 on ЗАДС: „В глава четвърта след чл. 73 се създават раздели VIа,
+    VIб и VIв:“ (чл. 73а – 73н were never created: 4 false)."""
+    base = ["ЗАКОН", "за примерните препратки", "Глава четвърта", "Акцизи", "Раздел VI",
+            "Склад", "Чл. 73. Едно.", "Раздел VII", "Друго", "Чл. 74. Две.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 43. В глава четвърта след чл. 73 се създават раздели VIа, VIб и VIв:",
+           "„Раздел VIа", "Първи", "Чл. 73а. А.", "Раздел VIб", "Втори", "Чл. 73б. Б.",
+           "Раздел VIв", "Трети", "Чл. 73в. В.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (95, "2009-12-01", zid))
+    assert c.failed == []
+    n = c.history.final.nodes
+    assert (n["chl-73a"].parent, n["chl-73v"].parent) == ("glava-4/razdel-6a", "glava-4/razdel-6v")

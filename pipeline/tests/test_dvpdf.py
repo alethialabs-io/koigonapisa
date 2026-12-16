@@ -130,6 +130,14 @@ def test_denominate_leva() -> None:
     assert denominate_leva("от 20 до 150 лв.; чл. 1000") == "от 20 до 150 лв.; чл. 1000"
 
 
+def test_denominate_scaled_leva() -> None:
+    # ЗЛЗ чл. 111, ал. 4 (ДВ бр. 62/1999) "не повече от 300 млн. лв.", which the ЗИД of бр.
+    # 108/2000 quotes as „300 хил. лв.“
+    assert denominate_leva("не повече от 300 млн. лв.") == "не повече от 300 хил. лв."
+    assert denominate_leva("до 2 млрд. лв.") == "до 2 млн. лв."
+    assert denominate_leva("до 5 хил. лв. и 5000 лв.") == "до 5 лв. и 5 лв."
+
+
 def test_pdf_material_lines_keeps_hyphen_after_digit() -> None:
     # ДВ бр. 26/2000 (Закон за пътищата), ПЗР § 12: "в 6-" at a line end, "месечен" next
     issue = """УКАЗ № 81

@@ -140,7 +140,7 @@ def _rx(pattern: str) -> regex.Pattern[str]:
 
 
 #: "В т. 1 индексът „(Ж)“ се заличава" (ДВ бр. 31/2018, ЗУЗСО, the zones' indices)
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|индексът|индекса|индексите|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|частицата|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|индексът|индекса|индексите|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
@@ -189,6 +189,12 @@ RE_REPLACE_WORDS = _rx(
     + r"(?:числото\s+|думите\s+|думата\s+|съюза\s+)?(?P<new>"
     + _Q
     + ")"
+)
+#: "…, а думите „Министерството на транспорта“ – с „Министерството на транспорта и
+#: съобщенията“" (ДВ бр. 36/2000, § 3, т. 1, ЗЛЗ): the second pair of a replacement, its
+#: verb left out after a dash
+RE_REPLACE_WORDS_ELLIPTIC = _rx(
+    r",\s+а\s+" + _WORDS + r"\s+(?P<old>" + _Q + r")\s+[–-]\s+(?:с|със)\s+(?P<new>" + _Q + ")"
 )
 #: Fallback for unbalanced nested quotes: ДВ often closes an inner and the outer
 #: quote with a single “ ("думите „… буква „б“ се заменят с „…“").
@@ -1414,6 +1420,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             new_w = new_w[wm.end() :]
         kw_rw: dict[str, Any] = {"old": _unquote(m.group("old")), "new": new_w}
         found.append((m.start(), m.end(), "replace-words", kw_rw))
+    for m in RE_REPLACE_WORDS_ELLIPTIC.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        found.append((m.start(), m.end(), "replace-words",
+                      {"old": _unquote(m.group("old")), "new": _unquote(m.group("new"))}))  # fmt: skip
     for m in RE_READ_AS.finditer(rest):
         if not free(m):
             continue

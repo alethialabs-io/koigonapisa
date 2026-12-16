@@ -358,6 +358,11 @@ _NUM = r"\d{1,3}(?:\s\d{3})+|\d{4,}"
 _LEVA_RE = re.compile(rf"(?:(?P<a>{_NUM})(?P<mid>\s+до\s+))?(?P<b>{_NUM})(?P<tail>\s+лв\.|\s+лева)")
 
 
+#: "300 млн. лв.": a whole number of thousands, millions or billions of leva
+_SCALED_LEVA_RE = re.compile(r"(?<![\d,])(?P<n>\d+)(?P<sp>\s+)(?P<unit>хил|млн|млрд)\.\s+лв\.")
+_SCALE_DOWN = {"хил": "", "млн": "хил. ", "млрд": "млн. "}
+
+
 def _thousandth(num: str) -> str:
     n = int(re.sub(r"\s", "", num))
     whole, rest = divmod(n, 1000)
@@ -374,7 +379,10 @@ def denominate_leva(line: str) -> str:
         a = f"{_thousandth(m['a'])}{m['mid']}" if m["a"] else ""
         return f"{a}{_thousandth(m['b'])}{m['tail']}"
 
-    return _LEVA_RE.sub(one, line)
+    # "не повече от 300 млн. лв." → "300 хил. лв." (ЗЛЗ чл. 111, ал. 4, ДВ бр. 62/1999, as
+    # the ЗИД of бр. 108/2000 quotes it), after the plain amounts: "5 хил. лв." → "5 лв."
+    line = _LEVA_RE.sub(one, line)
+    return _SCALED_LEVA_RE.sub(lambda m: f"{m['n']}{m['sp']}{_SCALE_DOWN[m['unit']]}лв.", line)
 
 
 __all__ = [

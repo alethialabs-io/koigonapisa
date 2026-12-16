@@ -5942,11 +5942,17 @@ acts:
     # with `murtvi parse dv-pdf` (the PDFs have a text layer) and committed under
     # data/dvpdf/; the PDF and the text are pinned by sha256. Issues 2003–2009 have no
     # parliament.bg entries: idObj from the ДВ issue search (dv.find_issue), idMat from the
-    # issue's contents (the law that names ЗЛЗ followed by "(обн." / "(ДВ").
+    # issue's contents (the law that names ЗЛЗ followed by "(обн." / "(ДВ"). The act was
+    # adopted on 24.06.1999 with amounts in old leva and promulgated on 9.07.1999, after the
+    # denomination of the lev (Закон за деноминация на лева, ДВ бр. 20/1999, чл. 1–2: from
+    # 5.07.1999 1000 old leva are 1 lev for every amount fixed in leva, by force of law).
+    # `denominate` reads its amounts as denominated ("от 100 000 до 300 000 лв." → "от 100 до
+    # 300 лв.", "300 млн. лв." → "300 хил. лв."), which is what бр. 108/2000 and 70/2004
+    # quote; the committed text is unchanged.
     base:
       pdf: {idFileAtt: 191072, sha256: 81b109f387ff2b7618aaf81781002febfd20687ca389fc9f73375881dd10b894,
             year: 1999, number: 62, date: "1999-07-09", idObj: 5030,
-            text: dvpdf/zlz-1999-62.txt,
+            text: dvpdf/zlz-1999-62.txt, denominate: true,
             textSha256: d1e2ae57c0da1082ecc62bc46e9e3ade7e26d0ac6b0407f01eef81c34d6fcf52}
     amendments:
       # бр. 88/1999: the Закон за допълнение (Параграф единствен). The issue sets it beside the

@@ -97,6 +97,8 @@ _UNKNOWN_ACT_RE = re.compile(
     r"регламента|директивата|протокола)\w*)"
 )
 #: After "предложение първо" or "във връзка с", an алинея is of the article just cited
+#: ", с изключение на " right after a citation: what follows is inside the unit it named
+_EXCEPT_RE = re.compile(r"\s*,?\s*с\s+изключение\s+на\s+")
 _SAME_ART_AFTER_RE = re.compile(
     r"(?:(?:предложение|изречение)\s+\w+\s*(?:,|и)|във\s+връзка\s+с)\s*$"
 )
@@ -680,6 +682,21 @@ def extract_refs(
                 Target((last_art, *t.start), (last_art, *t.end) if t.end else None)
                 if t.start and t.start[0].t == "para" else t
                 for t in cm.targets
+            ))  # fmt: skip
+        elif (
+            last_path is not None
+            and covered
+            and last_cited_act == act
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t in ("item", "letter")
+            and _EXCEPT_RE.fullmatch(text[covered[-1][1] : k.start()])
+            and any(seg_rank(x) < seg_rank(cm.targets[0].start[0]) for x in last_path)
+        ):
+            # "по чл. 18, ал. 4, т. 4, с изключение на буква „б“, подбукви „аа“ и „бб“"
+            # (ЗПООПЗПЕС чл. 64, ал. 3, т. 1): the буква of the point just cited
+            up = tuple(x for x in last_path if seg_rank(x) < seg_rank(cm.targets[0].start[0]))
+            cm = replace(cm, targets=tuple(
+                Target((*up, *t.start), (*up, *t.end) if t.end else None) for t in cm.targets
             ))  # fmt: skip
         elif (mb := _BARE_ART_RE.search(text[: k.start()])) and cm.targets[0].start[0].t == "para":
             # "съгласно 143я10, ал. 9 и 10": an article number without "чл." (a drafting

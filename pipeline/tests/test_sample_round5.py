@@ -545,3 +545,13 @@ def test_the_annexes_replaced_are_not_the_point_they_are_attached_to() -> None:
     (o,) = classify_text("Приложенията към чл. 4, т. 2 се изменят така:", _Ctx(), unit="§ 41",
                          payload=["„Приложение I", "Текст.“"])[0]  # fmt: skip
     assert (o.kind, o.targets, o.note) == ("unparsed", [], "annex")
+
+
+def test_an_exception_inside_the_point_just_cited(registry: Registry) -> None:
+    """ЗПООПЗПЕС чл. 64, ал. 3, т. 1: „по чл. 18, ал. 4, т. 4, с изключение на буква „б“,
+    подбукви „аа“ и „бб““: the буква of чл. 18, ал. 4, т. 4, not of the citing point."""
+    src = parse_slug("chl-64/al-3/t-1")
+    refs = extract_refs("продукти по чл. 18, ал. 4, т. 4, с изключение на буква „б“, подбукви "
+                        "„аа“ и „бб“;", act="zpoopzpes", src=src, registry=registry)  # fmt: skip
+    assert [path_slug(m.path) for m in refs] == [
+        "chl-18/al-4/t-4", "chl-18/al-4/t-4/b-b/b-aa", "chl-18/al-4/t-4/b-b/b-bb"]  # fmt: skip

@@ -17,7 +17,10 @@ describe("committee cleanup lists (#70)", () => {
   });
 
   it("lists every non-signal finding, oldest break first, and counts signals", () => {
-    const breaks = acts.reduce((n, a) => n + a.findings.filter((f) => f.tier !== "signal").length, 0);
+    // committees lead curated acts; an automatic act's reviewed finding is in no list
+    const breaks = acts
+      .filter((a) => a.summary.slug in COMMITTEES.acts)
+      .reduce((n, a) => n + a.findings.filter((f) => f.tier !== "signal").length, 0);
     expect(lists.reduce((n, l) => n + l.total, 0)).toBe(breaks);
     for (const a of lists.flatMap((l) => l.acts)) {
       expect(a.breaks.every((f) => f.tier !== "signal")).toBe(true);

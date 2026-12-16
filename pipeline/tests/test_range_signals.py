@@ -30,7 +30,11 @@ def test_interior_of_a_range() -> None:
 
 def test_real_findings() -> None:
     zdvp, sk, nk = _tiers("zdvp"), _tiers("sk"), _tiers("nk")
-    assert zdvp["zdvp-chl-171-t-1-b-z--r5"] == "signal"  # б. „д“ inside „а“ – „ж“
+    # б. „д“ inside „а“ – „ж“: a signal, or a deliberate reference when its gap predates the
+    # range (range-gap)
+    kept = {d.reference for d in _act("zdvp").deliberate or [] if d.rule == "range-gap"}
+    assert zdvp.get("zdvp-chl-171-t-1-b-z--r5", "signal") == "signal"
+    assert "zdvp-chl-171-t-1-b-z--r5" in zdvp or "zdvp-chl-171-t-1-b-z--r5" in kept
     assert zdvp["zdvp-chl-189e-al-13--r4"] == "probable"  # ал. 13 begins „ал. 13 – 16“
     assert sk["sk-chl-106-al-1-t-1--r7"] == "probable"  # named in an enumeration
     # ГПК чл. 329, ал. 2 and ЗСВ чл. 175б, ал. 2 were corrected in round 0 (C-2026-013, 016)

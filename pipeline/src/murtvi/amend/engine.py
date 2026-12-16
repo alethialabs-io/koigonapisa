@@ -2369,9 +2369,11 @@ class ActState:
         for _, _, ns in moving:
             for n in ns:
                 del self.nodes[n.slug]
+        renamed: dict[str, str] = {}
         for src, dst, ns in moving:
             for n in ns:
                 new_path = (*dst, *n.path[len(src) :])
+                renamed[n.slug] = path_slug(new_path)
                 moved = replace(
                     n,
                     path=new_path,
@@ -2382,6 +2384,12 @@ class ActState:
                 )
                 self.nodes[moved.slug] = moved
                 step.touched.append(moved.slug)
+        if any(RANK[src[-1].t] < 0 for src, _, _ in moving):
+            # "Досегашната глава деветнадесета става глава двадесет и трета" (ДВ бр.
+            # 109/2013, § 60, ЗДКИСДПКИ): the articles under a heading name it as their parent
+            for m in self.nodes.values():
+                if m.parent in renamed and m.slug not in renamed.values():
+                    m.parent = renamed[m.parent]
         if named and len(op.targets) == 1 and self.live(op.targets[0]) is None:
             # "Досегашната т. 6 „съдебните изпълнители …“ става т. 9" (ДВ бр. 98/2016, § 17,
             # ЗКИ чл. 56а, ал. 3), where бр. 59 and 62/2016 each created a т. 6 the same day:

@@ -1085,6 +1085,38 @@ _WORDS_LEAD_RE = regex.compile(
 )
 
 
+#: "Досегашната глава деветнадесета става глава двадесет и трета.", "Досегашният дял втори
+#: на част трета става дял трети." (ДВ бр. 109/2013, §§ 58 – 67, ЗДКИСДПКИ)
+_HEADING_RENUMBER_RE = regex.compile(
+    r"^[Дд]осегашн(?:ата|ият)\s+(?P<a>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
+    r"(?:\s+(?:на|от)\s+(?P<of>(?:част|глава)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?))?"
+    r"\s+става\s+(?P<b>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)\s*\.?\s*$"
+)
+
+
+def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
+    """A heading that gets a new number: a дял of its част, a раздел of its глава, a глава."""
+    m = _HEADING_RENUMBER_RE.match(text.strip())
+    if m is None:
+        return None
+    a, b = parse_heading(m["a"]), parse_heading(m["b"])
+    if a is None or b is None or a[1] or b[1] or a[0].t != b[0].t:
+        return None
+    outer: Path = ()
+    if a[0].t in ("division", "section"):
+        want = "part" if a[0].t == "division" else "chapter"
+        if m["of"]:
+            o = parse_heading(m["of"])
+            if o is None or o[1] or o[0].t != want:
+                return None
+            outer = (o[0],)
+        else:
+            outer = tuple(x for x in ctx.path if x.t == want)[:1]
+            if not outer:
+                return None
+    return (*outer, a[0]), (*outer, b[0])
+
+
 #: "Точка 28 от приложението към чл. 9, ал. 1, т. 2 се изменя така:": a unit of an annex
 _UNIT_OF_ANNEX_RE = regex.compile(
     r"^(?P<unit>(?:[Тт]очк[аи]|т\.)\s*\d+[а-я]?(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)*)\s+от\s+"
@@ -1147,6 +1179,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         if (of := _OF_UNIT_RE.match(units)) is not None:
             units = f"в {of['y']} {of['x']}"
         text = f"В {rf['act']} {units} се отменя{rf['pl'] or ''}."
+    if (hr := _heading_renumber(text, ctx)) is not None:
+        src_h, dst_h = hr
+        return [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],
+                        to=[dst_h])], ctx  # fmt: skip
     _LETTERED.clear()
     ops, out = _classify_text(text, ctx, unit=unit, payload=payload,
                               in_supplementary=in_supplementary)  # fmt: skip
@@ -1693,10 +1729,23 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # § 18, after § 17 created a new глава осемнадесета): the old one, by its number
         head = regex.sub(r"^\s*[Дд]осегашн(?:ата|ият|ото|ия|а)\s+(\w)", lambda x: x[1].upper(),
                          subject)  # fmt: skip
-        if regex.match(r"\s*(?:Част|Дял|Глава)\b", head) and (h := parse_heading(head)):
+        cap = head.strip()[:1].upper() + head.strip()[1:]
+        if regex.match(r"\s*(?:Част|Дял|Глава)\b", cap) and (h := parse_heading(cap)):
             # "Глава двадесет и шеста с чл. 368 и 369 се отменя" (ДВ бр. 32/2010): the
-            # chapter goes with its articles (a new one may be created in its place)
-            kw_rep["targets"] = [(h[0],), *kw_rep.get("targets", [])]
+            # chapter goes with its articles (a new one may be created in its place); "В част
+            # трета дял първи с чл. 171 – 193 се отменя" (ДВ бр. 109/2013, § 55, ЗДКИСДПКИ):
+            # a дял of its част
+            hp: Path = (h[0],)
+            if h[0].t == "division":
+                mp = regex.search(r"\b(?:на|от)\s+(част\s+\S+)", subject)
+                pp = parse_heading(mp.group(1)) if mp else None
+                part = (
+                    (pp[0],)
+                    if pp and pp[0].t == "part"
+                    else tuple(x for x in ctx.path if x.t == "part")[:1]
+                )
+                hp = (*part, h[0])
+            kw_rep["targets"] = [hp, *kw_rep.get("targets", [])]
         elif (
             in_chapter
             and regex.match(r"\s*[Рр]аздел\b", subject)

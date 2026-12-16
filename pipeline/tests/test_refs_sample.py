@@ -163,3 +163,33 @@ def test_a_section_of_another_zone_and_an_article_without_alineas(registry):
     # ЗКС чл. 26, ал. 3 (ДВ бр. 108/2006): чл. 27 has points, no алинеи
     assert got("Решенията на комисията по чл. 27, ал. 1, т. 3 се приемат", registry,
                src="чл. 26, ал. 3", exists=ex) == [("auto", "chl-27/t-3")]  # fmt: skip
+
+
+def test_points_continuing_this_acts_citation_are_not_the_closing_acts(registry):
+    # ЗДДФЛ чл. 73, ал. 1, т. 4: "т. 23" continues "чл. 13, ал. 1", whatever act the list of
+    # points closes with
+    have = {"chl-13/al-1/t-6", "chl-13/al-1/t-22", "chl-13/al-1/t-23", "chl-13/al-1/t-24"}
+    ex = lambda p: path_slug(p) in have  # noqa: E731
+    text = "по чл. 13, ал. 1, т. 6 и 22, дневните пари по т. 23, когато …, т. 24 в полза на"
+    rs = got(text, registry, src="чл. 73, ал. 1, т. 4", exists=ex, sibling=("kso", None))
+    assert ("auto", "chl-13/al-1/t-23") in rs and not any(a == "kso" for a, _ in rs)
+
+
+def test_round_three_patterns(registry):
+    # ЗМДВИПОРНСМГ чл. 14 (ДВ бр. 28/2020): "от същата наредба" is not the law cited before
+    text = ("изискванията на глава трета, раздел II от Наредбата за условията и реда за "
+            "съставяне на списък на медицинските изделия по чл. 30а от Закона за медицинските "
+            "изделия, както и чл. 34, ал. 1, т. 2 от същата наредба")  # fmt: skip
+    rs = got(text, registry, src="чл. 14")
+    assert rs[-1] == (UNRESOLVED, "chl-34/al-1/t-2")
+    # ЗББР, ПЗР § 5: "чл. 44, втори параграф, буква „б“" of an EU regulation
+    rs = got("съгласно чл. 44, втори параграф, буква „б“, т. ii", registry, src="§ 5")
+    assert rs and {a for a, _ in rs} == {UNRESOLVED}
+    # ЗВПКИИП чл. 98, ал. 3: "по ал. 1 съгласно този закон" is ал. 1 of чл. 98
+    rs = got("органа за преструктуриране по ал. 1 съгласно този закон.", registry,
+             src="чл. 98, ал. 3", exists=lambda p: True)  # fmt: skip
+    assert rs == [("auto", "chl-98/al-1")]
+    # ЗЕСМФИ, ПЗР § 4, ал. 3, т. 2: "е" after quoted letters is the verb
+    rs = got("по т. 1, букви „а“ и „б“, е по-малък", registry, src="§ 4, ал. 3, т. 2",
+             exists=lambda p: True)  # fmt: skip
+    assert rs and not any(p.endswith("b-e") for _, p in rs)

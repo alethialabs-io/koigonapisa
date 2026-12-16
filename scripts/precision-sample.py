@@ -38,7 +38,7 @@ from murtvi.sources.fetcher import Fetcher
 from murtvi.sources.http import PoliteClient
 from murtvi.store import RawStore
 
-CAP = 2500
+CAP = 5000  # an article text in full, mostly: a cut one left round 2 four times unsettled
 
 
 def load_act(export: Path, slug: str, cache: dict[str, Any]) -> dict | None:
@@ -138,7 +138,7 @@ def evidence(fx: Fetcher, recipe: dict, title: str, label: str, live: list[int])
                 hits.append(text)
         if hits:
             out.append(f"  - **{role}** ДВ бр. {m.issue_number} от {m.issue_date}, {m.title[:90]} ({url})")
-            out += [f"    > {cut(h, 1800)}" for h in hits[:4]]
+            out += [f"    > {cut(h, 4000)}" for h in hits[:4]]
     return out or ["  (no ДВ material of the recipe names this article)"]
 
 

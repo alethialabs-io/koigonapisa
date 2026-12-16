@@ -215,7 +215,8 @@ _REDIRECT_RE = re.compile(
 #: A parenthetical aside after a citation, the list of articles going on after it: "по чл.
 #: 6, ал. 3 (включително …), чл. 7, ал. 4 и чл. 9, ал. 3 от закона"
 _ASIDE_IN_LIST_RE = re.compile(r"\s*\([^()]{1,120}\)\s*(?:,|\bи\b|\bили\b)\s*(?=чл\.|член\b)")
-_EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*параграф")
+#: (or "чл. 44, втори параграф, буква „б“", ЗББР, ПЗР § 5, of Регламент (ЕО) № 1083/2006)
+_EU_PARAGRAPH_RE = re.compile(r"(?:чл\.|член)\s*\d+\w*,\s*(?:[а-я]+\s+)?параграф")
 _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+[а-я]\d*),\s*$")
 #: "по чл. 387, ал. 3, предложение първо, 388, ал. 1 и 391" (НК чл. 396): after a
 #: "предложение" or "изречение" the list of articles goes on without "чл."
@@ -372,6 +373,31 @@ _LONE_LETTER_RE = re.compile(
 )
 
 
+_KINDS = ("закон", "кодекс", "наредба", "правилник", "регламент", "директива")
+
+
+def _same_kind(
+    other: tuple[str, str | None] | None, same: str, registry: Registry
+) -> tuple[str, str | None] | None:
+    """The act cited before, when "от същия закон/същата наредба" can name it: "… от
+    Наредбата за условията … по чл. 30а от Закона за медицинските изделия …, чл. 34, ал. 1,
+    т. 2 от същата наредба" (ЗМДВИПОРНСМГ чл. 14) is the наредба's, not the law's."""
+    if other is None:
+        return None
+    word = same.rsplit(maxsplit=1)[-1].lower()
+    if word not in _KINDS:
+        return other  # "акт": any act
+    name = other[1] or ""
+    if other[0] in registry and other[0] != UNRESOLVED:
+        name = registry.get(other[0]).title
+    if any(w.lower().startswith(word) for w in name.split()[:4]):
+        return other
+    # a law cited by its acronym ("ЗОП") is a закон or a кодекс; trust it for those
+    if word in ("закон", "кодекс") and re.fullmatch(r"[А-Я]{2,}[а-я]?[А-Я]*", name):
+        return other
+    return None
+
+
 def _next_act(
     text: str,
     pos: int,
@@ -420,7 +446,10 @@ def _next_act(
             # "… по чл. 5, ал. 2, т. 1 – 6, т. 7, предложение първо, т. 10 – 13 и 17 от същия
             # закон" (ЗЕЕ чл. 30а, ал. 1, after a citation of the ЗОП); with no act cited
             # before, an act the sentence named ("приетите със Закона за бюджета …")
-            return same or (UNRESOLVED, msa.group(0).strip(" ,"))
+            return _same_kind(same, msa.group(0), registry) or (
+                UNRESOLVED,
+                msa.group(0).strip(" ,"),
+            )
         if tail is None:
             k = _KW_START.search(text, cm.end, stop)
             continue
@@ -677,19 +706,31 @@ def extract_refs(
         elif (msa := _SAME_ACT_RE.match(text, end)) is not None:
             # "… от същия регламент": the act cited just before, or, when that act was
             # named without a citation ("Регламент (ЕС) 2016/679 …"), an act not ours
-            target_act, act_text = last_other or (UNRESOLVED, msa.group(0).strip(" ,"))
+            target_act, act_text = _same_kind(last_other, msa.group(0), registry) or (
+                UNRESOLVED,
+                msa.group(0).strip(" ,"),
+            )
             end = msa.end()
             tail = (target_act, act_text, end, False)
         elif (mls := _LATER_SAME_ACT_RE.match(text, end)) is not None:
             # "… глави IV и V, чл. 50 и глава VII от същия регламент" (ЗКИ чл. 152в, ал. 1):
             # the act the list closes with, a few parts on; the citation itself ends here
-            target_act, act_text = last_other or (UNRESOLVED, mls.group("same"))
+            target_act, act_text = _same_kind(last_other, mls.group("same"), registry) or (
+                UNRESOLVED,
+                mls.group("same"),
+            )
             tail = (target_act, act_text, end, False)
-        if tail is None and (
-            _EU_PARAGRAPH_RE.search(text, k.start(), end)
-            or (
-                re.match(r"параграф", text[k.start() :], re.I)
-                and _EU_PARAGRAPH_RE.search(text[_sentence_start(text, k.start()) : k.start()])
+        if (
+            tail is None
+            and (
+                _EU_PARAGRAPH_RE.search(text, k.start(), end)
+                or _EU_PARAGRAPH_RE.match(text, k.start())
+                # "…, втори параграф, буква „б“": a part of the EU article just named
+                or re.search(r"\bпараграф\s*,\s*$", text[max(0, k.start() - 40) : k.start()])
+                or (
+                    re.match(r"параграф", text[k.start() :], re.I)
+                    and _EU_PARAGRAPH_RE.search(text[_sentence_start(text, k.start()) : k.start()])
+                )
             )
         ):
             # "чл. 14, параграф 1": Bulgarian acts number алинеи, EU acts and treaties
@@ -835,6 +876,16 @@ def extract_refs(
             and exists is not None
             and sibling is not None
             and not any(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+            # "по чл. 13, ал. 1, т. 6 – 9, …, дневните командировъчни пари по т. 23, …"
+            # (ЗДДФЛ чл. 73, ал. 1, т. 4): points that continue this act's citation before
+            # them stay this act's
+            and not (
+                prev_same is not None
+                and all(exists(_complete(prev_same, p)) for t in cm.targets for p in t.expand())
+            )
+            and not any(
+                exists(_complete(b, p)) for b in bases for t in cm.targets for p in t.expand()
+            )
         ):
             # "1. … чл. 182, ал. 1, т. 1 от ЗОП …; 2. чл. 79, ал. 1, т. 7 и 8 …" (ППЗОП чл.
             # 65, ал. 1): units this act never had, after a point whose citations named
@@ -944,7 +995,9 @@ def extract_refs(
                         out.append(RefMatch(start, end, text[start:end], kind, act, None, got))
                     prev_same = (*rel[-1], *p)
                     continue
-                path = _complete(src, p) if same_act and tail is None else p
+                # "органът по ал. 1 съгласно този закон" (ЗВПКИИП чл. 98, ал. 3): "this act"
+                # names the act, the алинея is still of the citing article
+                path = _complete(src, p) if same_act and (tail is None or is_self) else p
                 if (
                     not (same_act and tail is None)
                     and p

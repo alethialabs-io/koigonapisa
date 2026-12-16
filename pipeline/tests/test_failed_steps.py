@@ -1679,3 +1679,27 @@ def test_new_words_ending_on_an_abbreviation_keep_one_dot() -> None:
     assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
     text = {s: v[-1].node.text for s, v in c.history.versions.items()}
     assert text["chl-1"] == "Работодател се наказва с глоба от 500 до 1000 лв."
+
+
+def test_two_forms_of_the_old_words_for_one_new_text() -> None:
+    # ДВ бр. 111/2004, § 7 (ЗЗО чл. 55, ал. 2, т. 7): "навсякъде думите „и консумативи/те“ се
+    # заменят с „медицински изделия …“"
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Списъците с лекарства и консумативи и получаването на лекарствата и "
+            "консумативите.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 навсякъде думите „и консумативи/те“ се заменят с „и изделия“.",
+           "§ 2. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zi-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert (
+        text["chl-1"] == "Списъците с лекарства и изделия и получаването на лекарствата и изделия."
+    )

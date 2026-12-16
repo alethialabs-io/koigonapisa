@@ -1097,6 +1097,20 @@ class ActState:
         try:
             self._words_scoped(op, change, step)
         except StepError:
+            if (
+                op.kind == "replace-words"
+                and op.old
+                and op.new
+                and (pre := re.match(r"(?:по|на|в|от)\s+", op.old)) is not None
+                and op.new.startswith(pre.group(0))
+            ):
+                # "думите „по чл. 25, ал. 8“ се заменят с „по чл. 25, ал. 9“" in "по реда на чл.
+                # 25, ал. 8" (ДВ бр. 6/2010, § 6, т. 3, ППЗДДС чл. 12, ал. 8): the words after
+                # the shared preposition
+                k = pre.end()
+                self._words_scoped(replace(op, old=op.old[k:], new=op.new[k:]), change, step)
+                step.warnings.append(f"„{op.old}“ read as „{op.old[k:]}“")
+                return
             if not (
                 op.sentence
                 and op.kind == "replace-words"

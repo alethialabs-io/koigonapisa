@@ -838,3 +838,16 @@ def test_a_citation_with_its_own_repeal_note_is_deliberate(registry: Registry) -
                                  "2026-12-14"), "2026-12-14")  # fmt: skip
     assert act.findings == []
     assert [d.rule for d in act.deliberate or []] == ["named-repealed"]
+
+
+def test_replaced_words_whose_preposition_the_text_puts_elsewhere() -> None:
+    """ДВ бр. 6/2010, § 6, т. 3 on ППЗДДС чл. 12, ал. 8: „думите „по чл. 25, ал. 8“ се заменят
+    с „по чл. 25, ал. 9““ where the text reads „по реда на чл. 25, ал. 8“ (AI review round 2)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 12. Издава се по реда на чл. 25, ал. 8.",
+            "Чл. 25. Друго.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 12 думите „по чл. 25, ал. 8“ се заменят с „по чл. 25, ал. 9“.",
+           *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (6, "2010-01-22", zid))
+    assert c.failed == []
+    assert c.history.versions["chl-12"][-1].node.text == "Издава се по реда на чл. 25, ал. 9."

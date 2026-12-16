@@ -1181,6 +1181,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         if (of := _OF_UNIT_RE.match(units)) is not None:
             units = f"в {of['y']} {of['x']}"
         text = f"В {rf['act']} {units} се отменя{rf['pl'] or ''}."
+    if regex.match(r"^\s*Приложенията\b(?!\s+№)", text):
+        # "Приложенията към чл. 4, т. 2 се изменят така:" (ДВ бр. 17/2026, § 41, ЗК (2018)):
+        # every annex attached there replaced, never чл. 4, т. 2 itself
+        return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr
         return [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],

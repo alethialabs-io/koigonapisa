@@ -535,3 +535,13 @@ def test_the_same_words_put_back_at_the_cited_number_are_no_misdirection(
     assert c.failed == []
     act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
     assert [f.kind for f in act.findings if f.src.slug == "chl-20"] == []
+
+
+def test_the_annexes_replaced_are_not_the_point_they_are_attached_to() -> None:
+    """ДВ бр. 17/2026, § 41 on ЗК (2018): „Приложенията към чл. 4, т. 2 се изменят така:“
+    replaced чл. 4, т. 2 with the annexes' text; annexes are not modelled: unparsed."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    (o,) = classify_text("Приложенията към чл. 4, т. 2 се изменят така:", _Ctx(), unit="§ 41",
+                         payload=["„Приложение I", "Текст.“"])[0]  # fmt: skip
+    assert (o.kind, o.targets, o.note) == ("unparsed", [], "annex")

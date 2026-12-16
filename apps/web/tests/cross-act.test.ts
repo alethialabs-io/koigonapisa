@@ -266,4 +266,52 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(f!.kind).toBe("misdirected");
     expect(f!.tier).toBe("probable");
   });
+
+  it("ТЗ's and ЗКИ's citations of the bank insolvency act resolve to ЗБН's own provisions", () => {
+    const tz = getAct("tz")!;
+    const zbn = getAct("zbn")!;
+    expect(zbn, "ЗБН is in the corpus").toBeDefined();
+    const units = new Set(zbn.units.map((u) => u.slug));
+    // ТЗ чл. 655, ал. 1, т. 6 "по чл. 29, ал. 1, т. 6 или 7 и чл. 44, т. 3 от Закона за
+    // банковата несъстоятелност"
+    const r = tz.references.filter((x) => x.src.slug === "chl-655/al-1/t-6" && x.tgt.act === "zbn");
+    expect(r.map((x) => x.tgt.slug)).toEqual(["chl-29/al-1/t-6", "chl-29/al-1/t-7", "chl-44/t-3"]);
+    for (const x of r) expect(units.has(x.tgt.slug)).toBe(true);
+  });
+
+  it("ЗБН чл. 25, ал. 2 gets a new т. 1 and its points move down (ДВ бр. 103/2017, § 11)", () => {
+    const zbn = getAct("zbn")!;
+    const text = (slug: string) => zbn.units.find((u) => u.slug === slug)!.versions.at(-1)!.text;
+    expect(text("chl-25/al-2/t-1")).toContain("служебно от Фонда за гарантиране на влоговете");
+    expect(text("chl-25/al-2/t-3")).toContain("с писмена декларация на лицето");
+    // чл. 26, ал. 2, т. 2 "по реда на чл. 25, ал. 2, т. 3", as the same § rewrote it
+    expect(zbn.findings.some((f) => f.src.slug === "chl-26/al-2/t-2")).toBe(false);
+  });
+
+  it("ЗБН ДР § 1: ДВ бр. 62/2015 puts a new т. 6 and moves т. 6 and 7 down, as later laws count them", () => {
+    const zbn = getAct("zbn")!;
+    const text = (slug: string) => zbn.units.find((u) => u.slug === slug)!.versions.at(-1)!.text;
+    expect(text("dr/par-1/t-6")).toContain("Микро-, малко и средно предприятие");
+    expect(text("dr/par-1/t-7")).toContain("Произход от банката");
+    expect(text("dr/par-1/t-8")).toContain("ТАРГЕТ2БНБ");
+    // бр. 22/2018 creates т. 9 after them
+    expect(text("dr/par-1/t-9")).toContain("Разумен срок");
+  });
+
+  it("ЗБН чл. 60а, ал. 2 and чл. 60б, ал. 4 cite алинеи the КС voided (Решение № 8/2021)", () => {
+    const zbn = getAct("zbn")!;
+    for (const [src, tgt] of [
+      ["chl-60a/al-2", "chl-60a/al-1"],
+      ["chl-60b/al-4", "chl-60b/al-3"],
+    ]) {
+      const f = zbn.findings.find((x) => x.src.slug === src && x.tgt.slug === tgt);
+      expect(f, `ЗБН ${src} → ${tgt}`).toBeDefined();
+      expect(f!.kind).toBe("ks-voided");
+    }
+  });
+
+  it("ЗБН ПЗР § 6, ал. 1: „§ 46, ал. 7“ is of the Закон за банките's ЗИД it names, not of ЗБН", () => {
+    const zbn = getAct("zbn")!;
+    expect(zbn.findings.some((f) => f.src.slug === "pzr/par-6/al-1")).toBe(false);
+  });
 });

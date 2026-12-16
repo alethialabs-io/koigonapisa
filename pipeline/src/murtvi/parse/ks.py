@@ -237,6 +237,17 @@ def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
     ops: list[AmendOp] = []
     for k, v in enumerate(_VOIDS_RE.finditer(m.group("body")), start=1):
         what = _strip_parens(v.group("what"))
+        if mw := re.search(r"\bв\s+(?:редакцията|редакция)\s+(?:след|преди|с|по)\b", what):
+            # "чл. 84а, ал. 1, т. 1 … в редакция след промените, осъществени с § 14 …" (КС
+            # Решение № 3/2019, ДВ бр. 23/2019, ЗДСл): one wording of the units voided, the
+            # earlier one stays; the units are not voided whole (logged, not applied)
+            names_hit = next((n for n in names if n in what), None)
+            if names_hit is not None:
+                targets = _expand(_citations(what[: mw.start()]))
+                ops.append(AmendOp(kind="unparsed", unit=f"т. {k}",
+                                   raw=f"Обявява за противоконституционни {what.strip()}",
+                                   targets=targets, note="voids a wording"))  # fmt: skip
+            continue
         # one list of provisions per act: "… от <act>" ends it
         for am in re.finditer(r"\s+(?:от|на)\s+(?=[А-Я])", what):
             tail = what[am.end() :]

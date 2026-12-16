@@ -851,3 +851,16 @@ def test_replaced_words_whose_preposition_the_text_puts_elsewhere() -> None:
     c = _consolidate(base, (6, "2010-01-22", zid))
     assert c.failed == []
     assert c.history.versions["chl-12"][-1].node.text == "Издава се по реда на чл. 25, ал. 9."
+
+
+def test_a_ruling_that_voids_one_wording_does_not_void_the_unit() -> None:
+    """КС Решение № 3/2019 (ДВ бр. 23/2019) on ЗДСл: „чл. 84а, ал. 1, т. 1 … в редакция след
+    промените, осъществени с § 14 …“: the earlier wording stays (3 false, AI review round 2)."""
+    from murtvi.parse.ks import ks_ops
+
+    lines = ["РЕШИ:", "Обявява за противоконституционни чл. 84а, ал. 1, т. 1 от Закона за"
+             " държавния служител в редакция след промените, осъществени с § 14 от Закона за"
+             " изменение и допълнение на Закона за държавния служител (ДВ, бр. 58 от 2018 г.).",
+             "Председател: Борис Велчев"]  # fmt: skip
+    ops = ks_ops(lines, ["Закона за държавния служител"])
+    assert [o.kind for o in ops] == ["unparsed"] and ops[0].note == "voids a wording"

@@ -714,11 +714,3 @@ def test_zppck_citations(registry):
     # чл. 100к, ал. 2, т. 1, б. „а“, подб. „бб“: "съгласно буква „в“ и е разкрил": "е" is a verb
     got = refs("съгласно буква „в“ и е разкрил публично този избор", registry, act="zppck")
     assert [path_slug(r.path) for r in got] == ["b-v"]
-
-
-def test_a_bare_paragraph_is_of_the_one_zone_that_has_it(registry):
-    # ЗППЦК чл. 112, ал. 2: "се издават права по § 1, т. 3" (ДР § 1, т. 3)
-    units = {"dr/par-1", "dr/par-1/t-3", "pzr/par-2"}
-    (r,) = extract_refs("се издават права по § 1, т. 3", act="self", src=(),
-                        registry=registry, exists=lambda p: path_slug(p) in units)  # fmt: skip
-    assert path_slug(r.path) == "dr/par-1/t-3"

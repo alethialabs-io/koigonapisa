@@ -1087,23 +1087,6 @@ def extract_refs(
                         and exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
                     ]
                     path = zalts[0] if len(zalts) == 1 else path
-                if (
-                    exists is not None
-                    and same_act
-                    and tail is None
-                    and path
-                    and path[0].t == "sec"
-                    and path[0].zone is None
-                    and not exists(path)
-                ):
-                    # "се издават права по § 1, т. 3" (ЗППЦК чл. 112, ал. 2): a bare § of an
-                    # article is the § of the one zone that has it (the ДР's)
-                    zalts = [
-                        q
-                        for z in ("dr", "pr", "zr", "pzr", "pdr")
-                        if exists(q := (path[0].model_copy(update={"zone": z}), *path[1:]))
-                    ]
-                    path = zalts[0] if len(zalts) == 1 else path
                 last = path[-1] if path else None
                 if (
                     exists is not None

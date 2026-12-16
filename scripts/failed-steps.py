@@ -78,7 +78,8 @@ def main() -> None:
                         ts = [t.get("slug") or "" for t in s["op"].get("targets") or []]
                         if any(t.startswith(a.unit) for t in ts):
                             print(f"  * {s['dv']} {s['instruction']} {s['op'].get('kind')} "
-                                  f"{ts} ok={s['ok']}: {_short(st.op.raw, 300)}")  # fmt: skip
+                                  f"{ts} ok={s['ok']}: {_short(st.op.raw, 300)} … {st.op.raw[-220:]} "
+                                  f"({s['url']})")  # fmt: skip
                             for line in st.op.payload or []:
                                 print(f"      | {_short(line, 200)}")
                 seen_raw: set[str] = set()

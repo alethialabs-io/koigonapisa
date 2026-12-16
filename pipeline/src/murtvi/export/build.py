@@ -2528,6 +2528,11 @@ def build_findings(
             facts += [
                 v.consolidation for u in tunits if u.path[:1] == r.tgt.path[:1] for v in u.versions
             ]
+        if tgt_unit is None and _lead_in_without_list(target_slugs[r.tgt.act], r.tgt.slug, as_of):
+            # "… предшестващи датата на издаване на свидетелството:" and no points after it
+            # (ЗППК чл. 51, ДВ бр. 27/2016, § 21: the list is a picture in ДВ's HTML): the
+            # cited point may well be in the list the text does not hold
+            facts.append("partial")
         if (unknown_base(tc) or unknown_base(c)) and "partial" in facts:
             # an act whose earliest text is not available: a partial fact may be a unit
             # whose words we do not hold (#138); the finding is a signal at most
@@ -2648,6 +2653,26 @@ def _never_meets(r: Reference, unit: Unit | None) -> bool:
         return False
     starts = [v.span.from_ for v in unit.versions if v.status == "live"]
     return bool(starts) and r.live.to <= min(starts)
+
+
+def _lead_in_without_list(units: dict[str, Unit], slug: str, as_of: str) -> bool:
+    """Whether the nearest unit above a missing ``slug`` that exists is a lead-in whose list
+    the rebuilt text lacks: a live version up to ``as_of`` ends in ":" and no unit was ever
+    under it. The list was in ДВ (in a picture or a table the HTML has no text for)."""
+    parts = slug.split("/")
+    for k in range(len(parts) - 1, 0, -1):
+        up_slug = "/".join(parts[:k])
+        up = units.get(up_slug)
+        if up is None:
+            continue
+        if any(s.startswith(up_slug + "/") for s in units):
+            return False
+        return any(
+            (v.text or "").rstrip().endswith(":")
+            for v in up.versions
+            if v.status == "live" and v.span.from_ <= as_of
+        )
+    return False
 
 
 def _rewritten_with(

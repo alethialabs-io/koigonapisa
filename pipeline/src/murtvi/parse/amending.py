@@ -1088,9 +1088,13 @@ _WORDS_LEAD_RE = regex.compile(
 #: "Досегашната глава деветнадесета става глава двадесет и трета.", "Досегашният дял втори
 #: на част трета става дял трети." (ДВ бр. 109/2013, §§ 58 – 67, ЗДКИСДПКИ)
 _HEADING_RENUMBER_RE = regex.compile(
-    r"^[Дд]осегашн(?:ата|ият)\s+(?P<a>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
+    # "В глава девета досегашният раздел II става раздел III и наименованието му се изменя
+    # така: „Раздел III Помирителни комисии …“" (ДВ бр. 57/2015, § 8, ЗЗП)
+    r"^(?:[Вв]\s+(?P<in>(?:глава|част)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)\s+)?"
+    r"[Дд]осегашн(?:ата|ият)\s+(?P<a>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
     r"(?:\s+(?:на|от)\s+(?P<of>(?:част|глава)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?))?"
-    r"\s+става\s+(?P<b>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)\s*\.?\s*$"
+    r"\s+става\s+(?P<b>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
+    r"(?:\s+и\s+наименованието\s+му\s+се\s+изменя\s+така\s*:\s*(?P<title>„.*“))?\s*\.?\s*$"
 )
 
 
@@ -1105,8 +1109,8 @@ def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
     outer: Path = ()
     if a[0].t in ("division", "section"):
         want = "part" if a[0].t == "division" else "chapter"
-        if m["of"]:
-            o = parse_heading(m["of"])
+        if m["of"] or m["in"]:
+            o = parse_heading(m["of"] or m["in"])
             if o is None or o[1] or o[0].t != want:
                 return None
             outer = (o[0],)
@@ -1194,8 +1198,15 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr
-        return [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],
-                        to=[dst_h])], ctx  # fmt: skip
+        hops = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],
+                        to=[dst_h])]  # fmt: skip
+        if (mt := _HEADING_RENUMBER_RE.match(text.strip())) is not None and mt["title"]:
+            title = mt["title"][1:-1].strip()
+            if (ph := parse_heading(title)) is not None and ph[1]:
+                title = ph[1]  # „Раздел III Помирителни комисии …“: the words after the number
+            hops.append(AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
+                                targets=[dst_h], payload=[f"„{title}“"], heading=True))  # fmt: skip
+        return hops, ctx
     _LETTERED.clear()
     ops, out = _classify_text(text, ctx, unit=unit, payload=payload,
                               in_supplementary=in_supplementary)  # fmt: skip

@@ -1094,6 +1094,22 @@ class ActState:
                     )
 
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
+        try:
+            self._words_scoped(op, change, step)
+        except StepError:
+            if not (
+                op.sentence
+                and op.targets
+                and any(len(n.path) > len(t) for t in op.targets for n in self.subtree(t))
+            ):
+                raise
+            # "В т. 68а, изречение второ навсякъде думите „чл. 80, т. 1“ се заменят с …" (ДВ
+            # бр. 17/2020, § 124, ЗТ (2013)), where т. 68а's second sentence is in its букви:
+            # the words in the unit and the units under it
+            self._words_scoped(replace(op, sentence=None), change, step)
+            step.warnings.append(f"изречение {op.sentence}: the words are under the unit")
+
+    def _words_scoped(self, op: AmendOp, change: Change, step: Step) -> None:
         if (
             op.everywhere
             and not op.targets

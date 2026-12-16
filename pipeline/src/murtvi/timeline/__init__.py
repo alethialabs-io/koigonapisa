@@ -182,7 +182,7 @@ def build_groups(
     return list(groups.values())
 
 
-_WHOLE = ("art", "chapter", "part", "division")
+_WHOLE = ("art", "chapter", "part", "division", "section")
 
 
 def _headings_only(g: Group) -> bool:

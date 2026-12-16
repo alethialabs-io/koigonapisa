@@ -424,6 +424,10 @@ def _is_article_in_list(
         return False
     if level == "para" and _THEN_PARA_RE.match(text, d[1]):
         return True
+    if d[0].n == art and d[0].s > prefix[0].s:
+        # "чл. 38г, ал. 1, 38д, 38е и 38ж" (ЗЕ чл. 207б, ал. 1): a later lettered article of
+        # the same number; no алинея is numbered "38д"
+        return True
     # no алинея or точка of an article runs past 40; articles do
     return art >= 30 and d[0].n > _MAX_SUBUNIT
 

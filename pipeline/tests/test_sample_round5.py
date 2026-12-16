@@ -503,3 +503,13 @@ def test_a_citation_with_the_dot_of_al_left_out(registry: Registry) -> None:
     src = parse_slug("chl-93/al-1")
     (m,) = extract_refs("на лицата по чл. 90, ал 2, т. 4;", act="zes", src=src, registry=registry)
     assert (path_slug(m.path), m.quote) == ("chl-90/al-2/t-4", "по чл. 90, ал 2, т. 4")
+
+
+def test_lettered_articles_after_an_alineya_in_a_list() -> None:
+    """ЗЕ чл. 207б, ал. 1: „чл. 38г, ал. 1, 38д, 38е и 38ж“ are чл. 38д – 38ж, not алинеи."""
+    from murtvi.legal.paths import parse_citation
+
+    cm = parse_citation("чл. 38г, ал. 1, 38д, 38е и 38ж", 0)
+    assert cm is not None
+    assert [path_slug(p) for t in cm.targets for p in t.expand()] == [
+        "chl-38g/al-1", "chl-38d", "chl-38e", "chl-38zh"]  # fmt: skip

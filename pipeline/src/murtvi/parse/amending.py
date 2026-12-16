@@ -1166,8 +1166,9 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     head = _NO_DOT_RE.sub(r"\1. ", head)
     # "Създават се чл. 19б, 19в и 19 г:" (ДВ бр. 97/2012, § 16, ЗА): a letter set apart
     head = regex.sub(
-        r"(\b(?:[Чч]л\.|[Чч]ленове)\s*[^:;]*?\d{1,3}) ([а-я])"
-        r"(?=\s*[:,;]|\s+и\s|\s+(?:ал|т)\.|\s+се\s|\s*$)",
+        # (not a conjunction or a preposition: "ал. 1 и 2", "чл. 5 в ал. 2")
+        r"(\b(?:[Чч]л\.|[Чч]ленове)\s*(?:\d{1,3}[а-я]?\s*,\s*)*\d{1,3}[а-я]?\s+и\s+\d{1,3}"
+        r"|\b(?:[Чч]л\.|[Чч]ленове)\s*\d{1,3}) (?![аивсоук]\b)([а-я])(?=\s*[:,;]|\s*$)",
         r"\1\2",
         head,
     )
@@ -1809,8 +1810,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # § 18, after § 17 created a new глава осемнадесета): the old one, by its number
         head = regex.sub(r"^\s*[Дд]осегашн(?:ата|ият|ото|ия|а)\s+(\w)", lambda x: x[1].upper(),
                          subject)  # fmt: skip
+        # a heading in capitals as written ("Глава …"), or a дял of the част named before
+        # ("В част трета дял първи …"); a lower-case "глава" after a част stays as before
         cap = head.strip()[:1].upper() + head.strip()[1:]
-        if regex.match(r"\s*(?:Част|Дял|Глава)\b", cap) and (h := parse_heading(cap)):
+        if (regex.match(r"\s*(?:Част|Дял|Глава)\b", head) or regex.match(r"\s*дял\b", head)) and (
+            h := parse_heading(cap)
+        ):
             # "Глава двадесет и шеста с чл. 368 и 369 се отменя" (ДВ бр. 32/2010): the
             # chapter goes with its articles (a new one may be created in its place); "В част
             # трета дял първи с чл. 171 – 193 се отменя" (ДВ бр. 109/2013, § 55, ЗДКИСДПКИ):

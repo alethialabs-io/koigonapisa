@@ -583,7 +583,7 @@ def test_an_articles_letter_set_apart() -> None:
             "Заключителни разпоредби",
             "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
     zid = [*ZID_HEAD, "§ 1. Създават се чл. 19б, 19в и 19 г:", "„Чл. 19б. Б.", "Чл. 19в. В.",
-           "Чл. 19 г. (1) Г.", "(2) Д.“", "§ 2. В чл. 19 г ал. 2 се отменя.",
+           "Чл. 19 г. (1) Г.", "(2) Д.“", "§ 2. В чл. 19г ал. 2 се отменя.",
            *ZID_TAIL]  # fmt: skip
     c = _consolidate(base, (97, "2012-12-07", zid))
     assert c.failed == []
@@ -773,3 +773,15 @@ def test_a_point_of_an_annex_named_before_the_annex(tail: str, want: tuple[str, 
             f" върху стопанската дейност (обн., ДВ, бр. 55 от 2003 г.) {tail}")  # fmt: skip
     (o,) = classify_text(text, _Ctx(), unit="§ 1")[0]
     assert (o.kind, [path_slug(t) for t in o.targets]) == want
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["В чл. 178, ал. 1 и ал. 2 думите „а“ се заменят с „б“.", "В чл. 178 ал. 1 и 2 се отменят."],
+)
+def test_a_conjunction_after_a_number_is_no_letter(text: str) -> None:
+    """„ал. 1 и 2“ stays two алинеи (the first round-2 batch read „ал. 1и“, ЗДДС чл. 178)."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    (o,) = classify_text(text, _Ctx(), unit="§ 1")[0]
+    assert [path_slug(t) for t in o.targets] == ["chl-178/al-1", "chl-178/al-2"]

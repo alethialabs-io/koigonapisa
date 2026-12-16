@@ -314,4 +314,16 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     const zbn = getAct("zbn")!;
     expect(zbn.findings.some((f) => f.src.slug === "pzr/par-6/al-1")).toBe(false);
   });
+
+  it("ЗБН: amendments put in force months after their issue apply from that day (ДВ бр. 36/2004, § 63; бр. 31/2005, § 11)", () => {
+    const zbn = getAct("zbn")!;
+    const from = (slug: string, words: string) =>
+      zbn.units.find((u) => u.slug === slug)!.versions.find((v) => (v.text ?? "").includes(words))!.span.from;
+    // "влизат в сила в срок три месеца от обнародването" (ДВ бр. 36/2004, 30.04.2004)
+    expect(from("chl-79/al-4", "службата по вписванията")).toBe("2004-07-31");
+    // "влиза в сила 6 месеца от обнародването" (ДВ бр. 31/2005, 8.04.2005)
+    expect(zbn.units.find((u) => u.slug === "chl-8/al-3")!.versions.find((v) => v.status === "live")!.span.from).toBe(
+      "2005-10-09",
+    );
+  });
 });

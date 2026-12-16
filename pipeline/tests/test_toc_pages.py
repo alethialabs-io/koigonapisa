@@ -71,3 +71,32 @@ def test_one_page_is_one_request(tmp_path) -> None:
                      respect_robots=False)  # fmt: skip
     _, toc = dv.fetch_issue_all(Fetcher(RawStore(tmp_path / "raw"), tmp_path / "m", c), 8)
     assert len(toc.materials) == 3 and calls == ["GET"]
+
+
+def test_find_issue_in_the_issue_search(tmp_path) -> None:
+    # parliament.bg lists no law of бр. 37/2004: the ДВ issue search ("Брой", a year's
+    # dates) gives its idObj, in the session of the GET that served the form
+    form = (
+        '<html><body><form id="broi_form"><input type="hidden" name="javax.faces.ViewState" '
+        f'id="javax.faces.ViewState" value="{VS}"></form></body></html>'
+    ).encode()
+    rows = (
+        b"<a onclick=\"return oamSubmitForm('broi_form','broi_form:dataTable1:0:_idJsp101',null,"
+        b"[['broi_','37'],['idObj','1542'],['date_izd_','2004-05-04'],['razdel_','1']]);\">"
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        html = {"content-type": "text/html;charset=UTF-8"}
+        if request.method == "GET":
+            return httpx.Response(200, content=form, headers={
+                **html, "set-cookie": "JSESSIONID=abc; Path=/DVWeb"})  # fmt: skip
+        assert "JSESSIONID=abc" in request.headers.get("cookie", "")
+        assert b"broi_form%3A_idJsp67=37" in request.content
+        assert b"from_date=1.01.20" in request.content and VS.encode() in request.content
+        return httpx.Response(200, content=b"<html>" + rows + b"</html>", headers=html)
+
+    c = PoliteClient(transport=httpx.MockTransport(handler), sleep=lambda s: None,
+                     respect_robots=False)  # fmt: skip
+    f = Fetcher(RawStore(tmp_path / "raw"), tmp_path / "manifests", c)
+    assert dv.find_issue(f, 37, 2004) == (1542, "2004-05-04")
+    assert dv.find_issue(f, 37, 2005) is None

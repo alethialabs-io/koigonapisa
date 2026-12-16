@@ -16,6 +16,9 @@ Join path, per issue (all official, all cache-first):
    act followed by "(обн.";
 3. ДВ issue TOC (``materiali.faces?idObj``) → the material with the same title → ``idMat``.
 
+When parliament.bg lists no law of the issue (before 2010), the issue is found in the ДВ
+issue search (``broeveList.faces``) and its laws are read from the ДВ.
+
 An issue can carry two laws that both amend the act; only the first is found.
 Issues of acts not adopted by parliament (decrees of the Council of Ministers,
 which amend правилници) have no parliament.bg entry and are reported unresolved.
@@ -125,6 +128,11 @@ def locate(
     ]
     cands.sort(key=lambda x: genitive.lower() not in _norm_title(x.title))
     if not cands:
+        # parliament.bg lists no law before 2010 (бр. 37/2004, ЗППЦК): find the issue in
+        # the ДВ issue search and read its laws
+        found = dv.find_issue(fetcher, issue.number, issue.year) if issue.year >= 2003 else None
+        if found is not None:
+            return _scan_issue(fetcher, loc, found[0], genitive, max_materials=40)
         loc.note = "no law of this issue on parliament.bg"
         return loc
     any_obj: int | None = None

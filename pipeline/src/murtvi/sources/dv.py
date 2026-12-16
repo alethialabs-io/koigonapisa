@@ -374,6 +374,60 @@ def fetch_material(fetcher: Fetcher, id_mat: int) -> tuple[Fetched, Material]:
     return f, parse_material(decode_html(f.content, f.content_type))
 
 
+ISSUE_SEARCH_URL = f"{BASE}/broeveList.faces"
+_ISSUE_ROW_RE = re.compile(
+    r"\[\['broi_','(\d+)'\],\['idObj','(\d+)'\],\['date_izd_','(\d{4}-\d{2}-\d{2})'\]"
+)
+
+
+def parse_issue_search(text: str) -> list[tuple[int, int, str]]:
+    """(number, idObj, date) of every issue an issue-search page lists."""
+    return [(int(n), int(o), d) for n, o, d in _ISSUE_ROW_RE.findall(text)]
+
+
+def issue_search_body(page: str, number: int, year: int) -> bytes | None:
+    """The form a browser posts to the issue search ("Брой", "Дата от … до …") for one
+    issue of one year, or ``None`` when the page has no ViewState."""
+    m = _VIEWSTATE_RE.findall(page)
+    if not m:
+        return None
+    return urlencode(
+        {
+            "active_tab": "2",
+            "broi_form:not_first": "1",
+            "broi_form_SUBMIT": "1",
+            "broi_form:_idJsp61": "",
+            "broi_form:_idJsp67": str(number),
+            "broi_form:from_date": f"1.01.{year}",
+            "broi_form:to_date": f"31.12.{year}",
+            "broi_form:period_": "",
+            "broi_form:btnFind11.x": "5",
+            "broi_form:btnFind11.y": "5",
+            "javax.faces.ViewState": m[-1],
+        }
+    ).encode()
+
+
+def find_issue(fetcher: Fetcher, number: int, year: int) -> tuple[int, str] | None:
+    """(idObj, date) of ДВ бр. ``number``/``year`` from the issue search
+    (``broeveList.faces``), the only index of issues that parliament.bg does not list
+    (laws of 2003 – 2009, decrees). The search is a JSF postback in the session of a GET;
+    both responses are pinned in the manifest like any other."""
+    session = httpx.Cookies()
+    page = fetcher.fetch("GET", ISSUE_SEARCH_URL, session=session)
+    body = issue_search_body(decode_html(page.content, page.content_type), number, year)
+    if body is None:
+        return None
+    res = fetcher.fetch(
+        "POST", ISSUE_SEARCH_URL, body=body, session=session,
+        content_type="application/x-www-form-urlencoded",
+    )  # fmt: skip
+    for n, id_obj, d in parse_issue_search(decode_html(res.content, res.content_type)):
+        if n == number and d.startswith(f"{year}-"):
+            return id_obj, d
+    return None
+
+
 def fetch_rss(fetcher: Fetcher) -> tuple[Fetched, list[RssItem]]:
     f = fetcher.get(RSS_URL)
     return f, parse_rss(f.content)

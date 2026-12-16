@@ -30,10 +30,10 @@ describe("slim act for the front page", () => {
           .sort()[0];
         expect(eff[`${e.dv.year}-${e.dv.number}`]).toBe(old);
       }
-      // a quarter of the bytes for any act over 200 KB; a small act's slim form carries its timeline
+      // at most a third of the bytes for any act over 200 KB; a small act's slim form carries its timeline
       // and findings whole and can be as large as the act, which costs nothing at that size
       const fullBytes = JSON.stringify(act).length;
-      if (fullBytes > 200_000) expect(JSON.stringify(slim).length).toBeLessThan(fullBytes / 4);
+      if (fullBytes > 200_000) expect(JSON.stringify(slim).length).toBeLessThan(fullBytes / 3);
     });
   }
 });

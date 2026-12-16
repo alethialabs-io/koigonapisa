@@ -466,3 +466,22 @@ def test_a_range_written_across_a_gap_is_deliberate(registry: Registry) -> None:
     act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
     assert [f.tgt.slug for f in act.findings] == []
     assert [(d.tgt.slug, d.rule) for d in act.deliberate or []] == [("chl-1/al-1/t-2", "range-gap")]
+
+
+def test_a_later_everywhere_change_reads_an_earlier_first_only_change_as_everywhere() -> None:
+    """ЗГ чл. 56, ал. 1: ДВ бр. 13/2017 changes „т. 4, 5 и 6“ (twice in the text before т. 1,
+    no „навсякъде“: the first changed), then ДВ бр. 83/2018 „навсякъде“ the words holding the
+    new „т. 4 – 7“ (rounds 3, 4 and 6b)."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 56. (1) Лицата по т. 4, 5 и 6 плащат, а за лицата по т. 4, 5 и 6 се прилага:",
+            "1. едно.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    one = [*ZID_HEAD, "§ 1. В чл. 56, ал. 1 в текста преди т. 1 думите „т. 4, 5 и 6“ се заменят"
+           " с „т. 4 – 7“.", *ZID_TAIL]  # fmt: skip
+    every = [*ZID_HEAD, "§ 1. В чл. 56, ал. 1 в текста преди т. 1 навсякъде думите „по т. 4 –"
+             " 7“ се заменят с „по т. 5 – 7“.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (13, "2017-02-07", one), (83, "2018-10-05", every))
+    assert c.failed == []
+    assert c.history.versions["chl-56/al-1"][-1].node.text == (
+        "Лицата по т. 5 – 7 плащат, а за лицата по т. 5 – 7 се прилага:"
+    )

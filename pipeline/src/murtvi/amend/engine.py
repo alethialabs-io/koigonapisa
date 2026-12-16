@@ -527,6 +527,9 @@ class ActState:
     assume: bool = True
     unknown_source: str = ""
     created: set[str] = field(default_factory=set)
+    #: Words a replacement without „навсякъде“ changed at the first of several occurrences
+    #: in a unit (slug -> [(old, new)]), for a later „навсякъде“ that reads them as changed
+    first_only: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     #: The paths put in by :meth:`_assume`, in order.
     assumed: list[Path] = field(default_factory=list)
 
@@ -1069,6 +1072,27 @@ class ActState:
         (got,) = found
         return got if len(self._occurrences(scope, got, op)) == 1 else None
 
+    def _first_only_meant_all(self, op: AmendOp, step: Step) -> None:
+        """A later law changes "навсякъде" in a unit words that hold what an earlier change
+        put in, and the earlier change, written without „навсякъде“, was applied to the
+        first of several occurrences: the later law reads it as made everywhere. ЗГ чл. 56,
+        ал. 1: ДВ бр. 13/2017 „думите „т. 4, 5 и 6“ се заменят с „т. 4 – 7““ (twice in the
+        text before т. 1), then ДВ бр. 83/2018 „навсякъде думите „чл. 54, ал. 1, т. 1 и 2,
+        т. 3, буква „ж“, т. 4 – 7“ се заменят …“. The earlier change is made at the other
+        occurrences too, with a warning."""
+        assert op.old is not None
+        for n in self._scope(op):
+            for was, put in self.first_only.get(n.slug, []):
+                if put not in op.old:
+                    continue
+                alt = op.old.replace(put, was)
+                if alt != op.old and alt in n.text:
+                    n.text = n.text.replace(alt, op.old)
+                    step.warnings.append(
+                        f"„{was}“ → „{put}“ made at its other occurrences in {n.slug}: the "
+                        "later law changes them everywhere as changed"
+                    )
+
     def _words(self, op: AmendOp, change: Change, step: Step) -> None:
         if (
             op.everywhere
@@ -1165,6 +1189,8 @@ class ActState:
         self._words_once(op, change, step)
 
     def _words_once(self, op: AmendOp, change: Change, step: Step) -> None:
+        if op.everywhere and op.kind == "replace-words" and op.old and op.targets:
+            self._first_only_meant_all(op, step)
         if any(x and re.search(r"\s,", x) for x in (op.old, op.new, op.anchor)):
             # "букви „в“, „к“, „л“ , „м“ и „н“" (ДВ бр. 9/2017, § 17; бр. 60/2020, § 58): the
             # text never keeps a space before a comma (_tidy)
@@ -1394,6 +1420,9 @@ class ActState:
                         f"{len(mine)} occurrences of „{needle}“ in {path_slug(t)}; "
                         + ("the first changed" if first else "all changed")
                     )
+                    if first and op.kind == "replace-words" and op.old and op.new:
+                        for n, _ in mine[:1]:
+                            self.first_only.setdefault(n.slug, []).append((op.old, op.new))
                     if first:
                         past = [
                             (n, i) for n, i in mine

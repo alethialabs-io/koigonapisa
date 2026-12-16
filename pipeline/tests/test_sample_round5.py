@@ -485,3 +485,13 @@ def test_a_later_everywhere_change_reads_an_earlier_first_only_change_as_everywh
     assert c.history.versions["chl-56/al-1"][-1].node.text == (
         "Лицата по т. 5 – 7 плащат, а за лицата по т. 5 – 7 се прилага:"
     )
+
+
+def test_a_short_exception_between_the_citation_and_its_act(registry: Registry) -> None:
+    """ЗФ чл. 53а, ал. 8: „съгласно чл. 5, точка 16, буква „б“, с изключение на пасивно
+    усъвършенстване, съгласно Регламент (ЕС) № 952/2013 …“ is the regulation's."""
+    refs = extract_refs("под един от митническите режими съгласно чл. 5, точка 16, буква „б“, с "
+                        "изключение на пасивно усъвършенстване, съгласно Регламент (ЕС) № "
+                        "952/2013 на Европейския парламент;", act="zf", src=(),
+                        registry=registry)  # fmt: skip
+    assert refs and all(m.act != "zf" for m in refs)

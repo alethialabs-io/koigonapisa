@@ -253,6 +253,54 @@ unit; **6 new findings, 0 healed, 0 changed**, all misdirected:
 The other acts whose files differ carry only the new `intended` of their references (and
 the index and graph their counts).
 
+## Held-back automatic laws, phase 3
+
+Of the 25 automatic laws held back in the published batch, 14 now clear the bar (batch of
+scale run 49791664849, `export-2026-12-16-49791664849`; 177 automatic laws published, 36
+curated). Engine fixes, each general and tested:
+
+- **An act-wide change of words the act does not hold** („Навсякъде в закона думите
+  „Министерството на земеделието, храните и горите“ се заменят …“ in an act that still
+  reads the ministry's earlier name, renamed by a general rule and not by a ДВ amendment of
+  the act; or one case form of several) is applied as nothing, with a warning in the step
+  log, and touches no unit. A targeted change of missing words still fails, and so does a
+  quote the parser cut wrongly. ЗЦОРХВ, ЗЕЗР, ЗДПД, ЗК (2018).
+- **Word lists whose items close an inner and the outer quote with one “** („думите
+  „председателя на Държавна агенция „Електронно управление“ и „Държавна агенция …“ се заменят
+  съответно с …“), and plain old words with new ones that do so (ЗВНАУА, ЗЕИ, ЗК (2018)).
+  Read only where the strict patterns fail.
+- „се заменят „X““ without the „с“, or with it inside the quote; „индексът“; a word and an
+  index deleted in one list (ЗУЗСО); „накрая се добавя числото“; a quoted dash without its
+  space (ЗНО); „– отпада“ for a repeal or a deletion (ЗКПОМОДРДПУ); „Навсякъде в закона
+  думите:“ with points that begin with the quoted words (ЗП (2007)).
+- **Zone headings** split over two lines („ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ“ / „РАЗПОРЕДБИ“) or glued
+  to „разпоредби“: ЗМ, ЗГВРСНР and ЗОМРБ had §§ outside any zone. The same fix moves § 2
+  of ЗЗ, ЗОД, ЗООРПСМ and ЗПУПС from the ДР to the ПЗР, where ДВ prints them.
+- **The census** takes „Закон изменение и допълнение на Закона за отбраната …“ (ДВ бр.
+  24/2015, the „за“ left out) for the amending law it is, not a law in force (ЗИДЗОВСРБ).
+
+Still held back (11), with the reason in `index.heldBack`: ЗДКИСДПКИ (55 %: its 2011 base
+lacks many алинеи the amendments name), ЗОАРАКСД (51 %: points of an annex attached to a
+point of an article), ЗУЗСО (41 %: columns of the zones' table), ЗИФОДРЮПДРСТЛТДС (41 %),
+ЗРЖМ (1 of 3: a zone's heading renamed), ЗПООПЗПЕС (30 %), ЗНАФ (29 %: a КС decision
+voided a whole amending law), ЗВД (20 %), ЗПК (14 %), ЗПП (2005) (13.5 %) and ЗЗБ (a §
+outside any zone from an amendment).
+
+Against main's export (`export-2026-12-16-49707107166`, compare run 49800480799):
+
+- **Curated acts:** no finding new or changed; ЗДДФЛ § 10а, ал. 2 → ЗЗ § 3 ПЗР (dangling,
+  „За проверка“) is healed, the ЗЗ § now being in its ПЗР. Steps now applied: ЗОВСРБ
+  (ДВ бр. 69/2020, § 29: „служба „Военна информация““, shared quotes; 13 provisions read
+  the new name), ЗП (бр. 66/2013 and 98/2014: a ministry's earlier names, act-wide), ЗДСл
+  (бр. 85/2023: „служебна книжка“, act-wide), ЗОП (бр. 102/2019, § 33), ЗПФИ (бр.
+  104/2026, § 23, „с“ inside the quote), АПК (бр. 63/2025, § 12, „се заменя „двумесечен““),
+  ППЗДДС (бр. 101/2006, a dash in an annex table); ЗДвП's бр. 43/2002, § 77 lead-in line is
+  no longer a failed step of its own. Failed steps: ЗОВСРБ 7 → 6, ЗП 11 → 9, ЗДСл 2 → 1, ЗОП
+  14 → 13, ЗПФИ 32 → 31, ППЗДДС 363 → 362, ЗДвП 36 → 35.
+- **Automatic acts:** besides the 13 newly published, findings move from the ДР to the
+  ПЗР of ЗЗ, ЗОД, ЗООРПСМ and ЗПУПС (same targets, new ids); ЗПУПС § 28 now reads ЗПКОНПИ's
+  ПЗР and 6 dangling findings into it are gone.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

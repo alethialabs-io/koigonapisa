@@ -498,6 +498,10 @@ def _tidy(text: str) -> str:
     # the first words of a unit struck: "думите „член 68а, ал. 1 и 2, …“ се заличават" (ДВ
     # бр. 52/2007, § 7, т. 98, ЗППЦК чл. 221, ал. 1, т. 4) leaves the comma after them
     t = re.sub(r"^\s*,\s*", "", t)
+    # new words that end on an abbreviation put before the full stop: „50 до 100 лв. за всяка
+    # невнесена вноска“ replaced with „500 до 1000 лв.“ (ДВ бр. 110/1999, § 18, т. 19, ЗЗО
+    # чл. 104) reads "… от 500 до 1000 лв.", one dot
+    t = re.sub(r"\b(лв|г|хил|млн|млрд|бр|т|ал|чл)\.\.(?!\.)", r"\1.", t)
     return t.strip()
 
 

@@ -1657,3 +1657,25 @@ def test_a_chapter_replaced_with_its_articles() -> None:
     assert last["glava-2"].heading == "АКРЕДИТАЦИЯ НА ВИСШИТЕ УЧИЛИЩА"
     assert last["chl-2/al-1"].text == "Нова две." and last["chl-2/al-1"].parent == "chl-2"
     assert last["chl-4"].text == "Четири."
+
+
+def test_new_words_ending_on_an_abbreviation_keep_one_dot() -> None:
+    # ДВ бр. 110/1999, § 18, т. 19 (ЗЗО чл. 104, ал. 1): "текстът „50 до 100 лв. за всяка
+    # невнесена вноска“ се заменя с „500 до 1000 лв.“"
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Работодател се наказва с глоба от 50 до 100 лв. за всяка невнесена вноска.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 текстът „50 до 100 лв. за всяка невнесена вноска“ се заменя с „500 до "
+           "1000 лв.“.",
+           "§ 2. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zi-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-1"] == "Работодател се наказва с глоба от 500 до 1000 лв."

@@ -1196,6 +1196,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "Приложенията към чл. 4, т. 2 се изменят така:" (ДВ бр. 17/2026, § 41, ЗК (2018)):
         # every annex attached there replaced, never чл. 4, т. 2 itself
         return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
+    # "думите „…“ с заменят с „…“" (ДВ бр. 62/2019, § 5, т. 4, ЗКН): „се“ misprinted
+    text = regex.sub(r"(?<=“)\s+с\s+(?=замен(?:я|ят)\s)", " се ", text)
+    if payload and regex.search(r"\bсе\s+изменя(?:т)?\s+така\.$", text.rstrip()):
+        # "Член 5 се изменя така." + its new text (ДВ бр. 102/2012, § 82, ЗЛПХМ)
+        text = text.rstrip()[:-1] + ":"
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr
         hops = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],

@@ -681,3 +681,15 @@ def test_a_share_after_a_list_of_points_is_no_point() -> None:
     cm = parse_citation("т. 1, 2 и 3, 50 на сто от дохода", 0)
     assert cm is not None
     assert [path_slug(p) for t in cm.targets for p in t.expand()] == ["t-1", "t-2", "t-3"]
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [("В чл. 5 думите „стара“ с заменят с „нова“.", "replace-words"),  # ДВ бр. 62/2019, ЗКН
+     ("Член 5 се изменя така.", "replace")],  # ДВ бр. 102/2012, § 82, ЗЛПХМ
+)  # fmt: skip
+def test_misprinted_instructions(text: str, kind: str) -> None:
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    (o,) = classify_text(text, _Ctx(), unit="§ 1", payload=["„Чл. 5. Нов текст.“"])[0]
+    assert o.kind == kind

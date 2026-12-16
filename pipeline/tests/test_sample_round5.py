@@ -513,3 +513,25 @@ def test_lettered_articles_after_an_alineya_in_a_list() -> None:
     assert cm is not None
     assert [path_slug(p) for t in cm.targets for p in t.expand()] == [
         "chl-38g/al-1", "chl-38d", "chl-38e", "chl-38zh"]  # fmt: skip
+
+
+def test_the_same_words_put_back_at_the_cited_number_are_no_misdirection(
+    registry: Registry,
+) -> None:
+    """ЗЗНН чл. 20, ал. 2 „по чл. 18, ал. 3“: the ал. 3 that ДВ бр. 11/2024, § 2 puts back
+    is word for word the one the citation was written for (sample 6b, false)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 18. (1) Едно.", "(2) Две.",
+            "Чл. 20. Прилага се чл. 18, ал. 2.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    one = [*ZID_HEAD, "§ 1. В чл. 18 се създава ал. 3:", "„(3) Особено правило.“",
+           "§ 2. В чл. 20 думите „ал. 2“ се заменят с „ал. 3“.", *ZID_TAIL]  # fmt: skip
+    two = [*ZID_HEAD, "§ 1. В чл. 18 досегашната ал. 3 става ал. 4.", *ZID_TAIL]
+    three = [*ZID_HEAD, "§ 1. В чл. 18 се създава ал. 3:", "„(3) Особено правило.“",
+             "§ 2. В чл. 18 ал. 4 се отменя.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (54, "2023-06-23", one), (86, "2023-10-13", two),
+                     (11, "2024-02-02", three))  # fmt: skip
+    assert c.failed == []
+    act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
+    assert [f.kind for f in act.findings if f.src.slug == "chl-20"] == []

@@ -1755,6 +1755,10 @@ class _Span:
     rec: VersionRec
 
 
+def _fold_ws(text: str) -> str:
+    return " ".join(text.split()).rstrip(" .;").lower()
+
+
 def _reaffirmed(
     units: dict[str, Unit],
     src: str,
@@ -1774,6 +1778,13 @@ def _reaffirmed(
         return intended
     now = tu.versions[-1].lineage
     born = next((v for v in tu.versions if v.lineage == now), None)
+    if born is not None and now != intended and born.text:
+        # "по чл. 18, ал. 3" (ЗЗНН чл. 20, ал. 2): ДВ бр. 11/2024, § 2 puts back at ал. 3 the
+        # very words ДВ бр. 54/2023 had there; the citation still finds what it meant
+        meant = {v.text for u in units.values() for v in u.versions
+                 if v.lineage == intended and v.text}  # fmt: skip
+        if _fold_ws(born.text) in {_fold_ws(t) for t in meant}:
+            return now
     if (
         born is not None
         and now != intended

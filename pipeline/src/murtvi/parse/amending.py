@@ -1132,6 +1132,11 @@ def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
     return (*outer, a[0]), (*outer, b[0])
 
 
+#: "в т. 16 на приложението към …": a point of an annex named before the annex
+_POINT_OF_ANNEX_RE = regex.compile(
+    r"(?:\b[Вв]\s+)?(?<!,\s)\b(?P<u>(?:т\.|[Тт]очка)\s*\d+[а-я]?)\s+(?:на|от)\s+"
+    r"(?P<a>приложени(?:ето|е)\b)"
+)
 #: "Точка 28 от приложението към чл. 9, ал. 1, т. 2 се изменя така:": a unit of an annex
 _UNIT_OF_ANNEX_RE = regex.compile(
     r"^(?P<unit>(?:[Тт]очк[аи]|т\.)\s*\d+[а-я]?(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)*)\s+от\s+"
@@ -1212,6 +1217,25 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     if payload and regex.search(r"\bсе\s+изменя(?:т)?\s+така\.$", text.rstrip()):
         # "Член 5 се изменя така." + its new text (ДВ бр. 102/2012, § 82, ЗЛПХМ)
         text = text.rstrip()[:-1] + ":"
+    # "в приложението към чл. 9, ал. 1, т. 2 се отменя т. 30." (ДВ бр. 82/2012, § 143,
+    # ЗОАРАКСД): the verb before the unit
+    text = regex.sub(
+        r"\s+се\s+отменя(т)?\s+((?:т\.|точк[аи])\s*\d+[а-я]?(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)*)"
+        r"\s*([.;])?\s*$",
+        lambda m: f" {m[2]} се отменя{m[1] or ''}{m[3] or '.'}",
+        text,
+    )
+    # "в приложението т. 39 „Далекосъобщителни дейности“ се заличава." (ДВ бр. 41/2007, §
+    # 25, ЗОАРАКСД): a point, named by its words, struck out
+    text = regex.sub(
+        r"(?<!думите\s)(?<!думата\s)\b((?:т\.|точка)\s*\d+[а-я]?)\s+„[^„“]+“\s+се\s+заличава\b",
+        lambda m: (
+            m[0]
+            if m.string[: m.start()].count("„") > m.string[: m.start()].count("“")
+            else f"{m[1]} се отменя"
+        ),
+        text,
+    )
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr
         hops = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],
@@ -1338,6 +1362,18 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # "В чл. 83, ал. 5 думите „…“ се заменят с" + "„и/или чрез …“." on a line of its own
         # (ДВ бр. 42/2019, § 4): the new words are the next line
         text, payload = f"{text} {payload[0].strip()}", []
+    if (
+        (mu := _POINT_OF_ANNEX_RE.search(text)) is not None
+        and (ma := ANNEX_RE.match(text, mu.start("a"))) is not None
+        and (end := _annex_of_end(text, ma.end())) is not None
+    ):
+        # "… в т. 16 на приложението към чл. 9, ал. 1, т. 2 думата …", "т. 40 от
+        # приложението към чл. 9, ал. 1, т. 2 се отменя" (ДВ бр. 59/2010, бр. 92/2011,
+        # ЗОАРАКСД): read as "в приложението към …, в т. 16 думата …"
+        unit_ = regex.sub(r"^[Тт]очка\s*", "т. ", mu["u"])
+        lead = text[: mu.start()].rstrip()
+        text = f"{lead} в {text[mu.start('a') : end]}, в {unit_} {text[end:].lstrip(' ,')}".lstrip()
+        text = text[:1].upper() + text[1:]
     annex = _read_annex(text, ctx) if not ctx.annex else None
     if annex is None and (ctx.annex or _ANNEX_CTX_RE.match(text)):
         # "В приложенията …": no one annex named; so the points under it

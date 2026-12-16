@@ -737,3 +737,39 @@ def test_a_point_of_an_annex_attached_to_a_point_named_after_a_comma() -> None:
             " ал. 1, т. 2, т. 26 се отменя.")  # fmt: skip
     (o,) = classify_text(text, _Ctx(), unit="§ 143")[0]
     assert (o.kind, [path_slug(t) for t in o.targets]) == ("repeal", ["pril/t-26"])
+
+
+@pytest.mark.parametrize(
+    ("tail", "want"),
+    [("в приложението към чл. 9, ал. 1, т. 2 се отменя т. 30.", ["pril/t-30"]),  # бр. 82/2012
+     ("в приложението т. 39 „Далекосъобщителни дейности“ се заличава.", ["pril/t-39"])],  # 41/2007
+)  # fmt: skip
+def test_points_of_an_annex_repealed_in_other_words(tail: str, want: list[str]) -> None:
+    """ЗОАРАКСД: „… се отменя т. 30.“ repealed the whole annex; „т. 39 „…“ се заличава“ was
+    not read."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    text = ("В Закона за ограничаване на административното регулиране и административния контрол"
+            f" върху стопанската дейност (обн., ДВ, бр. 55 от 2003 г.) {tail}")  # fmt: skip
+    (o,) = classify_text(text, _Ctx(), unit="§ 1")[0]
+    assert (o.kind, [path_slug(t) for t in o.targets]) == ("repeal", want)
+
+
+@pytest.mark.parametrize(
+    ("tail", "want"),
+    [("в т. 16 на приложението към чл. 9, ал. 1, т. 2 думата „диспансери“ се заменя с"
+      " „центрове“.", ("replace-words", ["pril/t-16"])),  # ДВ бр. 59/2010, § 64
+     ("т. 40 от приложението към чл. 9, ал. 1, т. 2 се отменя.",
+      ("repeal", ["pril/t-40"])),  # ДВ бр. 92/2011, § 39
+     ("в т. 41 от приложението към чл. 9, ал. 1, т. 2 думите „за деца“ се заличават.",
+      ("delete-words", ["pril/t-41"]))],  # ДВ бр. 24/2019, § 27
+)  # fmt: skip
+def test_a_point_of_an_annex_named_before_the_annex(tail: str, want: tuple[str, list[str]]) -> None:
+    """ЗОАРАКСД: „в т. 16 на приложението към чл. 9, ал. 1, т. 2 …“ was read as чл. 9, ал. 1,
+    т. 2."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    text = ("В Закона за ограничаване на административното регулиране и административния контрол"
+            f" върху стопанската дейност (обн., ДВ, бр. 55 от 2003 г.) {tail}")  # fmt: skip
+    (o,) = classify_text(text, _Ctx(), unit="§ 1")[0]
+    assert (o.kind, [path_slug(t) for t in o.targets]) == want

@@ -460,6 +460,38 @@ the review's verdicts (a false one removes the finding, a holding one changes it
 (The cancelled batch 49855503574 on e428666 still published `export-2026-12-16-49855503574`;
 it is superseded.)
 
+## Round 2 of precision: AI review round 1's causes (`scale-precision-2`)
+
+Fixed, each general and tested (`pipeline/tests/test_sample_round5.py`), from sample 6b and
+`docs/review-ai-round1-causes.md`:
+
+- **Units never created.** „Създават се чл. 19б, 19в и 19 г:“ (ЗА); „Чл. 251г.1“ with a dot
+  (ЗЕС); new алинеи without their opening quote, „Създават се ал. 8 – 11:“ + „(8) …“ (ЗНФО);
+  „се създават раздели VIа, VIб и VIв:“ (ЗАДС); раздели renumbered within a глава, with a
+  new title (ЗЗП, чл. 181а – 181ц); a дял repealed with its articles and created anew, and
+  дялове and глави renumbered, the articles following their heading (ЗДКИСДПКИ); creating
+  and renumbering headings is one cascade across the §§ of a law; units repealed by their
+  old numbers („досегашните чл. 74, 75 и 76“) go before new раздели take the numbers
+  (ЗАДС); a point of an annex attached to a point, after a comma („в приложението към чл.
+  9, ал. 1, т. 2, т. 26 се отменя“), not the whole annex; „… се отменя т. 30“, „т. 39 „…“ се
+  заличава“ and „в т. 16 на приложението към …“ (ЗОАРАКСД).
+- **Steps not applied.** A later „навсякъде“ reads an earlier change made at the first of
+  several occurrences as made everywhere (ЗГ чл. 56); a sentence of a point whose words are
+  in its букви (ЗТ (2013), § 1, т. 67, 68а); „Приложенията към чл. 4, т. 2 се изменят така“
+  is the annexes, not чл. 4, т. 2 (ЗК (2018)); „с заменят“, „се изменя така.“ misprints.
+- **Another act read as the citing act's own.** „чл. 28, ал. 8 Закона за …“ without „от“;
+  crimes are defined in НК's special part (from чл. 95): „престъпленията по чл. 3, ал. 3“ is
+  the act's own (ЗПФКПП, ЗУБ); notes of the Combined Nomenclature; „…, с изключение на …,
+  съгласно Регламент (ЕС) № 952/2013“; „от посочената директива“, „от Хагския акт“; „ал 2“
+  without its dot in a citation; „чл. 38г, ал. 1, 38д“ (articles); „50 на сто“ (no point);
+  the буква of the point just cited („…, с изключение на буква „б““).
+- **Not defects.** A range written across a gap already there (deliberate rule
+  `range-gap`); a unit not yet in force cited by words of the same ДВ issue (`deferred-together`,
+  ЗППИ ПЗР § 8, 15 findings); the same words put back at the cited number (ЗЗНН).
+
+Tried and left out: a раздел repealed „с чл. 69 – 103“ keeping to the listed articles (ЗЗП
+чл. 103б – 103в): it contradicts ДВ бр. 32/2010 (ЗПП), where the глава's repeal took чл. 369а.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

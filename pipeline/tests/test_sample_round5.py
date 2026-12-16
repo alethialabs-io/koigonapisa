@@ -239,3 +239,29 @@ def test_an_amending_law_titled_by_another_form_of_the_acts_name() -> None:
                           "Закон за изменение и допълнение на Закона за правната помощ"), zid)],
     )  # fmt: skip
     assert [v.node.text for v in c.history.versions["chl-1"]][-1].endswith("срок три години.")
+
+
+def test_a_first_point_run_in_with_its_number_apart_from_the_dot() -> None:
+    """ДВ бр. 31/2006, § 93 on ЗВД: „В Закона за ветеринарномедицинската дейност (ДВ, бр. 87
+    от 2005 г.) се правят следните изменения и допълнения: 1 . В чл. 257, ал. 1 се създава т.
+    5:“ on one line, the new point on the next."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Видове:", "1. едно;", "2. две.",
+            "(2) Втора.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    other = ["ЗАКОН", "за друго", "Чл. 1. Друго.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+             "§ 9. В Закона за примерните препратки (ДВ, бр. 12 от 2009 г.) се правят следните"
+             " изменения и допълнения: 1 . В чл. 1, ал. 1 се създава т. 3:", "„3. три.“",
+             "2 . В чл. 1 ал. 2 се отменя.",
+             "§ 10. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+             "Законът е приет от 40-тото Народно събрание."]  # fmt: skip
+    from murtvi.export.build import consolidate_sources
+
+    title = "Закон за примерните препратки"
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=title, kind="zakon",
+        base=(_src("zpp", 12, "2009-02-08", title), base),
+        amendments=[(_src("zd", 31, "2010-04-14", "Закон за друго"), other)],
+    )  # fmt: skip
+    assert c.failed == []
+    assert c.history.versions["chl-1/al-1/t-3"][-1].node.text == "три."
+    assert c.history.versions["chl-1/al-2"][-1].status == "repealed"

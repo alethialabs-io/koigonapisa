@@ -374,7 +374,16 @@ def _split_run_ins(lines: list[str]) -> list[str]:
             line = m["art"]
         nxt = lines[k + 1] if k + 1 < len(lines) else ""
         p = _FIRST_POINT_RUN_IN_RE.match(line)
-        if p and re.match(r"^2 ?\.\s*\S", nxt) and "„" not in p["lead"]:
+        if (
+            p
+            and "„" not in p["lead"]
+            and (
+                re.match(r"^2 ?\.\s*\S", nxt)
+                # "… се правят следните изменения и допълнения: 1 . В чл. 257, ал. 1 се
+                # създава т. 5:" + its new text (ДВ бр. 31/2006, § 93 on ЗВД)
+                or re.search(r"се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?:$", p["lead"])
+            )
+        ):
             out += [p["lead"], _SPACED_POINT_RE.sub(r"\1.", p["pt"])]
             continue
         line = _SPACED_POINT_RE.sub(r"\1.", line)

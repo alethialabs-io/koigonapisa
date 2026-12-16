@@ -6663,11 +6663,13 @@ acts:
     # read by OCR (tesseract, bul, 300 dpi) and transcribed, the OCR's „§“ read as „5“/„8“ and
     # „ХХХУШ“ for „ХХХVIII“ set right. Issues 2003–2009 have no parliament.bg entries: idObj
     # from the ДВ issue search, idMat from the issue's contents (the law that names ЗЗО
-    # followed by "(обн." / "(ДВ").
+    # followed by "(обн." / "(ДВ"). The base's amounts are in old leva; it is read as
+    # denominated (Закон за деноминация на лева, ДВ бр. 20/1999, чл. 1–2), which is what the
+    # КЗОО of бр. 110/1999 quotes („50 до 100 лв.“).
     base:
       pdf: {idFileAtt: 193708, sha256: 079e88a52d9f1eab7869acf171ec664f406afd973751daefd57021dd9cd43952,
             year: 1998, number: 70, date: "1998-06-19", idObj: 5120,
-            text: dvpdf/zzo-1998-70.txt,
+            text: dvpdf/zzo-1998-70.txt, denominate: true,
             textSha256: 25abd5de3f68790dc105af6b1872d5b3cfd58f8e7e510624a11cc1a7d064e1bd}
     amendments:
       # бр. 93/1998: § 3 of the ЗИД на ЗНЗ (УКАЗ № 279)
@@ -6719,6 +6721,9 @@ acts:
               year: 1999, number: 110, date: "1999-12-17", idObj: 5556,
               text: dvpdf/kzoo-1999-110.txt,
               textSha256: bde22a3526488d397449de6cc869eb1d0ad4bc797844e2e8e8d5424c678590a0}
+        overrides:
+          - {instruction: "§ 18, т. 23", quoted: "шест месеца", old: "6 месеца",
+             reason: "чл. 110 (ДВ бр. 70/1998) reads „за срок 6 месеца“ in figures; the § quotes it in words"}
       # бр. 113/1999: the ЗИД на ЗЗО (УКАЗ № 347), the text ЗЛЗ's recipe reads
       - short: ЗИД на ЗЗО
         act: "Закон за изменение и допълнение на Закона за здравното осигуряване"

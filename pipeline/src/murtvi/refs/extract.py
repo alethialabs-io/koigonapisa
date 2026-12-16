@@ -291,6 +291,24 @@ _NO_DOT_CIT_RE = re.compile(r"(?<![а-яА-Я])(ал|чл)\s(?=\d)")
 _NOTE_BEFORE_ACT_RE = re.compile(r"\s*\((?:отм|изм|нов|доп|обн|ДВ)\.?[^()]*\)")
 
 
+def _act_before_exception(
+    text: str, pos: int, registry: Registry, self_slug: str
+) -> tuple[str, str | None] | None:
+    """The act named right before ", с изключение на" that leads into a citation: "глава ХV
+    „Дружество“ от Закона за задълженията и договорите, с изключение на чл. 359, ал. 2"
+    (ЗДКИСДПКИ): its articles, not the citing act's."""
+    m = re.search(r",\s*с\s+изключение\s+на\s+$", text[:pos])
+    if m is None:
+        return None
+    for lk in reversed(list(re.finditer(r"\s+(?:от|на)\s+(?=[А-Я])", text[: m.start()]))):
+        t = _act_tail(text, lk.start(), registry, self_slug)
+        if t is not None and t[2] == m.start() and not t[3]:
+            return t[0], t[1]
+        if m.start() - lk.start() > 160:
+            break
+    return None
+
+
 def _act_tail(
     text: str, pos: int, registry: Registry, self_slug: str
 ) -> tuple[str, str | None, int, bool] | None:
@@ -733,6 +751,23 @@ def extract_refs(
             end = mnote.end()
         tail = _act_tail(text, end, registry, act)
         target_act, act_text, is_self = act, None, False
+        if tail is None and (named := _act_before_exception(text, k.start(), registry, act)):
+            target_act, act_text = named
+            tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and covered
+            and _EXCEPT_RE.fullmatch(text[covered[-1][1] : k.start()])
+            and (prev := next((x for x in reversed(out) if x.end == covered[-1][1]), None))
+            is not None
+            and prev.act != act
+        ):
+            # "определенията по чл. 3 от Регламент (ЕС) 2017/625, с изключение на т. 16, 17 …"
+            # (ЗВД ДР § 1а); "глава ХV „Дружество“ от Закона за задълженията и договорите, с
+            # изключение на чл. 359, ал. 2 …" (ЗДКИСДПКИ): the exception is in the act just
+            # named (AI sample of seed 20261223, 7 false)
+            target_act, act_text = prev.act, prev.act_text
+            tail = (target_act, act_text, end, False)
         if tail is None and (mab := _ANNEX_BEFORE_RE.search(text, 0, k.start())) is not None:
             target_act, act_text = UNRESOLVED, mab.group(0).strip(" ,")
             tail = (target_act, act_text, end, False)

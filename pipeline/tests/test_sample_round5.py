@@ -785,3 +785,19 @@ def test_a_conjunction_after_a_number_is_no_letter(text: str) -> None:
 
     (o,) = classify_text(text, _Ctx(), unit="§ 1")[0]
     assert [path_slug(t) for t in o.targets] == ["chl-178/al-1", "chl-178/al-2"]
+
+
+@pytest.mark.parametrize(
+    ("text", "act"),
+    [("се прилагат разпоредбите на глава ХV „Дружество“ от Закона за задълженията и"
+      " договорите, с изключение на чл. 359, ал. 2 и чл. 360;", "zzd"),  # ЗДКИСДПКИ
+     ("се прилагат определенията по чл. 3 от Регламент (ЕС) 2017/625, с изключение на т. 16,"
+      " 17 и 18;", "unresolved")],  # ЗВД ДР § 1а
+)  # fmt: skip
+def test_an_exception_belongs_to_the_act_just_named(
+    text: str, act: str, registry: Registry
+) -> None:
+    """AI sample of seed 20261223: „…, с изключение на чл. 359, ал. 2“ after the ЗЗД, „…, с
+    изключение на т. 16“ after a regulation were read as the citing act's (7 false)."""
+    refs = extract_refs(text, act="zdkisdpki", src=parse_slug("chl-171/al-5"), registry=registry)
+    assert refs[-1].act == act

@@ -11,6 +11,11 @@
 #            (cold=true: without the cached kernel build, to measure a cold build)
 # web      — production build, then Lighthouse (mobile) on the main pages; report as an artifact
 # pipeline — the full pipeline suite with the kernel round-trip
+# probe    — run <run> (bash, from pipeline/, `uv run` available) with the raw store restored
+#            and the certified export fetched; whatever it writes to $OUT is uploaded as the
+#            artifact "probe". For ДВ reading that would not fit on a laptop (discover, an
+#            export of one act); nothing is pushed.
+#   gh workflow run heavy.yml -f ref=<branch> -f job=probe -f run='uv run murtvi export zppck --out "$OUT/x"'
 name: heavy
 on:
   workflow_dispatch:
@@ -23,9 +28,13 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [export, certify, web, pipeline, all]
+        options: [export, certify, web, pipeline, probe, all]
       acts:
         description: "export: act slugs, space-separated, in corpus order (required)"
+        required: false
+        default: ""
+      run:
+        description: "probe: the bash command to run in pipeline/"
         required: false
         default: ""
       cold:
@@ -225,3 +234,43 @@ jobs:
       - name: Full suite, kernel round-trip included
         working-directory: pipeline
         run: uv run pytest -q
+
+  probe:
+    if: inputs.job == 'probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MURTVI_REFETCH_MISSING: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: The certified export (a release asset named by data/export.json)
+        run: python3 scripts/export-store.py fetch
+      - uses: astral-sh/setup-uv@v5
+      - name: Restore the raw store (shared with the ДВ watcher)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Run
+        working-directory: pipeline
+        env:
+          RUN: ${{ inputs.run }}
+        run: |
+          set -o pipefail
+          export OUT="$RUNNER_TEMP/probe"
+          mkdir -p "$OUT"
+          bash -c "$RUN" 2>&1 | tee "$OUT/run.log"
+      - name: Save the raw store
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe
+          path: ${{ runner.temp }}/probe/

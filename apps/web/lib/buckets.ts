@@ -86,6 +86,7 @@ export const DELIBERATE_RULE: Record<DeliberateRule, { bg: string; en: string }>
   "no-overlap": { bg: "цитиращият текст отпада преди целта да влезе в сила", en: "the citing text ends before the target starts" },
   "range-gap": { bg: "вътре в диапазон, написан след отпадането ѝ", en: "inside a range written after it ceased" },
   "deferred-together": { bg: "приета със същия закон, влиза в сила по-късно", en: "same law, in force later" },
+  "moved-within-range": { bg: "преномерирана, но остава в цитирания диапазон", en: "renumbered within the cited range" },
 };
 
 /** Every act's deliberate references, with the act they belong to. */

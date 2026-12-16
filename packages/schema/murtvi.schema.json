@@ -677,7 +677,8 @@
             "predecessor-act",
             "no-overlap",
             "range-gap",
-            "deferred-together"
+            "deferred-together",
+            "moved-within-range"
           ]
         },
         "brokenSince": {

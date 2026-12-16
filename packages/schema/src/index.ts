@@ -194,7 +194,7 @@ export const Finding = z
   .strict();
 
 export const DeliberateRule = z.enum([
-  "named-repealed", "transitional-after-break", "repealed-together", "recreated-together", "predecessor-act", "no-overlap", "range-gap", "deferred-together",
+  "named-repealed", "transitional-after-break", "repealed-together", "recreated-together", "predecessor-act", "no-overlap", "range-gap", "deferred-together", "moved-within-range",
 ]);
 
 /** A reference the rule judges defective that the legislator wrote or left on purpose: never a finding. */

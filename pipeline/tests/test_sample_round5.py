@@ -801,3 +801,25 @@ def test_an_exception_belongs_to_the_act_just_named(
     изключение на т. 16“ after a regulation were read as the citing act's (7 false)."""
     refs = extract_refs(text, act="zdkisdpki", src=parse_slug("chl-171/al-5"), registry=registry)
     assert refs[-1].act == act
+
+
+def test_a_range_member_renumbered_within_the_range(registry: Registry) -> None:
+    """ЗКПО чл. 43, ал. 7 („ал. 1 – 6“) after a new алинея inside the range (AI review round
+    2): a member whose text stays inside the range is no misdirection; the old ал. 6, now ал.
+    7, left it."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) А.", "(2) Б.", "(3) В.", "(4) Г.",
+            "(5) Д.", "(6) Е.", "Чл. 2. Прилагат се чл. 1, ал. 1 – 6.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 1 се правят следните изменения:",
+           "1. Създава се нова ал. 3:", "„(3) Нова.“",
+           "2. Досегашните ал. 3, 4, 5 и 6 стават съответно ал. 4, 5, 6 и 7.",
+           *ZID_TAIL]  # fmt: skip
+    act = finish_act(prepare_act(_consolidate(base, (98, "2018-11-27", zid)), registry,
+                                 "2026-12-14"), "2026-12-14")  # fmt: skip
+    mis = sorted(f.tgt.slug for f in act.findings if f.kind == "misdirected")
+    kept = sorted(d.tgt.slug for d in act.deliberate or [] if d.rule == "moved-within-range")
+    assert mis == ["chl-1/al-6"]
+    assert kept == ["chl-1/al-3", "chl-1/al-4", "chl-1/al-5"]

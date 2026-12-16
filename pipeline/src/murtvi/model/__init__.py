@@ -67,6 +67,7 @@ DeliberateRule = Literal[
     "no-overlap",
     "range-gap",
     "deferred-together",
+    "moved-within-range",
 ]
 CauseType = Literal[
     "enacted", "amended", "inserted", "renumbered", "repealed", "ks-voided", "lapsed", "seed"

@@ -2288,6 +2288,31 @@ def _where_now(units: list[Unit], lineage: int | None, as_of: str) -> Unit | Non
     return None
 
 
+def _moved_within_range(r: Reference, tunits: list[Unit], as_of: str) -> bool:
+    """A member of a range („ал. 1 – 6“) whose meant text was renumbered but is still
+    inside the range: the range still names it (ЗКПО чл. 43, ал. 7; ЗМИП чл. 96, ал. 5;
+    ЗОВСРБ чл. 28, ал. 5; ЗДДФЛ чл. 22г, ал. 7, AI review round 2). Only text that left the
+    range is misdirected."""
+    m = _DESIGNATOR_RE.search(r.quote)
+    cm = parse_citation(r.quote, m.start()) if m else None
+    now = _where_now(tunits, r.intended, as_of)
+    if cm is None or now is None or not r.tgt.path:
+        return False
+    tgt_last = r.tgt.path[-1]
+    here = now.path[-1]
+    if len(now.path) != len(r.tgt.path) or here.t != tgt_last.t:
+        return False
+    if [s.model_dump() for s in now.path[:-1]] != [s.model_dump() for s in r.tgt.path[:-1]]:
+        return False
+    for t in cm.targets:
+        if t.end is None:
+            continue
+        a, b = t.start[-1], t.end[-1]
+        if a.t == b.t == here.t and (a.n, a.s) <= (tgt_last.n, tgt_last.s) <= (b.n, b.s):
+            return (a.n, a.s) <= (here.n, here.s) <= (b.n, b.s)
+    return False
+
+
 def _deferred_together(r: Reference, src_unit: Unit | None, tgt_unit: Unit | None) -> bool:
     """A citation of a unit not yet in force, both written by the same ДВ issue: the law
     put the cited unit in force later on purpose ("чл. 12 – 23 … влизат в сила 9 месеца след
@@ -2514,6 +2539,12 @@ DELIBERATE_REASON: dict[str, tuple[str, str]] = {
         "The citing text ceases before the cited provision enters into force: the words never"
         " meant it.",
     ),
+    "moved-within-range": (
+        "Цитираният текст е преномериран, но остава в обхвата на диапазона, който го"
+        " цитира: диапазонът продължава да го обхваща.",
+        "The cited text was renumbered but stays inside the range that cites it: the range"
+        " still covers it.",
+    ),
     "deferred-together": (
         "Цитираната разпоредба още не е влязла в сила, но е приета със същия брой на ДВ като"
         " цитиращия текст: законът нарочно я пуска по-късно.",
@@ -2597,6 +2628,9 @@ def build_findings(
             continue
         if kind == "pending" and _never_meets(r, tgt_unit):
             kept.append(_deliberate(r, kind, "no-overlap", broken))
+            continue
+        if kind == "misdirected" and _moved_within_range(r, tunits, as_of):
+            kept.append(_deliberate(r, kind, "moved-within-range", broken))
             continue
         if kind == "pending" and _deferred_together(r, by_slug.get(r.src.slug), tgt_unit):
             kept.append(_deliberate(r, kind, "deferred-together", broken))

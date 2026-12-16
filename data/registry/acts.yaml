@@ -489,3 +489,13 @@ acts:
       number: 112
       verified: true
       evidence: "ДВ бр. 112/1995 (27.12.1995), idObj=5530, issue PDF idFileAtt=204493 — the promulgated text (УКАЗ № 304); history note in ДВ бр. 85/2026, idMat=245803 (ЗИД на ЗВО)"
+  - slug: zzo
+    kind: zakon
+    title: Закон за здравното осигуряване
+    short: ЗЗО
+    forms: [Закона за здравното осигуряване, Законът за здравното осигуряване]
+    promulgated:
+      year: 1998
+      number: 70
+      verified: true
+      evidence: "ДВ бр. 70/1998 (19.06.1998), idObj=5120, issue PDF idFileAtt=193708 — the promulgated text (УКАЗ № 208); history note in ДВ бр. 108/2026, idMat=247729 (ЗИД на ЗЧРБ)"

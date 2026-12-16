@@ -418,3 +418,34 @@ def test_a_note_of_the_combined_nomenclature(registry: Registry) -> None:
                         "от Комбинираната номенклатура;", act="zznn",
                         src=parse_slug("dr/par-1/t-29"), registry=registry)  # fmt: skip
     assert refs and all(m.act != "zznn" for m in refs)
+
+
+def test_a_stacked_suffix_printed_with_a_dot() -> None:
+    """ДВ бр. 103/2016 on ЗЕС: „Създава се чл. 251г.1:“ + „„Чл. 251г.1. (1) …“: чл. 251г1."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 251г. Едно.", "Чл. 252. Две.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. Създава се чл. 251г.1:", "„Чл. 251г.1. (1) Първа.", "(2) Втора.“",
+           *ZID_TAIL]  # fmt: skip
+    later = [*ZID_HEAD, "§ 1. В чл. 251г.1, ал. 2 думата „Втора“ се заменя с „Друга“.",
+             *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (103, "2016-12-27", zid), (28, "2020-03-24", later))
+    assert c.failed == []
+    assert c.history.versions["chl-251g1/al-2"][-1].node.text == "Друга."
+
+
+def test_new_alinei_without_their_opening_quote() -> None:
+    """ДВ бр. 79/2024, § 65, т. 4 on ЗНФО чл. 65: „Създават се ал. 8 – 11:“ and „(8) …“ with
+    no opening quote; the new алинеи run to the next instruction."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 65. (1) Едно.", "(7) Седем.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 65 се правят следните изменения:",
+           "1. В ал. 1 думата „Едно“ се заменя с „Първа“.", "2. Създават се ал. 8 – 10:",
+           "(8) Осма:", "1. а;", "2. б.", "(9) Девета.", "(10) Десета.",
+           "3. Алинея 7 се отменя.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (79, "2024-09-17", zid))
+    assert c.failed == []
+    v = c.history.versions
+    assert [v[k][-1].node.text for k in ("chl-65/al-8/t-2", "chl-65/al-10")] == ["б.", "Десета."]
+    assert v["chl-65/al-7"][-1].status == "repealed"

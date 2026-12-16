@@ -31,6 +31,8 @@ _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
 _ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.")
 _PARA_START_RE = re.compile(r"^\(\d+[а-я]?\)\s")
+#: "Създават се ал. 8 – 11:", "Създава се нова ал. 3:"
+_NEW_PARAS_RE = re.compile(r"[Сс]ъздава(?:т)?\s+(?:се\s+)?(?:нова\s+|нови\s+)?ал\.\s*[^:]*:$")
 
 
 def _suffix(ch: str | None) -> int:
@@ -132,13 +134,30 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     zone: Zone | None = None
     depth = 0
     bare = False  # an article set as new text without its opening quote (ДВ бр. 43/2002)
+    bare_paras = False  # алинеи set as new text without their opening quote
     for i, line in enumerate(lines):
         if bare:
-            if _SEC_RE.match(line) or _CLOSING_RE.match(line) or parse_zone(line) is not None:
-                bare = False
+            if (
+                _SEC_RE.match(line)
+                or _CLOSING_RE.match(line)
+                or parse_zone(line) is not None
+                or (bare_paras and _INSTRUCTION_RE.match(line))
+            ):
+                bare = bare_paras = False
             else:
                 stack[-1].payload.append(line)
                 continue
+        if (
+            stack
+            and not stack[-1].payload
+            and _PARA_START_RE.match(line)
+            and _NEW_PARAS_RE.search(stack[-1].text)
+        ):
+            # "4. Създават се ал. 8 – 11:" + "(8) …" with no opening quote (ДВ бр. 79/2024,
+            # § 65, ЗНФО чл. 65): new алинеи until the next instruction
+            stack[-1].payload.append("„" + line)
+            bare = bare_paras = True
+            continue
         if (
             stack
             and not stack[-1].payload

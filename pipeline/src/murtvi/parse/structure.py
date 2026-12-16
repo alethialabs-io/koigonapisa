@@ -386,12 +386,16 @@ _SPACED_POINT_RE = re.compile(r"^(\d+) \.(?=\s+\S)")
 _FIRST_LETTER_RUN_IN_RE = re.compile(r"(?<=:)\s+(?=аа?\)\s)")
 
 
+#: "Чл. 251г.1." (ДВ бр. 103/2016, ЗЕС): a stacked suffix printed with a dot, чл. 251г1
+_STACKED_DOT_RE = re.compile(r"^(„?(?:Чл\.|Член)\s*\d+[а-я])\.(\d{1,2})(?=\.)")
+
+
 def _split_run_ins(lines: list[str]) -> list[str]:
     """Put an article heading and a first point that the HTML runs into the line before
     on lines of their own."""
     out: list[str] = []
     for k, raw in enumerate(lines):
-        line = raw
+        line = _STACKED_DOT_RE.sub(r"\1\2", raw)
         m = _HEADING_RUN_IN_RE.match(raw)
         if m and " – " not in m["head"] and " - " not in m["head"]:
             out.append(m["head"])

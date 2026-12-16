@@ -1615,3 +1615,22 @@ def test_everywhere_reaches_the_full_article_of_the_words() -> None:
         "инспекция."
     )
     assert text["chl-2"] == "Данните се изпращат, а регионалната здравна инспекция ги обобщава."
+
+
+def test_a_paragraph_struck_out_is_repealed() -> None:
+    # ДВ бр. 60/1999, § 40, т. 2 (ЗВО чл. 63): "Алинея 2 се заличава."
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. (1) Първа алинея.", "(2) Втора алинея.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. В чл. 1 се правят следните изменения:", "1. Алинея 2 се заличава.",
+           "§ 2. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zi-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    assert c.history.versions["chl-1/al-2"][-1].status == "repealed"

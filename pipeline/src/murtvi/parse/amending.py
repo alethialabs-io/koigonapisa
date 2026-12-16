@@ -1097,6 +1097,12 @@ _EVERYWHERE_LEAD_RE = regex.compile(
 )
 
 
+_UNIT_STRUCK_RE = regex.compile(
+    r"^((?:Алинея|Алинеи|Точка|Точки|Буква|Букви|Член|Членове|Параграф|Параграфи)\s+[^„“]*?)"
+    r"\s+се\s+заличава(т?\.?)\s*$"
+)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
@@ -1110,6 +1116,9 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # "а след думите „Регламент 1060/2009“ и се добавя „както и в …“" (ДВ бр. 103/2012, §
     # 82, ЗКФН чл. 15, ал. 1, т. 15): a stray "и" before the verb
     text = _STRAY_AND_RE.sub(r"\1 \2", text)
+    # "Алинея 2 се заличава." (ДВ бр. 60/1999, § 40, т. 2, ЗВО чл. 63): a unit struck out is
+    # repealed
+    text = _UNIT_STRUCK_RE.sub(r"\1 се отменя\2", text)
     if (wl := _WORDS_LEAD_RE.match(text.strip())) is not None:
         return [], replace(ctx, words=wl["w"])
     if "„" not in text and _EVERYWHERE_LEAD_RE.match(text.strip()) is not None:

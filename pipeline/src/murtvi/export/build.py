@@ -244,7 +244,9 @@ def apply_reads(lines: list[str], spec: dict[str, Any]) -> list[str]:
             pdf = spec.get("pdf") or {}
             where = f"idMat={spec['idMat']}" if spec.get("idMat") else pdf.get("text")
             raise ValueError(f"{where}: read „{r['line']}“ found {len(hits)}×")
-        out[hits[0]] = r["as"]
+        # "4. Създава се раздел I „…“." (ДВ бр. 62/2006, § 15, ЗВО): a list reads one line as
+        # several, the instruction and the new heading it names inline
+        out[hits[0] : hits[0] + 1] = r["as"] if isinstance(r["as"], list) else [r["as"]]
     return out
 
 

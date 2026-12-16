@@ -293,3 +293,17 @@ def test_a_unit_a_ks_ruling_voided_before_the_seed(monkeypatch: pytest.MonkeyPat
     assert "chl-130b/al-1" not in got  # the seed has it
     ruling, _ = got["chl-130b/al-3/t-2"]
     assert ruling.ks and ruling.dv.number == 66
+
+
+def test_a_line_is_read_as_several() -> None:
+    # ДВ бр. 62/2006, § 15, т. 4 (ЗВО): "4. Създава се раздел I „Признаване …“." names the new
+    # раздел inline; read as the instruction and the heading it creates
+    lines = ["3. Наименованието на глава дванадесета се изменя така: „…“.",
+             "4. Създава се раздел I „Признаване в държава членка“.",
+             "5. Член 1 се отменя."]  # fmt: skip
+    spec = {"idMat": 2290, "reads": [{"line": lines[1], "as": [
+        "4. В глава дванадесета се създава раздел I:", "„Раздел I",
+        "Признаване в държава членка“."]}]}  # fmt: skip
+    out = apply_reads(lines, spec)
+    assert out == [lines[0], "4. В глава дванадесета се създава раздел I:", "„Раздел I",
+                   "Признаване в държава членка“.", lines[2]]  # fmt: skip

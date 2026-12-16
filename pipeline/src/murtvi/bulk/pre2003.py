@@ -1,0 +1,657 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Laws in force promulgated before ДВ was published as HTML (2003), cut from the issue PDFs.
+
+The curated ЗАНН (#138) and ЗБН (#141) were cut by hand with ``murtvi parse dv-pdf``. This
+does the same without a person, for every law of the census whose base issue is older
+than the HTML materials (issue #137, phase 3):
+
+1. **The issue.** ДВ's own issue list (:mod:`murtvi.bulk.issues`) gives the issue's contents
+   page (``materiali.faces?idObj=``); for an issue before 2003 the page links the PDF of the
+   whole issue (``fileUploadShowing.jsp?idFileAtt=``). The PDF must name the issue („БРОЙ
+   92“) on its first page, or it is not taken.
+2. **The text layer.** ``pdftotext`` as :func:`murtvi.parse.dvpdf.issue_text` reads it. An
+   issue whose text has too few Cyrillic letters is a scan; OCR (:mod:`murtvi.bulk.ocr`) reads
+   it only when :data:`OCR` is on, and its text is used only if the checks below pass.
+3. **The cut.** Each act of the Народно събрание in an issue opens with its УКАЗ („Да се
+   обнародва в „Държавен вестник“ Законът за …, приет …“) and ends with the line of the
+   chair („Председател на Народното събрание: …“). The act is the block whose promulgated
+   name is one of the law's names; an amending act is a block of one of the issues in the
+   law's ДВ history note whose title amends it („Законът за изменение и допълнение на
+   Закона за …“) or whose text amends it („В Закона за … (обн., …) се правят …“,
+   :func:`murtvi.bulk.scan.mentions`).
+4. **The checks.** A cut is used only when its articles run 1, 2, 3, … without a gap, a
+   repeat or a step back (a letter after a number is allowed), and its §§ do the same within
+   each zone; otherwise the law is held back with the reason. An amending issue whose act
+   cannot be found stays an unresolved issue of the history note (as for HTML ones); more
+   than a third of them unresolved holds the law back.
+
+Nothing here is read off a commercial consolidation; every byte comes from dv.parliament.bg,
+at the polite rate of :class:`murtvi.sources.http.PoliteClient`.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
+from difflib import SequenceMatcher
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlencode
+
+import httpx
+
+from murtvi.bulk import issues as issues_mod
+from murtvi.bulk.census import Act, InForce
+from murtvi.bulk.issues import Issue
+from murtvi.bulk.scan import mentions, name_key, zid_target
+from murtvi.legal.alphabet import transliterate
+from murtvi.parse.dvpdf import lines_between, raw_lines, vocabulary
+from murtvi.parse.normalize import normalize_inline
+from murtvi.sources import dv
+from murtvi.sources.discover import acronym
+from murtvi.sources.fetcher import Fetcher
+from murtvi.store import sha256_hex
+
+#: the first issue dv.parliament.bg lists (broeveList.faces, 2026-12-15: бр. 1/1989)
+FIRST_YEAR = 1989
+#: the denomination of the lev (Закон за деноминация на лева, ДВ бр. 20/1999, чл. 1–2)
+DENOMINATION = "1999-07-05"
+#: a law is held back when more than this share of its pre-2003 amending issues is unresolved
+MAX_UNRESOLVED = 1 / 3
+
+_PDF_LINK_RE = re.compile(r"fileUploadShowing\.jsp\?&?idFileAtt=(\d+)")
+_VIEWSTATE_RE = re.compile(
+    r'name="javax\.faces\.ViewState" id="javax\.faces\.ViewState" value="([^"]*)"'
+)
+#: the „Изтегли броя“ link of a row of the issue list
+_DOWNLOAD_RE = re.compile(
+    r"oamSubmitForm\('broi_form','(broi_form:dataTable1:\d+:_idJsp\d+)',null,\[\['id_'"
+)
+_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?З\s*№\s*\d+")
+#: also set in capitals or letter-spaced („П р е д с е д а т е л …“, the 1990s issues)
+_CHAIR_RE = re.compile(
+    r"(?:^|(?<=[.:]\s))П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+на\s+(?:Великото\s+)?"
+    r"Народното\s+събрание",
+    re.IGNORECASE,
+)
+_PROMULGATE_RE = re.compile(
+    r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)\s*,?\s+"
+    r"(?:приет|приета|приети)\b"
+)
+_ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.(?:\s|$)")
+_PAR_RE = re.compile(r"^§\s*(\d+)([а-я]*)\.(?:\s|$)")
+_ZONE_RE = re.compile(
+    r"^(?:(?:ПРЕХОДН|ЗАКЛЮЧИТЕЛН|ДОПЪЛНИТЕЛН|ОТМЕНИТЕЛН)[А-Я]*|"
+    r"(?:Преходн|Заключителн|Допълнителн|Отменителн)[а-я]*)\b"
+)
+_ISSUE_HEAD_RE = r"Б\s*Р\s*О\s*Й\s+{n}\b"
+
+
+@dataclass
+class Block:
+    """One act of the Народно събрание in an issue: УКАЗ to the chair's line."""
+
+    index: int
+    i0: int
+    i1: int
+    title: str
+    #: the chair's line was found before the next УКАЗ
+    closed: bool
+
+
+@dataclass
+class Cut:
+    """An act cut out of an issue, ready for the recipe."""
+
+    issue: tuple[int, int]
+    block: int
+    title: str
+    lines: list[str]
+    problems: list[str] = field(default_factory=list)
+    #: read in column order (:func:`murtvi.parse.dvpdf.tsv_text_columns`)
+    columns: bool = False
+
+
+@dataclass
+class IssuePdf:
+    number: int
+    year: int
+    date: str
+    id_obj: int
+    id_file_att: int | None = None
+    sha256: str | None = None
+    letters: int = 0
+    cyrillic: float = 0.0
+    text_layer: bool = False
+    ocr: bool = False
+    error: str | None = None
+    blocks: list[str] = field(default_factory=list)
+
+
+# --------------------------------------------------------------------------- the issue
+
+
+def pdf_links(html: str) -> list[int]:
+    """The idFileAtt of every file an issue's contents page links, in order, once each."""
+    return list(dict.fromkeys(int(m) for m in _PDF_LINK_RE.findall(html)))
+
+
+def text_stats(text: str) -> tuple[int, float]:
+    """Cyrillic letters in a text and their share of all its letters."""
+    letters = [c for c in text if c.isalpha()]
+    cyr = sum(1 for c in letters if "CYRILLIC" in unicodedata.name(c, ""))
+    return cyr, (cyr / len(letters) if letters else 0.0)
+
+
+def has_text_layer(text: str) -> bool:
+    """Whether ``pdftotext`` read the issue's words: a scan gives (almost) no letters, a
+    font without the cp1251 cmap (:func:`murtvi.parse.dvpdf.fix_cp1251`) gives Latin ones."""
+    cyr, share = text_stats(text)
+    return cyr >= 2000 and share >= 0.85
+
+
+def names_issue(text: str, number: int) -> bool:
+    """Whether the issue's own text names its number („БРОЙ 92“, letter-spaced or not)."""
+    head = "\n".join(raw_lines(text)[:400])
+    return re.search(_ISSUE_HEAD_RE.format(n=number), head) is not None
+
+
+# --------------------------------------------------------------------------- the cut
+
+
+def _joined(raw: list[str], i0: int, n: int) -> str:
+    out = ""
+    for x in raw[i0 : i0 + n]:
+        if not x:
+            continue
+        if out.endswith("-") and re.match(r"[а-я]", x):
+            out = out[:-1] + x
+        else:
+            out = f"{out} {x}" if out else x
+    return normalize_inline(out)
+
+
+def blocks(raw: list[str]) -> list[Block]:
+    """Every act of the Народно събрание promulgated in an issue (:func:`raw_lines`)."""
+    starts = [k for k, x in enumerate(raw) if _UKAZ_RE.match(x)]
+    out: list[Block] = []
+    for j, i0 in enumerate(starts):
+        nxt = starts[j + 1] if j + 1 < len(starts) else len(raw)
+        m = _PROMULGATE_RE.search(_joined(raw, i0, 16))
+        if m is None:
+            continue  # a decree that promulgates no act of the Народно събрание
+        i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
+        out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None))
+    return out
+
+
+def nominative(title: str) -> str:
+    """„Законът за X“ → „Закон за X“ (the promulgating decree names the act so)."""
+    return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", normalize_inline(title))
+
+
+def same_act(title: str, keys: set[str]) -> bool:
+    k = name_key(title)
+    if k in keys:
+        return True
+    return any(SequenceMatcher(None, k, x).ratio() > 0.92 for x in keys if abs(len(k) - len(x)) < 8)
+
+
+_NOT_A_BASE_RE = re.compile(
+    r"^(?:Закон|Кодекс)ът\s+за\s+(?:изменение|допълнение|отмяна|ратифициране|денонсиране|"
+    r"държавния\s+бюджет|бюджета|приемане\s+на|присъединяване)",
+)
+
+
+def renamed(bs: list[Block], keys: set[str]) -> Block | None:
+    """The act of the base issue when the law has been renamed since („Законът за
+    нотариусите“, ДВ бр. 104/1996, is the Закон за нотариусите и нотариалната дейност; the
+    census knows a law by the names of its notes since 2003): when no act carries one of
+    its names, the one act of the issue that is not an amending, ratifying or budget law, or
+    of several the one most like its title (ratio ≥ 0.6, ahead of the next by 0.1)."""
+    if any(same_act(nominative(b.title), keys) for b in bs):
+        return None
+    cands = [b for b in bs if not _NOT_A_BASE_RE.match(normalize_inline(b.title))]
+    if len(cands) == 1:
+        return cands[0]
+    scored = sorted(
+        ((max(SequenceMatcher(None, name_key(b.title), k).ratio() for k in keys), b)
+         for b in cands),
+        key=lambda x: -x[0],
+    )  # fmt: skip
+    if scored and scored[0][0] >= 0.6 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.1):
+        return scored[0][1]
+    return None
+
+
+def check(lines: list[str], *, amending: bool) -> list[str]:
+    """What is wrong with a cut: articles (and §§ within each zone) must run 1, 2, 3, …;
+    a letter after a number is allowed („чл. 5а“ after „чл. 5“)."""
+    problems: list[str] = []
+    prev = 0
+    arts = 0
+    for x in lines:
+        m = _ARTICLE_RE.match(x)
+        if not m:
+            continue
+        n, letter = int(m[1]), m[2]
+        arts += 1
+        if letter and n == prev:
+            continue
+        if n != prev + 1:
+            problems.append(f"чл. {n}{letter} after чл. {prev}")
+        prev = n
+    pars = 0
+    prev = 0
+    for x in lines:
+        if _ZONE_RE.match(x) and not x.startswith("§"):
+            continue
+        m = _PAR_RE.match(x)
+        if not m:
+            continue
+        n, letter = int(m[1]), m[2]
+        pars += 1
+        if letter and n == prev:
+            continue
+        if n != prev + 1 and n != 1:
+            problems.append(f"§ {n}{letter} after § {prev}")
+        prev = n
+    single = any(re.match(r"^(?:Член|Параграф)\s+единствен\b", x) for x in lines)
+    if not amending and arts == 0 and not single:
+        problems.append("no article")
+    if amending and arts == 0 and pars == 0 and not single:
+        problems.append("no § and no article")
+    if not any(_CHAIR_RE.search(x) for x in lines[-3:]):
+        problems.append("the chair's line not found")
+    return problems[:12]
+
+
+def cut(
+    raw: list[str], b: Block, issue: tuple[int, int], vocab: set[str], *, amending: bool
+) -> Cut:
+    lines = lines_between(raw, b.i0, b.i1, vocab)
+    c = Cut(issue=issue, block=b.index, title=nominative(b.title), lines=lines)
+    c.problems = check(lines, amending=amending)
+    if not b.closed:
+        c.problems.insert(0, "the act runs into the next УКАЗ")
+    return c
+
+
+def amends(b: Block, lines: list[str], keys: set[str]) -> bool:
+    """Whether an act of an issue amends the law: its title says so, or one of its
+    provisions does („В Закона за X (обн., …) …“)."""
+    t = zid_target(nominative(b.title))
+    if t is not None and same_act(t, keys):
+        return True
+    return any(m.key in keys and m.role in ("heading", "amend") for m in mentions(lines))
+
+
+# --------------------------------------------------------------------------- one law
+
+
+def keys_of(a: InForce) -> set[str]:
+    return {name_key(n) for n in [a.title, *a.names] if n}
+
+
+def text_path(issue: tuple[int, int], block: int) -> str:
+    n, y = issue
+    return f"dvpdf/auto/{y}-{n:03d}-{block}.txt"
+
+
+def pdf_spec(ip: IssuePdf, c: Cut, text: str) -> dict[str, Any]:
+    spec: dict[str, Any] = {
+        "idFileAtt": ip.id_file_att,
+        "sha256": ip.sha256,
+        "year": ip.year,
+        "number": ip.number,
+        "date": ip.date,
+        "idObj": ip.id_obj,
+        "text": text_path(c.issue, c.block),
+        "textSha256": sha256_hex(text.encode("utf-8")),
+    }
+    if ip.date < DENOMINATION:
+        spec["denominate"] = True
+    if ip.ocr:
+        spec["ocr"] = True
+    if c.columns:
+        spec["order"] = "columns"
+    return spec
+
+
+@dataclass
+class Result:
+    id: str
+    title: str
+    status: str  # "ok" | "held"
+    reason: str | None = None
+    base: dict[str, Any] | None = None
+    amendments: list[dict[str, Any]] = field(default_factory=list)
+    unresolved: list[tuple[int, int]] = field(default_factory=list)
+    problems: dict[str, list[str]] = field(default_factory=dict)
+
+
+class Reader:
+    """Issue PDFs, read once each, their blocks and texts kept for every law that needs them."""
+
+    def __init__(
+        self,
+        fx: Fetcher,
+        issues: list[Issue],
+        *,
+        text_of: Callable[[Path], str],
+        text_columns: Callable[[Path], str] | None = None,
+        ocr: Callable[[Path], str] | None = None,
+        log: Callable[[str], None] = print,
+        known: dict[int, int] | None = None,
+    ) -> None:
+        self.fx = fx
+        self.by_issue: dict[tuple[int, int], list[Issue]] = {}
+        for i in issues:
+            self.by_issue.setdefault((i.number, i.year), []).append(i)
+        self.text_of = text_of
+        self.ocr = ocr
+        self.log = log
+        #: idObj → idFileAtt, as an earlier run found them (the issue list's postback)
+        self.known = dict(known or {})
+        self.pdfs: dict[tuple[int, int], IssuePdf] = {}
+        self.text_columns = text_columns
+        self._path: dict[tuple[int, int], Path] = {}
+        self._variants: dict[tuple[int, int], list[tuple[list[str], set[str], list[Block]]]] = {}
+        self._list: tuple[httpx.Cookies, str, str] | None = None
+        self.texts: dict[str, str] = {}
+
+    def issue(self, number: int, year: int) -> IssuePdf:
+        key = (number, year)
+        if key in self.pdfs:
+            return self.pdfs[key]
+        cands = self.by_issue.get(key) or []
+        if not cands:
+            ip = IssuePdf(number, year, "", 0, error="not on ДВ's issue list")
+            self.pdfs[key] = ip
+            return ip
+        ip = IssuePdf(number, year, cands[0].date, cands[0].id_obj)
+        self.pdfs[key] = ip
+        try:
+            self._read(ip, cands)
+        except Exception as exc:  # one issue that cannot be read holds back only its laws
+            ip.error = f"{type(exc).__name__}: {exc}"[:300]
+        self.log(
+            f"бр. {number}/{year}: idObj={ip.id_obj} idFileAtt={ip.id_file_att} "
+            f"letters={ip.letters} cyr={ip.cyrillic:.2f} text={ip.text_layer} ocr={ip.ocr} "
+            f"blocks={len(ip.blocks)} {ip.error or ''}"
+        )
+        return ip
+
+    def file_of(self, id_obj: int) -> int | None:
+        """The idFileAtt of an issue's PDF: the issue list's „Изтегли броя“ is a JSF postback
+        (``oamSubmitForm('broi_form', …, [['id_', idObj]])``) that answers with a redirect to
+        ``fileUploadShowing.jsp?idFileAtt=…``; the redirect is read, not followed (observed
+        2026-12-16: бр. 92/2002, idObj 3864 → idFileAtt 138024, as ЗБН's recipe pins)."""
+        if id_obj in self.known:
+            return self.known[id_obj]
+        for _ in range(2):
+            if self._list is None:
+                session = httpx.Cookies()
+                first = self.fx.fetch("GET", issues_mod.LIST_URL, session=session)
+                page1 = dv.decode_html(first.content, first.content_type)
+                states = _VIEWSTATE_RE.findall(page1)
+                link = _DOWNLOAD_RE.search(page1)
+                if not states or link is None:
+                    raise ValueError("broeveList: no ViewState or no „Изтегли броя“ link")
+                self._list = (session, states[-1], link.group(1))
+            session, vs, link_id = self._list
+            body = urlencode({"broi_form_SUBMIT": "1", "broi_form:_idcl": link_id,
+                              "id_": str(id_obj), "javax.faces.ViewState": vs,
+                              "active_tab": "2"}).encode()  # fmt: skip
+            resp = self.fx.client.request(
+                "POST", issues_mod.LIST_URL, content=body, session=session,
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                follow_redirects=False,
+            )  # fmt: skip
+            m = re.search(r"idFileAtt=(\d+)", resp.headers.get("location", ""))
+            if m:
+                self.known[id_obj] = int(m.group(1))
+                return self.known[id_obj]
+            self._list = None  # the session expired: once more in a new one
+        return None
+
+    def _read(self, ip: IssuePdf, cands: list[Issue]) -> None:
+        for cand in cands:
+            att = self.file_of(cand.id_obj)
+            if att is None:
+                continue
+            f = self.fx.get(dv.issue_pdf_url(att))
+            if not f.content.startswith(b"%PDF"):
+                continue
+            path = self.fx.store.path_for(f.sha256)
+            text = self.text_of(path)
+            cyr, share = text_stats(text)
+            layer = has_text_layer(text)
+            if layer and not names_issue(text, ip.number):
+                ip.error = f"idFileAtt={att} does not name бр. {ip.number}"
+                continue  # another issue's file, or not an issue at all
+            ip.error = None
+            ip.id_obj, ip.date = cand.id_obj, cand.date
+            ip.id_file_att, ip.sha256 = att, f.sha256
+            ip.letters, ip.cyrillic, ip.text_layer = cyr, round(share, 3), layer
+            key = (ip.number, ip.year)
+            self._path[key] = path
+            if not layer and self.ocr is not None:
+                text = self.ocr(path)
+                ip.ocr = has_text_layer(text) and names_issue(text, ip.number)
+                if not ip.ocr:
+                    text = ""
+            elif not layer:
+                text = ""
+            self._variants[key] = [self._variant(text)]
+            ip.blocks = [b.title for b in self._variants[key][0][2]]
+            if not layer and not ip.ocr:
+                ip.error = "a scan without a text layer"
+            return
+        if ip.id_file_att is None and ip.error is None:
+            ip.error = "the issue list gives no PDF for it"
+
+    @staticmethod
+    def _variant(text: str) -> tuple[list[str], set[str], list[Block]]:
+        raw = raw_lines(text)
+        return raw, vocabulary(raw), blocks(raw)
+
+    def variants(self, ip: IssuePdf) -> int:
+        """How many readings of the issue there are: pdftotext's order, and for an issue
+        with a text layer the column order too (:func:`murtvi.parse.dvpdf.tsv_text_columns`),
+        read only when the first gives a cut that fails its checks."""
+        return 2 if ip.text_layer and self.text_columns is not None else 1
+
+    def _get(self, ip: IssuePdf, v: int) -> tuple[list[str], set[str], list[Block]]:
+        key = (ip.number, ip.year)
+        vs = self._variants.get(key) or [([], set(), [])]
+        if v >= len(vs) and self.text_columns is not None and key in self._path:
+            vs.append(self._variant(self.text_columns(self._path[key])))
+            self._variants[key] = vs
+        return vs[min(v, len(vs) - 1)]
+
+    def readable(self, ip: IssuePdf) -> bool:
+        return ip.error is None and (ip.text_layer or ip.ocr)
+
+    def find(self, ip: IssuePdf, keys: set[str], *, amending: bool, v: int = 0) -> list[Cut]:
+        key = (ip.number, ip.year)
+        raw, vocab, bs = self._get(ip, v)
+        out: list[Cut] = []
+        v_renamed = None if amending else renamed(bs, keys)
+        for b in bs:
+            title = nominative(b.title)
+            if not amending:
+                if same_act(title, keys) or (v_renamed is not None and b is v_renamed):
+                    c = cut(raw, b, key, vocab, amending=False)
+                    c.columns = v == 1
+                    out.append(c)
+                    break
+                continue
+            if same_act(title, keys):
+                continue  # the law itself
+            c = cut(raw, b, key, vocab, amending=True)
+            c.columns = v == 1
+            if amends(b, c.lines, keys):
+                out.append(c)
+        return out
+
+    def best(self, ip: IssuePdf, keys: set[str], *, amending: bool) -> list[Cut]:
+        """The cuts of the first reading whose cuts pass their checks; else the first's."""
+        first: list[Cut] = []
+        for v in range(self.variants(ip)):
+            got = self.find(ip, keys, amending=amending, v=v)
+            if v == 0:
+                first = got
+            if got and not any(c.problems for c in got):
+                return got
+        return first
+
+    def keep(self, ip: IssuePdf, c: Cut) -> dict[str, Any]:
+        text = "\n".join(c.lines) + "\n"
+        spec = pdf_spec(ip, c, text)
+        self.texts[spec["text"]] = text
+        return spec
+
+
+def build_one(a: InForce, act: Act, rd: Reader) -> Result:
+    """The base and the pre-2003 amendments of one law, or the reason it is held back."""
+    res = Result(a.id, a.title, "held")
+    n, y = a.base.get("number"), a.base.get("year")
+    if not n or not y:
+        res.reason = "promulgation not found in ДВ"
+        return res
+    if y > 2002:
+        res.reason = f"promulgated in ДВ бр. {n}/{y}, not found among the HTML materials"
+        return res
+    if y < FIRST_YEAR:
+        res.reason = (
+            f"promulgated in ДВ бр. {n}/{y}, before the oldest issue dv.parliament.bg offers "
+            f"({FIRST_YEAR})"
+        )
+        return res
+    keys = keys_of(a)
+    ip = rd.issue(n, y)
+    if not rd.readable(ip):
+        res.reason = f"base issue бр. {n}/{y}: " + (ip.error or "a scan without a text layer")
+        return res
+    found = rd.best(ip, keys, amending=False)
+    if not found:
+        res.reason = f"base issue бр. {n}/{y}: the law's УКАЗ not found among {len(ip.blocks)} acts"
+        res.problems[f"{y}-{n}"] = [f"acts: {'; '.join(ip.blocks)[:600]}"]
+        return res
+    base = found[0]
+    if base.problems:
+        res.problems[f"{y}-{n}"] = base.problems
+        res.reason = f"base issue бр. {n}/{y}: cut not reliable ({'; '.join(base.problems[:3])})"
+        return res
+    res.base = {"pdf": rd.keep(ip, base)}
+    # the laws that amended it before 2003 name it as it was promulgated (a law renamed since:
+    # „Закона за нотариусите“ until 2005)
+    keys = keys | {name_key(base.title)}
+    after = sorted(i for i in act.note_issues if i[1] <= 2002 and (i[1], i[0]) > (y, n))
+    after = sorted(after, key=lambda i: (i[1], i[0]))
+    for an, ay in after:
+        aip = rd.issue(an, ay)
+        if not rd.readable(aip):
+            res.unresolved.append((an, ay))
+            continue
+        cuts = rd.best(aip, keys, amending=True)
+        good = [c for c in cuts if not c.problems]
+        for c in cuts:
+            if c.problems:
+                res.problems[f"{ay}-{an}/{c.block}"] = c.problems
+        if not cuts:
+            res.problems[f"{ay}-{an}"] = [f"no act amends it; acts: {'; '.join(aip.blocks)[:400]}"]
+        if not good:
+            res.unresolved.append((an, ay))
+            continue
+        for c in good:
+            res.amendments.append(
+                {"short": acronym(c.title), "act": c.title, "pdf": rd.keep(aip, c)}
+            )
+    if after and len(res.unresolved) > MAX_UNRESOLVED * len(after):
+        res.reason = (
+            f"{len(res.unresolved)} of {len(after)} amending issues before 2003 not read: "
+            + ", ".join(f"бр. {a}/{b}" for a, b in res.unresolved[:8])
+        )
+        return res
+    res.status = "ok"
+    return res
+
+
+def slug_hint(a: InForce) -> str:
+    return re.sub(r"[^a-z0-9]+", "", transliterate(a.short).lower())
+
+
+def write(results: list[Result], rd: Reader, root: Path, manifest: Path) -> None:
+    """The cut texts under ``root`` (the repository's data/), and the manifest."""
+    used = {
+        s["text"]
+        for r in results
+        if r.status == "ok"
+        for s in [r.base["pdf"] if r.base else None, *(x["pdf"] for x in r.amendments)]
+        if s
+    }
+    auto = root / "dvpdf" / "auto"
+    auto.mkdir(parents=True, exist_ok=True)
+    for old in auto.glob("*.txt"):
+        if f"dvpdf/auto/{old.name}" not in used:
+            old.unlink()
+    for p in sorted(used):
+        (root / p).write_text(rd.texts[p], encoding="utf-8")
+    doc = {
+        "about": (
+            "Laws in force promulgated before 2003, cut from the ДВ issue PDFs by murtvi.bulk "
+            "pre2003 (docs/SCALE.md). Not checked by a person."
+        ),
+        "acts": {r.id: _row(r) for r in results},
+        "issues": {f"{p.year}-{p.number}": asdict(p) for p in rd.pdfs.values()},
+    }
+    manifest.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def _row(r: Result) -> dict[str, Any]:
+    d = asdict(r)
+    d["unresolved"] = [list(x) for x in r.unresolved]
+    if r.status != "ok":
+        d.pop("base")
+        d.pop("amendments")
+    return d
+
+
+def known_files(manifest: Path) -> dict[int, int]:
+    """idObj → idFileAtt of every issue an earlier run found (none when there is no run)."""
+    if not manifest.exists():
+        return {}
+    issues = json.loads(manifest.read_text(encoding="utf-8")).get("issues") or {}
+    return {int(i["id_obj"]): int(i["id_file_att"]) for i in issues.values()
+            if i.get("id_obj") and i.get("id_file_att")}  # fmt: skip
+
+
+def load(manifest: Path) -> dict[str, dict[str, Any]]:
+    """The manifest's acts by census id ({} when there is none)."""
+    if not manifest.exists():
+        return {}
+    return dict(json.loads(manifest.read_text(encoding="utf-8")).get("acts") or {})
+
+
+__all__ = [
+    "Block",
+    "Cut",
+    "IssuePdf",
+    "Reader",
+    "Result",
+    "blocks",
+    "build_one",
+    "check",
+    "has_text_layer",
+    "known_files",
+    "load",
+    "pdf_links",
+    "same_act",
+    "write",
+]

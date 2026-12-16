@@ -4,7 +4,13 @@
 
 from __future__ import annotations
 
-from murtvi.parse.dvpdf import denominate_leva, fix_cp1251, pdf_material_lines, tsv_text
+from murtvi.parse.dvpdf import (
+    denominate_leva,
+    fix_cp1251,
+    pdf_material_lines,
+    tsv_text,
+    tsv_text_columns,
+)
 from murtvi.parse.structure import parse_structure
 
 
@@ -247,3 +253,15 @@ def test_pdf_material_lines_letter_spaced_headings_and_spaced_page_numbers() -> 
         "АДМИНИСТРАТИВНОНАКАЗАТЕЛНА ОТГОВОРНОСТ И ИМУЩЕСТВЕНИ САНКЦИИ",
         "Чл. 221. (1) Който извърши нарушение.",
     ]
+
+
+def test_tsv_text_columns_reads_left_column_first() -> None:
+    """Two columns whose flows pdftotext reads right before left: column order puts
+    „Чл. 7.“ (left, lower) before „Чл. 8.“ (right, top)."""
+    head = "\t".join(["level", "page_num", "par_num", "block_num", "line_num", "word_num",
+                      "left", "top", "width", "height", "conf", "text"])  # fmt: skip
+    rows = [head, "1\t1\t0\t0\t0\t0\t0\t0\t600\t800\t-1\t###PAGE###"]
+    for i, (x, y, w) in enumerate([(320, 50, "Чл. 8."), (20, 50, "Чл. 6."), (20, 400, "Чл. 7.")]):
+        rows.append(f"5\t1\t{i}\t0\t0\t0\t{x}\t{y}\t200\t10\t95\t{w}")
+    got = [x for x in tsv_text_columns("\n".join(rows)).splitlines() if x]
+    assert got == ["Чл. 6.", "Чл. 7.", "Чл. 8."]

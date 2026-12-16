@@ -12,7 +12,14 @@
 #           even with the cap on, and n_signal of the others), with the ДВ lines on each target;
 #           <data_run> is the scale run whose scale-data (recipes, raw store) built that export
 # batch   — every law in force with a ДВ HTML base: recipes generated from the law index of
-#           bulk run <from_run> (bulk.yml crawl), exported with the curated acts, certified
+#           bulk run <from_run> (bulk.yml crawl), exported with the curated acts, certified;
+#           and every law promulgated before 2003 that data/bulk/pre2003.json cut from the PDFs
+# diagnose — the amendment steps not applied of the held-back acts of scale run <from_run>
+#           (scripts/failed-steps.py over its prepare pickles; <acts>: these acts instead)
+# pre2003 — the laws in force promulgated before ДВ HTML (2003), not curated: base and
+#           amending acts cut from the issue PDFs (bulk.pre2003; ocr=true reads scans), from
+#           the census of bulk run <from_run>; publish=true pushes data/dvpdf/auto and
+#           data/bulk/pre2003.json to <ref>
 #
 # compare=<ref>: the result against <ref>'s export (same-certificate.py: equal apart from when
 # the kernel checked; and byte for byte). publish=true: the certified export becomes a release
@@ -35,7 +42,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [certify, export, batch, compare, sample]
+        options: [certify, export, batch, compare, sample, pre2003, diagnose]
       acts:
         description: "export: act slugs, space-separated, in corpus order"
         required: false
@@ -86,6 +93,10 @@ jobs:
       n: ${{ steps.p.outputs.n }}
       pool: ${{ steps.p.outputs.pool }}
       n_signal: ${{ steps.p.outputs.n_signal }}
+      ocr: ${{ steps.p.outputs.ocr }}
+      only: ${{ steps.p.outputs.only }}
+      probe: ${{ steps.p.outputs.probe }}
+      unit: ${{ steps.p.outputs.unit }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -100,9 +111,10 @@ jobs:
           jq -r --arg ref "$REF" '
             {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: ((.as_of // "") | if . == "" then (now | strftime("%Y-%m-%d")) else . end),
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
-             exclude: (.exclude // "Закон за собствеността"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
+             exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
              data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
-             pool: (.pool // "probable"), n_signal: (.n_signal // "0" | tostring)}
+             pool: (.pool // "probable"), n_signal: (.n_signal // "0" | tostring),
+             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   compare:
@@ -193,6 +205,149 @@ jobs:
           path: scalework/sample
           retention-days: 30
 
+  diagnose:
+    needs: params
+    if: needs.params.outputs.job == 'diagnose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            scripts
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-prep-*
+          path: scalework/prep
+          merge-multiple: true
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: needs.params.outputs.only != ''
+        with:
+          name: bulk-raw
+          path: scalework/bulkdata
+          run-id: 49656831806
+          github-token: ${{ github.token }}
+      - name: "Materials (<only>: idMat[:regex] …)"
+        if: needs.params.outputs.only != ''
+        working-directory: pipeline
+        env:
+          ONLY: ${{ needs.params.outputs.only }}
+        run: |
+          mkdir -p "$W/diag"
+          read -ra mats <<< "$ONLY"
+          uv run python ../scripts/show-material.py --data "$W/bulkdata" "${mats[@]}" > "$W/diag/materials.md"
+          head -c 60000 "$W/diag/materials.md"
+      - name: Failed steps
+        if: needs.params.outputs.only == ''
+        working-directory: pipeline
+        env:
+          ACTS: ${{ needs.params.outputs.acts }}
+        run: |
+          mkdir -p "$W/diag"
+          sel=(--held); [ -n "$ACTS" ] && sel=(--slugs "$(echo "$ACTS" | tr ' ' ',')")
+          [ -n "${{ needs.params.outputs.unit }}" ] && sel+=(--unit "${{ needs.params.outputs.unit }}")
+          uv run python ../scripts/failed-steps.py --prep "$W/prep" "${sel[@]}" --raw > "$W/diag/failed-steps.md"
+          cat "$W/diag/failed-steps.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagnose
+          path: scalework/diag
+          retention-days: 14
+
+  # ------------------------------------------------------------------ laws before ДВ HTML
+  pre2003:
+    needs: params
+    if: needs.params.outputs.job == 'pre2003'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            packages/schema
+            scripts
+            data/registry
+            data/manifests
+            data/bulk
+            data/dvpdf
+      - uses: astral-sh/setup-uv@v5
+      - name: poppler (pdftotext), tesseract (OCR of scans)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-bul > /dev/null
+          pdftotext -v 2>&1 | head -1; tesseract --version | head -1
+      - name: Restore the raw store
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - uses: actions/download-artifact@v4
+        with:
+          name: bulk-index
+          path: scalework/index
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Cut every law before 2003 from its issue PDFs
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          mkdir -p "$W/data" ../data/raw
+          cp -r ../data/manifests "$W/data/"
+          ln -s "$GITHUB_WORKSPACE/data/raw" "$W/data/raw"
+          before=$(wc -l < "$W/data/manifests/dv.jsonl")
+          if [ "${{ needs.params.outputs.probe }}" != 0 ]; then
+            uv run python -m murtvi.bulk pre2003 --index x --census x --issues x --data "$W/data" \
+              --probe "${{ needs.params.outputs.probe }}"
+            exit 0
+          fi
+          uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
+          ocr=(); [ "${{ needs.params.outputs.ocr }}" = true ] && ocr=(--ocr)
+          uv run python -m murtvi.bulk pre2003 --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
+            --issues "$W/index/issues.jsonl" --data "$W/data" --repo-data ../data \
+            --manifest ../data/bulk/pre2003.json --exclude "${{ needs.params.outputs.exclude }}" \
+            --only "${{ needs.params.outputs.only }}" "${ocr[@]}" 2>&1 | tee "$W/pre2003.log"
+          # the fetches of the issue PDFs, for the batch's manifests (the bytes are in the raw store)
+          tail -n +"$((before + 1))" "$W/data/manifests/dv.jsonl" | grep 'fileUploadShowing' \
+            | cat ../data/bulk/pre2003-fetches.jsonl - 2>/dev/null | sort -u > "$W/fetches.jsonl" || true
+          mv "$W/fetches.jsonl" ../data/bulk/pre2003-fetches.jsonl
+          { echo '```'; grep -E "^(ok|held) |laws:" "$W/pre2003.log" | tail -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the raw store
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pre2003
+          path: |
+            data/bulk/pre2003.json
+            data/bulk/pre2003-fetches.jsonl
+            data/dvpdf/auto
+            scalework/pre2003.log
+          retention-days: 14
+      - name: Push the cut texts and the manifest to the branch
+        if: needs.params.outputs.publish == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/dvpdf/auto data/bulk/pre2003.json data/bulk/pre2003-fetches.jsonl
+          git commit -m "pre2003: laws before ДВ HTML cut from the issue PDFs (scale run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${{ needs.params.outputs.ref }}"
+          git push origin "HEAD:${{ needs.params.outputs.ref }}"
+
   # ------------------------------------------------------------------ export, sharded by act
   export-plan:
     needs: params
@@ -250,6 +405,8 @@ jobs:
           set -o pipefail
           cp -rn "$W/bulkdata/raw/." "$W/data/raw/"
           for m in "$W"/bulkdata/manifests/*.jsonl; do cat "$m" >> "$W/data/manifests/$(basename "$m")"; done
+          # the issue PDFs of the laws before 2003 (bulk.pre2003; their bytes are in the raw store)
+          [ -f ../data/bulk/pre2003-fetches.jsonl ] && cat ../data/bulk/pre2003-fetches.jsonl >> "$W/data/manifests/dv.jsonl"
           rm -rf "$W/bulkdata"
           uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
           uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" \

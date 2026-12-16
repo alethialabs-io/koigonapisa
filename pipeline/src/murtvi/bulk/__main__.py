@@ -295,7 +295,10 @@ def batch(
         curated_keys |= {scan_mod.name_key(f) for f in a.get("forms") or []}
         curated_keys |= {scan_mod.name_key(f if isinstance(f, str) else f["title"])
                          for f in a.get("former") or []}  # fmt: skip
-    chosen, passed = dr.pick_all(keep, curated_keys=curated_keys,
+    from murtvi.bulk import pre2003 as pre  # noqa: PLC0415
+
+    pdf = pre.load(repo_data / "bulk" / "pre2003.json")
+    chosen, passed = dr.pick_all(keep, curated_keys=curated_keys, pdf=pdf,
                                  exclude=set(filter(None, exclude.split(","))))  # fmt: skip
     if limit:
         chosen = chosen[:limit]
@@ -305,7 +308,7 @@ def batch(
     if shorts_file:
         names = {k: v["short"] for k, v in json.loads(shorts_file.read_text("utf-8")).items()}
     added = dr.add_acts(work, chosen, acts_by_id, by, ks, through=through,
-                        curation="automatic", shorts=names)  # fmt: skip
+                        curation="automatic", shorts=names, pdf=pdf)  # fmt: skip
     curated = curated_order(repo_data, [a["slug"] for a in reg])
     order.write_text("\n".join([*curated, *(a["slug"] for a in added)]) + "\n", "utf-8")
     doc = {"added": added, "notBuilt": passed, "curated": curated}
@@ -313,6 +316,92 @@ def batch(
     reasons = Counter(x["reason"] for x in passed)
     typer.echo(f"{len(added)} laws added (automatic), {len(curated)} curated; "
                f"not built: {dict(reasons)}")  # fmt: skip
+
+
+@app.command()
+def pre2003(
+    *,
+    index: Annotated[Path, typer.Option()],
+    census_file: Annotated[Path, typer.Option("--census")],
+    issues_file: Annotated[Path, typer.Option("--issues")],
+    data: Data = Path("data"),
+    repo_data: Annotated[Path, typer.Option(help="Where the texts and the manifest go.")] = Path(
+        "data"
+    ),
+    manifest: Annotated[Path, typer.Option()] = Path("data/bulk/pre2003.json"),
+    interval: Annotated[float, typer.Option()] = 2.5,
+    ocr: Annotated[bool, typer.Option(help="Read scans with OCR (bulk.ocr).")] = False,
+    only: Annotated[str, typer.Option(help="Census ids or shorts, comma-separated.")] = "",
+    exclude: Annotated[str, typer.Option(help="Titles curated elsewhere, comma-separated.")] = "",
+    probe: Annotated[int, typer.Option(help="Print where an issue page links files; exit.")] = 0,
+) -> None:
+    """Every law in force promulgated before ДВ HTML, not curated: its base and its amending
+    acts before 2003 cut from the issue PDFs (bulk.pre2003), or the reason it is held back."""
+    import re  # noqa: PLC0415
+
+    from murtvi.bulk import pre2003 as pre  # noqa: PLC0415
+    from murtvi.bulk.dryrun import pick_all  # noqa: PLC0415
+    from murtvi.parse.dvpdf import issue_text  # noqa: PLC0415
+    from murtvi.sources import dv  # noqa: PLC0415
+
+    if probe:
+        fx = _fetcher(data, interval)
+        fx.refetch_missing = True
+        for url in [dv.issue_url(probe)] if probe > 0 else [issues_mod.LIST_URL]:
+            f = fx.get(url)
+            html = dv.decode_html(f.content, f.content_type)
+            typer.echo(f"{url}: {len(html)} chars")
+            for m in list(re.finditer(r"(?i)изтегл|idFileAtt|fileUpload|\.pdf", html))[:12]:
+                typer.echo(repr(html[max(0, m.start() - 400) : m.end() + 400]))
+        return
+
+    recs, _, _ = _index(index)
+    acts = {a.id: a for a in census_mod.build(recs)}
+    keep = [
+        census_mod.InForce(**json.loads(x))
+        for x in census_file.read_text("utf-8").splitlines()
+        if x
+    ]
+    reg = yaml.safe_load((repo_data / "registry" / "acts.yaml").read_text("utf-8"))["acts"]
+    _, passed = pick_all(keep, curated_keys=_curated_keys(reg),
+                         exclude=set(filter(None, exclude.split(","))))  # fmt: skip
+    todo = [a for a in keep if a.id in {p["id"] for p in passed if "curated" not in p["reason"]}]
+    if only:
+        want = set(only.split(","))
+        todo = [a for a in todo if a.id in want or a.short in want]
+    ocr_fn = None
+    if ocr:
+        from murtvi.bulk.ocr import ocr_text  # noqa: PLC0415
+
+        ocr_fn = ocr_text
+    fx = _fetcher(data, interval)
+    fx.refetch_missing = True  # the committed manifests name pages a runner's store may lack
+    rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text, ocr=ocr_fn,
+                    text_columns=lambda p: issue_text(p, columns=True),
+                    log=typer.echo, known=pre.known_files(manifest))  # fmt: skip
+    t0 = time.monotonic()
+    results = []
+    for a in todo:
+        r = pre.build_one(a, acts[a.id], rd)
+        results.append(r)
+        typer.echo(f"{r.status:4} {a.short:12} {a.base.get('number')}/{a.base.get('year')} "
+                   f"amendments={len(r.amendments)} unresolved={len(r.unresolved)} "
+                   f"{r.reason or ''}")  # fmt: skip
+        for k, v in r.problems.items():
+            typer.echo(f"     {k}: {'; '.join(v)[:700]}")
+    pre.write(results, rd, repo_data, manifest)
+    st = Counter(r.status for r in results)
+    typer.echo(f"{len(results)} laws: {dict(st)}; {len(rd.pdfs)} issues; "
+               f"{rd.fx.client.requests_sent} requests, {time.monotonic() - t0:.0f} s")  # fmt: skip
+
+
+def _curated_keys(reg: list[dict[str, Any]]) -> set[str]:
+    keys = {scan_mod.name_key(a["title"]) for a in reg}
+    for a in reg:
+        keys |= {scan_mod.name_key(f) for f in a.get("forms") or []}
+        keys |= {scan_mod.name_key(f if isinstance(f, str) else f["title"])
+                 for f in a.get("former") or []}  # fmt: skip
+    return keys
 
 
 def curated_order(repo_data: Path, slugs: list[str]) -> list[str]:

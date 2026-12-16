@@ -103,33 +103,50 @@ def name_hint(title: str) -> str:
     return t[:40]
 
 
-def evidence(fx: Fetcher, recipe: dict, title: str, label: str, live: list[int]) -> list[str]:
+def _pdf_material(data: Path, spec: dict) -> tuple[list[str], str, str, str]:
+    """(lines, issue number, date, where) of an act cut from a ДВ issue PDF (bulk.pre2003)."""
+    pdf = spec["pdf"]
+    lines = (data / str(pdf["text"])).read_text(encoding="utf-8").splitlines()
+    url = f"ДВ бр. {pdf['number']}/{pdf['year']} issue PDF idFileAtt={pdf['idFileAtt']}"
+    return lines, str(pdf["number"]), str(pdf["date"]), url
+
+
+def evidence(
+    fx: Fetcher, recipe: dict, title: str, label: str, live: list[int], data: Path | None = None
+) -> list[str]:
     pats = art_patterns(label)
     if not pats:
         return ["  (no article to search for)"]
     out: list[str] = []
     mats: list[tuple[str, dict]] = []
-    if recipe.get("base", {}).get("idMat"):
+    if recipe.get("base", {}).get("idMat") or recipe.get("base", {}).get("pdf"):
         mats.append(("base", recipe["base"]))
     mats += [("amend", a) for a in recipe.get("amendments") or []]
     hint = name_hint(title)
     for role, e in mats:
-        url = material_url(int(e["idMat"]))
-        try:
-            f = fx.cached("GET", url)
-            if f is None:
-                if live[0] <= 0:
-                    out.append(f"  - {url}: not cached, live budget spent")
-                    continue
-                live[0] -= 1
-                f = fx.get(url)
-            m = parse_material(decode_html(f.content, f.content_type))
-        except Exception as ex:  # noqa: BLE001
-            out.append(f"  - {url}: {type(ex).__name__}: {ex}")
-            continue
+        if "pdf" in e:
+            if data is None:
+                continue
+            lines, number, date, url = _pdf_material(data, e)
+            m_title = str(e.get("act") or title)
+        else:
+            url = material_url(int(e["idMat"]))
+            try:
+                f = fx.cached("GET", url)
+                if f is None:
+                    if live[0] <= 0:
+                        out.append(f"  - {url}: not cached, live budget spent")
+                        continue
+                    live[0] -= 1
+                    f = fx.get(url)
+                m = parse_material(decode_html(f.content, f.content_type))
+            except Exception as ex:  # noqa: BLE001
+                out.append(f"  - {url}: {type(ex).__name__}: {ex}")
+                continue
+            lines, number, date, m_title = m.lines, str(m.issue_number), str(m.issue_date), m.title
         own = role == "base" or (title.split(" ", 2)[-1][:30] in (e.get("act") or ""))
         hits = []
-        for b in blocks(m.lines):
+        for b in blocks(lines):
             text = " / ".join(b)
             if role == "base":
                 if any(p.match(b[0]) or p.match(b[0].replace("Чл.", "чл.")) for p in pats):
@@ -137,7 +154,7 @@ def evidence(fx: Fetcher, recipe: dict, title: str, label: str, live: list[int])
             elif any(p.search(text) for p in pats) and (own or hint in text):
                 hits.append(text)
         if hits:
-            out.append(f"  - **{role}** ДВ бр. {m.issue_number} от {m.issue_date}, {m.title[:90]} ({url})")
+            out.append(f"  - **{role}** ДВ бр. {number} от {date}, {m_title[:90]} ({url})")
             out += [f"    > {cut(h, 4000)}" for h in hits[:4]]
     return out or ["  (no ДВ material of the recipe names this article)"]
 
@@ -237,7 +254,7 @@ def main() -> int:
         if rec:
             md.append(f"- ДВ on {lbl} (recipe of {tgt_act['summary']['short']}: "
                       f"{len(rec.get('amendments') or [])} amending materials):")
-            md += evidence(fx, rec, tgt_act["summary"]["title"], lbl, live)
+            md += evidence(fx, rec, tgt_act["summary"]["title"], lbl, live, a.data)
         md.append("")
         print(f"{k}/{len(sample)} {f['id']}", file=sys.stderr)
     a.out.write_text("\n".join(md) + "\n", "utf-8")

@@ -1004,6 +1004,7 @@ _SECOND_REPLACE_RE = regex.compile(
 )
 #: "буква „б“ на чл. 28": the unit of the unit named after it
 _OF_UNIT_RE = regex.compile(r"^(?P<x>.+?)\s+на\s+(?P<y>(?:чл\.|§).+)$")
+_NO_DOT_RE = regex.compile(r"(?<![а-яА-Я])(ал|чл)\s+(?=\d)")
 _WORD_NUMBER_RE = regex.compile(
     r"(?<![а-яА-Я])((?:[Тт]очк|[Аа]лине|[Чч]лен|[Пп]араграф)[а-я]{0,2})(?=\d)"
 )
@@ -1022,6 +1023,8 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     # number typed together still name т. 14, not the алинея around it
     q = text.find("„")
     head, tail = (text, "") if q < 0 else (text[:q], text[q:])
+    # "Досегашната ал. 6 става ал 7." (ДВ бр. 71/2019, § 1, ЗВР чл. 24): the dot left out
+    head = _NO_DOT_RE.sub(r"\1. ", head)
     text = _WORD_NUMBER_RE.sub(r"\1 ", head) + tail
     # "а след думите „Регламент 1060/2009“ и се добавя „както и в …“" (ДВ бр. 103/2012, §
     # 82, ЗКФН чл. 15, ал. 1, т. 15): a stray "и" before the verb

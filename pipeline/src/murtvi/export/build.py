@@ -3214,6 +3214,13 @@ def _text_moved_to_para1(t: Prepared, para1: Path) -> bool:
     return False
 
 
+def _defines(u: Unit | None) -> bool:
+    """Whether a unit is a list of definitions: „По смисъла на този закон:“."""
+    return u is not None and any(
+        re.match(r"\s*По\s+смисъла\s+на\b", v.text or "") for v in u.versions
+    )
+
+
 def read_through_first_para(prepared: list[Prepared]) -> None:
     """A citation of a point written before its article gained алинеи: "чл. 325, т. 1" КТ
     (КСО чл. 287, ал. 2), when КТ чл. 325 had its points directly; ДВ бр. 7/2012 made its
@@ -3238,7 +3245,14 @@ def read_through_first_para(prepared: list[Prepared]) -> None:
                 continue
             para1 = (path[0], Segment(t="para", n=1))
             to: Path | None = None
-            if path_slug((*para1, *path[1:])) in have and _text_moved_to_para1(t, para1):
+            if path_slug((*para1, *path[1:])) in have and (
+                _text_moved_to_para1(t, para1)
+                # "по смисъла на § 1, т. 6 от допълнителните разпоредби на Закона за
+                # кредитните институции" (ЗПО ДР § 1, т. 13): ЗКИ's § 1 has always had
+                # алинеи; its ал. 1 is the definitions („По смисъла на …“), so a point
+                # never there without its алинея is one of them
+                or (now is None and _defines(have.get(path_slug(para1))))
+            ):
                 to = (*para1, *path[1:])
             else:
                 rest = "/" + path_slug(path[1:])

@@ -265,3 +265,26 @@ def test_a_first_point_run_in_with_its_number_apart_from_the_dot() -> None:
     assert c.failed == []
     assert c.history.versions["chl-1/al-1/t-3"][-1].node.text == "три."
     assert c.history.versions["chl-1/al-2"][-1].status == "repealed"
+
+
+def test_a_name_whose_quotes_close_with_one_mark_opens_no_block() -> None:
+    """ЗЗБ чл. 71 (ДВ бр. 102/2006): „(1) Главна дирекция „Национална служба „Гражданска
+    защита“ осъществява:“ left a quote open and swallowed the rest of the law (42 units under
+    a § outside any zone, 54 steps not applied)."""
+    lines = ["ЗАКОН", "за примерните препратки",
+             "Чл. 71. (1) Главна дирекция „Национална служба „Гражданска защита“ осъществява:",
+             "1. едно;", "2. две.", "Чл. 72. Друго.", "ДОПЪЛНИТЕЛНА РАЗПОРЕДБА",
+             "§ 1. По смисъла на този закон:", "1. „Едно“ е едно.",
+             "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+             "§ 2. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    act = parse_structure(lines)[0]
+    assert [u.slug for u in act.units] == [
+        "chl-71", "chl-71/al-1", "chl-71/al-1/t-1", "chl-71/al-1/t-2", "chl-72",
+        "dr/par-1", "dr/par-1/t-1", "pzr/par-2",
+    ]  # fmt: skip
+    # new text opened mid-line still is: "… се изменя така: „Сметката включва:"
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "§ 1. В чл. 5 ал. 1 се изменя така: „(1) Сметката включва:", "1. едно;",
+           "2. две.“", "§ 2. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    (u,) = [u for u in parse_structure(zid)[0].units if u.slug == "par-1"]
+    assert u.quoted == ["1. едно;", "2. две.“"]

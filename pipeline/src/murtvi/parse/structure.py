@@ -209,6 +209,30 @@ def _quote_balance(line: str) -> int:
     return line.count("„") - line.count("“")
 
 
+#: The verb of an instruction that gives new text ("се изменя така:", "се създава т. 5:")
+_NEW_TEXT_VERB_RE = re.compile(
+    r"\bсе\s+(?:изменя|изменят|създава|създават|добавя|добавят|заменя|заменят|допълва|чете)\b"
+    r"|\bтака\s*:|:\s*$"
+)
+
+
+def _opens_new_text(line: str) -> bool:
+    """Whether a line's quote left open starts new text on the lines below: "… се изменя
+    така: „Сметката включва:". Not a name whose inner and outer quote close with one “ in
+    a provision's own words: "Главна дирекция „Национална служба „Гражданска защита“
+    осъществява:" (ЗЗБ чл. 71, ДВ бр. 102/2006), which opened a block that swallowed the
+    rest of the law."""
+    opened: list[int] = []
+    for k, ch in enumerate(line):
+        if ch == "„":
+            opened.append(k)
+        elif ch == "“" and opened:
+            opened.pop()
+    if not opened:
+        return False
+    return _NEW_TEXT_VERB_RE.search(line[: opened[0]]) is not None
+
+
 # A numbered amending instruction ("2. В чл. 127 се създават ал. 3 и 4:"). Inside a quoted
 # block this can only mean the source dropped a closing quote (ДВ бр. 65/2023 does), so the
 # block ends here rather than swallowing the rest of the act.
@@ -574,7 +598,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
         # A quote opened mid-line and left open ("… се изменя така: „Сметката включва:")
         # continues as quoted new text on the following lines.
         bal = _quote_balance(line)
-        if bal > 0 and last_line_open and act.units:
+        if bal > 0 and last_line_open and act.units and _opens_new_text(line):
             quote_depth, quote_owner = bal, b.deepest()
         i += 1
     for act in acts:

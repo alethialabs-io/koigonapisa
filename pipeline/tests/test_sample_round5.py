@@ -661,3 +661,14 @@ def test_three_razdeli_created_at_once() -> None:
     assert c.failed == []
     n = c.history.final.nodes
     assert (n["chl-73a"].parent, n["chl-73v"].parent) == ("glava-4/razdel-6a", "glava-4/razdel-6v")
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["по чл. 2 от посочената директива;", "по смисъла на чл. 8 от Хагския акт от 1960 г.;"],
+)
+def test_acts_named_by_a_description_are_not_the_citing_act(text: str, registry: Registry) -> None:
+    """AI review round 1: „от посочената директива“ (Директива 2009/72), „от Хагския акт от
+    1960 г.“ read as the citing act's own."""
+    refs = extract_refs(text, act="zpp", src=parse_slug("chl-1"), registry=registry)
+    assert refs and all(m.act != "zpp" for m in refs)

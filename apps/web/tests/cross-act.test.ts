@@ -6,7 +6,8 @@ import { getAct } from "@/lib/data";
 import { targetHrefs, targetsFor } from "@/lib/view";
 
 /** #112: a finding on ЗОП whose target is in НК links to the НК provision and its history. */
-describe("cross-act findings", () => {
+// the data layer loads acts on demand (#137): the first test reads ЗОП and НК from disk cold
+describe("cross-act findings", { timeout: 30_000 }, () => {
   it("link to the cited act's provision", () => {
     const zop = getAct("zop")!;
     const f = zop.findings.find((x) => x.tgt.act === "nk");
@@ -223,5 +224,106 @@ describe("cross-act findings", () => {
     );
     expect(f, "ЗМИП чл. 46, ал. 1, т. 5 → ал. 5").toBeDefined();
     expect(f!.tier).toBe("probable");
+  });
+
+  it("ЗКПО's and ЗПФИ's citations of the accounting act resolve to ЗСч's own provisions", () => {
+    const zkpo = getAct("zkpo")!;
+    const zpfi = getAct("zpfi")!;
+    const zsch = getAct("zsch")!;
+    expect(zsch, "ЗСч is in the corpus").toBeDefined();
+    const units = new Set(zsch.units.map((u) => u.slug));
+    // ЗКПО чл. 92, ал. 8 "по чл. 52б, ал. 1 или 4 от Закона за счетоводството"
+    const r = zkpo.references.find((x) => x.src.slug === "chl-92/al-8" && x.tgt.act === "zsch");
+    expect(r, "ЗКПО чл. 92, ал. 8 → ЗСч").toBeDefined();
+    expect(units.has(r!.tgt.slug)).toBe(true);
+    // ЗПФИ ДР § 1, ал. 1, т. 26 "по смисъла на § 1, т. 2 от Закона за счетоводството": the ДР
+    const d = zpfi.references.find((x) => x.src.slug === "dr/par-1/al-1/t-26" && x.tgt.act === "zsch");
+    expect(d, "ЗПФИ ДР § 1, ал. 1, т. 26 → ЗСч").toBeDefined();
+    expect(d!.tgt.slug).toBe("dr/par-1/t-2");
+  });
+
+  it("ЗСч чл. 76, ал. 1 keeps the title of the audit act whole (ДВ бр. 72/2024, § 27; бр. 79/2024, § 124)", () => {
+    const zsch = getAct("zsch")!;
+    const u = zsch.units.find((x) => x.slug === "chl-76/al-1")!;
+    const text = u.versions.at(-1)!.text ?? "";
+    expect(text).toContain("независим финансов одит или ангажимент за изразяване на сигурност");
+    expect(text).toContain(
+      "Закона за независимия финансов одит и изразяването на сигурност по устойчивостта, се наказва",
+    );
+  });
+
+  it("ЗСч чл. 48 – 52 enter into force on 1.01.2017, a year after the act (ДВ бр. 95/2015, § 29)", () => {
+    const zsch = getAct("zsch")!;
+    const u = zsch.units.find((x) => x.slug === "chl-49")!;
+    const first = u.versions.find((v) => v.status === "live")!;
+    expect(first.span.from).toBe("2017-01-01");
+  });
+
+  it("ЗСч ПЗР § 11, ал. 2 still cites чл. 34, ал. 2, renumbered by ДВ бр. 37/2019", () => {
+    const zsch = getAct("zsch")!;
+    const f = zsch.findings.find((x) => x.src.slug === "pzr/par-11/al-2" && x.tgt.slug === "chl-34/al-2");
+    expect(f, "ЗСч ПЗР § 11, ал. 2 → чл. 34, ал. 2").toBeDefined();
+    expect(f!.kind).toBe("misdirected");
+    expect(f!.tier).toBe("probable");
+  });
+
+  it("ТЗ's and ЗКИ's citations of the bank insolvency act resolve to ЗБН's own provisions", () => {
+    const tz = getAct("tz")!;
+    const zbn = getAct("zbn")!;
+    expect(zbn, "ЗБН is in the corpus").toBeDefined();
+    const units = new Set(zbn.units.map((u) => u.slug));
+    // ТЗ чл. 655, ал. 1, т. 6 "по чл. 29, ал. 1, т. 6 или 7 и чл. 44, т. 3 от Закона за
+    // банковата несъстоятелност"
+    const r = tz.references.filter((x) => x.src.slug === "chl-655/al-1/t-6" && x.tgt.act === "zbn");
+    expect(r.map((x) => x.tgt.slug)).toEqual(["chl-29/al-1/t-6", "chl-29/al-1/t-7", "chl-44/t-3"]);
+    for (const x of r) expect(units.has(x.tgt.slug)).toBe(true);
+  });
+
+  it("ЗБН чл. 25, ал. 2 gets a new т. 1 and its points move down (ДВ бр. 103/2017, § 11)", () => {
+    const zbn = getAct("zbn")!;
+    const text = (slug: string) => zbn.units.find((u) => u.slug === slug)!.versions.at(-1)!.text;
+    expect(text("chl-25/al-2/t-1")).toContain("служебно от Фонда за гарантиране на влоговете");
+    expect(text("chl-25/al-2/t-3")).toContain("с писмена декларация на лицето");
+    // чл. 26, ал. 2, т. 2 "по реда на чл. 25, ал. 2, т. 3", as the same § rewrote it
+    expect(zbn.findings.some((f) => f.src.slug === "chl-26/al-2/t-2")).toBe(false);
+  });
+
+  it("ЗБН ДР § 1: ДВ бр. 62/2015 puts a new т. 6 and moves т. 6 and 7 down, as later laws count them", () => {
+    const zbn = getAct("zbn")!;
+    const text = (slug: string) => zbn.units.find((u) => u.slug === slug)!.versions.at(-1)!.text;
+    expect(text("dr/par-1/t-6")).toContain("Микро-, малко и средно предприятие");
+    expect(text("dr/par-1/t-7")).toContain("Произход от банката");
+    expect(text("dr/par-1/t-8")).toContain("ТАРГЕТ2БНБ");
+    // бр. 22/2018 creates т. 9 after them
+    expect(text("dr/par-1/t-9")).toContain("Разумен срок");
+  });
+
+  it("ЗБН чл. 60а, ал. 2 and чл. 60б, ал. 4 cite алинеи the КС voided (Решение № 8/2021)", () => {
+    const zbn = getAct("zbn")!;
+    for (const [src, tgt] of [
+      ["chl-60a/al-2", "chl-60a/al-1"],
+      ["chl-60b/al-4", "chl-60b/al-3"],
+    ]) {
+      const f = zbn.findings.find((x) => x.src.slug === src && x.tgt.slug === tgt);
+      expect(f, `ЗБН ${src} → ${tgt}`).toBeDefined();
+      expect(f!.kind).toBe("ks-voided");
+    }
+  });
+
+  it("ЗБН ПЗР § 6, ал. 1: „§ 46, ал. 7“ is of the Закон за банките's ЗИД it names, not of ЗБН", () => {
+    const zbn = getAct("zbn")!;
+    expect(zbn.findings.some((f) => f.src.slug === "pzr/par-6/al-1")).toBe(false);
+  });
+
+  it("ЗБН: amendments put in force months after their issue apply from that day (ДВ бр. 36/2004, § 63; бр. 31/2005, § 11)", () => {
+    const zbn = getAct("zbn")!;
+    const from = (slug: string, words: string) =>
+      zbn.units.find((u) => u.slug === slug)!.versions.find((v) => (v.text ?? "").includes(words))!.span.from;
+    // "влизат в сила в срок три месеца от обнародването" (ДВ бр. 36/2004, 30.04.2004)
+    expect(from("chl-79/al-4", "службата по вписванията")).toBe("2004-07-31");
+    // "влиза в сила 6 месеца от обнародването" (ДВ бр. 31/2005, 8.04.2005)
+    expect(zbn.units.find((u) => u.slug === "chl-8/al-3")!.versions.find((v) => v.status === "live")!.span.from).toBe(
+      "2005-10-09",
+    );
   });
 });

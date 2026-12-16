@@ -242,16 +242,18 @@ RE_INSERT_WORDS_LOOSE = _rx(
     + _PUNCT
     + r"се\s+добавя(?:т)?\s+„(?P<new>.+)“"
 )
-#: "накрая на изречение първо се поставя запетая и се добавя „…“" (ДВ бр. 62/2016, § 142)
+#: "накрая на изречение първо се поставя запетая и се добавя „…“" (ДВ бр. 62/2016, § 142);
+#: "на края на изречение първо …" (ДВ бр. 33/2016, § 10, ЗБН чл. 48, ал. 1)
 _END = (
-    r"(?:накрая(?:\s+на\s+изречение\s+(?P<endsent>първо|второ|трето|четвърто|пето))?"
-    r"|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
+    r"(?:(?:накрая|(?:на|в)\s+края)\s+на\s+изречение\s+"
+    r"(?P<endsent>първо|второ|трето|четвърто|пето)"
+    r"|накрая|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
 )
 #: "… като в него накрая се добавят думите „на осиновяващия с детето“" (ДВ бр. 106/2023,
-#: § 15): "думите" may stand before the words added
-RE_APPEND_WORDS = _rx(
-    _END + r"\s+" + _PUNCT + r"се\s+добавя(?:т)?\s+(?:(?:думите|думата)\s+)?(?P<new>" + _Q + ")"
-)
+#: § 15): "думите" may stand before the words added; "В наименованието на глава пета накрая се
+#: добавя: „и ангажименти …“" (ДВ бр. 72/2024, § 7, ЗСч): a colon may stand before them
+_APPEND = r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата)\s+)?(?P<new>"
+RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + _APPEND + _Q + ")")
 #: "В чл. 127, ал. 5 се добавя „както и нейните временни или извънредни управители“." (ДВ бр.
 #: 62/2015, § 6, ЗКИ): words added with no place named go at the end of the unit
 RE_APPEND_BARE = _rx(r"(?<=^|\s)се\s+добавя(?:т)?\s+(?P<new>" + _Q + r")\s*[.;]?\s*$")
@@ -328,8 +330,11 @@ RE_IN_FORCE = _rx(
     # Европейския съюз" (ППЗДДС, ДВ бр. 76/2006, § 12): 1.01.2007, see ACCESSION_DAY
     r"|(?P<eu>от\s+(?:деня|датата)\s+на\s+влизане(?:то)?\s+в\s+сила\s+на\s+Договора\s+за"
     r"\s+присъединяване\s+на\s+Република\s+България\s+към\s+Европейския\s+съюз)"
-    r"|(?P<n>\d+|един|два|две|три|четири|пет|шест|седем|осем|девет|десет|дванадесет)\s+"
-    r"(?P<unit>дни|ден|месеца|месец|години|година)\s+след\s+обнародването"
+    # "6 месеца от обнародването" (ДВ бр. 31/2005, § 11), "в срок три месеца от
+    # обнародването" (ДВ бр. 36/2004, § 63): as "… след обнародването"
+    r"|(?:в\s+срок\s+)?"
+    r"(?P<n>\d+|един|два|две|три|четири|пет|шест|седем|осем|девет|десет|дванадесет)\s+"
+    r"(?P<unit>дни|ден|месеца|месец|години|година)\s+(?:след|от)\s+обнародването"
     # "в едномесечен срок от обнародването", "в 12-месечен срок …" (ЗК, ДВ бр. 96/2017)
     r"|в\s+(?P<mn>\d+-|едно|дву|три|четири|пет|шест|девет|дванадесет)месечен\s+срок\s+от"
     r"\s+(?:деня\s+на\s+)?обнародването"
@@ -713,7 +718,8 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     """Strip a leading "В <act> (обн. …)" / "В чл. X, ал. Y" / "В <zone>" context."""
     ctx = _Ctx(inherited.act, inherited.path, inherited.zone, inherited.stacked, inherited.many,
                inner=inherited.inner)  # fmt: skip
-    rest = text
+    # "ВЗакона за банковата несъстоятелност (обн., …)" (sic, ДВ бр. 98/2014, § 9)
+    rest = regex.sub(r"^В(?=(?:Закона|Кодекса)\s)", "В ", text)
     if m := _CTX_ACT_RE.match(rest):
         ctx = _Ctx(act=" ".join(m.group("act").split()), path=(), zone=None, stacked=False)
         paren = rest.find("(", m.start("act"))
@@ -745,13 +751,19 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         ctx = _Ctx(ctx.act, path, zone, ctx.stacked, many if len(many) > 1 else ())
         rest = body[cm.end :].strip(" ,")
         # "В чл. 536 от Гражданския процесуален кодекс (обн., …) се създава ал. 3" (ДВ бр.
-        # 15/2013): a unit of another act, named after the citation
-        if (ma := _CTX_ACT_RE.match("В " + regex.sub(r"^от\s+", "", rest))) is not None and (
-            rest.startswith("от ")
+        # 15/2013): a unit of another act, named after the citation; "В чл. 79, ал. 4,
+        # изречение второ от Закона за банковата несъстоятелност (обн., …) думите …" (ДВ бр.
+        # 36/2004, § 58): the sentence stays with the words that follow
+        sent = regex.match(r"^(изречени[ея]\s+\w+)\s+(?=от\s)", rest)
+        tail = rest[sent.end() :] if sent is not None else rest
+        if (ma := _CTX_ACT_RE.match("В " + regex.sub(r"^от\s+", "", tail))) is not None and (
+            tail.startswith("от ")
         ):
             ctx.act = " ".join(ma.group("act").split())
-            paren = rest.find("(")
-            rest = rest[_skip_parens(rest, paren) :].strip()
+            paren = tail.find("(")
+            rest = tail[_skip_parens(tail, paren) :].strip()
+            if sent is not None:
+                rest = f"{sent.group(1)} {rest}"
         # "1. В чл. 194, в ал. 1:" (ДВ бр. 7/2018, § 65): the context goes on
         if (mi := regex.match(r"^(?:във|в)\s+(?=(?:ал|т)\.\s*\d)", rest)) is not None and (
             not ctx.act or ctx.act == inherited.act
@@ -1754,13 +1766,19 @@ def follow_new_unit(ops: list[AmendOp], before: list[AmendOp] | None) -> None:
     110/2026, § 12 of the ЗИД на ЗДДФЛ): the old т. 8 that makes room for the new one is
     the т. 8 of ал. 4, which the previous item of the same § named; so with a list: "а) в
     ал. 1 се създава нова т. 10: „…“ б) досегашните т. 10 и 11 стават съответно т. 11 и 12."
-    (ДВ бр. 64/2020, § 47, ЗКФН чл. 25)."""
+    (ДВ бр. 64/2020, § 47, ЗКФН чл. 25).
+
+    The same holds down a cascade written top-down: "а) в ал. 2 се създава нова т. 1: „…“
+    б) досегашната т. 1 става т. 2 и се изменя така: „…“ в) досегашната т. 2 става т. 3."
+    (ДВ бр. 103/2017, § 11, ЗБН чл. 25): the т. 2 of в) is the one б) wrote, in ал. 2, and
+    the new text of б) is for that т. 2."""
     if not before:
         return
     for o in ops:
         if o.kind != "renumber" or not o.targets or len(o.targets) != len(o.to):
             continue
         new = [t for b in before if b.kind == "insert" and b.act == o.act for t in b.targets]
+        new += [t for b in before if b.kind == "renumber" and b.act == o.act for t in b.to]
         src = o.targets[0]
         parent = src[:-1]
         if any(len(a) != len(src) or a[:-1] != parent or b[:-1] != parent
@@ -1768,8 +1786,12 @@ def follow_new_unit(ops: list[AmendOp], before: list[AmendOp] | None) -> None:
             continue
         for t in new:
             if len(t) > len(src) and t[-1] == src[-1] and t[: len(src) - 1] == parent:
+                was = list(o.to)
                 o.targets = [(*t[:-1], a[-1]) for a in o.targets]
                 o.to = [(*t[:-1], b[-1]) for b in o.to]
+                for x in ops:  # "… става т. 2 и се изменя така": the same т. 2
+                    if x is not o and x.act == o.act and x.targets == was:
+                        x.targets = list(o.to)
                 break
 
 

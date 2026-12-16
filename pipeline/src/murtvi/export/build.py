@@ -42,6 +42,7 @@ from murtvi.certify import semantics as sem
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
 from murtvi.legal.ordinals import from_roman
 from murtvi.legal.paths import (
+    ZONES,
     format_path,
     is_subletter,
     letter_text,
@@ -1241,6 +1242,7 @@ def consolidate_sources(
     if base_act is None:
         raise ValueError(f"{slug}: no base act in {base_src.url}")
     promulgated = base_src.dv
+    base_later: dict[str, str] = {}
     unknown = (recipe.base.get("unknown") if recipe else None) or None
     if unknown is not None:
         state = ActState(unknown_base=True, unknown_source=base_src.id)
@@ -1256,11 +1258,22 @@ def consolidate_sources(
     else:
         state = ActState.from_parsed(base_act, base_src.id)
         base_clauses = extract_in_force(base_act)
+        own_clauses = list(base_clauses)
         if not base_clauses and decree is not None:
             # "§ 2. Постановлението влиза в сила от 15 април 2016 г." (ДВ бр. 28/2016): the
             # adopting decree's clause dates the act it adopts
             base_clauses = extract_in_force(decree)
         base_in_force, _ = resolve_in_force(base_src.promulgated, base_clauses, ())
+        # "… с изключение на чл. 48 – 52, които влизат в сила от 1 януари 2017 г." (ЗСч, ДВ
+        # бр. 95/2015, § 29): units of the base itself in force on a later day. Only the
+        # base's own clause: an adopting decree's units are its own ("по чл. 1", ПМС №
+        # 73/2016, § 2, of the decree's чл. 1, not of the ППЗОП)
+        for c in own_clauses:
+            day, _ = in_force_date(base_src.promulgated, c.in_force_rule, c.in_force)
+            if c.targets and day > base_in_force:
+                for t in c.targets:
+                    if t and path_slug(t) in state.nodes:
+                        base_later[path_slug(t)] = max(day, base_later.get(path_slug(t), day))
     amendments = apply_corrections(amendments)
     groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
@@ -1361,7 +1374,7 @@ def consolidate_sources(
     groups = defer_to_pending(groups)
     if unknown is not None:
         state = assume_units(state, base_src, base_in_force, groups)
-    hist = run(state, base_src, base_in_force, groups)
+    hist = run(state, base_src, base_in_force, groups, base_later)
     return Consolidated(
         slug,
         short,
@@ -1470,6 +1483,11 @@ def _override(loc: Located, src: Source, recipe: Recipe | None) -> Located:
             return replace(loc, op=replace(
                 loc.op,
                 everywhere=bool(ov.get("everywhere", loc.op.everywhere)),
+                # "Досегашната т. 6 става т. 7" where another law had just created a т. 7
+                # (ДВ бр. 62/2015, § 11, ЗБН ДР § 1): the units as the later laws number them
+                targets=[parse_slug(x) for x in ov["targets"]] if "targets" in ov
+                else loc.op.targets,
+                to=[parse_slug(x) for x in ov["to"]] if "to" in ov else loc.op.to,
                 anchor=ov.get("anchor", loc.op.anchor),
                 old=ov.get("old", loc.op.old),
                 new=ov.get("new", loc.op.new),
@@ -3043,11 +3061,44 @@ class Prepared:
                    references=self.refs, findings=[])  # fmt: skip
 
 
+_DEFERS_RE = re.compile(r"\bвлиза(?:т)?\s+в\s+сила\s+от\b")
+
+
+def _from_deferral(
+    c: Consolidated, refs: list[Reference], origin: dict[str, VersionRec]
+) -> list[Reference]:
+    """ "7. член 232, който влиза в сила от 1 септември 2016 г." (ЗОП, ПЗР § 29): the clause
+    that puts a unit of the base in force later cites it as not yet in force. Until that
+    day the citation is the deferral itself, not a citation of a pending unit."""
+    later = c.history.base_later
+    if not later:
+        return refs
+    out: list[Reference] = []
+    for r in refs:
+        day = next((d for x, d in later.items()
+                    if r.tgt.act == c.slug and (r.tgt.slug == x or r.tgt.slug.startswith(x + "/"))),
+                   None)  # fmt: skip
+        rec = origin.get(r.id)
+        if (
+            day is not None
+            and r.live.from_ < day
+            and rec is not None
+            and _DEFERS_RE.search(rec.node.text or "")
+        ):
+            if r.live.to is not None and r.live.to <= day:
+                continue
+            out.append(r.model_copy(update={"live": r.live.model_copy(update={"from_": day})}))
+            continue
+        out.append(r)
+    return out
+
+
 def prepare_act(
     c: Consolidated, registry: Registry, as_of: str, law: list[Unit] | None = None
 ) -> Prepared:
     units = build_units(c)
     refs, origin = build_references(c, units, registry, law)
+    refs = _from_deferral(c, refs, origin)
     last = max((s.dv for s in c.history.sources.values()), key=lambda d: d.date)
     status = "in-force" if c.history.base_in_force <= as_of else "pending"
     summary = ActSummary(
@@ -3185,6 +3236,32 @@ def read_through_first_para(prepared: list[Prepared]) -> None:
             })  # fmt: skip
 
 
+def zone_cross_act_sections(prepared: list[Prepared]) -> None:
+    """ "по смисъла на § 1, т. 2 от Закона за счетоводството" (ЗПФИ, ДР § 1, ал. 1, т. 26):
+    a § of another act cited without its part. It is the § of the one part of that act
+    (ДР, ПР, ЗР, ПЗР) that has it; with none or several, the citation stays out of the
+    corpus, its act unresolved."""
+    by_act = {p.c.slug: p for p in prepared}
+    for p in prepared:
+        for i, r in enumerate(p.refs):
+            t = by_act.get(r.tgt.act)
+            path = tuple(r.tgt.path)
+            if t is None or t is p or not path or path[0].t != "sec" or path[0].zone:
+                continue
+            have = {u.slug for u in t.units}
+            zoned = [(path[0].model_copy(update={"zone": z}), *path[1:]) for z in ZONES]
+            full = [q for q in zoned if path_slug(q) in have]
+            tops = [q for q in zoned if path_slug(q[:1]) in have]
+            to = full[0] if len(full) == 1 else tops[0] if len(tops) == 1 else None
+            tgt = (
+                UnitRef(act=r.tgt.act, path=list(to), slug=path_slug(to),
+                        label=unit_label(to, t.c.short))
+                if to is not None
+                else r.tgt.model_copy(update={"act": "unresolved"})
+            )  # fmt: skip
+            p.refs[i] = r.model_copy(update={"tgt": tgt, "kernel": None, "intended": None})
+
+
 def complete_seeded(prepared: list[Prepared]) -> None:
     """A seed prints a repealed or voided unit as one line, without its алинеи and точки
     ("Чл. 271. (Отм. – ДВ, бр. 99 от 1989 г.)", НК). A cited unit under such an ancestor
@@ -3192,6 +3269,7 @@ def complete_seeded(prepared: list[Prepared]) -> None:
     its act with the ancestor's repealed or voided versions."""
     by_act = {p.c.slug: p for p in prepared}
     read_through_first_para(prepared)
+    zone_cross_act_sections(prepared)
     for p in prepared:
         for r in p.refs:
             t = by_act.get(r.tgt.act)

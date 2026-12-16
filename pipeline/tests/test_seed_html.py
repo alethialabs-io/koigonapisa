@@ -221,3 +221,49 @@ def test_words_a_ruling_voids_are_struck_from_a_seeded_unit() -> None:
     assert strike_words("през който са изработени всички работни дни.", "всички работни дни") == (
         "през който са изработени."
     )
+
+
+def test_a_section_of_another_act_cited_without_its_part() -> None:
+    # ЗПФИ ДР § 1, ал. 1, т. 26: "по смисъла на § 1, т. 2 от Закона за счетоводството"; ЗСч
+    # has a § 1 only in its ДР. A § no part of the act has stays out of the corpus.
+    from murtvi.certify import lean
+    from murtvi.export.build import complete_seeded, consolidate_sources, prepare_act
+    from murtvi.model import DvIssue
+    from murtvi.refs.registry import load_registry
+    from murtvi.timeline import Source as Src
+
+    registry = load_registry()
+    sha = "0" * 64
+
+    def source(sid: str, title: str, short: str) -> Src:
+        return Src(id=sid, title=title, short=short, url="u", sha256=sha, id_mat=0,
+                   dv=DvIssue(year=2019, number=12, date="2019-02-08"))  # fmt: skip
+
+    zsch = consolidate_sources(
+        slug="zsch", short="ЗСч", title="Закон за счетоводството", kind="zakon",
+        base=(source("zsch", "Закон за счетоводството", "ЗСч"),
+              ["ЗАКОН", "за счетоводството", "Чл. 1. Текст.",
+               "ДОПЪЛНИТЕЛНИ РАЗПОРЕДБИ", "§ 1. По смисъла на закона:",
+               "1. „Група“ е група.", "2. „Свързани лица“ са свързани лица.",
+               "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+               "§ 2. Законът влиза в сила от деня на обнародването му в „Държавен "
+               "вестник“."]),
+        amendments=[],
+    )  # fmt: skip
+    zpp = consolidate_sources(
+        slug="zpp", short="ЗПП", title="Закон за примерните препратки", kind="zakon",
+        base=(source("zpp", "Закон за примерните препратки", "ЗПП"),
+              ["ЗАКОН", "за примерните препратки",
+               "Чл. 1. Лица по смисъла на § 1, т. 2 от Закона за счетоводството.",
+               "Чл. 2. Срокът по § 9 от Закона за счетоводството.",
+               "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+               "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+               "вестник“."]),
+        amendments=[],
+    )  # fmt: skip
+    ps = [prepare_act(zsch, registry, "2026-12-15"), prepare_act(zpp, registry, "2026-12-15")]
+    complete_seeded(ps)
+    tgts = {r.src.slug: r.tgt for r in ps[1].refs}
+    assert (tgts["chl-1"].act, tgts["chl-1"].slug) == ("zsch", "dr/par-1/t-2")
+    assert tgts["chl-2"].act == "unresolved"
+    lean.build_corpus([p.act() for p in ps])  # every § cited in the corpus has its part

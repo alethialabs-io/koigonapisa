@@ -223,9 +223,22 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
         # starts the payload on this very line.
         bal = _quote_balance(node.text)
         if bal > 0 and node.text.rstrip().endswith(":"):
-            node.payload.append(node.text[node.text.rfind("„") :])
+            node.payload.append(node.text[_open_quote(node.text) :])
             depth = bal
     return tops
+
+
+def _open_quote(text: str) -> int:
+    """Where the outermost quote left open in ``text`` starts: "… се създава изречение
+    второ: „Независимо от изречение първо „нетни приходи от продажби“ са:" (ДВ бр. 72/2024,
+    § 28, ЗСч) opens its new text before the nested quote, not at it."""
+    opened: list[int] = []
+    for i, ch in enumerate(text):
+        if ch == "„":
+            opened.append(i)
+        elif ch == "“" and opened:
+            opened.pop()
+    return opened[0] if opened else text.rfind("„")
 
 
 @dataclass

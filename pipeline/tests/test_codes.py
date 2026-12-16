@@ -207,6 +207,14 @@ def test_in_force_month_term_and_abbreviation_cut() -> None:
     ops, _ = classify_text("член 191, ал. 2 – 5, чл. 192 и 193, които влизат в сила от "
                            "31 януари 2019 г.", _Ctx(), unit="§ 41, т. 2")  # fmt: skip
     assert len(ops[0].targets) == 6  # not an act-wide clause
+    # "6 месеца от обнародването" (ДВ бр. 31/2005, § 11); "в срок три месеца от
+    # обнародването" (ДВ бр. 36/2004, § 63): as "… след обнародването"
+    ops, _ = classify_text("Този закон влиза в сила 6 месеца от обнародването му.", _Ctx(),
+                           unit="§ 11")  # fmt: skip
+    assert [o.in_force_rule for o in ops] == ["promulgation+6m"]
+    ops, _ = classify_text("Параграфи 50 – 58 влизат в сила в срок три месеца от "
+                           "обнародването на закона.", _Ctx(), unit="§ 63")  # fmt: skip
+    assert [o.in_force_rule for o in ops] == ["promulgation+3m"]
 
 
 def test_postponement_of_an_earlier_amending_act() -> None:

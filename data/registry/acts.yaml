@@ -436,3 +436,25 @@ acts:
       number: 27
       verified: true
       evidence: "ДВ бр. 27/2018 (27.03.2018), idMat=124434 — the promulgated text; history note in ДВ бр. 51/2026, idMat=243769 (ЗПКСЛЗПД, § 55)"
+  - slug: zsch
+    kind: zakon
+    title: Закон за счетоводството
+    short: ЗСч
+    forms: [Закона за счетоводството, Законът за счетоводството]
+    predecessors:
+      - {title: Закон за счетоводството (2001), note: "обн. ДВ бр. 98/2001; отм. със ЗСч от 2015 г. (в сила от 1.01.2016); same title"}
+    promulgated:
+      year: 2015
+      number: 95
+      verified: true
+      evidence: "ДВ бр. 95/2015 (8.12.2015), idMat=99076 — the promulgated text; history note in ДВ бр. 67/2026, idMat=244694 (ЗИД на ЗКИ, § 100)"
+  - slug: zbn
+    kind: zakon
+    title: Закон за банковата несъстоятелност
+    short: ЗБН
+    forms: [Закона за банковата несъстоятелност, Законът за банковата несъстоятелност]
+    promulgated:
+      year: 2002
+      number: 92
+      verified: true
+      evidence: "ДВ бр. 92/2002 (27.09.2002), idObj=3864, issue PDF idFileAtt=138024 — the promulgated text (УКАЗ № 317); history note in ДВ бр. 67/2026, idMat=244694 (ЗИД на ЗКИ, § 88)"

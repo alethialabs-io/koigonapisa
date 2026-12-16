@@ -288,3 +288,12 @@ def test_a_name_whose_quotes_close_with_one_mark_opens_no_block() -> None:
            "2. две.“", "§ 2. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
     (u,) = [u for u in parse_structure(zid)[0].units if u.slug == "par-1"]
     assert u.quoted == ["1. едно;", "2. две.“"]
+
+
+def test_a_roman_sub_point_of_an_eu_act(registry: Registry) -> None:
+    """ЗЛПХМ чл. 217, т. 6: „по смисъла на чл. 4, буква б), подточка i) от Делегиран
+    регламент (ЕС) 2016/161“ cites the regulation, not ЗЛПХМ."""
+    refs = extract_refs("за кода на продукта по смисъла на чл. 4, буква б), подточка i) от "
+                        "Делегиран регламент (ЕС) 2016/161 за лекарствените продукти;",
+                        act="zlphm", src=(), registry=registry)  # fmt: skip
+    assert refs and all(m.act != "zlphm" for m in refs)

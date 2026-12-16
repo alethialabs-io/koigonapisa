@@ -92,10 +92,16 @@ def pick(
 
 
 def pick_all(
-    in_force: list[InForce], *, curated_keys: set[str], exclude: set[str]
+    in_force: list[InForce],
+    *,
+    curated_keys: set[str],
+    exclude: set[str],
+    pdf: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[InForce], list[dict[str, Any]]]:
-    """Every law in force that is not curated and has its base in ДВ HTML (docs/SCALE.md);
-    and the rest, each with the reason it is not built."""
+    """Every law in force that is not curated and has its base in ДВ HTML (docs/SCALE.md),
+    or cut from the issue PDF (``pdf``: bulk.pre2003's manifest, by census id); and the rest,
+    each with the reason it is not built."""
+    pdf = pdf or {}
     chosen: list[InForce] = []
     passed: list[dict[str, Any]] = []
     for a in in_force:
@@ -103,11 +109,15 @@ def pick_all(
         if keys & curated_keys:
             continue
         row = {"id": a.id, "title": a.title, "short": a.short, "status": a.status}
-        if name_key(a.title) in {name_key(x) for x in exclude}:
+        if keys & {name_key(x) for x in exclude}:  # its title or any name it went by
             passed.append({**row, "reason": "curated on another branch"})
+        elif not a.base.get("idMat") and (pdf.get(a.id) or {}).get("status") == "ok":
+            chosen.append(a)
         elif not a.base.get("idMat"):
             year = a.base.get("year")
             why = f"promulgated in ДВ бр. {a.base.get('number')}/{year}, before ДВ HTML"
+            if a.id in pdf:
+                why = f"{why}: {pdf[a.id].get('reason')}"
             passed.append({**row, "reason": why if year else "promulgation not found in ДВ"})
         else:
             chosen.append(a)
@@ -145,6 +155,7 @@ def add_acts(
     through: str,
     curation: str | None = None,
     shorts: dict[str, str] | None = None,
+    pdf: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Append registry entries and generated recipes for ``chosen`` to the work copy. With
     ``curation`` each entry says how it was built (``automatic``); ``shorts`` gives an act's
@@ -166,20 +177,29 @@ def add_acts(
         short = a_short if a_short not in names else f"{a_short} ({a.base.get('year')})"
         forms = [n for n in a.names if n not in names and n != a.title]
         names |= {a.title, short, *forms}
+        row = (pdf or {}).get(a.id) if not a.base.get("idMat") else None
+        where = (
+            f"ДВ idMat={a.base['idMat']}" if row is None
+            else f"ДВ issue PDF idFileAtt={row['base']['pdf']['idFileAtt']}"
+        )  # fmt: skip
         entry = {
             "slug": slug, "kind": a.kind, "title": a.title, "short": short, "forms": forms,
             "promulgated": {"year": a.base["year"], "number": a.base["number"], "verified": True,
-                            "evidence": f"ДВ idMat={a.base['idMat']} (generated, murtvi.bulk)"},
+                            "evidence": f"{where} (generated, murtvi.bulk)"},
         }  # fmt: skip
         if curation:
             entry["curation"] = curation
         reg["acts"].append(entry)
         g = generate(acts_by_id[a.id], records, ks, through=through)
+        if row is not None:
+            g = g.with_pdf(row["base"], row["amendments"])
         rec["acts"][slug] = g.recipe()
         n_ks = sum(1 for x in g.amendments if x.get("ks"))
+        n_pdf = {"pdf": len(row["amendments"]) + 1} if row is not None else {}
         added.append({"slug": slug, "id": a.id, "title": a.title, "short": short,
                       "amendments": len(g.amendments), "ks": n_ks,
-                      "zid": len(g.zid), "unresolved": g.unresolved})  # fmt: skip
+                      "zid": len(g.zid), "unresolved": g.unresolved,
+                      **n_pdf})  # fmt: skip
     reg_path.write_text(yaml.safe_dump(reg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     rec_path.write_text(yaml.safe_dump(rec, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return added

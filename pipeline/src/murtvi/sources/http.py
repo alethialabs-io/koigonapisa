@@ -105,14 +105,16 @@ class PoliteClient:
                 self._sleep(delay)
         self._last[host] = self._clock()
 
-    def _send(self, host: str, request: httpx.Request) -> httpx.Response:
+    def _send(
+        self, host: str, request: httpx.Request, *, follow_redirects: bool = True
+    ) -> httpx.Response:
         """One rate-limited send with retries. Redirect targets are re-checked."""
         attempt = 0
         while True:
             self._wait_turn(host)
             self.requests_sent += 1
             try:
-                response = self._http.send(request)
+                response = self._http.send(request, follow_redirects=follow_redirects)
             except httpx.TransportError as exc:
                 if attempt >= self.max_retries:
                     raise FetchError(f"{request.method} {request.url}: {exc}") from exc
@@ -167,6 +169,7 @@ class PoliteClient:
         content: bytes | None = None,
         headers: dict[str, str] | None = None,
         session: httpx.Cookies | None = None,
+        follow_redirects: bool = True,
     ) -> httpx.Response:
         host = ensure_allowed_host(url)
         if self.respect_robots and not self._robots_for(url, host).can_fetch(ROBOTS_AGENT, url):
@@ -182,7 +185,7 @@ class PoliteClient:
         request = self._http.build_request(
             method, url, content=content, headers=headers, cookies=session
         )
-        response = self._send(host, request)
+        response = self._send(host, request, follow_redirects=follow_redirects)
         if session is not None:
             session.extract_cookies(response)
         self._http.cookies.clear()

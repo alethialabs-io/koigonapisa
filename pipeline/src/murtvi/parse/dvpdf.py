@@ -20,6 +20,7 @@ are both pinned by sha256 in ``data/registry/consolidation.yaml``.
 
 from __future__ import annotations
 
+import itertools
 import re
 import subprocess
 from pathlib import Path
@@ -56,12 +57,64 @@ def tsv_text(tsv: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def issue_text(pdf: Path, pdftotext: str = "pdftotext") -> str:
-    """Text of a whole pre-2003 issue PDF, one physical line per line, in Cyrillic."""
+def tsv_text_columns(tsv: str) -> str:
+    """Physical lines from ``pdftotext -tsv`` output in column order: on each page the
+    lines of the leftmost column top to bottom, then the next column. For issues whose
+    text flows pdftotext reads out of order (ДВ бр. 83/1999: „чл. 8“ before „чл. 7“).
+    A column starts where the left edges of the page's lines leave a gap wider than a
+    sixth of the page; a line wider than a column (a heading over the page) is read with
+    the column it starts in."""
+    pages: dict[int, list[tuple[float, float, list[str]]]] = {}
+    widths: dict[int, float] = {}
+    cur: dict[tuple[str, ...], tuple[float, float, list[str]]] = {}
+    for row in tsv.splitlines()[1:]:
+        cols = row.split("\t")
+        if len(cols) < 12:
+            continue
+        level, page = cols[0], int(cols[1])
+        left, top, width = float(cols[6]), float(cols[7]), float(cols[8])
+        if level == "1":
+            widths[page] = width
+            continue
+        if level != "5":
+            continue
+        key = (cols[1], cols[2], cols[3], cols[4])
+        if key not in cur:
+            cur[key] = (left, top, [])
+            pages.setdefault(page, []).append(cur[key])
+        cur[key][2].append("\t".join(cols[11:]))
+    out: list[str] = []
+    for page in sorted(pages):
+        lines = pages[page]
+        w = widths.get(page) or max((x for x, _, _ in lines), default=1.0) or 1.0
+        lefts = sorted({round(x) for x, _, _ in lines})
+        starts = [lefts[0]] if lefts else [0]
+        for a, b in itertools.pairwise(lefts):
+            if b - a > w / 6:
+                starts.append(b)
+
+        def column(x: float, starts: list[int] = starts) -> int:
+            return max(i for i, s in enumerate(starts) if x >= s - 1) if x >= starts[0] - 1 else 0
+
+        out.append("")
+        last = None
+        for x, _y, words in sorted(lines, key=lambda t: (column(t[0]), t[1], t[0])):
+            c = column(x)
+            if last is not None and c != last:
+                out.append("")
+            last = c
+            out.append(" ".join(words))
+    return "\n".join(out) + "\n"
+
+
+def issue_text(pdf: Path, pdftotext: str = "pdftotext", *, columns: bool = False) -> str:
+    """Text of a whole pre-2003 issue PDF, one physical line per line, in Cyrillic; with
+    ``columns`` in column order (:func:`tsv_text_columns`) instead of pdftotext's."""
     proc = subprocess.run(
         [pdftotext, *PDFTOTEXT_ARGS, str(pdf), "-"], capture_output=True, check=True
     )
-    return fix_cp1251(tsv_text(proc.stdout.decode("utf-8")))
+    tsv = proc.stdout.decode("utf-8")
+    return fix_cp1251(tsv_text_columns(tsv) if columns else tsv_text(tsv))
 
 
 def fix_cp1251(text: str) -> str:
@@ -139,7 +192,7 @@ def _is_heading_caps(line: str) -> bool:
 _WORD_RE = re.compile(r"[А-Яа-я]+(?:-[А-Яа-я]+)*")
 
 
-def _vocabulary(lines: list[str]) -> set[str]:
+def vocabulary(lines: list[str]) -> set[str]:
     """Lower-cased words of the whole issue that are not cut by a line-end hyphen."""
     vocab: set[str] = set()
     for k, x in enumerate(lines):
@@ -172,14 +225,27 @@ def _keeps_hyphen(head: str, tail: str, vocab: set[str]) -> bool:
     return a.group(1).lower() in ("по", "най") and not closed.startswith("полу")
 
 
+def raw_lines(text: str) -> list[str]:
+    """The issue's physical lines, normalized, as :func:`lines_between` indexes them."""
+    return [normalize_text(x).strip() for x in text.replace("\f", "\n").splitlines()]
+
+
 def pdf_material_lines(text: str, *, start: str, end: str) -> list[str]:
     """Lines of the act that begins at the first line matching ``start`` and ends
     at the first later line matching ``end`` (both regexes; the ``end`` line is kept)."""
-    raw = [normalize_text(x).strip() for x in text.replace("\f", "\n").splitlines()]
+    raw = raw_lines(text)
     i0 = next(k for k, x in enumerate(raw) if re.search(start, x))
     i1 = next(k for k in range(i0 + 1, len(raw)) if re.search(end, raw[k]))
+    return lines_between(raw, i0, i1)
+
+
+def lines_between(raw: list[str], i0: int, i1: int, vocab: set[str] | None = None) -> list[str]:
+    """Material lines of the physical lines ``raw[i0:i1 + 1]`` (:func:`raw_lines`); the
+    whole issue's words decide a hyphen at a line end (``vocab``, from ``raw`` if not
+    given)."""
     src = [x for x in raw[i0 : i1 + 1] if x and not _FURNITURE_RE.match(x)]
-    vocab = _vocabulary(raw)
+    if vocab is None:
+        vocab = vocabulary(raw)
     # letter-spaced headings: "Г л а в а" + "п ъ р в а" → "Глава първа"
     merged: list[str] = []
     for k, x in enumerate(src):
@@ -316,6 +382,9 @@ __all__ = [
     "denominate_leva",
     "fix_cp1251",
     "issue_text",
+    "lines_between",
     "pdf_material_lines",
+    "raw_lines",
     "tsv_text",
+    "vocabulary",
 ]

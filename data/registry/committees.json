@@ -10,7 +10,8 @@
     "3800": { "name": "Комисия по вътрешна сигурност и обществен ред", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3800" },
     "3799": { "name": "Комисия по отбрана", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3799" },
     "3794": { "name": "Комисия по икономическа политика, инвестиции и индустрия", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3794" },
-    "3621": { "name": "Комисия по демографската политика, децата и семейството", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3621" }
+    "3621": { "name": "Комисия по демографската политика, децата и семейството", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3621" },
+    "3806": { "name": "Комисия по здравеопазването", "url": "https://www.parliament.bg/bg/parliamentarycommittees/3806" }
   },
   "acts": {
     "gpk": { "committee": "3816", "evidence": ["52-602-01-34 (ДВ бр. 92/2026): Комисия по правни въпроси", "51-553-37-30 (ДВ бр. 55/2025): Комисия по конституционни и правни въпроси", "50-454-01-38 (ДВ бр. 67/2024): Комисия по конституционни и правни въпроси"] },

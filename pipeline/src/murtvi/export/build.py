@@ -1719,13 +1719,14 @@ def _reaffirmed(
         and born.cause.by is not None
         and (stop is None or stop > born.span.from_)
         and since is not None
-        and any(v.span.from_ == since and v.cause is not None and v.cause.by is not None
+        and any(v.span.from_ <= since and v.cause is not None and v.cause.by is not None
                 and v.cause.by.act == born.cause.by.act for v in su.versions)
     ):  # fmt: skip
         # "информацията по чл. 115, ал. 5 и 8" (ЗППЦК чл. 120, бр. 26/2020, § 16, in force
         # on promulgation) and the new text of чл. 115, ал. 8 (§ 9 of the same law, in force
         # five months later): the law that rewrote, or renumbered, the cited unit wrote the
-        # citing words themselves
+        # citing words themselves (later laws may have amended other words of the same list:
+        # ЗППЦК чл. 221, ал. 1, т. 4, бр. 26/2020, then бр. 64/2020)
         return now
     if born is None or now == intended or born.cause is None or born.cause.type != "inserted":
         return intended

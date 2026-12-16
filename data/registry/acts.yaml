@@ -458,3 +458,13 @@ acts:
       number: 92
       verified: true
       evidence: "ДВ бр. 92/2002 (27.09.2002), idObj=3864, issue PDF idFileAtt=138024 — the promulgated text (УКАЗ № 317); history note in ДВ бр. 67/2026, idMat=244694 (ЗИД на ЗКИ, § 88)"
+  - slug: zppck
+    kind: zakon
+    title: Закон за публичното предлагане на ценни книжа
+    short: ЗППЦК
+    forms: [Закона за публичното предлагане на ценни книжа, Законът за публичното предлагане на ценни книжа]
+    promulgated:
+      year: 1999
+      number: 114
+      verified: true
+      evidence: "ДВ бр. 114/1999 (30.12.1999), idObj=5493, issue PDF idFileAtt=204329 — the promulgated text; history note in ДВ бр. 104/2026, idMat=247341 (ЗИД на ЗППЦК)"

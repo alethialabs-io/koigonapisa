@@ -40,3 +40,14 @@ def test_every_law_of_the_issue_that_names_the_act(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(dv, "fetch_material", material)
     got = discover.locate_all(None, issue, {}, genitive="Закона за движението по пътищата")  # type: ignore[arg-type]
     assert [x.id_mat for x in got] == [67008, 67006]
+
+
+def test_a_code_is_read_like_a_law() -> None:
+    # ДВ бр. 30/2006 and бр. 105/2005 amend ЗППЦК by the АПК and the ДОПК, codes
+    from murtvi.sources.discover import _is_law_title
+
+    assert _is_law_title("Административнопроцесуален кодекс")
+    assert _is_law_title("Данъчно-осигурителен процесуален кодекс")
+    assert _is_law_title("Закон за изменение и допълнение на Закона за кредитните институции")
+    assert not _is_law_title("Закон за ратифициране на Спогодбата между Република България и …")
+    assert not _is_law_title("Постановление № 12 на Министерския съвет")

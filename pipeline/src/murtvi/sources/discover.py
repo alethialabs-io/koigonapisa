@@ -112,6 +112,14 @@ def names_act(body: str, genitive: str) -> bool:
     return re.search(re.escape(genitive) + r"\s*\(\s*(?:обн|ДВ)", text) is not None
 
 
+def _is_law_title(title: str) -> bool:
+    """A law or a code of the Народно събрание, not a ratification: "Закон за …",
+    "Административнопроцесуален кодекс" (ДВ бр. 30/2006 amends ЗППЦК by the АПК)."""
+    if re.match(r"^Закон\s+за\s+(?:ратифициране|денонсиране)", title):
+        return False
+    return title.startswith("Закон ") or re.search(r"\bкодекс\b", title, re.IGNORECASE) is not None
+
+
 def locate(
     fetcher: Fetcher,
     issue: NoteIssue,
@@ -200,9 +208,7 @@ def locate_all(
     for m in toc.materials:
         if m.id_mat == first.id_mat or not m.issuer.startswith("Народно събрание"):
             continue
-        if not m.title.startswith("Закон ") or re.match(
-            r"^Закон\s+за\s+(?:ратифициране|денонсиране)", m.title
-        ):
+        if not _is_law_title(m.title):
             continue
         _, mat = dv.fetch_material(fetcher, m.id_mat)
         if (mat.issue_number, int((mat.issue_date or "0")[:4])) != (issue.number, issue.year):
@@ -223,8 +229,7 @@ def _scan_issue(
         m
         for m in toc.materials
         if m.issuer.startswith("Народно събрание")
-        and m.title.startswith("Закон ")
-        and not re.match(r"^Закон\s+за\s+(?:ратифициране|денонсиране)", m.title)
+        and _is_law_title(m.title)
         and _norm_title(m.title) not in tried
     ]
     for m in laws[:max_materials]:

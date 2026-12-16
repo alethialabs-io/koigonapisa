@@ -102,8 +102,9 @@ rule** (below), computed from the export's step logs with the cap on (`pool=fine
 | 2 | 49669929607 (resolver round 2) | 20261217 | 86 finer, 387 other | **28** (70 %) | 13 (65 %) |
 | 3 | 49682329454 (resolver round 3, published) | 20261218 | 80 finer, 387 other | **35** (87.5 %) | 11 (55 %) |
 | 4 | 49707107166 (cross-act misdirection, #143) | 20261219 | 102 finer, other | **35** (87.5 %) | 7 (35 %) |
+| 5 | 49791664849 (held-back laws, 177 automatic) | 20261220 | finer, other | **31** (77.5 %) | 8 (40 %) |
 
-Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555 (artifact
+Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555, 49801051726 (artifact
 `precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
 every finding that involves an automatic act is „За проверка“** (`AUTOMATIC_PROBABLE =
 False`).
@@ -149,6 +150,16 @@ What each round found and what changed after it:
   created inside a word replacement, ЗРАСРБ ×3; a re-creation, ЗЗНН; ЗЕС чл. 251г1), one §
   of the citing act read as another's, one article list read as алинеи, one НК seed number.
   Below 90 %: the cap stays.
+- **Round 5** (the batch with 14 laws no longer held back): 9 of 40 not true, 2 of them
+  unsettled. Five are rebuild or parse faults where the cited unit exists: „става ал 7“
+  without its dot (ЗВР чл. 24, a newly published act), „(4 )“ (ЗПУО), ЗППК чл. 51's points
+  after a „:“ (×2), ЗКИ's § 1 without its „ал. 1“. Two cite another act: ЗВНАУА чл. 3 cites
+  ЗАДС чл. 76г, ЗЕЗР чл. 16 its own чл. 10 list, not the НК. Unsettled: the inserting text of
+  two misdirections not shown (ЗНФЛ, КМЧП). „За проверка“ 8 of 20: points created inside a
+  word replacement (ЗРАСРБ ×4), an insertion without opening quotes (ЗНФО), two EU
+  regulations read as the act's own, three range members whose gap predates the range. The
+  newly published acts add false findings of the kinds already known; below 90 %, the cap
+  stays.
 - **„За проверка“**: 11, 13 and 11 of 20 hold (round 3: 9 false, none unsettled: 4 units
   the rebuild missed, 2 paths that dropped „от раздел I“ of an annex, one law's own чл. 3
   read as the НК's, one citation a later law struck, one garbled range „ал. 14“).

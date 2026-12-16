@@ -6293,3 +6293,18 @@ acts:
       # бр. 74/2025
       - {idMat: 237242, idObj: 12100, parliament: 166563, short: ЗИД на ЗДС,
          act: "Закон за изменение и допълнение на Закона за държавната собственост"}
+    complete:
+      through: "2026-12-16"
+      evidence: >-
+        History note of ЗЛЗ in ДВ бр. 74/2025 (idMat=237242, ЗИД на ЗДС): 73 issues and Решение
+        № 11 на КС (бр. 51/2001), from бр. 88/1999 to бр. 85/2024, plus бр. 74/2025 itself.
+        Each issue was read: the laws that name the act followed by "(обн." / "(ДВ" and amend
+        it, two in бр. 105/2005 (ЗДБРБ за 2006 г., ДОПК) and in бр. 30/2006 (ЗИД на ЗЛЗ, АПК).
+        1999 – 2002 from the issue PDFs (бр. 51/2001 by OCR, the PDF having no text layer); the
+        correction of бр. 114/1999 is read into § 5 of the ЗИД на ЗЗО of бр. 113/1999. 2003 –
+        2009, which parliament.bg does not list, from the ДВ issue search. бр. 80/2006 and
+        53/2007 move the day of the ЗТР (бр. 34/2006); бр. 101/2019, 110/2020, 8/2022 and
+        104/2022 move § 45 of the ЗСУ (бр. 24/2019), whose § 7 amends the act; none of these
+        names the act (applied as postponements). After бр. 74/2025: every law of the
+        Народно събрание in бр. 75/2025 – 113/2026 (154 issues, each issue's contents, 160
+        laws) was searched for the act's name followed by "(обн." / "(ДВ": none names it.

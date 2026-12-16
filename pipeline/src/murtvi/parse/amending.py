@@ -65,6 +65,9 @@ OpKind = Literal[
     "repeal",
     "set-in-force",
     "provision",
+    #: a КС ruling voids a whole amending law: the units it changed take back their words
+    #: (``anchor``: the law's ДВ issue, "103/2009"); applied by the timeline
+    "revive",
     "unparsed",
 ]
 

@@ -1521,6 +1521,14 @@ _KS_AMENDING_RE = re.compile(
 )
 
 
+#: "Обявява за противоконституционен Закона за изменение на Закона за … (обн., ДВ, бр. 103
+#: от 2009 г., в сила от …)": a whole amending law and its issue
+_KS_AMENDING_LAW_RE = re.compile(
+    r"противоконституцион\w*\s+Закона\s+за\s+(?:изменение|допълнение)[^()§]*"
+    r"\((?:обн\.,?\s*)?ДВ,?\s*бр\.\s*(?P<n>\d+)(?:\s+от\s+|/)(?P<y>\d{4})\s*г\."
+)
+
+
 def _ks_amending(
     op: AmendOp, lines: list[str], seen: dict[tuple[int, int], list[Located]]
 ) -> AmendOp:
@@ -1529,6 +1537,11 @@ def _ks_amending(
     created units ("Създава се ал. 9а"), those units are voided; a point that changed
     existing text would revive the old text, which the engine cannot replay, so it stays
     ``unparsed``."""
+    if op.kind == "unparsed" and op.note == "voids an amending law":
+        mw = _KS_AMENDING_LAW_RE.search(normalize_inline(" ".join(lines)))
+        if mw is None or (int(mw["n"]), int(mw["y"])) not in seen:
+            return op
+        return replace(op, kind="revive", anchor=f"{int(mw['n'])}/{int(mw['y'])}")
     if op.kind != "unparsed" or op.note != "voids an amending provision":
         return op
     m = _KS_AMENDING_RE.search(normalize_inline(" ".join(lines)))

@@ -250,6 +250,17 @@ def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
                 r"разпоредби\s+(?:на|от)\s+Закона\s+за\s+(?:изменение|допълнение)", before[-90:]
             ):
                 continue  # a transitional provision of the amending act, not of ours
+            if re.fullmatch(
+                r"\s*Закона\s+за\s+(?:изменение|допълнение)(?:\s+и\s+(?:изменение|допълнение))?",
+                before,
+            ):
+                # "Обявява за противоконституционен Закона за изменение на Закона за
+                # Националния архивен фонд (обн., ДВ, бр. 103 от 2009 г. …)" (КС, ДВ бр.
+                # 43/2010): the whole amending law
+                ops.append(AmendOp(kind="unparsed", unit=f"т. {k}",
+                                   raw=f"Обявява за противоконституционен {what.strip()}",
+                                   note="voids an amending law"))  # fmt: skip
+                continue
             if re.search(r"(?:изменение|допълнение)$", before):
                 # "§ 1 от Закона за изменение … на <our act>": voiding an amendment revives
                 # the text it changed; the engine cannot replay that, so it is logged

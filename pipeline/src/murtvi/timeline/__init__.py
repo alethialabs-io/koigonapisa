@@ -315,13 +315,19 @@ def run(
                 run_ = run_[:1]
             owner: dict[int, Group] = {}
             pairs = []
+            revived: list[Step] = []
             for g in run_:
                 for loc in g.ops:
                     owner[id(loc.op)] = g
+                    if loc.op.kind == "revive":
+                        revived.append(
+                            _revive(base, loc.op, g=g, ordered=ordered, snaps=snaps, hist=hist)
+                        )
+                        continue
                     pairs.append(
                         (loc.op, Change("amended", g.source.id, g.top, g.top_label, loc.op.raw))
                     )
-            done = apply_group(base, pairs)
+            done = revived + apply_group(base, pairs)
             for st in done:
                 if (was := deferred.get(id(st.op))) is not None:
                     st.warnings.append(
@@ -340,6 +346,53 @@ def run(
     hist.versions = _versions(snaps, hist, base_source)
     hist.parallel = _versions(held, hist, base_source)
     return hist
+
+
+def _revive(
+    st: ActState,
+    op: AmendOp,
+    *,
+    g: Group,
+    ordered: list[Group],
+    snaps: list[tuple[str, dict[str, Snap]]],
+    hist: History,
+) -> Step:
+    """A КС ruling voids a whole amending law (``op.anchor``: its ДВ issue, "103/2009"):
+    every unit the law changed takes back the words it had the day before the law entered
+    into force, and a unit it created is voided ("Обявява за противоконституционен Закона за
+    изменение на Закона за Националния архивен фонд", КС, ДВ бр. 43/2010). A law that moved
+    units (a renumbering) is not undone: the step fails."""
+    step = Step(op, g.source.id, ok=False)
+    number, year = (int(x) for x in (op.anchor or "0/0").split("/"))
+    law = [h for h in ordered if not h.source.ks
+           and (h.source.dv.number, h.source.dv.year) == (number, year)]  # fmt: skip
+    steps = [s for h, s in hist.steps if h in law]
+    if not law or not steps:
+        step.reason = f"no steps of the amending law of ДВ бр. {number}/{year} to undo"
+        return step
+    if any(s.op.kind == "renumber" and s.ok for s in steps):
+        step.reason = "the voided law renumbered units: its changes cannot be undone"
+        return step
+    first = min(h.in_force for h in law)
+    before = next((snap for day, snap in reversed(snaps) if day < first), None)
+    if before is None:
+        step.reason = "no text before the voided law"
+        return step
+    touched = {t for s in steps if s.ok for t in s.touched}
+    under = {k for k in st.nodes if any(k == t or k.startswith(t + "/") for t in touched)}
+    under |= {k for k in before if any(k == t or k.startswith(t + "/") for t in touched)}
+    change = Change("amended", g.source.id, g.top, g.top_label, op.raw)
+    for slug in sorted(under, key=lambda k: k.count("/")):
+        if slug in before:
+            old = _copy.copy(before[slug].node)
+            old.change = change
+            st.nodes[slug] = old
+        elif (n := st.nodes.get(slug)) is not None and n.status != "voided":
+            n.status = "voided"
+            n.change = Change("ks-voided", g.source.id, g.top, g.top_label, op.raw)
+    step.ok = True
+    step.touched = sorted(under)
+    return step
 
 
 def _defer_base_units(

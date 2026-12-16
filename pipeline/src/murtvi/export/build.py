@@ -214,7 +214,9 @@ def _load_pdf(
         sha256=f.sha256,
         id_mat=0,
     )
-    return src, load_pdf_lines(pdf)
+    # a line the cut joined wrongly ("медико-" / "социални" → "медикосоциални", ДВ бр. 36/2000)
+    # is read as the recipe records it, as on an HTML page
+    return src, apply_reads(load_pdf_lines(pdf), spec)
 
 
 def _load_lines(
@@ -239,7 +241,8 @@ def apply_reads(lines: list[str], spec: dict[str, Any]) -> list[str]:
     for r in spec.get("reads") or []:
         hits = [i for i, x in enumerate(out) if x.strip() == r["line"].strip()]
         if len(hits) != 1:
-            raise ValueError(f"idMat={spec.get('idMat')}: read „{r['line']}“ found {len(hits)}×")
+            where = f"idMat={spec['idMat']}" if spec.get("idMat") else spec.get("pdf", {}).get("text")
+            raise ValueError(f"{where}: read „{r['line']}“ found {len(hits)}×")
         out[hits[0]] = r["as"]
     return out
 

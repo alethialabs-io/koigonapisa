@@ -149,6 +149,34 @@ def test_a_garbled_line_is_read_as_the_recipe_records_it() -> None:
         apply_reads(lines[:2], spec)  # a read that no longer matches is an error
 
 
+def test_a_line_of_a_pdf_cut_is_read_as_the_recipe_records_it() -> None:
+    # ДВ бр. 36/2000 (ЗИД на ЗЛЗ, § 1): the cut joins "медико-" / "социални" at a line break
+    # into "медикосоциални"; ДВ бр. 24/2019 quotes the words with the hyphen
+    class _F:
+        sha256 = "ebebcb3c8336b79dd7247579b0782ebf91f3d39f56348bc554b6e646114bb269"
+
+    class _Fetcher:
+        def get(self, url: str) -> _F:
+            return _F()
+
+    line = next(
+        x for x in build.load_pdf_lines({
+            "text": "dvpdf/zid-zlz-2000-36.txt",
+            "textSha256": "f98d2a94be4f4f0d8ac9fbdfa3105bf1fcec9c4b4fdc38936daa0f352d036281",
+        }) if "медикосоциални" in x  # fmt: skip
+    )
+    spec: dict[str, Any] = {
+        "short": "ЗИД на ЗЛЗ",
+        "pdf": {"idFileAtt": 151066, "sha256": _F.sha256, "year": 2000, "number": 36,
+                "date": "2000-05-02", "text": "dvpdf/zid-zlz-2000-36.txt",
+                "textSha256": "f98d2a94be4f4f0d8ac9fbdfa3105bf1fcec9c4b4fdc38936daa0f352d036281"},
+        "reads": [{"line": line, "as": line.replace("медикосоциални", "медико-социални")}],
+    }  # fmt: skip
+    _, lines = build._load_pdf(_Fetcher(), spec, "ЗИД на ЗЛЗ", None)  # type: ignore[arg-type]
+    assert any("домовете за медико-социални грижи" in x for x in lines)
+    assert not any("медикосоциални" in x for x in lines)
+
+
 def test_ppzdds_art_3_stays_live_after_the_annexes_of_2022() -> None:
     # the recorded reads of ДВ бр. 59/2022 (C-2026-023): § 42 – 44 are annex steps
     recipe = build.load_recipes()["ppzdds"]

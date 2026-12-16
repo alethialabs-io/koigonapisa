@@ -351,3 +351,13 @@ def test_plain_old_words_and_new_ones_that_share_their_closing_quote():
         ("replace-words", "началниците на компетентните митници",
          "директора на Агенция „Митници“"),
     ]  # fmt: skip
+
+
+def test_otpada_repeals_or_deletes():
+    """ДВ бр. 67/2023, §§ 2 and 5 (ЗКПОМОДРДПУ): "– отпада" for "се отменя" / "се заличават"."""
+    o = one("В Преходни и заключителни разпоредби Параграф 2, ал. 2 – отпада.")
+    assert (o.kind, labels(o.targets)) == ("repeal", ["§ 2, ал. 2 от ПЗР"])
+    o = one(
+        "В Параграф 3 от Преходните и заключителни разпоредби думите „с изключение на“ – отпадат."
+    )
+    assert (o.kind, o.old) == ("delete-words", "с изключение на")

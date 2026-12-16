@@ -1009,6 +1009,7 @@ _WORD_NUMBER_RE = regex.compile(
 )
 
 
+_DROPS_RE = regex.compile(r"^(?P<head>.+?)\s+[–-]\s+отпада(?:т)?\s*\.?$")
 _WORDS_LEAD_RE = regex.compile(
     r"^(?P<w>(?:[Нн]авсякъде\s+(?:в\s+(?:закона|кодекса)\s+)?)?думите)\s*:\s*$"
 )
@@ -1030,6 +1031,12 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     if ctx.words and text.lstrip().startswith("„"):
         text = f"{ctx.words} {text.lstrip()}"
     said = text
+    if (dr := _DROPS_RE.match(text.strip())) is not None:
+        # "В Преходни и заключителни разпоредби Параграф 2, ал. 2 – отпада." / "… думите „с
+        # изключение на“ – отпадат." (ДВ бр. 67/2023, §§ 2–5, ЗКПОМОДРДПУ): "отпада" for
+        # "се отменя" / "се заличават"
+        head = dr["head"]
+        text = f"{head} се заличават." if "„" in head else f"{head} се отменя."
     text = _BARE_RENUMBER_RE.sub("Досегашната ал. ", text)
     if (rf := _REPEAL_FIRST_RE.match(text)) is not None:
         # read as "В Закона … (обн., …) в чл. 28 буква „б“ се отменя"

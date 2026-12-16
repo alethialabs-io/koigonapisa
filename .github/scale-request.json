@@ -1,1 +1,1 @@
-{"job": "diagnose", "from_run": "49791664849", "only": "2971:РАЗПОРЕДБ|Глава|ГЛАВА 81260:^§|ЗАКОН 37664:^§|ЗАКОН"}
+{"job": "batch", "from_run": "49656831806", "as_of": "2026-12-16", "compare": "main", "shards": "16", "publish": true}

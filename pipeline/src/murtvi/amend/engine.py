@@ -1099,6 +1099,8 @@ class ActState:
         except StepError:
             if not (
                 op.sentence
+                and op.kind == "replace-words"
+                and op.old
                 and op.targets
                 and any(len(n.path) > len(t) for t in op.targets for n in self.subtree(t))
             ):

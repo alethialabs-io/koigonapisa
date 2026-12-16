@@ -710,3 +710,17 @@ def test_old_articles_repealed_by_their_old_numbers_before_new_ones_take_them() 
     assert c.failed == []
     v = c.history.versions
     assert [(x.status, x.node.text) for x in v["chl-74"]][-1] == ("live", "Ново 74.")
+
+
+def test_a_missing_sentence_deleted_fails_without_crashing() -> None:
+    """ДВ бр. 17/2020, § 124 on ЗТ (2013): „В т. 19 изречение второ се заличава.“ where the
+    point has букви and no second sentence: a failed step, not an AssertionError (ЗТ (2013)
+    and ЗВД were not built in the first round-2 batch)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", "Допълнителна разпоредба",
+            "§ 1. По смисъла на този закон:", "19. „Услуга“ е:", "а) едно;", "б) друго.",
+            "Заключителни разпоредби",
+            "§ 2. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В § 1 от допълнителната разпоредба в т. 19 изречение второ се"
+           " заличава.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (17, "2020-02-25", zid))
+    assert len(c.failed) == 1

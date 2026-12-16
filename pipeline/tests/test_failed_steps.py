@@ -1555,3 +1555,26 @@ def test_a_second_pair_of_words_with_its_verb_left_out() -> None:
         "Заведенията към Министерството на правосъдието и Министерството на транспорта и "
         "съобщенията се преобразуват."
     )
+
+
+def test_a_paragraph_named_before_its_article() -> None:
+    # ДВ бр. 114/2003, § 57 (ЗЛЗ): "… ал. 2 на чл. 106 се изменя така:"
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 1. Законът урежда препратките.",
+            "Чл. 2. (1) Първа алинея.", "(2) Втора алинея.",
+            "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 1. Алинея 2 на чл. 2 се изменя така:",
+           "„(2) Нова втора алинея.“",
+           "§ 2. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zi-zpp-2023-50", 50, "2023-06-20", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-2/al-2"] == "Нова втора алинея."
+    assert text["chl-2/al-1"] == "Първа алинея."

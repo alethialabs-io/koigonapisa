@@ -6028,8 +6028,23 @@ acts:
               text: dvpdf/zid-zlz-2002-62.txt,
               textSha256: e0df12f6eeb4b367be058267db99d76e2e3d89dac79b7b4dccf09949021c345c}
       # бр. 83/2003
-      - {idMat: 117517, idObj: 3233, parliament: null, short: ЗТОТК,
-         act: "Закон за трансплантация на органи, тъкани и клетки"}
+      - idMat: 117517
+        idObj: 3233
+        parliament: null
+        short: ЗТОТК
+        act: "Закон за трансплантация на органи, тъкани и клетки"
+        reads:
+          - {line: "3. „7. тъканна банка.“", as: "„7. тъканна банка.“",
+             reason: "§ 4: the new т. 7 of чл. 10 is the text of т. 2 („В чл. 10 се създава т. 7:“); ДВ numbers its line „3.“ and counts on from there (two „4.“)"}
+          - {line: "8. Създава се чл. 51а: „Чл. 51а. (1) Тъканните банки осъществяват", as: "8. Създава се чл. 51а:",
+             reason: "§ 4, т. 8: the page breaks the new чл. 51а, ал. 1 after „осъществяват“ and runs it into the instruction; read as the instruction and the article"}
+          - {line: "дейност след получаване на разрешение от директора на Изпълнителната агенция по транс-плантация.",
+             as: "„Чл. 51а. (1) Тъканните банки осъществяват дейност след получаване на разрешение от директора на Изпълнителната агенция по трансплантация.",
+             reason: "§ 4, т. 8: the rest of чл. 51а, ал. 1 (see the line before); „транс-плантация“ is a hyphen of the print"}
+        overrides:
+          - {instruction: "§ 4, т. 10", quoted: "и диагностичноконсултативните центрове",
+             old: "и диагностично-консултативните центрове",
+             reason: "чл. 86, ал. 1 (ДВ бр. 62/1999) reads „и диагностично-консултативните центрове“; the § drops the hyphen of the quoted words and puts it back in the new ones"}
       # бр. 102/2003
       - {idMat: 123244, idObj: 3253, parliament: null, short: ЗККК,
          act: "Закон за кръвта, кръводаряването и кръвопреливането"}

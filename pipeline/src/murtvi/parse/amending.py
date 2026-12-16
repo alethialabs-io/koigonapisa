@@ -582,8 +582,24 @@ def _citations(text: str) -> list[Target]:
         if cm is None:
             pos = m.end()
             continue
-        out.extend(cm.targets)
-        pos = cm.end
+        tgts, pos = list(cm.targets), cm.end
+        # "ал. 2 на чл. 106 се изменя така" (ДВ бр. 114/2003, § 57, ЗЛЗ): the алинея of that
+        # article, named after it
+        if (
+            tgts
+            and all(t.start and seg_rank(t.start[0]) > 0 for t in tgts)
+            and (mo := regex.match(r"\s+на\s+(?=чл\.)", text[pos:])) is not None
+            and (up := parse_citation(text, pos + mo.end())) is not None
+            and len(up.targets) == 1
+            and not up.targets[0].is_range
+            and all(seg_rank(up.targets[0].start[-1]) < seg_rank(t.start[0]) for t in tgts)
+        ):
+            art = up.targets[0].start
+            tgts = [
+                Target(_merge(art, t.start), _merge(art, t.end) if t.end else None) for t in tgts
+            ]
+            pos = up.end
+        out.extend(tgts)
     return out
 
 

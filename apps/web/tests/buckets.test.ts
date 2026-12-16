@@ -45,7 +45,9 @@ describe("headline counts (docs/PEERS.md C)", () => {
         if (v) expect(v.startsWith("defect:")).toBe(true);
       }
     }
-    if (index.totals.deliberate !== undefined) expect(allDeliberate(getActsLight())).toHaveLength(index.totals.deliberate);
+    // the headline counts the curated acts only (docs/SCALE.md)
+    const curated = getActsLight().filter((a) => a.summary.curation !== "automatic");
+    if (index.totals.deliberate !== undefined) expect(allDeliberate(curated)).toHaveLength(index.totals.deliberate);
   });
 });
 

@@ -28,9 +28,12 @@ describe("act table", () => {
   });
 
   it("totals match the index", () => {
-    const t = totals(acts);
+    // the index's totals count the curated acts; automatic acts have their own (docs/SCALE.md)
+    const t = totals(acts.filter((a) => a.curation !== "automatic"));
     expect(t.probable).toBe(getIndex().totals.probable);
     expect(t.signal).toBe(indexHeadline(getIndex()).signals); // each range once
+    const auto = getIndex().totalsAutomatic;
+    if (auto) expect(totals(acts.filter((a) => a.curation === "automatic")).probable).toBe(auto.probable);
   });
 
   it("leaves out Λ columns when no act has them", () => {

@@ -49,13 +49,16 @@ describe("digest", () => {
 });
 
 describe("committee kits", () => {
-  it("maps every act in the corpus to a known committee", async () => {
+  it("maps every curated act in the corpus to a known committee", async () => {
     const { COMMITTEES } = await import("@/lib/committees");
     const { readFileSync } = await import("node:fs");
     const path = await import("node:path");
     const { REPO } = await import("./helpers");
-    const index = JSON.parse(readFileSync(path.join(REPO, "data/export/index.json"), "utf8")) as { acts: { slug: string }[] };
-    for (const a of index.acts) {
+    const index = JSON.parse(readFileSync(path.join(REPO, "data/export/index.json"), "utf8")) as {
+      acts: { slug: string; curation?: string }[];
+    };
+    // automatic acts (docs/SCALE.md) are not yet assigned to committees
+    for (const a of index.acts.filter((x) => x.curation !== "automatic")) {
       const c = COMMITTEES.acts[a.slug];
       expect(c, a.slug).toBeDefined();
       expect(COMMITTEES.committees[c!.committee], a.slug).toBeDefined();

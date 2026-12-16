@@ -15,6 +15,8 @@ export default defineConfig({
     environment: "node",
     include: ["./tests/**/*.test.ts"],
     css: false,
+    // the batch export holds ~230 acts (docs/SCALE.md); loading it takes longer than 5 s
+    testTimeout: 120_000,
     server: { deps: { inline: [/@alethialabs\//] } },
   },
 });

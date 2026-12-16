@@ -6359,6 +6359,9 @@ acts:
              reason: "§ 49: the cut runs the opening quote and the letter-spaced „Г л а в а“ of the new heading into the instruction"}
           - {line: "десета", as: "„Глава десета",
              reason: "§ 49: the rest of the new heading's first line (see the line before)"}
+          - {line: "(2) Акредитацията е с валидност 5 години, когато получената оценка е „много добра“ или „добра“ и с валидност до 3 години при – “задоволителна“ оценка.",
+             as: "(2) Акредитацията е с валидност 5 години, когато получената оценка е „много добра“ или „добра“ и с валидност до 3 години при – „задоволителна“ оценка.",
+             reason: "§ 49, the new чл. 77, ал. 2: the PDF opens „задоволителна“ with a closing quote, which ends the new chapter's text there"}
         overrides:
           - {instruction: "§ 64", quoted: "Министерство на образованието, науката и технологиите",
              old: "Министерството на образованието, науката и технологиите",

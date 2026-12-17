@@ -206,8 +206,20 @@ def blocks(raw: list[str]) -> list[Block]:
 
 
 def nominative(title: str) -> str:
-    """„Законът за X“ → „Закон за X“ (the promulgating decree names the act so)."""
-    return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", normalize_inline(title))
+    """„Законът за X“ → „Закон за X“ (the promulgating decree names the act so); OCR may
+    glue the article to „за“ („Законътза авторското право …“, ДВ бр. 56/1993)."""
+    t = re.sub(r"^(Закон|Кодекс)ът(?=за\s)", r"\1ът ", normalize_inline(title))
+    return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", t)
+
+
+_OCR_DIGITS = str.maketrans({"б": "6", "З": "3", "з": "3", "О": "0", "о": "0", "l": "1", "I": "1"})
+_OCR_NUMBER_RE = re.compile(r"(?m)^(Чл\.\s*|§\s*)([0-9бЗзОоlI]{1,4})(?=[а-я]?\.(?:\s|$))")
+
+
+def ocr_numbers(text: str) -> str:
+    """An article's or a §'s number as OCR misreads its digits („Чл. б.“, „Чл. 4З.“): the
+    letters that look like digits read as those digits, at the start of a line only."""
+    return _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
 
 
 def same_act(title: str, keys: set[str]) -> bool:
@@ -514,7 +526,7 @@ class Reader:
             key = (ip.number, ip.year)
             self._path[key] = path
             if not layer and self.ocr is not None:
-                text = self.ocr(path)
+                text = ocr_numbers(self.ocr(path))
                 ip.ocr = has_text_layer(text) and names_issue(text, ip.number)
                 if not ip.ocr:
                     text = ""

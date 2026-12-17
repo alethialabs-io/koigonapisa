@@ -210,3 +210,13 @@ def test_the_decrees_of_1990_as_ocr_reads_them() -> None:
     assert [b.title for b in bs] == ["Законът за събранията, митингите и манифестациите",
                                      "Законът за електронния документ"]  # fmt: skip
     assert all(b.closed for b in bs)
+
+
+def test_ocr_glued_article_and_misread_digits() -> None:
+    """ДВ бр. 56/1993 and 10/1990 by OCR: „Законътза …“ and „Чл. б.“ for „Чл. 6.“."""
+    assert pre.nominative("Законътза авторското право и сродните му права") == (
+        "Закон за авторското право и сродните му права"
+    )
+    assert pre.ocr_numbers("Чл. б. Шест.\nЧл. 4З. Едно.\nЧл. 7а. Нищо.\nвж. чл. б.") == (
+        "Чл. 6. Шест.\nЧл. 43. Едно.\nЧл. 7а. Нищо.\nвж. чл. б."
+    )

@@ -257,7 +257,7 @@ jobs:
         run: |
           mkdir -p "$W/diag"
           read -ra mats <<< "$ONLY"
-          uv run python ../scripts/show-material.py --data "$W/bulkdata" "${mats[@]}" > "$W/diag/materials.md"
+          uv run python ../scripts/show-material.py --units --data "$W/bulkdata" "${mats[@]}" > "$W/diag/materials.md"
           head -c 60000 "$W/diag/materials.md"
       - name: Failed steps
         if: needs.params.outputs.only == ''

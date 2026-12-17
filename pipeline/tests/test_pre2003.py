@@ -264,3 +264,29 @@ def test_a_decree_names_the_law_with_priet_before_a_bare_ending() -> None:
     assert m is not None and m["t"].endswith("производители")
     m = pre._promulgates("Да се обнародва в „Държавен вестник“ Законът за събранията.")
     assert m is not None and m["t"] == "Законът за събранията"
+
+
+def test_a_pdf_cut_law_never_takes_a_curated_slug() -> None:
+    """„ЗЗ“ of 2001 (ДВ бр. 42/2001), cut from the PDF, must not take ``zz``, the curated
+    Закон за здравето: it gets its year (``zz2001``). The same for every curated slug."""
+    from pathlib import Path
+
+    import yaml
+
+    from murtvi.bulk.census import InForce
+    from murtvi.bulk.dryrun import slug_for
+
+    reg = Path(__file__).resolve().parents[2] / "data" / "registry" / "acts.yaml"
+    curated = {a["slug"] for a in yaml.safe_load(reg.read_text("utf-8"))["acts"]}
+    assert "zz" in curated
+    zz = InForce(id="2001-42:закон за занаятите", title="Закон за занаятите",
+                 short="ЗЗ", kind="закон", base={"year": 2001, "number": 42}, names=[],
+                 first_seen="", last_seen="", amended=False, evidence="", status="")  # fmt: skip
+    taken = set(curated)
+    assert slug_for(zz, taken) == "zz2001"
+    for s in sorted(curated):
+        t = set(curated)
+        a = InForce(id="x", title="x", short=s.upper(), kind="закон", base={"year": 1999},
+                    names=[], first_seen="", last_seen="", amended=False, evidence="",
+                    status="")  # fmt: skip
+        assert slug_for(a, t) not in curated

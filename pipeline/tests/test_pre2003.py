@@ -304,3 +304,12 @@ def test_a_decree_further_down_than_16_lines() -> None:
                       "Председател на Народното събрание: Й. Соколов"])  # fmt: skip
     (b,) = pre.blocks(raw_lines(text))
     assert pre.nominative(b.title) == "Закон за чужденците в Република България"
+
+
+def test_a_conjunction_glued_between_numbers() -> None:
+    """„ал. 1и2“ (ЗЗЛД, ДВ бр. 1/2002) and „чл. 19и 19а“ (ЗИСС) as the text layer sets them;
+    a real „чл. 19и, ал. 2“ stays."""
+    fix = lambda x: pre._GLUED_AND_RE.sub(r"\1 и \2", x)  # noqa: E731
+    assert fix("по ал. 1и2 от") == "по ал. 1 и 2 от"
+    assert fix("чл. 19и 19а от Закона") == "чл. 19 и 19а от Закона"
+    assert fix("чл. 19и, ал. 2") == "чл. 19и, ал. 2"

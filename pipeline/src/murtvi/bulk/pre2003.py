@@ -392,13 +392,19 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
     return problems[:12]
 
 
+#: „ал. 1и2“, „чл. 19и 19а“ as a text layer sets them (ДВ бр. 1/2002, ЗЗЛД чл. 8, ал. 3;
+#: ЗИСС чл. 9, ал. 1, т. 6): the conjunction between two numbers, its spaces lost. A
+#: designator never ends in „и“ before another number („чл. 19и, ал. 2“ stays)
+_GLUED_AND_RE = re.compile(r"(\b(?:чл|ал|т)\.\s*\d+)и\s*(\d)")
+
+
 def cut(
     raw: list[str], b: Block, issue: tuple[int, int], vocab: set[str], *, amending: bool
 ) -> Cut:
     if b.hand:
         lines = [x for x in raw[b.i0 : b.i1 + 1] if x]
     else:
-        lines = lines_between(raw, b.i0, b.i1, vocab)
+        lines = [_GLUED_AND_RE.sub(r"\1 и \2", x) for x in lines_between(raw, b.i0, b.i1, vocab)]
     c = Cut(issue=issue, block=b.index, title=nominative(b.title), lines=lines, kind=b.kind,
             hand=b.hand)  # fmt: skip
     if b.kind == "ks":

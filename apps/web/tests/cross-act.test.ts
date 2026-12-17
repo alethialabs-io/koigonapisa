@@ -405,6 +405,21 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(al2?.versions.some((v) => v.status === "repealed" && v.span.from === "1999-07-02")).toBe(true);
   });
 
+  it("ЗЗО: transitional provisions cite articles later repealed, and the base's fines read as denominated", () => {
+    const zzo = getAct("zzo")!;
+    expect(zzo, "ЗЗО is in the corpus").toBeDefined();
+    // ПЗР § 19е „проектите по чл. 22, ал. 3“; ал. 3 repealed from 1.01.2008 (ДВ бр. 113/2007)
+    const f = zzo.findings.find((x) => x.src.slug === "pzr/par-19e" && x.tgt.slug === "chl-22/al-3");
+    expect(f?.kind).toBe("repealed");
+    // чл. 104, ал. 1: „от 50 000 до 100 000 лв.“ of 1998 is „от 50 до 100 лв.“; бр. 110/1999 then
+    // put „500 до 1000 лв.“, one dot after the abbreviation
+    const v = zzo.units.find((u) => u.slug === "chl-104/al-1")!.versions;
+    expect(v[0].text).toContain("от 50 до 100 лв.");
+    expect(v.some((x) => (x.text ?? "").endsWith("от 500 до 1000 лв."))).toBe(true);
+    // ДР § 1б: „член 1, буква „в“ от посочения регламент“ is Regulation 883/2004's
+    expect(zzo.findings.some((x) => x.src.slug === "dr/par-1b/t-2/b-a")).toBe(false);
+  });
+
   it("ЗППЦК: units the ДВ reads otherwise than word for word (ДВ бр. 39/2005, 52/2007, 42/2016, 64/2020)", () => {
     const zppck = getAct("zppck")!;
     const unit = (slug: string) => zppck.units.find((u) => u.slug === slug)!;

@@ -72,7 +72,11 @@ _DOWNLOAD_RE = re.compile(
     r"oamSubmitForm\('broi_form','(broi_form:dataTable1:\d+:_idJsp\d+)',null,\[\['id_'"
 )
 #: „УКАЗ № 275“; OCR of the scans of 1990–1993 reads „№“ as „Ж“, „N“ or „No“
-_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?З\s*(?:№|Ж|N[oо]?|Н[oо])\s*\d+")
+#: OCR of the scans reads „№“ as one to three letters („Ж“, „Ме“, „Фе“, „мо“) and may set the
+#: number on a line of its own („УКАЗ“ / „Ж 130“, ДВ бр. 10/1990), „З“ as „3“
+_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?[З3](?:\s*[^\s\d]{1,3})?\s*\d+")
+_UKAZ_ALONE_RE = re.compile(r"^У\s?К\s?А\s?[З3]\s*$")
+_UKAZ_NUMBER_RE = re.compile(r"^[^\s\d]{0,3}\s*\d+\s*$")
 #: also set in capitals or letter-spaced („П р е д с е д а т е л …“, the 1990s issues), or
 #: signed for the chair („За председател на Народното събрание:“, ДВ бр. 23/1999)
 _CHAIR_RE = re.compile(
@@ -81,8 +85,10 @@ _CHAIR_RE = re.compile(
     re.IGNORECASE,
 )
 _PROMULGATE_RE = re.compile(
-    r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)\s*,?\s+"
-    r"(?:приет|приета|приети)\b"
+    r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
+    # „…, приет от …“; in 1990 the decree names the law and ends („Законът за събранията,
+    # митингите и манифестациите.“, ДВ бр. 10/1990)
+    r"(?:\s*,?\s+(?:приет|приета|приети)\b|\.(?:\s|$))"
 )
 _ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.(?:\s|$)")
 _PAR_RE = re.compile(r"^§\s*(\d+)([а-я]*)\.(?:\s|$)")
@@ -177,9 +183,17 @@ def _joined(raw: list[str], i0: int, n: int) -> str:
     return normalize_inline(out)
 
 
+def _ukaz_alone(raw: list[str], k: int) -> bool:
+    """„УКАЗ“ on a line of its own, its number on the next line that is not empty."""
+    if not _UKAZ_ALONE_RE.match(raw[k]):
+        return False
+    nxt = next((x for x in raw[k + 1 : k + 4] if x.strip()), "")
+    return _UKAZ_NUMBER_RE.match(nxt) is not None
+
+
 def blocks(raw: list[str]) -> list[Block]:
     """Every act of the Народно събрание promulgated in an issue (:func:`raw_lines`)."""
-    starts = [k for k, x in enumerate(raw) if _UKAZ_RE.match(x)]
+    starts = [k for k, x in enumerate(raw) if _UKAZ_RE.match(x) or _ukaz_alone(raw, k)]
     out: list[Block] = []
     for j, i0 in enumerate(starts):
         nxt = starts[j + 1] if j + 1 < len(starts) else len(raw)

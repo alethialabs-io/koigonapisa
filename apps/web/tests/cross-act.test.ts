@@ -355,6 +355,15 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(zppck.findings.some((x) => x.src.slug === "chl-100k/al-2/t-1/b-a/b-bb")).toBe(false);
   });
 
+  it("ЗПФ: a word struck after its anchor (ДВ бр. 112/2026, § 40, т. 1, б. „л“)", () => {
+    const zpf = getAct("zpf")!;
+    expect(zpf, "ЗПФ is in the corpus").toBeDefined();
+    // ДР § 1, т. 42: „след думите „разходване или“ думата „временно“ се заличава“, from 1.01.2027
+    const v = zpf.units.find((u) => u.slug === "dr/par-1/t-42")!.versions;
+    expect(v.find((x) => x.span.from === "2014-01-01")?.text ?? "").toContain("разходване или временно съхраняване");
+    expect(v.at(-1)!.text ?? "").toContain("разходване или съхраняване");
+  });
+
   it("ЗЛЗ чл. 101, ал. 6 cites ал. 5, which Решение № 11 на КС (ДВ бр. 51/2001) voided", () => {
     const zlz = getAct("zlz")!;
     expect(zlz, "ЗЛЗ is in the corpus").toBeDefined();

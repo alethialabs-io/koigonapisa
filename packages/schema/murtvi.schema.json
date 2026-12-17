@@ -678,7 +678,8 @@
             "no-overlap",
             "range-gap",
             "deferred-together",
-            "moved-within-range"
+            "moved-within-range",
+            "moved-together"
           ]
         },
         "brokenSince": {

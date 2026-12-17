@@ -221,6 +221,7 @@ def test_ocr_glued_article_and_misread_digits() -> None:
         "Чл. 6. Шест.\nЧл. 43. Едно.\nЧл. 7а. Нищо.\nвж. чл. б.\nЧл. 9. Д."
     )
     assert pre.nominative("Закокът за Конституционен съд") == "Закон за Конституционен съд"
+    assert pre.ocr_numbers("Чл. 6.-(1) Патенти.") == "Чл. 6. (1) Патенти."
     assert pre._CHAIR_RE.search("Председател ка Великото народно събрание: Н. Тодоров")
 
 
@@ -238,3 +239,16 @@ def test_one_decree_for_several_acts() -> None:
     assert [b.title for b in bs] == ["Законът за уреждане на колективните трудови спорове",
                                      "Законът за едно"]  # fmt: skip
     assert all(b.closed for b in bs)
+
+
+def test_the_chair_over_two_lines_and_an_article_with_a_dash() -> None:
+    """ДВ бр. 67/1991 by OCR: „За председател на Великото“ / „народно събрание: Гиньо Ганев“;
+    ДВ бр. 27/1993: „Чл. 6.-(1) …“."""
+    text = "\n".join(["УКАЗ № 1", "Да се обнародва в „Държавен вестник“ Законът за",
+                      "Конституционен съд, приет от Великото народно събрание", "",
+                      "Чл. 1. Едно.", "Чл. 2.-(1) Две.", "За председател на Великото",
+                      "народно събрание: Гиньо Ганев", "", "УКАЗ № 2", "друго"])  # fmt: skip
+    raw = raw_lines(text)
+    (b,) = pre.blocks(raw)
+    assert b.closed
+    assert pre.cut(raw, b, (67, 1991), vocabulary(raw), amending=False).problems == []

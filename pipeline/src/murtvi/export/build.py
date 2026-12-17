@@ -2479,6 +2479,21 @@ def _named_as_repealed(r: Reference, src_unit: Unit) -> bool:
 _OWN_REPEAL_NOTE_RE = re.compile(r"\s*\((?:отм|отменен\w*)\b")
 
 
+_LIST_GOES_ON_RE = re.compile(r"(?:\s*(?:,|\bи\b|\bили\b|[–-])?\s*\d+[а-я]?(?![\dа-я]))*")
+
+
+def _citation_rewritten(quote: str, before: str, after: str) -> bool:
+    """The citing words, with the numbers that close the list after them, differ before
+    and after an amendment: „по ал. 2, 3, 4, 5, 6 и 7 се определят“ became „по ал. 2, 3, 4, 5,
+    6 7, 8 и 9 се определят“ (ДВ бр. 98/2015, § 12, т. 18, б. „з“, ЗЗО чл. 72, ал. 10)."""
+    if quote not in after:
+        return False
+    i = after.index(quote) + len(quote)
+    m = _LIST_GOES_ON_RE.match(after, i)
+    window = quote + after[i : m.end() if m else i]
+    return window not in before
+
+
 def _kept_on_purpose(
     kind: str,
     r: Reference,
@@ -2541,6 +2556,37 @@ def _kept_on_purpose(
             and (made.cause.dv.year, made.cause.dv.number) == (cut_dv.year, cut_dv.number)
         )
         return "repealed-together" if together or same_issue else None
+    if kind == "misdirected" and tgt_unit is not None and src_unit is not None:
+        # the act that moved the cited number's present text there amends the citing unit the
+        # same day: „Досегашната ал. 3 става ал. 6 …“ and „Досегашната ал. 8 става ал. 10 и в
+        # нея думите „и 7“ се заменят със „7, 8 и 9““ (ДВ бр. 98/2015, § 12, т. 18, ЗЗО чл. 72):
+        # the legislator rewrote the citing list with the new numbers in view
+        now = _version_at(tgt_unit, as_of)
+        by = _by_act(now)
+        same = (
+            [v for v in src_unit.versions if v.span.from_ == now.span.from_ and _by_act(v) == by]
+            if by is not None and now is not None and broken == now.span.from_
+            else []
+        )
+        # the citing unit's text before that act, wherever it then stood (its lineage)
+        lin = same[0].lineage if same else None
+        before = [
+            v
+            for u in units
+            for v in u.versions
+            if same and lin is not None and v.lineage == lin and _by_act(v) != by
+            and v.span.from_ < same[0].span.from_ and v.status == "live"
+        ]  # fmt: skip
+        before.sort(key=lambda v: v.span.from_)
+        # only when that act rewrote the citation's own words: a renumbering that leaves the
+        # citing words as they were, while it amends other words of the unit, is a defect
+        if (
+            same
+            and before
+            and r.quote
+            and _citation_rewritten(r.quote, before[-1].text or "", same[0].text or "")
+        ):
+            return "moved-together"
     if kind == "misdirected" and tgt_unit is not None:
         now = _version_at(tgt_unit, as_of)
         by = _by_act(now)
@@ -2584,6 +2630,12 @@ DELIBERATE_REASON: dict[str, tuple[str, str]] = {
         " цитиращия член: препратката сочи новия текст умишлено.",
         "The cited provision was created again under the same number by an act that also"
         " amends the citing article: the reference means the new text on purpose.",
+    ),
+    "moved-together": (
+        "Актът, който е преместил на цитирания номер сегашния му текст, изменя от същия ден"
+        " и цитиращия текст: законодателят е написал препратката с новите номера пред себе си.",
+        "The act that moved the cited number's present text there amends the citing text from"
+        " the same day: the legislator wrote the citation with the new numbers in view.",
     ),
     "predecessor-act": (
         "Цитиращите думи са по-стари от цитирания акт: те назовават акта със същото заглавие,"
@@ -2697,6 +2749,17 @@ def build_findings(
             kept.append(_deliberate(r, kind, "deferred-together", broken))
             continue
         tgt_v = _version_at(tgt_unit, broken) if broken else None
+        if (
+            kind in ("repealed", "ks-voided")
+            and tgt_v is not None
+            and tgt_v.status == "pending"
+            and (cut_v := _version_at(tgt_unit, as_of)) is not None
+            and cut_v.status in ("repealed", "voided")
+        ):
+            # first broken while the cited unit was not yet in force (ЗЗО ПЗР § 19м, of 14.12.2010,
+            # cites чл. 55б, in force from 1.01.2011): the repeal that ends it is the cause
+            # (ДВ бр. 60/2012, § 9), not the act that created it (AI review round 4)
+            tgt_v = cut_v
         if kind == "absent" and tgt_v is None and broken:
             # gone with its parent's old text: the rewrite that left it out is the cause
             gone = _rewritten_with(target_slugs[r.tgt.act], r.tgt.slug, tgt_unit, broken)

@@ -87,6 +87,7 @@ export const DELIBERATE_RULE: Record<DeliberateRule, { bg: string; en: string }>
   "range-gap": { bg: "вътре в диапазон, написан след отпадането ѝ", en: "inside a range written after it ceased" },
   "deferred-together": { bg: "приета със същия закон, влиза в сила по-късно", en: "same law, in force later" },
   "moved-within-range": { bg: "преномерирана, но остава в цитирания диапазон", en: "renumbered within the cited range" },
+  "moved-together": { bg: "преместена със същия акт, който изменя цитиращия текст", en: "moved by the act that amends the citing text" },
 };
 
 /** Every act's deliberate references, with the act they belong to. */

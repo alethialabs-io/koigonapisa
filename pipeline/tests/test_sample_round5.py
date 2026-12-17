@@ -898,3 +898,33 @@ def test_a_later_law_moves_the_day_the_base_puts_units_in_force() -> None:
            " „1 януари 2022 г.“ се заменят с „31 декември 2023 г.“.", *ZID_TAIL]  # fmt: skip
     c = _consolidate(base, (85, "2020-10-02", zid))
     assert [(v.status, v.start) for v in c.history.versions["chl-2"]][-1] == ("live", "2023-12-31")
+
+
+def test_the_anchor_of_a_repeal_is_the_material_that_made_it(registry: Registry) -> None:
+    """ДВ бр. 25/2022: the Закон за покритите облигации (§ 13 amends ЗПФИ) and the ЗИД на
+    ЗПФИ; the ЗИД's repeals were anchored to the first material of the issue (AI review
+    round 2)."""
+    from dataclasses import replace as dc_replace
+
+    from murtvi.export.build import consolidate_sources, finish_act, prepare_act
+
+    title = "Закон за примерните препратки"
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Прилага се чл. 2.", "Чл. 2. Две.",
+            "Чл. 3. Три.", "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    other = ["ЗАКОН", "за други облигации", "Чл. 1. Нещо.", "ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+             "§ 13. В Закона за примерните препратки (ДВ, бр. 12 от 2009 г.) в чл. 3 думата"
+             " „Три“ се заменя с „Трети“.",
+             "§ 14. Законът влиза в сила от деня на обнародването му в „Държавен вестник“.",
+             "Законът е приет от 47-ото Народно събрание."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. Член 2 се отменя.", *ZID_TAIL]
+    a = _src("zpo", 25, "2022-03-29", "Закон за други облигации")
+    b = dc_replace(_src("zid", 25, "2022-03-29", ZID_TITLE), id="zid25b",
+                   url="https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=171270",
+                   id_mat=171270)  # fmt: skip
+    c = consolidate_sources(slug="zpp", short="ЗПП", title=title, kind="zakon",
+                            base=(_src("zpp", 12, "2009-02-08", title), base),
+                            amendments=[(a, other), (b, zid)])  # fmt: skip
+    act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
+    (f,) = [f for f in act.findings if f.tgt.slug == "chl-2"]
+    assert any("idMat=171270" in an.url for an in f.anchors or [])

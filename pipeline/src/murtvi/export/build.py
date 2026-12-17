@@ -3008,7 +3008,21 @@ def _finding(
     units = tunits if tunits is not None else units
     srcs = tc.history.sources
     cause_src = None
-    if tgt_v is not None and tgt_v.cause.dv is not None:
+    if tgt_v is not None:
+        # the material that made the change: two laws of one ДВ issue amend the act (ДВ бр.
+        # 25/2022: Закон за покритите облигации, § 13, and the ЗИД на ЗПФИ; AI review round 2)
+        rec = next((x for x in tc.history.versions.get(r.tgt.slug) or []
+                    if x.start == tgt_v.span.from_), None)  # fmt: skip
+        ch = rec.node.change if rec is not None else None
+        if (
+            ch is not None
+            and ch.source in srcs
+            and tgt_v.cause.dv is not None
+            and (srcs[ch.source].dv.number, srcs[ch.source].dv.year)
+            == (tgt_v.cause.dv.number, tgt_v.cause.dv.year)
+        ):
+            cause_src = srcs[ch.source]
+    if cause_src is None and tgt_v is not None and tgt_v.cause.dv is not None:
         cause_src = next(
             (
                 s

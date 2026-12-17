@@ -531,3 +531,13 @@ acts:
       number: 15
       verified: true
       evidence: "ДВ бр. 15/2013 (15.02.2013) — the promulgated text; history note in ДВ бр. 112/2026, idMat=248182 (ЗИД на ЗПФ)"
+  - slug: zz
+    kind: zakon
+    title: Закон за здравето
+    short: ЗЗ
+    forms: [Закона за здравето, Законът за здравето]
+    promulgated:
+      year: 2004
+      number: 70
+      verified: true
+      evidence: "ДВ бр. 70/2004 (10.08.2004) — the promulgated text; history note in ДВ бр. 68/2026, idMat=244982"

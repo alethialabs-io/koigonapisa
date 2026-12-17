@@ -7605,3 +7605,19 @@ acts:
       # бр. 51/2026
       - {idMat: 243769, idObj: 12559, parliament: 166967, short: ЗПКСЛЗПД,
          act: "Закон за противодействие на корупцията сред лица, заемащи публични длъжности"}
+    complete:
+      through: "2026-12-16"
+      evidence: >-
+        History note of ЗООС in ДВ бр. 51/2026 (idMat=243769, ЗПКСЛЗПД), from бр. 86/2003 on,
+        plus бр. 51/2026 itself, with the correction of бр. 98/2002. Each issue was read for the
+        laws that name the act followed by "(обн." / "(ДВ" and amend it; two of them are in бр.
+        105/2005 (ЗДБРБ за 2006 г., ДОПК) and two in бр. 65/2006 (ЗИД на ЗВ, ЗИД на ЗООС).
+        2003 – 2009, which parliament.bg does not list, come from the ДВ issue search. бр.
+        32/2009 (ЗД на ДОПК) moves a date of the ЗИД на ДОПК of бр. 12/2009, and бр. 101/2019
+        moves the ЗСУ (бр. 24/2019); these issues are applied as postponements. КС: Решение №
+        5/2019 (бр. 36/2019). The annexes are not in the cut, which ends at the chair's line:
+        the issue sets them as tables, so the steps on them fail and are counted apart
+        (failedAnnexSteps). After бр. 51/2026, every law of the Народно събрание in бр. 52 –
+        113/2026 (62 issues, 72 laws) was searched for the act's name followed by "(обн." /
+        "(ДВ". One law matches: бр. 104/2026 (ЗИД на ЗЧАВ). Its note there belongs to a
+        reference to чл. 131л of the act, and it amends none of the act's provisions.

@@ -6653,3 +6653,37 @@ acts:
         issue search. After бр. 85/2026: every law of the Народно събрание in бр. 86 –
         113/2026 (28 issues, each issue's contents, 39 laws) was searched for the act's name
         followed by "(обн." / "(ДВ": none names it.
+  zpf:
+    # Rebuilt from ДВ alone (#122, rule 1): the law (ДВ бр. 15/2013, in force 1.01.2014) and
+    # every amendment are in the ДВ HTML archive. Materials: the 4 issues of the history note of
+    # бр. 112/2026 (idMat 248182, ЗИД на ЗПФ) plus that issue.
+    base: {idMat: 72906, idObj: 3352, parliament: null}
+    amendments:
+      # бр. 95/2015: § 28 of the ПЗР of the ЗСч
+      - {idMat: 99076, idObj: 5391, parliament: 15501, short: ЗСч,
+         act: "Закон за счетоводството"}
+      # бр. 43/2016
+      - {idMat: 104194, idObj: 5865, parliament: 28950, short: ЗИД на ЗПФ,
+         act: "Закон за изменение и допълнение на Закона за публичните финанси"}
+      # бр. 91/2017
+      - {idMat: 119592, idObj: 7481, parliament: 77804, short: ЗИД на ЗПФ,
+         act: "Закон за изменение и допълнение на Закона за публичните финанси"}
+      # бр. 98/2020
+      - {idMat: 153630, idObj: 10262, parliament: 163403, short: ЗИД на ЗПФ,
+         act: "Закон за изменение и допълнение на Закона за публичните финанси"}
+      # бр. 112/2026
+      - idMat: 248182
+        idObj: 12763
+        parliament: 167610
+        short: ЗИД на ЗПФ
+        act: "Закон за изменение и допълнение на Закона за публичните финанси"
+        reads:
+          - {line: "л) в т. 42 след думите „разходване или“ думата „временно“ се заличава.",
+             as: "л) в т. 42 думите „разходване или временно“ се заменят с „разходване или“.",
+             reason: "§ 40, т. 1, б. „л“: a word struck after an anchor, read as the anchor and the word replaced by the anchor"}
+    complete:
+      through: "2026-12-16"
+      evidence: >-
+        History note of ЗПФ in ДВ бр. 112/2026 (idMat=248182, ЗИД на ЗПФ): 4 issues, бр. 95/2015,
+        43/2016, 91/2017 and 98/2020, plus бр. 112/2026 itself. Each issue's material was
+        located by murtvi discover (parliament.bg adopted laws, ДВ issue contents).

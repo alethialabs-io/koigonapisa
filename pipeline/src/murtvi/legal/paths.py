@@ -519,6 +519,14 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
         nxt = _match_kw(text, m_sep.end())
         if nxt is None:
             break
+        if (
+            pending.end is not None
+            and re.fullmatch(r"\s+(?:и|или)\s+", m_sep.group(0))
+            and _LEVEL_RANK[nxt[0]] > seg_rank(pending.end[-1])
+        ):
+            # "при спазване изискванията на т. 1 – 3 и буква „б“" (ЗДКИСДПКИ чл. 233, ал. 14,
+            # т. 4, буква „а“): a deeper unit after a range is no part of its last member
+            break
         is_range = _RANGE_SEP_RE.fullmatch(m_sep.group(0)) is not None
         if is_range and nxt[0] == level and pending.end is None:
             d2 = _match_designator(level, text, nxt[1])

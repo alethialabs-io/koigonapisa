@@ -238,3 +238,12 @@ def test_ai_review_round3_zdkisdpki(registry):
             "допълнителните разпоредби на Закона за пазарите на финансови "
             "инструменти.")  # fmt: skip
     assert got(text, registry, src="§ 1, т. 47", act="zdkisdpki") == [("zpfi", "dr/par-1/al-1/t-2")]
+
+
+def test_a_letter_after_a_range_of_points_is_a_sibling(registry):
+    """ЗДКИСДПКИ чл. 233, ал. 14, т. 4, буква „а“: „изискванията на т. 1 – 3 и буква „б““ are
+    the article's т. 1 – 3 and буква „б“ of the same т. 4 (AI review round 3, cause 8)."""
+    rs = got("при спазване изискванията на т. 1 – 3 и буква „б“;", registry,
+             src="чл. 233, ал. 14, т. 4, буква „а“", act="zdkisdpki")  # fmt: skip
+    assert [s for _, s in rs] == ["chl-233/al-14/t-1", "chl-233/al-14/t-2", "chl-233/al-14/t-3",
+                                  "chl-233/al-14/t-4/b-b"]  # fmt: skip

@@ -554,6 +554,16 @@ def _next_act(
                 UNRESOLVED,
                 msa.group(0).strip(" ,"),
             )
+        if tail is None and (
+            (ma := _OWN_ANNEX_PARTS_RE.match(text, cm.end)) is not None
+            or (ma := _OF_ANNEX_RE.match(text, cm.end)) is not None
+            or (ma := _LATER_ANNEX_RE.match(text, cm.end)) is not None
+        ):
+            # "… по т. 2 или по т. 1 и 2 от раздел ІІ, буква „А“ на приложение № 1 към Кодекса
+            # за застраховането" (ЗЗО чл. 83, ал. 1): the list closes with an annex; its first
+            # point is the annex's too, never the citing act's
+            annex = ma.groupdict().get("annex") or ma.group(0)
+            return UNRESOLVED, annex.strip(" ,")
         if tail is None:
             k = _KW_START.search(text, cm.end, stop)
             continue

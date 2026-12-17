@@ -6833,6 +6833,9 @@ acts:
              reason: "§ 12, ал. 1, т. 11: a second sentence added at the end, read as created"}
           - {line: "23. Вчл.106бсе правят следните изменения:", as: "23. В чл. 106б се правят следните изменения:",
              reason: "§ 12, ал. 1, т. 23: the spaces are missing on the page"}
+        overrides:
+          - {instruction: "§ 12, т. 4", kind: insert, redundant: true,
+             reason: "§ 12, ал. 2, т. 4 creates § 103а of the ПЗР of the ЗИД of бр. 107/2002, not a unit of the act"}
       # бр. 50/2003
       - {idMat: 106212, idObj: 3190, parliament: null, short: ЗИД на ЗЗВЗАС,
          act: "Закон за изменение и допълнение на Закона за замяна на воинските задължения с алтернативна служба"}

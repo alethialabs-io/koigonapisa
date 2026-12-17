@@ -418,6 +418,18 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(zvo.units.some((u) => u.slug === "chl-57a")).toBe(false);
   });
 
+  it("ЗЗ: Решение № 14/2022 of the КС, and the readings of ДВ бр. 98/2010", () => {
+    const zz = getAct("zz")!;
+    expect(zz, "ЗЗ is in the corpus").toBeDefined();
+    const last = (slug: string) => zz.units.find((u) => u.slug === slug)!.versions.at(-1)!.text ?? "";
+    // чл. 158, ал. 5, изр. трето, voided by the КС (ДВ бр. 94/2022)
+    expect(last("chl-158/al-5")).not.toContain("форсмажорни обстоятелства");
+    // бр. 98/2010, § 62: „медицинска сестра“, „акушерка“ и „лекарски асистент“
+    expect(last("chl-175/al-2")).toContain("„медицинска сестра“, „акушерка“ и „лекарски асистент“");
+    // § 79: the end of the range „чл. 209 - 228б“ becomes 228в
+    expect(last("chl-229/al-1")).toMatch(/209 [-–] 228в/);
+  });
+
   it("ЗВО: the chapter on accreditation of ДВ бр. 60/1999 replaces the base's, and the 2004 renames reach чл. 10", () => {
     const zvo = getAct("zvo")!;
     const last = (slug: string) => zvo.units.find((u) => u.slug === slug)!.versions.at(-1)!;

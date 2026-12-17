@@ -193,3 +193,18 @@ def test_certify_accepts_a_defect_only_as_a_finding_or_a_deliberate_reference(
     _with(exp, keep)
     em = certify(exp, tmp_path / "kernel", build=False)
     assert em.no_finding == ["r-phantom: defect:dangling (predecessor-act)"]
+
+
+def test_the_citation_dates_from_the_first_text_that_held_its_words() -> None:
+    # ЗЗНСРПЖ чл. 39, reworded by ДВ бр. 24/2026 elsewhere: „по чл. 35, ал. 2, чл. 38, ал. 4 и
+    # 6“ stood in it since 1996 (AI review, sample 7)
+    c = plain()
+    u = unit("chl-5", [("1997-01-05", "enacted"), ("2015-06-01", "amended"),
+                       ("2026-03-06", "amended")])  # fmt: skip
+    texts = ["Срокът по чл. 38, ал. 4 и 6 се продължава.",
+             "Срокът по чл. 3, ал. 4 и 6 се продължава.",
+             "Срокът по чл. 3, ал. 4 и 6 се продължава с такса."]  # fmt: skip
+    for v, t in zip(u.versions, texts, strict=True):
+        v.text = t
+    r = ref("chl-5").model_copy(update={"quote": "по чл. 3, ал. 4 и 6"})
+    assert text_enacted(c, r, u, "2026-12-14") == "2015-06-01"

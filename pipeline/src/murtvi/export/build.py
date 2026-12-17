@@ -2817,7 +2817,23 @@ def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: st
     if v is None:
         return None
     if v.cause.type != "seed" or c.seed is None:
-        return v.span.from_
+        # ЗЗНСРПЖ чл. 39, reworded by ДВ бр. 24/2026 (sample 7): the citation's words, „по
+        # чл. 35, ал. 2, чл. 38, ал. 4 и 6“, stood in it since 1996; they were enacted with
+        # the earliest version of an unbroken run that holds them
+        assert src_unit is not None
+        vs = src_unit.versions
+        k = vs.index(v)
+        quote = _fold_ws(r.quote or "")
+        while (
+            quote
+            and k > 0
+            and vs[k - 1].status == "live"
+            and vs[k - 1].span.to == vs[k].span.from_
+            and quote in _fold_ws(vs[k - 1].text or "")
+            and quote in _fold_ws(vs[k].text or "")
+        ):
+            k -= 1
+        return vs[k].span.from_
     ups = range(1, r.src.slug.count("/") + 1)
     holders = {r.src.slug.rsplit("/", k)[0] for k in ups}
     got: list[str] = []

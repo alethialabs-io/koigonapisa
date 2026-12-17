@@ -414,7 +414,7 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     // чл. 104, ал. 1: „от 50 000 до 100 000 лв.“ of 1998 is „от 50 до 100 лв.“; бр. 110/1999 then
     // put „500 до 1000 лв.“, one dot after the abbreviation
     const v = zzo.units.find((u) => u.slug === "chl-104/al-1")!.versions;
-    expect(v[0].text).toContain("от 50 до 100 лв.");
+    expect(v[0]!.text).toContain("от 50 до 100 лв.");
     expect(v.some((x) => (x.text ?? "").endsWith("от 500 до 1000 лв."))).toBe(true);
     // ДР § 1б: „член 1, буква „в“ от посочения регламент“ is Regulation 883/2004's
     expect(zzo.findings.some((x) => x.src.slug === "dr/par-1b/t-2/b-a")).toBe(false);

@@ -1177,6 +1177,10 @@ _UNIT_STRUCK_RE = regex.compile(
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
+    if "„" not in text:
+        # "думите “и на органите …” се заличават" (ДВ бр. 55/2007, § 37, ЗКВНВП чл. 63): the
+        # words in curly quotes, as if in „…“ (AI review round 4)
+        text = regex.sub(r"(?<=\s)“([^“”„]+)[”“]", r"„\1“", text)
     # "дд) точка14 се отменя;" (ДВ бр. 67/2003, § 121, ЗКФН чл. 17, ал. 1): the word and the
     # number typed together still name т. 14, not the алинея around it
     q = text.find("„")

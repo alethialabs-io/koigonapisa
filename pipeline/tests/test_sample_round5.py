@@ -1015,3 +1015,16 @@ def test_a_number_replaced_inside_a_list_after_one_keyword() -> None:
     c = _consolidate(base, (102, "2018-12-11", zid))
     v = c.history.versions["chl-2"][-1]
     assert v.node.text == "Наказва се, който наруши изискванията по ал. 10, 13 и 21 на чл. 1."
+
+
+def test_words_in_curly_quotes_are_struck() -> None:
+    """ДВ бр. 55/2007, § 37 on ЗКВНВП чл. 63, ал. 1: „думите “…” се заличават“ (AI review
+    round 4, cause 7)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.",
+            "Чл. 2. (1) Контролът се осъществява от министъра и на органите по чл. 5."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 2, ал. 1 думите “и на органите по чл. 5” се заличават.",
+           *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (55, "2007-07-06", zid))
+    assert (
+        c.history.versions["chl-2/al-1"][-1].node.text == "Контролът се осъществява от министъра."
+    )

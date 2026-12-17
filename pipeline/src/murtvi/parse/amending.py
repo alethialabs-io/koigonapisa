@@ -159,6 +159,12 @@ RE_REPLACE_WORDS_AFTER = _rx(
     _WORDS + r"\s+(?P<old>" + _Q + r")\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q
     + r")\s+се\s+заменя(?:т)?\s+(?:с|със)\s+(?P<new>" + _Q + ")"
 )  # fmt: skip
+#: "след думите „Министерския съвет“ съюзът „и“ се заменя с „или“" (ДВ бр. 74/2025, § 15, ЗООС
+#: чл. 88, ал. 4): the words after the anchor
+RE_AFTER_REPLACE_WORDS = _rx(
+    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+" + _WORDS + r"\s+(?P<old>" + _Q
+    + r")\s+се\s+заменя(?:т)?\s+(?:с|със)\s+(?P<new>" + _Q + ")"
+)  # fmt: skip
 #: "съюзът „и“ след думите „X“ се заменя със запетая" (ДВ бр. 1/2011, § 51): the same.
 RE_CONJ_COMMA_AFTER = _rx(
     r"(?:съюзът|съюза)\s+(?P<old>" + _Q + r")\s+след\s+(?:думите|думата)\s+(?P<anchor>" + _Q
@@ -184,7 +190,9 @@ RE_REPLACE_WORDS = _rx(
     + _Q
     # "думите „чл. 15, ал. 6“ се заменят „чл. 15, ал. 7“" (ДВ бр. 17/2026, § 39, ЗК): the
     # "с" left out before the new words
-    + r")\s+(?:се\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?(?:(?P<with>с|със)\s*|(?=„))"
+    # "думите „…“ са заменят с „…“" (ДВ бр. 42/2011, § 14; бр. 32/2012, § 41, ЗООС): a misprint
+    + r")\s+(?:(?:се|са)\s+)?(?:заменя(?:т)?|замениха)\s+(?:съответно\s+)?"
+    + r"(?:(?P<with>с|със)\s*|(?=„))"
     # "се заменят със съюза „или“" (ДВ бр. 17/2021, § 79)
     + r"(?:числото\s+|думите\s+|думата\s+|съюза\s+)?(?P<new>"
     + _Q
@@ -200,6 +208,12 @@ RE_WORDS_TO_COMMA = _rx(
 #: verb left out after a dash
 RE_REPLACE_WORDS_ELLIPTIC = _rx(
     r",\s+а\s+" + _WORDS + r"\s+(?P<old>" + _Q + r")\s+[–-]\s+(?:с|със)\s+(?P<new>" + _Q + ")"
+)
+#: "…, а думите „инвеститор“, „инвеститорът“ и „инвеститора“ - съответно с „възложител“,
+#: „възложителят“ и „възложителя“" (ДВ бр. 77/2005, § 103, ЗООС): lists paired in order
+RE_REPLACE_WORDS_ELLIPTIC_LIST = _rx(
+    r",\s+а\s+" + _WORDS + r"\s+(?P<olds>„[^„“]+“(?:\s*(?:,|и)\s*„[^„“]+“)+)\s+[–-]\s+"
+    r"съответно\s+(?:с|със)\s+(?P<news>„[^„“]+“(?:\s*(?:,|и)\s*„[^„“]+“)+)"
 )
 #: Fallback for unbalanced nested quotes: ДВ often closes an inner and the outer
 #: quote with a single “ ("думите „… буква „б“ се заменят с „…“").
@@ -1545,6 +1559,13 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         for q in _top_quotes(m.group("olds")):
             found.append((m.start(), m.end(), "delete-words", {"old": _unquote(q)}))
+    for m in RE_AFTER_REPLACE_WORDS.finditer(rest):
+        if not free(m):
+            continue
+        consumed.append(m.span())
+        found.append((m.start(), m.end(), "replace-words",
+                      {"old": _unquote(m.group("old")), "new": _unquote(m.group("new")),
+                       "near": _unquote(m.group("anchor"))}))  # fmt: skip
     for m in RE_REPLACE_WORDS_AFTER.finditer(rest):
         if not free(m):
             continue
@@ -1569,6 +1590,15 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         found.append((m.start(), m.end(), "replace-words",
                       {"old": _unquote(m.group("old")), "new": ","}))  # fmt: skip
+    for m in RE_REPLACE_WORDS_ELLIPTIC_LIST.finditer(rest):
+        olds = regex.findall(r"„([^„“]+)“", m.group("olds"))
+        news = regex.findall(r"„([^„“]+)“", m.group("news"))
+        if not free(m) or len(olds) != len(news):
+            continue
+        consumed.append(m.span())
+        # the longer forms first, so "инвеститорът" is not read as "инвеститор" + "ът"
+        for ow, nw in sorted(zip(olds, news, strict=True), key=lambda p: -len(p[0])):
+            found.append((m.start(), m.end(), "replace-words", {"old": ow, "new": nw}))
     for m in RE_REPLACE_WORDS_ELLIPTIC.finditer(rest):
         if not free(m):
             continue

@@ -489,3 +489,13 @@ acts:
       number: 112
       verified: true
       evidence: "ДВ бр. 112/1995 (27.12.1995), idObj=5530, issue PDF idFileAtt=204493 — the promulgated text (УКАЗ № 304); history note in ДВ бр. 85/2026, idMat=245803 (ЗИД на ЗВО)"
+  - slug: zpups
+    kind: zakon
+    title: Закон за платежните услуги и платежните системи
+    short: ЗПУПС
+    forms: [Закона за платежните услуги и платежните системи, Законът за платежните услуги и платежните системи]
+    promulgated:
+      year: 2018
+      number: 20
+      verified: true
+      evidence: "ДВ бр. 20/2018 (6.03.2018) — the promulgated text; history note in ДВ бр. 87/2026, idMat=245888 (ЗИД на ЗЗП)"

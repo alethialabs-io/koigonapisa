@@ -489,3 +489,13 @@ acts:
       number: 112
       verified: true
       evidence: "ДВ бр. 112/1995 (27.12.1995), idObj=5530, issue PDF idFileAtt=204493 — the promulgated text (УКАЗ № 304); history note in ДВ бр. 85/2026, idMat=245803 (ЗИД на ЗВО)"
+  - slug: zz
+    kind: zakon
+    title: Закон за здравето
+    short: ЗЗ
+    forms: [Закона за здравето, Законът за здравето]
+    promulgated:
+      year: 2004
+      number: 70
+      verified: true
+      evidence: "ДВ бр. 70/2004 (10.08.2004) — the promulgated text; history note in ДВ бр. 68/2026, idMat=244982"

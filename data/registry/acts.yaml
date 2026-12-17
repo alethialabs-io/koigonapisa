@@ -511,3 +511,13 @@ acts:
       number: 91
       verified: true
       evidence: "ДВ бр. 91/2002 (25.09.2002), idObj=3863, issue PDF idFileAtt=138022 — the promulgated text (УКАЗ № 315); history note in ДВ бр. 51/2026, idMat=243769 (ЗПКСЛЗПД)"
+  - slug: zeu
+    kind: zakon
+    title: Закон за електронното управление
+    short: ЗЕУ
+    forms: [Закона за електронното управление, Законът за електронното управление]
+    promulgated:
+      year: 2007
+      number: 46
+      verified: true
+      evidence: "ДВ бр. 46/2007 (12.06.2007) — the promulgated text; history note in ДВ бр. 55/2026, idMat=243857 (ЗИД на ЗНИ)"

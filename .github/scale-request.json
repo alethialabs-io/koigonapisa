@@ -1,1 +1,1 @@
-{"job": "compare", "from_run": "50088025381", "compare": "main"}
+{"job": "diagnose", "from_run": "50088025381", "acts": "zpb", "unit": "chl-63"}

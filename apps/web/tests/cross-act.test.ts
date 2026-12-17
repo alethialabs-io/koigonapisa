@@ -380,6 +380,21 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(zlz.references.some((x) => x.src.slug === "chl-81a" && x.tgt.act === "kt")).toBe(true);
   });
 
+  it("ЗЕУ: the ministries renamed „в останалите текстове на закона“ (ДВ бр. 82/2009, 15/2022)", () => {
+    const zeu = getAct("zeu")!;
+    expect(zeu, "ЗЕУ is in the corpus").toBeDefined();
+    const text = (slug: string, from: string) =>
+      zeu.units.find((u) => u.slug === slug)!.versions.find((v) => v.span.from === from)?.text ?? "";
+    // бр. 82/2009, § 5, т. 1: the minister of the state administration becomes the minister of transport
+    expect(text("chl-12/al-1", "2009-10-16")).toMatch(/^Министърът на транспорта, информационните технологии и съобщенията/);
+    // бр. 15/2022, § 9, т. 2 before т. 1: the agency's chair becomes the minister, not „председателя на Министерство …“
+    const dr2 = text("dr/par-2", "2022-02-22");
+    expect(dr2).toContain("по предложение на министъра на електронното управление");
+    expect(dr2).not.toContain("председателя на Министерство");
+    // бр. 50/2016, § 20 quotes „самия“: чл. 34, ал. 2, т. 3 reads „самият“, and the words go
+    expect(text("chl-34/al-2/t-3", "2016-07-01")).not.toContain("самият електронен документ");
+  });
+
   it("ЗВО чл. 42, ал. 9 still cites ал. 7, which ДВ бр. 41/2007 renumbered as ал. 8", () => {
     const zvo = getAct("zvo")!;
     expect(zvo, "ЗВО is in the corpus").toBeDefined();

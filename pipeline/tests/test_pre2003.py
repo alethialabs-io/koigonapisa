@@ -193,3 +193,100 @@ def test_a_law_cut_from_a_pdf_never_takes_a_published_laws_slug() -> None:
     taken: set[str] = set()
     assert [slug_for(a, taken) for a in chosen] == ["zpf", "zpf1996"]
     assert chosen[0] is new
+
+
+def test_the_decrees_of_1990_as_ocr_reads_them() -> None:
+    """ДВ бр. 10/1990, by OCR: „УКАЗ“ / „Ж 130“ on two lines, a decree that names the law and
+    ends without „приет“; „УКАЗ Фе 68“ (бр. 34/2001)."""
+    text = "\n".join(["УКАЗ", "Ж 130", "", "ПОСТАНОВЯВА:", "",
+                      "Да се обнародва в Държавен вестник Законът",
+                      "за събранията, митингите и манифестациите.", "",
+                      "ЗАКОН", "за събранията, митингите и манифестациите",
+                      "Чл. 1. Едно.", "Председател на Народното събрание", "Ст. Тодоров", "",
+                      "УКАЗ Фе 68", "Да се обнародва в „Държавен вестник“ Законът за",
+                      "електронния документ, приет от ХХХVIII Народно събрание",
+                      "Чл. 1. Едно.", "Председател на Народното събрание: Й. Соколов"])  # fmt: skip
+    bs = pre.blocks(raw_lines(text))
+    assert [b.title for b in bs] == ["Законът за събранията, митингите и манифестациите",
+                                     "Законът за електронния документ"]  # fmt: skip
+    assert all(b.closed for b in bs)
+
+
+def test_ocr_glued_article_and_misread_digits() -> None:
+    """ДВ бр. 56/1993 and 10/1990 by OCR: „Законътза …“ and „Чл. б.“ for „Чл. 6.“."""
+    assert pre.nominative("Законътза авторското право и сродните му права") == (
+        "Закон за авторското право и сродните му права"
+    )
+    assert pre.ocr_numbers("Чл. б. Шест.\nЧл. 4З. Едно.\nЧл. 7а. Нищо.\nвж. чл. б.\nЧп. 9. Д.") == (
+        "Чл. 6. Шест.\nЧл. 43. Едно.\nЧл. 7а. Нищо.\nвж. чл. б.\nЧл. 9. Д."
+    )
+    assert pre.nominative("Закокът за Конституционен съд") == "Закон за Конституционен съд"
+    assert pre.ocr_numbers("Чл. 6.-(1) Патенти.") == "Чл. 6. (1) Патенти."
+    assert pre._CHAIR_RE.search("Председател ка Великото народно събрание: Н. Тодоров")
+
+
+def test_one_decree_for_several_acts() -> None:
+    """ДВ бр. 21/1990: „Да се обнародват в Държавен вестник: … 6. Законът за … 7. …“, then
+    each act under its „ЗАКОН“ heading."""
+    text = "\n".join(["УКАЗ", "“ 251", "", "ПОСТАНОВЯВА:", "",
+                      "Да се обнародват в Държавен вестник:", "", "1. Законът за едно.",
+                      "2. Законът за уреждане на колективните трудови спорове.", "",
+                      "ЗАКОН", "за уреждане на колективните", "трудови спорове", "",
+                      "Чл. 1. Едно.", "Чл. 2. Две.", "Председател на Народното събрание", "",
+                      "ЗАКОН", "за едно", "", "Чл. 1. Едно.",
+                      "Председател на Народното събрание"])  # fmt: skip
+    bs = pre.blocks(raw_lines(text))
+    assert [b.title for b in bs] == ["Законът за уреждане на колективните трудови спорове",
+                                     "Законът за едно"]  # fmt: skip
+    assert all(b.closed for b in bs)
+
+
+def test_the_chair_over_two_lines_and_an_article_with_a_dash() -> None:
+    """ДВ бр. 67/1991 by OCR: „За председател на Великото“ / „народно събрание: Гиньо Ганев“;
+    ДВ бр. 27/1993: „Чл. 6.-(1) …“."""
+    text = "\n".join(["УКАЗ № 1", "Да се обнародва в „Държавен вестник“ Законът за",
+                      "Конституционен съд, приет от Великото народно събрание", "",
+                      "Чл. 1. Едно.", "Чл. 2.-(1) Две.", "За председател на Великото",
+                      "народно събрание: Гиньо Ганев", "", "УКАЗ № 2", "друго"])  # fmt: skip
+    raw = raw_lines(text)
+    (b,) = pre.blocks(raw)
+    assert b.closed
+    assert pre.cut(raw, b, (67, 1991), vocabulary(raw), amending=False).problems == []
+
+
+def test_a_decree_names_the_law_with_priet_before_a_bare_ending() -> None:
+    """ДВ бр. 58/1998 in column order: another act's „Член единствен.“ falls inside the
+    decree; the title runs to „приет“, not to that period."""
+    text = " ".join(["Да се обнародва в „Държавен вестник“", "Законът за подпомагане на",
+                     "Член единствен. Ратифицира",
+                     "земеделските производители, приет от"])  # fmt: skip
+    m = pre._promulgates(text)
+    assert m is not None and m["t"].endswith("производители")
+    m = pre._promulgates("Да се обнародва в „Държавен вестник“ Законът за събранията.")
+    assert m is not None and m["t"] == "Законът за събранията"
+
+
+def test_a_pdf_cut_law_never_takes_a_curated_slug() -> None:
+    """„ЗЗ“ of 2001 (ДВ бр. 42/2001), cut from the PDF, must not take ``zz``, the curated
+    Закон за здравето: it gets its year (``zz2001``). The same for every curated slug."""
+    from pathlib import Path
+
+    import yaml
+
+    from murtvi.bulk.census import InForce
+    from murtvi.bulk.dryrun import slug_for
+
+    reg = Path(__file__).resolve().parents[2] / "data" / "registry" / "acts.yaml"
+    curated = {a["slug"] for a in yaml.safe_load(reg.read_text("utf-8"))["acts"]}
+    assert "zz" in curated
+    zz = InForce(id="2001-42:закон за занаятите", title="Закон за занаятите",
+                 short="ЗЗ", kind="закон", base={"year": 2001, "number": 42}, names=[],
+                 first_seen="", last_seen="", amended=False, evidence="", status="")  # fmt: skip
+    taken = set(curated)
+    assert slug_for(zz, taken) == "zz2001"
+    for s in sorted(curated):
+        t = set(curated)
+        a = InForce(id="x", title="x", short=s.upper(), kind="закон", base={"year": 1999},
+                    names=[], first_seen="", last_seen="", amended=False, evidence="",
+                    status="")  # fmt: skip
+        assert slug_for(a, t) not in curated

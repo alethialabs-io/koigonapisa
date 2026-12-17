@@ -456,10 +456,18 @@ def _sentence_start(text: str, pos: int) -> int:
 #: относно преобразуване съгласно глава шестнадесета, раздел II и раздел V от Търговския
 #: закон", ЗВПКИИП ДР § 3; "с изключение на чл. 116 и чл. 117, ал. 2 и 3, и глава шеста на
 #: Закона за концесиите", ЗУЧК чл. 8м, ал. 4): the act after them closes the list
+#: "Този закон отменя чл. 1 – 24, чл. 48 – 115, допълнителните разпоредби и преходните и
+#: заключителните разпоредби на Закона за закрила при безработица …" (ЗНЗ ПЗР § 5, ДВ бр.
+#: 112/2001): zones of an act close the list too
+_ZONES_OF = (
+    r"(?:допълнителн|преходн|заключителн)\w*(?:\s+и\s+(?:допълнителн|преходн|заключителн)\w*)?"
+    r"\s+разпоредб\w*"
+)
 _PARTS_THEN_ACT_RE = re.compile(
-    r"\b(?:глава|глави|раздел|раздели|дял|дялове|част|части)\s+(?:№\s*)?[\wІ„“-]+"
+    r"\b(?:(?:глава|глави|раздел|раздели|дял|дялове|част|части)\s+(?:№\s*)?[\wІ„“-]+"
     r"(?:\s*(?:,|\bи\b|\bили\b|–|-)\s*(?:(?:глава|глави|раздел|раздели|дял|част)\s+)?"
-    r"(?:№\s*)?[\wІ„“-]+)*(?=\s*,?\s+(?:от|на)\s)"
+    r"(?:№\s*)?[\wІ„“-]+)*|" + _ZONES_OF + r"(?:\s*(?:,|\bи\b)\s*" + _ZONES_OF + r")*)"
+    r"(?=\s*,?\s+(?:от|на)\s)"
 )
 
 
@@ -500,6 +508,28 @@ def _same_kind(
     if word in ("закон", "кодекс") and re.fullmatch(r"[А-Я]{2,}[а-я]?[А-Я]*", name):
         return other
     return None
+
+
+#: what a list of article numbers is made of: "чл. 48 – 115, "
+_LIST_ONLY_RE = re.compile(r"(?:\s++|,|\bи\b|\bили\b|[–-]|\d++[а-я]?|чл\.|ал\.|т\.|б\.|§)*+")
+
+
+def _closed_by_parts(text: str, pos: int) -> bool:
+    """Whether the list a citation ends at ``pos`` is closed by parts of an act named
+    right after them, nothing but more numbers in between: "Този закон отменя чл. 1 – 24,
+    чл. 48 – 115, допълнителните разпоредби и преходните и заключителните разпоредби на
+    Закона за закрила при безработица …" (ЗНЗ ПЗР § 5): every number is that act's, even
+    where the citing act has an article of that number. Only in a repeal: a law does not
+    repeal its own articles by naming another act after them."""
+    if not _REPEALS_RE.search(text, _sentence_start(text, pos), pos):
+        # "… с изключение на чл. 116 и чл. 117, ал. 2 и 3, и глава шеста на Закона за
+        # концесиите" (ЗУЧК чл. 8м, ал. 4): outside a repeal an own unit stays own
+        return False
+    mp = _PARTS_THEN_ACT_RE.search(text, pos)
+    return mp is not None and _LIST_ONLY_RE.fullmatch(text, pos, mp.start()) is not None
+
+
+_REPEALS_RE = re.compile(r"\b(?:отменя(?:т)?|се\s+отменят|отменят\s+се)\b", re.IGNORECASE)
 
 
 def _next_act(
@@ -951,8 +981,9 @@ def extract_refs(
             # кодекс": a list the act name closes further on in the sentence. Read it so
             # only when the self-reading names a unit that never existed.
             ahead = _next_act(text, end, registry, act, last_other)
-            if ahead is not None and not all(
-                exists(_complete(src, p)) for t in cm.targets for p in t.expand()
+            if ahead is not None and (
+                not all(exists(_complete(src, p)) for t in cm.targets for p in t.expand())
+                or _closed_by_parts(text, end)
             ):
                 target_act, act_text = ahead
                 tail = (target_act, act_text, end, False)

@@ -21,6 +21,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("mats", nargs="+")
+    ap.add_argument("--units", action="store_true", help="Also the parsed units and their quotes.")
     a = ap.parse_args()
     fx = Fetcher(RawStore(a.data / "raw"), a.data / "manifests")
     for spec in a.mats:
@@ -37,7 +38,14 @@ def main() -> None:
             keep = {j for i in hits for j in range(i - 4, i + 5)}
         for i, x in enumerate(lines):
             if i in keep:
-                print(f"{i:4} {x[:300]}")
+                print(f"{i:4} {x[:300] if not pat else repr(x[:1500])}")
+        if a.units:
+            from murtvi.parse.structure import parse_structure  # noqa: PLC0415
+
+            for act in parse_structure(lines):
+                for u in act.units:
+                    if u.quoted:
+                        print(f"  {u.slug}: {len(u.quoted)} quoted, last {u.quoted[-1][:60]!r}")
 
 
 if __name__ == "__main__":

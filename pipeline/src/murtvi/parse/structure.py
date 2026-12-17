@@ -50,6 +50,22 @@ from murtvi.model import (
     Zone,
 )
 
+_QUOTED_ART_RE = re.compile(r"^„?Чл\.\s*(\d+)([а-я]*)\.")
+
+
+def _spills(owner: ParsedUnit, line: str, act: ParsedAct) -> bool:
+    """Whether ``line`` is the next article of the quoted new articles of ``owner`` after a
+    closing quote, in an amending act with no articles of its own (it is made of §§)."""
+    if any(u.path and u.path[0].t == "art" for u in act.units):
+        return False
+    arts = [m for x in owner.quoted if (m := _QUOTED_ART_RE.match(x))]
+    m = _QUOTED_ART_RE.match(line)
+    if not arts or m is None:
+        return False
+    n0, l0 = int(arts[-1][1]), arts[-1][2]
+    n, l1 = int(m[1]), m[2]
+    return (n == n0 and l1 > l0) or (n == n0 + 1 and not l1)
+
 
 @dataclass
 class ParsedUnit:
@@ -440,6 +456,9 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
     mode = "pre"  # pre | body | closing | annex
     quote_depth = 0
     quote_owner: ParsedUnit | None = None
+    #: the unit whose quoted new text just closed: articles that continue it may follow
+    spill: ParsedUnit | None = None
+    spilled = False
     last_line_open = False  # previous body line ended with ":"
     i = 0
     n = len(lines)
@@ -479,8 +498,26 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             if quote_owner is not None:
                 quote_owner.quoted.append(line)
             quote_depth += _quote_balance(line)
+            if quote_depth <= 0 and quote_owner is not None:
+                spill, spilled = quote_owner, False
             i += 1
             continue
+        if spill is not None:
+            if _spills(spill, line, act) or (
+                spilled and not line.startswith("§") and not _CLOSING_RE.match(line)
+                and not _INSTRUCTION_RE.match(line)
+            ):  # fmt: skip
+                # „Създават се чл. 63а - 63г:“ with ДВ's closing quote after чл. 63в and чл.
+                # 63г set after it (ДВ бр. 70/2008, § 58, ЗПБ): the new articles run on
+                # until the amending act's next §; the early closing quote goes, so that the
+                # new text reads as one quote
+                if not spilled and spill.quoted[-1].endswith(("“", "”")):
+                    spill.quoted[-1] = spill.quoted[-1][:-1]
+                spill.quoted.append(line)
+                spilled = True
+                i += 1
+                continue
+            spill, spilled = None, False
 
         if mode in ("closing", "annex"):
             if _ANNEX_RE.match(line):

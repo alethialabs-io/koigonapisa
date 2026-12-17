@@ -371,13 +371,14 @@ def pre2003(
                         known=pre.known_files(manifest))  # fmt: skip
         for spec in show.split():
             key, _, pat = spec.partition(":")
-            y, n = (int(x) for x in key.split("-"))
+            col = 1 if key.endswith("c") else 0  # „1998-58c“: the column order
+            y, n = (int(x) for x in key.rstrip("c").split("-"))
             ip = rd.issue(n, y)
-            raw, _, bs = rd._get(ip, 0)
+            raw, vocab, bs = rd._get(ip, col)
             typer.echo(f"\n## бр. {n}/{y}: {len(raw)} lines, {len(bs)} acts: "
                        f"{[(b.i0, b.i1, b.closed, b.title[:80]) for b in bs]}")  # fmt: skip
             for b in bs:
-                c = pre.cut(raw, b, (n, y), rd._get(ip, 0)[1], amending=False)
+                c = pre.cut(raw, b, (n, y), vocab, amending=False)
                 arts = [x[:40] for x in c.lines if re.match(r"^(?:Чл\.|§)\s*\d", x)]
                 typer.echo(f"   cut {b.index} {b.title[:50]}: {c.problems[:4]} :: {arts[:60]}")
             rx = re.compile(pat or r"(?i)у\s?к\s?а\s?з|обнародва|председател", re.I)

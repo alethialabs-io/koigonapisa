@@ -96,9 +96,20 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     ):
         stack[-1].payload[-1] = line[:-1].rstrip()
         return 1
+    # "§ 58. Създават се чл. 63а - 63г: „Чл. 63а. … Чл. 63в. … ал. 1.“ / Чл. 63г. (1) …"
+    # (ДВ бр. 70/2008, ЗПБ): the quote closed one article early; the next article of the
+    # new ones follows it
+    if depth <= 0 and stack and line.endswith(("“", "”")) and (nm := _QART_RE.match(nxt)):
+        arts = [m for p in stack[-1].payload if (m := _QART_RE.match(p))]
+        if arts and re.search(r"[Сс]ъздават\s+се\s+чл\.", stack[-1].text):
+            n0, l0, n, l1 = int(arts[-1][1]), arts[-1][2], int(nm[1]), nm[2]
+            if (n == n0 and l1 > l0) or (n == n0 + 1 and not l1):
+                stack[-1].payload[-1] = line[:-1].rstrip()
+                return 1
     return depth
 
 
+_QART_RE = re.compile(r"^„?Чл\.\s*(\d+)([а-я]*)\.")
 _VERB_RE = re.compile(
     r"\bсе\s+(?:отменя|отменят|изменя|изменят|създава|създават|добавя|добавят|заличава|"
     r"заличават|заменя|заменят)\b"

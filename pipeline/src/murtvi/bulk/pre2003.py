@@ -72,19 +72,33 @@ _DOWNLOAD_RE = re.compile(
     r"oamSubmitForm\('broi_form','(broi_form:dataTable1:\d+:_idJsp\d+)',null,\[\['id_'"
 )
 #: „УКАЗ № 275“; OCR of the scans of 1990–1993 reads „№“ as „Ж“, „N“ or „No“
-_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?З\s*(?:№|Ж|N[oо]?|Н[oо])\s*\d+")
+#: OCR of the scans reads „№“ as one to three letters („Ж“, „Ме“, „Фе“, „мо“) and may set the
+#: number on a line of its own („УКАЗ“ / „Ж 130“, ДВ бр. 10/1990), „З“ as „3“
+_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?[З3](?:\s*[^\s\d]{1,3})?\s*\d+")
+_UKAZ_ALONE_RE = re.compile(r"^У\s?К\s?А\s?[З3]\s*$")
+_UKAZ_NUMBER_RE = re.compile(r"^[^\s\d]{0,3}\s*\d+\s*$")
 #: also set in capitals or letter-spaced („П р е д с е д а т е л …“, the 1990s issues), or
 #: signed for the chair („За председател на Народното събрание:“, ДВ бр. 23/1999)
 _CHAIR_RE = re.compile(
-    r"(?:^|(?<=[.:]\s))(?:За\s+)?П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+на\s+(?:Великото\s+)?"
+    r"(?:^|(?<=[.:]\s))(?:За\s+)?П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+[нк]а\s+(?:Великото\s+)?"
     r"[Нн]ародно(?:то)?\s+събрание",
     re.IGNORECASE,
 )
-_PROMULGATE_RE = re.compile(
-    r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)\s*,?\s+"
-    r"(?:приет|приета|приети)\b"
-)
-_ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.(?:\s|$)")
+_PROMULGATE_HEAD = r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
+#: „…, приет от …“
+_PROMULGATE_RE = re.compile(_PROMULGATE_HEAD + r"\s*,?\s+(?:приет|приета|приети)\b")
+#: in 1990 the decree names the law and ends („Законът за събранията, митингите и
+#: манифестациите.“, ДВ бр. 10/1990); only where no „приет“ follows, since a column read
+#: may set another act's „Член единствен.“ inside the title (ДВ бр. 58/1998)
+_PROMULGATE_BARE_RE = re.compile(_PROMULGATE_HEAD + r"\.(?:\s|$)")
+
+
+def _promulgates(text: str) -> re.Match[str] | None:
+    return _PROMULGATE_RE.search(text) or _PROMULGATE_BARE_RE.search(text)
+
+
+#: also „Чл. 6.-(1) …“ as OCR sets it (ДВ бр. 27/1993)
+_ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.[-–]?(?:\s|\(|$)")
 _PAR_RE = re.compile(r"^§\s*(\d+)([а-я]*)\.(?:\s|$)")
 _ZONE_RE = re.compile(
     r"^(?:(?:ПРЕХОДН|ЗАКЛЮЧИТЕЛН|ДОПЪЛНИТЕЛН|ОТМЕНИТЕЛН)[А-Я]*|"
@@ -177,23 +191,90 @@ def _joined(raw: list[str], i0: int, n: int) -> str:
     return normalize_inline(out)
 
 
+_LIST_DECREE_RE = re.compile(
+    r"Да\s+се\s+обнародват\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s*:"
+)
+
+
+def _chair_at(raw: list[str], lo: int, hi: int) -> int | None:
+    """The line that ends the chair's signature, the first in ``raw[lo:hi]``; the title
+    may break over two lines („За председател на Великото“ / „народно събрание: Гиньо
+    Ганев“, ДВ бр. 67/1991)."""
+    for k in range(lo, hi):
+        if _CHAIR_RE.search(raw[k]):
+            return k
+        if k + 1 < hi and raw[k].strip() and _CHAIR_RE.search(f"{raw[k]} {raw[k + 1]}"):
+            return k + 1
+    return None
+
+
+def _ukaz_alone(raw: list[str], k: int) -> bool:
+    """„УКАЗ“ on a line of its own, its number on the next line that is not empty."""
+    if not _UKAZ_ALONE_RE.match(raw[k]):
+        return False
+    nxt = next((x for x in raw[k + 1 : k + 4] if x.strip()), "")
+    return _UKAZ_NUMBER_RE.match(nxt) is not None
+
+
 def blocks(raw: list[str]) -> list[Block]:
     """Every act of the Народно събрание promulgated in an issue (:func:`raw_lines`)."""
-    starts = [k for k, x in enumerate(raw) if _UKAZ_RE.match(x)]
+    starts = [k for k, x in enumerate(raw) if _UKAZ_RE.match(x) or _ukaz_alone(raw, k)]
     out: list[Block] = []
     for j, i0 in enumerate(starts):
         nxt = starts[j + 1] if j + 1 < len(starts) else len(raw)
-        m = _PROMULGATE_RE.search(_joined(raw, i0, 16))
+        m = _promulgates(_joined(raw, i0, 16))
         if m is None:
             continue  # a decree that promulgates no act of the Народно събрание
-        i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
+        i1 = _chair_at(raw, i0 + 1, nxt)
         out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None))
-    return out
+    if not any(_LIST_DECREE_RE.search(_joined(raw, k, 16)) for k in starts):
+        return out
+    # „Да се обнародват в Държавен вестник: 1. … 6. Законът за изменение … 7. …“ (ДВ бр.
+    # 21/1990): one decree for several acts, each set out after it under its „ЗАКОН“ heading
+    taken = [(b.i0, b.i1) for b in out]
+    heads = [k for k, x in enumerate(raw) if x.strip() == "ЗАКОН"
+             and not any(a <= k <= b for a, b in taken)]  # fmt: skip
+    for j, i0 in enumerate(heads):
+        nxt = min([h for h in heads[j + 1 :]] + [s for s in starts if s > i0] + [len(raw)])
+        n = 0
+        while (
+            i0 + 1 + n < len(raw)
+            and n < 4
+            and raw[i0 + 1 + n].strip()
+            and not re.match(r"^(?:Чл\.|Глава|Г\s?л\s?а\s?в\s?а|Раздел|ОБЩИ)", raw[i0 + 1 + n])
+        ):
+            n += 1
+        title = _joined(raw, i0 + 1, n).strip()
+        if not title.startswith("за "):
+            continue
+        i1 = _chair_at(raw, i0 + 1, nxt)
+        out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, f"Законът {title}",
+                         i1 is not None))  # fmt: skip
+    return sorted(out, key=lambda b: b.i0)
 
 
 def nominative(title: str) -> str:
-    """„Законът за X“ → „Закон за X“ (the promulgating decree names the act so)."""
-    return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", normalize_inline(title))
+    """„Законът за X“ → „Закон за X“ (the promulgating decree names the act so); OCR may
+    glue the article to „за“ („Законътза авторското право …“, ДВ бр. 56/1993)."""
+    # and read „н“ as „к“ („Закокът за Конституционен съд“, ДВ бр. 67/1991)
+    t = re.sub(r"^Зако[кн]ът", "Законът", normalize_inline(title))
+    t = re.sub(r"^(Закон|Кодекс)ът(?=за\s)", r"\1ът ", t)
+    return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", t)
+
+
+_OCR_DIGITS = str.maketrans({"б": "6", "З": "3", "з": "3", "О": "0", "о": "0", "l": "1", "I": "1"})
+_OCR_NUMBER_RE = re.compile(r"(?m)^(Чл\.\s*|§\s*)([0-9бЗзОоlI]{1,4})(?=[а-я]?\.(?:\s|$))")
+
+
+_OCR_ART_RE = re.compile(r"(?m)^Ч\s?[лпn]\s?\.\s*(?=[0-9бЗзОо])")
+
+
+def ocr_numbers(text: str) -> str:
+    """An article's or a §'s number as OCR misreads it („Чл. б.“, „Чл. 4З.“, „Чп. 6.“): the
+    letters that look like digits read as those digits, at the start of a line only."""
+    text = _OCR_ART_RE.sub("Чл. ", text)
+    text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?\.)[-–](?=\()", r"\1 ", text)  # „Чл. 6.-(1)“
+    return _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
 
 
 def same_act(title: str, keys: set[str]) -> bool:
@@ -292,7 +373,7 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
         problems.append("no article")
     if amending and arts == 0 and pars == 0 and not single:
         problems.append("no § and no article")
-    if not any(_CHAIR_RE.search(x) for x in whole[-3:]):
+    if not _CHAIR_RE.search(" ".join(whole[-3:])):
         problems.append("the chair's line not found")
     return problems[:12]
 
@@ -500,7 +581,7 @@ class Reader:
             key = (ip.number, ip.year)
             self._path[key] = path
             if not layer and self.ocr is not None:
-                text = self.ocr(path)
+                text = ocr_numbers(self.ocr(path))
                 ip.ocr = has_text_layer(text) and names_issue(text, ip.number)
                 if not ip.ocr:
                     text = ""

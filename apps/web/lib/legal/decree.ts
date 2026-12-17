@@ -502,6 +502,15 @@ function acronymAliases(citations: DecreeCitation[]): Map<string, string> {
     const hit = [...acronyms].filter((a) => a.replace(/[а-яё]/gu, "") === ini);
     if (hit.length === 1) out.set(actKey(c.actText), hit[0]!.toLowerCase());
   }
+  // a title the corpus knows („Закона за автомобилните превози“, an automatic act since its
+  // 1999 base was cut from the ДВ issue PDF) and an acronym it does not („ЗАвПр“): the acronym
+  // is that act, one row
+  for (const c of citations) {
+    if (!c.act || !c.actText || !/^(?:Закона?|Кодекса?)\s/u.test(c.actText)) continue;
+    const ini = initials(c.actText);
+    const hit = [...acronyms].filter((a) => a.replace(/[а-яё]/gu, "") === ini);
+    if (hit.length === 1 && !out.has(actKey(hit[0]!))) out.set(actKey(hit[0]!), c.act);
+  }
   return out;
 }
 

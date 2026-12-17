@@ -90,7 +90,8 @@ _PROMULGATE_RE = re.compile(
     # митингите и манифестациите.“, ДВ бр. 10/1990)
     r"(?:\s*,?\s+(?:приет|приета|приети)\b|\.(?:\s|$))"
 )
-_ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.(?:\s|$)")
+#: also „Чл. 6.-(1) …“ as OCR sets it (ДВ бр. 27/1993)
+_ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.[-–]?(?:\s|\(|$)")
 _PAR_RE = re.compile(r"^§\s*(\d+)([а-я]*)\.(?:\s|$)")
 _ZONE_RE = re.compile(
     r"^(?:(?:ПРЕХОДН|ЗАКЛЮЧИТЕЛН|ДОПЪЛНИТЕЛН|ОТМЕНИТЕЛН)[А-Я]*|"
@@ -188,6 +189,18 @@ _LIST_DECREE_RE = re.compile(
 )
 
 
+def _chair_at(raw: list[str], lo: int, hi: int) -> int | None:
+    """The line that ends the chair's signature, the first in ``raw[lo:hi]``; the title
+    may break over two lines („За председател на Великото“ / „народно събрание: Гиньо
+    Ганев“, ДВ бр. 67/1991)."""
+    for k in range(lo, hi):
+        if _CHAIR_RE.search(raw[k]):
+            return k
+        if k + 1 < hi and raw[k].strip() and _CHAIR_RE.search(f"{raw[k]} {raw[k + 1]}"):
+            return k + 1
+    return None
+
+
 def _ukaz_alone(raw: list[str], k: int) -> bool:
     """„УКАЗ“ on a line of its own, its number on the next line that is not empty."""
     if not _UKAZ_ALONE_RE.match(raw[k]):
@@ -205,7 +218,7 @@ def blocks(raw: list[str]) -> list[Block]:
         m = _PROMULGATE_RE.search(_joined(raw, i0, 16))
         if m is None:
             continue  # a decree that promulgates no act of the Народно събрание
-        i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
+        i1 = _chair_at(raw, i0 + 1, nxt)
         out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None))
     if not any(_LIST_DECREE_RE.search(_joined(raw, k, 16)) for k in starts):
         return out
@@ -227,7 +240,7 @@ def blocks(raw: list[str]) -> list[Block]:
         title = _joined(raw, i0 + 1, n).strip()
         if not title.startswith("за "):
             continue
-        i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
+        i1 = _chair_at(raw, i0 + 1, nxt)
         out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, f"Законът {title}",
                          i1 is not None))  # fmt: skip
     return sorted(out, key=lambda b: b.i0)
@@ -253,6 +266,7 @@ def ocr_numbers(text: str) -> str:
     """An article's or a §'s number as OCR misreads it („Чл. б.“, „Чл. 4З.“, „Чп. 6.“): the
     letters that look like digits read as those digits, at the start of a line only."""
     text = _OCR_ART_RE.sub("Чл. ", text)
+    text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?\.)[-–](?=\()", r"\1 ", text)  # „Чл. 6.-(1)“
     return _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
 
 
@@ -352,7 +366,7 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
         problems.append("no article")
     if amending and arts == 0 and pars == 0 and not single:
         problems.append("no § and no article")
-    if not any(_CHAIR_RE.search(x) for x in whole[-3:]):
+    if not _CHAIR_RE.search(" ".join(whole[-3:])):
         problems.append("the chair's line not found")
     return problems[:12]
 

@@ -416,6 +416,19 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(text("chl-34/al-2/t-3", "2016-07-01")).not.toContain("самият електронен документ");
   });
 
+  it("ЗЕТ, ЗВПКИИП, ЗПУО: readings of ДВ бр. 96/2020, 37/2019 and 12/2021", () => {
+    const zet = getAct("zet")!;
+    expect(zet, "ЗЕТ is in the corpus").toBeDefined();
+    // бр. 96/2020, § 2 prints „Глава седма „a“" with a Latin letter: глава седма „а“, not a second глава седма
+    expect(zet.units.some((u) => u.slug === "glava-7a")).toBe(true);
+    const z = getAct("zvpkiip")!;
+    expect(z, "ЗВПКИИП is in the corpus").toBeDefined();
+    // бр. 37/2019, § 42, т. 5: „на ФПБ, съответно“ and the comma after „ФПИП“ struck
+    const al5 = z.units.find((u) => u.slug === "chl-136/al-5")!.versions.at(-1)!.text ?? "";
+    expect(al5).toContain("средства на ФПИП могат");
+    expect(getAct("zpuo"), "ЗПУО is in the corpus").toBeDefined();
+  });
+
   it("ЗВО чл. 42, ал. 9 still cites ал. 7, which ДВ бр. 41/2007 renumbered as ал. 8", () => {
     const zvo = getAct("zvo")!;
     expect(zvo, "ЗВО is in the corpus").toBeDefined();

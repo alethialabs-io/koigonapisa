@@ -29,6 +29,9 @@ def test_registry_covers_the_slice(registry):
         "zz",
         "zpups",
         "zdans",
+        "zpuo",
+        "zet",
+        "zvpkiip",
     }  # fmt: skip
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
@@ -73,6 +76,9 @@ def test_registry_covers_the_slice(registry):
         "zz",
         "zpups",
         "zdans",
+        "zpuo",
+        "zet",
+        "zvpkiip",
         "zna",
         "zsv",
         "tz",
@@ -779,3 +785,12 @@ def test_the_regulation_named_before_is_not_the_citing_act(registry):
     (r,) = refs("които са осигурени лица по смисъла на член 1, буква „в“ от посочения регламент, и",
                 registry, act="zzo")  # fmt: skip
     assert r.act != "zzo"
+
+
+def test_a_point_of_paragraph_1_on_the_supplementary_provisions(registry):
+    # ЗООС ПЗР § 19: "съгласно т. 43в, буква „б“ от § 1 на допълнителните разпоредби"
+    (r, *_) = refs(
+        "съгласно т. 43в, буква „б“ от § 1 на допълнителните разпоредби операторът",
+        registry, act="zoos",
+    )  # fmt: skip
+    assert format_path(r.path) == "§ 1, т. 43в, б. „б“ от ДР"

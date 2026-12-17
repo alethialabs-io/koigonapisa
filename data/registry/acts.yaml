@@ -561,3 +561,33 @@ acts:
       number: 109
       verified: true
       evidence: "ДВ бр. 109/2007 (20.12.2007) — the promulgated text; history note in ДВ бр. 66/2026, idMat=244673 (ЗИД на ЗМВР)"
+  - slug: zpuo
+    kind: zakon
+    title: Закон за предучилищното и училищното образование
+    short: ЗПУО
+    forms: [Закона за предучилищното и училищното образование, Законът за предучилищното и училищното образование]
+    promulgated:
+      year: 2015
+      number: 79
+      verified: true
+      evidence: "ДВ бр. 79/2015 (13.10.2015) — the promulgated text; history note in ДВ бр. 85/2026, idMat=245803 (ЗИД на ЗВО)"
+  - slug: zet
+    kind: zakon
+    title: Закон за електронната търговия
+    short: ЗЕТ
+    forms: [Закона за електронната търговия, Законът за електронната търговия]
+    promulgated:
+      year: 2006
+      number: 51
+      verified: true
+      evidence: "ДВ бр. 51/2006 (23.06.2006) — the promulgated text; history note in ДВ бр. 55/2026, idMat=243857 (ЗИД на ЗНИ)"
+  - slug: zvpkiip
+    kind: zakon
+    title: Закон за възстановяване и преструктуриране на кредитни институции и инвестиционни посредници
+    short: ЗВПКИИП
+    forms: [Закона за възстановяване и преструктуриране на кредитни институции и инвестиционни посредници, Законът за възстановяване и преструктуриране на кредитни институции и инвестиционни посредници]
+    promulgated:
+      year: 2015
+      number: 62
+      verified: true
+      evidence: "ДВ бр. 62/2015 (14.08.2015) — the promulgated text; history note in ДВ бр. 67/2026, idMat=244694 (ЗИД на ЗКИ)"

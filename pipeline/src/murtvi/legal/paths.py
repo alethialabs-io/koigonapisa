@@ -360,7 +360,7 @@ _BARE_LETTER_END_RE = re.compile(r"\s*(?:[,;.:)\]–—-]|$|(?:и|или)\s+[„
 _ENUM_SEP_RE = re.compile(r"\s*,\s*|\s+(?:и|или)\s+")
 _RANGE_SEP_RE = re.compile(r"\s*[–—‒-]\s*")
 _WS_RE = re.compile(r"\s+")
-_ZONE_TAIL_RE = re.compile(r"\s+от\s+" + ZONE_PHRASE, re.IGNORECASE)
+_ZONE_TAIL_RE = re.compile(r"\s+(?:от|на)\s+" + ZONE_PHRASE, re.IGNORECASE)
 
 
 def _match_kw(text: str, pos: int) -> tuple[Level, int] | None:
@@ -568,8 +568,9 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
     return CitationMatch(tuple(targets), pos, end, zone)
 
 
+#: "т. 43в, буква „б“ от § 1 на допълнителните разпоредби" (ЗООС ПЗР § 19): „на“ as well
 _OF_SEC_RE = re.compile(
-    r"\s+от\s+§\s*(\d+)([а-я]?)\b(?=\s+от\s+" + ZONE_PHRASE + ")", re.IGNORECASE
+    r"\s+от\s+§\s*(\d+)([а-я]?)\b(?=\s+(?:от|на)\s+" + ZONE_PHRASE + ")", re.IGNORECASE
 )
 
 

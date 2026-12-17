@@ -1046,3 +1046,19 @@ def test_a_letter_does_not_take_the_act_of_the_letter_before(registry: Registry)
     p = prepare_act(c, registry, "2026-12-14")
     got = {(r.tgt.act, r.tgt.slug) for r in p.refs if r.src.slug == "chl-1/t-1/b-b"}
     assert got and all(a != "zp" for a, _ in got)
+
+
+def test_a_new_paragraph_without_its_opening_quote_and_a_spaced_letter() -> None:
+    """ДВ бр. 101/2015 on ЗНЗ: „4. Алинея 5 се изменя така:“ + „(5) Лицата … 8.“ (no opening
+    quote, § 11) and „в ) точка 17 се отменя;“ (§ 17; AI review round 4, cause 2)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Едно.", "(5) Старо.",
+            "Чл. 2. (1) Средствата са за:", "1. първо;", "2. второ;", "3. трето."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 1 се правят следните изменения:", "1. Алинея 5 се изменя така:",
+           "(5) Лицата имат право на нова регистрация.“", "§ 2. В чл. 2, ал. 1:",
+           "а) в т. 1 думата „първо“ се заменя с „първа“;", "б ) точка 2 се отменя;",
+           "в) точка 3 се изменя така:", "„3. трета.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (101, "2015-12-22", zid))
+    v = c.history.versions
+    assert v["chl-1/al-5"][-1].node.text == "Лицата имат право на нова регистрация."
+    assert v["chl-2/al-1/t-2"][-1].status == "repealed"
+    assert v["chl-2/al-1/t-1"][-1].node.text == "първа;"

@@ -27,7 +27,8 @@ _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶
 _FROM_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 _SOLE_SEC_RE = re.compile(r"^Параграф\s+единствен\.\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
-_LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
+#: "в ) точка 17 се отменя;" (ДВ бр. 101/2015, § 17, ЗНЗ чл. 30а): a space before the paren
+_LETTER_RE = re.compile(r"^([а-я])\s?\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
 _ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.")
 _PARA_START_RE = re.compile(r"^\(\d+[а-я]?\)\s")
@@ -157,6 +158,17 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             # § 65, ЗНФО чл. 65): new алинеи until the next instruction
             stack[-1].payload.append("„" + line)
             bare = bare_paras = True
+            continue
+        if (
+            stack
+            and not stack[-1].payload
+            and _PARA_START_RE.match(line)
+            and re.search(r"[Аа]линея\s+\d+[а-я]?\s+се\s+изменя\s+така:$", stack[-1].text)
+            and _quote_balance(line) < 0
+        ):
+            # "4. Алинея 5 се изменя така:" + "(5) Лицата … т. 1 – 5, 7 и 8.“" (ДВ бр.
+            # 101/2015, § 11, ЗНЗ чл. 20): the new text without its opening quote
+            stack[-1].payload.append("„" + line)
             continue
         if (
             stack

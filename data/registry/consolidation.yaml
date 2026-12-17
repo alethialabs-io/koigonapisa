@@ -7291,3 +7291,19 @@ acts:
       # бр. 108/2026
       - {idMat: 247729, idObj: 12759, parliament: null, short: ЗИД на ЗЧРБ,
          act: "Закон за изменение и допълнение на Закона за чужденците в Република България"}
+    complete:
+      through: "2026-12-16"
+      evidence: >-
+        History note of ЗЗО in ДВ бр. 108/2026 (idMat=247729, ЗИД на ЗЧРБ), from бр. 93/1998
+        on, plus бр. 108/2026 itself. Each issue was read for the laws that name the act followed
+        by "(обн." / "(ДВ" and amend it. 1998 – 2002 come from the issue PDFs, with бр. 41/2001
+        read by OCR; the correction of бр. 114/1999 is read into § 5 of the ЗИД of бр. 113/1999.
+        2003 – 2009, which parliament.bg does not list, come from the ДВ issue search. бр.
+        80/2006 and 53/2007 move the day of the ЗТР (бр. 34/2006), and бр. 101/2019 moves the
+        ЗСУ (бр. 24/2019); both amend the act, and these issues are applied as postponements.
+        The КС rulings are бр. 26/2007 (Решение № 3/2007), 20/2016 (Решение № 3/2016) and
+        36/2024 (Решение № 6/2024). Not found: бр. 27/2025, where no material of the issue
+        names the act. бр. 31/2000 is in the titles of later laws but not in the note of бр.
+        108/2026; its law (ЗИ на ЗБДОО за 2000 г.) does not amend the act. After бр. 108/2026,
+        every law of the Народно събрание in бр. 109 – 113/2026 (5 issues, 11 laws) was searched
+        for the act's name followed by "(обн." / "(ДВ": none names it.

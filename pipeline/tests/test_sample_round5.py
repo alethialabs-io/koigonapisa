@@ -949,3 +949,18 @@ def test_a_formula_and_double_letters_stay_in_the_article_put_in_force_later() -
     for k in ("chl-4/al-2", "chl-5/t-2"):
         assert [v.start for v in nodes[k] if v.status == "live"] == ["2027-01-01"]
     assert "chl-3/al-2" not in nodes and "chl-3/t-2" not in nodes
+
+
+def test_a_renumbered_article_whose_paragraph_gets_the_points() -> None:
+    """ДВ бр. 109/2013, § 61 on ЗДКИСДПКИ: „Досегашният чл. 195 става чл. 264 и в него в ал. 1
+    се правят следните допълнения: 1. В т. 4 … 2. Създава се т. 9: …“ (AI review round 3)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.",
+            "Чл. 2. (1) Наказва се, който:", "1. продава дялове;", "2. купува дялове.",
+            "(2) Друго."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. Досегашният чл. 2 става чл. 5 и в него в ал. 1 се правят следните"
+           " допълнения:", "1. В т. 1 след думата „дялове“ се добавя „или акции“.",
+           "2. Създава се т. 3:", "„3. заменя дялове.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (109, "2013-12-20", zid))
+    v = c.history.versions
+    assert v["chl-5/al-1/t-1"][-1].node.text == "продава дялове или акции;"
+    assert v["chl-5/al-1/t-3"][-1].node.text == "заменя дялове."

@@ -2127,10 +2127,19 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     # so with an article: "Досегашният чл. 9б става чл. 9г и в него се правят следните
     # изменения и допълнения:" (ДВ бр. 84/2023, § 5 on ЗМИП)
     ren = [o for o in ops if o.kind == "renumber" and len(o.to) == 1]
-    if ren and regex.search(
-        r"и\s+в\s+(?:нея|него)(?:\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?)?\s*:\s*$", text
+    if ren and (
+        mren := regex.search(
+            r"и\s+в\s+(?:нея|него)(?:,?\s+в\s+(?P<sub>(?:ал\.|т\.)\s*\d+[а-я]?))?"
+            r"(?:\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?)?\s*:\s*$",
+            text,
+        )
     ):
-        ctx = _Ctx(ctx.act, ren[-1].to[0], ctx.zone, ctx.stacked)
+        to = ren[-1].to[0]
+        # "Досегашният чл. 195 става чл. 264 и в него в ал. 1 се правят следните допълнения:"
+        # (ДВ бр. 109/2013, § 61, ЗДКИСДПКИ; AI review round 3): its points are of that ал.
+        if mren.group("sub") and (sc := parse_citation(mren.group("sub"), 0)) is not None:
+            to = _merge(to, sc.targets[0].start)
+        ctx = _Ctx(ctx.act, to, ctx.zone, ctx.stacked)
     return ops, ctx
 
 

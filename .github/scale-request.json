@@ -1,1 +1,1 @@
-{"job": "diagnose", "from_run": "50088025381", "acts": "zpb", "unit": "chl-63"}
+{"job": "diagnose", "from_run": "50088025381", "only": "7509:^.?Чл\\.\\s63[вг]"}

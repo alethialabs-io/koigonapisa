@@ -604,6 +604,45 @@ false one (ЗНСО чл. 48, ал. 3 → ЗДСл чл. 29, ал. 3) is a dead 
 is rebuilt from a 2020 seed, and ал. 3 probably existed when ЗНСО cited it in 2015 (ДВ бр.
 7/2018 made чл. 29 one paragraph). Above the bar; the cap stays as the coordinator decided.
 
+## Round 4 of precision: sample 7 and AI review round 4 (`scale-precision-4`)
+
+Fixed, each general and tested:
+
+- **Never in force.** A unit of the base postponed to the day of its repeal is pending, with
+  the base's text, until then (ЗОП чл. 39, 41).
+- **Before the seed.** A unit missing from a seeded act's text, cited by words older than the
+  seed, is „За проверка“: it may have stood then (ЗНСО чл. 48, ал. 3 → ЗДСл чл. 29, ал. 3;
+  КСО чл. 122а, 192б).
+- **When the citation was written.** From the first text of an unbroken run that held its
+  words (ЗЗНСРПЖ чл. 39, 1996 not 2026). A whole restatement of the unit or one that holds it
+  („… се изменя така:“) enacts it anew; a change of other words in it does not (coordinator,
+  17.12.2026). So a range written before its gap is no `range-gap`: ЗПФИ чл. 276, ал. 9 and
+  17, ЗППЦК чл. 221, ЗМСФТ, ЗЧОД, ЗРБ come back as range signals.
+- **Explanations.** A point whose алинея number went to another, renumbered text (ЗФ чл. 34б,
+  ал. 8).
+- **AI review round 4.** „Алинея 5 се изменя така:“ + a new алинея without its opening quote,
+  „в )“ (ЗНЗ, ДВ бр. 101/2015); a lead-in's single anchor in another article owns the points an
+  item names after „по“ (ЗНЗ чл. 19, ал. 2), one in the same article only those an item opens
+  with (not ЗУТ чл. 147, ал. 2, т. 10); a буква does not take the act of the буква before (ЗАП
+  чл. 2, ал. 5, т. 6а); curly “…” quotes (ЗКВНВП, ДВ бр. 55/2007); „ал. 19“ inside „ал. 10, 13
+  и 19“ (ЗЛПХМ); a citation's „обн., ДВ, бр. 90 от 1979 г.“ that is not the named act's
+  promulgation names an act we do not hold (ЗМ 1998 ПЗР § 7; not ЗВО for бр. 112/1995).
+
+Left: ЗПБ points printed without a dot („1 незамърсени …“).
+
+Batch: scale run 50025312394, `export-2026-12-17-50025312394`, on main 99fc3cd, as of
+17.12.2026; compare run 50038980227. Curated acts (46): ЗПФИ ×6 and ЗППЦК ×1 new as range
+signals (above); КСО ×2 „Вероятно“ → „За проверка“ (before the seed); ЗОП чл. 39, 41 pending
+again. Headline („Вероятно“ in curated acts): 186 → 184, median 6,9 → 7,2 years, over 10 years
+78 → 78. Automatic: 14 new (range signals and ЗГ, ЗНЗ), 0 healed, 0 changed.
+
+Sample (seed 20261226, sample run 50039226787; an AI reader against ДВ): **39 of 40
+„Вероятно“ under the finer rule hold, none false, 1 unsettled** (ЗЗНСРПЖ чл. 39, whose rewording
+by ДВ бр. 24/2026 the reader could not see); two hold with the wrong state (ЗПФ чл. 37: a
+renumbering read as a new text; ЗНСО → ЗДСл: „never existed“ before the seed, now „За проверка“
+in the export). „За проверка“: 13 of 20 hold, 5 are range members with live ends (signals by
+design), 2 unsettled (ЗПФ (1996) → ТЗ, a seed note).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

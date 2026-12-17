@@ -1115,6 +1115,27 @@ class ActState:
                 self._words_scoped(replace(op, old=op.old[k:], new=op.new[k:]), change, step)
                 step.warnings.append(f"„{op.old}“ read as „{op.old[k:]}“")
                 return
+            if (
+                op.kind == "replace-words"
+                and op.old
+                and op.new
+                and (mo := re.fullmatch(r"(ал|т|чл)\.\s*(\d+[а-я]?)", op.old.strip()))
+                and (mn := re.fullmatch(r"(ал|т|чл)\.\s*(\d+[а-я]?)", op.new.strip()))
+                and mo.group(1) == mn.group(1)
+            ):
+                # "думите „ал. 19“ се заменят с „ал. 21“" in "по ал. 10, 13 и 19" (ДВ бр.
+                # 102/2018, ЗЛПХМ чл. 259): the number in a list after one "ал."
+                rx = re.compile(
+                    rf"(?<![\w.]){mo.group(1)}\.\s*(?:\d+[а-я]?\s*(?:,|\bи\b|\bили\b)\s*)+"
+                    rf"{re.escape(mo.group(2))}(?![\dа-я])"
+                )
+                hits = {m.group(0) for n in self._scope(op) for m in rx.finditer(n.text)}
+                if len(hits) == 1:
+                    (was,) = hits
+                    now = was[: -len(mo.group(2))] + mn.group(2)
+                    self._words_scoped(replace(op, old=was, new=now), change, step)
+                    step.warnings.append(f"„{op.old}“ read in „{was}“")
+                    return
             if not (
                 op.sentence
                 and op.kind == "replace-words"

@@ -1003,3 +1003,15 @@ def test_a_point_whose_paragraph_number_went_to_another_text(registry: Registry)
     assert f.kind == "absent"
     assert "дава нов текст" not in f.explanation.bg
     assert "даден на друг, преномериран текст" in f.explanation.bg
+
+
+def test_a_number_replaced_inside_a_list_after_one_keyword() -> None:
+    """ДВ бр. 102/2018 on ЗЛПХМ чл. 259: „думите „ал. 19“ се заменят с „ал. 21““ where the text
+    reads „по ал. 10, 13 и 19“ (AI review round 4, cause 8)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.",
+            "Чл. 2. Наказва се, който наруши изискванията по ал. 10, 13 и 19 на "
+            "чл. 1."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 2 думите „ал. 19“ се заменят с „ал. 21“.", *ZID_TAIL]
+    c = _consolidate(base, (102, "2018-12-11", zid))
+    v = c.history.versions["chl-2"][-1]
+    assert v.node.text == "Наказва се, който наруши изискванията по ал. 10, 13 и 21 на чл. 1."

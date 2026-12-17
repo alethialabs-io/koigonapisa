@@ -22,7 +22,7 @@ def test_registry_covers_the_slice(registry):
     # and the acts the corpus cites most (ЗП)
     assert {a.slug for a in registry.acts} == SLICE | {
         "zzlpspoin", "zdvp", "zann", "zp", "zmvr", "zdsl", "zovsrb", "kz", "zzdet",
-        "zkfn", "zpfi", "zikrsmp", "zki", "zmip", "zsch", "zbn", "zppck", "zlz", "zvo", "zzo"
+        "zkfn", "zpfi", "zikrsmp", "zki", "zmip", "zsch", "zbn", "zppck", "zlz", "zvo", "zzo", "zoos"
     }  # fmt: skip
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
@@ -61,6 +61,7 @@ def test_registry_covers_the_slice(registry):
         "zlz",
         "zvo",
         "zzo",
+        "zoos",
         "zna",
         "zsv",
         "tz",

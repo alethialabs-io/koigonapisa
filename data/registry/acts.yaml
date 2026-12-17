@@ -499,3 +499,15 @@ acts:
       number: 70
       verified: true
       evidence: "ДВ бр. 70/1998 (19.06.1998), idObj=5120, issue PDF idFileAtt=193708 — the promulgated text (УКАЗ № 208); history note in ДВ бр. 108/2026, idMat=247729 (ЗИД на ЗЧРБ)"
+  - slug: zoos
+    kind: zakon
+    title: Закон за опазване на околната среда
+    short: ЗООС
+    forms: [Закона за опазване на околната среда, Законът за опазване на околната среда]
+    predecessors:
+      - {title: Закон за опазване на околната среда (1991), note: "отм. със ЗООС от 2002 г."}
+    promulgated:
+      year: 2002
+      number: 91
+      verified: true
+      evidence: "ДВ бр. 91/2002 (25.09.2002), idObj=3863, issue PDF idFileAtt=138022 — the promulgated text (УКАЗ № 315); history note in ДВ бр. 51/2026, idMat=243769 (ЗПКСЛЗПД)"

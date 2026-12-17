@@ -740,6 +740,9 @@ def extract_refs(
     # abbreviation's full stop between two designators; read as "ал. 2", offsets kept
     text = _COMMA_ABBR_RE.sub(r"\1.", text)
     out: list[RefMatch] = []
+    #: citations whose list went on with articles after an алинея („по чл. 15г, ал. 2, 15б,
+    #: 15в и 16“): the start of each
+    art_runs: set[int] = set()
     prev_same: Path | None = None
     prev_same_at = 0
     last_art: Segment | None = None  # the article of the last citation, of any act
@@ -1311,6 +1314,22 @@ def extract_refs(
                     exists is not None
                     and same_act
                     and tail is None
+                    and len(path) == 2
+                    and path[0].t == "art"
+                    and path[1].t == "para"
+                    and (path[1].s or start in art_runs)
+                    and not exists(path)
+                    and exists(art_p := (Segment(t="art", n=path[1].n, s=path[1].s),))
+                ):
+                    # "Сведенията по чл. 15г, ал. 2, 15б, 15в и 16 …" (ЗДОИ чл. 42, ал. 3): a
+                    # number with a letter after an алинея is an article, an алинея has none;
+                    # the list goes on with articles
+                    path = art_p
+                    art_runs.add(start)
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
                     and path[0].t == "sec"
                     and path[0].zone is not None
                     and not exists(path)
@@ -1365,6 +1384,19 @@ def extract_refs(
                     # "по чл. 27, ал. 1, т. 3" where чл. 27 has no алинеи, only points (ЗКС
                     # чл. 26, ал. 3, ДВ бр. 108/2006)
                     path = flat
+                if (
+                    exists is not None
+                    and same_act
+                    and len(path) == 2
+                    and path[0].t == "art"
+                    and path[1] == Segment(t="para", n=1)
+                    and not exists(path)
+                    and exists(path[:1])
+                    and not exists((path[0], Segment(t="para", n=2)))
+                ):
+                    # "срокът по чл. 278, ал. 1" where чл. 278 never had алинеи (ЗИНЗС чл.
+                    # 280; ЗХ чл. 103, ал. 4 on чл. 104): its whole text is its ал. 1
+                    path = path[:1]
                 if (
                     exists is not None
                     and same_act

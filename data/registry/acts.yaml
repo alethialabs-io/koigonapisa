@@ -489,3 +489,13 @@ acts:
       number: 112
       verified: true
       evidence: "ДВ бр. 112/1995 (27.12.1995), idObj=5530, issue PDF idFileAtt=204493 — the promulgated text (УКАЗ № 304); history note in ДВ бр. 85/2026, idMat=245803 (ЗИД на ЗВО)"
+  - slug: zeu
+    kind: zakon
+    title: Закон за електронното управление
+    short: ЗЕУ
+    forms: [Закона за електронното управление, Законът за електронното управление]
+    promulgated:
+      year: 2007
+      number: 46
+      verified: true
+      evidence: "ДВ бр. 46/2007 (12.06.2007) — the promulgated text; history note in ДВ бр. 55/2026, idMat=243857 (ЗИД на ЗНИ)"

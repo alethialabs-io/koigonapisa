@@ -759,3 +759,11 @@ def test_a_law_known_by_its_title_only_is_cited_with_the_article(registry):
     assert (r.act, format_path(r.path)) == ("zpkslzpd", "чл. 35")
     # the title of a registry act that has its forms keeps them
     assert reg.resolve("Закона за задълженията и договорите") == "zzd"
+
+
+def test_the_regulation_named_before_is_not_the_citing_act(registry):
+    # ЗЗО ДР § 1б, т. 2, б. „а“: "… член 2 от Регламент (ЕО) № 883/2004 и които са осигурени лица
+    # по смисъла на член 1, буква „в“ от посочения регламент"
+    (r,) = refs("които са осигурени лица по смисъла на член 1, буква „в“ от посочения регламент, и",
+                registry, act="zzo")  # fmt: skip
+    assert r.act != "zzo"

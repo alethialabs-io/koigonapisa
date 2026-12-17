@@ -167,3 +167,17 @@ def test_new_articles_after_a_closing_quote_set_too_early():
     assert u.quoted == ["„Чл. 63а. Едно.", "Чл. 63б. Две.", "Чл. 63в. Три.",
                         "Чл. 63г. (1) Четири.", "(2) Пет."]  # fmt: skip
     assert "par-59" in [x.slug for x in act.units]
+
+
+def test_new_articles_past_an_early_closing_quote_in_the_instructions() -> None:
+    """The same in the amendment steps (amend.instructions): „Създават се чл. 63а – 63г:“
+    with the quote closed after чл. 63в (ДВ бр. 70/2008, § 58, ЗПБ)."""
+    from murtvi.amend.instructions import split_instructions
+
+    tops = split_instructions(["§ 58. Създават се чл. 63а - 63г:", "„Чл. 63а. Едно.",
+                               "Чл. 63б. Две.", "Чл. 63в. Три.“", "Чл. 63г. (1) Четири.",
+                               "(2) Пет.“",
+                               "§ 59. В чл. 65 думите „и/или“ се заменят с „и“."])  # fmt: skip
+    assert tops[0].payload == ["„Чл. 63а. Едно.", "Чл. 63б. Две.", "Чл. 63в. Три.",
+                               "Чл. 63г. (1) Четири.", "(2) Пет.“"]  # fmt: skip
+    assert len(tops) == 2

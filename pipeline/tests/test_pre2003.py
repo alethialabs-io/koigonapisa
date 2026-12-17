@@ -252,3 +252,15 @@ def test_the_chair_over_two_lines_and_an_article_with_a_dash() -> None:
     (b,) = pre.blocks(raw)
     assert b.closed
     assert pre.cut(raw, b, (67, 1991), vocabulary(raw), amending=False).problems == []
+
+
+def test_a_decree_names_the_law_with_priet_before_a_bare_ending() -> None:
+    """ДВ бр. 58/1998 in column order: another act's „Член единствен.“ falls inside the
+    decree; the title runs to „приет“, not to that period."""
+    text = " ".join(["Да се обнародва в „Държавен вестник“", "Законът за подпомагане на",
+                     "Член единствен. Ратифицира",
+                     "земеделските производители, приет от"])  # fmt: skip
+    m = pre._promulgates(text)
+    assert m is not None and m["t"].endswith("производители")
+    m = pre._promulgates("Да се обнародва в „Държавен вестник“ Законът за събранията.")
+    assert m is not None and m["t"] == "Законът за събранията"

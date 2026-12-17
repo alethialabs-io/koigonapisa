@@ -84,12 +84,19 @@ _CHAIR_RE = re.compile(
     r"[Нн]ародно(?:то)?\s+събрание",
     re.IGNORECASE,
 )
-_PROMULGATE_RE = re.compile(
-    r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
-    # „…, приет от …“; in 1990 the decree names the law and ends („Законът за събранията,
-    # митингите и манифестациите.“, ДВ бр. 10/1990)
-    r"(?:\s*,?\s+(?:приет|приета|приети)\b|\.(?:\s|$))"
-)
+_PROMULGATE_HEAD = r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
+#: „…, приет от …“
+_PROMULGATE_RE = re.compile(_PROMULGATE_HEAD + r"\s*,?\s+(?:приет|приета|приети)\b")
+#: in 1990 the decree names the law and ends („Законът за събранията, митингите и
+#: манифестациите.“, ДВ бр. 10/1990); only where no „приет“ follows, since a column read
+#: may set another act's „Член единствен.“ inside the title (ДВ бр. 58/1998)
+_PROMULGATE_BARE_RE = re.compile(_PROMULGATE_HEAD + r"\.(?:\s|$)")
+
+
+def _promulgates(text: str) -> re.Match[str] | None:
+    return _PROMULGATE_RE.search(text) or _PROMULGATE_BARE_RE.search(text)
+
+
 #: also „Чл. 6.-(1) …“ as OCR sets it (ДВ бр. 27/1993)
 _ARTICLE_RE = re.compile(r"^Чл\.\s*(\d+)([а-я]*)\.[-–]?(?:\s|\(|$)")
 _PAR_RE = re.compile(r"^§\s*(\d+)([а-я]*)\.(?:\s|$)")
@@ -215,7 +222,7 @@ def blocks(raw: list[str]) -> list[Block]:
     out: list[Block] = []
     for j, i0 in enumerate(starts):
         nxt = starts[j + 1] if j + 1 < len(starts) else len(raw)
-        m = _PROMULGATE_RE.search(_joined(raw, i0, 16))
+        m = _promulgates(_joined(raw, i0, 16))
         if m is None:
             continue  # a decree that promulgates no act of the Народно събрание
         i1 = _chair_at(raw, i0 + 1, nxt)

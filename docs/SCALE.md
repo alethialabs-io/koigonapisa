@@ -106,6 +106,7 @@ rule** (below), computed from the export's step logs with the cap on (`pool=fine
 | 6 | 49810066946 (laws before 2003, 190 automatic) | 20261221 | finer, other | **33** (82.5 %) | 8 (40 %) |
 | 6b | 49837124565 (round-5 fixes, held-back phase 4, on a750d03) | 20261222 | 148 finer, 369 other | **29** (72.5 %) | 11 (55 %) |
 | 7 | 49907600692 (round 2 of precision, on 2956e0e) | 20261223 | 60 finer, 302 other | **36** (90 %; 0 false, 4 unsettled) | 17 (85 %) |
+| pre-2003 r2 | 49963538539 (44 laws from the PDFs, 217 automatic, on 92e787f) | 20261225 | finer, other | **37** (92.5 %; 0 false, 3 unsettled; 33 if the 4 verdicts on cut-off ДВ text are left out) | 18 (90 %) |
 
 Sample runs: 49652184560, 49668414486, 49680690388, 49691396452, 49762525555, 49801051726, 49823721438 (artifact
 `precision-sample`, 30 days). **Round 3 is below 90 %, after three rounds: the cap stays,
@@ -172,6 +173,13 @@ What each round found and what changed after it:
   проверка“ 8 of 20: 6 units the rebuild missed (ЗРАСРБ ×3, ЗА чл. 19г, ЗЕС чл. 251г1, НК
   чл. 108а), 2 range members, 2 EU acts read as the act's own, one false „ambiguous“, one
   unsettled. Below 90 %: the cap stays.
+- **pre-2003 round 2** (seed 20261225, run 49973831702): the 3 unsettled are ЗППИ „pending“
+  findings whose deferral clause is not among the lines shown; „За проверка“: one repeal
+  clause of ЗНЗ read as ЗНЗ's own (it repeals articles of the Закон за закрила при
+  безработица …), one re-created unit of the same subject (ЗАДС). 10 findings involve laws
+  cut from the PDFs; 9 hold, the false one is that ЗНЗ attribution, not the cut. Whether
+  this lifts the cap is for the precision lane to decide: 37 of 40 rests on 4 verdicts
+  whose ДВ text the sample cut at 4,000 characters.
 - **„За проверка“**: 11, 13 and 11 of 20 hold (round 3: 9 false, none unsettled: 4 units
   the rebuild missed, 2 paths that dropped „от раздел I“ of an annex, one law's own чл. 3
   read as the НК's, one citation a later law struck, one garbled range „ал. 14“).
@@ -390,9 +398,17 @@ promulgated before 1989, 16 with no promulgation found in ДВ. What changed:
 - **Slugs.** A law cut from a PDF comes after the laws with an HTML base, so a short name
   both share keeps its slug for the law already published (the older one gets its year).
 
-The 8 laws held back for failed steps in round 1 stay held back unless a fix above
-cleared them: their failures are engine cases (chapters renumbered, „досегашният § 1
-става параграф единствен“, a zone's heading renamed) outside this lane.
+Batch of scale run 49963538539 (`export-2026-12-16-49963538539`, on main 92e787f): of the 44,
+**31 are published** (12 before), 13 held back with more than 10 % of steps not applied
+(ЗДПНЗРБ, ЗЕЗ, ЗИ, ЗННД, ЗОСОИ, ЗПСК, ЗПЗП, ЗСКИ, ЗСОЛЛДМ, ЗВСГЗГФ, ЗВВ (1998), ЗЗКИ,
+ЗЗВВХВС): their failures are engine cases (chapters renumbered, „досегашният § 1 става
+параграф единствен“, a zone's heading renamed, annexes) left to the engine lane. 217
+automatic laws published (198 on main), 39 curated. Against main (compare run 49973806838):
+no curated finding healed or changed; new findings into laws now in the corpus, all „За
+проверка“: ТЗ чл. 614, ал. 5 → ЗПБ чл. 63а, ал. 2 (dangling), ЗДвП чл. 151, ал. 1, т. 7–10 →
+ЗАП чл. 7б, ал. 5 (misdirected ×4); and in automatic acts ЗЛПХМ → ЗЗО чл. 45, ал. 19
+(misdirected ×2), ЗОД → ЗОЗ чл. 3, ал. 4, ЗУБ → ЗНЗ чл. 70 (repealed ×2). КТ (1), ТЗ (4) and
+ЗТИС (1) show provisions with a new version; their findings are as listed.
 
 A generated recipe now records the issues of its history note it could not match
 (`complete.unresolved`); the finer rule reads them (they were never set before, so the

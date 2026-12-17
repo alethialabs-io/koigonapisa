@@ -153,3 +153,17 @@ def test_zone_headings_split_or_glued_in_dv_html():
         act = parse_structure(["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", *heading,
                                "§ 1. Законът влиза в сила."])[0]  # fmt: skip
         assert [u.slug for u in act.units] == ["chl-1", "pzr/par-1"]
+
+
+def test_new_articles_after_a_closing_quote_set_too_early():
+    """ДВ бр. 70/2008, § 58 (ЗПБ): „Създават се чл. 63а - 63г:“ with the closing quote after
+    чл. 63в and чл. 63г set after it, up to the next §."""
+    act = parse_structure(["ЗАКОН", "за изменение и допълнение на Закона за подземните богатства",
+                           "§ 58. Създават се чл. 63а - 63г:", "„Чл. 63а. Едно.",
+                           "Чл. 63б. Две.", "Чл. 63в. Три.“", "Чл. 63г. (1) Четири.",
+                           "(2) Пет.",
+                           "§ 59. В чл. 65 думите „и/или“ се заменят с „и“."])[0]  # fmt: skip
+    (u,) = [u for u in act.units if u.slug == "par-58"]
+    assert u.quoted == ["„Чл. 63а. Едно.", "Чл. 63б. Две.", "Чл. 63в. Три.“",
+                        "Чл. 63г. (1) Четири.", "(2) Пет."]  # fmt: skip
+    assert "par-59" in [x.slug for x in act.units]

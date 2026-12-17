@@ -983,3 +983,23 @@ def test_a_unit_postponed_to_the_day_of_its_repeal_was_pending_until_then() -> N
     assert [(x.start, x.status) for x in v] == [("2009-02-08", "pending"),
                                                 ("2018-10-18", "repealed")]  # fmt: skip
     assert v[0].node.text == "Две."
+
+
+def test_a_point_whose_paragraph_number_went_to_another_text(registry: Registry) -> None:
+    """ЗФ чл. 34в, ал. 3 → чл. 34б, ал. 8, т. 3: ДВ бр. 21/2024 created ал. 6 and 7, and ал. 8
+    became ал. 10; the number ал. 8 went to the former ал. 6, not to a new text (sample 7)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Едно.", "(2) Две.", "(3) Три.",
+            "(4) Четири.", "(5) Пет.", "(6) Шест.", "(7) Седем.", "(8) Мерките са:",
+            "1. първа;", "2. втора;", "3. трета.", "Чл. 2. Прилага се мярката по чл. 1, ал. 8,"
+            " т. 3."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 1 се създават нови ал. 6 и 7:", "„(6) Нова шеста.",
+           "(7) Нова седма.“", "§ 2. В чл. 1 досегашните ал. 6, 7 и 8 стават съответно ал. 8, 9"
+           " и 10.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (21, "2024-03-12", zid))
+    act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
+    (f,) = [f for f in act.findings if f.tgt.slug == "chl-1/al-8/t-3"]
+    assert f.kind == "absent"
+    assert "дава нов текст" not in f.explanation.bg
+    assert "даден на друг, преномериран текст" in f.explanation.bg

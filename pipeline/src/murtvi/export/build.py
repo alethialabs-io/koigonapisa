@@ -3082,7 +3082,20 @@ def _finding(
         en = f"{src_e} cites {tgt_e}, which does not exist on {as_of}."
         if broken and cause_src:
             b, e = _dv(cause_src)
-            if gone_with is not None:
+            if gone_with is not None and tgt_v is not None and tgt_v.cause.type == "renumbered":
+                # ЗФ чл. 34б, ал. 8 (ДВ бр. 21/2024 created ал. 6 and 7; ал. 8 became ал. 10):
+                # another алинея took the number, no new text (AI review, sample 7)
+                bg += (
+                    f" Не е отменена изрично: отпаднала е от {_fmt_date(broken)}, когато с {b}"
+                    f" номерът {gone_with.label} е даден на друг, преномериран текст, в който"
+                    " я няма."
+                )
+                en += (
+                    f" It was not repealed as such: it ceased on {broken}, when {e} gave the"
+                    f" number {en_label(tuple(gone_with.path), tc.short)} to another,"
+                    " renumbered text without it."
+                )
+            elif gone_with is not None:
                 bg += (
                     f" Не е отменена изрично: отпаднала е от {_fmt_date(broken)}, когато {b}"
                     f" дава нов текст на {gone_with.label}, в който я няма."

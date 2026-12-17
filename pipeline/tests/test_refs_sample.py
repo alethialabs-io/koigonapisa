@@ -193,3 +193,27 @@ def test_round_three_patterns(registry):
     rs = got("по т. 1, букви „а“ и „б“, е по-малък", registry, src="§ 4, ал. 3, т. 2",
              exists=lambda p: True)  # fmt: skip
     assert rs and not any(p.endswith("b-e") for _, p in rs)
+
+
+def test_ai_review_round3_citations(registry):
+    """AI review round 3 (batches 4–5): three readings of the citing act's own units."""
+    # ЗОАРАКСД чл. 11, ал. 4: „съгласно <act>“ after a bare алинея names a procedure
+    text = ("Лицензиращият орган осигурява безплатен достъп по електронен път до регистъра по "
+            "ал. 2 съгласно Закона за електронното управление.")  # fmt: skip
+    assert got(text, registry, src="чл. 11, ал. 4", act="zoaraksd") == [("zoaraksd", "chl-11/al-2")]
+    # ЗЗП чл. 46, т. 7: an act named only for a term does not own the exception's units
+    text = ("за туристически пакети по смисъла на Закона за туризма, с изключение на чл. 47, "
+            "ал. 7, чл. 49, ал. 2, 3 и 7 и чл. 62в – 62д;")  # fmt: skip
+    assert "zt2013" not in {a for a, _ in got(text, registry, src="чл. 46, т. 7", act="zzp")}
+    # ЗПООПЗПЕС чл. 64, ал. 3, т. 1 (ДВ бр. 106/2018, § 56): the lead-in's „задължение по чл.
+    # 23, ал. 1“ anchors the points of the sanction's list
+    have = {"chl-23", "chl-23/al-1", "chl-23/al-1/t-2", "chl-23/al-1/t-4",
+            "chl-23/al-1/t-4/b-b", "chl-23/al-1/t-4/b-b/b-aa", "chl-23/al-1/t-4/b-b/b-bb",
+            "chl-23/al-1/t-5", "chl-64/al-3/t-1", "chl-64/al-3/t-2", "chl-64/al-3/t-4"}  # fmt: skip
+    text = ("по т. 2, т. 4, с изключение на буква „б“, подбукви „аа“ и „бб“, и по т. 5 – в "
+            "размер 2000 лв.;")  # fmt: skip
+    rs = got(text, registry, src="чл. 64, ал. 3, т. 1", act="zpoopzpes",
+             exists=lambda p: path_slug(p) in have,
+             bases=(parse_path("чл. 23, ал. 1"),))  # fmt: skip
+    assert [s for _, s in rs] == ["chl-23/al-1/t-2", "chl-23/al-1/t-4", "chl-23/al-1/t-4/b-b/b-aa",
+                                  "chl-23/al-1/t-4/b-b/b-bb", "chl-23/al-1/t-5"]  # fmt: skip

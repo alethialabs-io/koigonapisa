@@ -303,6 +303,10 @@ def _act_before_exception(
     if m is None:
         return None
     for lk in reversed(list(re.finditer(r"\s+(?:от|на)\s+(?=[А-Я])", text[: m.start()]))):
+        if re.search(r"по\s+смисъла$", text[: lk.start()]):
+            # "за туристически пакети по смисъла на Закона за туризма, с изключение на чл. 47,
+            # ал. 7" (ЗЗП чл. 46, т. 7): an act named for a term, not for its provisions
+            break
         t = _act_tail(text, lk.start(), registry, self_slug)
         if t is not None and t[2] == m.start() and not t[3]:
             return t[0], t[1]
@@ -752,6 +756,15 @@ def extract_refs(
             # данъчните складове" (ЗВНАУА чл. 3, т. 2): a note on the unit before its act
             end = mnote.end()
         tail = _act_tail(text, end, registry, act)
+        if (
+            tail is not None
+            and cm.targets[0].start[0].t in ("para", "item")
+            and re.match(r"\s*съгласно\s", text[end:])
+        ):
+            # "до регистъра по ал. 2 съгласно Закона за електронното управление" (ЗОАРАКСД
+            # чл. 11, ал. 4): „съгласно <act>“ after a bare алинея names the procedure, not
+            # the unit's act (AI review round 3)
+            tail = None
         target_act, act_text, is_self = act, None, False
         if tail is None and (named := _act_before_exception(text, k.start(), registry, act)):
             target_act, act_text = named
@@ -1286,6 +1299,22 @@ def extract_refs(
                     # "„Приложима данъчна ставка“ за целите на чл. 260х1 и т. 134а" (ЗКПО ДР
                     # § 1, т. 134б): a point of the citing definitions list, not of чл. 260х1
                     path = dsib
+                if (
+                    exists is not None
+                    and len(bases) == 1
+                    and same_act
+                    and tail is None
+                    and p[0].t in ("item", "letter")
+                    and src
+                    and src[-1].t == "item"
+                    and re.match(r"„?по\s+(?:т\.|точк|букв)", text)
+                    and exists(b0 := _complete(bases[0], p))
+                ):
+                    # "(3) На контролиращо лице, което не изпълни … задължение по чл. 23, ал. 1, се
+                    # налага имуществена санкция: 1. по т. 2, т. 4, с изключение на буква „б“ …"
+                    # (ЗПООПЗПЕС чл. 64, ал. 3; ДВ бр. 106/2018, § 56): the points a sanction's
+                    # list names are the obligation's the lead-in cites (AI review round 3)
+                    path = b0
                 if (
                     exists is not None
                     and bases

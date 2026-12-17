@@ -964,3 +964,22 @@ def test_a_renumbered_article_whose_paragraph_gets_the_points() -> None:
     v = c.history.versions
     assert v["chl-5/al-1/t-1"][-1].node.text == "продава дялове или акции;"
     assert v["chl-5/al-1/t-3"][-1].node.text == "заменя дялове."
+
+
+def test_a_unit_postponed_to_the_day_of_its_repeal_was_pending_until_then() -> None:
+    """ЗОП чл. 39 and 41: ДВ бр. 63/2017, § 68 moved their start to 18 октомври 2018 г., the
+    day ДВ бр. 86/2018 repealed them. Never in force, pending from the promulgation."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", "Чл. 2. Две.",
+            "Преходни и заключителни разпоредби",
+            "§ 14. Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с"
+            " изключение на чл. 2, който влиза в сила от 1 юли 2017 г."]  # fmt: skip
+    z1 = [*ZID_HEAD, "§ 11. В параграф 14 от преходните и заключителните разпоредби думите"
+          " „1 юли 2017 г.“ се заменят с „18 октомври 2018 г.“.", *ZID_TAIL]  # fmt: skip
+    z2 = [*ZID_HEAD, "§ 1. Член 2 се отменя.", "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+          "§ 9. Законът влиза в сила от 18 октомври 2018 г.",
+          "Законът е приет от 51-вото Народно събрание."]  # fmt: skip
+    c = _consolidate(base, (63, "2017-06-04", z1), (86, "2018-10-16", z2))
+    v = c.history.versions["chl-2"]
+    assert [(x.start, x.status) for x in v] == [("2009-02-08", "pending"),
+                                                ("2018-10-18", "repealed")]  # fmt: skip
+    assert v[0].node.text == "Две."

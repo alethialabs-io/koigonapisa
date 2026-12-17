@@ -344,10 +344,15 @@ def run(
         held.append((date, _held_snapshot(base)))
     base.unplaced()
     hist.final = base
+    unborn: dict[str, Snap] = {}
     if base_later:
         hist.base_later = dict(base_later)
+        unborn = {
+            k: v for k, v in snaps[0][1].items()
+            if any(k == x or k.startswith(x + "/") for x in base_later)
+        } if snaps else {}  # fmt: skip
         snaps = _defer_base_units(snaps, base_later)
-    hist.versions = _versions(snaps, hist, base_source)
+    hist.versions = _versions(snaps, hist, base_source, unborn)
     hist.parallel = _versions(held, hist, base_source)
     return hist
 
@@ -430,7 +435,10 @@ def _snapshot(st: ActState) -> dict[str, Snap]:
 
 
 def _versions(
-    snaps: list[tuple[str, dict[str, Snap]]], hist: History, base_source: Source
+    snaps: list[tuple[str, dict[str, Snap]]],
+    hist: History,
+    base_source: Source,
+    unborn: dict[str, Snap] | None = None,
 ) -> dict[str, list[VersionRec]]:
     out: dict[str, list[VersionRec]] = {}
     slugs: list[str] = []
@@ -457,6 +465,15 @@ def _versions(
             # created and changed on one day: the pending period is the creating act's
             recs[0] = VersionRec(recs[0].start, recs[0].stop, recs[0].status, recs[0].node,
                                  recs[0].published, recs[0].source, pending_from=orig)  # fmt: skip
+        if recs and unborn and slug in unborn and recs[0].status == "repealed":
+            # "чл. 39, който влиза в сила от 18 октомври 2018 г." (ЗОП, ПЗР § 29, as ДВ бр.
+            # 63/2017, § 68 put it), repealed that day by ДВ бр. 86/2018: never in force,
+            # pending from the base's promulgation with the base's text
+            r0 = recs[0]
+            born = VersionRec(r0.start, None, "pending", unborn[slug].node,
+                              base_source.promulgated, base_source)  # fmt: skip
+            recs[0] = VersionRec(r0.start, r0.stop, r0.status, r0.node, r0.published, r0.source,
+                                 pending_from=born)  # fmt: skip
         if not recs:
             # in force for no day at all: ЗКПО чл. 182, т. 1–3 (бр. 105/2006, in force
             # 1.01.2007) became ал. 1, т. 1–3 by бр. 110/2007, § 39, in force from 1.01.2007

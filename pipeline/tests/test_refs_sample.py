@@ -274,3 +274,25 @@ def test_the_promulgation_a_citation_gives_beats_a_renamed_title(registry):
     text = ("Прилага се чл. 34 от Административнопроцесуалния кодекс (обн., ДВ, бр. 30 от "
             "2006 г.).")  # fmt: skip
     assert ("apk", "chl-34") in got(text, registry, src="§ 7", act="zm1998")
+
+
+def test_an_anchor_in_the_same_article_does_not_own_a_points_sibling(registry):
+    """ЗУТ чл. 147, ал. 2: „Разрешението за строеж по ал. 1 се издава … документи: … 10. …
+    проектното решение на инженер-конструктор по т. 9 включва …“: т. 9 of ал. 2."""
+    have = {"chl-147/al-1", "chl-147/al-1/t-9", "chl-147/al-2/t-9", "chl-147/al-2/t-10"}
+    text = ("проектното решение на инженер-конструктор по т. 9 включва становище за липса на "
+            "промяна в конструкцията;")  # fmt: skip
+    rs = got(text, registry, src="чл. 147, ал. 2, т. 10", act="zut",
+             exists=lambda p: path_slug(p) in have,
+             bases=(parse_path("чл. 147, ал. 1"),))  # fmt: skip
+    assert [s for _, s in rs] == ["chl-147/al-2/t-9"]
+
+
+def test_a_promulgation_of_another_act_of_the_same_issue(registry):
+    """ЗДСл ПЗР § 13: „чл. 114 от Закона за отбраната и въоръжените сили на Република
+    България (обн., ДВ, бр. 112 от 1995 г.; …)“, the ЗОВСРБ of 1995; бр. 112/1995 also
+    promulgated the ЗВО, which is not the act cited."""
+    text = ("В чл. 114 от Закона за отбраната и въоръжените сили на Република България (обн., "
+            "ДВ, бр. 112 от 1995 г.; изм., бр. 67 от 1996 г.) след думите „и при други "
+            "работодатели“ се добавя „с изключение на държавните служители“.")  # fmt: skip
+    assert "zvo" not in {a for a, _ in got(text, registry, src="§ 13", act="zdsl")}

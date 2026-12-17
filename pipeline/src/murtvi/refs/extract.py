@@ -310,7 +310,7 @@ def _by_promulgation(
     """The act a citation names with its promulgation: "чл. 34 от Административнопроцесуалния
     кодекс (обн., ДВ, бр. 90 от 1979 г.; …)" (ЗМ 1998, ПЗР § 7, as ДВ бр. 30/2006 renamed
     every „Закона за административното производство“): the issue is of the act cited, the
-    name of its successor (AI review round 4)."""
+    name of its successor (AI review round 4). The act cited is then not one we hold."""
     m = _PROMULGATED_RE.match(text, tail[2])
     named = registry.get(tail[0]) if tail[0] in registry else None
     if m is None or named is None or named.promulgated is None or not named.promulgated.verified:
@@ -318,9 +318,9 @@ def _by_promulgation(
     issue = (int(m.group(1)), int(m.group(2)))
     if (named.promulgated.number, named.promulgated.year) == issue:
         return tail
-    other = next((a for a in registry.acts if a.promulgated is not None
-                  and (a.promulgated.number, a.promulgated.year) == issue), None)  # fmt: skip
-    return (other.slug if other else UNRESOLVED, tail[1], tail[2], False)
+    # not another act of that issue: one ДВ issue promulgates several (бр. 112/1995: the
+    # ЗОВСРБ and the ЗВО; ЗДСл ПЗР § 13); the act the name stood for then is not known
+    return (UNRESOLVED, tail[1], tail[2], False)
 
 
 def _act_before_exception(
@@ -1349,6 +1349,10 @@ def extract_refs(
                     and src
                     and src[-1].t == "item"
                     and re.search(r"(?:^|\s)по\s+$", text[: k.start()])
+                    # "… следните документи: … 10. … проектното решение … по т. 9 …" (ЗУТ чл.
+                    # 147, ал. 2, under „Разрешението за строеж по ал. 1“): an anchor in the
+                    # same article owns only the points a list item opens with
+                    and (bases[0][:1] != src[:1] or re.match(r"„?по\s+(?:т\.|точк|букв)", text))
                     and exists(b0 := _complete(bases[0], p))
                 ):
                     # "Лицата … могат да ползват правата по чл. 17, ал. 1, както следва: … 2.

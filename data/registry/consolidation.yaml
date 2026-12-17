@@ -6927,8 +6927,14 @@ acts:
       - {idMat: 2626, idObj: 329, parliament: null, short: ЗИ на ЗТР,
          act: "Закон за изменение на Закона за търговския регистър"}
       # бр. 95/2006
-      - {idMat: 2857, idObj: 344, parliament: null, short: ЗИД на ЗЗО,
-         act: "Закон за изменение и допълнение на Закона за здравното осигуряване"}
+      - idMat: 2857
+        idObj: 344
+        parliament: null
+        short: ЗИД на ЗЗО
+        act: "Закон за изменение и допълнение на Закона за здравното осигуряване"
+        overrides:
+          - {instruction: "§ 9, т. 2", kind: repeal, targets: ["chl-40/al-3/t-7"],
+             reason: "„т. 8 се отменя“ counts the points as бр. 18/2006, § 3 (adopted before, in force 1.01.2007) numbers them: it is the veterans' point (т. 7 until then), which § 9, т. 1 moves to the new ал. 2. The parents' point (т. 8 until then, т. 9 after бр. 18/2006) stays: бр. 61/2015 (КСО, § 56) and 105/2018 (ЗХУ, § 18) amend it as ал. 3, т. 9 (AI review round 4)"}
       # бр. 95/2006
       - {idMat: 2858, idObj: 344, parliament: null, short: ЗДВДФЛ,
          act: "Закон за данъците върху доходите на физическите лица"}

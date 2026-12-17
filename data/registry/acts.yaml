@@ -551,3 +551,13 @@ acts:
       number: 20
       verified: true
       evidence: "ДВ бр. 20/2018 (6.03.2018) — the promulgated text; history note in ДВ бр. 87/2026, idMat=245888 (ЗИД на ЗЗП)"
+  - slug: zdans
+    kind: zakon
+    title: Закон за Държавна агенция „Национална сигурност“
+    short: ЗДАНС
+    forms: [Закона за Държавна агенция „Национална сигурност“, Законът за Държавна агенция „Национална сигурност“]
+    promulgated:
+      year: 2007
+      number: 109
+      verified: true
+      evidence: "ДВ бр. 109/2007 (20.12.2007) — the promulgated text; history note in ДВ бр. 66/2026, idMat=244673 (ЗИД на ЗМВР)"

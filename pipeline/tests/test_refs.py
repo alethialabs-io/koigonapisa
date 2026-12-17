@@ -28,6 +28,7 @@ def test_registry_covers_the_slice(registry):
         "zpf",
         "zz",
         "zpups",
+        "zdans",
     }  # fmt: skip
     assert registry.resolve("Гражданския процесуален кодекс") == "gpk"
     assert registry.resolve("ЗЗД") == "zzd"
@@ -71,6 +72,7 @@ def test_registry_covers_the_slice(registry):
         "zpf",
         "zz",
         "zpups",
+        "zdans",
         "zna",
         "zsv",
         "tz",

@@ -112,6 +112,7 @@ jobs:
       probe: ${{ steps.p.outputs.probe }}
       unit: ${{ steps.p.outputs.unit }}
       release: ${{ steps.p.outputs.release }}
+      show: ${{ steps.p.outputs.show }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -129,7 +130,7 @@ jobs:
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
              data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
              pool: ((.pool // "") as $p | if $p != "" then $p elif .job == "dossiers" then "unreviewed" else "probable" end), n_signal: (.n_signal // "0" | tostring),
-             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // "")}
+             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // ""), show: (.show // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   compare:
@@ -434,6 +435,13 @@ jobs:
           cp -r ../data/manifests "$W/data/"
           ln -s "$GITHUB_WORKSPACE/data/raw" "$W/data/raw"
           before=$(wc -l < "$W/data/manifests/dv.jsonl")
+          if [ -n "${{ needs.params.outputs.show }}" ]; then
+            cat ../data/bulk/pre2003-fetches.jsonl >> "$W/data/manifests/dv.jsonl" || true
+            uv run python -m murtvi.bulk pre2003 --index x --census x --issues "$W/index/issues.jsonl" \
+              --data "$W/data" --manifest ../data/bulk/pre2003.json --show "${{ needs.params.outputs.show }}" \
+              $([ "${{ needs.params.outputs.ocr }}" = true ] && echo --ocr)
+            exit 0
+          fi
           if [ "${{ needs.params.outputs.probe }}" != 0 ]; then
             uv run python -m murtvi.bulk pre2003 --index x --census x --issues x --data "$W/data" \
               --probe "${{ needs.params.outputs.probe }}"

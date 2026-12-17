@@ -118,3 +118,78 @@ def test_a_law_renamed_since_is_its_base_issues_one_new_law() -> None:
     assert pre.renamed(bs, keys) is bs[0]
     assert pre.renamed(bs[1:], keys) is None
     assert pre._CHAIR_RE.search("… с официалния печат. Председател на Народното събрание: Й. С.")
+
+
+def test_an_act_that_names_the_law_next_to_an_amending_verb() -> None:
+    """ДВ бр. 19/1994, § 3 of the Закон за акцизите: „Отменят се: … 2. Алинея 2 на чл. 25 от
+    Закона за тютюна и тютюневите изделия (ДВ, бр. 101 от 1993 г.)“."""
+    keys = {name_key("Закон за тютюна и тютюневите изделия")}
+    lines = ["§ 3. Отменят се:", "1. Закона за данък върху оборота (ДВ, бр. 9 от 1991 г.).",
+             "2. Алинея 2 на чл. 25 от Закона за тютюна и тютюневите изделия (ДВ, бр. 101 от "
+             "1993 г.)."]  # fmt: skip
+    assert pre.touches(lines, keys)
+    assert not pre.touches(["Тютюнът се изкупува по Закона за тютюна и тютюневите изделия."],
+                           keys)  # fmt: skip
+
+
+def test_quoted_articles_of_another_act_are_not_the_acts_own() -> None:
+    """ДВ бр. 104/1996: the ЗННД's ПЗР sets out „Глава дванадесета … Чл. 158.“ of another
+    act; its own articles still run 1, 2, 3; „За председател …“ closes it."""
+    lines = ["УКАЗ № 1", "Чл. 1. Едно.", "Чл. 2. Две.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+             "§ 1. В Закона за съдебната власт се създава глава дванадесета:",
+             "„Глава дванадесета", "Чл. 158. (1) В районните съдилища има съдия.",
+             "Чл. 159. Действия в района.“", "§ 2. Законът влиза в сила.",
+             "За председател на Народното събрание: Иван Куртев"]  # fmt: skip
+    assert pre.check(lines, amending=False) == []
+
+
+def test_the_ocr_of_a_1991_scan() -> None:
+    """ДВ бр. 77/1991 (ЗМСМА), read by OCR: „УКАЗ Ж 275“ and the chair of the Великото
+    народно събрание."""
+    text = "\n".join(["УКАЗ Ж 275", "", "ПОСТАНОВЯВАМ:", "",
+                      "Да се обнародва в „Държавен вестник“ Зако-",
+                      "нът за местното самоуправление и местната ад-",
+                      "министрация, приет от Великото народно съб-", "рание.", "",
+                      "Чл. 1. Едно.", "", "Чл. 2. Две.",
+                      "Председател на Великото народно събрание: Николай Тодоров"])  # fmt: skip
+    raw = raw_lines(text)
+    (b,) = pre.blocks(raw)
+    assert b.closed and pre.same_act(
+        pre.nominative(b.title),
+        {name_key("Закон за местното самоуправление и местната администрация")},
+    )
+
+
+def test_a_renamed_law_whose_old_name_starts_its_new_one() -> None:
+    """ДВ бр. 27/1993: „Законът за патентите“, now the Закон за патентите и регистрацията на
+    полезните модели."""
+    bs = [pre.Block(0, 0, 1, "Законът за патентите", True)]
+    keys = {name_key("Закон за патентите и регистрацията на полезните модели")}
+    assert pre.renamed(bs, keys) is bs[0]
+
+
+def test_a_quote_left_open_does_not_hide_the_rest_of_the_act() -> None:
+    """ДВ бр. 133/1998 (ЗЗТ): a „ never closed in a § must not hide the §§ after it nor the
+    chair's line."""
+    lines = ["УКАЗ № 1", "Чл. 1. Едно.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+             "§ 1. Думите „стоки се заменят.", "§ 2. Законът влиза в сила.",
+             "Председател на Народното събрание: Й. Соколов"]  # fmt: skip
+    assert pre.check(lines, amending=False) == []
+
+
+def test_a_law_cut_from_a_pdf_never_takes_a_published_laws_slug() -> None:
+    from murtvi.bulk.census import InForce
+    from murtvi.bulk.dryrun import pick_all, slug_for
+
+    def law(short: str, year: int, mat: int | None) -> InForce:
+        return InForce(id=f"{year}:{short}", title=f"Закон {short} {year}", short=short,
+                       kind="zakon", base={"year": year, "number": 1, "idMat": mat}, names=[],
+                       first_seen="", last_seen="", amended=False, evidence="",
+                       status="in-force")  # fmt: skip
+
+    old, new = law("ЗПФ", 1996, None), law("ЗПФ", 2013, 7)
+    chosen, _ = pick_all([old, new], curated_keys=set(), exclude=set(),
+                         pdf={old.id: {"status": "ok"}})  # fmt: skip
+    taken: set[str] = set()
+    assert [slug_for(a, taken) for a in chosen] == ["zpf", "zpf1996"]
+    assert chosen[0] is new

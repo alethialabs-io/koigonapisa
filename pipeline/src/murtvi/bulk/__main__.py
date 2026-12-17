@@ -334,6 +334,9 @@ def pre2003(
     only: Annotated[str, typer.Option(help="Census ids or shorts, comma-separated.")] = "",
     exclude: Annotated[str, typer.Option(help="Titles curated elsewhere, comma-separated.")] = "",
     probe: Annotated[int, typer.Option(help="Print where an issue page links files; exit.")] = 0,
+    show: Annotated[
+        str, typer.Option(help="YEAR-NUMBER[:REGEX] …: print an issue's acts and lines; exit.")
+    ] = "",
 ) -> None:
     """Every law in force promulgated before ДВ HTML, not curated: its base and its amending
     acts before 2003 cut from the issue PDFs (bulk.pre2003), or the reason it is held back."""
@@ -353,6 +356,35 @@ def pre2003(
             typer.echo(f"{url}: {len(html)} chars")
             for m in list(re.finditer(r"(?i)изтегл|idFileAtt|fileUpload|\.pdf", html))[:12]:
                 typer.echo(repr(html[max(0, m.start() - 400) : m.end() + 400]))
+        return
+
+    if show:
+        fx = _fetcher(data, interval)
+        fx.refetch_missing = True
+        ocr_show = None
+        if ocr:
+            from murtvi.bulk.ocr import ocr_text  # noqa: PLC0415
+
+            ocr_show = ocr_text
+        rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text, ocr=ocr_show,
+                        text_columns=lambda p: issue_text(p, columns=True), log=typer.echo,
+                        known=pre.known_files(manifest))  # fmt: skip
+        for spec in show.split():
+            key, _, pat = spec.partition(":")
+            y, n = (int(x) for x in key.split("-"))
+            ip = rd.issue(n, y)
+            raw, _, bs = rd._get(ip, 0)
+            typer.echo(f"\n## бр. {n}/{y}: {len(raw)} lines, {len(bs)} acts: "
+                       f"{[(b.i0, b.i1, b.closed, b.title[:80]) for b in bs]}")  # fmt: skip
+            for b in bs:
+                c = pre.cut(raw, b, (n, y), rd._get(ip, 0)[1], amending=False)
+                arts = [x[:40] for x in c.lines if re.match(r"^(?:Чл\.|§)\s*\d", x)]
+                typer.echo(f"   cut {b.index} {b.title[:50]}: {c.problems[:4]} :: {arts[:60]}")
+            rx = re.compile(pat or r"(?i)у\s?к\s?а\s?з|обнародва|председател", re.I)
+            near = sorted({j for i, x in enumerate(raw) if rx.search(x)
+                           for j in range(i - 2, i + 3) if 0 <= j < len(raw)})  # fmt: skip
+            for j in near[:160]:
+                typer.echo(f"{j:6} {raw[j][:200]}")
         return
 
     recs, _, _ = _index(index)

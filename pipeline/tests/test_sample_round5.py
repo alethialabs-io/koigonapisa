@@ -1028,3 +1028,21 @@ def test_words_in_curly_quotes_are_struck() -> None:
     assert (
         c.history.versions["chl-2/al-1"][-1].node.text == "Контролът се осъществява от министъра."
     )
+
+
+def test_a_letter_does_not_take_the_act_of_the_letter_before(registry: Registry) -> None:
+    """ЗАП чл. 2, ал. 5, т. 6а: „а) на чл. 26, ал. 2, т. 1, буква „а“ от Закона за пътищата;
+    б) на чл. 139, ал. 1, т. 2 за масата …“ (ЗДвП, not ЗП; AI review round 4, cause 6)."""
+    from murtvi.export.build import consolidate_sources, prepare_act
+
+    title = "Закон за примерните препратки"
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Агенцията:",
+            "1. осъществява контрол по спазване на изискванията:",
+            "а) на чл. 26, ал. 2, т. 1, буква „а“ от Закона за пътищата;",
+            "б) на чл. 139, ал. 1, т. 2 за масата на пътните превозни средства."]  # fmt: skip
+    c = consolidate_sources(slug="zpp", short="ЗПП", title=title, kind="zakon",
+                            base=(_src("zpp", 12, "2009-02-08", title), base),
+                            amendments=[])  # fmt: skip
+    p = prepare_act(c, registry, "2026-12-14")
+    got = {(r.tgt.act, r.tgt.slug) for r in p.refs if r.src.slug == "chl-1/t-1/b-b"}
+    assert got and all(a != "zp" for a, _ in got)

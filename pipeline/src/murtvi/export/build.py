@@ -1989,6 +1989,12 @@ def build_references(
             return None
         found = extract_refs(v.text, act=c.slug, src=tuple(prev.path), registry=registry)
         named = [(m.act, m.act_text) for m in found if m.path and m.act != c.slug]
+        if named and last.t == "letter":
+            # "6а. … изискванията: а) на чл. 26, ал. 2, т. 1, буква „а“ от Закона за пътищата;
+            # б) на чл. 139, ал. 1, т. 2 за масата …" (ЗАП чл. 2, ал. 5, т. 6а; AI review
+            # round 4): a буква names its act in its own words; the act of the one before is
+            # no reading of it, and this act never had the unit: of an act not known
+            return UNRESOLVED, None
         return named[-1] if named else None
 
     memo: dict[tuple[str, str], list[Any]] = {}

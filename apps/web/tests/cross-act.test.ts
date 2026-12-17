@@ -370,6 +370,18 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(in2001?.text ?? "").not.toContain("след одобрение или по предложение на министъра");
   });
 
+  it("ЗПУПС: the euro amounts „навсякъде“ and the regulations replaced (ДВ бр. 45/2022, 54/2025, 64/2025)", () => {
+    const z = getAct("zpups")!;
+    expect(z, "ЗПУПС is in the corpus").toBeDefined();
+    const last = (slug: string) => z.units.find((u) => u.slug === slug)!.versions.at(-1)!.text ?? "";
+    // бр. 64/2025, § 12: „300 лв.“ becomes „150 евро“ everywhere in the text before т. 1
+    expect(last("chl-48")).not.toContain("300 лв.");
+    // бр. 45/2022, § 7: the act prints „(OB, L266/11“; Regulation 924/2009 gives way to 2021/1230
+    expect(last("chl-167/al-2")).toContain("Регламент (ЕС) 2021/1230");
+    // бр. 54/2025, § 9, т. 6, б. „а“: Regulation 2015/847 gives way to 2023/1113
+    expect(last("chl-69/al-3")).toMatch(/^Изискванията на Регламент \(ЕС\) 2023\/1113/);
+  });
+
   it("ЗЛЗ: the base's amounts read as denominated, and „Кодека на труда“ is КТ (ДВ бр. 108/2000, 72/2015)", () => {
     const zlz = getAct("zlz")!;
     // чл. 111, ал. 4 "300 млн. лв." in old leva is „300 хил. лв.“, which бр. 108/2000 replaces

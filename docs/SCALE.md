@@ -514,6 +514,51 @@ resting on a seed's note; ЗДД чл. 40а whose amendment is not shown); „З
 т. 4, б. „а“ read as т. 3, б. „б“). At the bar, not above it: the cap stays, for the
 coordinator to decide.
 
+## Round 3 of precision: AI review rounds 2 and 3 (`scale-precision-3`)
+
+Fixed, each general and tested (`pipeline/tests/test_sample_round5.py`,
+`test_refs_sample.py`), from `docs/review-ai-round2-causes.md` and `review-ai-round3-causes.md`:
+
+- **Not defects.** A range member whose text moved but stays inside the range (rule
+  `moved-within-range`: ЗКПО чл. 43, ЗМИП чл. 96, ЗОВСРБ чл. 28, ЗДДФЛ чл. 22г, ЗКИ чл. 64,
+  ал. 4); a citation carrying its own „(отм. …)“ note (ЗВНАУА); a repeal that strikes the
+  act's references too, „… както и срещаните в закона позовавания на тях“ (ЗППЦК,
+  `repealed-together`).
+- **Engine.** Replaced words whose preposition the text places elsewhere („по чл. 25, ал.
+  8“ in „по реда на чл. 25, ал. 8“, ППЗДДС); a КС ruling that voids one wording of a unit does
+  not void the unit (ЗДСл); a later law that moves the day the base puts units in force (ЗК
+  (2018), § 14 ПЗР to 31.12.2023; ЗОП чл. 39 and 41, postponed by ДВ бр. 63/2017, § 68 to
+  18.10.2018, the day they were repealed: never in force); an in-force clause that takes
+  articles out of a large insert keeps a formula's lines and „аа)“ with their article (ЗКПО
+  чл. 260я42, 260я44, ДВ бр. 110/2026, § 34); „Досегашният чл. 195 става чл. 264 и в него в
+  ал. 1 …“ (ЗДКИСДПКИ; also КСО чл. 123з2 „… и в нея в т. 1:“); a finding's anchor is the
+  material that made the change when two laws of one issue amend the act (ДВ бр. 25/2022,
+  ЗПО and ЗИД на ЗПФИ).
+- **Citations.** „съгласно <act>“ after a bare алинея names a procedure (ЗОАРАКСД); an act
+  named for a term („по смисъла на Закона за туризма, с изключение на чл. 47“) owns no
+  exception (ЗЗП); a sanction's points are the obligation's the lead-in cites (ЗПООПЗПЕС чл.
+  64, ал. 3); „Законът за задълженията и договорите, с изключение на чл. 359“ in the
+  nominative; „от същото приложение“; „на§ 1,ал. 1“; „т. 1 – 3 и буква „б““ (a sibling
+  letter); „по буква „й“ от същия параграф“ (an EU act's).
+- Dossiers: an article's алинеи when it has no words of its own; the ДВ block that repealed
+  the target with its глава or раздел.
+
+Left: ЗК Приложение № 1 replaced by ДВ бр. 17/2026, § 41 (annexes are not modelled).
+
+Batch: scale run 49948017513, `export-2026-12-16-49948017513`, on main 3c1efcf; compare run
+49959781779. Curated acts: no finding new; healed ЗКИ чл. 64, ал. 4 ×8 (`moved-within-range`)
+and ЗППЦК ×3 (`repealed-together`); ЗМИП ПЗР § 22 → ЗДКИСДПКИ чл. 197, ал. 13 now
+„Вероятно“; provisions with a new version: ЗКПО чл. 260я42, ал. 3 and 260я44 (the § 34
+split), КСО чл. 123з2 (two steps of ДВ бр. 27/2026 now applied), ЗОП чл. 39 and 41, ал. 1 – 2
+(never in force, see above). Automatic acts: 0 new, 34 healed, 14 changed. Held back: ЗУЗСО
+and ЗПК, as before.
+
+Sample on it (seed 20261224, sample run 49960401723; an AI reader against ДВ): **39 of 40
+„Вероятно“ under the finer rule hold, 1 false, none unsettled**; „За проверка“ 20 of 20. The
+false one (ЗНСО чл. 48, ал. 3 → ЗДСл чл. 29, ал. 3) is a dead citation called dangling: ЗДСл
+is rebuilt from a 2020 seed, and ал. 3 probably existed when ЗНСО cited it in 2015 (ДВ бр.
+7/2018 made чл. 29 one paragraph). Above the bar; the cap stays as the coordinator decided.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

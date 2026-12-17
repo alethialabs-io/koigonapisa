@@ -75,6 +75,7 @@ Some references cite text that is repealed, voided or not yet in force, and the 
 | `transitional-after-break` | A transitional provision (ПР, ПЗР, ПДР) enacted after the cited unit was repealed or voided, to settle the consequences (КСО ПЗР § 4б, ДВ бр. 60/2011, on § 4а, voided by КС Решение № 7/2011) |
 | `repealed-together` | The act that repeals the cited unit (or rewrites the unit that held it) amends the citing unit from the same day, or wrote it in the same ДВ issue: the legislator saw the citation and left it |
 | `recreated-together` | A voided or repealed unit is created again under its number by an act that also amends the citing article (ГПК чл. 329, ал. 2 → чл. 78а) |
+| `moved-together` | Misdirected: the act that gave the cited number its present text (a move, with or without new words) amends the citing unit from the same day: the legislator rewrote the citation with the new numbers in view (ЗЗО чл. 72, ал. 10 → ал. 6, ДВ бр. 98/2015, § 12, т. 18) |
 | `predecessor-act` | Citing words older than the cited act name the act of that title then in force, its predecessor, which is not in the corpus (ДОПК ПЗР § 6 → ЗДДС of 1999) |
 | `no-overlap` | The citing text ends before the cited unit ever enters into force (КСО чл. 193, ал. 11 → чл. 177б) |
 

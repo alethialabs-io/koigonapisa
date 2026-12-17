@@ -37,7 +37,7 @@ def main() -> None:
             keep = {j for i in hits for j in range(i - 4, i + 5)}
         for i, x in enumerate(lines):
             if i in keep:
-                print(f"{i:4} {x[:300]}")
+                print(f"{i:4} {x[:300] if not pat else x[:1500]}")
 
 
 if __name__ == "__main__":

@@ -261,3 +261,16 @@ def test_a_lead_in_anchor_owns_the_points_named_further_on(registry):
              bases=(parse_path("чл. 17, ал. 1"),))  # fmt: skip
     assert [s for _, s in rs] == ["chl-17/al-1/t-1", "chl-17/al-1/t-3", "chl-17/al-1/t-4",
                                   "chl-17/al-1/t-5"]  # fmt: skip
+
+
+def test_the_promulgation_a_citation_gives_beats_a_renamed_title(registry):
+    """ЗМ (1998), ПЗР § 7, as ДВ бр. 30/2006 renamed it: „В чл. 34 от Административнопроцесуалния
+    кодекс (обн., ДВ, бр. 90 от 1979 г.; …) т. 3 се отменя.“ is the ЗАП of 1979, not the АПК
+    (AI review round 4, cause 9)."""
+    text = ("В чл. 34 от Административнопроцесуалния кодекс (обн., ДВ, бр. 90 от 1979 г.; изм., "
+            "бр. 9 от 1983 г.) т. 3 се отменя.")  # fmt: skip
+    assert "apk" not in {a for a, _ in got(text, registry, src="§ 7", act="zm1998")}
+    # its own promulgation keeps the act
+    text = ("Прилага се чл. 34 от Административнопроцесуалния кодекс (обн., ДВ, бр. 30 от "
+            "2006 г.).")  # fmt: skip
+    assert ("apk", "chl-34") in got(text, registry, src="§ 7", act="zm1998")

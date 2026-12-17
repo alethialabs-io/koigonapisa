@@ -301,6 +301,28 @@ _NO_DOT_CIT_RE = re.compile(r"(?<![а-яА-Я])(ал|чл)\s(?=\d)")
 _NOTE_BEFORE_ACT_RE = re.compile(r"\s*\((?:отм|изм|нов|доп|обн|ДВ)\.?[^()]*\)")
 
 
+_PROMULGATED_RE = re.compile(r"\s*\(обн\.,?\s*ДВ,?\s*бр\.\s*(\d+)\s+от\s+(\d{4})\s*г")
+
+
+def _by_promulgation(
+    text: str, tail: tuple[str, str | None, int, bool], registry: Registry
+) -> tuple[str, str | None, int, bool]:
+    """The act a citation names with its promulgation: "чл. 34 от Административнопроцесуалния
+    кодекс (обн., ДВ, бр. 90 от 1979 г.; …)" (ЗМ 1998, ПЗР § 7, as ДВ бр. 30/2006 renamed
+    every „Закона за административното производство“): the issue is of the act cited, the
+    name of its successor (AI review round 4)."""
+    m = _PROMULGATED_RE.match(text, tail[2])
+    named = registry.get(tail[0]) if tail[0] in registry else None
+    if m is None or named is None or named.promulgated is None or not named.promulgated.verified:
+        return tail
+    issue = (int(m.group(1)), int(m.group(2)))
+    if (named.promulgated.number, named.promulgated.year) == issue:
+        return tail
+    other = next((a for a in registry.acts if a.promulgated is not None
+                  and (a.promulgated.number, a.promulgated.year) == issue), None)  # fmt: skip
+    return (other.slug if other else UNRESOLVED, tail[1], tail[2], False)
+
+
 def _act_before_exception(
     text: str, pos: int, registry: Registry, self_slug: str
 ) -> tuple[str, str | None] | None:
@@ -773,6 +795,8 @@ def extract_refs(
             # данъчните складове" (ЗВНАУА чл. 3, т. 2): a note on the unit before its act
             end = mnote.end()
         tail = _act_tail(text, end, registry, act)
+        if tail is not None and tail[0] != UNRESOLVED:
+            tail = _by_promulgation(text, tail, registry)
         if (
             tail is not None
             and cm.targets[0].start[0].t in ("para", "item")

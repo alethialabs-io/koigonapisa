@@ -2733,6 +2733,16 @@ def build_findings(
             # (ЗППК чл. 51, ДВ бр. 27/2016, § 21: the list is a picture in ДВ's HTML): the
             # cited point may well be in the list the text does not hold
             facts.append("partial")
+        if (
+            kind == "dangling"
+            and tc.seed is not None
+            and (said := _words_enacted(c, r, src_unit)) is not None
+            and said < tc.history.base_in_force
+        ):
+            # ЗНСО чл. 48, ал. 3 (2015) → ЗДСл чл. 29, ал. 3, rebuilt from a seed of 2020 (ДВ
+            # бр. 7/2018 made чл. 29 one paragraph): the cited unit may have stood when the
+            # words were written, before the earliest text we hold (AI review, sample 7)
+            facts.append("before-seed")
         if (unknown_base(tc) or unknown_base(c)) and "partial" in facts:
             # an act whose earliest text is not available: a partial fact may be a unit
             # whose words we do not hold (#138); the finding is a signal at most
@@ -3151,6 +3161,17 @@ def _finding(
             f" text ({sc.base.short[5:]}, seed), not from ДВ; later amendments were applied"
             " from ДВ."
         )
+    if sc is not None and "before-seed" in facts:
+        bg += (
+            f" Цитиращият текст е по-стар от {when}, най-ранния текст на {tc.short}, с който"
+            " разполагаме: цитираната разпоредба може да е съществувала тогава. Проблемът е"
+            " за проверка."
+        )
+        en += (
+            f" The citing text is older than {sc.history.base_in_force}, the earliest text of"
+            f" {tc.short} we hold: the cited provision may have existed then, so this is a"
+            " signal."
+        )
     uc = tc if unknown_base(tc) else c if unknown_base(c) else None
     if uc is not None and "unknown" in facts:
         frm = uc.base.dv
@@ -3333,7 +3354,7 @@ def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probabl
     finding that rests on a unit of an act whose earliest text is not available, partly
     rebuilt, is a signal (``unknown``, #138)."""
     del c  # until review data exists, every other kernel-checked finding is probable
-    return "signal" if "unknown" in facts else "probable"
+    return "signal" if "unknown" in facts or "before-seed" in facts else "probable"
 
 
 def unknown_base(c: Consolidated) -> bool:

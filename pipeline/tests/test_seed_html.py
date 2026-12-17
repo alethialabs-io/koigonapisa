@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from murtvi.amend.engine import ActState
 from murtvi.export.build import seed_state
 from murtvi.parse.seed import apis_html_text, read_note, read_seed
@@ -267,3 +269,45 @@ def test_a_section_of_another_act_cited_without_its_part() -> None:
     assert (tgts["chl-1"].act, tgts["chl-1"].slug) == ("zsch", "dr/par-1/t-2")
     assert tgts["chl-2"].act == "unresolved"
     lean.build_corpus([p.act() for p in ps])  # every § cited in the corpus has its part
+
+
+@pytest.mark.parametrize(("year", "tier"), [(2019, "signal"), (2026, "probable")])
+def test_a_unit_never_in_the_seed_cited_before_the_seed_is_a_signal(year: int, tier: str) -> None:
+    # ЗНСО чл. 48, ал. 3 (2015) → ЗДСл чл. 29, ал. 3, rebuilt from a seed of 2020: the unit
+    # may have stood when the words were written (AI review, sample 7)
+    from murtvi.certify import lean
+    from murtvi.export.build import Recipe, consolidate_sources, finish_act, prepare_act
+    from murtvi.model import DvIssue
+    from murtvi.refs.registry import load_registry
+    from murtvi.timeline import Source as Src
+
+    registry = load_registry()
+    doc = read_seed(apis_html_text(HTML.encode()), type_word="КОДЕКС")
+    sha = "0" * 64
+    seed_src = Src(id="seed-nk", title="seed", short="seed МП", dv=doc.last, url="u",
+                   sha256=sha, id_mat=0, seed=True)  # fmt: skip
+    nk = consolidate_sources(
+        slug="nk", short="НК", title="Наказателен кодекс", kind="kodeks",
+        base=(seed_src, doc.lines), amendments=[], seed=doc,
+        recipe=Recipe("nk", {}, [], seed={"inForce": "2026-06-20"}),
+    )  # fmt: skip
+    day = f"{year}-07-08"
+    zpp_src = Src(id="zpp", title="Закон за примерните препратки", short="ЗПП",
+                  dv=DvIssue(year=year, number=12, date=day), url="u", sha256=sha,
+                  id_mat=0)  # fmt: skip
+    zpp = consolidate_sources(
+        slug="zpp", short="ЗПП", title="Закон за примерните препратки", kind="zakon",
+        base=(zpp_src, ["ЗАКОН", "за примерните препратки",
+                        "Чл. 1. Прилага се чл. 1, ал. 5 от Наказателния кодекс.",
+                        "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+                        "§ 1. Законът влиза в сила от деня на обнародването му в „Държавен "
+                        "вестник“."]),
+        amendments=[],
+    )  # fmt: skip
+    p_nk, p_zpp = prepare_act(nk, registry, "2026-12-14"), prepare_act(zpp, registry, "2026-12-14")
+    corpus = lean.build_corpus([p_nk.act(), p_zpp.act()])
+    targets = {"nk": (nk, p_nk.units), "zpp": (zpp, p_zpp.units)}
+    act = finish_act(p_zpp, "2026-12-14", corpus=corpus, targets=targets)
+    (f,) = [f for f in act.findings if f.tgt.slug == "chl-1/al-5"]
+    assert (f.kind, f.tier) == ("dangling", tier)
+    assert ("може да е съществувала" in f.explanation.bg) == (tier == "signal")

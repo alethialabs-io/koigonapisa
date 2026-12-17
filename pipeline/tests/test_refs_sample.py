@@ -217,3 +217,24 @@ def test_ai_review_round3_citations(registry):
              bases=(parse_path("чл. 23, ал. 1"),))  # fmt: skip
     assert [s for _, s in rs] == ["chl-23/al-1/t-2", "chl-23/al-1/t-4", "chl-23/al-1/t-4/b-b/b-aa",
                                   "chl-23/al-1/t-4/b-b/b-bb", "chl-23/al-1/t-5"]  # fmt: skip
+
+
+def test_ai_review_round3_zdkisdpki(registry):
+    """AI review round 3, ЗДКИСДПКИ causes 1, 2 and 9."""
+    # чл. 194а, ал. 1, т. 2: the act's name in the nominative before „с изключение на“
+    text = ("договорен фонд, за който се прилага Законът за задълженията и договорите, с "
+            "изключение на чл. 359, ал. 2 и 3, чл. 360, чл. 362, чл. 363, букви „в“ и „г“ и чл. "
+            "364, доколкото в този закон не е предвидено друго.")  # fmt: skip
+    rs = got(text, registry, src="чл. 194а, ал. 1, т. 2", act="zdkisdpki")
+    assert {a for a, _ in rs} == {"zzd"} and ("zzd", "chl-364") in rs
+    # чл. 24ж, ал. 1: „от същото приложение“ is the annex cited before, not the article
+    text = ("по т. 1 от приложението по чл. 24д, ал. 1, като временно спре емитирането или "
+            "използва други инструменти по т. 2 – 8 от същото приложение, като прилага чл. 24д, "
+            "ал. 2.")  # fmt: skip
+    rs = got(text, registry, src="чл. 24ж, ал. 1", act="zdkisdpki")
+    assert not any(s.startswith("chl-24zh") for _, s in rs)
+    # § 1, т. 47 ДР: „на§ 1,ал. 1“, a space left out
+    text = ("„Централен депозитар на ценни книжа“ е понятие по смисъла на§ 1,ал. 1, т. 2 от "
+            "допълнителните разпоредби на Закона за пазарите на финансови "
+            "инструменти.")  # fmt: skip
+    assert got(text, registry, src="§ 1, т. 47", act="zdkisdpki") == [("zpfi", "dr/par-1/al-1/t-2")]

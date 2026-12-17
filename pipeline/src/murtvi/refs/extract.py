@@ -44,7 +44,10 @@ UNRESOLVED = "unresolved"
 
 _KW_START = re.compile(
     r"(?<![\w.])(?:чл\.|член|ал\.|алинея|алинеи|т\.|точка|точки|б\.|буква|букви|подб\.|подбуква"
-    r"|подбукви|§|параграф)",
+    r"|подбукви|§|параграф)"
+    # "по смисъла на§ 1,ал. 1, т. 2 от допълнителните разпоредби на Закона за пазарите на
+    # финансови инструменти" (ЗДКИСДПКИ § 1, т. 47 ДР): a space left out before the sign
+    r"|(?<=[а-я])§(?=\s*\d)",
     re.IGNORECASE,
 )
 _SELF_RE = re.compile(
@@ -177,6 +180,8 @@ _OF_ANNEX_RE = re.compile(
     r"\s*,?\s*(?:от|на|в|към)\s+(?:(?:раздел|част)\s+[IVXLCDM\d]+[А-Яа-я]?\s*,?\s+(?:от|на|към)\s+)?"
     # "т. 3 – 10 от Приложение І на Регламент (ЕО) № 110/2008" (ЗВСН чл. 129): an EU act's
     # annex, capitalised and numbered in Roman
+    # "по т. 2 – 8 от същото приложение" (ЗДКИСДПКИ чл. 24ж, ал. 1): the annex cited before
+    r"(?:същото\s+|същите\s+)?"
     r"(?:[Пп]риложение|[Пп]риложения)(?:\s+№\s*\d+[а-я]?|\s+[IVXІ]+[A-ZА-Я]?(?![\w-]))?"
     r"(?:\s+(?:от|към|на)\s+[^,;.()]*?(?=[,;.()]|$))?"
 )
@@ -302,6 +307,15 @@ def _act_before_exception(
     m = re.search(r",\s*с\s+изключение\s+на\s+$", text[:pos])
     if m is None:
         return None
+    # "за който се прилага Законът за задълженията и договорите, с изключение на чл. 359"
+    # (ЗДКИСДПКИ чл. 194а, ал. 1, т. 2): the act's name in the nominative, with no "от"
+    for mn in re.finditer(
+        r"(?<!\w)(?=(?:Законът|Кодексът)\s)", text[max(0, m.start() - 160) : m.start()]
+    ):
+        at = max(0, m.start() - 160) + mn.start()
+        nm = registry.match_at(text, at)
+        if nm is not None and nm.end == m.start() and nm.slug != self_slug:
+            return nm.slug, nm.text
     for lk in reversed(list(re.finditer(r"\s+(?:от|на)\s+(?=[А-Я])", text[: m.start()]))):
         if re.search(r"по\s+смисъла$", text[: lk.start()]):
             # "за туристически пакети по смисъла на Закона за туризма, с изключение на чл. 47,

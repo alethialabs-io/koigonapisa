@@ -183,6 +183,11 @@ def _joined(raw: list[str], i0: int, n: int) -> str:
     return normalize_inline(out)
 
 
+_LIST_DECREE_RE = re.compile(
+    r"Да\s+се\s+обнародват\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s*:"
+)
+
+
 def _ukaz_alone(raw: list[str], k: int) -> bool:
     """„УКАЗ“ on a line of its own, its number on the next line that is not empty."""
     if not _UKAZ_ALONE_RE.match(raw[k]):
@@ -202,7 +207,30 @@ def blocks(raw: list[str]) -> list[Block]:
             continue  # a decree that promulgates no act of the Народно събрание
         i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
         out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None))
-    return out
+    if not any(_LIST_DECREE_RE.search(_joined(raw, k, 6)) for k in starts):
+        return out
+    # „Да се обнародват в Държавен вестник: 1. … 6. Законът за изменение … 7. …“ (ДВ бр.
+    # 21/1990): one decree for several acts, each set out after it under its „ЗАКОН“ heading
+    taken = [(b.i0, b.i1) for b in out]
+    heads = [k for k, x in enumerate(raw) if x.strip() == "ЗАКОН"
+             and not any(a <= k <= b for a, b in taken)]  # fmt: skip
+    for j, i0 in enumerate(heads):
+        nxt = min([h for h in heads[j + 1 :]] + [s for s in starts if s > i0] + [len(raw)])
+        n = 0
+        while (
+            i0 + 1 + n < len(raw)
+            and n < 4
+            and raw[i0 + 1 + n].strip()
+            and not re.match(r"^(?:Чл\.|Глава|Г\s?л\s?а\s?в\s?а|Раздел|ОБЩИ)", raw[i0 + 1 + n])
+        ):
+            n += 1
+        title = _joined(raw, i0 + 1, n).strip()
+        if not title.startswith("за "):
+            continue
+        i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
+        out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, f"Законът {title}",
+                         i1 is not None))  # fmt: skip
+    return sorted(out, key=lambda b: b.i0)
 
 
 def nominative(title: str) -> str:

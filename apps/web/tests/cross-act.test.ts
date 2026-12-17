@@ -405,6 +405,15 @@ describe("cross-act findings", { timeout: 30_000 }, () => {
     expect(al2?.versions.some((v) => v.status === "repealed" && v.span.from === "1999-07-02")).toBe(true);
   });
 
+  it("ЗДАНС: ДР § 1, т. 5 follows the anti-corruption law through its renames (ДВ бр. 84/2023 – 51/2026)", () => {
+    const z = getAct("zdans")!;
+    expect(z, "ЗДАНС is in the corpus").toBeDefined();
+    const v = z.units.find((u) => u.slug === "dr/par-1/t-5")!.versions;
+    // бр. 84/2023, § 23, т. 3, б. „б“: т. 15 of the old law's ДР becomes т. 9 of the new one's
+    expect(v.find((x) => x.span.from === "2023-10-06")?.text ?? "").toContain("§ 1, т. 9 от допълнителните разпоредби");
+    expect(v.at(-1)!.text ?? "").toContain("§ 1, т. 8 от допълнителните разпоредби на Закона за противодействие на корупцията сред лица, заемащи публични длъжности");
+  });
+
   it("ЗППЦК: units the ДВ reads otherwise than word for word (ДВ бр. 39/2005, 52/2007, 42/2016, 64/2020)", () => {
     const zppck = getAct("zppck")!;
     const unit = (slug: string) => zppck.units.find((u) => u.slug === slug)!;

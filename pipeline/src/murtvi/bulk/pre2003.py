@@ -80,7 +80,7 @@ _UKAZ_NUMBER_RE = re.compile(r"^[^\s\d]{0,3}\s*\d+\s*$")
 #: also set in capitals or letter-spaced („П р е д с е д а т е л …“, the 1990s issues), or
 #: signed for the chair („За председател на Народното събрание:“, ДВ бр. 23/1999)
 _CHAIR_RE = re.compile(
-    r"(?:^|(?<=[.:]\s))(?:За\s+)?П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+на\s+(?:Великото\s+)?"
+    r"(?:^|(?<=[.:]\s))(?:За\s+)?П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+[нк]а\s+(?:Великото\s+)?"
     r"[Нн]ародно(?:то)?\s+събрание",
     re.IGNORECASE,
 )
@@ -207,7 +207,7 @@ def blocks(raw: list[str]) -> list[Block]:
             continue  # a decree that promulgates no act of the Народно събрание
         i1 = next((k for k in range(i0 + 1, nxt) if _CHAIR_RE.search(raw[k])), None)
         out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None))
-    if not any(_LIST_DECREE_RE.search(_joined(raw, k, 6)) for k in starts):
+    if not any(_LIST_DECREE_RE.search(_joined(raw, k, 16)) for k in starts):
         return out
     # „Да се обнародват в Държавен вестник: 1. … 6. Законът за изменение … 7. …“ (ДВ бр.
     # 21/1990): one decree for several acts, each set out after it under its „ЗАКОН“ heading
@@ -236,7 +236,9 @@ def blocks(raw: list[str]) -> list[Block]:
 def nominative(title: str) -> str:
     """„Законът за X“ → „Закон за X“ (the promulgating decree names the act so); OCR may
     glue the article to „за“ („Законътза авторското право …“, ДВ бр. 56/1993)."""
-    t = re.sub(r"^(Закон|Кодекс)ът(?=за\s)", r"\1ът ", normalize_inline(title))
+    # and read „н“ as „к“ („Закокът за Конституционен съд“, ДВ бр. 67/1991)
+    t = re.sub(r"^Зако[кн]ът", "Законът", normalize_inline(title))
+    t = re.sub(r"^(Закон|Кодекс)ът(?=за\s)", r"\1ът ", t)
     return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", t)
 
 
@@ -244,9 +246,13 @@ _OCR_DIGITS = str.maketrans({"б": "6", "З": "3", "з": "3", "О": "0", "о": "
 _OCR_NUMBER_RE = re.compile(r"(?m)^(Чл\.\s*|§\s*)([0-9бЗзОоlI]{1,4})(?=[а-я]?\.(?:\s|$))")
 
 
+_OCR_ART_RE = re.compile(r"(?m)^Ч\s?[лпn]\s?\.\s*(?=[0-9бЗзОо])")
+
+
 def ocr_numbers(text: str) -> str:
-    """An article's or a §'s number as OCR misreads its digits („Чл. б.“, „Чл. 4З.“): the
+    """An article's or a §'s number as OCR misreads it („Чл. б.“, „Чл. 4З.“, „Чп. 6.“): the
     letters that look like digits read as those digits, at the start of a line only."""
+    text = _OCR_ART_RE.sub("Чл. ", text)
     return _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
 
 

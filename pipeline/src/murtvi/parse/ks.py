@@ -39,7 +39,8 @@ from murtvi.parse.amending import AmendOp, _citations, _expand
 from murtvi.parse.normalize import normalize_inline
 
 _OPERATIVE_RE = re.compile(
-    r"\bРЕШИ\s*:(?P<body>.*?)(?=Решението\s+е\s+подписано|Председател\s*:|ОСОБЕНО\s+МНЕНИЕ|$)",
+    # „Р Е Ш И :“ as ДВ sets it letter-spaced (бр. 8/1999)
+    r"\bР\s?Е\s?Ш\s?И\s*:(?P<body>.*?)(?=Решението\s+е\s+подписано|Председател\s*:|ОСОБЕНО\s+МНЕНИЕ|$)",
     re.S,
 )
 _VOIDS_RE = re.compile(
@@ -227,10 +228,40 @@ def _split_partial(chunk: str) -> tuple[str, list[tuple[str, str | None, str | N
     return whole, parts
 
 
+#: "Обявява за противоконституционни следните разпоредби от Закона за администрацията (ДВ,
+#: бр. 130 от 1998 г.): – чл. 20, ал. 6 в частта ѝ относно думите „…“; – чл. 29, ал. 5, и –
+#: § 1 от преходните и заключителните разпоредби." (КС, Решение № 2/1999, ДВ бр. 8/1999):
+#: the act first, then its provisions in a dashed list
+_LISTED_RE = re.compile(
+    r"Обявява\s+за\s+противоконституцион\w*\s+следните\s+разпоредби\s+(?:от|на)\s+"
+    r"(?P<act>[^():]+?)\s*(?:\([^()]*\))?\s*:\s*(?P<items>[–—-].*?)"
+    r"(?=\s+(?:Обявява|Отхвърля|Отменя|Прекратява|Оставя)\b|$)",
+    re.S,
+)
+
+
+def _one_by_one(text: str) -> str:
+    """A dashed list of an act's provisions (:data:`_LISTED_RE`) as one voiding each, the
+    act named after each provision and its qualifier after the act, as rulings write it."""
+
+    def each(m: re.Match[str]) -> str:
+        out = []
+        for part in re.split(r"\s*[–—-]\s*(?=чл\.|§|ал\.)", m["items"]):
+            item = re.sub(r"[;.,]?\s*(?:,\s*)?(?:и)?\s*$", "", part.strip(" –—-")).strip()
+            if not item:
+                continue
+            q = re.search(r"\s+(?:в\s+частта|относно\s+думат?[аи])", item)
+            what, qual = (item[: q.start()], item[q.start() :]) if q else (item, "")
+            out.append(f"Обявява за противоконституционни {what} от {m['act']}{qual}.")
+        return " ".join(out)
+
+    return _LISTED_RE.sub(each, text)
+
+
 def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
     """Ops (``repeal`` with note ``ks-voided``, or ``unparsed``) that the ruling in
     ``lines`` imposes on the act called by any of ``names`` (genitive forms)."""
-    text = normalize_inline(" ".join(lines))
+    text = _one_by_one(normalize_inline(" ".join(lines)))
     m = _OPERATIVE_RE.search(text)
     if m is None:
         return []

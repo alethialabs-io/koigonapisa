@@ -290,3 +290,17 @@ def test_a_pdf_cut_law_never_takes_a_curated_slug() -> None:
                     names=[], first_seen="", last_seen="", amended=False, evidence="",
                     status="")  # fmt: skip
         assert slug_for(a, t) not in curated
+
+
+def test_a_decree_further_down_than_16_lines() -> None:
+    """ДВ бр. 153/1998, УКАЗ № 428 (ЗЧРБ): the page's running head and another column's
+    lines stand between the УКАЗ and „Да се обнародва …“."""
+    text = "\n".join(["УКАЗ № 428", "", "СТР. 43", *[f"ред {k}" for k in range(12)],
+                      "П О С Т А Н О В Я В А М :",
+                      "Да се обнародва в „Държавен вестник“ Зако-",
+                      "нът за чужденците в Република България, приет",
+                      "от XXXVIII Народно събрание",
+                      "Чл. 1. Текст.",
+                      "Председател на Народното събрание: Й. Соколов"])  # fmt: skip
+    (b,) = pre.blocks(raw_lines(text))
+    assert pre.nominative(b.title) == "Закон за чужденците в Република България"

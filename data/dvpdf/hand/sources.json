@@ -1,0 +1,65 @@
+{
+ "1998-153-zchrb.txt": {
+  "issue": "бр. 153/1998",
+  "idFileAtt": 204243,
+  "sha256": "0910f4f9c42d631740e7b78d7b577092777804bac7a2ddce95edb9f24f61725c",
+  "pages": [
+   43,
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "title": "Законът за чужденците в Република България",
+  "from": "the PDF's text layer, its lines set in reading order: on p. 43 the layer gives глава втора and чл. 8 – 10 (the page's third column) before the decree's end and глава първа; the issue's other acts are cut from the layer as usual"
+ },
+ "1999-008-ks-2.txt": {
+  "issue": "бр. 8/1999",
+  "idFileAtt": 182007,
+  "sha256": "fc39440ba658135574f591ab80f8eb156f33d346b629c7c7ed4291b717f53166",
+  "pages": [
+   1,
+   6
+  ],
+  "title": "Решение № 2 от 21 януари 1999 г. по конституционно дело № 33 от 1998 г.",
+  "kind": "ks",
+  "from": "the heading and the operative part, from the PDF's text layer (its „є“ is the font's „ѝ“); the issue's other materials are not cut from this PDF"
+ },
+ "2001-042-zid-zchrb.txt": {
+  "issue": "бр. 42/2001",
+  "idFileAtt": 136120,
+  "sha256": "26c21527e8059822ad15c1eb7f5d6c91a830f85f852830856f2a30ffa1c37e2d",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "title": "Законът за изменение и допълнение на Закона за чужденците в Република България"
+ },
+ "2001-099-zid-za.txt": {
+  "issue": "бр. 99/2001",
+  "idFileAtt": 139566,
+  "sha256": "f52665065fdca545ad14ef66bda90048658c221d4f0e7ff008d8209211378855",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "title": "Законът за изменение и допълнение на Закона за администрацията"
+ },
+ "2001-101-popr-zid-za.txt": {
+  "issue": "бр. 101/2001",
+  "idFileAtt": 140895,
+  "sha256": "c19f1ffe00b4501eadc56804af1275800edabcac97c3e422032b804fc211685a",
+  "pages": [
+   14
+  ],
+  "title": "Поправка в Закона за изменение и допълнение на Закона за администрацията (ДВ, бр. 99 от 2001 г.)",
+  "kind": "correction"
+ }
+}

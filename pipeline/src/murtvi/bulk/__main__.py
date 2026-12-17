@@ -337,6 +337,13 @@ def pre2003(
     show: Annotated[
         str, typer.Option(help="YEAR-NUMBER[:REGEX] …: print an issue's acts and lines; exit.")
     ] = "",
+    pages: Annotated[
+        Path | None,
+        typer.Option(
+            help="With --show: each issue's OCR text and sha256 per page, and the "
+            "images of the pages its REGEX matches, under this folder."
+        ),
+    ] = None,
 ) -> None:
     """Every law in force promulgated before ДВ HTML, not curated: its base and its amending
     acts before 2003 cut from the issue PDFs (bulk.pre2003), or the reason it is held back."""
@@ -368,12 +375,18 @@ def pre2003(
             ocr_show = ocr_text
         rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text, ocr=ocr_show,
                         text_columns=lambda p: issue_text(p, columns=True), log=typer.echo,
-                        known=pre.known_files(manifest))  # fmt: skip
+                        known=pre.known_files(manifest),
+                        hand=pre.hand_texts(manifest.parent.parent / "dvpdf" / "hand"))  # fmt: skip
         for spec in show.split():
             key, _, pat = spec.partition(":")
+            key, _, span = key.partition("@")  # „1998-153@6103-6937“: those lines whole
             col = 1 if key.endswith("c") else 0  # „1998-58c“: the column order
             y, n = (int(x) for x in key.rstrip("c").split("-"))
             ip = rd.issue(n, y)
+            if pages is not None and (n, y) in rd._path:
+                from murtvi.bulk.ocr import ocr_pages  # noqa: PLC0415
+
+                ocr_pages(rd._path[(n, y)], pages / f"{y}-{n:03}", pat or "(?!)")
             raw, vocab, bs = rd._get(ip, col)
             typer.echo(f"\n## бр. {n}/{y}: {len(raw)} lines, {len(bs)} acts: "
                        f"{[(b.i0, b.i1, b.closed, b.title[:80]) for b in bs]}")  # fmt: skip
@@ -384,7 +397,10 @@ def pre2003(
             rx = re.compile(pat or r"(?i)у\s?к\s?а\s?з|обнародва|председател", re.I)
             near = sorted({j for i, x in enumerate(raw) if rx.search(x)
                            for j in range(i - 2, i + 3) if 0 <= j < len(raw)})  # fmt: skip
-            for j in near[:160]:
+            if span:
+                lo, hi = (int(x) for x in span.split("-"))
+                near = list(range(max(0, lo), min(len(raw), hi + 1)))
+            for j in near[: 2000 if span else 160]:
                 typer.echo(f"{j:6} {raw[j][:200]}")
         return
 
@@ -411,7 +427,8 @@ def pre2003(
     fx.refetch_missing = True  # the committed manifests name pages a runner's store may lack
     rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text, ocr=ocr_fn,
                     text_columns=lambda p: issue_text(p, columns=True),
-                    log=typer.echo, known=pre.known_files(manifest))  # fmt: skip
+                    log=typer.echo, known=pre.known_files(manifest),
+                        hand=pre.hand_texts(manifest.parent.parent / "dvpdf" / "hand"))  # fmt: skip
     t0 = time.monotonic()
     results = []
     for a in todo:

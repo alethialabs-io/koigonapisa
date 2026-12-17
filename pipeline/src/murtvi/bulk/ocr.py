@@ -46,4 +46,33 @@ def ocr_text(pdf: Path) -> str:
     return "\n\n".join(t.replace("\f", "") for t in texts) + "\n"
 
 
-__all__ = ["ocr_text"]
+def ocr_pages(pdf: Path, out: Path, keep: str) -> None:
+    """For hand-checking: every page's OCR text as ``p-NNN.txt`` under ``out``, the PDF's
+    sha256 in ``sha256``, and the image (150 dpi, grey) of each page whose OCR text matches
+    the regex ``keep`` as ``p-NNN.png``."""
+    import hashlib  # noqa: PLC0415
+    import re  # noqa: PLC0415
+
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "sha256").write_text(hashlib.sha256(pdf.read_bytes()).hexdigest() + "\n")
+    rx = re.compile(keep)
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(
+            ["pdftoppm", "-r", str(DPI), "-gray", "-png", str(pdf), f"{d}/p"],
+            check=True,
+            capture_output=True,
+        )
+        pages = sorted(Path(d).glob("p-*.png"))
+        with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
+            texts = list(ex.map(_page, pages))
+        for k, t in enumerate(texts, 1):
+            (out / f"p-{k:03}.txt").write_text(t.replace("\f", ""), encoding="utf-8")
+            if rx.search(t):
+                subprocess.run(
+                    ["pdftoppm", "-r", "150", "-gray", "-png", "-singlefile", "-f", str(k),
+                     "-l", str(k), str(pdf), str(out / f"p-{k:03}")],
+                    check=True, capture_output=True,
+                )  # fmt: skip
+
+
+__all__ = ["ocr_pages", "ocr_text"]

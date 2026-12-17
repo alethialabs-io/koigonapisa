@@ -737,3 +737,11 @@ def test_zlz_cites_the_labour_code_misprinted(registry):
         registry, act="zlz",
     )  # fmt: skip
     assert (r.act, format_path(r.path)) == ("kt", "чл. 137")
+
+
+def test_the_regulation_named_before_is_not_the_citing_act(registry):
+    # ЗЗО ДР § 1б, т. 2, б. „а“: "… член 2 от Регламент (ЕО) № 883/2004 и които са осигурени лица
+    # по смисъла на член 1, буква „в“ от посочения регламент"
+    (r,) = refs("които са осигурени лица по смисъла на член 1, буква „в“ от посочения регламент, и",
+                registry, act="zzo")  # fmt: skip
+    assert r.act != "zzo"

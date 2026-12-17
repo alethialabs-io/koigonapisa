@@ -509,7 +509,10 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             ):  # fmt: skip
                 # „Създават се чл. 63а - 63г:“ with ДВ's closing quote after чл. 63в and чл.
                 # 63г set after it (ДВ бр. 70/2008, § 58, ЗПБ): the new articles run on
-                # until the amending act's next §
+                # until the amending act's next §; the early closing quote goes, so that the
+                # new text reads as one quote
+                if not spilled and spill.quoted[-1].endswith(("“", "”")):
+                    spill.quoted[-1] = spill.quoted[-1][:-1]
                 spill.quoted.append(line)
                 spilled = True
                 i += 1

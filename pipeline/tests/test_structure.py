@@ -164,6 +164,6 @@ def test_new_articles_after_a_closing_quote_set_too_early():
                            "(2) Пет.",
                            "§ 59. В чл. 65 думите „и/или“ се заменят с „и“."])[0]  # fmt: skip
     (u,) = [u for u in act.units if u.slug == "par-58"]
-    assert u.quoted == ["„Чл. 63а. Едно.", "Чл. 63б. Две.", "Чл. 63в. Три.“",
+    assert u.quoted == ["„Чл. 63а. Едно.", "Чл. 63б. Две.", "Чл. 63в. Три.",
                         "Чл. 63г. (1) Четири.", "(2) Пет."]  # fmt: skip
     assert "par-59" in [x.slug for x in act.units]

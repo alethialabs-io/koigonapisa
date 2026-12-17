@@ -2824,6 +2824,9 @@ def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: st
         vs = src_unit.versions
         k = vs.index(v)
         quote = _fold_ws(r.quote or "")
+        # a whole restatement of the unit or one that holds it („Алинея 2 се изменя така:
+        # …“) enacts its words anew; a change of other words in it („думите … се
+        # заменят“, „добавя се …“) does not (coordinator, 17.12.2026)
         while (
             quote
             and k > 0
@@ -2831,6 +2834,7 @@ def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: st
             and vs[k - 1].span.to == vs[k].span.from_
             and quote in _fold_ws(vs[k - 1].text or "")
             and quote in _fold_ws(vs[k].text or "")
+            and not _restated(c, r.src.slug, vs[k].span.from_)
         ):
             k -= 1
         return vs[k].span.from_
@@ -2847,6 +2851,19 @@ def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: st
     if got:
         return max(got)
     return c.promulgated.date if c.promulgated is not None else None
+
+
+def _restated(c: Consolidated, slug: str, day: str) -> bool:
+    """A step in force on ``day`` gave ``slug``, or a unit that holds it, a whole new text."""
+    for g, st in c.history.steps:
+        if (
+            st.ok
+            and st.op.kind == "replace"
+            and g.in_force == day
+            and any(slug == t or slug.startswith(t + "/") for t in st.touched)
+        ):
+            return True
+    return False
 
 
 def timing(

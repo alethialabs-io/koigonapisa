@@ -207,4 +207,9 @@ def test_the_citation_dates_from_the_first_text_that_held_its_words() -> None:
     for v, t in zip(u.versions, texts, strict=True):
         v.text = t
     r = ref("chl-5").model_copy(update={"quote": "по чл. 3, ал. 4 и 6"})
+    c.history.steps = []  # the 2026 change: „думите … се заменят“, other words
     assert text_enacted(c, r, u, "2026-12-14") == "2015-06-01"
+    # „Член 5 се изменя така: …“ in force 2026: the whole text, the range with it, anew
+    step = SimpleNamespace(ok=True, op=SimpleNamespace(kind="replace"), touched=["chl-5"])
+    c.history.steps = [(SimpleNamespace(in_force="2026-03-06"), step)]
+    assert text_enacted(c, r, u, "2026-12-14") == "2026-03-06"

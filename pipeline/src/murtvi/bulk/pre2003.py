@@ -117,6 +117,11 @@ class Block:
     title: str
     #: the chair's line was found before the next УКАЗ
     closed: bool
+    #: „ks“ (a decision of the Конституционен съд), „correction“ (a „Поправка“) or „“ (an
+    #: act with its УКАЗ); only a hand-checked transcription gives the first two
+    kind: str = ""
+    #: from a hand-checked transcription (data/dvpdf/hand): its lines are the material's
+    hand: bool = False
 
 
 @dataclass
@@ -130,6 +135,10 @@ class Cut:
     problems: list[str] = field(default_factory=list)
     #: read in column order (:func:`murtvi.parse.dvpdf.tsv_text_columns`)
     columns: bool = False
+    #: as :attr:`Block.kind`
+    kind: str = ""
+    #: as :attr:`Block.hand`
+    hand: bool = False
 
 
 @dataclass
@@ -144,6 +153,8 @@ class IssuePdf:
     cyrillic: float = 0.0
     text_layer: bool = False
     ocr: bool = False
+    #: read from a hand-checked transcription (data/dvpdf/hand)
+    hand: bool = False
     error: str | None = None
     blocks: list[str] = field(default_factory=list)
 
@@ -222,7 +233,10 @@ def blocks(raw: list[str]) -> list[Block]:
     out: list[Block] = []
     for j, i0 in enumerate(starts):
         nxt = starts[j + 1] if j + 1 < len(starts) else len(raw)
-        m = _promulgates(_joined(raw, i0, 16))
+        # a page's running head may stand between the УКАЗ and its decree (ДВ бр. 153/1998,
+        # УКАЗ № 428: „СТР. 43“ and the next column's lines): up to 24 lines, not past the
+        # next УКАЗ
+        m = _promulgates(_joined(raw, i0, min(24, nxt - i0)))
         if m is None:
             continue  # a decree that promulgates no act of the Народно събрание
         i1 = _chair_at(raw, i0 + 1, nxt)
@@ -381,8 +395,20 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
 def cut(
     raw: list[str], b: Block, issue: tuple[int, int], vocab: set[str], *, amending: bool
 ) -> Cut:
-    lines = lines_between(raw, b.i0, b.i1, vocab)
-    c = Cut(issue=issue, block=b.index, title=nominative(b.title), lines=lines)
+    if b.hand:
+        lines = [x for x in raw[b.i0 : b.i1 + 1] if x]
+    else:
+        lines = lines_between(raw, b.i0, b.i1, vocab)
+    c = Cut(issue=issue, block=b.index, title=nominative(b.title), lines=lines, kind=b.kind,
+            hand=b.hand)  # fmt: skip
+    if b.kind == "ks":
+        c.problems = (
+            [] if any(re.match(r"^Р\s*Е\s*Ш\s*И\s*:", x) for x in lines) else ["no „РЕШИ:“"]
+        )
+        return c
+    if b.kind == "correction":
+        c.problems = [] if re.search(r"да\s+се\s+чет", " ".join(lines)) else ["no „да се чете“"]
+        return c
     c.problems = check(lines, amending=amending)
     if not b.closed:
         c.problems.insert(0, "the act runs into the next УКАЗ")
@@ -391,7 +417,11 @@ def cut(
 
 def amends(b: Block, lines: list[str], keys: set[str]) -> bool:
     """Whether an act of an issue amends the law: its title says so, or one of its
-    provisions does („В Закона за X (обн., …) …“)."""
+    provisions does („В Закона за X (обн., …) …“). A decision of the Конституционен съд or
+    a „Поправка“ (hand-checked, :class:`Block`) concerns the law when it names it."""
+    if b.kind:
+        text = normalize_inline(" ".join(lines))
+        return any(_name_rx(k).search(text) for k in keys if len(k.split()) >= 3)
     t = zid_target(nominative(b.title))
     if t is not None and same_act(t, keys):
         return True
@@ -457,6 +487,8 @@ def pdf_spec(ip: IssuePdf, c: Cut, text: str) -> dict[str, Any]:
         spec["denominate"] = True
     if ip.ocr:
         spec["ocr"] = True
+    if ip.hand and c.hand:
+        spec["checked"] = HAND_LAYER_NOTE if ip.text_layer else HAND_NOTE
     if c.columns:
         spec["order"] = "columns"
     return spec
@@ -487,8 +519,11 @@ class Reader:
         ocr: Callable[[Path], str] | None = None,
         log: Callable[[str], None] = print,
         known: dict[int, int] | None = None,
+        hand: dict[str, list[HandText]] | None = None,
     ) -> None:
         self.fx = fx
+        #: the PDF's sha256 → its hand-checked materials (:func:`hand_texts`)
+        self.hand = dict(hand or {})
         self.by_issue: dict[tuple[int, int], list[Issue]] = {}
         for i in issues:
             self.by_issue.setdefault((i.number, i.year), []).append(i)
@@ -580,6 +615,14 @@ class Reader:
             ip.letters, ip.cyrillic, ip.text_layer = cyr, round(share, 3), layer
             key = (ip.number, ip.year)
             self._path[key] = path
+            if (hand := self.hand.get(f.sha256)) is not None:
+                # the materials of an issue transcribed from OCR and checked by hand against
+                # the page images (data/dvpdf/hand), pinned to this PDF by its sha256
+                ip.ocr, ip.hand = not layer, True
+                base = self._variant(text) if layer else None
+                self._variants[key] = [hand_variant(hand, base)]
+                ip.blocks = [b.title for b in self._variants[key][0][2]]
+                return
             if not layer and self.ocr is not None:
                 text = ocr_numbers(self.ocr(path))
                 ip.ocr = has_text_layer(text) and names_issue(text, ip.number)
@@ -589,7 +632,7 @@ class Reader:
                 text = ""
             self._variants[key] = [self._variant(text)]
             ip.blocks = [b.title for b in self._variants[key][0][2]]
-            if not layer and not ip.ocr:
+            if not layer and not ip.ocr and not ip.hand:
                 ip.error = "a scan without a text layer"
             return
         if ip.id_file_att is None and ip.error is None:
@@ -604,6 +647,8 @@ class Reader:
         """How many readings of the issue there are: pdftotext's order, and for an issue
         with a text layer the column order too (:func:`murtvi.parse.dvpdf.tsv_text_columns`),
         read only when the first gives a cut that fails its checks."""
+        if ip.hand:
+            return 1
         return 2 if ip.text_layer and self.text_columns is not None else 1
 
     def _get(self, ip: IssuePdf, v: int) -> tuple[list[str], set[str], list[Block]]:
@@ -615,7 +660,7 @@ class Reader:
         return vs[min(v, len(vs) - 1)]
 
     def readable(self, ip: IssuePdf) -> bool:
-        return ip.error is None and (ip.text_layer or ip.ocr)
+        return ip.error is None and (ip.text_layer or ip.ocr or ip.hand)
 
     def find(self, ip: IssuePdf, keys: set[str], *, amending: bool, v: int = 0) -> list[Cut]:
         key = (ip.number, ip.year)
@@ -717,9 +762,7 @@ def build_one(a: InForce, act: Act, rd: Reader) -> Result:
             res.unresolved.append((an, ay))
             continue
         for c in good:
-            res.amendments.append(
-                {"short": acronym(c.title), "act": c.title, "pdf": rd.keep(aip, c)}
-            )
+            res.amendments.append(_entry(c, rd.keep(aip, c)))
     if after and len(res.unresolved) > MAX_UNRESOLVED * len(after):
         res.reason = (
             f"{len(res.unresolved)} of {len(after)} amending issues before 2003 not read: "
@@ -728,6 +771,20 @@ def build_one(a: InForce, act: Act, rd: Reader) -> Result:
         return res
     res.status = "ok"
     return res
+
+
+def _entry(c: Cut, pdf: dict[str, Any]) -> dict[str, Any]:
+    """An amending material of the recipe: an act, a decision of the Конституционен съд
+    (``ks``) or a „Поправка“ of an act before it."""
+    if c.kind == "ks":
+        m = re.match(r"Решение\s+№\s*(\d+)", c.title)
+        short = f"Решение № {m[1]} на КС" if m else "Решение на КС"
+        return {"short": short, "act": c.title, "ks": True, "pdf": pdf}
+    if c.kind == "correction":
+        m = re.search(r"\bв\s+(Закона\s+за\s+.+?)\s*\(ДВ", c.title)
+        zid = acronym(re.sub(r"^Закона", "Закон", m[1])) if m else ""
+        return {"short": f"Поправка {zid}".strip(), "act": c.title, "pdf": pdf}
+    return {"short": acronym(c.title), "act": c.title, "pdf": pdf}
 
 
 def slug_hint(a: InForce) -> str:
@@ -770,6 +827,60 @@ def _row(r: Result) -> dict[str, Any]:
     return d
 
 
+HAND_NOTE = "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+HAND_LAYER_NOTE = "the PDF's text layer, set in reading order by hand (data/dvpdf/hand)"
+
+
+@dataclass
+class HandText:
+    """One material of an issue PDF, transcribed from OCR and checked by hand against the
+    page images: one paragraph a line, from its УКАЗ (or heading) to its last line."""
+
+    name: str
+    title: str
+    text: str
+    kind: str = ""
+
+
+def hand_texts(root: Path) -> dict[str, list[HandText]]:
+    """The hand-checked transcriptions under ``root`` (data/dvpdf/hand) by the sha256 of the
+    issue PDF they come from. ``sources.json`` gives, per text file, the issue, its PDF's
+    sha256, the pages read, the material's title as its decree names it and its kind
+    (:attr:`Block.kind`); a text is used only for the PDF with that sha256."""
+    src = root / "sources.json"
+    if not src.exists():
+        return {}
+    out: dict[str, list[HandText]] = {}
+    for name, s in json.loads(src.read_text(encoding="utf-8")).items():
+        text = (root / name).read_text(encoding="utf-8")
+        out.setdefault(s["sha256"], []).append(HandText(name, s["title"], text, s.get("kind", "")))
+    return out
+
+
+def hand_variant(
+    hand: list[HandText], base: tuple[list[str], set[str], list[Block]] | None = None
+) -> tuple[list[str], set[str], list[Block]]:
+    """An issue read from its hand-checked materials: their lines one after another, each
+    material a block of its own. With ``base`` (the issue's text layer, read as usual) the
+    other acts of the issue stay as the layer gives them, and a material replaces the act
+    of the same title (ЗЧРБ in ДВ бр. 153/1998, whose first page the layer reads out of
+    order)."""
+    raw: list[str] = []
+    bs: list[Block] = []
+    if base is not None:
+        mine = {nominative(h.title) for h in hand}
+        raw = [*base[0], ""]
+        bs = [b for b in base[2] if nominative(b.title) not in mine]
+    n = max((b.index for b in bs), default=-1) + 1
+    for h in hand:
+        lines = [x.strip() for x in h.text.splitlines() if x.strip()]
+        bs.append(Block(n, len(raw), len(raw) + len(lines) - 1, h.title, True,
+                        kind=h.kind, hand=True))  # fmt: skip
+        n += 1
+        raw += [*lines, ""]
+    return raw, base[1] if base is not None else vocabulary(raw), bs
+
+
 def known_files(manifest: Path) -> dict[int, int]:
     """idObj → idFileAtt of every issue an earlier run found (none when there is no run)."""
     if not manifest.exists():
@@ -789,12 +900,15 @@ def load(manifest: Path) -> dict[str, dict[str, Any]]:
 __all__ = [
     "Block",
     "Cut",
+    "HandText",
     "IssuePdf",
     "Reader",
     "Result",
     "blocks",
     "build_one",
     "check",
+    "hand_texts",
+    "hand_variant",
     "has_text_layer",
     "known_files",
     "load",

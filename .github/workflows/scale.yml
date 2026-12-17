@@ -439,7 +439,7 @@ jobs:
             cat ../data/bulk/pre2003-fetches.jsonl >> "$W/data/manifests/dv.jsonl" || true
             uv run python -m murtvi.bulk pre2003 --index x --census x --issues "$W/index/issues.jsonl" \
               --data "$W/data" --manifest ../data/bulk/pre2003.json --show "${{ needs.params.outputs.show }}" \
-              $([ "${{ needs.params.outputs.ocr }}" = true ] && echo --ocr)
+              $([ "${{ needs.params.outputs.ocr }}" = true ] && echo --ocr --pages "$W/pages")
             exit 0
           fi
           if [ "${{ needs.params.outputs.probe }}" != 0 ]; then
@@ -473,6 +473,13 @@ jobs:
             data/bulk/pre2003-fetches.jsonl
             data/dvpdf/auto
             scalework/pre2003.log
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && needs.params.outputs.show != '' && needs.params.outputs.ocr == 'true'
+        with:
+          name: pages
+          path: scalework/pages
+          if-no-files-found: ignore
           retention-days: 14
       - name: Push the cut texts and the manifest to the branch
         if: needs.params.outputs.publish == 'true'

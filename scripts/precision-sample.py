@@ -252,6 +252,20 @@ def main() -> int:
         elif not art:
             near = [s for s in units if s.split("/")[0].rsplit("-", 1)[0] == top.rsplit("-", 1)[0]]
             md.append(f"- no unit {top}; units of that kind: {len(near)}, last ones: {', '.join(near[-6:])}")
+        if f["kind"] == "pending":
+            # the clause that defers the target: the target act's own entry-into-force
+            # provisions ("Член 7, ал. 4, чл. 8, ал. 5, чл. 9 и чл. 12 – 23 влизат в сила 9
+            # месеца от обнародването …", ЗППИ ПЗР § 8), as they read on the day
+            clauses = [
+                (u["label"], at(u, day) or (u.get("versions") or [{}])[-1])
+                for u in tgt_act["units"]
+                if any(re.search(r"влиза(?:т)?\s+в\s+сила", x.get("text") or "")
+                       for x in u.get("versions") or [])
+            ]  # fmt: skip
+            md.append(f"- entry into force in {tgt_act['summary']['short']}:"
+                      + ("" if clauses else " (no provision of the act says when)"))
+            for label, v in clauses[:4]:
+                md.append(f"  - {label}: {cut(v.get('text') or '', 800)}")
         rec = recipes.get(f["tgt"]["act"])
         lbl = art["label"] if art else f["tgt"]["label"].split(",")[0].split(" от ")[0]
         if rec:

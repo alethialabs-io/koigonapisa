@@ -193,3 +193,20 @@ def test_a_law_cut_from_a_pdf_never_takes_a_published_laws_slug() -> None:
     taken: set[str] = set()
     assert [slug_for(a, taken) for a in chosen] == ["zpf", "zpf1996"]
     assert chosen[0] is new
+
+
+def test_the_decrees_of_1990_as_ocr_reads_them() -> None:
+    """ДВ бр. 10/1990, by OCR: „УКАЗ“ / „Ж 130“ on two lines, a decree that names the law and
+    ends without „приет“; „УКАЗ Фе 68“ (бр. 34/2001)."""
+    text = "\n".join(["УКАЗ", "Ж 130", "", "ПОСТАНОВЯВА:", "",
+                      "Да се обнародва в Държавен вестник Законът",
+                      "за събранията, митингите и манифестациите.", "",
+                      "ЗАКОН", "за събранията, митингите и манифестациите",
+                      "Чл. 1. Едно.", "Председател на Народното събрание", "Ст. Тодоров", "",
+                      "УКАЗ Фе 68", "Да се обнародва в „Държавен вестник“ Законът за",
+                      "електронния документ, приет от ХХХVIII Народно събрание",
+                      "Чл. 1. Едно.", "Председател на Народното събрание: Й. Соколов"])  # fmt: skip
+    bs = pre.blocks(raw_lines(text))
+    assert [b.title for b in bs] == ["Законът за събранията, митингите и манифестациите",
+                                     "Законът за електронния документ"]  # fmt: skip
+    assert all(b.closed for b in bs)

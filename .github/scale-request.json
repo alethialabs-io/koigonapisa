@@ -1,1 +1,1 @@
-{"job": "pre2003", "from_run": "49656831806", "publish": true, "ocr": true}
+{"job": "batch", "from_run": "49656831806", "as_of": "2026-12-17", "compare": "main", "shards": "16", "publish": true, "try": 1}

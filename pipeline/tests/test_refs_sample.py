@@ -296,3 +296,27 @@ def test_a_promulgation_of_another_act_of_the_same_issue(registry):
             "ДВ, бр. 112 от 1995 г.; изм., бр. 67 от 1996 г.) след думите „и при други "
             "работодатели“ се добавя „с изключение на държавните служители“.")  # fmt: skip
     assert "zvo" not in {a for a, _ in got(text, registry, src="§ 13", act="zdsl")}
+
+
+def test_al_1_of_an_article_that_never_had_alineas(registry):
+    # ЗИНЗС чл. 280 (срокът по чл. 278, ал. 1) and ЗХ чл. 103, ал. 4 (чл. 104, ал. 1): the
+    # article has one text, no алинеи; an article whose ал. 1 was repealed keeps it
+    have = {"chl-278", "chl-104", "chl-5", "chl-5/al-2"}
+    ex = lambda p: path_slug(p) in have  # noqa: E731
+    assert got("в срока по чл. 278, ал. 1", registry, src="чл. 280", exists=ex) == [
+        ("auto", "chl-278")]  # fmt: skip
+    assert got("вписванията по чл. 5, ал. 1", registry, src="чл. 9", exists=ex) == [
+        ("auto", "chl-5/al-1")]  # fmt: skip
+
+
+def test_articles_after_an_alinea_in_one_list(registry):
+    # ЗДОИ чл. 42, ал. 3: „чл. 15г, ал. 2, 15б, 15в и 16“; an алинея never has a letter, so
+    # 15б is an article and the list goes on with articles. „чл. 5, ал. 2, 3 и 7“ stays
+    have = {"chl-15g", "chl-15g/al-2", "chl-15b", "chl-15v", "chl-16", "chl-5", "chl-5/al-2",
+            "chl-5/al-3", "chl-7"}  # fmt: skip
+    ex = lambda p: path_slug(p) in have  # noqa: E731
+    assert got("Сведенията по чл. 15г, ал. 2, 15б, 15в и 16 се", registry, src="чл. 42, ал. 3",
+               exists=ex) == [("auto", "chl-15g/al-2"), ("auto", "chl-15b"), ("auto", "chl-15v"),
+                              ("auto", "chl-16")]  # fmt: skip
+    assert got("по чл. 5, ал. 2, 3 и 7 се", registry, src="чл. 9", exists=ex) == [
+        ("auto", "chl-5/al-2"), ("auto", "chl-5/al-3"), ("auto", "chl-5/al-7")]  # fmt: skip

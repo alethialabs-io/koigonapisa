@@ -71,11 +71,13 @@ _VIEWSTATE_RE = re.compile(
 _DOWNLOAD_RE = re.compile(
     r"oamSubmitForm\('broi_form','(broi_form:dataTable1:\d+:_idJsp\d+)',null,\[\['id_'"
 )
-_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?З\s*№\s*\d+")
-#: also set in capitals or letter-spaced („П р е д с е д а т е л …“, the 1990s issues)
+#: „УКАЗ № 275“; OCR of the scans of 1990–1993 reads „№“ as „Ж“, „N“ or „No“
+_UKAZ_RE = re.compile(r"^У\s?К\s?А\s?З\s*(?:№|Ж|N[oо]?|Н[oо])\s*\d+")
+#: also set in capitals or letter-spaced („П р е д с е д а т е л …“, the 1990s issues), or
+#: signed for the chair („За председател на Народното събрание:“, ДВ бр. 23/1999)
 _CHAIR_RE = re.compile(
-    r"(?:^|(?<=[.:]\s))П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+на\s+(?:Великото\s+)?"
-    r"Народното\s+събрание",
+    r"(?:^|(?<=[.:]\s))(?:За\s+)?П\s*р\s*е\s*д\s*с\s*е\s*д\s*а\s*т\s*е\s*л\s+на\s+(?:Великото\s+)?"
+    r"[Нн]ародно(?:то)?\s+събрание",
     re.IGNORECASE,
 )
 _PROMULGATE_RE = re.compile(
@@ -211,13 +213,22 @@ def renamed(bs: list[Block], keys: set[str]) -> Block | None:
     """The act of the base issue when the law has been renamed since („Законът за
     нотариусите“, ДВ бр. 104/1996, is the Закон за нотариусите и нотариалната дейност; the
     census knows a law by the names of its notes since 2003): when no act carries one of
-    its names, the one act of the issue that is not an amending, ratifying or budget law, or
-    of several the one most like its title (ratio ≥ 0.6, ahead of the next by 0.1)."""
+    its names, the one act of the issue that is not an amending, ratifying or budget law
+    (its name like the law's, ratio ≥ 0.55), or of several the one most like its title
+    (ratio ≥ 0.6, ahead of the next by 0.1). A wrong pick shows in the failed steps: in run
+    49827738351 ЗЗДПДПОРДМУ, ЗЗВВХВС and ЗПСК took another law of their issue."""
     if any(same_act(nominative(b.title), keys) for b in bs):
         return None
     cands = [b for b in bs if not _NOT_A_BASE_RE.match(normalize_inline(b.title))]
     if len(cands) == 1:
-        return cands[0]
+        # one new law in the issue, but still a law of a like name: the Закон за
+        # защитените територии is no other law of бр. 133/1998 renamed
+        k0 = name_key(cands[0].title)
+        like = max(SequenceMatcher(None, k0, k).ratio() for k in keys)
+        # „Законът за патентите“ (ДВ бр. 27/1993) is the start of the Закон за патентите и
+        # регистрацията на полезните модели
+        prefix = any(k.startswith(k0 + " ") for k in keys)
+        return cands[0] if like >= 0.55 or prefix else None
     scored = sorted(
         ((max(SequenceMatcher(None, name_key(b.title), k).ratio() for k in keys), b)
          for b in cands),
@@ -228,10 +239,26 @@ def renamed(bs: list[Block], keys: set[str]) -> Block | None:
     return None
 
 
+def own_lines(lines: list[str]) -> list[str]:
+    """The lines of an act that are its own, not quoted new text of another act: „„Глава
+    дванадесета / … / Чл. 158. …“ in the ЗННД's ПЗР (ДВ бр. 104/1996) are articles of the
+    act it amends."""
+    out: list[str] = []
+    depth = 0
+    for x in lines:
+        if depth and re.match(r"^§\s*\d", x):
+            depth = 0  # the act's next §: a quote left open by a misprint ends here
+        if depth == 0 and not x.startswith("„"):
+            out.append(x)
+        depth = max(0, depth + x.count("„") - x.count("“"))
+    return out
+
+
 def check(lines: list[str], *, amending: bool) -> list[str]:
     """What is wrong with a cut: articles (and §§ within each zone) must run 1, 2, 3, …;
     a letter after a number is allowed („чл. 5а“ after „чл. 5“)."""
     problems: list[str] = []
+    whole, lines = lines, own_lines(lines)
     prev = 0
     arts = 0
     for x in lines:
@@ -265,7 +292,7 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
         problems.append("no article")
     if amending and arts == 0 and pars == 0 and not single:
         problems.append("no § and no article")
-    if not any(_CHAIR_RE.search(x) for x in lines[-3:]):
+    if not any(_CHAIR_RE.search(x) for x in whole[-3:]):
         problems.append("the chair's line not found")
     return problems[:12]
 
@@ -288,6 +315,38 @@ def amends(b: Block, lines: list[str], keys: set[str]) -> bool:
     if t is not None and same_act(t, keys):
         return True
     return any(m.key in keys and m.role in ("heading", "amend") for m in mentions(lines))
+
+
+_AMEND_VERB_RE = re.compile(
+    r"\b(?:се\s+(?:изменя|изменят|отменя|отменят|правят|създава|създават|заменя|заменят|"
+    r"заличава|заличават|допълва|допълват|добавя|добавят)|отменят\s+се|изменя\s+се)\b",
+    re.IGNORECASE,
+)
+
+
+def _name_rx(key: str) -> re.Pattern[str]:
+    """A law's name key („закон за тютюна и тютюневите изделия“) as it stands in a
+    sentence, in any case form of its head word and with any spacing."""
+    words = key.split()
+    head = {"закон": r"закон(?:а|ът)?", "кодекс": r"кодекс(?:а|ът)?"}.get(
+        words[0], re.escape(words[0])
+    )
+    return re.compile(head + "".join(r"\s+" + re.escape(w) for w in words[1:]), re.IGNORECASE)
+
+
+def touches(lines: list[str], keys: set[str]) -> bool:
+    """Whether an act of an issue changes the law in words, with or without a history
+    note: „2. Алинея 2 на чл. 25 от Закона за тютюна и тютюневите изделия (ДВ, бр. 101 от
+    1993 г.)“ in the list of what the Закон за акцизите repeals (ДВ бр. 19/1994, § 3).
+    Used only when no act of an issue of the law's history note amends it by
+    :func:`amends`: the note says the issue changed the law."""
+    rxs = [_name_rx(k) for k in keys if len(k.split()) >= 3]
+    text = normalize_inline(" ".join(lines))
+    for m in (m for rx in rxs for m in rx.finditer(text)):
+        lo, hi = max(0, m.start() - 300), m.end() + 300
+        if _AMEND_VERB_RE.search(text[lo:hi]):
+            return True
+    return False
 
 
 # --------------------------------------------------------------------------- one law
@@ -481,6 +540,7 @@ class Reader:
         key = (ip.number, ip.year)
         raw, vocab, bs = self._get(ip, v)
         out: list[Cut] = []
+        loose: list[tuple[Block, Cut]] = []
         v_renamed = None if amending else renamed(bs, keys)
         for b in bs:
             title = nominative(b.title)
@@ -497,6 +557,12 @@ class Reader:
             c.columns = v == 1
             if amends(b, c.lines, keys):
                 out.append(c)
+            else:
+                loose.append((b, c))
+        if amending and not out:
+            # the history note names this issue: an act that names the law next to an
+            # amending verb is the one (a repeal in a list, a § with no note)
+            out = [c for _, c in loose if touches(c.lines, keys)]
         return out
 
     def best(self, ip: IssuePdf, keys: set[str], *, amending: bool) -> list[Cut]:

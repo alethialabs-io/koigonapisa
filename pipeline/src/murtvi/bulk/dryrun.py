@@ -103,6 +103,7 @@ def pick_all(
     each with the reason it is not built."""
     pdf = pdf or {}
     chosen: list[InForce] = []
+    from_pdf: list[InForce] = []
     passed: list[dict[str, Any]] = []
     for a in in_force:
         keys = {name_key(a.title), *(name_key(n) for n in a.names)}
@@ -112,7 +113,7 @@ def pick_all(
         if keys & {name_key(x) for x in exclude}:  # its title or any name it went by
             passed.append({**row, "reason": "curated on another branch"})
         elif not a.base.get("idMat") and (pdf.get(a.id) or {}).get("status") == "ok":
-            chosen.append(a)
+            from_pdf.append(a)
         elif not a.base.get("idMat"):
             year = a.base.get("year")
             why = f"promulgated in ДВ бр. {a.base.get('number')}/{year}, before ДВ HTML"
@@ -121,7 +122,9 @@ def pick_all(
             passed.append({**row, "reason": why if year else "promulgation not found in ДВ"})
         else:
             chosen.append(a)
-    return chosen, passed
+    # the laws cut from the PDFs come last: a short name both share keeps its slug for the
+    # law already published from HTML, and the older law gets its year („zpf1996“)
+    return [*chosen, *from_pdf], passed
 
 
 def slug_for(a: InForce, taken: set[str]) -> str:

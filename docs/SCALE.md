@@ -365,6 +365,35 @@ more than 10 % of steps not applied (ЗДПНЗРБ, ЗЕЗ, ЗИ, ЗМ, ЗПС�
 ПЗР → ЗДД чл. 39 (repealed, „За проверка“), the cited law now in the corpus. (The precision
 sample below, round 6, is of the same build before the rebase, scale run 49810066946.)
 
+### Round 2 (`scale-pre2003-b`)
+
+Cut run 49926101317 (with OCR): of 132 laws without an HTML base, **44 cut** (26 before);
+held back: 28 with more than a third of the amending issues before 2003 not read, 16 a cut
+that fails the checks, 15 the УКАЗ not found, 1 no PDF, 1 a scan OCR could not read; 11
+promulgated before 1989, 16 with no promulgation found in ДВ. What changed:
+
+- **Amending issues read.** The history note lists every issue that changed the law; when
+  no act of such an issue amends it by its title or by a „В Закона за … (обн., …)“
+  sentence, an act that names the law next to an amending verb is taken („Отменят се: … 2.
+  Алинея 2 на чл. 25 от Закона за тютюна и тютюневите изделия (ДВ, бр. 101 от 1993 г.)“,
+  ДВ бр. 19/1994, in the Закон за акцизите).
+- **Cuts.** „За председател на Народното събрание:“ ends an act (ДВ бр. 23/1999); articles
+  of another act quoted as new text are not checked as the law's own (ДВ бр. 104/1996, the
+  ЗННД's ПЗР), and a quote a misprint leaves open ends at the law's next §.
+- **Renamed laws.** The base issue's one new law is taken only when its name is like the
+  law's (ratio ≥ 0.55) or starts it („Законът за патентите“, бр. 27/1993); before, the one
+  new law of the issue was taken whatever its name.
+- **OCR** (`bulk.ocr`, tesseract with the Bulgarian model on the runner, 300 dpi) reads the
+  scans of 1990–1993 well; the УКАЗ finder now takes „№“ as OCR gives it („Ж“, „N“, „No“) and
+  the chair of the Великото народно събрание. A law built on OCR says so (`ocr: true` in its
+  recipe's PDF entry); its cut passes the same checks.
+- **Slugs.** A law cut from a PDF comes after the laws with an HTML base, so a short name
+  both share keeps its slug for the law already published (the older one gets its year).
+
+The 8 laws held back for failed steps in round 1 stay held back unless a fix above
+cleared them: their failures are engine cases (chapters renumbered, „досегашният § 1
+става параграф единствен“, a zone's heading renamed) outside this lane.
+
 A generated recipe now records the issues of its history note it could not match
 (`complete.unresolved`); the finer rule reads them (they were never set before, so the
 rule's „unresolved history issue“ condition never held).

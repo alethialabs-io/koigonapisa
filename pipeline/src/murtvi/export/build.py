@@ -983,8 +983,15 @@ def _split_insert(loc: Located, spec: list[tuple[Path, tuple[str, str]]]) -> lis
         elif art is not None and (mp := _PARA_LINE_RE.match(line)) is not None:
             para = _para_seg(mp.group(1))
             taken = None
-        elif art is not None and not re.match(r"„?\d+\.|„?[а-я]\)", line):
-            art, taken = None, None  # a heading closes the article
+        elif (
+            art is not None
+            and not re.match(r"„?\d+\.|„?[а-я]{1,2}\)", line)
+            and not re.search(r"[.;:,]“?$", line.strip())
+        ):
+            # a heading closes the article; a formula's lines („РОВД = РОВДОД х (0,15/ДС),“,
+            # „където:“) and a буква's own letters („аа)“) do not (ДВ бр. 110/2026, § 34, ЗКПО
+            # чл. 260я42, ал. 3 and чл. 260я44, т. 4; AI review round 2)
+            art, taken = None, None
         if head is not None:
             whole = path_slug(art) in dates if art is not None else False
         # "§ 20 относно чл. 151 … с изключение на … чл. 151, ал. 5, 6, 7 и 9" (ДВ бр. 54/2010,

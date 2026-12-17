@@ -928,3 +928,24 @@ def test_the_anchor_of_a_repeal_is_the_material_that_made_it(registry: Registry)
     act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
     (f,) = [f for f in act.findings if f.tgt.slug == "chl-2"]
     assert any("idMat=171270" in an.url for an in f.anchors or [])
+
+
+def test_a_formula_and_double_letters_stay_in_the_article_put_in_force_later() -> None:
+    """ДВ бр. 110/2026, § 34 on ЗКПО: the new chapter's чл. 260я40 – 260я55 are in force from
+    1 януари 2027 г.; the lines after a formula („където:“) and „аа)“ stayed with the earlier
+    part, under the last article left there (AI review round 2: чл. 260я39, ал. 3)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.", "Чл. 2. Две."]
+    zid = [*ZID_HEAD, "§ 1. Създават се чл. 3 – 5:",
+           "„Чл. 3. Три.", "Чл. 4. (1) Данъкът е:", "Д = П х 0,15,", "където:",
+           "Д е данъкът;", "П е печалбата.", "(2) За целите на този член се прилага чл. 3.",
+           "Чл. 5. Изборът е:", "1. за кредита:", "а) който е предоставен, като:",
+           "аа) се увеличава печалбата, и", "бб) се прилага докрай;", "2. да приложи чл. 3.“",
+           "ЗАКЛЮЧИТЕЛНА РАЗПОРЕДБА",
+           "§ 9. Законът влиза в сила от деня на обнародването му в „Държавен вестник“, с"
+           " изключение на § 1 относно чл. 4 и 5, който влиза в сила от 1 януари 2027 г.",
+           "Законът е приет от 51-вото Народно събрание."]  # fmt: skip
+    c = _consolidate(base, (110, "2026-12-08", zid))
+    nodes = c.history.versions
+    for k in ("chl-4/al-2", "chl-5/t-2"):
+        assert [v.start for v in nodes[k] if v.status == "live"] == ["2027-01-01"]
+    assert "chl-3/al-2" not in nodes and "chl-3/t-2" not in nodes

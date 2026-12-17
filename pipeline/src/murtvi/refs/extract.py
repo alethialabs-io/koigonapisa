@@ -1324,9 +1324,12 @@ def extract_refs(
                     and p[0].t in ("item", "letter")
                     and src
                     and src[-1].t == "item"
-                    and re.match(r"„?по\s+(?:т\.|точк|букв)", text)
+                    and re.search(r"(?:^|\s)по\s+$", text[: k.start()])
                     and exists(b0 := _complete(bases[0], p))
                 ):
+                    # "Лицата … могат да ползват правата по чл. 17, ал. 1, както следва: … 2.
+                    # заетите … - по т. 1, 3, 4 и 5" (ЗНЗ чл. 19, ал. 2; AI review round 4):
+                    # so too a point the list names further on
                     # "(3) На контролиращо лице, което не изпълни … задължение по чл. 23, ал. 1, се
                     # налага имуществена санкция: 1. по т. 2, т. 4, с изключение на буква „б“ …"
                     # (ЗПООПЗПЕС чл. 64, ал. 3; ДВ бр. 106/2018, § 56): the points a sanction's

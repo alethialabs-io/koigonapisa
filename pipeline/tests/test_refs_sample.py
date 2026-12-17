@@ -247,3 +247,17 @@ def test_a_letter_after_a_range_of_points_is_a_sibling(registry):
              src="чл. 233, ал. 14, т. 4, буква „а“", act="zdkisdpki")  # fmt: skip
     assert [s for _, s in rs] == ["chl-233/al-14/t-1", "chl-233/al-14/t-2", "chl-233/al-14/t-3",
                                   "chl-233/al-14/t-4/b-b"]  # fmt: skip
+
+
+def test_a_lead_in_anchor_owns_the_points_named_further_on(registry):
+    """ЗНЗ чл. 19, ал. 2: „… могат да ползват правата по чл. 17, ал. 1, както следва: … 2.
+    заетите … - по т. 1, 3, 4 и 5“ (AI review round 4, cause 3)."""
+    have = {"chl-17", "chl-17/al-1", "chl-17/al-1/t-1", "chl-17/al-1/t-3", "chl-17/al-1/t-4",
+            "chl-17/al-1/t-5", "chl-19/al-2/t-1", "chl-19/al-2/t-3", "chl-19/al-2/t-4"}  # fmt: skip
+    text = ("заетите и учащите се, които желаят да работят през свободното си от учене време "
+            "- по т. 1, 3, 4 и 5;")  # fmt: skip
+    rs = got(text, registry, src="чл. 19, ал. 2, т. 2", act="znz",
+             exists=lambda p: path_slug(p) in have,
+             bases=(parse_path("чл. 17, ал. 1"),))  # fmt: skip
+    assert [s for _, s in rs] == ["chl-17/al-1/t-1", "chl-17/al-1/t-3", "chl-17/al-1/t-4",
+                                  "chl-17/al-1/t-5"]  # fmt: skip

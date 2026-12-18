@@ -1081,3 +1081,16 @@ def test_sections_whose_sign_the_ocr_read_as_a_digit() -> None:
                        "§ 3. (1) В едномесечен срок."]  # fmt: skip
     points = ["ДОПЪЛНИТЕЛНИ РАЗПОРЕДБИ", "§ 1. По смисъла:", "51. точка.", "52. точка."]
     assert _sections_read_as_digits(points) == points
+
+
+def test_new_paragraphs_opened_on_the_instructions_own_line() -> None:
+    """ДВ бр. 37/2003, § 13 on ЗЧРБ чл. 44: „В чл. 44 се създават ал. 7, 8 и 9: „(7) Към …“ on
+    one line, „(8) …“ and „(9) ….“ below (AI review round 5, cause 3)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Едно.", "(6) Шест."]
+    zid = [*ZID_HEAD, "§ 13. В чл. 1 се създават ал. 7, 8 и 9: „(7) Към Дирекцията „Полиция“ се"
+           " създават домове за", "(8) Настаняването се извършва по заповед.",
+           "(9) Редът се урежда с наредба.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (37, "2003-04-18", zid))
+    v = c.history.versions
+    assert v["chl-1/al-7"][-1].node.text.startswith("Към Дирекцията „Полиция“")
+    assert v["chl-1/al-9"][-1].node.text == "Редът се урежда с наредба."

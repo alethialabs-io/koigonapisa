@@ -272,6 +272,21 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
         if bal > 0 and node.text.rstrip().endswith(":"):
             node.payload.append(node.text[_open_quote(node.text) :])
             depth = bal
+        elif (
+            bal > 0
+            and not node.payload
+            and (q := _open_quote(node.text)) > 0
+            and node.text[:q].rstrip().endswith(":")
+            and _VERB_RE.search(node.text[:q])
+            and i + 1 < len(lines)
+            and re.match(r"^(?:\(\d+[а-я]?\)|\d+[а-я]?\.)\s", lines[i + 1])
+        ):
+            # "§ 13. В чл. 44 се създават ал. 7, 8 и 9: „(7) Към Дирекцията …" / "(8) …" /
+            # "(9) ….“" (ДВ бр. 37/2003, ЗЧРБ; AI review round 5): the new text opens on the
+            # instruction's own line and goes on below
+            node.payload.append(node.text[q:])
+            node.text = node.text[:q].rstrip()
+            depth = bal
     return tops
 
 

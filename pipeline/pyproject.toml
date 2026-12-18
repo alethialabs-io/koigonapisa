@@ -70,6 +70,12 @@ mypy_path = "src"
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
+# the AI step applier's propose command only (docs/AI-STEPS.md): installed on Actions with
+# `uv run --with anthropic`, not a dependency of the pipeline
+module = ["anthropic", "anthropic.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
 module = ["tests.*"]
 disallow_untyped_defs = false
 disallow_untyped_calls = false

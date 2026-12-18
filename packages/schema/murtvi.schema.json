@@ -226,9 +226,10 @@
           "enum": [
             "verbatim",
             "derived",
-            "partial"
+            "partial",
+            "ai"
           ],
-          "description": "verbatim = read from an official text; derived = produced by applying amendments; partial = an amendment step could not be parsed."
+          "description": "verbatim = read from an official text; derived = produced by applying amendments; partial = an amendment step could not be parsed; ai = produced by an amendment step the engine could not apply, applied from a language model's proposal that the deterministic gate accepted (docs/AI-STEPS.md). A later step that replaces the unit whole ends it; findings on such a unit are at most signal."
         },
         "lineage": {
           "type": "integer",
@@ -878,6 +879,16 @@
           "type": "integer",
           "minimum": 0,
           "description": "Deliberate references (the act's 'deliberate' list)."
+        },
+        "supersededSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Of failedSteps, those superseded: a later step that applied replaced or repealed their unit whole, so the failure does not reach the current text. They do not count toward the 10 % bar for automatic acts (docs/AI-STEPS.md)."
+        },
+        "aiSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Amendment steps applied from a language model's proposal that the deterministic gate accepted (provenance 'ai' in the step log). Counted as applied; their units carry consolidation 'ai'."
         }
       }
     },
@@ -1246,10 +1257,280 @@
         },
         "failedSteps": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Steps that count toward the 10 % bar: not applied and not superseded."
         },
         "detail": {
           "type": "string"
+        },
+        "supersededSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Steps not applied but superseded by a later step (kept visible; not counted)."
+        },
+        "aiSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Steps applied from gated AI proposals (counted as applied)."
+        }
+      }
+    },
+    "AiStep": {
+      "type": "object",
+      "description": "The AI step applier's record on a step of consolidation/<act>.json (docs/AI-STEPS.md). The model proposes edits; a deterministic gate decides; nothing is applied otherwise.",
+      "required": [
+        "outcome",
+        "key",
+        "requested",
+        "promptVersion",
+        "promptSha256",
+        "gateVersion",
+        "engineReason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "accepted",
+            "refused",
+            "declined",
+            "no-answer",
+            "pending"
+          ],
+          "description": "accepted: applied (the step counts as applied, provenance 'ai'); refused: the gate refused every proposal; declined: the model said the instruction cannot be applied faithfully; no-answer: the model gave no proposal (a refusal or a cut-off answer); pending: no proposal in the cache yet (the request is written for the propose job)."
+        },
+        "key": {
+          "$ref": "#/$defs/Sha256",
+          "description": "sha256 of the request's canonical JSON: the file data/ai-steps/proposals/<key[:2]>/<key>.json holds the request and every attempt."
+        },
+        "requested": {
+          "type": "string",
+          "description": "The model asked (model id)."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model that answered (a server-side fallback may differ)."
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "promptSha256": {
+          "$ref": "#/$defs/Sha256",
+          "description": "The system prompt, output schema and retry template."
+        },
+        "gateVersion": {
+          "type": "string"
+        },
+        "engineReason": {
+          "type": "string",
+          "description": "Why the engine could not apply the step."
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The attempt the gate accepted."
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stopReason": {
+          "type": "string"
+        },
+        "proposal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "edits",
+            "note"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "unit",
+                  "old",
+                  "new"
+                ],
+                "properties": {
+                  "unit": {
+                    "type": "string"
+                  },
+                  "old": {
+                    "type": "string"
+                  },
+                  "new": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "ok",
+            "checks"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "ok": {
+              "type": "boolean"
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "ok"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SupersededBy": {
+      "type": "object",
+      "description": "A failed step superseded by a later step that applied and replaced or repealed its unit (or a unit above it) whole. The step stays failed and visible; it does not count toward the 10 % bar.",
+      "required": [
+        "by",
+        "source",
+        "dv",
+        "inForce",
+        "unit",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "description": "The superseding instruction (its § label)."
+        },
+        "source": {
+          "type": "string"
+        },
+        "dv": {
+          "type": "string"
+        },
+        "inForce": {
+          "$ref": "#/$defs/Date"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "replace",
+            "repeal"
+          ]
+        }
+      }
+    },
+    "StepLogEntry": {
+      "type": "object",
+      "description": "One amendment step of consolidation/<act>.json ('steps'): every op, whether it applied, and why not.",
+      "required": [
+        "scope",
+        "source",
+        "dv",
+        "url",
+        "instruction",
+        "inForce",
+        "inForceRule",
+        "op",
+        "ok",
+        "reason",
+        "touched",
+        "warnings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "body",
+            "annex"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "dv": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "inForce": {
+          "$ref": "#/$defs/Date"
+        },
+        "inForceRule": {
+          "type": "string"
+        },
+        "op": {
+          "type": "object"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "touched": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "by": {
+          "const": "ai",
+          "description": "Provenance: applied from a gated AI proposal (absent: the engine's own rules)."
+        },
+        "ai": {
+          "$ref": "#/$defs/AiStep"
+        },
+        "superseded": {
+          "$ref": "#/$defs/SupersededBy"
         }
       }
     }

@@ -32,6 +32,14 @@ describe("coverage", () => {
     expect(heldBackRows(undefined)).toEqual([]);
   });
 
+  it("held-back laws: superseded failures and AI-applied steps are named apart (docs/AI-STEPS.md)", () => {
+    const [row] = heldBackRows([
+      { slug: "zpk", short: "ЗПК", title: "Закон за потребителския кредит", reason: "failed-steps" as const, steps: 94, failedSteps: 11, supersededSteps: 2, aiSteps: 3 },
+    ]);
+    expect(row!.reason.bg).toBe("неприложени изменения: 11,7 % (още 2 заменени изцяло по-късно; 3 приложени с ИИ)");
+    expect(row!.reason.en).toBe("amendments not applied: 11.7 % (2 more superseded later; 3 applied with AI)");
+  });
+
   it("the fine queue has no duplicates", () => {
     const shorts = FINE_QUEUE.map((q) => q.title);
     expect(new Set(shorts).size).toBe(shorts.length);

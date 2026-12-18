@@ -6,7 +6,7 @@
  * come next for fines. The covered list comes from the export; the queue is editorial.
  */
 
-import type { ActSummary, HeldBack } from "@murtvi/schema";
+import type { ActSummary, HeldBack, StepLogEntry } from "@murtvi/schema";
 import { actHeadline } from "./buckets";
 
 /** The parts of `consolidation/<act>.json` the coverage page shows. */
@@ -20,7 +20,8 @@ export interface ConsolidationFile {
   unknownBase?: { from?: { year: number; number: number } };
   /** "not-modelled": the act's annexes are not consolidated (ППЗДДС, #28). */
   annexes?: string;
-  steps?: unknown[];
+  /** The step log; `by: "ai"` and `superseded` mark provenance (docs/AI-STEPS.md). */
+  steps?: (StepLogEntry | unknown)[];
 }
 
 export interface CoveredRow {
@@ -108,6 +109,17 @@ const pct = (failed: number, steps: number, lang: "bg" | "en") => {
 };
 
 /**
+ * What the share leaves out (docs/AI-STEPS.md): failed steps a later step superseded (not counted),
+ * and steps applied from gated AI proposals (counted as applied).
+ */
+function heldNotes(h: HeldBack, lang: "bg" | "en"): string {
+  const out: string[] = [];
+  if (h.supersededSteps) out.push(lang === "bg" ? `още ${h.supersededSteps} заменени изцяло по-късно` : `${h.supersededSteps} more superseded later`);
+  if (h.aiSteps) out.push(lang === "bg" ? `${h.aiSteps} приложени с ИИ` : `${h.aiSteps} applied with AI`);
+  return out.length ? ` (${out.join("; ")})` : "";
+}
+
+/**
  * The laws built and held back (`index.heldBack` entries with a slug): more than 10 % of their
  * amendments not applied, or a text that did not build. Laws never built (no ДВ HTML base, no
  * promulgation found) are counted by the page, not listed.
@@ -119,7 +131,10 @@ export function heldBackRows(held: HeldBack[] | undefined): HeldBackRow[] {
       rows.push({
         short: h.short,
         title: h.title,
-        reason: { bg: `неприложени изменения: ${pct(h.failedSteps ?? 0, h.steps, "bg")} %`, en: `amendments not applied: ${pct(h.failedSteps ?? 0, h.steps, "en")} %` },
+        reason: {
+          bg: `неприложени изменения: ${pct(h.failedSteps ?? 0, h.steps, "bg")} %${heldNotes(h, "bg")}`,
+          en: `amendments not applied: ${pct(h.failedSteps ?? 0, h.steps, "en")} %${heldNotes(h, "en")}`,
+        },
       });
     } else if (h.reason === "build-error") {
       const zone = /outside any zone/.test(h.detail ?? "");

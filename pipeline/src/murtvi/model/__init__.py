@@ -129,7 +129,7 @@ class Version(_Model):
     cause: Cause
     text: str | None = None
     textSha256: Sha256 | None = None  # noqa: N815
-    consolidation: Literal["verbatim", "derived", "partial"] | None = None
+    consolidation: Literal["verbatim", "derived", "partial", "ai"] | None = None
     lineage: int | None = Field(default=None, ge=0)
 
 
@@ -306,6 +306,10 @@ class Coverage(_Model):
     failedAnnexSteps: int = Field(ge=0)  # noqa: N815
     signalRanges: int = Field(ge=0)  # noqa: N815
     deliberate: int = Field(ge=0)
+    #: of ``failedSteps``, those a later step superseded (docs/AI-STEPS.md)
+    supersededSteps: int | None = Field(default=None, ge=0)  # noqa: N815
+    #: steps applied from a model's proposal the deterministic gate accepted
+    aiSteps: int | None = Field(default=None, ge=0)  # noqa: N815
 
 
 class ActSummary(_Model):
@@ -390,7 +394,83 @@ class HeldBack(_Model):
     reason: Literal["failed-steps", "no-html-base", "no-base", "build-error"]
     steps: int | None = Field(default=None, ge=0)
     failedSteps: int | None = Field(default=None, ge=0)  # noqa: N815
+    supersededSteps: int | None = Field(default=None, ge=0)  # noqa: N815
+    aiSteps: int | None = Field(default=None, ge=0)  # noqa: N815
     detail: str | None = None
+
+
+class GateCheck(_Model):
+    name: str
+    ok: bool
+    detail: str | None = None
+
+
+class GateVerdict(_Model):
+    version: str
+    ok: bool
+    checks: list[GateCheck]
+
+
+class AiEdit(_Model):
+    unit: str
+    old: str
+    new: str
+
+
+class AiProposal(_Model):
+    applicable: bool
+    edits: list[AiEdit]
+    note: str
+
+
+class AiStep(_Model):
+    """The AI step applier's record on a step of ``consolidation/<act>.json``
+    (docs/AI-STEPS.md)."""
+
+    outcome: Literal["accepted", "refused", "declined", "no-answer", "pending"]
+    key: Sha256
+    requested: str
+    model: str | None = None
+    promptVersion: str  # noqa: N815
+    promptSha256: Sha256  # noqa: N815
+    gateVersion: str  # noqa: N815
+    engineReason: str  # noqa: N815
+    attempt: int | None = Field(default=None, ge=1)
+    attempts: int | None = Field(default=None, ge=0)
+    stopReason: str | None = None  # noqa: N815
+    proposal: AiProposal | None = None
+    gate: GateVerdict | None = None
+
+
+class SupersededBy(_Model):
+    """A failed step a later step that applied replaced or repealed whole."""
+
+    by: str
+    source: str
+    dv: str
+    inForce: Date  # noqa: N815
+    unit: str
+    kind: Literal["replace", "repeal"]
+
+
+class StepLogEntry(_Model):
+    """One step of ``consolidation/<act>.json``."""
+
+    scope: Literal["body", "annex"]
+    source: str
+    dv: str
+    url: str
+    instruction: str
+    inForce: Date  # noqa: N815
+    inForceRule: str  # noqa: N815
+    op: dict[str, Any]
+    ok: bool
+    reason: str | None
+    touched: list[str]
+    warnings: list[str]
+    by: Literal["ai"] | None = None
+    ai: AiStep | None = None
+    superseded: SupersededBy | None = None
 
 
 class Index(_Model):
@@ -435,6 +515,9 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "HeldBack": HeldBack,
     "Totals": Totals,
     "Index": Index,
+    "AiStep": AiStep,
+    "SupersededBy": SupersededBy,
+    "StepLogEntry": StepLogEntry,
 }
 
 __all__ = [
@@ -444,6 +527,7 @@ __all__ = [
     "ActKind",
     "ActSlug",
     "ActSummary",
+    "AiStep",
     "Anchor",
     "Cause",
     "Coverage",
@@ -464,6 +548,8 @@ __all__ = [
     "Review",
     "SegType",
     "Segment",
+    "StepLogEntry",
+    "SupersededBy",
     "Timing",
     "Unit",
     "UnitRef",

@@ -99,6 +99,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
             `${t("lastAmended").toLowerCase()} ${formatDv(s.lastAmended, lang)}`,
             s.consolidation === "partial" ? t("partialText") : null,
             s.curation === "automatic" ? t("automatic") : null,
+            s.coverage?.aiSteps ? t("aiSteps", { count: s.coverage.aiSteps }) : null,
           ]
             .filter(Boolean)
             .join(" · ")}

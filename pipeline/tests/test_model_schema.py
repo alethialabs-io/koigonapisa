@@ -100,6 +100,18 @@ INDEX = m.Index(
     heldBack=[HELD],
 )  # fmt: skip
 
+AI_STEP = m.AiStep(
+    outcome="accepted", key="a" * 64, requested="claude-opus-5-5", model="claude-opus-5-5",
+    promptVersion="1", promptSha256="b" * 64, gateVersion="1",
+    engineReason="text not found: „в левове и чуждестранна валута“", attempt=1, attempts=1,
+    proposal=m.AiProposal(applicable=True, note="the quote lacks „в“",
+                          edits=[m.AiEdit(unit="chl-1", old=" в левове и в чуждестранна валута",
+                                          new="")]),
+    gate=m.GateVerdict(version="1", ok=True, checks=[m.GateCheck(name="once", ok=True)]),
+)  # fmt: skip
+SUPERSEDED = m.SupersededBy(by="§ 1", source="zid-zpp-2024-10", dv="бр. 10/2024",
+                            inForce="2024-03-01", unit="chl-2", kind="replace")  # fmt: skip
+
 SAMPLES: dict[str, Any] = {
     "Segment": m.Segment(t="sec", n=5, s=1, zone="pzr"),
     "UnitRef": SRC,
@@ -136,6 +148,24 @@ SAMPLES: dict[str, Any] = {
     "HeldBack": HELD,
     "Totals": INDEX.totals,
     "Index": INDEX,
+    "AiStep": AI_STEP,
+    "SupersededBy": SUPERSEDED,
+    "StepLogEntry": m.StepLogEntry(
+        scope="body",
+        source="zid-zpp-2023-50",
+        dv="бр. 50/2023",
+        url="u",
+        instruction="§ 1",
+        inForce="2023-07-01",
+        inForceRule="date",
+        op={"kind": "delete-words", "raw": "…"},
+        ok=False,
+        reason="text not found: „в левове“",
+        touched=["chl-1"],
+        warnings=[],
+        ai=AI_STEP.model_copy(update={"outcome": "refused"}),
+        superseded=SUPERSEDED,
+    ),
 }
 
 

@@ -160,7 +160,8 @@
     "verdict": "kernel verdict",
     "numbers": "At a glance",
     "chapterCount": "{provisions, plural, one {# provision} other {# provisions}}{problems, plural, =0 {} one { · # problem} other { · # problems}}",
-    "automatic": "automatic"
+    "automatic": "automatic",
+    "aiSteps": "{count, plural, one {# amendment applied with AI} other {# amendments applied with AI}}, checked by a deterministic gate; the findings they touch are at most “Signal”"
   },
   "inspector": {
     "eyebrow": "Proof inspector",

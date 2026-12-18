@@ -29,7 +29,17 @@ from referencing import Registry as SchemaRegistry
 from referencing import Resource
 
 from murtvi import config
-from murtvi.amend.engine import ActState, Change, is_prefix, order_key, parse_payload
+from murtvi.amend.ai import provenance
+from murtvi.amend.ai.applier import AiApplier
+from murtvi.amend.ai.store import store_from_env
+from murtvi.amend.engine import (
+    ActState,
+    Change,
+    StepRescuer,
+    is_prefix,
+    order_key,
+    parse_payload,
+)
 from murtvi.amend.instructions import (
     Instruction,
     Located,
@@ -302,8 +312,9 @@ class Consolidated:
 
     def step_log(self) -> list[dict[str, Any]]:
         out = []
+        superseded = provenance.superseded(self.history.steps)
         not_modelled = self.recipe is not None and self.recipe.annexes == "not-modelled"
-        for g, s in self.history.steps:
+        for k, (g, s) in enumerate(self.history.steps):
             loc = next((x for x in g.ops if x.op is s.op), None)
             heads = [loc.top.text, loc.instruction.text] if loc is not None else []
             scope = "annex" if is_annex_op(s.op, heads) else "body"
@@ -324,6 +335,11 @@ class Consolidated:
                     "reason": reason,
                     "touched": s.touched,
                     "warnings": s.warnings,
+                    # docs/AI-STEPS.md: applied from a gated proposal, or asked and not
+                    **({"by": "ai"} if s.ok and s.ai else {}),
+                    **({"ai": s.ai} if s.ai else {}),
+                    # failed, but a later step replaced or repealed the unit whole
+                    **({"superseded": superseded[k]} if k in superseded else {}),
                 }
             )
         return out
@@ -439,8 +455,18 @@ def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
     return st
 
 
+def ai_applier(slug: str, registry: Registry) -> StepRescuer | None:
+    """The AI step applier for an automatic act, when ``MURTVI_AI_STEPS`` names the proposal
+    cache (docs/AI-STEPS.md). Curated acts are checked by a person: never."""
+    store = store_from_env()
+    if store is None or slug not in registry or registry.get(slug).curation != "automatic":
+        return None
+    return AiApplier(slug, store, is_annex=is_annex_op)
+
+
 def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe) -> Consolidated:
     ract = registry.get(slug)
+    ai = ai_applier(slug, registry)
     amendments = []
     for spec in recipe.amendments:
         src, lines = _load_lines(fetcher, spec, spec.get("short") or "ЗИД", None)
@@ -462,6 +488,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             genitive=ract.genitive,
             ks_names=list(ract.forms),
             voided_before=voided,
+            ai=ai,
         )
     if "unknown" in recipe.base:
         # the act's earliest text is not available: it starts from its first amendment we
@@ -489,6 +516,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             recipe=recipe,
             genitive=ract.genitive,
             ks_names=list(ract.forms),
+            ai=ai,
         )
     base_src, base_lines = _load_lines(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
@@ -501,6 +529,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
         recipe=recipe,
         genitive=ract.genitive,
         ks_names=list(ract.forms),
+        ai=ai,
     )
 
 
@@ -1331,8 +1360,10 @@ def consolidate_sources(
     genitive: str | None = None,
     ks_names: list[str] | None = None,
     voided_before: dict[str, tuple[Source, Path]] | None = None,
+    ai: StepRescuer | None = None,
 ) -> Consolidated:
-    """Pure core of :func:`consolidate`: material lines in, history out."""
+    """Pure core of :func:`consolidate`: material lines in, history out. ``ai``: asked about
+    every step the engine fails (the AI step applier, docs/AI-STEPS.md)."""
     base_src, lines = base
     acts = [a for a in parse_structure(lines) if not a.amending]
     # A decree of the Council of Ministers that adopts the act prints its own text first
@@ -1479,7 +1510,9 @@ def consolidate_sources(
     groups = defer_to_pending(groups)
     if unknown is not None:
         state = assume_units(state, base_src, base_in_force, groups)
+    state.ai = ai
     hist = run(state, base_src, base_in_force, groups, base_later)
+    state.ai = None  # the state is pickled with the history; the applier stays behind
     return Consolidated(
         slug,
         short,
@@ -3695,6 +3728,8 @@ def coverage(
     whole = sum(1 for r in refs if r.tgt.act in in_corpus and not r.tgt.path)
     log = c.step_log()
     failed = [s for s in log if not s["ok"]]
+    sup = sum(1 for s in failed if s.get("superseded"))
+    ai = sum(1 for s in log if s.get("by") == "ai")
     return Coverage(
         extracted=len(refs),
         inScope=len(refs) - outside - whole,
@@ -3705,6 +3740,8 @@ def coverage(
         failedAnnexSteps=sum(1 for s in failed if s["scope"] == "annex"),
         signalRanges=len({f.range or f.id for f in findings if f.tier == "signal"}),
         deliberate=len(kept),
+        supersededSteps=sup or None,
+        aiSteps=ai or None,
     )
 
 
@@ -3964,7 +4001,9 @@ def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]
     held: list[HeldBack] = []
     for p in prepared:
         log = p.c.step_log()
-        bad = sum(1 for s in log if not s["ok"])
+        # a failed step a later step superseded does not count (docs/AI-STEPS.md); a step
+        # applied from a gated AI proposal counts as applied
+        bad = sum(1 for s in log if not s["ok"] and not s.get("superseded"))
         loose = sum(1 for u in p.units for x in u.path if x.t == "sec" and x.zone is None)
         if p.summary.curation == "automatic" and loose:
             held.append(HeldBack(
@@ -3974,11 +4013,16 @@ def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]
                        "the kernel knows a § only in its zone",
             ))  # fmt: skip
         elif p.summary.curation == "automatic" and log and bad / len(log) > HOLD_BACK_FAILED:
+            sup = sum(1 for s in log if not s["ok"] and s.get("superseded"))
+            ai = sum(1 for s in log if s.get("by") == "ai")
             held.append(HeldBack(
                 slug=p.c.slug, title=p.c.title, short=p.c.short, reason="failed-steps",
                 steps=len(log), failedSteps=bad,
+                supersededSteps=sup or None, aiSteps=ai or None,
                 detail=f"{bad} of {len(log)} amendment steps not applied "
-                       f"({100 * bad / len(log):.1f} %)",
+                       f"({100 * bad / len(log):.1f} %)"
+                       + (f"; {sup} more not applied, superseded by a later step" if sup else "")
+                       + (f"; {ai} applied from gated AI proposals" if ai else ""),
             ))  # fmt: skip
         else:
             keep.append(p)
@@ -4261,6 +4305,8 @@ def judge_all(
     by_slug = {p.c.slug: p for p in prepared}
     verdicts = aireview.load() if verdicts is None else verdicts
     auto = {s for s, p in by_slug.items() if p.summary.curation == "automatic"}
+    # docs/AI-STEPS.md: the units AI-applied steps wrote, per act
+    ai_units = {s: u for s in auto if (u := provenance.ai_units(by_slug[s].c.step_log()))}
     unit_maps: dict[str, dict[str, Unit]] = {}
 
     def units_of(act: str) -> dict[str, Unit] | None:
@@ -4275,6 +4321,7 @@ def judge_all(
             continue
         a = finish_act(p, as_of, corpus=corpus, targets=targets)
         changed = cap_automatic(a, by_slug)
+        changed += provenance.cap(a, ai_units)  # at most „За проверка“, never lifted
         changed += aireview.apply(a, verdicts, units_of, auto)  # docs/REVIEW-AI.md
         if changed:
             a.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), a.findings)

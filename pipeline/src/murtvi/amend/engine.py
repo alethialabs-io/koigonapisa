@@ -22,7 +22,7 @@ import datetime as _dt
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
-from typing import Literal
+from typing import Any, Literal, Protocol
 
 from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import (
@@ -45,7 +45,9 @@ from murtvi.parse.structure import (
 )
 
 Status = Literal["live", "repealed", "voided"]
-Consolidation = Literal["verbatim", "derived", "partial"]
+#: "ai": the unit's words come from a step a model proposed and the deterministic gate
+#: accepted (docs/AI-STEPS.md); a later step that replaces the unit whole ends it
+Consolidation = Literal["verbatim", "derived", "partial", "ai"]
 ChangeType = Literal[
     "enacted", "amended", "inserted", "renumbered", "repealed", "ks-voided", "seed"
 ]
@@ -100,6 +102,9 @@ class Step:
     reason: str | None = None
     touched: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    #: The AI step applier's record, when the engine failed the op and asked it
+    #: (docs/AI-STEPS.md): the proposal, the gate's verdict, the outcome
+    ai: dict[str, Any] | None = None
 
 
 @dataclass
@@ -126,6 +131,22 @@ CLASH_DAYS = 400
 
 class StepError(Exception):
     """An op's precondition failed; the op is not applied."""
+
+
+class StepRescuer(Protocol):
+    """Asked about an op the engine could not apply (``ActState.ai``): True when it applied
+    the step itself (``murtvi.amend.ai.applier.AiApplier``)."""
+
+    def rescue(
+        self,
+        state: ActState,
+        op: AmendOp,
+        *,
+        resolved: AmendOp | None,
+        change: Change,
+        step: Step,
+        reason: str,
+    ) -> bool: ...
 
 
 # --------------------------------------------------------------------------- helpers
@@ -556,6 +577,8 @@ class ActState:
     first_only: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     #: The paths put in by :meth:`_assume`, in order.
     assumed: list[Path] = field(default_factory=list)
+    #: Asked about every op that fails (the AI step applier, docs/AI-STEPS.md); None: off
+    ai: StepRescuer | None = None
 
     # -- construction ---------------------------------------------------------------
 
@@ -669,6 +692,7 @@ class ActState:
 
     def apply(self, op: AmendOp, change: Change) -> Step:
         step = Step(op=op, source=change.source, ok=True)
+        resolved: AmendOp | None = None
         if op.note and "redundant" in op.note.split("; "):
             # the recipe records that an earlier law already did this (#120)
             step.warnings.append("expected no-op: an earlier law already made this change")
@@ -695,11 +719,15 @@ class ActState:
                 if self.assume:
                     self._assume(zoned)
                 self._needs_words(zoned)
-            handler(self, self._resolved(zoned, step), change, step)
+            resolved = self._resolved(zoned, step)
+            handler(self, resolved, change, step)
         except StepError as e:
-            step.ok = False
-            step.reason = str(e)
-            self.mark_partial(op, change, step)
+            if self.ai is None or not self.ai.rescue(
+                self, op, resolved=resolved, change=change, step=step, reason=str(e)
+            ):
+                step.ok = False
+                step.reason = str(e)
+                self.mark_partial(op, change, step)
         if self.unknown_base:
             self.created.update(
                 s for s in step.touched
@@ -1892,7 +1920,7 @@ class ActState:
             n.enactment = self._enact()
 
     def _touch(self, n: Node, change: Change, step: Step, typ: ChangeType = "amended") -> None:
-        if n.consolidation != "partial":
+        if n.consolidation not in ("partial", "ai"):
             n.consolidation = "derived"
         n.change = replace(change, type=typ)
         if n.slug not in step.touched:
@@ -2688,7 +2716,9 @@ class ActState:
                     path=new_path,
                     since=self.today or n.since,
                     change=replace(change, type="renumbered", prev=n.path),
-                    consolidation="partial" if n.consolidation == "partial" else "derived",
+                    consolidation=n.consolidation
+                    if n.consolidation in ("partial", "ai")
+                    else "derived",
                     parent=n.parent if n.path == src else path_slug(new_path[:-1]),
                 )
                 self.nodes[moved.slug] = moved
@@ -2812,7 +2842,9 @@ class ActState:
                 path=np,
                 parent=path_slug(np[:-1]),
                 change=replace(change, type="renumbered", prev=k.path),
-                consolidation="partial" if k.consolidation == "partial" else "derived",
+                consolidation=k.consolidation
+                if k.consolidation in ("partial", "ai")
+                else "derived",
             )
             self.nodes[moved.slug] = moved
             step.touched.append(moved.slug)

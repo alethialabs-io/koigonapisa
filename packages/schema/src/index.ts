@@ -70,7 +70,8 @@ export const Version = z
     cause: Cause,
     text: z.string().optional(),
     textSha256: Sha256.optional(),
-    consolidation: z.enum(["verbatim", "derived", "partial"]).optional(),
+    /** "ai": applied from a model's proposal the deterministic gate accepted (docs/AI-STEPS.md). */
+    consolidation: z.enum(["verbatim", "derived", "partial", "ai"]).optional(),
     /** Content identity across renumbering; renumbering moves the lineage to the new path. */
     lineage: z.number().int().min(0).optional(),
   })
@@ -253,6 +254,10 @@ export const Coverage = z
     failedAnnexSteps: z.number().int().min(0),
     signalRanges: z.number().int().min(0),
     deliberate: z.number().int().min(0),
+    /** Of failedSteps, those a later step superseded (not counted toward the 10 % bar). */
+    supersededSteps: z.number().int().min(0).optional(),
+    /** Steps applied from a gated AI proposal (provenance "ai"; counted as applied). */
+    aiSteps: z.number().int().min(0).optional(),
   })
   .strict();
 
@@ -348,7 +353,10 @@ export const HeldBack = z
     short: z.string(),
     reason: z.enum(["failed-steps", "no-html-base", "no-base", "build-error"]),
     steps: z.number().int().min(0).optional(),
+    /** Steps that count toward the 10 % bar: not applied and not superseded. */
     failedSteps: z.number().int().min(0).optional(),
+    supersededSteps: z.number().int().min(0).optional(),
+    aiSteps: z.number().int().min(0).optional(),
     detail: z.string().optional(),
   })
   .strict();
@@ -366,6 +374,76 @@ export const Index = z
   })
   .strict();
 
+/** The AI step applier's record on a step of `consolidation/<act>.json` (docs/AI-STEPS.md). */
+export const AiStep = z
+  .object({
+    outcome: z.enum(["accepted", "refused", "declined", "no-answer", "pending"]),
+    key: Sha256,
+    requested: z.string(),
+    model: z.string().optional(),
+    promptVersion: z.string(),
+    promptSha256: Sha256,
+    gateVersion: z.string(),
+    engineReason: z.string(),
+    attempt: z.number().int().min(1).optional(),
+    attempts: z.number().int().min(0).optional(),
+    stopReason: z.string().optional(),
+    proposal: z
+      .object({
+        applicable: z.boolean(),
+        edits: z.array(z.object({ unit: z.string(), old: z.string(), new: z.string() }).strict()),
+        note: z.string(),
+      })
+      .strict()
+      .optional(),
+    gate: z
+      .object({
+        version: z.string(),
+        ok: z.boolean(),
+        checks: z.array(z.object({ name: z.string(), ok: z.boolean(), detail: z.string().optional() }).strict()),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
+/** A failed step a later step that applied replaced or repealed whole: visible, not counted toward the 10 % bar. */
+export const SupersededBy = z
+  .object({
+    by: z.string(),
+    source: z.string(),
+    dv: z.string(),
+    inForce: DateStr,
+    unit: z.string(),
+    kind: z.enum(["replace", "repeal"]),
+  })
+  .strict();
+
+/** One step of `consolidation/<act>.json`. */
+export const StepLogEntry = z
+  .object({
+    scope: z.enum(["body", "annex"]),
+    source: z.string(),
+    dv: z.string(),
+    url: z.string(),
+    instruction: z.string(),
+    inForce: DateStr,
+    inForceRule: z.string(),
+    op: z.record(z.string(), z.unknown()),
+    ok: z.boolean(),
+    reason: z.string().nullable(),
+    touched: z.array(z.string()),
+    warnings: z.array(z.string()),
+    /** Provenance: applied from a gated AI proposal (absent: the engine's own rules). */
+    by: z.literal("ai").optional(),
+    ai: AiStep.optional(),
+    superseded: SupersededBy.optional(),
+  })
+  .strict();
+
+export type AiStep = z.infer<typeof AiStep>;
+export type SupersededBy = z.infer<typeof SupersededBy>;
+export type StepLogEntry = z.infer<typeof StepLogEntry>;
 export type Segment = z.infer<typeof Segment>;
 export type UnitRef = z.infer<typeof UnitRef>;
 export type DvIssue = z.infer<typeof DvIssue>;

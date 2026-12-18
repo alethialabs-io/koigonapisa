@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from murtvi import config
+from murtvi.amend.ai import provenance
 from murtvi.model import Act, Finding, Review, Unit
 
 VERDICTS = ("holds", "false", "unsettled")
@@ -204,7 +205,13 @@ def apply(
             rejected.append(f)
             continue
         # a range member is a signal by design, whatever the reading (build: range)
-        if {f.src.act, f.tgt.act} & automatic and f.tier == "signal" and not f.range:
+        # nor one that rests on an AI-applied step (docs/AI-STEPS.md): never lifted
+        if (
+            {f.src.act, f.tgt.act} & automatic
+            and f.tier == "signal"
+            and not f.range
+            and not provenance.capped(f)
+        ):
             f.tier = "probable"
             f.explanation.bg = _swap(f.explanation.bg, "bg")
             f.explanation.en = _swap(f.explanation.en, "en")

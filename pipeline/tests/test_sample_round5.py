@@ -1111,3 +1111,24 @@ def test_citations_struck_from_a_list_another_law_added_to() -> None:
         "Влизат в сила чл. 14, ал. 1, т. 2 и чл. 183, ал. 2, т. 3, които влизат в сила от 1 "
         "януари 2016 г."
     )
+
+
+def test_a_range_written_across_an_end_already_repealed(registry: Registry) -> None:
+    """ЗРА чл. 89: „по чл. 56 - 78“ written by ДВ бр. 94/2005, § 110, the law whose § 99
+    repealed чл. 78; the new чл. 78 of бр. 55/2018 does not make it misdirected (AI review
+    round 5, cause 6)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Нарушение едно.",
+            "Чл. 2. Нарушение две.", "Чл. 3. Нарушение три.",
+            "Чл. 4. Повторно нарушение."]  # fmt: skip
+    z1 = [*ZID_HEAD, "§ 1. Член 3 се отменя.", "§ 2. Член 4 се изменя така:",
+          "„Чл. 4. Когато нарушението по чл. 1 - 3 е повторно, глобата е двойна.“",
+          *ZID_TAIL]  # fmt: skip
+    z2 = [*ZID_HEAD, "§ 1. Създава се чл. 3:", "„Чл. 3. Министърът издава наредба.“", *ZID_TAIL]
+    c = _consolidate(base, (94, "2005-11-25", z1), (55, "2018-07-03", z2))
+    act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
+    assert not [f for f in act.findings if f.tgt.slug == "chl-3"]
+    assert [(d.tgt.slug, d.rule) for d in act.deliberate or [] if d.tgt.slug == "chl-3"] == [
+        ("chl-3", "range-gap")
+    ]

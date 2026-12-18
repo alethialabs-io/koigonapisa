@@ -2838,6 +2838,19 @@ def build_findings(
             src_unit=src_unit, units=units, enacted=_words_enacted(c, r, src_unit),
             cut=_break_issue(target_slugs[r.tgt.act], r.tgt.slug, broken),
         )  # fmt: skip
+        if (
+            rule is None
+            and kind == "misdirected"
+            and tgt_unit is not None
+            and re.search(r"\d[а-я]?\s*[–-]\s*\d", r.quote or "")
+            and (said := text_enacted(c, r, src_unit, as_of)) is not None
+            and (was := _version_at(tgt_unit, said)) is not None
+            and was.status == "repealed"
+        ):
+            # "по чл. 56 - 78" (ЗРА чл. 89, ДВ бр. 94/2005, § 110), the law whose § 99
+            # repealed чл. 78: the range was written across a unit already gone; the new чл.
+            # 78 of бр. 55/2018 is no unit the range meant (AI review round 5)
+            rule = "range-gap"
         if rule is not None:
             kept.append(_deliberate(r, kind, rule, broken))
             continue

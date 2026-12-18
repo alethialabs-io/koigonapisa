@@ -111,3 +111,28 @@ gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=step-dossiers -f
 cd pipeline && python -m murtvi.amend.ai check <dossiers.jsonl> --store ../data/review/applier
 gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=batch -f from_run=<bulk run>
 ```
+
+## First round (18.12.2026)
+
+Batch of scale run 50317514004 (bulk run 49656831806): **552 step dossiers** (replace-words
+297, unparsed 106, delete-words 83, insert-words 66) in 105 acts. Proposals by Claude Code
+(the session and six subagents, `claude-opus-5-5`), every one checked with the dry run before
+it was committed: **239 accepted by gate v1, 313 declined** by their authors (the quoted words
+are not in the text, mostly because an earlier amendment was missed; numbers differ; another
+unit; already applied; a deletion „до края“ whose words are not quoted, which the gate cannot
+check). On review seven accepted proposals were withdrawn (a declining line after them: not
+literal, or a part of the instruction assumed done). A hand check of 20 accepted steps drawn
+at random (seed 20261218) found all 20 to do what the instruction says.
+
+Published batch: scale run 50341443231, `export-2026-12-18-50341443231`. The judge counts
+227 steps applied from proposals (12 accepted proposals were not reached: an earlier AI step
+changed the text a later dossier saw, so its key changed; 22 such new dossiers are pending),
+287 declined, and **249 failed steps superseded**. Held back: 92 → 90. **ЗВСГЗГФ** (9 of 84,
+10.7 %, needed one step: one AI step and one superseded failure) and **ЗБДС** (superseded
+failures) are published; ЗБДС is a census duplicate of ЗБЛД (`docs/research-heldback.md`
+class A), which the census round takes out. ЗЗКИ 37 → 33, ЗУЗСО 70 → 67, ЗЗВВХВС 113 → 110,
+ЗИ 21 → 20, ЗПСК 135 → 134 failed steps; ЗННД stays (13 dossiers, none faithful on the texts
+given). Against main's export (compare run 50359148868): 0 findings new, 0 healed, 1 changed
+— ЗЕС чл. 261а, ал. 4, т. 1 → чл. 251г, ал. 5 (misdirected) is „За проверка“ instead of the
+AI review's „Вероятно“: a unit it rests on has new words in this batch (AI steps in ЗЕС), so
+the review's verdict is no longer lifted until it is read again.

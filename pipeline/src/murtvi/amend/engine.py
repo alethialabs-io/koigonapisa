@@ -290,6 +290,26 @@ def _drop_subsections(body: list[str]) -> list[str]:
     return out
 
 
+def _dotless_points(body: list[str]) -> list[str]:
+    """„… както следва:“ / „1 незамърсени почви, …;“ / „2 неопасни неинертни отпадъци;“ /
+    „3. опасни отпадъци.“ (ДВ бр. 70/2008, ЗПБ чл. 22б, ал. 1; AI review round 4): points
+    printed without their dot, each the next of a list a colon opens."""
+    out: list[str] = []
+    want = 0  # the point a dotless number may be: 1 after a colon, the next after a point
+    for raw in body:
+        m = re.match(r"^(\d{1,2})\s+(?=[а-я])", raw)
+        line = f"{m.group(1)}. {raw[m.end() :]}" if m and want and int(m.group(1)) == want else raw
+        p = re.match(r"^(\d{1,2})\.\s", line)
+        if line.rstrip().endswith(":"):
+            want = 1
+        elif p and line.rstrip().endswith(";"):
+            want = int(p.group(1)) + 1
+        else:
+            want = 0
+        out.append(line)
+    return out
+
+
 def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> list[PNode]:
     """Parse quoted new text into units placed under ``anchor``.
 
@@ -297,7 +317,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     Text without a leading designator becomes a node with an empty path: the new
     wording of the target itself.
     """
-    body = _drop_subsections(strip_outer_quotes(lines))
+    body = _dotless_points(_drop_subsections(strip_outer_quotes(lines)))
     # "„Правомощия на председателя на Държавната агенция за закрила на детето Чл. 17а. …"
     # (ДВ бр. 36/2003, § 12, ЗЗДет): the new article's heading and its first line run into
     # one paragraph in the material; the heading goes on a line of its own

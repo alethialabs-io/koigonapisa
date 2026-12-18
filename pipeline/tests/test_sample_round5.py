@@ -1147,3 +1147,17 @@ def test_a_point_number_with_its_dash_lost_is_a_signal(registry: Registry) -> No
     tiers = {(f.src.slug, f.tgt.slug): f.tier for f in act.findings}
     assert tiers[("chl-2", "chl-1/al-1/t-13")] == "signal"
     assert tiers[("chl-3", "chl-1/al-1/t-12")] == "probable"  # no list going on above it
+
+
+def test_points_printed_without_their_dot() -> None:
+    """ДВ бр. 70/2008 on ЗПБ чл. 22б, ал. 1: „… както следва:“ / „1 незамърсени почви …;“ / „2
+    неопасни неинертни отпадъци;“ / „3. опасни отпадъци.“ (AI review round 4, cause 5)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно."]
+    zid = [*ZID_HEAD, "§ 1. Създава се чл. 2:", "„Чл. 2. (1) Отпадъците се класифицират, както"
+           " следва:", "1 незамърсени почви;", "2 неопасни неинертни отпадъци;",
+           "3. опасни отпадъци.", "(2) Срокът е 1 година.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (70, "2008-08-08", zid))
+    v = c.history.versions
+    assert v["chl-2/al-1/t-1"][-1].node.text == "незамърсени почви;"
+    assert v["chl-2/al-1/t-2"][-1].node.text == "неопасни неинертни отпадъци;"
+    assert v["chl-2/al-2"][-1].node.text == "Срокът е 1 година."

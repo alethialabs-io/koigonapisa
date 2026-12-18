@@ -677,6 +677,28 @@ Sample (seed 20261227, sample run 50248380167; an AI reader against ДВ): **37 
 cited before the seed (both „За проверка“ in the export). „За проверка“: 19 of 20 hold (false:
 ЗАДС ПЗР § 12 → чл. 73, the раздел VI repeal of чл. 74 – 76).
 
+## Round 6 of precision: sample 9 and AI review round 6 (`scale-precision-6`)
+
+Fixed, each general and tested:
+
+- **„навсякъде“ inside citations of another unit.** „В чл. 34в навсякъде думите „ал. 8“ се
+  заменят с „ал. 10““ also in „по чл. 34б, ал. 8, т. 3“ (ДВ бр. 21/2024, § 19, ЗФ).
+- **A раздел named as context.** „В глава четвърта, раздел VI досегашните чл. 74, 75 и 76 се
+  отменят.“ repeals the articles, not the раздел (ДВ бр. 95/2009, § 44, ЗАДС). ЗАДС ПЗР § 12 →
+  чл. 73 stays: ДВ бр. 19/2011, § 7 repealed раздел VI „с чл. 67 – 73“.
+- **OCR glue in a PDF cut**, read when the cut is loaded: „Вчл. 60“, „ал. |ичл. 21“, „ал.
+  Зичл. 22“, „ал. Ге длъжен“, „ал. 1и 2“ (ЗРА ПЗР § 5, § 11; ЗЗЛД ПЗР § 3; AI review round 6).
+
+Batch: scale run 50271855037, `export-2026-12-17-50271855037`, on main f58e88d; compare run
+50286062824. Curated acts: no change. Headline: 188 „Вероятно“, median 7,5 years, over 10 years
+81, as before. Automatic: ЗФ чл. 34в, ал. 3 and ЗРА ПЗР § 11 ×3 healed; ЗРА ПЗР § 5 now read as
+чл. 18, ал. 1 и чл. 21, ал. 5 (two misdirected, one repealed, all „За проверка“); one new ЗИСС
+signal.
+
+Sample (seed 20261228, sample run 50286581956; an AI reader against ДВ): **39 of 40 „Вероятно“
+under the finer rule hold, none false, 1 unsettled** (ЗНСО → ЗДСл, before the seed);
+„За проверка“ 20 of 20.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

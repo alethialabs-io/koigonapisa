@@ -323,6 +323,15 @@ def _by_promulgation(
     return (UNRESOLVED, tail[1], tail[2], False)
 
 
+#: A run of citations that ends in an EU act: "чл. 43 (1), (3) и (4), чл. 44 (1) и (2) и чл.
+#: 46 (1) и (2) от Регламент (ЕС) № 528/2012"
+_EU_RUN_RE = re.compile(
+    r"((?:(?:чл\.|членове)\s*\d+[а-я]?(?:\s*\(\d+\))*(?:\s*(?:,|\bи\b|\bили\b|–|-)\s*"
+    r"(?:\(\d+\))?)*)+)\s*(?:от|на)\s+(?P<act>(?:Регламент|Директива|Регламента|Директивата)"
+    r"\b[^,;]*)"
+)
+
+
 def _act_before_exception(
     text: str, pos: int, registry: Registry, self_slug: str
 ) -> tuple[str, str | None] | None:
@@ -772,6 +781,8 @@ def extract_refs(
     last_other_art: tuple[Segment, str, str | None] | None = None
     covered: list[tuple[int, int]] = []
     redirected = [m.span("from") for m in _REDIRECT_RE.finditer(text)]
+    eu_runs = [(m.start(), m.start("act"), m.group("act")) for m in _EU_RUN_RE.finditer(text)
+               if re.search(r"\d[а-я]?\s*\(\d+\)", m.group(1))]  # fmt: skip
     pos = 0
     while (k := _KW_START.search(text, pos)) is not None:
         if any(a <= k.start() < b for a, b in redirected):
@@ -871,6 +882,12 @@ def extract_refs(
         target_act, act_text, is_self = act, None, False
         if tail is None and (named := _act_before_exception(text, k.start(), registry, act)):
             target_act, act_text = named
+            tail = (target_act, act_text, end, False)
+        if tail is None and (run := next((r for r in eu_runs if r[0] <= k.start() < r[1]), None)):
+            # "съгласно чл. 40 (4), чл. 41 (4), чл. 46 (2), чл. 49 и чл. 50 (2) и (3) от
+            # Регламент (ЕО) № 1907/2006 (REACH)" (ЗЗВВХВС чл. 35, ал. 1, т. 34; AI review,
+            # sample 11): a list in an EU act's numbering („чл. 40 (4)“), all of that act
+            target_act, act_text = UNRESOLVED, run[2]
             tail = (target_act, act_text, end, False)
         if (
             tail is None

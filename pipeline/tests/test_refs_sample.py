@@ -344,3 +344,17 @@ def test_points_of_a_list_that_names_the_points_of_para_1(registry):
              exists=lambda p: path_slug(p) in have,
              bases=(parse_path("чл. 30а, ал. 1"),))  # fmt: skip
     assert [s for _, s in rs] == ["chl-30a/al-1/t-7", "chl-30a/al-1/t-8", "chl-30a/al-1/t-9"]
+
+
+def test_a_list_in_an_eu_acts_numbering_is_that_acts(registry):
+    """ЗЗВВХВС чл. 35, ал. 1, т. 34 and чл. 17л, ал. 1: „съгласно чл. 40 (4), чл. 41 (4), чл. 46
+    (2), чл. 49 и чл. 50 (2) и (3) от Регламент (ЕО) № 1907/2006 (REACH)“ (sample 11)."""
+    text = ("във връзка с оценка на досиета съгласно чл. 40 (4), чл. 41 (4), чл. 46 (2), чл. 49 "
+            "и чл. 50 (2) и (3) от Регламент (ЕО) № 1907/2006 (REACH);")  # fmt: skip
+    assert {a for a, _ in got(text, registry, src="чл. 35", act="zzvvhvs")} == {UNRESOLVED}
+    text = ("заявленията по чл. 43 (1), (3) и (4), чл. 44 (1) и (2) и чл. 46 (1) и (2) от "
+            "Регламент (ЕС) № 528/2012.")  # fmt: skip
+    assert {a for a, _ in got(text, registry, src="чл. 17л", act="zzvvhvs")} == {UNRESOLVED}
+    # the law's own articles before it stay the law's
+    text = "по чл. 5 и чл. 7, ал. 2 от този закон и чл. 3 от Регламент (ЕО) № 1907/2006"
+    assert ("zzvvhvs", "chl-5") in got(text, registry, src="чл. 35", act="zzvvhvs")

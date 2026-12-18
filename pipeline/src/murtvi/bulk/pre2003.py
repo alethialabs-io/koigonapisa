@@ -404,6 +404,9 @@ _OCR_ART_RE = re.compile(r"(?m)^Ч\s?[лпn]\s?\.\s*(?=[0-9бЗзОо])")
 def ocr_numbers(text: str) -> str:
     """An article's or a §'s number as OCR misreads it („Чл. б.“, „Чл. 4З.“, „Чп. 6.“): the
     letters that look like digits read as those digits, at the start of a line only."""
+    # „- Чл. 9.“ (a speck before it), „„л. 14. (1)“ (its „Ч“ read as a quote; ДВ бр. 27/1993)
+    text = re.sub(r"(?m)^[-–—|]\s*(?=Ч\s?л\.\s*\d)", "", text)
+    text = re.sub(r"(?m)^[„“\"]\s?л\.\s*(?=\d)", "Чл. ", text)
     text = _OCR_ART_RE.sub("Чл. ", text)
     text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?\.)[-–](?=\()", r"\1 ", text)  # „Чл. 6.-(1)“
     text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?)\s+(?=\(1\)\s)", r"\1. ", text)  # „Чл. 12 (1)“
@@ -511,20 +514,25 @@ def own_lines(lines: list[str]) -> list[str]:
     act it amends."""
     out: list[str] = []
     depth = 0
+    block = False  # the open quote is new text set on lines of its own
     last = 0  # the act's own last article
     for x in lines:
         if depth and re.match(r"^§\s*\d", x):
             depth = 0  # the act's next §: a quote left open by a misprint ends here
         art = _ARTICLE_RE.match(x)
-        if depth and art and int(art[1]) == last + 1:
-            # or its next article: „Чл. 5. Събрания, „митинги и манифестации …“, a „ the OCR
-            # saw in a stain (ДВ бр. 10/1990), hid чл. 6
+        if depth and (not block or (art and int(art[1]) == last + 1)):
+            # a quote opened inside a provision and left open at its end, or before the act's
+            # next article: „Чл. 5. Събрания, „митинги и манифестации …“, a „ the OCR saw in a
+            # stain, hid the rest of the law (ДВ бр. 10/1990, бр. 27/1993)
             depth = 0
         if depth == 0 and not x.startswith("„"):
             out.append(x)
             if art:
                 last = int(art[1])
+        opened = depth == 0
         depth = max(0, depth + x.count("„") - x.count("“"))
+        if opened and depth:
+            block = x.startswith("„")
     return out
 
 

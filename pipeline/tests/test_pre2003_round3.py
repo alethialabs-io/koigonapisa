@@ -234,6 +234,9 @@ def test_ocr_digits_a_run_wants() -> None:
     its dot. A number that is no lookalike, or a run that does not go on, stays."""
     text = pre.ocr_numbers("Чл. 12 (1) Когато времето\nЧл. 13. (1) Председателят")
     assert text.splitlines()[0] == "Чл. 12. (1) Когато времето"
+    # ДВ бр. 27/1993: a speck before „Чл. 9.“, „Ч“ read as a quote in „Чл. 14.“
+    got = pre.ocr_numbers("- Чл. 9. Изобретението\n“л. 14. (1) Правото на патент").splitlines()
+    assert got == ["Чл. 9. Изобретението", "Чл. 14. (1) Правото на патент"]
     lines = ["Чл. 4. Четири.", "Чл. 5. Пет.", "Чл. 8. (1) Шест.", "Чл. 7. Седем.", "§ 1. Едно."]
     assert pre.ocr_sequence(lines)[2] == "Чл. 6. (1) Шест."
     assert pre.ocr_sequence(["Чл. 5. Пет.", "Чл. 9. Шест.", "Чл. 7. Седем."])[1] == "Чл. 9. Шест."
@@ -305,7 +308,7 @@ def test_a_stray_quote_ends_at_the_acts_next_article() -> None:
              "Чл. 7. Седем.", "§ 1. В Закона за народната милиция се създава чл. 15:",
              "„Чл. 15. Нов член.", "Чл. 16. Друг.“", "§ 2. Законът влиза в сила.",
              "Председател на Великото народно събрание: Н. Тодоров"]  # fmt: skip
-    assert pre.own_lines(lines)[3] == "Чл. 6. (1) В събрания могат да участват."
+    assert "Чл. 6. (1) В събрания могат да участват." in pre.own_lines(lines)
     assert pre.check(["Чл. 1. Едно.", "Чл. 2. Две.", "Чл. 3. Три.", *lines[1:]],
                      amending=False) == []  # fmt: skip
 

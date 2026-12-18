@@ -724,7 +724,8 @@ def rulings_and_corrections(raw: list[str], start: int) -> list[Block]:
                    and re.search(r"[^\W\d]", raw[end + 1])):  # fmt: skip
                 end += 1
             text = _joined(raw, k, end - k + 1)
-            t = re.match(r"Поправка\.\s+В\s+(.+?\(ДВ[^)]*\))", text)
+            # „… културата, приет на 19 май 1999 г. (обн., ДВ, бр. 50 от 1999 г.; …)“ (бр. 34/2001)
+            t = re.match(r"Поправка\.\s+В\s+(.+?\((?:обн\.,?\s*)?ДВ[^)]*\))", text)
             title = f"Поправка в {t[1]}" if t else "Поправка"
             out.append(Block(start + len(out), k, end, title, True, kind="correction"))
     return out

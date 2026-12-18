@@ -290,8 +290,11 @@ def run(
                 (
                     _moves_articles(run_[-1])
                     # "§ 24. Досегашният чл. 69д става чл. 69ж и в него ал. 3 се отменя. § 25.
-                    # Досегашният чл. 69е става чл. 69з …" (ДВ бр. 86/2006): the cascade goes on
-                    or (len(run_) > 1 and _moves_articles(run_[-1], some=True))
+                    # Досегашният чл. 69е става чл. 69з …" (ДВ бр. 86/2006): the cascade goes on;
+                    # "§ 33. Досегашният чл. 29 става чл. 30 и се изменя така: … § 34.
+                    # Досегашният чл. 30 става чл. 29 и в него …" (ДВ бр. 114/2003, ЗЗВВХВС):
+                    # two §§ that trade two articles' numbers
+                    or _moves_articles(run_[-1], some=True)
                     or (len(run_) > 1 and _headings_only(run_[-1]))
                 )
                 and i + len(run_) < len(ordered)
@@ -315,7 +318,10 @@ def run(
                 run_.append(nx)
             while run_ and _headings_only(run_[-1]) and len(run_) > 1:
                 run_.pop()
-            if len(run_) == 1 or not _moves_articles(run_[0]):
+            if len(run_) == 1 or not (
+                _moves_articles(run_[0])
+                or (_moves_articles(run_[0], some=True) and _moves_articles(run_[1], some=True))
+            ):
                 run_ = run_[:1]
             owner: dict[int, Group] = {}
             pairs = []

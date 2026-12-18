@@ -234,7 +234,9 @@ def test_a_renamed_law_keeps_the_amendments_made_under_its_former_title() -> Non
     g = recipes.generate(a, {r["id_mat"]: r for r in recs}, [], through="2026-12-15")
     assert [e["idMat"] for e in g.amendments] == [10, 20, 30, 60]
     assert g.unresolved == []
-    assert old in a.names
+    assert old in a.former and old not in a.names  # a form of its name, never its title
+    (k,) = [x for x in keep if x.id == a.id]
+    assert k.title == "Закон за българските лични документи" and old in k.names
 
 
 def test_the_annexes_after_the_chairs_line() -> None:
@@ -271,3 +273,67 @@ def test_the_annexes_after_the_chairs_line() -> None:
     # an amending act's annexes stay out of its cut
     assert "Приложение № 1" not in pre.cut(raw, b, (45, 2002), vocabulary(raw),
                                           amending=True).lines  # fmt: skip
+
+
+def test_the_acts_title_changed_and_a_capitals_headings_words() -> None:
+    """ДВ бр. 114/2003 (ЗЗВВХВС): „§ 1. Наименованието на закона се изменя така: …“ (the
+    title is no unit: nothing to apply), „§ 22. В наименованието на глава шеста запетаята
+    след думата „вещества“ се заменя със съюза „и“, а думите „и продукти“ се заличават.“
+    (both edits in the heading, set in capitals)."""
+    st, steps = _run(
+        ["Глава шеста", "ВНОС НА ВЕЩЕСТВА, ПРЕПАРАТИ И ПРОДУКТИ", "Чл. 29. Внос."],
+        ["§ 1. Наименованието на закона се изменя така: „Закон за другите препратки“.",
+         "§ 22. В наименованието на глава шеста запетаята след думата „вещества“ се заменя "
+         "със съюза „и“, а думите „и продукти“ се заличават.",
+         "§ 40. В наименованието на закона думата „другите“ се заменя с „третите“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert st.nodes["glava-6"].heading.upper() == "ВНОС НА ВЕЩЕСТВА И ПРЕПАРАТИ"
+    assert [s.warnings for s in steps if not s.op.targets] == [
+        ["the act's title changed: not a unit, nothing to apply"]] * 2  # fmt: skip
+
+
+def test_the_old_paragraphs_renumbered_beside_a_zone_just_created() -> None:
+    """ДВ бр. 71/2003 (ЗСКИ): „§ 5. … се създават „Допълнителни разпоредби“ с нови §1 и 2“,
+    „§ 6. Досегашните §1 и 2 стават съответно §2а и 2б.“: the ПЗР's, which the law found."""
+    st, steps = _run(
+        ["Чл. 14. Четиринадесет.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 1. В сила.",
+         "§ 2. Изпълнение."],
+        ["§ 5. След чл. 14 се създават „Допълнителни разпоредби“ с нови §1 и 2:",
+         "„§ 1. Едно ново.", "§ 2. Две нови.“",
+         "§ 6. Досегашните §1 и 2 стават съответно §2а и 2б."],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["pzr/par-2a"] == "В сила." and live["pzr/par-2b"] == "Изпълнение."
+    assert live["dr/par-1"] == "Едно ново."
+
+
+def test_two_paragraphs_trade_two_articles_numbers() -> None:
+    """ДВ бр. 114/2003 (ЗЗВВХВС): „§ 33. Досегашният чл. 29 става чл. 30 и се изменя така: …
+    § 34. Досегашният чл. 30 става чл. 29 и в него … думите „и продукти“ се заличават.“"""
+    from murtvi.export.build import consolidate_sources
+    from murtvi.model import DvIssue
+    from murtvi.timeline import Source
+
+    def src(sid: str, number: int, date: str, title: str = TITLE) -> Source:
+        return Source(id=sid, title=title, short="ЗПП", dv=DvIssue(year=int(date[:4]),
+                      number=number, date=date), url="u", sha256="0" * 64, id_mat=0)  # fmt: skip
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 28. Едно.", "Чл. 29. Двадесет и девет.",
+            "Чл. 30. Внос на вещества и продукти.", "Чл. 31. Последен."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "(обн., ДВ, бр. 12 от 2019 г.)",
+           "§ 33. Досегашният чл. 29 става чл. 30 и се изменя така:", "„Чл. 30. Нов тридесет.“",
+           "§ 34. Досегашният чл. 30 става чл. 29 и в него думите „и продукти“ се заличават.",
+           "§ 35. Законът влиза в сила от 1 юли 2023 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 12, "2019-02-08"), base),
+        amendments=[(src("zid-zpp-2023-50", 50, "2023-06-20", zid[0].title() + " " + zid[1]), zid)],
+    )  # fmt: skip
+    assert c.history.steps and all(s.ok for _, s in c.history.steps), [
+        s.reason for _, s in c.history.steps
+    ]
+    text = {s: v[-1].node.text for s, v in c.history.versions.items()}
+    assert text["chl-29"] == "Внос на вещества." and text["chl-30"] == "Нов тридесет."

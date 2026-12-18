@@ -673,11 +673,24 @@ class ActState:
             # the recipe records that an earlier law already did this (#120)
             step.warnings.append("expected no-op: an earlier law already made this change")
             return step
+        if (
+            not op.targets
+            and not op.everywhere
+            and op.kind in ("replace", "replace-words", "append-words", "insert-words",
+                            "delete-words")
+            and _ACT_TITLE_RE.search(op.raw)
+        ):  # fmt: skip
+            # "Наименованието на закона се изменя така: „Закон за …“" (ДВ бр. 82/2009, § 1,
+            # ЗБЛД), "В наименованието на закона думата „препарати“ се заменя със „смеси“"
+            # (ДВ бр. 63/2010, § 1, ЗЗВВХВС): the act's title is no unit; the act is published
+            # under the title it has now (bulk.census), and the step names the change
+            step.warnings.append("the act's title changed: not a unit, nothing to apply")
+            return step
         try:
             handler = _HANDLERS.get(op.kind)
             if handler is None:
                 raise StepError(f"op kind '{op.kind}' cannot be applied")
-            zoned = self._zoned(op)
+            zoned = self._zoned(op, change)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -695,7 +708,7 @@ class ActState:
             )  # fmt: skip
         return step
 
-    def _zoned(self, op: AmendOp) -> AmendOp:
+    def _zoned(self, op: AmendOp, change: Change | None = None) -> AmendOp:
         """ "В § 1 се правят …" in an amending правилник (ДВ бр. 3/2007, § 11, ППЗДДС): a §
         named without its zone is that of the one zone that has it."""
 
@@ -720,6 +733,18 @@ class ActState:
                     # "Създават се параграфи 13 – 21" (ДВ бр. 101/2006, § 50, ППЗДДС): new §§
                     # follow the § before them, in its zone
                     zones = zones_of(p[0].n - 1, 0) if p[0].s == 0 else zones_of(p[0].n, 0)
+                if len(zones) > 1 and op.kind == "renumber" and change is not None:
+                    # "Досегашните §1 и 2 стават съответно §2а и 2б." (ДВ бр. 71/2003, § 6,
+                    # ЗСКИ) the § before it created a ДР with a § 1 and 2: "досегашните" are
+                    # the §§ the law found, not the ones it just made
+                    zones = {
+                        x.path[0].zone
+                        for x in self.nodes.values()
+                        if len(x.path) == 1 and x.path[0].t == "sec" and x.path[0].zone in zones
+                        and (x.path[0].n, x.path[0].s) == (p[0].n, p[0].s)
+                        and not (x.change and x.change.source == change.source
+                                 and x.change.type == "inserted")
+                    }  # fmt: skip
                 if not zones and self.unknown_base:
                     # an act whose earliest text is not available: a § we hold nothing of
                     # is read in the ДР, the one zone such an act has in the corpus (ЗАНН's
@@ -1050,6 +1075,15 @@ class ActState:
                 if op.kind == "insert-words" and h.startswith(needle.capitalize()):
                     # "след думата „прекратяване“" in "Прекратяване на изпълнението" (бр. 86/2017)
                     h = needle[:1] + h[1:]
+                if (
+                    h.find(want) == -1
+                    and _capitals(h.upper())
+                    and h.lower().find(want.lower()) != -1
+                ):
+                    # "ВНОС НА ВЕЩЕСТВА и ПРЕПАРАТИ" after "запетаята … се заменя със съюза
+                    # „и“" (ДВ бр. 114/2003, § 22, ЗЗВВХВС): a heading in capitals, a word of
+                    # it put in lower case by the step before
+                    h, want = h.lower(), want.lower()
                 i = h.find(want)
                 while i != -1:
                     hits.append((n, i))
@@ -2838,6 +2872,8 @@ class ActState:
                     self._touch(n, change, step, "ks-voided" if voided else "repealed")
 
 
+#: "Наименованието на закона …", "В наименованието на кодекса накрая се добавя …"
+_ACT_TITLE_RE = re.compile(r"\b[Нн]аименованието\s+на\s+(?:закона|кодекса)\b")
 #: A quoted needle that is one designator ("ал. 2", "т. 3") …
 _BARE_DESIGNATOR_RE = re.compile(r"^(?:ал|т)\.\s*\d+[а-я]?$")
 #: … and the citation it can sit in ("чл. 39, ал. 2", "ал. 1, т. 3").

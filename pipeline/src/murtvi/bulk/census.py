@@ -68,6 +68,8 @@ class Act:
     misprint_of: str | None = None
     #: the name of the act in its latest note (it may have been renamed since promulgation)
     last_name: tuple[str, str] | None = None
+    #: the titles it had before a rename (_renames): forms of its name, never its title
+    former: set[str] = field(default_factory=set)
 
     @property
     def id(self) -> str:
@@ -254,7 +256,7 @@ def _renames(acts: list[Act]) -> None:
                         # the amendments made under the former title are the act's:
                         # ЗСОЛЛДМ's of 2004 – 2007 name „Закона за съсловните организации на
                         # лекарите и стоматолозите“, and its history note lists them
-                        new.names |= old.names
+                        new.former |= old.names | old.former
                         new.seen += old.seen
                         new.note_issues |= old.note_issues
                     break
@@ -359,7 +361,7 @@ def in_force(
                     "date": a.base_date if a.base_mat else None,
                     "html": bool(a.base_mat) or bool(a.base_date and a.base_date >= html_from),
                 },
-                names=sorted(a.names),
+                names=sorted(a.names | a.former),
                 first_seen=a.first_seen(),
                 last_seen=a.last_seen(),
                 amended=a.amended(),

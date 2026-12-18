@@ -1969,6 +1969,7 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     prev_end = 0
     prev_targets: list[Path] | None = None
     prev_sentence: str | None = None
+    prev_heading = False
     first = len(ops)
     for start, end, kind, kw in sorted(found, key=lambda f: f[0]):
         seg = mask_quotes(rest[prev_end:start]) if start >= prev_end else ""
@@ -1994,6 +1995,11 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             kw["targets"] = _resolve(ctx, cits) if cits else (prev_targets or here)
         if regex.search(r"(?:в|във)\s+(?:заглавието|наименованието)", seg, regex.I):
             kw["heading"] = True
+        elif prev_heading and not cits and "targets" in kw and kw["targets"] == prev_targets:
+            # "В наименованието на глава шеста запетаята … се заменя със съюза „и“, а думите
+            # „и продукти“ се заличават" (ДВ бр. 114/2003, § 22, ЗЗВВХВС): the words after
+            # the first edit are in the same heading
+            kw["heading"] = True
         if (kind == "replace" or kw.get("heading")) and (
             hm := _HEADING_OF_RE.search(seg)
         ) is not None:
@@ -2008,6 +2014,7 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         o = op(kind, **kw)
         prev_targets = list(o.to) if kind == "renumber" else list(o.targets)
         prev_sentence = o.sentence
+        prev_heading = o.heading
         prev_end = max(prev_end, end)
     _sentence_deletes_last(ops, first)
     # A words instruction no pattern took (unbalanced quotes in ДВ: „и „Процедури …“) is

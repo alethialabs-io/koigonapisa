@@ -1094,3 +1094,20 @@ def test_new_paragraphs_opened_on_the_instructions_own_line() -> None:
     v = c.history.versions
     assert v["chl-1/al-7"][-1].node.text.startswith("Към Дирекцията „Полиция“")
     assert v["chl-1/al-9"][-1].node.text == "Редът се урежда с наредба."
+
+
+def test_citations_struck_from_a_list_another_law_added_to() -> None:
+    """ДВ бр. 60/2015, § 45 on ЗГ ПЗР § 42, т. 2: „думите „чл. 115, ал. 1, т. 2, чл. 116, ал. 2 и
+    чл. 249, ал. 5, т. 3“ се заличават“, where a law before put „чл. 183, ал. 2, т. 3“ among
+    them (AI review round 5, cause 4)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Едно.",
+            "Чл. 2. Влизат в сила чл. 14, ал. 1, т. 2, чл. 115, ал. 1, т. 2, чл. 116, ал. 2, чл."
+            " 183, ал. 2, т. 3 и чл. 249, ал. 5, т. 3, които влизат в сила от 1 януари "
+            "2016 г."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 2 думите „чл. 115, ал. 1, т. 2, чл. 116, ал. 2 и чл. 249, ал."
+           " 5, т. 3“ се заличават.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (60, "2015-08-07", zid))
+    assert c.history.versions["chl-2"][-1].node.text == (
+        "Влизат в сила чл. 14, ал. 1, т. 2 и чл. 183, ал. 2, т. 3, които влизат в сила от 1 "
+        "януари 2016 г."
+    )

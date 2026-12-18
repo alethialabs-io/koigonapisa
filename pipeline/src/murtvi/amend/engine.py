@@ -1133,6 +1133,8 @@ class ActState:
                 self._words_scoped(replace(op, old=op.old[k:], new=op.new[k:]), change, step)
                 step.warnings.append(f"„{op.old}“ read as „{op.old[k:]}“")
                 return
+            if op.kind == "delete-words" and op.old and self._struck_from_list(op, change, step):
+                return
             if (
                 op.kind == "replace-words"
                 and op.old
@@ -1167,6 +1169,44 @@ class ActState:
             # the words in the unit and the units under it
             self._words_scoped(replace(op, sentence=None), change, step)
             step.warnings.append(f"изречение {op.sentence}: the words are under the unit")
+
+    def _struck_from_list(self, op: AmendOp, change: Change, step: Step) -> bool:
+        """„думите „чл. 115, ал. 1, т. 2, чл. 116, ал. 2 и чл. 249, ал. 5, т. 3“ се заличават“
+        from „чл. 14, ал. 1, т. 2, чл. 115, …, чл. 116, ал. 2, чл. 183, ал. 2, т. 3 и чл. 249,
+        ал. 5, т. 3, които …“ (ДВ бр. 60/2015, § 45, ЗГ ПЗР § 42, т. 2; AI review round 5):
+        a later law put a citation among them; each is struck from the list, which keeps its
+        „и“ before its last member."""
+        assert op.old is not None
+        members = re.split(r",\s+(?=чл\.)|\s+и\s+(?=чл\.)", op.old.strip())
+        if len(members) < 2 or not all(m.startswith("чл.") for m in members):
+            return False
+        nodes = [n for n in self._scope(op) if all(n.text.count(m) == 1 for m in members)]
+        if len(nodes) != 1:
+            return False
+        (n,) = nodes
+        t = n.text
+        spots = sorted(((t.index(m), m) for m in members), reverse=True)
+        and_at: int | None = None
+        for at, m in spots:
+            end = at + len(m)
+            if t[max(0, at - 2) : at] == ", ":
+                t = t[: at - 2] + t[end:]
+            elif t[max(0, at - 3) : at] == " и ":
+                t = t[: at - 3] + t[end:]
+                and_at = at - 3 if and_at is None else and_at - (end - at + 3)
+            elif t[end : end + 2] == ", ":
+                t = t[:at] + t[end + 2 :]
+            else:
+                return False
+        if and_at is not None:
+            head = t[:and_at]
+            k = head.rfind(", чл.")
+            if k >= 0 and " и чл." not in head[k:]:
+                t = head[:k] + " и" + head[k + 1 :] + t[and_at:]
+        n.text = t
+        self._touch(n, change, step)
+        step.warnings.append(f"„{op.old}“ struck from a list another law added to")
+        return True
 
     def _words_scoped(self, op: AmendOp, change: Change, step: Step) -> None:
         if (

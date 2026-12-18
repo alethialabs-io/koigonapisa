@@ -18,6 +18,7 @@ import copy
 import datetime as dt
 import json
 import re
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path as FsPath
@@ -4293,6 +4294,13 @@ def judge_all(
     ``verdicts``: the AI review's (default: ``data/review/ai``, :mod:`murtvi.export.aireview`)."""
     acts: list[Act] = []
     cons: list[Consolidated] = []
+    ai_log = Counter(
+        s["ai"]["outcome"] if s.get("ai") else "superseded"
+        for p in prepared for s in p.c.step_log() if s.get("ai") or s.get("superseded")
+    )  # fmt: skip
+    if ai_log:
+        print("export: AI step applier (docs/AI-STEPS.md): "
+              + ", ".join(f"{k} {v}" for k, v in sorted(ai_log.items())))  # fmt: skip
     prepared, held = hold_back(prepared)
     placed, left = place_zoneless_secs(prepared)
     if placed or left:

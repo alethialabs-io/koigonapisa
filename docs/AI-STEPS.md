@@ -30,8 +30,10 @@ words of the resolved unit and of its own units only; they never create, move or
    it and why it failed, the resolved unit and the texts of it and its own units on the step's
    in-force day, the unit above it as context, the words this instruction already put in. Its
    **key** is the sha256 of the canonical JSON of the fields a proposal depends on
-   (`request.KEY_FIELDS`: act, source, instruction, its text and reading, unit, texts, words put
-   in); quotes, context, the engine's reason and the day are for the reader. With no proposal
+   (`request.KEY_FIELDS`: the instruction's label, text and reading, the unit, the texts, the
+   words put in). Not the act's slug or the amending law's id: a census may name them afresh
+   (ЗВСГЗГФ became ЗВСВГЗГФ between two batches of one bulk run). Quotes, context, the act,
+   the engine's reason and the day are for the reader. With no proposal
    in the store for the key the step stays failed (`ai.outcome: "pending"`) and the dossier is
    written out.
 2. **Dossiers.** The judge stage gathers them into the artifact `step-dossiers`

@@ -26,11 +26,12 @@ SCHEMA = 1
 #: each proposal, not part of the key.
 BRIEF_VERSION = "1"
 
-#: The fields a dossier's key is made of; the rest (quotes, context, the engine's reason, the
-#: day, labels) are for the reader.
-KEY_FIELDS = (
-    "schema", "act", "source", "instruction", "raw", "op", "unit", "scope", "written",
-)  # fmt: skip
+#: The fields a dossier's key is made of: what a proposal depends on, and nothing a batch
+#: names afresh (an act's slug and its amending laws' ids come from its short name, which a
+#: census can change). Two steps with the same instruction on the same texts are one key and
+#: one proposal. The rest (act, source, quotes, context, the engine's reason, the day,
+#: labels) are for the reader.
+KEY_FIELDS = ("schema", "instruction", "raw", "op", "unit", "scope", "written")
 
 BRIEF = """\
 You apply one amendment instruction of a Bulgarian amending law, as promulgated in the Държавен

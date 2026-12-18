@@ -146,7 +146,7 @@ def check(requests: list[dict[str, Any]], store: ProposalStore) -> Checked:
             for e in val.iter_errors(a.get("proposal")):
                 out.errors.append(f"{key[:12]}: proposal {e.message}")
         if key not in known:
-            out.count((rec.get("attempts") or [{}])[0].get("act", "?"), "no dossier")
+            out.count((rec.get("attempts") or [{}])[0].get("act", "?"), "not in this run")
     for r in requests:
         got = store.get(r["key"])
         if got is None:

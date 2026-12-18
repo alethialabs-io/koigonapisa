@@ -425,6 +425,28 @@ def ocr_sequence(lines: list[str]) -> list[str]:
     return out
 
 
+#: „51. В чл. 1, ал. 3 …“, „8 18. Член 59 …“, „5 19. Създава се …“ (ДВ бр. 25/2001 by OCR):
+#: the „§“ of an amending act read as a 5, 6 or 8
+_OCR_SEC_RE = re.compile(r"^[568Ss§]\s?(\d{1,3})\.\s+(?=\S)")
+
+
+def ocr_sections(lines: list[str]) -> list[str]:
+    """An OCR'd amending act's §§ whose sign the OCR read as a digit, from its first: a line
+    that reads so is the § the act's numbering wants next (§ 1 first), as
+    :func:`murtvi.parse.dvpdf.sections_read_as_digits` reads the final zones of a law."""
+    out: list[str] = []
+    want = 1
+    for x in lines:
+        if m := _PAR_RE.match(x):
+            want = int(m[1]) + 1
+        elif (m := _OCR_SEC_RE.match(x)) and int(m[1]) == want:
+            out.append(f"§ {want}. {x[m.end() :]}")
+            want += 1
+            continue
+        out.append(x)
+    return out
+
+
 def same_act(title: str, keys: set[str]) -> bool:
     k = name_key(title)
     if k in keys:
@@ -564,7 +586,7 @@ def cut(
         if b.kind == "ks":  # its title, then its operative part (:func:`rulings_and_corrections`)
             lines = ["РЕШЕНИЕ" + b.title.removeprefix("Решение"), *lines]
         if ocr:
-            lines = ocr_sequence(lines)
+            lines = ocr_sequence(ocr_sections(lines) if amending else lines)
     c = Cut(issue=issue, block=b.index, title=nominative(b.title), lines=lines, kind=b.kind,
             hand=b.hand)  # fmt: skip
     if b.kind == "ks":
@@ -658,16 +680,22 @@ _AMEND_VERB_RE = re.compile(
 )
 
 
-def _name_rx(key: str) -> re.Pattern[str]:
+def _name_rx(key: str, *, inflected: bool = False) -> re.Pattern[str]:
     """A law's name key („закон за тютюна и тютюневите изделия“) as it stands in a
-    sentence, in any case form of its head word and with any spacing."""
+    sentence, in any case form of its head word and with any spacing; ``inflected``: a long
+    word also with another ending („Закона за Конституционния съд“ for the Закон за
+    Конституционен съд, ДВ бр. 25/2001, § 112)."""
     words = key.split()
     head = {"закон": r"закон(?:а|ът)?", "кодекс": r"кодекс(?:а|ът)?"}.get(
         words[0], re.escape(words[0])
     )
+
+    def word(w: str) -> str:
+        return re.escape(w[:-3]) + r"\w*" if inflected and len(w) >= 7 else re.escape(w)
+
     # „Закона за „Държавен вестник“ (ДВ бр. 92/1995): the key has no quotes
     sep = r"[\s„“\"”]+"
-    return re.compile(head + "".join(sep + re.escape(w) for w in words[1:]), re.IGNORECASE)
+    return re.compile(head + "".join(sep + word(w) for w in words[1:]) + r"(?!\w)", re.IGNORECASE)
 
 
 def touches(lines: list[str], keys: set[str]) -> bool:
@@ -676,7 +704,7 @@ def touches(lines: list[str], keys: set[str]) -> bool:
     1993 г.)“ in the list of what the Закон за акцизите repeals (ДВ бр. 19/1994, § 3).
     Used only when no act of an issue of the law's history note amends it by
     :func:`amends`: the note says the issue changed the law."""
-    rxs = [_name_rx(k) for k in keys if len(k.split()) >= 3]
+    rxs = [_name_rx(k, inflected=True) for k in keys if len(k.split()) >= 3]
     text = normalize_inline(" ".join(lines))
     for m in (m for rx in rxs for m in rx.finditer(text)):
         lo, hi = max(0, m.start() - 300), m.end() + 300

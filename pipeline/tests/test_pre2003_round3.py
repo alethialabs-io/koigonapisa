@@ -272,3 +272,26 @@ def test_a_scans_other_acts_beside_its_hand_checked_one() -> None:
     (c,) = rd.find(ip, {name_key("Закон за занаятите")}, amending=False)
     assert c.title == "Закон за занаятите" and c.problems == [] and not c.hand
     assert pre.Reader(cast(Any, None), [], text_of=lambda p: "")._ocr_base(Path("x"), ip) is None
+
+
+def test_an_amending_acts_sections_and_a_law_named_with_another_ending() -> None:
+    """ДВ бр. 25/2001 by OCR, the ЗИД of the Кодекс на труда: „51. В чл. 1, ал. 3 …“, „8 18.
+    Член 59 …“, „5 19. Създава се нов чл. 60:“ are its § 1, § 18, § 19, and „Чл. 60.“ the
+    article it quotes; its „5112. Вчл. 10, ал. 4 от Закона за Конституционния съд (ДВ, бр.
+    67 от 1991 г.) … се заменя …“ amends the Закон за Конституционен съд."""
+    lines = ["51. В чл. 1, ал. 3 се изменя така:", "§ 2. В чл. 2 думата „а“ се заличава.",
+             *[f"§ {k}. Текст." for k in range(3, 18)], "8 18. Член 59 се изменя така:",
+             "5 19. Създава се нов чл. 60:", "Чл. 60. Всяка от страните.",
+             "5 20. Законът влиза в сила."]  # fmt: skip
+    fixed = pre.ocr_sections(lines)
+    assert [x[:5] for x in (fixed[0], fixed[17], fixed[18], fixed[20])] == [
+        "§ 1. ", "§ 18.", "§ 19.", "§ 20."]  # fmt: skip
+    assert fixed[19] == "Чл. 60. Всяка от страните."
+    assert pre.check(["УКАЗ № 44", *fixed, "Председател на Народното събрание: Й. Соколов"],
+                     amending=True) == []  # fmt: skip
+    keys = {name_key("Закон за Конституционен съд")}
+    zks = ["§ 112. Вчл. 10, ал. 4 от Закона за Конституционния съд (ДВ, бр. 67 от 1991 г.) "
+           "накрая точката се заменя със запетая."]  # fmt: skip
+    assert pre.touches(zks, keys)
+    assert not pre.touches(["§ 3. Съдът по Закона за конституционните съдилища се заменя."],
+                           keys)  # fmt: skip

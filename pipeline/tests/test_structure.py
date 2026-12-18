@@ -181,3 +181,14 @@ def test_new_articles_past_an_early_closing_quote_in_the_instructions() -> None:
     assert tops[0].payload == ["„Чл. 63а. Едно.", "Чл. 63б. Две.", "Чл. 63в. Три.",
                                "Чл. 63г. (1) Четири.", "(2) Пет.“"]  # fmt: skip
     assert len(tops) == 2
+
+
+def test_a_latin_letter_that_looks_cyrillic_opens_a_letter() -> None:
+    """ДВ бр. 16/2013, § 30, т. 3 (ЗЧРБ чл. 25): „a) в ал. 1:“ with a Latin „a“, then „аа)
+    точка 7 се отменя;“: ал. 1 stays, т. 7 goes."""
+    from murtvi.amend.instructions import split_instructions
+
+    (top,) = split_instructions(["§ 30. В чл. 25:", "a) в ал. 1:", "аа) точка 7 се отменя;",
+                                 "бб) в т. 13 думата „х“ се заличава."])  # fmt: skip
+    (a,) = top.children
+    assert a.text == "в ал. 1:" and len(a.children) == 2

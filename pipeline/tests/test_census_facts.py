@@ -308,3 +308,46 @@ def test_a_word_pdf_with_indented_paragraphs() -> None:
         "и контролът се осъществяват.",
         "(2) Министърът.",
     ]
+
+
+def test_former_slugs_redirect_to_the_act_now() -> None:
+    """ЗТР was published as `ztr`; renamed, it is `ztrryulnts`, and the index maps the one to
+    the other unless the old slug is live or claimed twice."""
+    from murtvi.export.build import former_slugs
+    from murtvi.refs.registry import Registry, RegistryAct
+
+    assert dryrun.plain_slug("ЗТР") == "ztr"
+    assert dryrun._former_entry(
+        {"title": "Закон за търговския регистър", "renamedBy": RENAMED_BY}
+    ) == {"title": "Закон за търговския регистър",
+          "note": "renamed by ДВ бр. 74/2016, idMat=107550, § 27, т. 1", "slug": "ztr"}  # fmt: skip
+    reg = Registry([
+        RegistryAct(slug="ztrryulnts", kind="zakon", title="T", short="ЗТРРЮЛНЦ",
+                    former_slugs=("ztr",)),
+        RegistryAct(slug="za", kind="zakon", title="A", short="ЗА", former_slugs=("zmta",)),
+        RegistryAct(slug="zb", kind="zakon", title="B", short="ЗБ", former_slugs=("zmta", "za")),
+    ])  # fmt: skip
+    assert former_slugs(reg, {"ztrryulnts", "za", "zb"}) == {"ztr": "ztrryulnts"}
+
+
+def test_a_point_cited_without_an_ambiguous_alineya_is_a_signal() -> None:
+    """ЗГВ чл. 148, ал. 1: „по чл. 143, т. 17 – 19“; чл. 143, ал. 1 and ал. 3 both have
+    т. 17, so which is meant is not settled: never „Вероятно“ (sample of run 50336235107)."""
+    from types import SimpleNamespace
+
+    from murtvi.export import build
+    from murtvi.legal.paths import parse_slug, path_slug
+
+    def ref(slug: str) -> Any:
+        path = parse_slug(slug)
+        return SimpleNamespace(tgt=SimpleNamespace(path=list(path), slug=path_slug(path)))
+
+    units: dict[str, Any] = {s: object() for s in (
+        "chl-143", "chl-143/al-1", "chl-143/al-1/t-17", "chl-143/al-3", "chl-143/al-3/t-17",
+        "chl-144", "chl-144/al-1", "chl-144/al-1/t-2",
+    )}  # fmt: skip
+    assert build._ambiguous_para(ref("chl-143/t-17"), units)  # type: ignore[arg-type]
+    assert not build._ambiguous_para(ref("chl-144/t-2"), units)  # type: ignore[arg-type]
+    assert not build._ambiguous_para(ref("chl-143/al-1/t-17"), units)  # type: ignore[arg-type]
+    assert build.tier(None, ["ambiguous-para"]) == "signal"  # type: ignore[arg-type]
+    assert build.tier(None, ["verbatim"]) == "probable"  # type: ignore[arg-type]

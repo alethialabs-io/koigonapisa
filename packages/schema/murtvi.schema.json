@@ -1152,6 +1152,11 @@
           "items": {
             "$ref": "#/$defs/HeldBack"
           }
+        },
+        "formerSlugs": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "A slug an act was published under before a rename → its slug now (from the registry's former titles, data/bulk/census-facts.yaml). The site redirects /akt/<old> and its subpaths to /akt/<new> (308)."
         }
       }
     },

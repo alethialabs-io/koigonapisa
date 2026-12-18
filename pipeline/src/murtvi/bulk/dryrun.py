@@ -27,6 +27,7 @@ from murtvi.bulk.recipes import Generated, generate
 from murtvi.bulk.scan import name_key
 from murtvi.legal.alphabet import transliterate
 from murtvi.sources import dv
+from murtvi.sources.discover import acronym
 
 _CITED_RE = re.compile(r"\sот\s+(.+)$")
 
@@ -169,8 +170,13 @@ def unknown_base(g: Generated, records: dict[int, dict[str, Any]]) -> dict[str, 
                         "sha256": sha, "inForce": frm["date"]}}  # fmt: skip
 
 
+def plain_slug(short: str) -> str:
+    """„ЗТР“ → „ztr“: the slug a short name gives an act when no other act has it."""
+    return re.sub(r"[^a-z0-9]+", "", transliterate(short).lower()) or "act"
+
+
 def slug_for(a: InForce, taken: set[str]) -> str:
-    s = re.sub(r"[^a-z0-9]+", "", transliterate(a.short).lower()) or "act"
+    s = plain_slug(a.short)
     base = s
     i = 2
     while s in taken:
@@ -199,7 +205,7 @@ def _former_entry(f: dict[str, Any]) -> dict[str, str]:
         note += f", idMat={by['idMat']}"
     if by.get("provision"):
         note += f", {by['provision']}"
-    return {"title": f["title"], "note": note}
+    return {"title": f["title"], "note": note, "slug": plain_slug(acronym(f["title"]))}
 
 
 def add_acts(

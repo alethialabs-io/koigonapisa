@@ -373,6 +373,8 @@ export const Index = z
     totals: Totals,
     totalsAutomatic: Totals.optional(),
     heldBack: z.array(HeldBack).optional(),
+    /** Slug before a rename → slug now; the site redirects the old URLs (308). */
+    formerSlugs: z.record(z.string(), z.string()).optional(),
   })
   .strict();
 

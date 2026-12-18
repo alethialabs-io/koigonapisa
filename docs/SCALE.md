@@ -800,6 +800,29 @@ letters and no алинеи, though ДВ бр. 87/2025 cites „по чл. 12, �
 wrong kind: ЗНСО чл. 48, ал. 3 → ЗДСл чл. 29, ал. 3 is absent since ДВ бр. 7/2018, not
 dangling (ЗДСл's seed starts in 2020).
 
+Fixed after the sample:
+
+- **An ambiguous алинея is a signal.** A point cited without its алинея where more than one
+  алинея of the article has that point (ЗГВ чл. 143, т. 17: ал. 1 and ал. 3) is „За
+  проверка“, with the explanation „нееднозначна алинея“ (`build._ambiguous_para`). The
+  three false findings become signals.
+- **The sample's finer pool** now leaves out every finding `build.tier` makes a signal: a
+  citation older than a seed, a lost dash, an ambiguous алинея (it left out only the „not
+  online“ ones; ЗНСО → ЗДСл and the ЗГВ findings were drawn though their tier was signal).
+  ЗНСО → ЗДСл stays „dangling“: the kind is the kernel's, read from the records, and ЗДСл
+  has none before its 2020 seed; it is „За проверка“ (before the seed) already. Making it
+  „absent“ needs ЗДСл's history before the seed, not a rule.
+- **Renamed acts keep their URLs.** The registry's former titles carry the slug the act had
+  (`former[].slug`, from the census facts), the export index maps it to the slug now
+  (`formerSlugs`), and the site answers `/akt/<old>`, its pages and its `.md` twin with a 308
+  to the new slug (`apps/web/lib/former-slugs.ts`, next.config `redirects`).
+
+**Known item for the next engine round:** ЗМДВИПОРНСМГ(ПП), published on main, is held back
+here (13 of 65 steps, 20 %): with its amending laws under the later title now in its recipe,
+their steps fail on its ПЗР § 51а (бр. 98/2020, § 4) and § 4а (бр. 14/2021, § 6), on чл. 26б
+and чл. 15а (бр. 14/2021) and on чл. 26, ал. 1 (бр. 14/2022); the units the ЗИД of бр.
+34/2020 creates are not there. Its old slug `zmdvipornsmg` has no page until it is built.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

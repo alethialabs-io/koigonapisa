@@ -484,6 +484,9 @@ class Index(_Model):
     totals: Totals
     totalsAutomatic: Totals | None = None  # noqa: N815
     heldBack: list[HeldBack] | None = None  # noqa: N815
+    #: a slug an act was published under before a rename → its slug now (registry
+    #: ``former[].slug``); the site redirects the old URLs (308)
+    formerSlugs: dict[str, str] | None = None  # noqa: N815
 
 
 def dump(model: BaseModel) -> dict[str, Any]:

@@ -186,6 +186,21 @@ def has_text_layer(text: str) -> bool:
     return cyr >= 2000 and share >= 0.85
 
 
+_MONTHS = ("януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември",
+           "октомври", "ноември", "декември")  # fmt: skip
+
+
+def names_date(text: str, date: str) -> bool:
+    """Whether an issue's head gives the day it came out („Петък, 1 март 1991 г.“): an OCR
+    that lost the issue's number on its masthead (ДВ бр. 17/1991: „Брой“ alone) still
+    reads its date."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        return False
+    y, m, d = (int(x) for x in date.split("-"))
+    head = " ".join(raw_lines(text)[:120])
+    return re.search(rf"\b{d}\s+{_MONTHS[m - 1]}\s+{y}\s*г\.", head) is not None
+
+
 def names_issue(text: str, number: int) -> bool:
     """Whether the issue's own text names its number („БРОЙ 92“, letter-spaced or not)."""
     head = "\n".join(raw_lines(text)[:400])
@@ -496,11 +511,19 @@ def own_lines(lines: list[str]) -> list[str]:
     act it amends."""
     out: list[str] = []
     depth = 0
+    last = 0  # the act's own last article
     for x in lines:
         if depth and re.match(r"^§\s*\d", x):
             depth = 0  # the act's next §: a quote left open by a misprint ends here
+        art = _ARTICLE_RE.match(x)
+        if depth and art and int(art[1]) == last + 1:
+            # or its next article: „Чл. 5. Събрания, „митинги и манифестации …“, a „ the OCR
+            # saw in a stain (ДВ бр. 10/1990), hid чл. 6
+            depth = 0
         if depth == 0 and not x.startswith("„"):
             out.append(x)
+            if art:
+                last = int(art[1])
         depth = max(0, depth + x.count("„") - x.count("“"))
     return out
 
@@ -911,7 +934,9 @@ class Reader:
                 got = self.ocr(path)
                 text, cols = (got, None) if isinstance(got, str) else got
                 text = ocr_numbers(text)
-                ip.ocr = has_text_layer(text) and names_issue(text, ip.number)
+                ip.ocr = has_text_layer(text) and (
+                    names_issue(text, ip.number) or names_date(text, ip.date)
+                )
                 if not ip.ocr:
                     text = ""
                 elif cols is not None:
@@ -934,7 +959,7 @@ class Reader:
             return None
         got = self.ocr(path)
         text = ocr_numbers(got if isinstance(got, str) else got[0])
-        ok = has_text_layer(text) and names_issue(text, ip.number)
+        ok = has_text_layer(text) and (names_issue(text, ip.number) or names_date(text, ip.date))
         return self._variant(text) if ok else None
 
     @staticmethod

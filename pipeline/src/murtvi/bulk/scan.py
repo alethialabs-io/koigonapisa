@@ -198,7 +198,8 @@ class Note:
     @property
     def repealed(self) -> tuple[int, int] | None:
         m = re.search(
-            r"отм\.,?\s*(?:ДВ,?\s*)?бр\.\s*(\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})", self.text
+            r"отм\.,?\s*(?:(?:ДВ|Изв)\.?,?\s*)?бр\.\s*(\d+)\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})",
+            self.text,
         )
         if m:
             return int(m.group(1)), int(m.group(2))

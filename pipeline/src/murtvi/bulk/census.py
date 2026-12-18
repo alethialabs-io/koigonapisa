@@ -27,6 +27,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from murtvi.bulk.scan import Note, correction_target, name_key, title_kind, zid_target
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources.discover import acronym
@@ -70,6 +72,16 @@ class Act:
     last_name: tuple[str, str] | None = None
     #: the titles it had before a rename (_renames): forms of its name, never its title
     former: set[str] = field(default_factory=set)
+    #: its title today, from the census facts (``census-facts.yaml``): it overrides the
+    #: titles the index gives
+    current: str | None = None
+    #: each former title with the ДВ act that renamed it (census facts), oldest first
+    renames: list[dict[str, Any]] = field(default_factory=list)
+    #: what the act is when it is not a law (census facts: Указ № 904, a decree)
+    not_law: str | None = None
+    #: the latest issue (number, year) any full history note of it names, citations
+    #: included: a law last amended before the index is seen only so (ЗЛС, бр. 120/2002)
+    noted_last: tuple[int, int] | None = None
 
     @property
     def id(self) -> str:
@@ -94,8 +106,9 @@ def _kind(key: str) -> str:
     return "zakon"
 
 
-def build(records: Iterable[dict[str, Any]]) -> list[Act]:
-    """Every act the index sees, merged by (title key, promulgation)."""
+def build(records: Iterable[dict[str, Any]], facts: dict[str, Any] | None = None) -> list[Act]:
+    """Every act the index sees, merged by (title key, promulgation). ``facts``: the census
+    facts read in ДВ (:func:`load_facts`; default: ``data/bulk/census-facts.yaml``)."""
     recs = sorted(records, key=lambda r: (r.get("date") or "", r["id_mat"]))
     acts: dict[tuple[str, tuple[int, int] | None], Act] = {}
     by_key: dict[str, list[Act]] = defaultdict(list)
@@ -162,6 +175,10 @@ def build(records: Iterable[dict[str, Any]]) -> list[Act]:
             elif r["kind"] == "correction" and role in ("zid", "ref"):
                 role = "heading"  # a correction of X or of an amending law of X corrects X's text
             a.seen.append((date, r["id_mat"], role))
+            if note.base and not m.get("via") and (iss := note.issues()):
+                last = max(iss, key=lambda i: (i[1], i[0]))
+                if a.noted_last is None or (last[1], last[0]) > (a.noted_last[1], a.noted_last[0]):
+                    a.noted_last = last
             if role == "repeal":
                 a.repealed.append(f"{date} idMat={r['id_mat']}")
             elif (rp := note.repealed) is not None:
@@ -196,12 +213,123 @@ def build(records: Iterable[dict[str, Any]]) -> list[Act]:
             if main is None or k not in acts:
                 continue
             o, a = acts[main], acts.pop(k)
-            o.names |= a.names
-            o.seen += a.seen
-            o.repealed += a.repealed
-            o.note_issues |= a.note_issues
-    _renames(list(acts.values()))
-    return list(acts.values())
+            _merge(o, a)
+    out = apply_facts(list(acts.values()), load_facts() if facts is None else facts)
+    _renames(out)
+    return out
+
+
+def _merge(o: Act, a: Act) -> None:
+    """``a`` is ``o``: its names and mentions are ``o``'s, and its promulgated material, when
+    ``o`` has none (ДВ бр. 27/2005 promulgated the „Закон за защита срещу домашното
+    насилие“, cited since by its later title: the act of the later title keeps the base)."""
+    o.names |= a.names
+    o.seen += a.seen
+    o.repealed += a.repealed
+    o.note_issues |= a.note_issues
+    o.former |= a.former
+    if a.base_mat and not o.base_mat:
+        o.title, o.base_mat, o.base_obj, o.base_date = a.title, a.base_mat, a.base_obj, a.base_date
+        if a.kind == "budget":
+            o.kind = a.kind
+
+
+# --------------------------------------------------------------------------- census facts
+
+FACTS_FILE = "bulk/census-facts.yaml"
+
+
+def load_facts(path: Path | None = None) -> dict[str, Any]:
+    """The census facts read in ДВ (``data/bulk/census-facts.yaml``): renames, misprinted
+    promulgations, repeals the index cannot see, promulgations, acts that are not laws."""
+    if path is None:
+        from murtvi.config import repo_root  # noqa: PLC0415
+
+        path = repo_root() / "data" / FACTS_FILE
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return dict(data)
+
+
+def _issue(d: dict[str, Any]) -> tuple[int, int]:
+    return int(d["number"]), int(d["year"])
+
+
+def _cite(d: dict[str, Any]) -> str:
+    """„ДВ бр. 74/2016 (idMat 107550), § 27, т. 1“."""
+    s = f"ДВ бр. {d['number']}/{d['year']}"
+    if d.get("idMat"):
+        s += f" (idMat {d['idMat']})"
+    if d.get("provision"):
+        s += f", {d['provision']}"
+    return s
+
+
+def _matches(a: Act, keys: set[str], base: tuple[int, int] | None) -> bool:
+    """Is ``a`` the act of one of these titles, promulgated in ``base``? An act without a
+    readable promulgation counts when its title is one of them exactly; an act of that
+    promulgation, when its title is one of them as the index spells it („… унищожаване“)."""
+    if a.base is None:
+        return a.key in keys
+    return a.base == base and any(a.key == k or _close(a.key, k) for k in keys)
+
+
+def apply_facts(acts: list[Act], facts: dict[str, Any]) -> list[Act]:
+    """The acts with the census facts applied (:func:`load_facts`). A renamed law becomes one
+    act, under its title today, whatever title the index saw each of its materials under; its
+    former titles are kept with the ДВ act that renamed each."""
+    for f in facts.get("misprints") or []:
+        key, wrong, right = name_key(f["title"]), _issue(f["printed"]), _issue(f["promulgated"])
+        main = next((a for a in acts if a.base == right and _matches(a, {key}, right)), None)
+        for a in acts:
+            if main is not None and a.base == wrong and _matches(a, {key}, wrong):
+                main.names |= a.names
+                main.seen += a.seen
+                main.note_issues |= a.note_issues
+                a.seen = []
+                a.misprint_of = main.id
+    for f in facts.get("promulgations") or []:
+        key, base = name_key(f["title"]), _issue(f["promulgated"])
+        for a in acts:
+            if a.base is None and a.key == key:
+                a.base = base
+                a.base_date = a.base_date or str(base[1])
+    for f in facts.get("repealed") or []:
+        keys = {name_key(f["title"]), *(name_key(x) for x in [f.get("sameAs")] if x)}
+        rb = f["repealedBy"]
+        for a in acts:
+            if a.key in keys:
+                a.repealed.append(f"{rb.get('date', rb['year'])} {_cite(rb)} (census facts)")
+    for f in facts.get("notLaws") or []:
+        key, base = name_key(f["title"]), _issue(f["promulgated"])
+        for a in acts:
+            if a.key == key and a.base in (base, None):
+                a.not_law = " ".join(str(f["what"]).split())
+    for f in facts.get("renames") or []:
+        base = _issue(f["promulgated"])
+        title = normalize_inline(f["title"])
+        formers = [{**x, "title": normalize_inline(x["title"])} for x in f.get("former") or []]
+        keys = {name_key(title), *(name_key(x["title"]) for x in formers)}
+        group = [a for a in acts if not a.misprint_of and _matches(a, keys, base)]
+        if not group:
+            continue
+        # the act that keeps the promulgated material, else the one of today's title
+        group.sort(key=lambda a: (not a.base_mat, a.key != name_key(title), a.base is None))
+        main = group[0]
+        for a in group[1:]:
+            _merge(main, a)
+            a.seen = []
+            a.renamed_to = f"{base[1]}-{base[0]}:{name_key(title)}"
+        main.key, main.base, main.current = name_key(title), base, title
+        # another spelling of today's title is the act itself, not a former title of it
+        acts[:] = [a for a in acts if not (a.renamed_to == main.id and a.key == main.key)]
+        main.base_date = main.base_date or str(base[1])
+        main.renames = formers
+        old = {name_key(x["title"]) for x in formers}
+        main.former |= {x["title"] for x in formers} | {n for n in main.names if name_key(n) in old}
+        main.names -= main.former
+    return acts
 
 
 def _same_subject(a: str, b: str) -> bool:
@@ -229,7 +357,8 @@ def _renames(acts: list[Act]) -> None:
     renames do happen; e.g. a „Закон за …“ retitled by its ЗИД)."""
     by_base: dict[tuple[int, int], list[Act]] = defaultdict(list)
     for a in acts:
-        if a.base:
+        # the renames of the census facts are done (apply_facts)
+        if a.base and not a.renamed_to and not a.misprint_of:
             by_base[a.base].append(a)
     for group in by_base.values():
         if len(group) < 2:
@@ -246,6 +375,7 @@ def _renames(acts: list[Act]) -> None:
                 late = sum(1 for d, _, r in old.seen if d > since and r in _AMENDING)
                 if (
                     not old.repealed
+                    and old.current is None
                     and old.base_mat is None
                     and old.kind == new.kind
                     and _same_subject(old.key, new.key)
@@ -304,6 +434,8 @@ class InForce:
     amended: bool
     evidence: str
     status: str
+    #: its former titles, each with the ДВ act that renamed it (census facts), oldest first
+    former: list[dict[str, Any]] = field(default_factory=list)
 
 
 def in_force(
@@ -320,19 +452,33 @@ def in_force(
             reason = "one-off act (ratification, declaration, amnesty, census, closure)"
         elif a.repealed:
             reason = "repealed: " + a.repealed[-1]
+        elif a.not_law:
+            reason = f"not a law: {a.not_law}"
         elif a.renamed_to:
             reason = f"renamed: same promulgation as {a.renamed_to}"
+            to = next((x for x in acts if x.id == a.renamed_to and x.renames), None)
+            if to is not None:
+                by = next((r for r in to.renames if name_key(r["title"]) == a.key), None)
+                reason = f"renamed: a former title of {to.id}" + (
+                    f", renamed by {_cite(by['renamedBy'])}" if by else ""
+                )
+            else:
+                # found by the index alone (_renames): read the renaming act in ДВ and add it
+                # to the census facts
+                reason += " (not in the census facts)"
         elif a.misprint_of:
             reason = f"misprint: a note's promulgation of {a.misprint_of}"
         elif a.superseded_by:
             reason = f"superseded: a later act of the same title, {a.superseded_by}"
-        elif a.base_mat is None and not a.amended():
+        elif a.base_mat is None and not a.amended() and not _quiet_since(a, html_from):
             reason = "only cited, never promulgated or amended in the index"
         if reason:
             out.append({"id": a.id, "title": a.title or next(iter(sorted(a.names)), a.key),
                         "reason": reason})  # fmt: skip
             continue
-        title = a.title or _nominative(sorted(a.names, key=len)[0] if a.names else a.key)
+        title = a.title or _nominative(
+            sorted(a.names, key=lambda n: (len(n), n))[0] if a.names else a.key
+        )
         if (
             a.last_name
             and a.title
@@ -340,6 +486,8 @@ def in_force(
             and a.key.startswith("закон")
         ):
             title = _nominative(a.last_name[1])  # renamed, or a slip in the promulgated title
+        if a.current:
+            title = a.current  # read in ДВ (census facts)
         if a.base_mat:
             ev = f"promulgated in the index ({a.base_date}, idMat={a.base_mat})"
         else:
@@ -347,6 +495,8 @@ def in_force(
         ev += f"; last named with a note {a.last_seen()}; no repeal found"
         if not a.base_mat and a.last_seen() < stale_before:
             ev += f"; not named since {a.last_seen()[:4]}: may have been repealed unseen"
+        for r in a.renames:
+            ev += f"; renamed from „{r['title']}“ by {_cite(r['renamedBy'])}"
         keep.append(
             InForce(
                 id=a.id,
@@ -369,10 +519,30 @@ def in_force(
                 status=(
                     "in-force" if a.base_mat or a.last_seen() >= stale_before else "unconfirmed"
                 ),
+                former=[dict(r) for r in a.renames],
             )
         )
     keep.sort(key=lambda x: (x.base.get("year") or 0, x.base.get("number") or 0, x.title))
     return keep, out
+
+
+def _quiet_since(a: Act, html_from: str) -> bool:
+    """A law promulgated and last amended before the index, cited since with its full
+    history note: in force, though no material of the index amends it. ЗЛС (ДВ бр.
+    182/1949), whose last amendment is бр. 120/2002, is named in the index only by a КС
+    decision of 2014, „(обн., ДВ, бр. 182 от 1949 г.; посл. изм. и доп., ДВ, бр. 120 от 2002
+    г.)“; a law amended since would be seen amended (a citation that names a law with more
+    words than its title, „… от министъра на транспорта …“, ends in a later issue)."""
+    year = int(html_from[:4])
+    return bool(
+        a.base
+        and a.base[1] < year
+        and a.noted_last is not None
+        and a.noted_last != a.base  # a history note, not a bare promulgation
+        and a.noted_last[1] < year
+        and not a.repealed
+        and not a.not_law
+    )
 
 
 def _nominative(name: str) -> str:
@@ -393,4 +563,4 @@ def write(rows: list[Any], path: Path) -> None:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
 
-__all__ = ["Act", "InForce", "build", "in_force", "write"]
+__all__ = ["Act", "InForce", "apply_facts", "build", "in_force", "load_facts", "write"]

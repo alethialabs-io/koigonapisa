@@ -33,6 +33,9 @@ class RegistryAct:
     aliases: tuple[str, ...] = ()
     forms: tuple[str, ...] = ()
     former: tuple[str, ...] = ()
+    #: the slugs it was published under before a rename (``former[].slug``): the site
+    #: redirects them here (export index ``formerSlugs``)
+    former_slugs: tuple[str, ...] = ()
     predecessors: tuple[str, ...] = ()
     basis: str | None = None
     promulgated: Promulgation | None = None
@@ -181,6 +184,11 @@ def load_registry(path: Path | None = None) -> Registry:
                 aliases=tuple(a.get("aliases") or ()),
                 forms=tuple(a.get("forms") or ()),
                 former=_titles(a.get("former")),
+                former_slugs=tuple(
+                    str(f["slug"])
+                    for f in a.get("former") or []
+                    if isinstance(f, dict) and f.get("slug")
+                ),
                 predecessors=_titles(a.get("predecessors")),
                 basis=a.get("basis"),
                 promulgated=Promulgation(**prom) if prom else None,

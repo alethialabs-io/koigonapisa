@@ -274,6 +274,8 @@ export const ActSummary = z
     consolidation: z.enum(["complete", "partial"]),
     /** Absent: curated. Automatic acts' findings are capped (docs/SCALE.md). */
     curation: z.enum(["curated", "automatic"]).optional(),
+    /** An automatic act built without its promulgated text (before 1989): no verdict rests on it. */
+    partial: z.boolean().optional(),
     health: Health,
     kernel: ActKernel.optional(),
     coverage: Coverage.optional(),
@@ -371,6 +373,8 @@ export const Index = z
     totals: Totals,
     totalsAutomatic: Totals.optional(),
     heldBack: z.array(HeldBack).optional(),
+    /** Slug before a rename → slug now; the site redirects the old URLs (308). */
+    formerSlugs: z.record(z.string(), z.string()).optional(),
   })
   .strict();
 

@@ -85,6 +85,9 @@ class Corpus:
     #: only the units their amendments name, so a unit with no record is unknown, not
     #: dangling.
     unknown: frozenset[str] = frozenset()
+    #: Acts published as partial (``summary.partial``: a law promulgated before ДВ is online,
+    #: built from its later amendments alone): nothing that cites them is checked.
+    partial: frozenset[str] = frozenset()
 
 
 Verdict = Literal["inactive", "outOfScope", "ok"] | tuple[Literal["defect"], DefectKind]
@@ -121,8 +124,11 @@ def checkable(c: Corpus, act: str, live: Span, unit: UnitKey | None = None) -> S
     cited act has any record. An act built from a seed (a consolidated text, НК or ДОПК)
     has records only from the seed's date; before it the citation is unknown, not
     dangling or absent. In an act whose earliest text is not available (``c.unknown``) a
-    cited ``unit`` with no record at all is unknown too: nothing is checked. An empty span
+    cited ``unit`` with no record at all is unknown too: nothing is checked; in a partial
+    act (``c.partial``) no unit is checked. An empty span
     (start == stop) checks nothing."""
+    if act in c.partial:
+        return Span(live.start, live.start)
     if act in c.unknown and unit is not None and not any(v.unit == unit for v in c.records):
         return Span(live.start, live.start)
     if act not in c.seeded:

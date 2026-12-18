@@ -324,6 +324,9 @@ class ActSummary(_Model):
     consolidation: Literal["complete", "partial"]
     #: None: curated (written only for automatic acts, docs/SCALE.md)
     curation: Literal["curated", "automatic"] | None = None
+    #: True: an automatic act built without its promulgated text (a law promulgated before
+    #: ДВ is online, 1989), from its later amendments alone; no verdict rests on it
+    partial: bool | None = None
     health: Health
     kernel: ActKernel | None = None
     coverage: Coverage | None = None
@@ -481,6 +484,9 @@ class Index(_Model):
     totals: Totals
     totalsAutomatic: Totals | None = None  # noqa: N815
     heldBack: list[HeldBack] | None = None  # noqa: N815
+    #: a slug an act was published under before a rename → its slug now (registry
+    #: ``former[].slug``); the site redirects the old URLs (308)
+    formerSlugs: dict[str, str] | None = None  # noqa: N815
 
 
 def dump(model: BaseModel) -> dict[str, Any]:

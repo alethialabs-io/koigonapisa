@@ -4,6 +4,7 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { formerSlugRedirects, readFormerSlugs } from "./lib/former-slugs";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -22,6 +23,15 @@ const nextConfig: NextConfig = {
     "/**/*": ["../../data/export/**/*.json", "../../data/demo/export/**/*.json", "./assets/og/*.ttf"],
   },
   transpilePackages: ["@murtvi/schema"],
+  // An act renamed since it was published keeps its old URLs: 308 to the slug it has now
+  // (the export index's formerSlugs; lib/former-slugs.ts).
+  async redirects() {
+    const root = path.join(import.meta.dirname, "../../");
+    const dir = process.env.MURTVI_DATA_DIR
+      ? path.resolve(root, process.env.MURTVI_DATA_DIR)
+      : path.join(root, "data", "export");
+    return formerSlugRedirects(readFormerSlugs(dir));
+  },
   async headers() {
     return [
       {

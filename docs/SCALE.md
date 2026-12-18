@@ -743,6 +743,86 @@ Sample (seed 20261229, run 50361486382): 5 of the 40 „Вероятно“ unde
 and false — „т. 14 – 16 от Общите принципи по приложение № 2“ read as points of чл. 6, ал. 2 and
 чл. 7, ал. 3 (a resolver cause for the next round); the other 35 are of acts published before.
 
+## Census round R1 (`scale-census-2`)
+
+The census of `docs/research-heldback.md`, classes A–D, settled from ДВ and kept as data
+(`data/bulk/census-facts.yaml`, `data/bulk/seeds.yaml`; decisions below, „Census facts“,
+„Partial acts“, „Starting texts“).
+
+**Census: 357 → 341 laws in force** (bulk index of run 49656831806; the committed file had
+358, ЗИДЗОВСРБ already out on main):
+
+| | |
+|---:|---|
+| −15 | **renamed duplicates merged.** Nine laws published under a former title: ЗТР → ЗТРРЮЛНЦ (ДВ бр. 74/2016, § 27, т. 1), ЗПКОНПИ → ЗОНПИ (бр. 84/2023, § 3, т. 1), ЗУСЕСИФ → ЗУСЕФСУ (бр. 51/2022), ЗНФО → ЗНФОИСУ (бр. 79/2024), ЗМСФТ → ЗМСФТРОМУ (бр. 49/2025), ЗАИБСА → ЗНАООС (бр. 41/2010), ЗСОМСААМС → ЗСОМСААМСЗПФ (бр. 91/2018), ЗАРПТОДМДНСОАПСМП → ЗАРПОДМ (бр. 26/2020), ЗМДВИПОРНСМГ → …ПП (бр. 44/2020, § 12, т. 1 of the ЗИД на ЗЗдр). Six pre-2003 pairs: ЗБДС → ЗБЛД (бр. 82/2009), ЗЧИ → ЗНИ (бр. 37/2004), ЗТТИ → ЗТТСТИ (бр. 28/2016), ЗОДВПГ → ЗОДОВ (бр. 30/2006, АПК § 98, т. 1; not 1993 as the research said), ЗМТА → ЗА (бр. 63/2025), and ЗСПЗЗ, whose бр. 34/1991 is a misprint of бр. 17/1991 in two notes (the PDF of бр. 34/1991 holds no УКАЗ). Every renaming provision was read on dv.parliament.bg. |
+| −1 | Указ № 904 за борба с дребното хулиганство (ДВ бр. 102/1963), a decree (`notLaws`) |
+| −1 | ЗЗППТ: repealed by the ЗЗП, ДВ бр. 99/2005, § 14 (its one note left out the „за“) |
+| +1 | **ЗЛС** (ДВ бр. 182/1949), in force and missing: a law last amended before the index (бр. 120/2002) is seen only in citations; such a law cited with its full history note, never repealed, is now in force („only cited“ took it out). A repeal printed „отм., Изв., бр. …“ is read too. |
+
+Also settled: the four class B laws keep their promulgated material (the act of the later
+title absorbed the base of the former as another spelling and lost it); ЗИОНК is
+promulgated in ДВ бр. 95/1997 and ЗИБКП… in бр. 105/1991, both read in their issue PDFs
+(scale run 50314513537, `pre2003 --show`): they wait for the next pre-2003 cut.
+
+**Batch** (scale run 50336235107, `export-2026-12-18-50336235107`, published to this branch):
+**276 acts published** (49 curated, 227 automatic; main 266: 49 + 217), **held back or not
+built 66** (main 92): 18 failed steps, 2 build errors, 46 without an HTML base.
+
+- **Newly built (19 slugs):** ЗБЛД (its 2003 – 2009 amendments under ЗБДС now its own: 9.2 %
+  of steps failed, was 50.8 %), ЗЗДН, ЗЗДискр (`zzd2003`); ЗН and ЗОДОВ from mjs.bg, ЗГВ
+  from caa.bg (starting texts); partial acts КТК, ЗА (1988), ЗБСППМН, ЗДТ, ЗОСИ (no
+  references, no verdicts); and eight of the nine renamed laws under their titles today
+  (`ztrryulnts`, `zonpi`, `zusefsu`, `znfoisu`, `zmsftromu`, `znaoos`, `zsomsaamszpf`,
+  `zarpodm`), which replace their former slugs (`ztr`, `zpkonpi`, …).
+- **Held back now, published before:** ЗМДВИПОРНСМГ(ПП), 13 of 65 steps (20 %): its
+  amending laws under the later title (бр. 98/2020 – 53/2022) were missing from it before
+  and now fail on its ПЗР § 51а and § 4а and on units the ЗИД of бр. 34/2020 creates
+  (engine). ЗПИПАОИ (8 of 54: its annex) and ЗПИИАКОРНФС (3 of 22) are built but over the
+  bar; their rename steps fail on main's engine („Наименованието на закона …“, handled on
+  `scale-heldback-1`).
+- **Compare with main** (compare run 50356341583, against main's
+  `export-2026-12-19-50314922683`): curated acts, no finding healed or changed; one moves
+  to the renamed target, ГПК чл. 536, ал. 3 → чл. 19, ал. 6 от ЗТРРЮЛНЦ (misdirected,
+  signal; before, ЗТР). New automatic signals into the newly built ЗБЛД (ИК чл. 25, ал. 5;
+  чл. 263, ал. 1; ДР § 1, т. 8, б. „б“ → ЗБЛД ПЗР § 9а, dangling) and into ЗОНПИ (ЗПУПС ПЗР §
+  28, т. 3 → ал. 8, dangling). ЗСч's 71 new versions are main's later as-of, not this branch.
+
+**Sample** (seed 20261229, sample run 50356369658; an AI reader against ДВ, no lawyer):
+**35 of 40 „Вероятно“ under the finer rule hold, 3 false, 2 unsettled**; „За проверка“ 20
+of 20 hold. The three false are one cause, in the ЗГВ (built from the caa.bg text): ЗГВ
+чл. 148, ал. 1 and 4 cite „чл. 143, т. 17 – 19“ without the алинея; чл. 143 has points
+in ал. 1 (т. 1 – 21) and in ал. 3, so the rule that supplies an elided алинея when one
+алинея holds the point (`refs.extract`, `export.build`) finds two and leaves the
+citation dangling. A range whose last point only ал. 1 holds would settle it (left to the
+precision lane). Unsettled: ЗГВ чл. 16у → чл. 12, ал. 3 (the caa.bg text prints чл. 12 with
+letters and no алинеи, though ДВ бр. 87/2025 cites „по чл. 12, ал. 3“) and ЗДРДОПБГДСРСБНА
+чл. 3, ал. 2, т. 14 → ТЗ чл. 655 (ТЗ's text before its seed). One holding finding has the
+wrong kind: ЗНСО чл. 48, ал. 3 → ЗДСл чл. 29, ал. 3 is absent since ДВ бр. 7/2018, not
+dangling (ЗДСл's seed starts in 2020).
+
+Fixed after the sample:
+
+- **An ambiguous алинея is a signal.** A point cited without its алинея where more than one
+  алинея of the article has that point (ЗГВ чл. 143, т. 17: ал. 1 and ал. 3) is „За
+  проверка“, with the explanation „нееднозначна алинея“ (`build._ambiguous_para`). The
+  three false findings become signals.
+- **The sample's finer pool** now leaves out every finding `build.tier` makes a signal: a
+  citation older than a seed, a lost dash, an ambiguous алинея (it left out only the „not
+  online“ ones; ЗНСО → ЗДСл and the ЗГВ findings were drawn though their tier was signal).
+  ЗНСО → ЗДСл stays „dangling“: the kind is the kernel's, read from the records, and ЗДСл
+  has none before its 2020 seed; it is „За проверка“ (before the seed) already. Making it
+  „absent“ needs ЗДСл's history before the seed, not a rule.
+- **Renamed acts keep their URLs.** The registry's former titles carry the slug the act had
+  (`former[].slug`, from the census facts), the export index maps it to the slug now
+  (`formerSlugs`), and the site answers `/akt/<old>`, its pages and its `.md` twin with a 308
+  to the new slug (`apps/web/lib/former-slugs.ts`, next.config `redirects`).
+
+**Known item for the next engine round:** ЗМДВИПОРНСМГ(ПП), published on main, is held back
+here (13 of 65 steps, 20 %): with its amending laws under the later title now in its recipe,
+their steps fail on its ПЗР § 51а (бр. 98/2020, § 4) and § 4а (бр. 14/2021, § 6), on чл. 26б
+and чл. 15а (бр. 14/2021) and on чл. 26, ал. 1 (бр. 14/2022); the units the ЗИД of бр.
+34/2020 creates are not there. Its old slug `zmdvipornsmg` has no page until it is built.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes
@@ -778,6 +858,32 @@ and false — „т. 14 – 16 от Общите принципи по прил�
   stopped on one) is placed, at judge time, in the one zone of the cited act that has it, or
   in the act's only zone; otherwise the reference is left unresolved and never judged.
 - **ЗС** is curated on `corpus-zs` and left out of the automatic batch.
+- **Census facts** (`data/bulk/census-facts.yaml`, round R1). What the law index cannot
+  settle is read in ДВ and kept as data with its evidence, never as a rule on titles: a
+  **renamed law** is one act under its title today, each former title kept with the ДВ act
+  that renamed it (issue, idMat, provision, words); a **misprinted promulgation** in a
+  history note; a **repeal** the index cannot see; a **promulgation** no note prints with
+  „обн.“; an **act that is not a law**. A rename the index alone suggests and the facts lack
+  is left out as „renamed … (not in the census facts)“: read it in ДВ and add it. The
+  former titles go to the generated registry entry (`former`), so a citation by a former
+  title resolves to the act.
+- **Partial acts.** A law promulgated before 1989 (the oldest ДВ issue dv.parliament.bg
+  offers) has no text we may use as promulgated. It is built from its later amendments
+  alone (recipe `base.unknown`, from its first amendment we hold; its amendments of
+  1989 – 2002 cut from the issue PDFs by `bulk pre2003`, status `partial`) and published with
+  `summary.partial: true`: its units no amendment wrote whole have no text, its own
+  references are not read, and no reference into it is checked (`semantics.checkable`), so
+  no verdict, finding or kernel theorem rests on it. Its failed steps do not hold it back.
+  The site says so on the act's page.
+- **Starting texts of a responsible authority** (`data/bulk/seeds.yaml`, approved 18.12.2026).
+  A law before 1989 whose responsible authority publishes a consolidated text starts from it,
+  as the curated ЗЗД, НК and ЗНА do: ЗН and ЗОДОВ from the Министерство на правосъдието
+  (mjs.bg), ЗГВ from the Главна дирекция „Гражданска въздухоплавателна администрация“
+  (caa.bg). Each entry is a recipe `seed` keyed by census id, pinned by the sha256 of the page
+  and of the converted text, with its publisher and URL; the ДВ amendments after its last
+  issue are applied on top. Such an act is automatic, not partial: its findings are capped
+  as every automatic act's. The ДВ scans of the original issues replace these texts when
+  they arrive (docs/research-pre1989.md).
 
 ## How it runs (free GitHub Actions only)
 

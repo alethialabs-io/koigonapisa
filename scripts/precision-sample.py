@@ -196,7 +196,11 @@ def main() -> int:
             # „Вероятно“ before the cap: a finding on a partly rebuilt act (no ДВ text before its
             # first amendment held) is „За проверка“ anyway (build.tier)
             # and a defect inside a range that still leads somewhere is one too (build: range)
-            if " is not online;" in f["explanation"]["en"] or f.get("range"):
+            # (build.tier): no ДВ text before its first amendment held, a citation older than
+            # the seed, a range with its dash lost, a point cited without its ambiguous алинея
+            en = f["explanation"]["en"]
+            signals = (" is not online;", "the earliest text of", "with its dash lost", "(ambiguous алинея)")
+            if any(s in en for s in signals) or f.get("range"):
                 return False
             if partial_facts(f["explanation"]["en"]):
                 return False  # the finer rule: no fact left partial by a step not applied

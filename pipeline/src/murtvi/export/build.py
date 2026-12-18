@@ -2461,6 +2461,23 @@ def _lost_dash(r: Reference, units: dict[str, Unit]) -> bool:
     return bool(points) and max(points) < last.n and all(n in points for n in range(a, b + 1))
 
 
+def _ambiguous_para(r: Reference, units: dict[str, Unit]) -> bool:
+    """„по чл. 143, т. 17 – 19“ (ЗГВ чл. 148, ал. 1): a point cited without its алинея, in
+    an article whose алинеи hold no such point directly but more than one of them holds it
+    (чл. 143, ал. 1 and ал. 3 both have т. 17). Which one is meant the text does not say, so
+    „never existed“ is not settled (sample of scale run 50336235107)."""
+    path = tuple(r.tgt.path)
+    if len(path) < 2 or path[0].t not in ("art", "sec") or path[1].t != "item":
+        return False
+    if r.tgt.slug in units:
+        return False
+    alts = [
+        k for k in range(1, 40)
+        if path_slug((path[0], Segment(t="para", n=k), *path[1:])) in units
+    ]  # fmt: skip
+    return len(alts) > 1
+
+
 def _moved_within_range(r: Reference, tunits: list[Unit], as_of: str) -> bool:
     """A member of a range („ал. 1 – 6“) whose meant text was renumbered but is still
     inside the range: the range still names it (ЗКПО чл. 43, ал. 7; ЗМИП чл. 96, ал. 5;
@@ -2945,6 +2962,8 @@ def build_findings(
             facts.append("before-seed")
         if kind == "dangling" and _lost_dash(r, target_slugs[r.tgt.act]):
             facts.append("lost-dash")
+        if kind == "dangling" and _ambiguous_para(r, target_slugs[r.tgt.act]):
+            facts.append("ambiguous-para")
         if (unknown_base(tc) or unknown_base(c)) and "partial" in facts:
             # an act whose earliest text is not available: a partial fact may be a unit
             # whose words we do not hold (#138); the finding is a signal at most
@@ -3420,6 +3439,17 @@ def _finding(
             f" {tc.short} we hold: the cited provision may have existed then, so this is a"
             " signal."
         )
+    if "ambiguous-para" in facts:
+        bg += (
+            " Точката е цитирана без алинея, а в члена повече от една алинея има такава"
+            " точка: не е ясно коя е имана предвид (нееднозначна алинея). Проблемът е за"
+            " проверка."
+        )
+        en += (
+            " The point is cited without its алинея, and more than one алинея of the article"
+            " has such a point: which one is meant is not clear (ambiguous алинея), so this is"
+            " a signal."
+        )
     if "lost-dash" in facts:
         bg += (
             " Вероятно номерът е диапазон с изгубено тире (като „т. 13“ вместо „т. 1 – 3“):"
@@ -3612,7 +3642,8 @@ def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probabl
     finding that rests on a unit of an act whose earliest text is not available, partly
     rebuilt, is a signal (``unknown``, #138)."""
     del c  # until review data exists, every other kernel-checked finding is probable
-    return "signal" if {"unknown", "before-seed", "lost-dash"} & set(facts) else "probable"
+    signal = {"unknown", "before-seed", "lost-dash", "ambiguous-para"}
+    return "signal" if signal & set(facts) else "probable"
 
 
 def unknown_base(c: Consolidated) -> bool:
@@ -3692,6 +3723,12 @@ def prepare_act(
     )
     if c.slug in registry and registry.get(c.slug).curation == "automatic":
         summary.curation = "automatic"
+        if unknown_base(c):
+            # a law promulgated before ДВ is online (1989), built from its later amendments
+            # alone: shown, never judged. Its own citations are not read, and nothing that
+            # cites it is checked (semantics.checkable): no verdict rests on words we lack
+            summary.partial = True
+            refs, origin = [], {}
     return Prepared(c, units, refs, origin, summary, since)
 
 
@@ -4014,7 +4051,12 @@ def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]
                 detail=f"{loose} units under a § outside any zone (ДР, ПР, ЗР, ПЗР, ПДР); "
                        "the kernel knows a § only in its zone",
             ))  # fmt: skip
-        elif p.summary.curation == "automatic" and log and bad / len(log) > HOLD_BACK_FAILED:
+        elif (
+            p.summary.curation == "automatic"
+            and not p.summary.partial  # judged by nothing: its failed steps decide nothing
+            and log
+            and bad / len(log) > HOLD_BACK_FAILED
+        ):
             sup = sum(1 for s in log if not s["ok"] and s.get("superseded"))
             ai = sum(1 for s in log if s.get("by") == "ai")
             held.append(HeldBack(
@@ -4200,6 +4242,20 @@ def split_totals(summaries: list[ActSummary]) -> tuple[Totals, Totals | None]:
     return totals(cur), (totals(auto) if auto else None)
 
 
+def former_slugs(registry: Registry, live: set[str]) -> dict[str, str]:
+    """Each slug a published act had before a rename → its slug now: not a slug of any
+    act published now, and claimed by one act only (data/bulk/census-facts.yaml →
+    registry ``former[].slug``)."""
+    claims: dict[str, set[str]] = {}
+    for slug in live:
+        if slug not in registry:
+            continue
+        for old in registry.get(slug).former_slugs:
+            if old != slug and old not in live:
+                claims.setdefault(old, set()).add(slug)
+    return {old: next(iter(to)) for old, to in sorted(claims.items()) if len(to) == 1}
+
+
 def build_index(acts: list[Act], as_of: str) -> Index:
     head, auto = split_totals([a.summary for a in acts])
     return Index(
@@ -4362,6 +4418,7 @@ def judge_all(
     all_acts = [Act.model_validate_json(p.read_text(encoding="utf-8")) for p in present]
     built = build_index(all_acts, as_of)
     built.heldBack = [*held, *(extra_held or [])] or None
+    built.formerSlugs = former_slugs(load_registry(), {a.summary.slug for a in all_acts}) or None
     index, graph = dump(built), dump(build_graph(all_acts, as_of))
     validate(index, "Index")
     validate(graph, "Graph")

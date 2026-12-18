@@ -22,9 +22,12 @@ from typing import Any
 import yaml
 
 from murtvi.bulk.census import Act, InForce
-from murtvi.bulk.recipes import generate
+from murtvi.bulk.pre2003 import FIRST_YEAR
+from murtvi.bulk.recipes import Generated, generate
 from murtvi.bulk.scan import name_key
 from murtvi.legal.alphabet import transliterate
+from murtvi.sources import dv
+from murtvi.sources.discover import acronym
 
 _CITED_RE = re.compile(r"\sот\s+(.+)$")
 
@@ -97,6 +100,7 @@ def pick_all(
     curated_keys: set[str],
     exclude: set[str],
     pdf: dict[str, dict[str, Any]] | None = None,
+    seeds: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[InForce], list[dict[str, Any]]]:
     """Every law in force that is not curated and has its base in ДВ HTML (docs/SCALE.md),
     or cut from the issue PDF (``pdf``: bulk.pre2003's manifest, by census id); and the rest,
@@ -104,6 +108,7 @@ def pick_all(
     pdf = pdf or {}
     chosen: list[InForce] = []
     from_pdf: list[InForce] = []
+    partial: list[InForce] = []
     passed: list[dict[str, Any]] = []
     for a in in_force:
         keys = {name_key(a.title), *(name_key(n) for n in a.names)}
@@ -114,6 +119,13 @@ def pick_all(
             passed.append({**row, "reason": "curated on another branch"})
         elif not a.base.get("idMat") and (pdf.get(a.id) or {}).get("status") == "ok":
             from_pdf.append(a)
+        elif not a.base.get("idMat") and a.id in (seeds or {}):
+            # a starting text its responsible authority publishes (data/bulk/seeds.yaml)
+            from_pdf.append(a)
+        elif is_partial(a) and a.amended:
+            # promulgated before 1989, the oldest ДВ issue online: a partial act from its
+            # later amendments, judged by nothing (docs/SCALE.md)
+            partial.append(a)
         elif not a.base.get("idMat"):
             year = a.base.get("year")
             why = f"promulgated in ДВ бр. {a.base.get('number')}/{year}, before ДВ HTML"
@@ -124,11 +136,47 @@ def pick_all(
             chosen.append(a)
     # the laws cut from the PDFs come last: a short name both share keeps its slug for the
     # law already published from HTML, and the older law gets its year („zpf1996“)
-    return [*chosen, *from_pdf], passed
+    return [*chosen, *from_pdf, *partial], passed
+
+
+def is_partial(a: InForce) -> bool:
+    """A law promulgated before the oldest ДВ issue online (1989): no source we may use prints
+    its text as promulgated, so it is built from its later amendments alone."""
+    return not a.base.get("idMat") and (a.base.get("year") or FIRST_YEAR) < FIRST_YEAR
+
+
+def _issue_of(e: dict[str, Any]) -> tuple[int, int]:
+    """(year, number) of a recipe's amending material, from ДВ HTML or an issue PDF."""
+    p = e.get("pdf") or e
+    return int(p["year"]), int(p["number"])
+
+
+def unknown_base(g: Generated, records: dict[int, dict[str, Any]]) -> dict[str, Any] | None:
+    """The base of a partial act (export.build, ``base.unknown``): it starts from its first
+    amendment we hold, in force from that day; ``None`` when it has none."""
+    first = min(g.amendments, key=lambda e: e.get("date") or "", default=None)
+    if first is None:
+        return None
+    if first.get("pdf"):
+        p = first["pdf"]
+        frm = {"year": p["year"], "number": p["number"], "date": p["date"], "idObj": p.get("idObj")}
+        url, sha = dv.issue_pdf_url(p["idFileAtt"]), p["sha256"]
+    else:
+        frm = {"year": first["year"], "number": first["number"], "date": first["date"],
+               "idObj": first.get("idObj")}  # fmt: skip
+        url = dv.material_url(first["idMat"])
+        sha = (records.get(first["idMat"]) or {}).get("sha256") or ""
+    return {"unknown": {"from": {k: v for k, v in frm.items() if v is not None}, "url": url,
+                        "sha256": sha, "inForce": frm["date"]}}  # fmt: skip
+
+
+def plain_slug(short: str) -> str:
+    """„ЗТР“ → „ztr“: the slug a short name gives an act when no other act has it."""
+    return re.sub(r"[^a-z0-9]+", "", transliterate(short).lower()) or "act"
 
 
 def slug_for(a: InForce, taken: set[str]) -> str:
-    s = re.sub(r"[^a-z0-9]+", "", transliterate(a.short).lower()) or "act"
+    s = plain_slug(a.short)
     base = s
     i = 2
     while s in taken:
@@ -148,6 +196,18 @@ def prepare_data(repo_data: Path, work: Path) -> None:
     (work / "raw").mkdir(exist_ok=True)
 
 
+def _former_entry(f: dict[str, Any]) -> dict[str, str]:
+    """A former title as the registry keeps it: „renamed by ДВ бр. 74/2016, idMat=107550,
+    § 27, т. 1“."""
+    by = f["renamedBy"]
+    note = f"renamed by ДВ бр. {by['number']}/{by['year']}"
+    if by.get("idMat"):
+        note += f", idMat={by['idMat']}"
+    if by.get("provision"):
+        note += f", {by['provision']}"
+    return {"title": f["title"], "note": note, "slug": plain_slug(acronym(f["title"]))}
+
+
 def add_acts(
     work: Path,
     chosen: list[InForce],
@@ -159,6 +219,7 @@ def add_acts(
     curation: str | None = None,
     shorts: dict[str, str] | None = None,
     pdf: dict[str, dict[str, Any]] | None = None,
+    seeds: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Append registry entries and generated recipes for ``chosen`` to the work copy. With
     ``curation`` each entry says how it was built (``automatic``); ``shorts`` gives an act's
@@ -181,28 +242,57 @@ def add_acts(
         forms = [n for n in a.names if n not in names and n != a.title]
         names |= {a.title, short, *forms}
         row = (pdf or {}).get(a.id) if not a.base.get("idMat") else None
-        where = (
-            f"ДВ idMat={a.base['idMat']}" if row is None
-            else f"ДВ issue PDF idFileAtt={row['base']['pdf']['idFileAtt']}"
-        )  # fmt: skip
-        entry = {
+        seed = (seeds or {}).get(a.id) if not a.base.get("idMat") else None
+        part = is_partial(a) and seed is None
+        if seed is not None:
+            row = None
+            where = f"starting text of {seed['publisher']} ({seed['url']}), data/bulk/seeds.yaml"
+        elif part:
+            row = row if row and row.get("status") == "partial" else None
+            where = "no official text online (dv.parliament.bg from 1989): a partial act"
+        elif row is None:
+            where = f"ДВ idMat={a.base['idMat']}"
+        else:
+            where = f"ДВ issue PDF idFileAtt={row['base']['pdf']['idFileAtt']}"
+        entry: dict[str, Any] = {
             "slug": slug, "kind": a.kind, "title": a.title, "short": short, "forms": forms,
             "promulgated": {"year": a.base["year"], "number": a.base["number"], "verified": True,
                             "evidence": f"{where} (generated, murtvi.bulk)"},
         }  # fmt: skip
+        if a.former:
+            # its former titles, each with the ДВ act that renamed it (census facts): a
+            # citation by a former title is a citation of this act
+            entry["former"] = [_former_entry(f) for f in a.former]
         if curation:
             entry["curation"] = curation
-        reg["acts"].append(entry)
         g = generate(acts_by_id[a.id], records, ks, through=through)
         if row is not None:
-            g = g.with_pdf(row["base"], row["amendments"])
+            g = g.with_pdf(row.get("base") or {}, row["amendments"])
+        if seed is not None:
+            # the seed is the text through its last issue; the ДВ amendments after it apply
+            t = (seed["through"]["year"], seed["through"]["number"])
+            g = replace(g, base={}, amendments=[
+                e for e in g.amendments if _issue_of(e) > t
+            ], unresolved=[i for i in g.unresolved if (i[1], i[0]) > t])  # fmt: skip
+        if part:
+            base = unknown_base(g, records)
+            if base is None:
+                continue
+            g = replace(g, base=base)
+        reg["acts"].append(entry)
         rec["acts"][slug] = g.recipe()
+        if seed is not None:
+            rec["acts"][slug]["seed"] = dict(seed)
+        if part:
+            # the issue's day is not known from any source we may use; the year stands in
+            rec["acts"][slug]["promulgated"] = {"year": a.base["year"], "number": a.base["number"],
+                                                "date": f"{a.base['year']}-01-01"}  # fmt: skip
         n_ks = sum(1 for x in g.amendments if x.get("ks"))
-        n_pdf = {"pdf": len(row["amendments"]) + 1} if row is not None else {}
+        n_pdf = {"pdf": len(row["amendments"]) + (0 if part else 1)} if row is not None else {}
         added.append({"slug": slug, "id": a.id, "title": a.title, "short": short,
                       "amendments": len(g.amendments), "ks": n_ks,
                       "zid": len(g.zid), "unresolved": g.unresolved,
-                      **n_pdf})  # fmt: skip
+                      **n_pdf, **({"partial": True} if part else {})})  # fmt: skip
     reg_path.write_text(yaml.safe_dump(reg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     rec_path.write_text(yaml.safe_dump(rec, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return added

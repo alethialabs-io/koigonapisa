@@ -557,7 +557,8 @@ def pdf_spec(ip: IssuePdf, c: Cut, text: str) -> dict[str, Any]:
 class Result:
     id: str
     title: str
-    status: str  # "ok" | "held"
+    #: "ok", "held", or "partial" (before 1989: no base, its amendments of 1989 – 2002)
+    status: str
     reason: str | None = None
     base: dict[str, Any] | None = None
     amendments: list[dict[str, Any]] = field(default_factory=list)
@@ -783,6 +784,10 @@ def build_one(a: InForce, act: Act, rd: Reader) -> Result:
             f"promulgated in ДВ бр. {n}/{y}, before the oldest issue dv.parliament.bg offers "
             f"({FIRST_YEAR})"
         )
+        # no base: a partial act from its amendments (bulk.dryrun.is_partial), those of
+        # 1989 – 2002 cut from their issues here
+        _amendments(res, act.note_issues, keys_of(a), rd, after=(FIRST_YEAR, 0))
+        res.status = "partial"
         return res
     keys = keys_of(a)
     ip = rd.issue(n, y)
@@ -803,9 +808,26 @@ def build_one(a: InForce, act: Act, rd: Reader) -> Result:
     # the laws that amended it before 2003 name it as it was promulgated (a law renamed since:
     # „Закона за нотариусите“ until 2005)
     keys = keys | {name_key(base.title)}
-    after = sorted(i for i in act.note_issues if i[1] <= 2002 and (i[1], i[0]) > (y, n))
-    after = sorted(after, key=lambda i: (i[1], i[0]))
-    for an, ay in after:
+    after = _amendments(res, act.note_issues, keys, rd, after=(y, n))
+    if after and len(res.unresolved) > MAX_UNRESOLVED * len(after):
+        res.reason = (
+            f"{len(res.unresolved)} of {len(after)} amending issues before 2003 not read: "
+            + ", ".join(f"бр. {a}/{b}" for a, b in res.unresolved[:8])
+        )
+        return res
+    res.status = "ok"
+    return res
+
+
+def _amendments(
+    res: Result, issues: set[tuple[int, int]], keys: set[str], rd: Reader, *, after: tuple[int, int]
+) -> list[tuple[int, int]]:
+    """Cut the law's amending acts of its history note's issues before 2003 and after
+    ``after`` (year, number) into ``res``; the issues looked at."""
+    y, n = after
+    todo = sorted(i for i in issues if i[1] <= 2002 and (i[1], i[0]) > (y, n))
+    todo = sorted(todo, key=lambda i: (i[1], i[0]))
+    for an, ay in todo:
         aip = rd.issue(an, ay)
         if not rd.readable(aip):
             res.unresolved.append((an, ay))
@@ -822,14 +844,7 @@ def build_one(a: InForce, act: Act, rd: Reader) -> Result:
             continue
         for c in good:
             res.amendments.append(_entry(c, rd.keep(aip, c)))
-    if after and len(res.unresolved) > MAX_UNRESOLVED * len(after):
-        res.reason = (
-            f"{len(res.unresolved)} of {len(after)} amending issues before 2003 not read: "
-            + ", ".join(f"бр. {a}/{b}" for a, b in res.unresolved[:8])
-        )
-        return res
-    res.status = "ok"
-    return res
+    return todo
 
 
 def _entry(c: Cut, pdf: dict[str, Any]) -> dict[str, Any]:
@@ -855,7 +870,7 @@ def write(results: list[Result], rd: Reader, root: Path, manifest: Path) -> None
     used = {
         s["text"]
         for r in results
-        if r.status == "ok"
+        if r.status in ("ok", "partial")
         for s in [r.base["pdf"] if r.base else None, *(x["pdf"] for x in r.amendments)]
         if s
     }
@@ -882,6 +897,7 @@ def _row(r: Result) -> dict[str, Any]:
     d["unresolved"] = [list(x) for x in r.unresolved]
     if r.status != "ok":
         d.pop("base")
+    if r.status not in ("ok", "partial"):
         d.pop("amendments")
     return d
 

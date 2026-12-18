@@ -20,10 +20,11 @@ are both pinned by sha256 in ``data/registry/consolidation.yaml``.
 
 from __future__ import annotations
 
-import itertools
 import re
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 from murtvi.legal.paths import unspaced_ordinal
 from murtvi.parse.normalize import normalize_text
@@ -57,16 +58,57 @@ def tsv_text(tsv: str) -> str:
     return "\n".join(out) + "\n"
 
 
+#: the narrowest white strip between two columns, in points
+_GUTTER = 5
+
+
+def column_starts(lines: Sequence[tuple[float, float, float, str]], width: float) -> list[float]:
+    """Where a page's columns start: the left edge of its text, and the right edge of each
+    gutter, a strip no line crosses. Lines are ``(left, top, right, text)``; a line wider
+    than half the page (a title over the page) and the running head („ДЪРЖАВЕН“, „СТР.
+    4“) are left out, since they may cross a gutter. A column's centred heading does not
+    hide its gutter, as a gap between left edges alone would (ДВ бр. 83/1999, p. 4: the
+    headings at 121–152 and the running head at 222 bridged the gap from 64 to 311)."""
+    body = [(a, b) for a, _, b, t in lines if b - a <= width / 2 and not _FURNITURE_RE.match(t)]
+    if not body:
+        return [min((a for a, *_ in lines), default=0.0)]
+    lo, hi = min(a for a, _ in body), max(b for _, b in body)
+    cover = [0] * (int(hi - lo) + 2)
+    for a, b in body:
+        for x in range(int(a - lo), int(b - lo) + 1):
+            cover[x] += 1
+    # a section's title centred over the page („ОФИЦИАЛЕН РАЗДЕЛ“, ДВ бр. 112/2002, p. 2)
+    # and the masthead („София“, бр. 136/1998, p. 1) may cross a gutter: a strip two lines,
+    # or one in thirty, cross still is one
+    few = max(2, len(body) // 30)
+    starts = [lo]
+    run = 0
+    for x, n in enumerate(cover):
+        if n <= few:
+            run += 1
+            continue
+        if run >= _GUTTER and x > run:
+            starts.append(lo + x)
+        run = 0
+    # a column has lines of its own: short lines of a page set in one column leave no
+    # gutter between them
+    ends = [*starts[1:], hi + 1]
+    kept = [starts[0]]
+    for i in range(1, len(starts)):
+        if sum(1 for a, _ in body if starts[i] - 1 <= a < ends[i] - 1) >= 3:
+            kept.append(starts[i])
+    return kept
+
+
 def tsv_text_columns(tsv: str) -> str:
     """Physical lines from ``pdftotext -tsv`` output in column order: on each page the
     lines of the leftmost column top to bottom, then the next column. For issues whose
     text flows pdftotext reads out of order (ДВ бр. 83/1999: „чл. 8“ before „чл. 7“).
-    A column starts where the left edges of the page's lines leave a gap wider than a
-    sixth of the page; a line wider than a column (a heading over the page) is read with
-    the column it starts in."""
-    pages: dict[int, list[tuple[float, float, list[str]]]] = {}
+    Columns are found by their gutters (:func:`column_starts`); a line wider than a column
+    (a heading over the page) is read with the column it starts in."""
+    pages: dict[int, list[list[Any]]] = {}
     widths: dict[int, float] = {}
-    cur: dict[tuple[str, ...], tuple[float, float, list[str]]] = {}
+    cur: dict[tuple[str, ...], list[Any]] = {}
     for row in tsv.splitlines()[1:]:
         cols = row.split("\t")
         if len(cols) < 12:
@@ -80,30 +122,28 @@ def tsv_text_columns(tsv: str) -> str:
             continue
         key = (cols[1], cols[2], cols[3], cols[4])
         if key not in cur:
-            cur[key] = (left, top, [])
+            cur[key] = [left, top, left + width, []]
             pages.setdefault(page, []).append(cur[key])
-        cur[key][2].append("\t".join(cols[11:]))
+        e = cur[key]
+        e[0], e[2] = min(e[0], left), max(e[2], left + width)
+        e[3].append("\t".join(cols[11:]))
     out: list[str] = []
     for page in sorted(pages):
-        lines = pages[page]
-        w = widths.get(page) or max((x for x, _, _ in lines), default=1.0) or 1.0
-        lefts = sorted({round(x) for x, _, _ in lines})
-        starts = [lefts[0]] if lefts else [0]
-        for a, b in itertools.pairwise(lefts):
-            if b - a > w / 6:
-                starts.append(b)
+        lines = [(a, t, b, " ".join(ws)) for a, t, b, ws in pages[page]]
+        w = widths.get(page) or max((b for _, _, b, _ in lines), default=1.0) or 1.0
+        starts = column_starts([(a, t, b, fix_cp1251(x)) for a, t, b, x in lines], w)
 
-        def column(x: float, starts: list[int] = starts) -> int:
-            return max(i for i, s in enumerate(starts) if x >= s - 1) if x >= starts[0] - 1 else 0
+        def column(x: float, starts: list[float] = starts) -> int:
+            return max((i for i, s in enumerate(starts) if x >= s - 1), default=0)
 
         out.append("")
         last = None
-        for x, _y, words in sorted(lines, key=lambda t: (column(t[0]), t[1], t[0])):
+        for x, _y, _r, text in sorted(lines, key=lambda t: (column(t[0]), t[1], t[0])):
             c = column(x)
             if last is not None and c != last:
                 out.append("")
             last = c
-            out.append(" ".join(words))
+            out.append(text)
     return "\n".join(out) + "\n"
 
 

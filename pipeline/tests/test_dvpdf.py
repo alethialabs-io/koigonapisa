@@ -269,7 +269,9 @@ def test_tsv_text_columns_reads_left_column_first() -> None:
     head = "\t".join(["level", "page_num", "par_num", "block_num", "line_num", "word_num",
                       "left", "top", "width", "height", "conf", "text"])  # fmt: skip
     rows = [head, "1\t1\t0\t0\t0\t0\t0\t0\t600\t800\t-1\t###PAGE###"]
-    for i, (x, y, w) in enumerate([(320, 50, "Чл. 8."), (20, 50, "Чл. 6."), (20, 400, "Чл. 7.")]):
+    lines = [(320, 50, "Чл. 8."), (320, 60, "текст"), (320, 70, "текст"), (20, 50, "Чл. 6."),
+             (20, 400, "Чл. 7."), (20, 410, "текст")]  # fmt: skip
+    for i, (x, y, w) in enumerate(lines):
         rows.append(f"5\t1\t{i}\t0\t0\t0\t{x}\t{y}\t200\t10\t95\t{w}")
     got = [x for x in tsv_text_columns("\n".join(rows)).splitlines() if x]
-    assert got == ["Чл. 6.", "Чл. 7.", "Чл. 8."]
+    assert got == ["Чл. 6.", "Чл. 7.", "текст", "Чл. 8.", "текст", "текст"]

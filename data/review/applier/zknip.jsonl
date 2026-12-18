@@ -1,0 +1,1 @@
+{"act": "zknip", "author": "claude-code", "brief": "1", "date": "2026-12-18", "key": "452c5b0fae562786365a5a965dd259cd2ea7fd4530444cf3030180c3c9cd1847", "model": "claude-opus-5-5", "proposal": {"applicable": true, "edits": [{"new": "", "old": " в левове и в чуждестранна валута", "unit": "chl-29/al-9"}], "note": "The text repeats „в“ before „чуждестранна валута“."}}

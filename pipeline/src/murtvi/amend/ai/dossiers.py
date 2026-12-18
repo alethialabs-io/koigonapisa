@@ -152,10 +152,11 @@ def check(requests: list[dict[str, Any]], store: ProposalStore) -> Checked:
         if got is None:
             out.count(r["act"], "pending")
             continue
-        n, _, res = accepted_attempt(r, got)
+        n, last, res = accepted_attempt(r, got)
+        withdrawn = last is not None and not (last.get("proposal") or {}).get("applicable")
         if n is not None:
             out.count(r["act"], "accepted")
-        elif res is not None:
+        elif res is not None and not withdrawn:
             out.count(r["act"], "refused")
             out.refusals.append(f"{r['key'][:12]} {r['act']} {r.get('label')}: {res.reason()}")
         else:

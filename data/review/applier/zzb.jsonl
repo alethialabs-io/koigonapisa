@@ -1,0 +1,1 @@
+{"act": "zzb", "author": "claude-code", "brief": "1", "date": "2026-12-18", "key": "0ef431501d81cf928d92b1a3b838af963eb87ed0c09024d5201fca78ae2f3c95", "model": "claude-opus-5-5", "proposal": {"applicable": true, "edits": [{"new": "„Защита на критични инфраструктури“", "old": "„Защита“", "unit": "dr/par-1/t-18"}], "note": "Inserted after „Защита“ inside the defined term."}}

@@ -198,7 +198,11 @@ class AiApplier:
             return False
         n, attempt, res = accepted_attempt(req, record)
         if n is None or attempt is None or res is None:
-            outcome = "refused" if res is not None else "declined"
+            # the last line decides: its author withdrew (applicable=false), or the gate refused
+            withdrawn = attempt is not None and not (attempt.get("proposal") or {}).get(
+                "applicable"
+            )
+            outcome = "declined" if withdrawn or res is None else "refused"
             step.ai = {
                 **base,
                 "outcome": outcome,

@@ -245,3 +245,30 @@ def test_ocr_digits_a_run_wants() -> None:
     (b,) = pre.blocks(raw)
     assert pre.cut(raw, b, (10, 1990), vocabulary(raw), amending=False).problems != []
     assert pre.cut(raw, b, (10, 1990), vocabulary(raw), amending=False, ocr=True).problems == []
+
+
+def test_a_scans_other_acts_beside_its_hand_checked_one() -> None:
+    """ДВ бр. 42/2001, a scan: the ЗИД of the ЗЧРБ is checked by hand (data/dvpdf/hand); the
+    Закон за занаятите of the same issue is read by OCR beside it, where before the issue
+    had the hand-checked act only."""
+    from pathlib import Path
+    from typing import Any, cast
+
+    filler = " ".join(["Занаятчийската дейност се упражнява от занаятчии."] * 60)
+    ocr = "\n".join(["ДЪРЖАВЕН ВЕСТНИК", "БРОЙ 42", "УКАЗ № 105",
+                     "Да се обнародва в „Държавен вестник“ Законът за занаятите, приет от",
+                     "ХХХVIII Народно събрание", "Чл. 1. Този закон урежда занаятите.",
+                     "Чл. 2. " + filler,
+                     "Председател на Народното събрание: Й. Соколов"])  # fmt: skip
+    hand = [pre.HandText("2001-042-zid-zchrb.txt", "Законът за изменение и допълнение на "
+                         "Закона за чужденците в Република България",
+                         "УКАЗ № 104\n§ 1. В чл. 2 думата „а“ се заменя с „б“.\n"
+                         "Председател на Народното събрание: Й. Соколов")]  # fmt: skip
+    rd = pre.Reader(cast(Any, None), [], text_of=lambda p: "", ocr=lambda p: ocr)
+    ip = pre.IssuePdf(42, 2001, "2001-04-27", 3771, ocr=True, hand=True)
+    base = rd._ocr_base(Path("issue.pdf"), ip)
+    assert base is not None
+    rd._variants[(42, 2001)] = [pre.hand_variant(hand, base)]
+    (c,) = rd.find(ip, {name_key("Закон за занаятите")}, amending=False)
+    assert c.title == "Закон за занаятите" and c.problems == [] and not c.hand
+    assert pre.Reader(cast(Any, None), [], text_of=lambda p: "")._ocr_base(Path("x"), ip) is None

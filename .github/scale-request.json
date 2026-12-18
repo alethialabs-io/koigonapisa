@@ -1,1 +1,1 @@
-{"job": "diagnose", "from_run": "50192806268", "only": "73301:чужденците\\s+в\\s+Република|В\\s+чл\\.\\s+25:"}
+{"job": "batch", "from_run": "49656831806", "as_of": "2026-12-17", "compare": "main", "shards": "16", "publish": true, "try": 3}

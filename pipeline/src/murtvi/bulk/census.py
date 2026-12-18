@@ -476,7 +476,9 @@ def in_force(
             out.append({"id": a.id, "title": a.title or next(iter(sorted(a.names)), a.key),
                         "reason": reason})  # fmt: skip
             continue
-        title = a.title or _nominative(sorted(a.names, key=len)[0] if a.names else a.key)
+        title = a.title or _nominative(
+            sorted(a.names, key=lambda n: (len(n), n))[0] if a.names else a.key
+        )
         if (
             a.last_name
             and a.title

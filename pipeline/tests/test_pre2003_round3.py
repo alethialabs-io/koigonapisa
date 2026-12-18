@@ -317,3 +317,13 @@ def test_an_ocr_issue_known_by_its_date() -> None:
     assert not pre.names_issue(head, 17)
     assert pre.names_date(head, "1991-03-01")
     assert not pre.names_date(head, "1991-03-08") and not pre.names_date(head, "")
+
+
+def test_this_law_repeals_a_chapter_of_another() -> None:
+    """ДВ бр. 130/1998, the Закон за администрацията, § 9: „Този закон отменя глава девета
+    „Област“ от Закона за местното самоуправление и местната администрация (обн., …)“."""
+    keys = {name_key("Закон за местното самоуправление и местната администрация")}
+    lines = ["§ 9. Този закон отменя глава девета „Област“ от Закона за местното самоуправление "
+             "и местната администрация (обн., ДВ, бр. 77 от 1991 г.).",
+             "§ 10. Изпълнението на този закон се възлага на министъра."]  # fmt: skip
+    assert pre.touches(lines, keys)

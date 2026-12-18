@@ -2403,6 +2403,27 @@ def _references_struck_too(tc: Consolidated, slug: str) -> bool:
     return False
 
 
+def _lost_dash(r: Reference, units: dict[str, Unit]) -> bool:
+    """„по чл. 18, ал. 1, т. 13, 5, 6, 8 и 9 от Закона за юридическите лица с нестопанска цел“
+    (ЗЕ чл. 152, ал. 1, as ДВ бр. 107/2003 prints it; AI review round 5): a point number of
+    two rising digits the list goes on above, where the unit never had so many points, is
+    „т. 1 – 3“ with its dash lost."""
+    last = r.tgt.path[-1] if r.tgt.path else None
+    if last is None or last.t != "item" or last.s or not 12 <= last.n <= 89:
+        return False
+    a, b = divmod(last.n, 10)
+    m = re.search(rf"т\.\s*{last.n}\s*,\s*(\d+)", r.quote or "")
+    if m is None or not a < b < int(m.group(1)):
+        return False
+    up = path_slug(tuple(r.tgt.path[:-1]))
+    points = {
+        u.path[-1].n
+        for k, u in units.items()
+        if k.startswith(up + "/") and k.count("/") == up.count("/") + 1 and u.path[-1].t == "item"
+    }
+    return bool(points) and max(points) < last.n and all(n in points for n in range(a, b + 1))
+
+
 def _moved_within_range(r: Reference, tunits: list[Unit], as_of: str) -> bool:
     """A member of a range („ал. 1 – 6“) whose meant text was renumbered but is still
     inside the range: the range still names it (ЗКПО чл. 43, ал. 7; ЗМИП чл. 96, ал. 5;
@@ -2885,6 +2906,8 @@ def build_findings(
             # бр. 7/2018 made чл. 29 one paragraph): the cited unit may have stood when the
             # words were written, before the earliest text we hold (AI review, sample 7)
             facts.append("before-seed")
+        if kind == "dangling" and _lost_dash(r, target_slugs[r.tgt.act]):
+            facts.append("lost-dash")
         if (unknown_base(tc) or unknown_base(c)) and "partial" in facts:
             # an act whose earliest text is not available: a partial fact may be a unit
             # whose words we do not hold (#138); the finding is a signal at most
@@ -3360,6 +3383,16 @@ def _finding(
             f" {tc.short} we hold: the cited provision may have existed then, so this is a"
             " signal."
         )
+    if "lost-dash" in facts:
+        bg += (
+            " Вероятно номерът е диапазон с изгубено тире (като „т. 13“ вместо „т. 1 – 3“):"
+            " разпоредбата няма толкова точки, а списъкът продължава с по-големи номера."
+            " Проблемът е за проверка."
+        )
+        en += (
+            " Probably a range with its dash lost (as „т. 13“ for „т. 1 – 3“): the provision has"
+            " fewer points and the list goes on with higher numbers, so this is a signal."
+        )
     uc = tc if unknown_base(tc) else c if unknown_base(c) else None
     if uc is not None and "unknown" in facts:
         frm = uc.base.dv
@@ -3542,7 +3575,7 @@ def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probabl
     finding that rests on a unit of an act whose earliest text is not available, partly
     rebuilt, is a signal (``unknown``, #138)."""
     del c  # until review data exists, every other kernel-checked finding is probable
-    return "signal" if "unknown" in facts or "before-seed" in facts else "probable"
+    return "signal" if {"unknown", "before-seed", "lost-dash"} & set(facts) else "probable"
 
 
 def unknown_base(c: Consolidated) -> bool:

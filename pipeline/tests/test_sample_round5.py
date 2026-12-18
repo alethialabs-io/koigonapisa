@@ -1132,3 +1132,18 @@ def test_a_range_written_across_an_end_already_repealed(registry: Registry) -> N
     assert [(d.tgt.slug, d.rule) for d in act.deliberate or [] if d.tgt.slug == "chl-3"] == [
         ("chl-3", "range-gap")
     ]
+
+
+def test_a_point_number_with_its_dash_lost_is_a_signal(registry: Registry) -> None:
+    """ЗЕ чл. 152, ал. 1: „данните по чл. 18, ал. 1, т. 13, 5, 6, 8 и 9 от Закона за …“, as ДВ
+    бр. 107/2003 prints „т. 1 – 3“; чл. 18, ал. 1 never had a т. 13 (AI review round 5)."""
+    from murtvi.export.build import finish_act, prepare_act
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Вписват се:", *[f"{k}. данни {k};"
+            for k in range(1, 10)], "Чл. 2. Съдът вписва данните по чл. 1, ал. 1, т. 13, 5, 6,"
+            " 8 и 9.", "Чл. 3. Съдът вписва и данните по чл. 1, ал. 1, т. 12."]  # fmt: skip
+    c = _consolidate(base)
+    act = finish_act(prepare_act(c, registry, "2026-12-14"), "2026-12-14")
+    tiers = {(f.src.slug, f.tgt.slug): f.tier for f in act.findings}
+    assert tiers[("chl-2", "chl-1/al-1/t-13")] == "signal"
+    assert tiers[("chl-3", "chl-1/al-1/t-12")] == "probable"  # no list going on above it

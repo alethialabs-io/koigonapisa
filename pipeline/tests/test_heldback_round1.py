@@ -14,6 +14,7 @@ from murtvi.amend.instructions import ops_for_act, split_instructions
 from murtvi.bulk import census, recipes, scan
 from murtvi.bulk import pre2003 as pre
 from murtvi.model import Segment
+from murtvi.parse.amending import AmendOp
 from murtvi.parse.dvpdf import raw_lines, vocabulary
 from murtvi.parse.structure import parse_structure
 
@@ -26,7 +27,7 @@ def _run(base: list[str], zid: list[str]) -> tuple[ActState, list[Step]]:
     head = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки"]
     tops = split_instructions([*head, *zid, "Законът е приет от 99-ото Народно събрание."])
     located, _ = ops_for_act(tops, own=True, target_title=TITLE)
-    groups: dict[str, list] = {}
+    groups: dict[str, list[AmendOp]] = {}
     for loc in located:
         groups.setdefault(loc.top.label, []).append(loc.op)
     steps: list[Step] = []
@@ -288,7 +289,7 @@ def test_the_acts_title_changed_and_a_capitals_headings_words() -> None:
          "§ 40. В наименованието на закона думата „другите“ се заменя с „третите“."],
     )  # fmt: skip
     _ok(steps)
-    assert st.nodes["glava-6"].heading.upper() == "ВНОС НА ВЕЩЕСТВА И ПРЕПАРАТИ"
+    assert (st.nodes["glava-6"].heading or "").upper() == "ВНОС НА ВЕЩЕСТВА И ПРЕПАРАТИ"
     assert [s.warnings for s in steps if not s.op.targets] == [
         ["the act's title changed: not a unit, nothing to apply"]] * 2  # fmt: skip
 

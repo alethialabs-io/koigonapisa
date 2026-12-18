@@ -902,6 +902,11 @@ and чл. 15а (бр. 14/2021) and on чл. 26, ал. 1 (бр. 14/2022); the uni
   issue are applied on top. Such an act is automatic, not partial: its findings are capped
   as every automatic act's. The ДВ scans of the original issues replace these texts when
   they arrive (docs/research-pre1989.md).
+- **Candidate, not decided (19.12.2026): range interior.** A member inside a range whose ends
+  are live is „За проверка“ (a signal) today. Option B for later: a deliberate rule
+  `range-interior` that lists such members apart and never as findings (schema, web buckets,
+  docs). The precision sample marks them `range-interior` meanwhile, so a reader judges only
+  whether the member itself is gone.
 
 ## How it runs (free GitHub Actions only)
 

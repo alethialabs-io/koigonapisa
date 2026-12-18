@@ -410,7 +410,10 @@ def ocr_numbers(text: str) -> str:
     text = _OCR_ART_RE.sub("Чл. ", text)
     text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?\.)[-–](?=\()", r"\1 ", text)  # „Чл. 6.-(1)“
     text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?)\s+(?=\(1\)\s)", r"\1. ", text)  # „Чл. 12 (1)“
-    return _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
+    text = _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
+    # „Чл. 71.Лицето“: the space after the number's dot lost
+    text = re.sub(r"(?m)^((?:Чл\.|§)\s*\d+[а-я]?\.)(?=[А-Я„(])", r"\1 ", text)
+    return "\n".join(_garbled_articles(text.split("\n")))
 
 
 #: digits OCR takes one for another in the 1990–1993 scans („Чл. 8. (1)“ for „Чл. 6.“, ДВ бр.
@@ -423,6 +426,43 @@ def _lookalike(read: int, want: int) -> bool:
     a, b = str(read), str(want)
     diff = [(x, y) for x, y in zip(a, b, strict=False) if x != y]
     return len(a) == len(b) and len(diff) == 1 and frozenset(diff[0]) in _OCR_LOOKALIKE
+
+
+#: a line that may open an article the OCR garbled: „„Чл. 28.“ (a speck read as a quote),
+#: „Чая. 22.“, „Чл. о8.С“ (ДВ бр. 17/1991, 56/1993)
+_GARBLED_RE = re.compile(
+    r"^(?:[„“\"]\s?)?Ч[^\s\d]{0,3}\s*(?P<n>[0-9А-Яа-яA-Za-z]{1,3})\.\s*(?P<rest>\S.*)$"
+)
+
+
+def _could_be(token: str, n: int) -> bool:
+    """Whether OCR may have read the number ``n`` as ``token``: as long, a digit of it right,
+    and each other character a letter or a digit OCR confuses with the right one."""
+    want = str(n)
+    if len(token) != len(want) or not any(a == b for a, b in zip(token, want, strict=True)):
+        return False
+    return all(a == b or not a.isdigit() or frozenset((a, b)) in _OCR_LOOKALIKE
+               for a, b in zip(token, want, strict=True))  # fmt: skip
+
+
+def _garbled_articles(lines: list[str]) -> list[str]:
+    """An article the OCR garbled, read as the number the run of articles wants when the
+    articles before and after it run on to and from it: „Чл. 27.“, „„Чл. 28.“, „Чл. 29.“ (a
+    speck read as a quote), „Чл. 21.“, „Чая. 22.“, „Чл. 23.“, „Чл. 67.“, „Чл. о8.С …“, „Чл.
+    69.“ (ДВ бр. 17/1991, 56/1993). A quoted article of another act („„Чл. 158.“) breaks
+    the run and stays."""
+    out = list(lines)
+    arts = [(k, int(m[1])) for k, x in enumerate(out) if (m := _ARTICLE_RE.match(x))]
+    for k, x in enumerate(out):
+        g = _GARBLED_RE.match(x)
+        if g is None or (_ARTICLE_RE.match(x) and not x.startswith(("„", "“", '"'))):
+            continue
+        before = [n for kk, n in arts if kk < k]
+        after = [n for kk, n in arts if kk > k]
+        n = (before[-1] if before else 0) + 1
+        if after[:1] == [n + 1] and _could_be(g["n"], n):
+            out[k] = f"Чл. {n}. {g['rest']}"
+    return out
 
 
 def ocr_sequence(lines: list[str]) -> list[str]:

@@ -1174,3 +1174,18 @@ def test_everywhere_replaces_a_designator_inside_citations_too() -> None:
     zid = [*ZID_HEAD, "§ 1. В чл. 2 навсякъде думите „ал. 8“ се заменят с „ал. 10“.", *ZID_TAIL]
     c = _consolidate(base, (21, "2024-03-12", zid))
     assert "чл. 1, ал. 10, т. 3" in c.history.versions["chl-2/al-3"][-1].node.text
+
+
+def test_a_section_named_as_context_is_not_repealed_with_the_articles() -> None:
+    """ДВ бр. 95/2009, § 44 on ЗАДС: „В глава четвърта, раздел VI досегашните чл. 74, 75 и 76 се
+    отменят.“ leaves чл. 73 of that раздел (sample 9, a false finding)."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "В глава четвърта, раздел VI досегашните чл. 74, 75 и 76 се отменят.", _Ctx()
+    )
+    assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [
+        ("repeal", ["chl-74", "chl-75", "chl-76"])
+    ]
+    ops, _ = classify_text("В глава четвърта, раздел VI се отменя.", _Ctx())
+    assert [path_slug(t) for o in ops for t in o.targets] == ["glava-4/razdel-6"]

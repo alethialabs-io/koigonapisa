@@ -889,6 +889,21 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
         # "1. В раздел „Б“ се създава буква „ц“:" under "В приложението … в част I": the
         # раздел of that част of the annex (ДВ бр. 88/2023, § 30)
         path = _merge(ctx.path, (seg,)) if in_annex(ctx.path) else (seg,)
+        # "В глава четвърта, раздел VI досегашните чл. 74, 75 и 76 се отменят." (ДВ бр.
+        # 95/2009, § 44, ЗАДС; sample 9): the раздел is context too, not a unit repealed
+        while tail and (mi := _IN_HEADING_RE.match(tail)) is not None:
+            hh = parse_heading(tail[mi.end() :])
+            if (
+                hh is None
+                or hh[0].t not in ("part", "section")
+                or path[-1].t == "section"
+                # "В глава втора раздел II с чл. 3 – 5 се отменя." (ДВ бр. 64/2020, ЗППЦК):
+                # the раздел, with its articles, is what is repealed
+                or not regex.match(r"(?:досегашн\w+\s+)?(?:чл\.|членове|думите|думата)", hh[1])
+            ):
+                break
+            path = (*path, hh[0])
+            tail = hh[1]
         ctx = _Ctx(ctx.act, path, ctx.zone, ctx.stacked)
         return ctx, tail
     return ctx, rest

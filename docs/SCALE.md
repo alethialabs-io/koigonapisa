@@ -414,6 +414,49 @@ A generated recipe now records the issues of its history note it could not match
 (`complete.unresolved`); the finer rule reads them (they were never set before, so the
 rule's „unresolved history issue“ condition never held).
 
+### Round 3 (`scale-pre2003-d`, plan round R2 of `docs/research-heldback.md`)
+
+The 44 class E laws (cut fails, amending issues unread) failed on reading. Each rule is
+general and tested (`pipeline/tests/test_pre2003_round3.py`):
+
+- **Quoted articles and §§.** An amending act's own articles come before its §§; an article
+  after one is new text it quotes, whose „ the text layer set as „““ before a letter-spaced
+  heading or dropped („чл. 18а after чл. 0“, ДВ бр. 110/1996; 12 of the 24 E1 laws). A § that
+  breaks the numbering is another act's quoted § when the act's own numbering goes on below,
+  before a § 1 starts it anew (ЗГР's § 5 sets out §§ 13 – 22 of the ЗБДС, ДВ бр. 67/1999;
+  „§ 4б“ between § 21 and § 22, бр. 27/2000). A „ opened inside a provision ends with it:
+  an OCR stain no longer hides the rest of a law from the checks.
+- **Columns by their gutters.** A column starts after a strip no line crosses (two lines,
+  or one in thirty, may: the masthead, „ОФИЦИАЛЕН РАЗДЕЛ“), each column with lines of its
+  own; before, a centred heading or the running head bridged the gap between left edges
+  (ВЗ, ЗБР, ЗЛР, ЗПУ, ЗБГ, ЗНАП, ЗБЖИРБ, ЗАЗ, ЗСПД, ЗЗДПДПОРДМУ). OCR writes its word boxes
+  from the same tesseract pass, so a scan is read in column order too when tesseract's
+  order fails; pages are rendered in parallel.
+- **The УКАЗ.** An УКАЗ whose decree the text layer sets 50 lines away is named by the
+  act's own heading („УКАЗ № 135“ / „ЗАКОН“ / „за изменение и допълнение на …“, ДВ бр.
+  44/1999); OCR's „Да се обнародвав“ (бр. 108/2001); the running head inside a decree's
+  title is dropped.
+- **Amendments elsewhere in the issue.** An item of a long repeal list („Отменят се: 1. …
+  2. Член 9 от Закона за здравословни и безопасни условия на труд …“, бр. 86/1999); „Този
+  закон отменя глава … от Закона за …“; a name misprinted by a letter or with another
+  ending („пристанища“, „Закона за Конституционния съд“); a ruling of the Конституционен съд
+  („РЕШЕНИЕ № 8 … по конституционно дело № 7 от 1996 г.“, its „РЕШИ:“ to its chair) and a
+  „Поправка. В Закона за …“ paragraph, cut from the issue's text (ЗАТУРБ, ЗРТ, ЗОСОИ, ЗДВ,
+  ЗЧАВ, ЗНИ).
+- **Designators.** „Ч л . 2 0 . (1)“, „§ 7 .“, „§ 17.(1)“ as a text layer spaces them (ЗПУ);
+  OCR's „51.“, „8 18.“ for an amending act's §§ (бр. 25/2001); OCR lookalike digits a run
+  wants („Чл. 8.“ between чл. 5 and чл. 7), a speck read as a quote, „Чая. 22.“, „Чл. о8.С“,
+  „Чл. 12 (1)“ (ЗСММ, ЗСПЗЗ, ЗПРПМ, ЗАПСМП), each only when the articles around it run.
+- **Scans.** An OCR'd issue is known by its date when its number is lost (бр. 17/1991); a
+  scan's other acts are read by OCR beside its hand-checked material (бр. 42/2001: the Закон
+  за занаятите beside the ЗИД of the ЗЧРБ).
+
+Cut on the worker VM (OCR, 129 laws): **98 cut** (56 on main), none lost; 42 newly cut.
+Still held among the E laws: ЗМДТ (9 of its 21 amending issues name it nowhere in the
+issue's text), ЗДЛ (бр. 20/1999 has no PDF; its contents page links no file), ЗСА and ЗСПЗЗ
+(бр. 34/1991): ЗСПЗЗ is a census duplicate of the law of бр. 17/1991, ЗСА probably the ЗНЦАН
+of бр. 113/1999 under its later title (both for the census round).
+
 ## Round 5's false findings and held-back laws, phase 4
 
 Fixed after sample round 5 (each general and tested, `pipeline/tests/test_sample_round5.py`):

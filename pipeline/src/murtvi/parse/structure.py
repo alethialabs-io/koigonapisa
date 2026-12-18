@@ -141,9 +141,12 @@ _TYPE_WORDS = {
 }
 #: Codes are titled by adjectives before the type word: "АДМИНИСТРАТИВНОПРОЦЕСУАЛЕН КОДЕКС",
 #: "ГРАЖДАНСКИ ПРОЦЕСУАЛЕН КОДЕКС".
+#: A law too, set so in the issue PDFs before 2003: „ВАЛУТЕН ЗАКОН“ (ДВ бр. 83/1999), and
+#: „ЗАКОН ЗА ПАТЕНТИТЕ“, the heading's two lines in capitals read as one (бр. 27/1993)
 _TITLE_RE = re.compile(
-    r"^(?:(?P<pre>(?:[А-Я][А-Я-]+\s+){1,3})(?=КОДЕКС$))?"
-    r"(?P<w>" + "|".join(_TYPE_WORDS) + r"|УКАЗ)(?P<rest>(?:\s+№.*)?)$"
+    r"^(?:(?P<pre>(?:[А-Я][А-Я-]+\s+){1,3})(?=КОДЕКС$|ЗАКОН$))?"
+    r"(?P<w>" + "|".join(_TYPE_WORDS) + r"|УКАЗ)"
+    r"(?P<rest>(?:\s+№.*)?|(?<=ЗАКОН)\s+ЗА\s+[А-Я„“\"-][А-Я0-9„“\"\s,-]*)$"
 )
 _TITLE_CONT_RE = re.compile(r"^(за|на|относно)\s")
 _HISTORY_RE = re.compile(r"^\((обн\.|обнародван)")
@@ -375,6 +378,8 @@ class _ActBuilder:
 
 
 def _act_from_title(word: str, rest: str, cont: str | None, pre: str = "") -> ParsedAct:
+    if re.match(r"^\s+ЗА\s", rest):  # „ЗАКОН ЗА ПАТЕНТИТЕ“: its title in capitals
+        rest = rest.lower()
     head = (pre + word).capitalize() + rest
     title = f"{head} {cont}" if cont else head
     kind: ActKind = _TYPE_WORDS.get(word, "other")  # type: ignore[assignment]
@@ -465,6 +470,13 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
     while i < n:
         line = lines[i]
         mt = _TITLE_RE.match(line)
+        if (
+            mt
+            and b is not None
+            and mt.group("w") == "ЗАКОН"
+            and (mt.group("pre") or mt.group("rest").strip().startswith("ЗА"))
+        ):
+            mt = None  # „ПРИЛОЖИМ ЗАКОН“, a heading inside an act; such a title opens one only
         if mt and quote_depth <= 0:
             word, rest = mt.group("w"), mt.group("rest")
             cont = None

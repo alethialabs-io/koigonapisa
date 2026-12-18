@@ -1142,6 +1142,53 @@ _CORRECTION_ITEM_RE = re.compile(
 )
 
 
+#: "Поправка. В Закона за изменение и допълнение на Закона за администрацията (ДВ, бр. 99 от
+#: 2001 г.) в § 8, т. 4 текстът „Създава се ал. 6:“ да се чете: „Създава се нова ал. 6:“, а
+#: накрая след „прекратяване на правомощията му.“ да се добави: „5. Досегашната ал. 6 става
+#: ал. 7.“" (ДВ бр. 101/2001): an instruction's own text read otherwise, and a point added
+_CORRECTION_TEXT_RE = re.compile(
+    r"\(ДВ,\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\)\s+[вВ]\s+§\s*(?P<sec>\d+[а-я]?)"
+    r"(?:,\s*т\.\s*(?P<pt>\d+))?\s+текстът\s+„(?P<old>[^„“]+)“\s+да\s+се\s+чете:?\s+"
+    r"„(?P<new>[^„“]+)“(?:,\s*а\s+накрая\s+след\s+„(?P<after>[^„“]+)“\s+да\s+се\s+добави:?\s+"
+    r"„(?P<add>[^„“]+)“)?\.?\s*$"
+)
+
+
+def _correct_text(lines: list[str], m: re.Match[str], where: str) -> list[str]:
+    """``lines`` of the corrected material with the correction ``m``
+    (:data:`_CORRECTION_TEXT_RE`) made: within its § (and point), the text read otherwise,
+    and the added point put after the point's last line. Raises when the § or the text is
+    not there."""
+    sec, pt = m["sec"], m["pt"]
+    top = next((i for i, x in enumerate(lines) if re.match(rf"§\s*{sec}\.\s", x)), None)
+    if top is None:
+        raise ValueError(f"{where}: § {sec} not found")
+    end = next((i for i in range(top + 1, len(lines))
+                if re.match(r"§\s*\d+[а-я]?\.\s", lines[i])), len(lines))  # fmt: skip
+    lo, hi = top, end
+    if pt is not None:
+        at = next((i for i in range(top, end)
+                   if re.match(rf"(?:§\s*{sec}\.\s+)?{pt}\.\s", lines[i])), None)  # fmt: skip
+        if at is None:
+            raise ValueError(f"{where}: т. {pt} of § {sec} not found")
+        lo = at
+        hi = next((i for i in range(lo + 1, end) if re.match(r"\d+\.\s", lines[i])), end)
+    hit = next((i for i in range(lo, hi) if m["old"] in lines[i]), None)
+    if hit is None:
+        raise ValueError(f"{where}: „{m['old']}“ not found in § {sec}")
+    out = list(lines)
+    out[hit] = lines[hit].replace(m["old"], m["new"], 1)
+    if m["add"]:
+        # "а накрая след „…“": the point's last line ends with the words quoted (ДВ quotes
+        # them loosely: „прекратяване на правомощията му.“ for „… прекратяването на
+        # правомощията му.“)
+        tail = " ".join(m["after"].split()[-2:]).rstrip(".")
+        if tail not in out[hi - 1]:
+            raise ValueError(f"{where}: § {sec} does not end with „{m['after']}“")
+        out.insert(hi, m["add"])
+    return out
+
+
 def _close_quote(s: str) -> str:
     """ "т. 27, буква „в“" stays; "т. 27, буква „в" gains its collapsed closing quote."""
     s = s.strip()
@@ -1160,7 +1207,12 @@ def apply_corrections(
     itself, so it yields no ops). A correction whose words are not found raises."""
     out: list[tuple[Source, list[str]]] = []
     fixes: list[tuple[Source, int, int, str, str, str]] = []
+    text_fixes: list[tuple[Source, re.Match[str]]] = []
     for src, lines in amendments:
+        texts = [m for x in lines if (m := _CORRECTION_TEXT_RE.search(x))]
+        if lines and lines[0].startswith("Поправка") and texts:
+            text_fixes.extend((src, m) for m in texts)
+            continue
         hits = [m for x in lines if (m := _CORRECTION_RE.search(x))]
         head = _CORRECTIONS_HEAD_RE.search(lines[0]) if lines else None
         items = [m for x in lines[1:] if (m := _CORRECTION_ITEM_RE.search(x))]
@@ -1197,6 +1249,14 @@ def apply_corrections(
             fixed[hit] = lines[hit].replace(old, new, 1)
             out[k] = (src, fixed)
             break
+        else:
+            raise ValueError(f"{fsrc.url}: corrects ДВ бр. {n}/{y}, not in the recipe")
+    for fsrc, m in text_fixes:
+        n, y = int(m["n"]), int(m["y"])
+        for k, (src, lines) in enumerate(out):
+            if (src.dv.number, src.dv.year) == (n, y):
+                out[k] = (src, _correct_text(lines, m, f"{fsrc.url} on {src.url}"))
+                break
         else:
             raise ValueError(f"{fsrc.url}: corrects ДВ бр. {n}/{y}, not in the recipe")
     return out

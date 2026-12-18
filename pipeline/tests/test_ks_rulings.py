@@ -14,6 +14,7 @@ guess; the cases below pin the readings that were wrong before.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -142,3 +143,20 @@ def test_a_supreme_administrative_court_ruling_annuls_a_provision() -> None:
     ops = ks_ops(lines, [name])
     assert is_vas_ruling(lines) and not is_vas_ruling(["Решение № 18 по конституционно дело № 11"])
     assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [("repeal", ["chl-87a"])]
+
+
+def test_a_dashed_list_after_the_act() -> None:
+    """КС Решение № 2/1999 (ДВ бр. 8/1999) on the Закон за администрацията: the act first,
+    its provisions in a dashed list, two of them voided in part."""
+    from murtvi.legal.paths import format_path
+    from murtvi.parse.ks import ks_ops
+
+    lines = (Path(__file__).resolve().parents[2] / "data" / "dvpdf" / "hand"
+             / "1999-008-ks-2.txt").read_text("utf-8").splitlines()  # fmt: skip
+    ops = ks_ops(lines, ["Закона за администрацията"])
+    assert [(o.kind, [format_path(t) for t in o.targets]) for o in ops] == [
+        ("delete-words", ["чл. 20, ал. 6"]),
+        ("delete-words", ["чл. 29, ал. 4"]),
+        ("repeal", ["чл. 29, ал. 5"]),
+        ("repeal", ["§ 1 от ПЗР"]),
+    ]

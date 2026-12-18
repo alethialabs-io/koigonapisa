@@ -5377,8 +5377,13 @@ acts:
       # бр. 67/2026: § 100 of the ПЗР of the ЗИД на ЗКИ
       - {idMat: 244694, idObj: 12604, parliament: 167078, short: ЗИД на ЗКИ,
          act: "Закон за изменение и допълнение на Закона за кредитните институции"}
+      # бр. 113/2026 (16.12.2026, no in-force clause: in force 19.12.2026). § 32 amends § 30
+      # and § 32 of the ПЗР of the ЗИД of бр. 72/2024, § 35 § 193 of the ПЗР of the ЗИД на КСО
+      # of бр. 27/2026; § 33 and 34 are its own closing provisions: no step for any of them
+      - {idMat: 248403, idObj: 12779, parliament: 167625, short: ЗИД на ЗСч,
+         act: "Закон за изменение и допълнение на Закона за счетоводството"}
     complete:
-      through: "2026-12-15"
+      through: "2026-12-18"
       evidence: >-
         History note of ЗСч in ДВ бр. 67/2026 (idMat=244694, § 100 of the ЗИД на ЗКИ): 29 issues
         from бр. 74/2016 to бр. 30/2026, plus бр. 67/2026 itself. Every law of the Народно
@@ -5389,9 +5394,11 @@ acts:
         extends the 2020 deadlines. бр. 17/2025 (ЗИ на ЗСч) and бр. 115/2025, § 65, т. 4 amend
         § 30 of the ПЗР of the ЗИД of бр. 72/2024, not the act itself: no step. КС: Решение № 1
         и № 9/2018 (бр. 10 и 42/2018), Определение № 5/2025 (бр. 78/2025) and Решение № 5/2026
-        (бр. 31/2026) mention the act or accounting, and void nothing in it. бр. 113/2026 (dated
-        16.12.2026, idObj=12779) lists a ЗИД на ЗСч (idMat=248403) whose text is not yet on
-        dv.parliament.bg on 15.12.2026: it is to be added when the text is published.
+        (бр. 31/2026) mention the act or accounting, and void nothing in it. бр. 113/2026
+        (16.12.2026, idObj=12779): the ЗИД на ЗСч (idMat=248403, parliament.bg act 167625,
+        52-602-01-61), its text on dv.parliament.bg since 18.12.2026; its history note lists
+        the 29 issues above and бр. 67/2026. бр. 114/2026 (18.12.2026, idObj=12764): no law;
+        КС Решение № 21/2026 voids чл. 113а of the Закон за здравето only.
   zbn:
     # Rebuilt from ДВ alone (#122, rule 1). The law (ДВ бр. 92/2002, УКАЗ № 317, in force three
     # months after promulgation, § 7) exists only as the PDF of the whole issue ("Изтегли

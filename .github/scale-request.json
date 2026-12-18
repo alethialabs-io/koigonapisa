@@ -1,1 +1,1 @@
-{"job": "diagnose", "from_run": "50192806268", "acts": "zchrb", "unit": "chl-25"}
+{"job": "diagnose", "from_run": "50192806268", "only": "73301:^.{0,12}(§\\s*30|а\\)|a\\)|аа\\)|бб\\)|вв\\))"}

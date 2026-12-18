@@ -130,8 +130,11 @@ def build_corpus(acts: list[Act]) -> sem.Corpus:
     recs: list[sem.Rec] = []
     seeded: set[str] = set()
     unknown: set[str] = set()
+    partial: set[str] = set()
     for a in acts:
         slug = a.summary.slug
+        if a.summary.partial:
+            partial.add(slug)
         if any(v.cause.type == "seed" for u in a.units for v in u.versions[:1]):
             seeded.add(slug)
         if any(unknown_text(v) for u in a.units for v in u.versions[:1]):
@@ -162,7 +165,9 @@ def build_corpus(acts: list[Act]) -> sem.Corpus:
                         v.lineage if v.lineage is not None else _fallback_lineage(slug, u.slug),
                     )
                 )
-    return sem.Corpus(tuple(act_recs), tuple(recs), frozenset(seeded), frozenset(unknown))
+    return sem.Corpus(
+        tuple(act_recs), tuple(recs), frozenset(seeded), frozenset(unknown), frozenset(partial)
+    )
 
 
 def unknown_text(v: Any) -> bool:

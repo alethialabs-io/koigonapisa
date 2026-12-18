@@ -3692,6 +3692,12 @@ def prepare_act(
     )
     if c.slug in registry and registry.get(c.slug).curation == "automatic":
         summary.curation = "automatic"
+        if unknown_base(c):
+            # a law promulgated before ДВ is online (1989), built from its later amendments
+            # alone: shown, never judged. Its own citations are not read, and nothing that
+            # cites it is checked (semantics.checkable): no verdict rests on words we lack
+            summary.partial = True
+            refs, origin = [], {}
     return Prepared(c, units, refs, origin, summary, since)
 
 
@@ -4014,7 +4020,12 @@ def hold_back(prepared: list[Prepared]) -> tuple[list[Prepared], list[HeldBack]]
                 detail=f"{loose} units under a § outside any zone (ДР, ПР, ЗР, ПЗР, ПДР); "
                        "the kernel knows a § only in its zone",
             ))  # fmt: skip
-        elif p.summary.curation == "automatic" and log and bad / len(log) > HOLD_BACK_FAILED:
+        elif (
+            p.summary.curation == "automatic"
+            and not p.summary.partial  # judged by nothing: its failed steps decide nothing
+            and log
+            and bad / len(log) > HOLD_BACK_FAILED
+        ):
             sup = sum(1 for s in log if not s["ok"] and s.get("superseded"))
             ai = sum(1 for s in log if s.get("by") == "ai")
             held.append(HeldBack(

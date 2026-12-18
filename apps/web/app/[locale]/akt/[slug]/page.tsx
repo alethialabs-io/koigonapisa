@@ -100,6 +100,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
             s.consolidation === "partial" ? t("partialText") : null,
             s.curation === "automatic" ? t("automatic") : null,
             s.coverage?.aiSteps ? t("aiSteps", { count: s.coverage.aiSteps }) : null,
+            s.partial ? t("partialLabel") : null,
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -109,6 +110,11 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
           <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{tread("changes")}</Link>
           <Link href={`/labirint?from=${slug}`} className="mc-link">{t("labyrinthLink")}</Link>
         </p>
+        {s.partial ? (
+          <p role="note" className="mt-5 max-w-3xl border-l-2 border-border-strong pl-3 text-[13px] text-text-secondary">
+            {t("partialAct")}
+          </p>
+        ) : null}
         {getConsolidation(slug)?.annexes === "not-modelled" ? (
           <p role="note" className="mt-5 max-w-3xl border-l-2 border-border-strong pl-3 text-[13px] text-text-secondary">
             {t("annexesNotModelled")}

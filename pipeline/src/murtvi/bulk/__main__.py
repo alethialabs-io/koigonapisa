@@ -350,7 +350,7 @@ def pre2003(
     import re  # noqa: PLC0415
 
     from murtvi.bulk import pre2003 as pre  # noqa: PLC0415
-    from murtvi.bulk.dryrun import pick_all  # noqa: PLC0415
+    from murtvi.bulk.dryrun import is_partial, pick_all  # noqa: PLC0415
     from murtvi.parse.dvpdf import issue_text  # noqa: PLC0415
     from murtvi.sources import dv  # noqa: PLC0415
 
@@ -412,9 +412,13 @@ def pre2003(
         if x
     ]
     reg = yaml.safe_load((repo_data / "registry" / "acts.yaml").read_text("utf-8"))["acts"]
-    _, passed = pick_all(keep, curated_keys=_curated_keys(reg),
-                         exclude=set(filter(None, exclude.split(","))))  # fmt: skip
-    todo = [a for a in keep if a.id in {p["id"] for p in passed if "curated" not in p["reason"]}]
+    picked, passed = pick_all(keep, curated_keys=_curated_keys(reg),
+                              exclude=set(filter(None, exclude.split(","))))  # fmt: skip
+    # the laws without a base in ДВ HTML: held back, or partial acts (before 1989), whose
+    # amendments before 2003 are cut here too
+    todo_ids = {p["id"] for p in passed if "curated" not in p["reason"]}
+    todo_ids |= {a.id for a in picked if is_partial(a)}
+    todo = [a for a in keep if a.id in todo_ids]
     if only:
         want = set(only.split(","))
         todo = [a for a in todo if a.id in want or a.short in want]

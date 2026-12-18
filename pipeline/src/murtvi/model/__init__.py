@@ -324,6 +324,9 @@ class ActSummary(_Model):
     consolidation: Literal["complete", "partial"]
     #: None: curated (written only for automatic acts, docs/SCALE.md)
     curation: Literal["curated", "automatic"] | None = None
+    #: True: an automatic act built without its promulgated text (a law promulgated before
+    #: ДВ is online, 1989), from its later amendments alone; no verdict rests on it
+    partial: bool | None = None
     health: Health
     kernel: ActKernel | None = None
     coverage: Coverage | None = None

@@ -153,6 +153,8 @@
     "unitsChanged": "Touched: {units}",
     "json": "JSON",
     "annexesNotModelled": "This act's annexes (forms, tables, file layouts) are not consolidated. Their text here is as promulgated and does not reflect later amendments; do not rely on it as current.",
+    "partialAct": "This law was promulgated before 1989 and its original text is not online. We show only the provisions that later amendments in the State Gazette wrote out in full; the others have no text. So we check no reference from this law or into it.",
+    "partialLabel": "partial text",
     "signalRanges": "{count, plural, one {# range} other {# ranges}} with a signal, each once ({members} provisions inside a working range)",
     "deliberate": "Deliberate references to repealed text",
     "deliberateLede": "The rule judges them defective and the Lean kernel has recorded their verdict, but the legislator wrote or left them on purpose. They are not findings: they count neither among the findings nor in the act's health.",

@@ -947,6 +947,10 @@
           ],
           "description": "How the act was built. curated: a person wrote its recipe and checked the engine's work. automatic: the recipe was generated from the ДВ law index and nobody checked it; its findings are capped (at most probable, and only when no amendment step failed for the units involved or their parents and the act's history has nothing unresolved; never proven). Absent: curated (docs/SCALE.md)."
         },
+        "partial": {
+          "type": "boolean",
+          "description": "True: an automatic act built without its promulgated text (a law promulgated before 1989, the oldest ДВ issue online), from its later amendments alone. Its units that no amendment wrote whole have no text, its own references are not read, and no reference into it is checked: no verdict rests on it (docs/SCALE.md)."
+        },
         "health": {
           "$ref": "#/$defs/Health"
         },

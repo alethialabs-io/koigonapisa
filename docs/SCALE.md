@@ -778,6 +778,11 @@ and false — „т. 14 – 16 от Общите принципи по прил�
   stopped on one) is placed, at judge time, in the one zone of the cited act that has it, or
   in the act's only zone; otherwise the reference is left unresolved and never judged.
 - **ЗС** is curated on `corpus-zs` and left out of the automatic batch.
+- **Candidate, not decided (19.12.2026): range interior.** A member inside a range whose ends
+  are live is „За проверка“ (a signal) today. Option B for later: a deliberate rule
+  `range-interior` that lists such members apart and never as findings (schema, web buckets,
+  docs). The precision sample marks them `range-interior` meanwhile, so a reader judges only
+  whether the member itself is gone.
 
 ## How it runs (free GitHub Actions only)
 

@@ -222,6 +222,13 @@ def main() -> int:
         md.append(f"- {f['src']['label']} → {f['tgt']['label']} (as of {day}; broken since "
                   f"{(f.get('brokenSince') or {}).get('date', '—')})")
         md.append(f"- explanation: {f['explanation']['bg']}")
+        if f.get("range"):
+            # a member inside a range whose other members still work: „За проверка“ by
+            # design, not a dead reference; the reader judges only whether this member is
+            # gone (coordinator, 19.12.2026)
+            md.append("- range-interior: a member inside a range whose other members still "
+                      "work; „За проверка“ by design — judge only whether this member itself "
+                      "is gone, not whether the range as a whole is broken")
         if f.get("timing"):
             md.append(f"- timing: {f['timing']}")
         ref = next((r for r in src_act["references"] if r["id"] == f["reference"]), None)
@@ -276,7 +283,9 @@ def main() -> int:
         print(f"{k}/{len(sample)} {f['id']}", file=sys.stderr)
     a.out.write_text("\n".join(md) + "\n", "utf-8")
     a.ids.write_text(json.dumps({"seed": a.seed, "pool": a.pool, "candidates": len(cands),
-                                 "ids": [f["id"] for f in sample]}, ensure_ascii=False, indent=1) + "\n", "utf-8")
+                                 "ids": [f["id"] for f in sample],
+                                 "rangeInterior": [f["id"] for f in sample if f.get("range")]},
+                                ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"{len(cands)} candidates, {len(sample)} sampled, {a.live - live[0]} pages fetched live", file=sys.stderr)
     return 0
 

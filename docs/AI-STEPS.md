@@ -136,3 +136,10 @@ given). Against main's export (compare run 50359148868): 0 findings new, 0 heale
 — ЗЕС чл. 261а, ал. 4, т. 1 → чл. 251г, ал. 5 (misdirected) is „За проверка“ instead of the
 AI review's „Вероятно“: a unit it rests on has new words in this batch (AI steps in ЗЕС), so
 the review's verdict is no longer lifted until it is read again.
+
+Precision sample of that batch (scale run 50359701797, seed 20261226, pool finer; read by an
+AI reader against the ДВ lines, no lawyer; unsettled counts as false): **35 of 40** „Вероятно“
+under the finer rule hold (1 false: ЗИСС чл. 13, a renumbering followed through a whole-article
+replacement; 4 unsettled: the ДВ text shown is cut off), **12 of 20** „За проверка“ (5 range
+members, 2 rebuild or parse faults, 1 unsettled). No false finding rests on an AI-applied step
+(the finer pool cannot hold one: those findings are capped). The cap stays as it is.

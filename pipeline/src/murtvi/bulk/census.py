@@ -19,7 +19,6 @@ nor cited with a note since cannot be seen; the count is a lower bound for those
 from __future__ import annotations
 
 import difflib
-import itertools
 import json
 import re
 from collections import defaultdict
@@ -219,6 +218,9 @@ def _close(a: str, b: str) -> bool:
     return difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
 
 
+_AMENDING = ("heading", "amend", "zid")
+
+
 def _renames(acts: list[Act]) -> None:
     """Two titles with one promulgation, the first never seen after the second appears and
     never repealed: the act was renamed (ЗПКОНПИ → ЗПК, ДВ бр. 84/2023 is a new act, but
@@ -231,16 +233,31 @@ def _renames(acts: list[Act]) -> None:
         if len(group) < 2:
             continue
         group.sort(key=lambda a: a.last_seen())
-        for old, new in itertools.pairwise(group):
-            late = sum(1 for d, _, _ in old.seen if d > new.first_seen())
-            if (
-                not old.repealed
-                and old.base_mat is None
-                and old.kind == new.kind
-                and _same_subject(old.key, new.key)
-                and late <= 2
-            ):
-                old.renamed_to = new.id
+        for i, old in enumerate(group):
+            # the later title is any later act of the issue, not the next one seen: ДВ бр.
+            # 93/1998 promulgated the ЗБДС and two other laws, one of them seen until 2015
+            for new in group[i + 1 :]:
+                # a law that cites the act by its former title after the rename („Закона за
+                # българските документи за самоличност“ in 2013, four years after ДВ бр.
+                # 82/2009 renamed it) does not make it two acts; only an amendment does
+                since = new.first_seen()
+                late = sum(1 for d, _, r in old.seen if d > since and r in _AMENDING)
+                if (
+                    not old.repealed
+                    and old.base_mat is None
+                    and old.kind == new.kind
+                    and _same_subject(old.key, new.key)
+                    and late <= 2
+                ):
+                    old.renamed_to = new.id
+                    if old.amended():
+                        # the amendments made under the former title are the act's:
+                        # ЗСОЛЛДМ's of 2004 – 2007 name „Закона за съсловните организации на
+                        # лекарите и стоматолозите“, and its history note lists them
+                        new.names |= old.names
+                        new.seen += old.seen
+                        new.note_issues |= old.note_issues
+                    break
     # one title, several promulgations. The act promulgated in the index most recently is
     # the one in force; an older one of that title was replaced by it (Изборен кодекс of 2011
     # and of 2014), whether or not its repeal clause was read. A later „обн.“ issue with no

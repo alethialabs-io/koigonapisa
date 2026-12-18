@@ -7,8 +7,11 @@ act are cut down to the units it needs."""
 
 from __future__ import annotations
 
+from typing import Any
+
 from murtvi.amend.engine import ActState, Change, Step, apply_group
 from murtvi.amend.instructions import ops_for_act, split_instructions
+from murtvi.bulk import census, recipes, scan
 from murtvi.model import Segment
 from murtvi.parse.structure import parse_structure
 
@@ -178,3 +181,55 @@ def test_a_chapter_replaced_whole() -> None:
     assert live["glava-6/razdel-3"] == "Одобряване" and live["chl-67"] == "Нов."
     assert st.nodes["chl-69"].parent == "glava-6/razdel-3"
     assert st.nodes["chl-70"].parent == "glava-6/razdel-4"
+
+
+def _rec(id_mat: int, date: str, number: int, title: str, lines: list[str]) -> dict[str, Any]:
+    return {
+        "id_mat": id_mat, "id_obj": id_mat // 10, "number": number, "year": int(date[:4]),
+        "date": date, "issuer": "Народно събрание", "title": title, "kind": "zid",
+        "mentions": [vars(m) for m in scan.mentions(lines)], "dispositive": [],
+    }  # fmt: skip
+
+
+def test_a_renamed_law_keeps_the_amendments_made_under_its_former_title() -> None:
+    """ЗБЛД, promulgated in 1998 as the „Закон за българските документи за самоличност“ and
+    renamed by ДВ бр. 82/2009, was two acts of the census, each with half of the amending
+    laws, the former title cited by other laws after the rename; ЗСОЛЛДМ's amendments of
+    2004 – 2007, made under its former title, were left out of its recipe."""
+    old, new = (
+        "Закона за българските документи за самоличност",
+        "Закона за българските лични документи",
+    )
+    recs = [
+        _rec(10, "2004-03-01", 30, f"Закон за изменение на {old}",
+             ["ЗАКОН", f"за изменение на {old}", "(обн., ДВ, бр. 93 от 1998 г.)",
+              "§ 1. В чл. 5 думата „и“ се заличава."]),
+        _rec(20, "2009-10-16", 82, f"Закон за изменение и допълнение на {old}",
+             ["ЗАКОН", f"за изменение и допълнение на {old}",
+              "(обн., ДВ, бр. 93 от 1998 г.; изм., бр. 30 от 2004 г.)",
+              "§ 1. Наименованието на закона се изменя така: „Закон за българските лични "
+              "документи“."]),
+        _rec(30, "2011-05-01", 40, f"Закон за изменение на {new}",
+             ["ЗАКОН", f"за изменение на {new}",
+              "(обн., ДВ, бр. 93 от 1998 г.; изм., бр. 30 от 2004 г. и бр. 82 от 2009 г.)",
+              "§ 1. В чл. 6 думата „и“ се заличава."]),
+        *(_rec(40 + k, f"201{3 + k}-02-01", 10 + k, "Закон за публичните финанси",
+               ["ЗАКОН", "за публичните финанси", f"§ 9. Документите по {old} (обн., ДВ, бр. "
+                "93 от 1998 г.; изм., бр. 82 от 2009 г.) се представят."])
+          for k in range(3)),
+        # another law of the same issue, seen after the former title's last citation
+        _rec(50, "2015-07-28", 60, "Закон за изменение на Закона за зърното",
+             ["ЗАКОН", "за изменение на Закона за съхранение и търговия със зърно",
+              "(обн., ДВ, бр. 93 от 1998 г.)", "§ 1. Член 3 се отменя."]),
+        _rec(60, "2020-01-10", 5, f"Закон за изменение на {new}",
+             ["ЗАКОН", f"за изменение на {new}", "(обн., ДВ, бр. 93 от 1998 г.; изм., бр. 30 от "
+              "2004 г., бр. 82 от 2009 г. и бр. 40 от 2011 г.)", "§ 1. Член 7 се отменя."]),
+    ]  # fmt: skip
+    acts = census.build(recs)
+    keep, _ = census.in_force(acts, html_from="2005-01-01")
+    assert "Закон за българските документи за самоличност" not in {a.title for a in keep}
+    a = next(x for x in acts if x.key == "закон за българските лични документи")
+    g = recipes.generate(a, {r["id_mat"]: r for r in recs}, [], through="2026-12-15")
+    assert [e["idMat"] for e in g.amendments] == [10, 20, 30, 60]
+    assert g.unresolved == []
+    assert old in a.names

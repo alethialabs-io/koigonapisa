@@ -85,7 +85,8 @@ _CHAIR_RE = re.compile(
     r"[Нн]ародно(?:то)?\s+събрание",
     re.IGNORECASE,
 )
-_PROMULGATE_HEAD = r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
+#: „Да се обнародвав „Държавен вестник“ …“: OCR glues the „в“ (ДВ бр. 108/2001)
+_PROMULGATE_HEAD = r"Да\s+се\s+обнародва\s*в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
 #: „…, приет от …“
 _PROMULGATE_RE = re.compile(_PROMULGATE_HEAD + r"\s*,?\s+(?:приет|приета|приети)\b")
 #: in 1990 the decree names the law and ends („Законът за събранията, митингите и

@@ -141,6 +141,8 @@ class Cut:
     kind: str = ""
     #: as :attr:`Block.hand`
     hand: bool = False
+    #: the law's annexes after its chair's line are in :attr:`lines` (:func:`_annexes`)
+    annexed: bool = False
 
 
 @dataclass
@@ -463,6 +465,7 @@ def cut(
         # the law's annexes, after its chair's line; an amending act's are not read (its
         # new annexes are not units of the law it amends)
         c.lines = [*lines, *lines_between(raw, b.annexes[0], b.annexes[1], vocab)]
+        c.annexed = True
     if not b.closed:
         c.problems.insert(0, "the act runs into the next УКАЗ")
     return c
@@ -520,9 +523,12 @@ def keys_of(a: InForce) -> set[str]:
     return {name_key(n) for n in [a.title, *a.names] if n}
 
 
-def text_path(issue: tuple[int, int], block: int) -> str:
+def text_path(issue: tuple[int, int], block: int, annexed: bool = False) -> str:
+    """The committed text of a cut; a law's own cut with its annexes has a file of its own,
+    since the same block read as another law's amending act is cut without them (ДВ бр.
+    45/2002: the ЗЗКИ, and the ЗЗКИ's ПЗР amending the ЗДОИ, ЗАП, ЗСП, …)."""
     n, y = issue
-    return f"dvpdf/auto/{y}-{n:03d}-{block}.txt"
+    return f"dvpdf/auto/{y}-{n:03d}-{block}{'a' if annexed else ''}.txt"
 
 
 def pdf_spec(ip: IssuePdf, c: Cut, text: str) -> dict[str, Any]:
@@ -533,7 +539,7 @@ def pdf_spec(ip: IssuePdf, c: Cut, text: str) -> dict[str, Any]:
         "number": ip.number,
         "date": ip.date,
         "idObj": ip.id_obj,
-        "text": text_path(c.issue, c.block),
+        "text": text_path(c.issue, c.block, c.annexed),
         "textSha256": sha256_hex(text.encode("utf-8")),
     }
     if ip.date < DENOMINATION:

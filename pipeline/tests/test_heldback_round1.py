@@ -271,9 +271,12 @@ def test_the_annexes_after_the_chairs_line() -> None:
     assert " ".join(units["pril-1/razdel-2/t-1"].text_lines) == "Преговори."
     assert " ".join(units["pril-1/razdel-1/t-2"].text_lines) == "Местоположение на пунктовете."
     assert c.lines[-1] == "2. Разузнаване." and "ПРЕЗИДЕНТ" not in " ".join(c.lines)
-    # an amending act's annexes stay out of its cut
-    assert "Приложение № 1" not in pre.cut(raw, b, (45, 2002), vocabulary(raw),
-                                          amending=True).lines  # fmt: skip
+    # an amending act's annexes stay out of its cut, which is another file: one block of an
+    # issue is a law and another law's amending act (ДВ бр. 45/2002, ЗЗКИ's ПЗР)
+    am = pre.cut(raw, b, (45, 2002), vocabulary(raw), amending=True)
+    assert "Приложение № 1" not in am.lines
+    assert pre.text_path(c.issue, c.block, c.annexed) != pre.text_path(am.issue, am.block,
+                                                                       am.annexed)  # fmt: skip
 
 
 def test_the_acts_title_changed_and_a_capitals_headings_words() -> None:

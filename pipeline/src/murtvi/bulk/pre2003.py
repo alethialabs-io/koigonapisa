@@ -675,9 +675,12 @@ def rulings_and_corrections(raw: list[str], start: int) -> list[Block]:
             out.append(Block(start + len(out), reshi, signed, title, True, kind="ks"))
         elif _CORRECTION_RE.match(x):
             end = k
+            # to the paragraph's end: an empty line, the next correction („Поправка.
+            # Министерският съвет …“, ДВ бр. 10/2000), the material's number („10890“) or an
+            # ornament („$ '$“, бр. 92/1995)
             while (end + 1 < min(len(raw), k + 12) and raw[end + 1].strip()
-                   and not _CORRECTION_RE.match(raw[end + 1])
-                   and not re.fullmatch(r"\d+", raw[end + 1].strip())):  # fmt: skip
+                   and not raw[end + 1].startswith("Поправка")
+                   and re.search(r"[^\W\d]", raw[end + 1])):  # fmt: skip
                 end += 1
             text = _joined(raw, k, end - k + 1)
             t = re.match(r"Поправка\.\s+В\s+(.+?\(ДВ[^)]*\))", text)

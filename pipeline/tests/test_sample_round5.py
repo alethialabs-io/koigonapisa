@@ -1189,3 +1189,22 @@ def test_a_section_named_as_context_is_not_repealed_with_the_articles() -> None:
     ]
     ops, _ = classify_text("В глава четвърта, раздел VI се отменя.", _Ctx())
     assert [path_slug(t) for o in ops for t in o.targets] == ["glava-4/razdel-6"]
+
+
+def test_ocr_glue_in_a_pdf_cut() -> None:
+    """ДВ бр. 41/2001 (ЗРА ПЗР § 5, § 11) and бр. 1/2002 (ЗЗЛД ПЗР § 3), cut from the issue
+    PDFs: „ал. |ичл. 21“, „ал. Зичл. 22“, „Вчл. 60“, „ал. Ге длъжен“, „ал. 1и 2“."""
+    from murtvi.parse.dvpdf import ocr_glue
+
+    assert ocr_glue("наредбите по чл. 18, ал. |ичл. 21, ал. 5;") == (
+        "наредбите по чл. 18, ал. 1 и чл. 21, ал. 5;"
+    )
+    assert ocr_glue("тарифите по чл. 18, ал. Зичл. 22, ал. 3.") == (
+        "тарифите по чл. 18, ал. 3 и чл. 22, ал. 3."
+    )
+    assert ocr_glue("§ 11. Вчл. 60 от Закона за стоковите борси") == (
+        "§ 11. В чл. 60 от Закона за стоковите борси"
+    )
+    assert ocr_glue("по чл. 3, ал. Ге длъжен") == "по чл. 3, ал. 1 е длъжен"
+    assert ocr_glue("посочени в ал. |и 2.") == "посочени в ал. 1 и 2."
+    assert ocr_glue("Възложител. Вторник; Г. Иванов") == "Възложител. Вторник; Г. Иванов"

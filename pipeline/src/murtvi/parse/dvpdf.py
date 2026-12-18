@@ -346,6 +346,21 @@ _SEC_AS_DIGIT_RE = re.compile(r"^[56Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=\S)")
 _SEC_RUN_IN_RE = re.compile(r"(?<=[.;:“])\s+[56Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=[„А-Я(])")
 
 
+_OCR_ONE_RE = re.compile(r"(\b(?:ал|т|чл)\.\s*)([|ГЗ])(?=[\s,;.]|и|$)")
+
+
+def ocr_glue(line: str) -> str:
+    """What the OCR of a pre-2003 issue glues or misreads in a citation: „Вчл. 60“, „вт. 1“
+    (the preposition run into the designator), „чл. 18, ал. |ичл. 21“, „ал. Ге длъжен“, „ал.
+    Зичл. 22“ (a 1 read as „|“ or „Г“, a 3 as „З“, the „и“ after it glued) (ДВ бр. 41/2001,
+    ЗРА ПЗР § 5, § 11; бр. 1/2002, ЗЗЛД ПЗР § 3)."""
+    line = re.sub(r"(?<![А-Яа-я])([Вв])(?=(?:чл|ал|т)\.\s*\d)", r"\1 ", line)
+    line = _OCR_ONE_RE.sub(lambda m: m[1] + {"|": "1", "Г": "1", "З": "3"}[m[2]], line)
+    line = re.sub(r"(\b(?:ал|т|чл)\.\s*\d+[а-я]?)и(?=чл\.|ал\.|т\.)", r"\1 и ", line)
+    line = re.sub(r"(\b(?:ал|т|чл)\.\s*\d+)и\s*(?=\d)", r"\1 и ", line)  # „ал. 1и 2“
+    return re.sub(r"(\b(?:ал|т)\.\s*)Г(е)(?=\s)", r"\g<1>1 \2", line)
+
+
 def sections_read_as_digits(lines: list[str]) -> list[str]:
     """The §§ of the final zones, their sign read as a digit: one § after another, numbered
     on from the last (a point of a list goes on from the point before it instead)."""

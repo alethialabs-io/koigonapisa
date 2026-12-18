@@ -99,6 +99,7 @@ def pick_all(
     curated_keys: set[str],
     exclude: set[str],
     pdf: dict[str, dict[str, Any]] | None = None,
+    seeds: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[InForce], list[dict[str, Any]]]:
     """Every law in force that is not curated and has its base in ДВ HTML (docs/SCALE.md),
     or cut from the issue PDF (``pdf``: bulk.pre2003's manifest, by census id); and the rest,
@@ -116,6 +117,9 @@ def pick_all(
         if keys & {name_key(x) for x in exclude}:  # its title or any name it went by
             passed.append({**row, "reason": "curated on another branch"})
         elif not a.base.get("idMat") and (pdf.get(a.id) or {}).get("status") == "ok":
+            from_pdf.append(a)
+        elif not a.base.get("idMat") and a.id in (seeds or {}):
+            # a starting text its responsible authority publishes (data/bulk/seeds.yaml)
             from_pdf.append(a)
         elif is_partial(a) and a.amended:
             # promulgated before 1989, the oldest ДВ issue online: a partial act from its
@@ -138,6 +142,12 @@ def is_partial(a: InForce) -> bool:
     """A law promulgated before the oldest ДВ issue online (1989): no source we may use prints
     its text as promulgated, so it is built from its later amendments alone."""
     return not a.base.get("idMat") and (a.base.get("year") or FIRST_YEAR) < FIRST_YEAR
+
+
+def _issue_of(e: dict[str, Any]) -> tuple[int, int]:
+    """(year, number) of a recipe's amending material, from ДВ HTML or an issue PDF."""
+    p = e.get("pdf") or e
+    return int(p["year"]), int(p["number"])
 
 
 def unknown_base(g: Generated, records: dict[int, dict[str, Any]]) -> dict[str, Any] | None:
@@ -203,6 +213,7 @@ def add_acts(
     curation: str | None = None,
     shorts: dict[str, str] | None = None,
     pdf: dict[str, dict[str, Any]] | None = None,
+    seeds: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Append registry entries and generated recipes for ``chosen`` to the work copy. With
     ``curation`` each entry says how it was built (``automatic``); ``shorts`` gives an act's
@@ -225,8 +236,12 @@ def add_acts(
         forms = [n for n in a.names if n not in names and n != a.title]
         names |= {a.title, short, *forms}
         row = (pdf or {}).get(a.id) if not a.base.get("idMat") else None
-        part = is_partial(a)
-        if part:
+        seed = (seeds or {}).get(a.id) if not a.base.get("idMat") else None
+        part = is_partial(a) and seed is None
+        if seed is not None:
+            row = None
+            where = f"starting text of {seed['publisher']} ({seed['url']}), data/bulk/seeds.yaml"
+        elif part:
             row = row if row and row.get("status") == "partial" else None
             where = "no official text online (dv.parliament.bg from 1989): a partial act"
         elif row is None:
@@ -247,6 +262,12 @@ def add_acts(
         g = generate(acts_by_id[a.id], records, ks, through=through)
         if row is not None:
             g = g.with_pdf(row.get("base") or {}, row["amendments"])
+        if seed is not None:
+            # the seed is the text through its last issue; the ДВ amendments after it apply
+            t = (seed["through"]["year"], seed["through"]["number"])
+            g = replace(g, base={}, amendments=[
+                e for e in g.amendments if _issue_of(e) > t
+            ], unresolved=[i for i in g.unresolved if (i[1], i[0]) > t])  # fmt: skip
         if part:
             base = unknown_base(g, records)
             if base is None:
@@ -254,6 +275,8 @@ def add_acts(
             g = replace(g, base=base)
         reg["acts"].append(entry)
         rec["acts"][slug] = g.recipe()
+        if seed is not None:
+            rec["acts"][slug]["seed"] = dict(seed)
         if part:
             # the issue's day is not known from any source we may use; the year stands in
             rec["acts"][slug]["promulgated"] = {"year": a.base["year"], "number": a.base["number"],

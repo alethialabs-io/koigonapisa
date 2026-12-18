@@ -254,3 +254,57 @@ def test_a_law_last_amended_before_the_index_is_in_force() -> None:
     reasons = {x["id"]: x["reason"] for x in left}
     assert reasons["1948-71:закон за стопанисване и ползуване на горите"].startswith("repealed")
     assert reasons["1993-33:закон за пчеларството"].startswith("only cited")
+
+
+def test_the_committed_seeds_read_and_match_their_pins() -> None:
+    """ЗН and ЗОДОВ from mjs.bg, ЗГВ from caa.bg (data/bulk/seeds.yaml): each text is what
+    its sha256 says, and its history line ends at the issue the entry names."""
+    import yaml
+
+    from murtvi.config import repo_root
+    from murtvi.parse.seed import read_seed, sha256_text
+
+    data = repo_root() / "data"
+    seeds = yaml.safe_load((data / "bulk" / "seeds.yaml").read_text("utf-8"))
+    assert set(seeds) == {
+        "1949-22:закон за наследството",
+        "1988-60:закон за отговорността на държавата и общините за вреди",
+        "1972-94:закон за гражданското въздухоплаване",
+    }
+    for spec in seeds.values():
+        text = (data / spec["text"]).read_text("utf-8")
+        assert sha256_text(text) == spec["textSha256"]
+        doc = read_seed(text, type_word="ЗАКОН")
+        assert (doc.last.year, doc.last.number) == (spec["through"]["year"],
+                                                    spec["through"]["number"])  # fmt: skip
+        assert doc.lines and spec["publisher"] and spec["sha256"]
+    chosen, _ = dryrun.pick_all([_in_force(1949, None, amended=False)], curated_keys=set(),
+                                exclude=set(), seeds={"1949-1:закон за x": {}})  # fmt: skip
+    assert [a.id for a in chosen] == ["1949-1:закон за x"]
+
+
+def test_a_word_pdf_with_indented_paragraphs() -> None:
+    from murtvi.parse.seed import indented_pdf_layout_text
+
+    layout = "\n".join([
+        "ЗАКОН за гражданското въздухоплаване",
+        "Обн. - ДВ, бр. 94 от 01.12.1972 г.; изм. и доп., бр. 30 от 13.04.1990 г.",
+        "                    Глава трета.",
+        "  ПЕРСОНАЛ И ЕКИПАЖ (Загл. изм. - ДВ, бр. 85 от 1998 г., В",
+        "                СИЛА ОТ 01.01.1999 Г.)",
+        "     Чл. 2а. (Нов - ДВ, бр. 85 от 1998 г.) (1) (Изм. - ДВ, бр. 37 от",
+        "",
+        "2006 г.) Организацията и контролът",
+        "се осъществяват.",
+        "[Бел.ред. - бележка]",
+        "     (2) Министърът.",
+    ])  # fmt: skip
+    assert indented_pdf_layout_text(layout).splitlines() == [
+        "ЗАКОН за гражданското въздухоплаване",
+        "Обн. - ДВ, бр. 94 от 01.12.1972 г.; изм. и доп., бр. 30 от 13.04.1990 г.",
+        "Глава трета. ПЕРСОНАЛ И ЕКИПАЖ (Загл. изм. - ДВ, бр. 85 от 1998 г., В СИЛА ОТ "
+        "01.01.1999 Г.)",
+        "Чл. 2а. (Нов - ДВ, бр. 85 от 1998 г.) (1) (Изм. - ДВ, бр. 37 от 2006 г.) Организацията "
+        "и контролът се осъществяват.",
+        "(2) Министърът.",
+    ]

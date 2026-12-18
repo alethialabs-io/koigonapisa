@@ -52,7 +52,8 @@ _HIST_ITEM_RE = re.compile(
 #: APIS form: "Обн., ДВ, бр. 92 от 28.11.1969 г., изм., бр. 54 от 11.07.1978 г., …"
 _HIST_APIS_ITEM_RE = re.compile(r"бр\.\s*(\d+)\s+от\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s*г")
 #: ЗЗД's history line opens with its correction: "Попр. ДВ. бр.2 от 5 Декември 1950г., обн. …"
-_HIST_LINE_RE = re.compile(r"^(?:Обн\.|обн\.|Попр\.),?\s*ДВ")
+#: … and ГВА's ЗГВ (caa.bg) with a dash: "Обн. - ДВ, бр. 94 от 01.12.1972 г.; изм. …"
+_HIST_LINE_RE = re.compile(r"^(?:Обн\.|обн\.|Попр\.)\s*[,–-]?\s*ДВ")
 #: Start of the transitional provisions of an amending act appended by the consolidator.
 _FOREIGN_ZONE_RE = re.compile(r"разпоредби\s+(?:КЪМ|към)\s+\S", re.I)
 _JUNK_RE = re.compile(r"^(?:PAGE|NUMPAGES)\s+\\\*|^\s*$")
@@ -221,6 +222,44 @@ class SeedDoc:
     @property
     def last(self) -> DvIssue:
         return max(self.history, key=lambda d: d.date)
+
+
+def indented_pdf_layout_text(text: str) -> str:
+    """One provision per line from ``pdftotext -layout`` output of a consolidated text that
+    Word printed to PDF with each paragraph's first line indented and no blank line between
+    paragraphs (the ЗГВ of the Главна дирекция „Гражданска въздухоплавателна
+    администрация“, caa.bg, 2026): a blank line before every indented line, and before the
+    history line, makes the blocks :func:`word_pdf_layout_text` reads."""
+    out: list[str] = []
+    for raw in text.splitlines():
+        line = raw.replace("\f", "")
+        if not line.strip():
+            continue  # a blank line is a page's margin, not a paragraph's end
+        if line.strip().startswith("[Бел.ред."):
+            line = "     " + line.strip()  # the consolidator's remark: a block of its own
+        # "… изм. - ДВ, бр. 88 от" / "2006 г.; …": a note's year set on an indented line
+        cont = re.match(r"^\s*\d{4}\s*г\.", line)
+        if not cont and (re.match(r"^\s{2,}\S", line) or _HIST_LINE_RE.match(line.strip())):
+            out.append("")
+        out.append(line)
+    lines: list[str] = []
+    for ln in word_pdf_layout_text("\n".join(out)).splitlines():
+        if ln.startswith("[Бел.ред."):
+            continue  # the consolidator's remark, not the law's text
+        prev = lines[-1] if lines else ""
+        bare = strip_notes(ln)[0].strip()
+        heading = bool(re.match(r"^(?:Глава|Раздел)\s", prev)) or (
+            bool(prev) and _upper(strip_notes(prev)[0]) and not re.match(r"^(?:Чл\.|§)", prev)
+        )
+        if prev and (
+            prev.count("(") > prev.count(")")  # a heading's note set on two centred lines
+            or (heading and re.match(r"^\((?:Нов|Предишно|Загл)", ln))
+            or (heading and bare and _upper(bare) and not re.match(r"^(?:Глава|Раздел)\s", ln))
+        ):
+            lines[-1] = f"{prev} {ln}"
+            continue
+        lines.append(ln)
+    return "\n".join(lines) + "\n"
 
 
 def parse_history(line: str) -> list[DvIssue]:
@@ -913,6 +952,7 @@ __all__ = [
     "apis_html_text",
     "apis_pdf_bbox_text",
     "cyrillic_start",
+    "indented_pdf_layout_text",
     "old_layout",
     "parliament_nav_text",
     "parse_history",

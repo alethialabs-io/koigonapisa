@@ -298,7 +298,9 @@ def batch(
     from murtvi.bulk import pre2003 as pre  # noqa: PLC0415
 
     pdf = pre.load(repo_data / "bulk" / "pre2003.json")
-    chosen, passed = dr.pick_all(keep, curated_keys=curated_keys, pdf=pdf,
+    seeds_path = repo_data / "bulk" / "seeds.yaml"
+    seeds = yaml.safe_load(seeds_path.read_text("utf-8")) if seeds_path.exists() else {}
+    chosen, passed = dr.pick_all(keep, curated_keys=curated_keys, pdf=pdf, seeds=seeds,
                                  exclude=set(filter(None, exclude.split(","))))  # fmt: skip
     if limit:
         chosen = chosen[:limit]
@@ -308,7 +310,8 @@ def batch(
     if shorts_file:
         names = {k: v["short"] for k, v in json.loads(shorts_file.read_text("utf-8")).items()}
     added = dr.add_acts(work, chosen, acts_by_id, by, ks, through=through,
-                        curation="automatic", shorts=names, pdf=pdf)  # fmt: skip
+                        curation="automatic", shorts=names, pdf=pdf,
+                        seeds=seeds)  # fmt: skip
     curated = curated_order(repo_data, [a["slug"] for a in reg])
     order.write_text("\n".join([*curated, *(a["slug"] for a in added)]) + "\n", "utf-8")
     doc = {"added": added, "notBuilt": passed, "curated": curated}

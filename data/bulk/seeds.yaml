@@ -1,0 +1,68 @@
+# Starting texts for automatic acts with no ДВ text of their promulgation online: a law
+# promulgated before 1989 (docs/research-pre1989.md). Each is the consolidated text its
+# responsible authority publishes, pinned by sha256 (the page and the converted text), with
+# its source; the ДВ amendments after it are applied on top (bulk.dryrun.add_acts). Approved
+# by the user on 18.12.2026 for ЗН, ЗОДОВ (mjs.bg) and ЗГВ (caa.bg), to be replaced by the
+# ДВ issue scans once they arrive. The acts stay automatic: their findings are capped as
+# every automatic act's. The keys are census ids (data/bulk/in-force.jsonl); the fields are
+# a recipe's `seed` (data/registry/consolidation.yaml, as for ЗЗД).
+
+"1949-22:закон за наследството":
+  url: "https://mjs.bg/home/normdoc/2121542657"
+  original: "https://mjs.bg/home/normdoc/2121542657"
+  publisher: "Министерство на правосъдието"
+  origin: >-
+    Consolidated text served by the Ministry of Justice at mjs.bg („Нормативни актове →
+    Закони“), in the HTML export layout of the ЗЗД, НК and ЗНА seeds (body id
+    "LatestEditionRepealed"). Converted by murtvi.parse.seed.apis_html_text.
+  captured: "2026-12-18"
+  fetched: "2026-12-18"
+  sha256: 7b0b87002be044779f9ac0c57ff981a197d93f0375a39b793335df8b53334785
+  format: "text/html"
+  converter: "murtvi.parse.seed.apis_html_text (lxml 6.2.1)"
+  text: seeds/zn.txt
+  textSha256: ea33bab850e171582367050acee79a7c76eb21d0214e8e67d5e7b42e96b5cde6
+  through: {year: 2009, number: 47}
+  # бр. 47/2009: „в сила от 01.10.2009 г.“, the latest in the seed's notes
+  inForce: "2009-10-01"
+
+"1988-60:закон за отговорността на държавата и общините за вреди":
+  url: "https://mjs.bg/home/normdoc/2131785730"
+  original: "https://mjs.bg/home/normdoc/2131785730"
+  publisher: "Министерство на правосъдието"
+  origin: >-
+    Consolidated text served by the Ministry of Justice at mjs.bg („Нормативни актове →
+    Закони“), in the HTML export layout of the ЗЗД, НК and ЗНА seeds. Converted by
+    murtvi.parse.seed.apis_html_text.
+  captured: "2026-12-18"
+  fetched: "2026-12-18"
+  sha256: 56b32b64ecec916760d962612e2cb2fde212c1df209d7ae37abb9f1960abc3dd
+  format: "text/html"
+  converter: "murtvi.parse.seed.apis_html_text (lxml 6.2.1)"
+  text: seeds/zodov.txt
+  textSha256: 3272eedf0ba7f3942423650202a3584a1118619aa8398a1f4b4bf12ac1a2a292
+  through: {year: 2026, number: 59}
+  # бр. 59/2026 of 30.06.2026 prints no „в сила от“: three days after it (Конституция, чл. 5,
+  # ал. 5)
+  inForce: "2026-07-03"
+
+"1972-94:закон за гражданското въздухоплаване":
+  url: "https://www.caa.bg/sites/default/files/upload/documents/2026-04/%D0%97%D0%93%D0%92%D1%8A%D0%B7%D0%B4_1972.2026032.pdf"
+  original: "https://www.caa.bg/bg/category/246/2537"
+  publisher: "Главна дирекция „Гражданска въздухоплавателна администрация“"
+  origin: >-
+    Consolidated text the Главна дирекция „Гражданска въздухоплавателна администрация“ (the
+    authority under the act) links from its page „Закон за гражданското въздухоплаване“ on
+    caa.bg, a PDF that Word 2010 printed on 22.04.2026, current through ДВ бр. 32/2026.
+    Converted by murtvi.parse.seed.indented_pdf_layout_text over `pdftotext -layout`; the
+    consolidator's remarks („[Бел.ред. …]“) are left out.
+  captured: "2026-12-18"
+  fetched: "2026-12-18"
+  sha256: f92bec88ee408a991ae945095687cf876b262b3ce0a45a435ab59e7ee3a5c18c
+  format: "application/pdf"
+  converter: "pdftotext -layout (poppler 26.09.0) + murtvi.parse.seed.indented_pdf_layout_text"
+  text: seeds/zgv.txt
+  textSha256: 79476ad2893805b477a4fc9fc934c3d4ae53749c239d28bdd074667c01dbe6f3
+  through: {year: 2026, number: 32}
+  # бр. 32/2026: „в сила от 16.04.2026 г.“ (the seed's history line)
+  inForce: "2026-04-16"

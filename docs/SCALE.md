@@ -795,6 +795,15 @@ and false — „т. 14 – 16 от Общите принципи по прил�
   references are not read, and no reference into it is checked (`semantics.checkable`), so
   no verdict, finding or kernel theorem rests on it. Its failed steps do not hold it back.
   The site says so on the act's page.
+- **Starting texts of a responsible authority** (`data/bulk/seeds.yaml`, approved 18.12.2026).
+  A law before 1989 whose responsible authority publishes a consolidated text starts from it,
+  as the curated ЗЗД, НК and ЗНА do: ЗН and ЗОДОВ from the Министерство на правосъдието
+  (mjs.bg), ЗГВ from the Главна дирекция „Гражданска въздухоплавателна администрация“
+  (caa.bg). Each entry is a recipe `seed` keyed by census id, pinned by the sha256 of the page
+  and of the converted text, with its publisher and URL; the ДВ amendments after its last
+  issue are applied on top. Such an act is automatic, not partial: its findings are capped
+  as every automatic act's. The ДВ scans of the original issues replace these texts when
+  they arrive (docs/research-pre1989.md).
 
 ## How it runs (free GitHub Actions only)
 

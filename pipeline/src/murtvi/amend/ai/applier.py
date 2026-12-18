@@ -9,11 +9,11 @@ could not find in the unit it resolved, and an instruction the parser could not 
 for a missing target (the input is missing; a model would invent it), an annex, a heading, a
 КС ruling or a unit whose words are unknown.
 
-It never calls a model. It looks the step's request up in the proposal cache: with no
-proposal there, the request is recorded (``MURTVI_AI_REQUESTS``) for ``murtvi.amend.ai
-propose`` and the step stays failed; with one, the gate decides, and an accepted proposal is
-applied to the units at once, each marked ``consolidation: "ai"``. Either way the step's log
-entry carries the record (``Step.ai``).
+It never calls a model or any API. It looks the step's dossier up in the proposal store
+(``data/review/applier``): with no proposal there, the dossier is written out
+(``MURTVI_AI_REQUESTS``) for the proposals' authors and the step stays failed; with one, the
+gate decides, and an accepted proposal is applied to the units at once, each marked
+``consolidation: "ai"``. Either way the step's log entry carries the record (``Step.ai``).
 """
 
 from __future__ import annotations
@@ -23,14 +23,11 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
-from murtvi.amend.ai.gate import GATE_VERSION, GateResult, edits_from, gate
+from murtvi.amend.ai.gate import GATE_VERSION, GateResult, edits_from, gate, quotes
 from murtvi.amend.ai.request import (
-    MODEL,
-    PROMPT_VERSION,
     SCHEMA,
     gate_input,
     op_fields,
-    prompt_sha256,
     request_key,
     signature,
 )
@@ -54,6 +51,12 @@ MISSING = (
 #: characters in all
 MAX_SCOPE_UNITS = 16
 MAX_SCOPE_CHARS = 9000
+
+
+def provenance_of(attempt: dict[str, Any] | None) -> dict[str, Any]:
+    """Who wrote a proposal: author, model, date, the brief it followed."""
+    a = attempt or {}
+    return {k: a[k] for k in ("author", "model", "date", "brief") if a.get(k)}
 
 
 def accepted_attempt(
@@ -144,8 +147,6 @@ class AiApplier:
         written = [[s, i, w] for s, i, w in state._put.get(key, []) if s in slugs]
         req: dict[str, Any] = {
             "schema": SCHEMA,
-            "model": MODEL,
-            "promptVersion": PROMPT_VERSION,
             "act": self.act,
             "source": change.source,
             "instruction": change.by_label,
@@ -157,9 +158,13 @@ class AiApplier:
                 {"slug": n.slug, "label": format_path(n.path), "text": n.text} for n in scope
             ],
             "written": written,
+            "quotes": quotes(op.raw),
             "inForce": state.today,
             "failure": reason,
         }
+        parent = state.get(t[:-1]) if len(t) > 1 else None
+        if parent is not None and parent.text.strip():
+            req["context"] = {"parent": {"slug": parent.slug, "text": parent.text}}
         req["key"] = request_key(req)
         return req, None
 
@@ -184,14 +189,7 @@ class AiApplier:
         if req is None:
             return False
         key = req["key"]
-        base = {
-            "key": key,
-            "requested": MODEL,
-            "promptVersion": PROMPT_VERSION,
-            "promptSha256": prompt_sha256(),
-            "gateVersion": GATE_VERSION,
-            "engineReason": reason,
-        }
+        base = {"key": key, "gateVersion": GATE_VERSION, "engineReason": reason}
         record = self.store.get(key)
         if record is None:
             append_request(req, self.requests_path)
@@ -199,27 +197,15 @@ class AiApplier:
             self.counts["pending"] += 1
             return False
         n, attempt, res = accepted_attempt(req, record)
-        served = (attempt or {}).get("servedBy") or MODEL
         if n is None or attempt is None or res is None:
-            p = (attempt or {}).get("proposal")
-            if res is not None:
-                outcome = "refused"
-            elif p is not None:
-                outcome = "declined"
-            else:
-                outcome = "no-answer"
+            outcome = "refused" if res is not None else "declined"
             step.ai = {
                 **base,
                 "outcome": outcome,
-                "model": served,
+                **provenance_of(attempt),
                 "attempts": len(record.get("attempts") or []),
-                **({"proposal": p} if p is not None else {}),
+                **({"proposal": attempt["proposal"]} if attempt else {}),
                 **({"gate": res.to_json()} if res is not None else {}),
-                **(
-                    {"stopReason": attempt["stopReason"]}
-                    if attempt and attempt.get("stopReason")
-                    else {}
-                ),
             }
             self.counts[outcome] += 1
             return False
@@ -227,14 +213,14 @@ class AiApplier:
         step.ai = {
             **base,
             "outcome": "accepted",
-            "model": served,
+            **provenance_of(attempt),
             "attempt": n,
             "attempts": len(record.get("attempts") or []),
             "proposal": attempt["proposal"],
             "gate": res.to_json(),
         }
         step.warnings.append(
-            f"applied from a model's proposal the gate accepted (gate v{GATE_VERSION}, "
+            f"applied from an AI proposal the gate accepted (gate v{GATE_VERSION}, "
             f"proposal {key[:12]})"
         )
         self.counts["accepted"] += 1

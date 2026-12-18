@@ -763,9 +763,10 @@ and false — „т. 14 – 16 от Общите принципи по прил�
   A failed step a later applied step superseded (its unit replaced or repealed whole) does not
   count; a step applied from a gated AI proposal counts as applied (docs/AI-STEPS.md).
 - **AI step applier.** A step the engine fails (quoted words not found, an instruction not
-  read) may be applied from a model's proposal a deterministic gate accepts; proposals are
-  cached by content in `data/ai-steps`, so builds never call the API; AI-written units are
-  marked `consolidation: "ai"` and findings on them stay „За проверка“ (docs/AI-STEPS.md).
+  read) may be applied from an AI proposal a deterministic gate accepts. Proposals are written
+  by Claude Code from step dossiers and committed to `data/review/applier`, keyed by the
+  dossier's content hash; builds read them and call no API. AI-written units are marked
+  `consolidation: "ai"` and findings on them stay „За проверка“ (docs/AI-STEPS.md).
 - **Totals.** `index.totals` counts the curated acts only (the headline); `index.totalsAutomatic`
   the automatic ones. The site labels an automatic act „автоматично“ and says so once on
   /metodologia; home-page figures come from curated acts.

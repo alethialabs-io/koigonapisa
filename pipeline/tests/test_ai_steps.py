@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Alethia Labs
 # SPDX-License-Identifier: Apache-2.0
 """The gated AI step applier (docs/AI-STEPS.md): the gate, the cache, the engine's hook,
-superseded failures, the „За проверка“ cap, the propose run (with a recorded client)."""
+superseded failures, the „За проверка“ cap, the dossiers and the dry run."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import jsonschema
 import pytest
 from referencing import Registry, Resource
 
-from murtvi.amend.ai import propose, provenance
+from murtvi.amend.ai import dossiers, provenance
 from murtvi.amend.ai.applier import AiApplier
 from murtvi.amend.ai.gate import GATE_VERSION, Edit, GateInput, gate, quotes
 from murtvi.amend.ai.request import gate_input, request_key, signature
@@ -172,14 +172,11 @@ def _build(store: ProposalStore, requests: Path, amend: list[str] = AMEND) -> Co
     )  # fmt: skip
 
 
-def _record(req: dict[str, Any], *proposals: dict[str, Any] | None) -> dict[str, Any]:
-    return {
-        "key": req["key"], "request": req, "model": "claude-opus-5-5", "promptVersion": "1",
-        "attempts": [{"proposal": p, "servedBy": "claude-opus-5-5",
-                      "stopReason": "end_turn" if p else "refusal", "costUsd": 0.01}
-                     for p in proposals],
-        "costUsd": 0.01 * len(proposals),
-    }  # fmt: skip
+def _put(store: ProposalStore, req: dict[str, Any], *proposals: dict[str, Any]) -> None:
+    for p in proposals:
+        store.append({"key": req["key"], "act": req["act"], "author": "claude-code",
+                      "model": "claude-opus-5-5", "date": "2026-12-19", "brief": "1",
+                      "proposal": p})  # fmt: skip
 
 
 def _schema_validator(defname: str) -> jsonschema.Draft202012Validator:
@@ -210,9 +207,9 @@ def test_an_accepted_proposal_applies_the_step_as_ai(tmp_path: Path) -> None:
     store, reqs = ProposalStore(tmp_path / "ai-steps"), tmp_path / "requests.jsonl"
     _build(store, reqs)
     (req,) = read_requests([reqs])
-    store.put(_record(req, {"applicable": True, "note": "the quote lacks „в“",
-                            "edits": [{"unit": "chl-1", "old": " в левове и в чуждестранна "
-                                       "валута", "new": ""}]}))  # fmt: skip
+    _put(store, req, {"applicable": True, "note": "the quote lacks „в“",
+                      "edits": [{"unit": "chl-1", "old": " в левове и в чуждестранна "
+                                 "валута", "new": ""}]})  # fmt: skip
     c = _build(store, tmp_path / "none.jsonl")
     assert not (tmp_path / "none.jsonl").exists()
     assert not c.failed
@@ -220,7 +217,8 @@ def test_an_accepted_proposal_applies_the_step_as_ai(tmp_path: Path) -> None:
     assert step["ok"] and step["by"] == "ai" and step["touched"] == ["chl-1"]
     ai = step["ai"]
     assert ai["outcome"] == "accepted" and ai["attempt"] == 1 and ai["gate"]["ok"]
-    assert ai["gateVersion"] == GATE_VERSION and ai["model"] == "claude-opus-5-5"
+    assert ai["gateVersion"] == GATE_VERSION and ai["author"] == "claude-code"
+    assert ai["model"] == "claude-opus-5-5" and ai["date"] == "2026-12-19"
     v = c.history.versions["chl-1"][-1].node
     assert v.consolidation == "ai"
     assert v.text == ("Годишният процент не може да е по-висок от лихвата, определена от "
@@ -237,15 +235,16 @@ def test_a_refused_proposal_leaves_the_step_failed_with_its_record(tmp_path: Pat
     (req,) = read_requests([reqs])
     wrong = {"applicable": True, "note": "", "edits": [
         {"unit": "chl-1", "old": "в левове и в чуждестранна валута", "new": ""}]}  # fmt: skip
-    store.put(_record(req, wrong, {"applicable": False, "edits": [], "note": "cannot"}))
+    _put(store, req, wrong)
     c = _build(store, tmp_path / "none.jsonl")
     (step,) = c.failed
     assert step["ai"]["outcome"] == "refused"
     assert not step["ai"]["gate"]["ok"] and "by" not in step
     assert c.history.versions["chl-1"][-1].node.consolidation == "partial"
     _schema_validator("StepLogEntry").validate(step)
-    store.put(_record(req, None))
-    assert _build(store, tmp_path / "n.jsonl").failed[0]["ai"]["outcome"] == "no-answer"
+    other = ProposalStore(tmp_path / "other")
+    _put(other, req, {"applicable": False, "edits": [], "note": "cannot"})
+    assert _build(other, tmp_path / "n.jsonl").failed[0]["ai"]["outcome"] == "declined"
 
 
 def test_never_for_a_missing_target(tmp_path: Path) -> None:
@@ -330,37 +329,7 @@ def test_a_finding_on_an_ai_written_unit_is_a_signal_and_stays_one() -> None:
     assert fs[0].explanation.en.count("language model") == 1
 
 
-# --------------------------------------------------------------------------- propose
-
-
-class _Fake:
-    """A recorded Messages API: answers in order, every request kept."""
-
-    def __init__(self, answers: list[Any]) -> None:
-        self.answers = answers
-        self.calls: list[dict[str, Any]] = []
-        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
-
-    def _create(self, **kw: Any) -> Any:
-        self.calls.append(kw)
-        return self.answers.pop(0)
-
-
-def _answer(proposal: dict[str, Any] | None, stop: str = "end_turn") -> Any:
-    content = [SimpleNamespace(type="thinking", thinking="")]
-    if proposal is not None:
-        content.append(SimpleNamespace(type="text", text=json.dumps(proposal, ensure_ascii=False)))
-    usage = SimpleNamespace(input_tokens=1000, output_tokens=500, iterations=None,
-                            cache_creation_input_tokens=0, cache_read_input_tokens=0)  # fmt: skip
-    return SimpleNamespace(content=content, stop_reason=stop, model="claude-opus-5-5",
-                           usage=usage, stop_details=None, _request_id="req_1")  # fmt: skip
-
-
-def _pending(tmp_path: Path) -> tuple[ProposalStore, list[dict[str, Any]]]:
-    store, reqs = ProposalStore(tmp_path / "ai-steps"), tmp_path / "requests.jsonl"
-    _build(store, reqs)
-    return store, read_requests([reqs])
-
+# --------------------------------------------------------------------------- dossiers, dry run
 
 GOOD = {"applicable": True, "note": "", "edits": [
     {"unit": "chl-1", "old": " в левове и в чуждестранна валута", "new": ""}]}  # fmt: skip
@@ -368,39 +337,37 @@ BAD = {"applicable": True, "note": "", "edits": [
     {"unit": "chl-1", "old": "в левове и в чуждестранна валута", "new": ""}]}  # fmt: skip
 
 
-def test_propose_asks_gates_retries_once_and_caches(tmp_path: Path) -> None:
-    store, reqs = _pending(tmp_path)
-    fake = _Fake([_answer(BAD), _answer(GOOD)])
-    rep = propose.run(reqs, store, budget_usd=5, client_factory=lambda: fake, workers=1)
-    assert rep.asked == 1 and rep.outcomes["accepted"] == 1
-    assert rep.cost_usd == pytest.approx(2 * (1000 * 4 + 500 * 20) / 1e6)
-    first, second = fake.calls
-    assert first["model"] == "claude-opus-5-5" and first["fallbacks"] == "default"
-    assert first["thinking"] == {"type": "adaptive"}
-    assert first["output_config"]["format"]["type"] == "json_schema"
-    assert "tidy" in second["messages"][-1]["content"]  # the gate's reason
-    rec = store.get(reqs[0]["key"])
-    assert rec is not None and [a["gate"]["ok"] for a in rec["attempts"]] == [False, True]
-    # cached: a second run asks nothing
-    again = propose.run(reqs, store, budget_usd=5, client_factory=lambda: _Fake([]))
-    assert again.asked == 0 and again.cached == 1 and again.outcomes["accepted"] == 1
-    # and the build applies it
-    assert not _build(store, tmp_path / "n.jsonl").failed
+def test_dossiers_for_the_authors_and_the_dry_run(tmp_path: Path) -> None:
+    store, reqs_path = ProposalStore(tmp_path / "applier"), tmp_path / "requests.jsonl"
+    _build(store, reqs_path)
+    reqs = read_requests([reqs_path])
+    held = [{"slug": "zpp", "short": "ЗПП", "reason": "failed-steps", "steps": 5,
+             "failedSteps": 1, "title": TITLE}]  # fmt: skip
+    m = dossiers.write(reqs, tmp_path / "out", per_file=10, held=held, store=store)
+    assert m["dossiers"] == 1 and m["gains"][0] == {
+        "act": "zpp", "short": "ЗПП", "steps": 5, "failed": 1, "need": 1, "dossiers": 1,
+        "reachable": True}  # fmt: skip
+    md = (tmp_path / "out" / "batch-001.md").read_text()
+    assert reqs[0]["key"] in md and "„в левове и чуждестранна валута“" in md
+    assert "claude-code" in (tmp_path / "out" / "BRIEF.md").read_text()
+    assert dossiers.check(reqs, store).outcomes == {"pending": 1}
+    _put(store, reqs[0], BAD)
+    first = dossiers.check(reqs, store)
+    assert first.outcomes == {"refused": 1} and "tidy" in first.refusals[0]
+    _put(store, reqs[0], GOOD)  # the corrected second line
+    assert dossiers.check(reqs, store).outcomes == {"accepted": 1}
+    # a dossier the store answers is not written out again
+    assert dossiers.write(reqs, tmp_path / "again", store=store)["dossiers"] == 0
+    # and the build applies the second line, recorded as attempt 2
+    step = _build(store, tmp_path / "n.jsonl").step_log()[0]
+    assert step["by"] == "ai" and step["ai"]["attempt"] == 2 and step["ai"]["attempts"] == 2
 
 
-def test_a_model_refusal_is_recorded_as_no_answer(tmp_path: Path) -> None:
-    store, reqs = _pending(tmp_path)
-    rep = propose.run(reqs, store, budget_usd=5,
-                      client_factory=lambda: _Fake([_answer(None, "refusal")]))  # fmt: skip
-    assert rep.outcomes["no-answer"] == 1
-    rec = store.get(reqs[0]["key"])
-    assert rec is not None and rec["attempts"][0]["stopReason"] == "refusal"
-
-
-def test_dry_run_and_budget_ask_nothing(tmp_path: Path) -> None:
-    store, reqs = _pending(tmp_path)
-    dry = propose.run(reqs, store, budget_usd=5, dry_run=True)
-    assert dry.asked == 0 and dry.outcomes["pending"] == 1 and dry.estimate_usd > 0
-    poor = propose.run(reqs, store, budget_usd=0.0001, client_factory=lambda: _Fake([]))
-    assert poor.asked == 0 and poor.skipped_budget == 1
-    assert store.keys() == []
+def test_a_malformed_line_is_an_error(tmp_path: Path) -> None:
+    store, reqs_path = ProposalStore(tmp_path / "applier"), tmp_path / "requests.jsonl"
+    _build(store, reqs_path)
+    reqs = read_requests([reqs_path])
+    with pytest.raises(ValueError, match="lacks"):
+        store.append({"key": reqs[0]["key"], "act": "zpp", "proposal": GOOD})
+    _put(store, reqs[0], {"applicable": True, "edits": []})
+    assert any("note" in e for e in dossiers.check(reqs, store).errors)

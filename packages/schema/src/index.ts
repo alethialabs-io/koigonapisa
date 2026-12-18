@@ -377,17 +377,17 @@ export const Index = z
 /** The AI step applier's record on a step of `consolidation/<act>.json` (docs/AI-STEPS.md). */
 export const AiStep = z
   .object({
-    outcome: z.enum(["accepted", "refused", "declined", "no-answer", "pending"]),
+    outcome: z.enum(["accepted", "refused", "declined", "pending"]),
+    /** The step dossier's content hash: the key of its proposals in data/review/applier. */
     key: Sha256,
-    requested: z.string(),
+    author: z.string().optional(),
     model: z.string().optional(),
-    promptVersion: z.string(),
-    promptSha256: Sha256,
+    date: DateStr.optional(),
+    brief: z.string().optional(),
     gateVersion: z.string(),
     engineReason: z.string(),
     attempt: z.number().int().min(1).optional(),
     attempts: z.number().int().min(0).optional(),
-    stopReason: z.string().optional(),
     proposal: z
       .object({
         applicable: z.boolean(),

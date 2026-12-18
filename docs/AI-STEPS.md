@@ -1,9 +1,11 @@
 # The gated AI step applier
 
-Milestone M7 (#137), decision 3 and 4 of `docs/research-heldback.md` § 5. An amendment step the
-deterministic engine cannot apply may be applied from a language model's proposal, but only
-when a deterministic gate accepts it. Code: `pipeline/src/murtvi/amend/ai/`. Cache:
-`data/ai-steps/`.
+Milestone M7 (#137), decisions 3 and 4 of `docs/research-heldback.md` § 5. An amendment step the
+deterministic engine cannot apply may be applied from an AI proposal, but only when a
+deterministic gate accepts it. **No API is called, anywhere**: proposals are written by Claude
+Code from step dossiers, the way the AI review rounds work (`docs/REVIEW-AI.md`), and committed
+to the repository. The build reads them and nothing else, so it is reproducible from the
+repository alone. Code: `pipeline/src/murtvi/amend/ai/`. Store: `data/review/applier/`.
 
 ## What it may touch
 
@@ -22,29 +24,32 @@ words of the resolved unit and of its own units only; they never create, move or
 
 ## How a step goes
 
-1. **Build** (`scale.yml` export stages, `MURTVI_AI_STEPS` set to `data/ai-steps`). The engine
-   fails a step and asks the applier (`ActState.ai`). The applier builds the step's **request**:
-   the instruction, the engine's reading of it, the resolved unit and the texts of it and its
-   units on the step's in-force day, and the words this instruction already put in. Its **key**
-   is the sha256 of the canonical JSON of those fields with the model id and the prompt's
-   version (`request.KEY_FIELDS`; the engine's reason and the day are not part of it). With no
-   cache file for the key the step stays failed, its log entry says `ai.outcome: "pending"`, and
-   the request is written to `ai-requests-<shard>.jsonl` (artifact `ai-requests`).
-2. **Propose** (`scale.yml job=ai from_run=<that run> budget=<USD>`, the only code that calls the
-   API). For each request without a cache file: one Messages API call to `claude-opus-5-5`,
-   adaptive thinking at effort `high`, a structured output (`{applicable, edits: [{unit, old,
-   new}], note}`), the server-side refusal fallback (`fallbacks: "default"`); `stop_reason` is
-   checked (a refusal or a cut-off answer is recorded, with no proposal). The gate runs on the
-   answer; a refused proposal is asked once more with the gate's reason, in the same
-   conversation. Every attempt — the proposal, the model that served it, why it stopped, the
-   request id, tokens per attempt (`usage.iterations` when a fallback ran), cost — goes into
-   `data/ai-steps/proposals/<key[:2]>/<key>.json`, and the job pushes the new files to the
-   branch. A cost cap stops the run before it is passed; `budget=0`, or no `ANTHROPIC_API_KEY`
-   secret, is a dry run (counts and an estimate). A request with a file is never asked again.
-3. **Build again.** The applier finds the file, runs the gate on the attempts in order, and
-   applies the first one it accepts: all edits at once, each unit written marked
-   `consolidation: "ai"`. Nothing else in the build depends on the API, so a batch is
-   reproducible from the repository alone.
+1. **Build** (every `scale.yml` export or batch; `MURTVI_AI_STEPS` points at
+   `data/review/applier`). The engine fails a step and asks the applier (`ActState.ai`). The
+   applier builds the step's **dossier**: the instruction, its quotes, the engine's reading of
+   it and why it failed, the resolved unit and the texts of it and its own units on the step's
+   in-force day, the unit above it as context, the words this instruction already put in. Its
+   **key** is the sha256 of the canonical JSON of the fields a proposal depends on
+   (`request.KEY_FIELDS`: act, source, instruction, its text and reading, unit, texts, words put
+   in); quotes, context, the engine's reason and the day are for the reader. With no proposal
+   in the store for the key the step stays failed (`ai.outcome: "pending"`) and the dossier is
+   written out.
+2. **Dossiers.** The judge stage gathers them into the artifact `step-dossiers`
+   (`step-dossiers.tar.gz`: `BRIEF.md`, `batch-NNN.md` of 25 rendered dossiers, the laws held
+   back that proposals could bring under the bar first, `dossiers.jsonl`, `manifest.json`, and
+   `check.md`, the gate's dry run over the store). `scale.yml job=step-dossiers
+   from_run=<run>` attaches it to the export release as `step-dossiers-<run>.tar.gz`.
+3. **Proposals.** Claude Code (the session, and up to six subagents) reads the dossiers and
+   follows the brief (`request.BRIEF`, versioned): one JSON line per proposal, appended to
+   `data/review/applier/<act>.jsonl` —
+   `{"key", "act", "author": "claude-code", "model", "date", "brief", "proposal": {applicable,
+   edits: [{unit, old, new}], note}}`. Before it is committed, `python -m murtvi.amend.ai check
+   dossiers.jsonl` runs the gate on it exactly as the build will (the dry run); a refused
+   proposal may be followed by one corrected line with the same key, or `applicable: false`.
+4. **Build again.** The applier finds the lines for the key, runs the gate on them in file
+   order, and applies the first one it accepts: all edits at once, each unit written marked
+   `consolidation: "ai"`. A dossier whose texts changed (an engine fix, a new base) has a new
+   key and is written out again; the old lines stay, unused.
 
 ## The gate (`gate.py`, `GATE_VERSION`)
 
@@ -65,17 +70,17 @@ All must hold; the names are the ones a refusal reports.
 The prototype's 12 real steps (`docs/research-heldback/`) are a test fixture
 (`pipeline/tests/fixtures/ai-steps/prototype.json`): 11 accepted, the base error of № 12
 refused, № 3 refused for its lost closing dot and accepted as 3b. A change to any check bumps
-`GATE_VERSION`; `python -m murtvi.amend.ai audit` re-runs the current gate on every cached
-proposal and lists those whose verdict changed.
+`GATE_VERSION`; `python -m murtvi.amend.ai check` re-runs the current gate on every stored
+proposal against the dossiers of a batch.
 
 ## Provenance and what it changes
 
 - **Step log** (`consolidation/<act>.json`, `$defs/StepLogEntry` of the schema): an applied AI
-  step has `ok: true`, `by: "ai"` and `ai` (`$defs/AiStep`: outcome, key, model asked and model
-  that answered, prompt version and sha256, gate version, the engine's reason, the proposal,
-  the gate's checks). A step the applier was asked about and did not apply keeps `ok: false`
-  and its `ai` record: `refused` (the gate), `declined` (the model said it cannot be done
-  faithfully), `no-answer` (a refusal or a cut-off) or `pending`.
+  step has `ok: true`, `by: "ai"` and `ai` (`$defs/AiStep`: outcome, the dossier's key, the
+  proposal's author, model, date and brief, the gate's version, the engine's reason, the
+  proposal, the gate's checks). A step the applier was asked about and did not apply keeps
+  `ok: false` and its `ai` record: `refused` (the gate), `declined` (the author found it cannot
+  be done faithfully) or `pending` (no proposal yet).
 - **Units**: every version an AI step wrote has `consolidation: "ai"`; later changes of words
   keep the mark, a later step that replaces the unit whole ends it.
 - **The 10 % bar**: an accepted AI step counts as applied (`coverage.aiSteps`,
@@ -98,12 +103,9 @@ number). A failed step that names no unit is never superseded.
 ## Running it
 
 ```
-gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=batch -f from_run=<bulk run>   # requests
-gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=ai -f from_run=<that scale run> -f budget=40
-gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=batch -f from_run=<bulk run>   # applied
+gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=batch -f from_run=<bulk run>
+gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=step-dossiers -f from_run=<that run>
+# proposals: data/review/applier/<act>.jsonl, checked with
+cd pipeline && python -m murtvi.amend.ai check <dossiers.jsonl> --store ../data/review/applier
+gh workflow run scale.yml --ref <branch> -f ref=<branch> -f job=batch -f from_run=<bulk run>
 ```
-
-The key is the Actions secret `ANTHROPIC_API_KEY` (`gh secret set ANTHROPIC_API_KEY`); it is read
-by the SDK from the environment of the `ai` job only and never printed. Prices for the cap are
-in `propose.PRICES` (Claude API list price, $4 / $20 per million input / output tokens for
-`claude-opus-5-5`); a fallback bills at the fallback model's rates.

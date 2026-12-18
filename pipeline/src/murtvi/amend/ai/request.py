@@ -1,12 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Alethia Labs
 # SPDX-License-Identifier: Apache-2.0
-"""A request for one failed step: what the model is shown, its content key, the prompt.
+"""A step dossier: one failed step as the proposal's author reads it, and its content key.
 
-The request holds everything the proposal depends on (the instruction, the engine's reading
-of it, the unit's text on the step's in-force day) and nothing it does not (the engine's
-reason, the day): its key, a sha256 of the canonical JSON of those fields with the model and
-the prompt's version, names the proposal in the cache. The same step on the same text is the
-same key in every run, so a re-run never asks again.
+The dossier holds everything a proposal depends on (the instruction, the engine's reading of
+it, the resolved unit's text and its own units' on the step's in-force day, the words this
+instruction already put in) and, for the reader only, the quotes, the context and the
+engine's reason. Its key, a sha256 of the canonical JSON of the fields a proposal depends on,
+names the proposal in the store: the same step on the same text has the same key in every
+run, so a proposal is written once.
 """
 
 from __future__ import annotations
@@ -19,54 +20,56 @@ from murtvi.amend.ai.gate import GateInput, ScopeUnit, all_quotes, quotes
 from murtvi.amend.engine import parse_payload
 from murtvi.legal.paths import parse_slug, path_slug
 
-#: The model that proposes edits (docs/AI-STEPS.md). Part of every key.
-MODEL = "claude-opus-5-5"
-#: Bumped whenever the prompt, the output schema or the request's fields change.
-PROMPT_VERSION = "1"
-#: The request's own layout.
+#: The dossier's layout. Part of every key.
 SCHEMA = 1
+#: The brief proposal authors follow (:data:`BRIEF`); bumped when it changes. Recorded on
+#: each proposal, not part of the key.
+BRIEF_VERSION = "1"
 
-#: The fields a request's key is made of; the rest (the engine's reason, the day, labels) are
-#: for the reader and the audit trail.
+#: The fields a dossier's key is made of; the rest (quotes, context, the engine's reason, the
+#: day, labels) are for the reader.
 KEY_FIELDS = (
-    "schema", "model", "promptVersion", "act", "source", "instruction", "raw", "op", "unit",
-    "scope", "written",
+    "schema", "act", "source", "instruction", "raw", "op", "unit", "scope", "written",
 )  # fmt: skip
 
-SYSTEM = """\
-You apply one amendment instruction of a Bulgarian amending law, as promulgated in the \
-Държавен вестник, to the text of the provision it amends. A deterministic consolidation \
-engine has already resolved which provision the instruction targets, and it failed to apply \
-the instruction: usually the quoted words differ slightly from the text as it stands (a \
-preposition or comma more or less, a decimal comma for a point, a range written with the \
-unit once, an institution named by a later name), or the wording of the instruction is one \
-the engine's parser does not read.
+BRIEF = """\
+You apply one amendment instruction of a Bulgarian amending law, as promulgated in the Държавен
+вестник, to the text of the provision it amends. The deterministic consolidation engine has
+already resolved which provision the instruction targets, and failed to apply it: usually the
+quoted words differ slightly from the text as it stands (a preposition or comma more or less, a
+decimal comma for a point, a range written with the unit once, an institution named by a later
+name), or the parser does not read the instruction's wording.
 
-Return the edits that carry out the instruction on the units given, as exact substrings:
-- unit: the slug of one of the units given.
-- old: copied character for character from that unit's text. It must occur exactly once in \
-all the texts given, unless the instruction says „навсякъде“ (then every occurrence in that \
-unit changes, and every unit given that has it needs its own edit). Take the quoted words as \
-they stand in the text, with the punctuation they carry, and no more context than makes \
-them unique.
-- new: what replaces old. Use only words from the instruction's quotes, plus words of old \
-that you keep. An insertion is old = the anchor words, new = the anchor with the inserted \
-words. A deletion has new = "" (or the punctuation that must stay).
-- All edits apply at once to the text as given. Never edit words another edit puts in, nor \
-words listed as already put in by this instruction.
-- Keep the text tidy: the unit's closing punctuation, single spaces, no space before a \
-comma or a period, balanced quotation marks.
+Write the edits that carry out the instruction on the units of the dossier, as exact
+substrings:
+- unit: the slug of one of the dossier's units.
+- old: copied character for character from that unit's text. It must occur exactly once in all
+  the dossier's texts, unless the instruction says „навсякъде“ (then every occurrence in that
+  unit changes, and every unit that has it needs its own edit). Take the quoted words as they
+  stand in the text, with the punctuation they carry, and no more context than makes them
+  unique; several anchors are several edits.
+- new: what replaces old. Only words from the instruction's quotes, plus words of old you keep.
+  An insertion is old = the anchor words, new = the anchor with the inserted words. A deletion
+  has new = "" (or the punctuation that must stay).
+- All edits apply at once to the text as given. Never edit words another edit puts in, nor
+  words the dossier lists as already put in by this instruction.
+- Keep the text tidy: the unit's closing punctuation, single spaces, no space before a comma or
+  a period, balanced quotation marks.
 - Never add or remove a designator (ал., т., буква) or change the structure.
-- Do only what the instruction says for this provision; leave out its parts that concern \
-other provisions or that the engine already applied.
+- Do only what the instruction says for this provision; leave out its parts that concern other
+  provisions or that the engine already applied.
 
-If the instruction cannot be carried out faithfully on these texts (the words it names are \
-not there in a recognisable form, its numbers differ from the text's, or it needs a \
-provision that is not given), return applicable=false with no edits. A wrong edit is far \
-worse than none: a deterministic gate checks every edit, and a step left unapplied is \
-simply reported as such. note: one sentence on what you did or why not."""
+If the instruction cannot be carried out faithfully on these texts (the words it names are not
+there in a recognisable form, its numbers differ from the text's, or it needs a provision the
+dossier does not give), write applicable=false with no edits. A wrong edit is far worse than
+none: the deterministic gate checks every edit, and a step left unapplied is simply reported as
+such. note: one sentence on what you did or why not.
 
-OUTPUT_SCHEMA: dict[str, Any] = {
+Check each proposal with `python -m murtvi.amend.ai check` before it is committed; if the gate
+refuses it, write one corrected proposal (a second line with the same key) or applicable=false."""
+
+#: The proposal's shape (one line of the store, ``proposal``)
+PROPOSAL_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
         "applicable": {"type": "boolean"},
@@ -89,10 +92,6 @@ OUTPUT_SCHEMA: dict[str, Any] = {
     "additionalProperties": False,
 }
 
-RETRY = """\
-The gate refused these edits: {reason}. Correct them so that every check holds, or return \
-applicable=false."""
-
 
 def canonical(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -100,13 +99,6 @@ def canonical(obj: Any) -> str:
 
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def prompt_sha256() -> str:
-    """The prompt's identity: the system prompt, the output schema, the user and retry
-    templates (:func:`user_message`'s layout is versioned by ``PROMPT_VERSION``)."""
-    return sha256(canonical({"system": SYSTEM, "schema": OUTPUT_SCHEMA, "retry": RETRY,
-                             "version": PROMPT_VERSION}))  # fmt: skip
 
 
 def request_key(req: dict[str, Any]) -> str:
@@ -164,24 +156,33 @@ def signature(slug: str, text: str) -> tuple[str, ...]:
     return tuple(path_slug(n.path) for n in nodes)
 
 
-def user_message(req: dict[str, Any]) -> str:
+def render(req: dict[str, Any]) -> str:
+    """A dossier as Markdown, for the proposal's author."""
     op = req["op"]
+    ctx = req.get("context") or {}
     lines = [
-        f"Act: {req['act']}. Amending law: {req['source']}, {req.get('instruction') or ''}"
-        f" (in force {req.get('inForce') or '?'}).",
+        f"### {req['act']} · {req.get('label') or req['unit']} · {req['source']}, "
+        f"{req.get('instruction') or ''} (in force {req.get('inForce') or '?'})",
+        "",
+        f"key: `{req['key']}`",
         "",
         "Instruction:",
-        req["raw"],
         "",
-        "The engine's reading: " + canonical(op),
+        f"> {req['raw']}",
+        "",
+        "Quotes: " + ("; ".join(f"„{q}“" for q in req.get("quotes") or []) or "none"),
+        "",
+        "The engine's reading: `" + canonical(op) + "`",
         f"Why the engine could not apply it: {req.get('failure') or 'not read'}",
-        "",
-        f"The provision it resolved: {req.get('label') or req['unit']} (unit {req['unit']}).",
-        "Its text, and the texts of its own units, as they read that day:",
     ]
-    for u in req["scope"]:
-        lines.append(f"[{u['slug']}] {u.get('label') or ''}: {u['text']}")
+    if ctx.get("parent"):
+        p = ctx["parent"]
+        lines += ["", f"Context, the unit above ({p['slug']}): {p['text']}"]
+    if ctx.get("lead"):
+        lines += ["", f"Context, the instruction's lead-in: {ctx['lead']}"]
+    lines += ["", f"The units (resolved: {req['unit']}), as they read that day:", ""]
+    lines += [f"- `{u['slug']}` {u.get('label') or ''}: {u['text']}" for u in req["scope"]]
     if req.get("written"):
-        lines += ["", "Words this instruction already put in (do not edit them):"]
-        lines += [f"[{w[0]}] „{w[2]}“" for w in req["written"]]
+        lines += ["", "Words this instruction already put in (do not edit them):", ""]
+        lines += [f"- `{w[0]}` „{w[2]}“" for w in req["written"]]
     return "\n".join(lines)

@@ -1277,13 +1277,10 @@
     },
     "AiStep": {
       "type": "object",
-      "description": "The AI step applier's record on a step of consolidation/<act>.json (docs/AI-STEPS.md). The model proposes edits; a deterministic gate decides; nothing is applied otherwise.",
+      "description": "The AI step applier's record on a step of consolidation/<act>.json (docs/AI-STEPS.md). An AI proposal, written from the step's dossier and committed to data/review/applier, is applied only if the deterministic gate accepts it.",
       "required": [
         "outcome",
         "key",
-        "requested",
-        "promptVersion",
-        "promptSha256",
         "gateVersion",
         "engineReason"
       ],
@@ -1294,29 +1291,29 @@
             "accepted",
             "refused",
             "declined",
-            "no-answer",
             "pending"
           ],
-          "description": "accepted: applied (the step counts as applied, provenance 'ai'); refused: the gate refused every proposal; declined: the model said the instruction cannot be applied faithfully; no-answer: the model gave no proposal (a refusal or a cut-off answer); pending: no proposal in the cache yet (the request is written for the propose job)."
+          "description": "accepted: applied (the step counts as applied, provenance 'ai'); refused: the gate refused every proposal; declined: the proposal's author found the instruction cannot be applied faithfully; pending: no proposal in the store yet (the step's dossier is written out)."
         },
         "key": {
           "$ref": "#/$defs/Sha256",
-          "description": "sha256 of the request's canonical JSON: the file data/ai-steps/proposals/<key[:2]>/<key>.json holds the request and every attempt."
+          "description": "The step dossier's content hash: the key of its proposals in data/review/applier/<act>.jsonl."
         },
-        "requested": {
+        "author": {
           "type": "string",
-          "description": "The model asked (model id)."
+          "description": "Who wrote the proposal (claude-code)."
         },
         "model": {
           "type": "string",
-          "description": "The model that answered (a server-side fallback may differ)."
+          "description": "The model the author ran on."
         },
-        "promptVersion": {
-          "type": "string"
+        "date": {
+          "$ref": "#/$defs/Date",
+          "description": "When the proposal was written."
         },
-        "promptSha256": {
-          "$ref": "#/$defs/Sha256",
-          "description": "The system prompt, output schema and retry template."
+        "brief": {
+          "type": "string",
+          "description": "The version of the brief it followed."
         },
         "gateVersion": {
           "type": "string"
@@ -1333,9 +1330,6 @@
         "attempts": {
           "type": "integer",
           "minimum": 0
-        },
-        "stopReason": {
-          "type": "string"
         },
         "proposal": {
           "type": "object",

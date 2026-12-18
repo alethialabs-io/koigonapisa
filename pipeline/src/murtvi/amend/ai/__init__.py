@@ -1,13 +1,14 @@
 # SPDX-FileCopyrightText: 2026 Alethia Labs
 # SPDX-License-Identifier: Apache-2.0
-"""The gated AI step applier (docs/AI-STEPS.md): a model proposes the edit for a step the
-engine could not apply, a deterministic gate decides, every proposal is cached by content.
+"""The gated AI step applier (docs/AI-STEPS.md): for a step the engine could not apply, an
+AI proposal written from the step's dossier and committed to the repository; a deterministic
+gate decides. No API is called anywhere.
 
 * :mod:`.gate` — the checks, versioned (``GATE_VERSION``);
-* :mod:`.request` — what the model is shown, the content key, the prompt;
-* :mod:`.store` — the proposal cache (``data/ai-steps``);
-* :mod:`.applier` — the engine's hook: cached proposal → gate → applied, or the request
-  recorded for the next propose run;
-* :mod:`.propose` — the only code that calls the API (Actions, ``scale.yml`` ``job=ai``);
+* :mod:`.request` — the step dossier, its content key, the brief for the proposals' authors;
+* :mod:`.store` — the proposal store (``data/review/applier/<act>.jsonl``);
+* :mod:`.applier` — the engine's hook: stored proposal → gate → applied, or the dossier
+  written out;
+* :mod:`.dossiers` — dossiers for the authors, and the gate's dry run over the store;
 * :mod:`.provenance` — superseded failures and the „За проверка“ cap on AI-written units.
 """

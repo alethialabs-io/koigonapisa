@@ -457,7 +457,8 @@ def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
 
 def ai_applier(slug: str, registry: Registry) -> StepRescuer | None:
     """The AI step applier for an automatic act, when ``MURTVI_AI_STEPS`` names the proposal
-    cache (docs/AI-STEPS.md). Curated acts are checked by a person: never."""
+    store (``data/review/applier``, docs/AI-STEPS.md). Curated acts are checked by a person:
+    never."""
     store = store_from_env()
     if store is None or slug not in registry or registry.get(slug).curation != "automatic":
         return None

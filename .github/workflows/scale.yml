@@ -27,12 +27,11 @@
 #           the census of bulk run <from_run>; publish=true pushes data/dvpdf/auto and
 #           data/bulk/pre2003.json to <ref>
 #
-# ai      — the AI step applier's proposals (docs/AI-STEPS.md): ask the model for every request
-#           of scale run <from_run> (artifact `ai-requests`: failed steps the proposal cache in
-#           data/ai-steps has nothing for) within a cost cap of <budget> US dollars, and push
-#           the new cache files to <ref>. budget=0, or no ANTHROPIC_API_KEY secret: a dry run
-#           (counts and an estimate, nothing asked). <acts>: these acts only. The export
-#           stages read the cache only, never the API: a batch is reproducible without a key.
+# step-dossiers — the step dossiers of scale run <from_run> (its artifact `step-dossiers`: the
+#           failed steps the AI step applier has no proposal for in data/review/applier,
+#           docs/AI-STEPS.md) as a release asset of the export release named by <ref>'s
+#           data/export.json (or <release>): step-dossiers-<from_run>.tar.gz. Every export
+#           writes the artifact; a batch reads the committed proposals only and calls no API.
 #
 # compare=<ref>: the result against <ref>'s export (same-certificate.py: equal apart from when
 # the kernel checked; and byte for byte). publish=true: the certified export becomes a release
@@ -55,7 +54,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [certify, export, batch, compare, sample, pre2003, diagnose, dossiers, ai]
+        options: [certify, export, batch, compare, sample, pre2003, diagnose, dossiers, step-dossiers]
       acts:
         description: "export: act slugs, space-separated, in corpus order"
         required: false
@@ -89,10 +88,6 @@ on:
         required: false
         type: boolean
         default: false
-      budget:
-        description: "ai: cost cap in US dollars (0: dry run)"
-        required: false
-        default: "0"
 permissions:
   contents: read
   actions: read
@@ -124,7 +119,6 @@ jobs:
       unit: ${{ steps.p.outputs.unit }}
       release: ${{ steps.p.outputs.release }}
       show: ${{ steps.p.outputs.show }}
-      budget: ${{ steps.p.outputs.budget }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -142,8 +136,7 @@ jobs:
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
              data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
              pool: ((.pool // "") as $p | if $p != "" then $p elif .job == "dossiers" then "unreviewed" else "probable" end), n_signal: (.n_signal // "0" | tostring),
-             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // ""), show: (.show // ""),
-             budget: (.budget // "0" | tostring)}
+             ocr: ((.ocr // false) | tostring), only: (.only // ""), probe: (.probe // "0" | tostring), unit: (.unit // ""), release: (.release // ""), show: (.show // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   compare:
@@ -505,11 +498,11 @@ jobs:
           git push origin "HEAD:${{ needs.params.outputs.ref }}"
 
   # ------------------------------------------------------------------ export, sharded by act
-  ai:
+  step-dossiers:
     needs: params
-    if: needs.params.outputs.job == 'ai'
+    if: needs.params.outputs.job == 'step-dossiers'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 15
     permissions:
       contents: write
       actions: read
@@ -517,50 +510,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.params.outputs.ref }}
-      - uses: astral-sh/setup-uv@v5
+          sparse-checkout: data/export.json
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
-          name: ai-requests
-          path: scalework/ai
+          name: step-dossiers
+          path: scalework
           run-id: ${{ needs.params.outputs.from_run }}
           github-token: ${{ github.token }}
-      - name: Ask for the proposals the cache lacks, within the cap
-        working-directory: pipeline
+      - name: The dossiers as a release asset
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BUDGET: ${{ needs.params.outputs.budget }}
-          ACTS: ${{ needs.params.outputs.acts }}
+          GH_TOKEN: ${{ github.token }}
+          REL: ${{ needs.params.outputs.release }}
+          FROM: ${{ needs.params.outputs.from_run }}
         run: |
-          set -o pipefail
-          dry=()
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::warning::no ANTHROPIC_API_KEY secret: a dry run (gh secret set ANTHROPIC_API_KEY)"
-            dry=(--dry-run)
-          elif [ "$(echo "$BUDGET <= 0" | bc)" = 1 ]; then
-            dry=(--dry-run)
-          fi
-          only=(); for a in $ACTS; do only+=(--act "$a"); done
-          uv run --with 'anthropic>=1.0' python -m murtvi.amend.ai propose "$W/ai/ai-requests.jsonl" \
-            --store ../data/ai-steps --budget "$BUDGET" "${dry[@]}" "${only[@]}" \
-            --report "$W/ai/report.json" --summary "$W/ai/report.md" | tail -60
-          cat "$W/ai/report.md" >> "$GITHUB_STEP_SUMMARY"
-          uv run python -m murtvi.amend.ai audit --store ../data/ai-steps | tail -20
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ai-report
-          path: scalework/ai/report.*
-          retention-days: 30
-      - name: Push the new proposals to the branch
-        run: |
-          git add data/ai-steps
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          n=$(git diff --cached --name-only | wc -l)
-          git commit -m "ai-steps: $n proposals for the failed steps of scale run ${{ needs.params.outputs.from_run }} (scale run ${GITHUB_RUN_ID})"
-          git pull --rebase origin "${{ needs.params.outputs.ref }}"
-          git push origin "HEAD:${{ needs.params.outputs.ref }}"
+          [ -n "$REL" ] || REL=$(jq -r .release data/export.json)
+          cp "$W/step-dossiers.tar.gz" "$W/step-dossiers-$FROM.tar.gz"
+          gh release upload "$REL" "$W/step-dossiers-$FROM.tar.gz" --repo "$GITHUB_REPOSITORY" --clobber
+          echo "step-dossiers-$FROM.tar.gz on release $REL" >> "$GITHUB_STEP_SUMMARY"
 
   export-plan:
     needs: params
@@ -691,7 +658,7 @@ jobs:
             pipeline
             packages/schema
             data/registry
-            data/ai-steps
+            data/review/applier
       - uses: astral-sh/setup-uv@v5
       - uses: actions/download-artifact@v4
         with:
@@ -700,9 +667,9 @@ jobs:
       - name: Rebuild this shard's acts
         working-directory: pipeline
         env:
-          # the AI step applier reads cached, gated proposals; a failed step it has none for
-          # is written as a request for job=ai (docs/AI-STEPS.md)
-          MURTVI_AI_STEPS: ${{ github.workspace }}/data/ai-steps
+          # the AI step applier reads the committed proposals, gated; a failed step it has none
+          # for is written out as a step dossier (docs/AI-STEPS.md). No API is called.
+          MURTVI_AI_STEPS: ${{ github.workspace }}/data/review/applier
           MURTVI_AI_REQUESTS: ${{ github.workspace }}/scalework/prep/ai-requests-${{ matrix.shard }}.jsonl
         run: |
           set -o pipefail
@@ -804,15 +771,21 @@ jobs:
           uv run python -m murtvi.export.shard judge --plan "$W/data/export-plan.json" \
             --prep "$W/prep" --out "$W/export" "${batch[@]}" --index-only 2>&1 | tee -a "$W/judge.log"
           { echo '```'; grep -E "^\w+: |judged|held back|zone|Maximum resident|Elapsed" "$W/judge.log" | tail -120; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: The AI step applier's requests (docs/AI-STEPS.md)
+      - name: Step dossiers for the AI step applier (docs/AI-STEPS.md)
+        working-directory: pipeline
         run: |
           cat "$W"/prep/ai-requests-*.jsonl 2>/dev/null > "$W/ai-requests.jsonl" || true
-          n=$(wc -l < "$W/ai-requests.jsonl")
-          echo "AI step requests without a cached proposal: $n (for job=ai with from_run=${GITHUB_RUN_ID})" >> "$GITHUB_STEP_SUMMARY"
+          uv run python -m murtvi.amend.ai dossiers "$W/ai-requests.jsonl" --out "$W/step-dossiers" \
+            --store ../data/review/applier --index "$W/export/index.json" | tee "$W/step-dossiers.log"
+          cp "$W/ai-requests.jsonl" "$W/step-dossiers/requests.jsonl"
+          uv run python -m murtvi.amend.ai check "$W/ai-requests.jsonl" --store ../data/review/applier \
+            --summary "$W/step-dossiers/check.md" || true
+          tar -czf "$W/step-dossiers.tar.gz" -C "$W" step-dossiers
+          { echo '```'; head -40 "$W/step-dossiers.log"; echo '```'; cat "$W/step-dossiers/check.md"; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: ai-requests
-          path: scalework/ai-requests.jsonl
+          name: step-dossiers
+          path: scalework/step-dossiers.tar.gz
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:

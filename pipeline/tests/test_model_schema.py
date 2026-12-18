@@ -101,8 +101,8 @@ INDEX = m.Index(
 )  # fmt: skip
 
 AI_STEP = m.AiStep(
-    outcome="accepted", key="a" * 64, requested="claude-opus-5-5", model="claude-opus-5-5",
-    promptVersion="1", promptSha256="b" * 64, gateVersion="1",
+    outcome="accepted", key="a" * 64, author="claude-code", model="claude-opus-5-5",
+    date="2026-12-19", brief="1", gateVersion="1",
     engineReason="text not found: „в левове и чуждестранна валута“", attempt=1, attempts=1,
     proposal=m.AiProposal(applicable=True, note="the quote lacks „в“",
                           edits=[m.AiEdit(unit="chl-1", old=" в левове и в чуждестранна валута",

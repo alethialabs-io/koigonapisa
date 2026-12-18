@@ -427,17 +427,16 @@ class AiStep(_Model):
     """The AI step applier's record on a step of ``consolidation/<act>.json``
     (docs/AI-STEPS.md)."""
 
-    outcome: Literal["accepted", "refused", "declined", "no-answer", "pending"]
+    outcome: Literal["accepted", "refused", "declined", "pending"]
     key: Sha256
-    requested: str
+    author: str | None = None
     model: str | None = None
-    promptVersion: str  # noqa: N815
-    promptSha256: Sha256  # noqa: N815
+    date: Date | None = None
+    brief: str | None = None
     gateVersion: str  # noqa: N815
     engineReason: str  # noqa: N815
     attempt: int | None = Field(default=None, ge=1)
     attempts: int | None = Field(default=None, ge=0)
-    stopReason: str | None = None  # noqa: N815
     proposal: AiProposal | None = None
     gate: GateVerdict | None = None
 

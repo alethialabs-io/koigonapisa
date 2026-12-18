@@ -1,84 +1,59 @@
 # SPDX-FileCopyrightText: 2026 Alethia Labs
 # SPDX-License-Identifier: Apache-2.0
-"""``python -m murtvi.amend.ai …``: fill and audit the proposal cache (docs/AI-STEPS.md)."""
+"""``python -m murtvi.amend.ai …``: step dossiers out, proposals checked (docs/AI-STEPS.md).
+Nothing here calls an API."""
 
 from __future__ import annotations
 
 import json
-from collections import Counter
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
-from murtvi.amend.ai import propose as propose_mod
-from murtvi.amend.ai.applier import accepted_attempt
-from murtvi.amend.ai.gate import GATE_VERSION
+from murtvi.amend.ai import dossiers as dossiers_mod
 from murtvi.amend.ai.store import ProposalStore, read_requests
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
-Store = Annotated[Path, typer.Option(help="The proposal cache (data/ai-steps).")]
+Store = Annotated[Path, typer.Option(help="The proposal store (data/review/applier).")]
+Requests = Annotated[list[Path], typer.Argument(help="Dossier files (JSON lines).")]
 
 
 @app.command()
-def propose(  # noqa: PLR0917 - typer options
-    requests: Annotated[list[Path], typer.Argument(help="Request files (JSON lines).")],
-    store: Store = Path("data/ai-steps"),
-    budget: Annotated[float, typer.Option(help="Cost cap for this run, US dollars.")] = 40.0,
-    dry_run: Annotated[bool, typer.Option(help="Ask nothing; count and estimate.")] = False,
-    workers: Annotated[int, typer.Option(help="Requests in flight.")] = 6,
-    act: Annotated[list[str] | None, typer.Option(help="Only these acts.")] = None,
-    limit: Annotated[int, typer.Option(help="At most this many requests (0: all).")] = 0,
-    report: Annotated[Path | None, typer.Option(help="Write the report (JSON) here.")] = None,
-    summary: Annotated[Path | None, typer.Option(help="Write the report (Markdown) here.")] = None,
+def dossiers(
+    requests: Requests,
+    out: Annotated[Path, typer.Option(help="Directory to write the dossiers to.")],
+    store: Store = Path("data/review/applier"),
+    index: Annotated[Path | None, typer.Option(help="The batch's index.json (heldBack).")] = None,
+    per_file: Annotated[int, typer.Option(help="Dossiers per Markdown file.")] = 25,
 ) -> None:
-    """Ask the model for every request the cache has no proposal for, within the budget."""
+    """Write the dossiers of the failed steps the store has no proposal for."""
     reqs = read_requests([p for p in requests if p.is_file()])
-    if act:
-        reqs = [r for r in reqs if r["act"] in set(act)]
-    if limit:
-        reqs = reqs[:limit]
-    rep = propose_mod.run(reqs, ProposalStore(store), budget_usd=budget, dry_run=dry_run,
-                          workers=workers)  # fmt: skip
-    md = rep.markdown()
-    print(md)
-    if report:
-        report.write_text(json.dumps(rep.to_json(), ensure_ascii=False, indent=1) + "\n", "utf-8")
-    if summary:
-        summary.write_text(md + "\n", "utf-8")
-    if any("authentication" in e for e in rep.errors):
-        raise typer.Exit(2)
+    held = json.loads(index.read_text("utf-8")).get("heldBack") or [] if index else []
+    m = dossiers_mod.write(reqs, out, per_file=per_file, held=held, store=ProposalStore(store))
+    print(f"{m['dossiers']} dossiers in {len(m['files'])} files")
+    for g in m["gains"]:
+        mark = "reachable" if g["reachable"] else ""
+        print(f"  {g['act']}: {g['failed']} of {g['steps']} failed, {g['need']} over the bar, "
+              f"{g['dossiers']} dossiers {mark}")  # fmt: skip
 
 
 @app.command()
-def audit(store: Store = Path("data/ai-steps")) -> None:
-    """Re-run the current gate on every cached proposal: the outcome the build will read,
-    and every record whose verdict differs from the one stored when it was asked."""
-    st = ProposalStore(store)
-    counts: Counter[str] = Counter()
-    changed: list[str] = []
-    cost = 0.0
-    for key in st.keys():  # noqa: SIM118 - a store, not a dict
-        rec = st.get(key)
-        if rec is None:
-            continue
-        req = rec["request"]
-        cost += float(rec.get("costUsd") or 0)
-        counts[propose_mod.outcome(req, rec)] += 1
-        n, _, _ = accepted_attempt(req, rec)
-        stored = [a.get("gate", {}).get("ok") for a in rec.get("attempts") or []]
-        if (n is not None) != any(x is True for x in stored):
-            changed.append(
-                f"{key[:12]} {req['act']} {req.get('instruction')}: stored "
-                f"{stored}, gate v{GATE_VERSION} {'accepts' if n else 'refuses'}"
-            )
-    print(
-        f"{sum(counts.values())} proposals, ${cost:.2f}: "
-        + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
-    )
-    for c in changed:
-        print("changed:", c)
+def check(
+    requests: Requests,
+    store: Store = Path("data/review/applier"),
+    summary: Annotated[Path | None, typer.Option(help="Write the report (Markdown).")] = None,
+) -> None:
+    """The dry run: the gate on every proposal against its dossier, as the build runs it."""
+    reqs = read_requests([p for p in requests if p.is_file()])
+    res = dossiers_mod.check(reqs, ProposalStore(store))
+    md = res.markdown()
+    print(md)
+    if summary:
+        summary.write_text(md + "\n", encoding="utf-8")
+    if res.errors:
+        raise typer.Exit(1)
 
 
 if __name__ == "__main__":

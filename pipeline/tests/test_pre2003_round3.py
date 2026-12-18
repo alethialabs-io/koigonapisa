@@ -295,3 +295,25 @@ def test_an_amending_acts_sections_and_a_law_named_with_another_ending() -> None
     assert pre.touches(zks, keys)
     assert not pre.touches(["§ 3. Съдът по Закона за конституционните съдилища се заменя."],
                            keys)  # fmt: skip
+
+
+def test_a_stray_quote_ends_at_the_acts_next_article() -> None:
+    """ДВ бр. 10/1990 by OCR: „Чл. 5. Събрания, „митинги и манифестации …“ — a „ never closed
+    hid чл. 6 („чл. 7 after чл. 5“). Quoted articles of another act stay out."""
+    lines = ["УКАЗ № 130", "Чл. 4. Четири.", "Чл. 5. Събрания, „митинги и манифестации се",
+             "провеждат свободно.", "Чл. 6. (1) В събрания могат да участват.",
+             "Чл. 7. Седем.", "§ 1. В Закона за народната милиция се създава чл. 15:",
+             "„Чл. 15. Нов член.", "Чл. 16. Друг.“", "§ 2. Законът влиза в сила.",
+             "Председател на Великото народно събрание: Н. Тодоров"]  # fmt: skip
+    assert pre.own_lines(lines)[3] == "Чл. 6. (1) В събрания могат да участват."
+    assert pre.check(["Чл. 1. Едно.", "Чл. 2. Две.", "Чл. 3. Три.", *lines[1:]],
+                     amending=False) == []  # fmt: skip
+
+
+def test_an_ocr_issue_known_by_its_date() -> None:
+    """ДВ бр. 17/1991 by OCR: the masthead's number is lost („Брой“), its date is read."""
+    lines = ["РЕПУБЛИКА БЪЛГАРИЯ", "ЗДЪРЖАВЕН ВЕСТНИК“;", "Брой", "Петък, 1 март 1991 г."]
+    head = "\n".join(lines)
+    assert not pre.names_issue(head, 17)
+    assert pre.names_date(head, "1991-03-01")
+    assert not pre.names_date(head, "1991-03-08") and not pre.names_date(head, "")

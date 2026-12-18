@@ -672,6 +672,10 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
 #: ("A. Член 3, ал. 1, т. 1, буква „а“ – обществени поръчки:")
 _ANNEX_SECTION_RE = re.compile(r"^([А-ЯABEKMHOPCTX])\.\s+(\S.*)$")
 _LATIN_CAPITALS = str.maketrans("ABEKMHOPCTX", "АВЕКМНОРСТХ")
+#: "I. Информация, свързана с отбраната на страната" (ЗЗКИ, приложение № 1, ДВ бр. 45/2002):
+#: a раздел of an annex designated by a Roman number, as the laws amending it name it („в
+#: приложение № 1, раздел II, т. 5“)
+_ANNEX_ROMAN_RE = re.compile(r"^([IVXІХ]{1,6})\.\s+(\S.*)$")
 
 
 def annex_units(annex: Annex) -> list[ParsedUnit]:
@@ -708,6 +712,9 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
         if h is None and ms is not None:
             ch = ms.group(1).translate(_LATIN_CAPITALS)
             h = (Segment(t="section", n=0, s=letter_index(ch.lower())), ms.group(2))
+        if h is None and (mr := _ANNEX_ROMAN_RE.match(line)) is not None:
+            hr = parse_heading(f"Раздел {mr.group(1)}")
+            h = (hr[0], mr.group(2)) if hr is not None and hr[0].n else None
         if h is not None:
             seg, title = h
             while heads and seg_rank(heads[-1].path[-1]) >= seg_rank(seg):

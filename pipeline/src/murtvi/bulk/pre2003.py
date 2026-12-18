@@ -49,7 +49,7 @@ from murtvi.bulk.census import Act, InForce
 from murtvi.bulk.issues import Issue
 from murtvi.bulk.scan import mentions, name_key, zid_target
 from murtvi.legal.alphabet import transliterate
-from murtvi.parse.dvpdf import lines_between, raw_lines, vocabulary
+from murtvi.parse.dvpdf import _FURNITURE_RE, lines_between, raw_lines, vocabulary
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources import dv
 from murtvi.sources.discover import acronym
@@ -122,6 +122,8 @@ class Block:
     kind: str = ""
     #: from a hand-checked transcription (data/dvpdf/hand): its lines are the material's
     hand: bool = False
+    #: the annexes printed after the chair's line (:func:`_annexes`), first and last line
+    annexes: tuple[int, int] | None = None
 
 
 @dataclass
@@ -219,6 +221,46 @@ def _chair_at(raw: list[str], lo: int, hi: int) -> int | None:
     return None
 
 
+#: „Приложение № 1“ / „към чл. 25“ (ДВ бр. 45/2002, ЗЗКИ): an annex's title, on its own line
+_ANNEX_HEAD_RE = re.compile(r"^Приложение(?:\s*№\s*\d+[а-я]?)?(?:\s+(?:към|по)\s.*)?$")
+#: a heading of the issue's next section or the title of another kind of act, in capitals:
+#: the annexes of a law end there (ДВ бр. 45/2002: „ПРЕЗИДЕНТ“ / „НА РЕПУБЛИКАТА“)
+_SECTION_HEAD_RE = re.compile(
+    r"^(?:НАРОДНО\s+СЪБРАНИЕ|ПРЕЗИДЕНТ|МИНИСТЕРСКИ\s+СЪВЕТ|КОНСТИТУЦИОНЕН\s+СЪД|МИНИСТЕРСТВО|"
+    r"ОБЯВЛЕНИЯ|РЕШЕНИЕ|ПОСТАНОВЛЕНИЕ|ДЕКЛАРАЦИЯ|ОБРЪЩЕНИЕ|ПОПРАВКА|БЪЛГАРСКА\s+НАРОДНА\s+БАНКА|"
+    r"ВЪРХОВЕН|ВИСШ|СМЕТНА|ДЪРЖАВНА\s+АГЕНЦИЯ|АГЕНЦИЯ|КОМИСИЯ)\b[^a-zа-я]*$"
+)
+
+
+def _annexes(raw: list[str], chair: int, nxt: int) -> tuple[int, int] | None:
+    """The annexes a law prints after the chair's line (ДВ бр. 45/2002, ЗЗКИ: „Председател на
+    Народното събрание:“ / „Огнян Герджиков“ / „Приложение № 1“ / „към чл. 25“ …), up to
+    the issue's next section heading or the next УКАЗ: (first line, last line), or None
+    when no annex title follows the chair's name."""
+    seen = 0
+    start = None
+    for k in range(chair + 1, nxt):
+        x = raw[k].strip()
+        if not x or _FURNITURE_RE.match(x):
+            continue
+        if _ANNEX_HEAD_RE.match(x):
+            start = k
+            break
+        seen += 1
+        if seen > 2:  # the chair's name, over a line or two
+            return None
+    if start is None:
+        return None
+    end = nxt - 1
+    for k in range(start + 1, nxt):
+        if _SECTION_HEAD_RE.match(raw[k].strip()):
+            end = k - 1
+            break
+    while end > start and not raw[end].strip():
+        end -= 1
+    return start, end
+
+
 def _ukaz_alone(raw: list[str], k: int) -> bool:
     """„УКАЗ“ on a line of its own, its number on the next line that is not empty."""
     if not _UKAZ_ALONE_RE.match(raw[k]):
@@ -240,7 +282,8 @@ def blocks(raw: list[str]) -> list[Block]:
         if m is None:
             continue  # a decree that promulgates no act of the Народно събрание
         i1 = _chair_at(raw, i0 + 1, nxt)
-        out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None))
+        out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None,
+                         annexes=_annexes(raw, i1, nxt) if i1 is not None else None))  # fmt: skip
     if not any(_LIST_DECREE_RE.search(_joined(raw, k, 16)) for k in starts):
         return out
     # „Да се обнародват в Държавен вестник: 1. … 6. Законът за изменение … 7. …“ (ДВ бр.
@@ -416,6 +459,10 @@ def cut(
         c.problems = [] if re.search(r"да\s+се\s+чет", " ".join(lines)) else ["no „да се чете“"]
         return c
     c.problems = check(lines, amending=amending)
+    if b.annexes is not None and not amending and not b.hand:
+        # the law's annexes, after its chair's line; an amending act's are not read (its
+        # new annexes are not units of the law it amends)
+        c.lines = [*lines, *lines_between(raw, b.annexes[0], b.annexes[1], vocab)]
     if not b.closed:
         c.problems.insert(0, "the act runs into the next УКАЗ")
     return c

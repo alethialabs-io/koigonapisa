@@ -12,7 +12,9 @@ from typing import Any
 from murtvi.amend.engine import ActState, Change, Step, apply_group
 from murtvi.amend.instructions import ops_for_act, split_instructions
 from murtvi.bulk import census, recipes, scan
+from murtvi.bulk import pre2003 as pre
 from murtvi.model import Segment
+from murtvi.parse.dvpdf import raw_lines, vocabulary
 from murtvi.parse.structure import parse_structure
 
 TITLE = "Закон за примерните препратки"
@@ -233,3 +235,39 @@ def test_a_renamed_law_keeps_the_amendments_made_under_its_former_title() -> Non
     assert [e["idMat"] for e in g.amendments] == [10, 20, 30, 60]
     assert g.unresolved == []
     assert old in a.names
+
+
+def test_the_annexes_after_the_chairs_line() -> None:
+    """ДВ бр. 45/2002, ЗЗКИ: „Председател на Народното събрание:“ / „Огнян Герджиков“ /
+    „Приложение № 1“ / „към чл. 25“ / … / „I. Информация, свързана с отбраната на“ /
+    „страната“ / „1. …“ / … / „ПРЕЗИДЕНТ“: the annexes are the law's, in раздели by their
+    Roman numbers, as the laws amending them name them („в приложение № 1, раздел II, т. 5“);
+    the issue's next section ends them."""
+    raw = raw_lines("\n".join([
+        "УКАЗ № 138", "На основание чл. 98, т. 4 от Конституцията на Република България",
+        "П О С Т А Н О В Я В А М :", "Да се обнародва в „Държавен вестник“ Законът за защита на",
+        "класифицираната информация, приет от ХХХIХ Народно събрание на 24 април 2002 г.",
+        "Издаден в София на 26 април 2002 г.", "Президент на републиката: Георги Първанов",
+        "ЗАКОН", "за защита на класифицираната информация", "Глава първа",
+        "ОБЩИ ПОЛОЖЕНИЯ", "Чл. 1. Едно.",
+        "Чл. 2. Информацията по приложение № 1 е държавна тайна.",
+        "Законът е приет от ХХХIХ Народно събрание на 24 април 2002 г.",
+        "Председател на Народното събрание:", "Огнян Герджиков", "", "Приложение № 1",
+        "към чл. 25", "", "Списък на категориите информация", "",
+        "I. Информация, свързана с отбраната на", "страната", "1. Структура на органите.",
+        "2. Местоположение на пунктовете.", "ДЪРЖАВЕН", "ВЕСТНИК", "С Т Р . 37",
+        "II. Информация, свързана с външната поли-", "тика", "1. Преговори.",
+        "2. Разузнаване.", "", "ПРЕЗИДЕНТ", "НА РЕПУБЛИКАТА", "", "УКАЗ № 120",
+        "На основание чл. 98, т. 8 от Конституцията"]))  # fmt: skip
+    (b,) = pre.blocks(raw)
+    c = pre.cut(raw, b, (45, 2002), vocabulary(raw), amending=False)
+    assert c.problems == []
+    law = c.lines[c.lines.index("ЗАКОН") :]
+    units = {u.slug: u for u in parse_structure(law)[0].units}
+    assert units["pril-1/razdel-2"].heading == "Информация, свързана с външната политика"
+    assert " ".join(units["pril-1/razdel-2/t-1"].text_lines) == "Преговори."
+    assert " ".join(units["pril-1/razdel-1/t-2"].text_lines) == "Местоположение на пунктовете."
+    assert c.lines[-1] == "2. Разузнаване." and "ПРЕЗИДЕНТ" not in " ".join(c.lines)
+    # an amending act's annexes stay out of its cut
+    assert "Приложение № 1" not in pre.cut(raw, b, (45, 2002), vocabulary(raw),
+                                          amending=True).lines  # fmt: skip

@@ -167,6 +167,9 @@ _START_RE = re.compile(
     # at a page break) continues a sentence: a heading names no more than itself
     r"(?:Глава|Раздел)\s(?!\S+,)|"
     r"Приложение\s|Законът\s+е\s+приет|Председател\s+на\s+Народното|"
+    # "I. Информация, свързана с отбраната на" (ДВ бр. 45/2002, ЗЗКИ, приложение № 1): a
+    # раздел of an annex, by its Roman number
+    r"[IVXІХ]{1,6}\.\s|"
     # "Параграф единствен. В преходните …" (ДВ бр. 89/1998) after the title's last line
     r"(?:Параграф|Член)\s+единствен\b|" + _ZONE + ")"
 )

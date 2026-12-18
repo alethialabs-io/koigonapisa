@@ -354,3 +354,32 @@ def test_a_decree_the_ocr_glued() -> None:
                                "Председател на Народното събрание: О. Герджиков"]))  # fmt: skip
     (b,) = pre.blocks(raw)
     assert b.title == "Законът за изменение и допълнение на Закона за енергетиката"
+
+
+def test_one_block_cut_two_ways_gets_two_files() -> None:
+    """ДВ бр. 34/2001: the same block cut for two laws with two texts; each law's pinned
+    sha256 matches its own file."""
+    from typing import Any, cast
+
+    rd = pre.Reader(cast(Any, None), [], text_of=lambda p: "")
+    ip = pre.IssuePdf(34, 2001, "2001-04-10", 1, id_file_att=7, sha256="x")
+    a = pre.Cut(issue=(34, 2001), block=2, title="Закон", lines=["§ 1. Едно."])
+    b = pre.Cut(issue=(34, 2001), block=2, title="Закон", lines=["51. Едно."])
+    sa, sb, sa2 = rd.keep(ip, a), rd.keep(ip, b), rd.keep(ip, a)
+    assert sa["text"] == sa2["text"] == "dvpdf/auto/2001-034-2.txt"
+    assert sb["text"] == "dvpdf/auto/2001-034-2-2.txt"
+    assert rd.texts[sb["text"]] == "51. Едно.\n" and sa["textSha256"] != sb["textSha256"]
+
+
+def test_a_laws_title_as_the_issue_pdfs_set_it() -> None:
+    """ДВ бр. 83/1999: „ВАЛУТЕН ЗАКОН“; бр. 27/1993 by OCR: „ЗАКОН ЗА ПАТЕНТИТЕ“ on one line —
+    the export found no base act in either cut. „ПРИЛОЖИМ ЗАКОН“ inside an act stays a
+    heading."""
+    from murtvi.parse.structure import parse_structure
+
+    lines = ["УКАЗ № 271", "Да се обнародва …", "ВАЛУТЕН ЗАКОН", "Предмет",
+             "Чл. 1. Този закон урежда.", "ПРИЛОЖИМ ЗАКОН", "Чл. 2. Две."]  # fmt: skip
+    (vz,) = parse_structure(lines)
+    assert (vz.title, vz.kind, len(vz.units)) == ("Валутен закон", "zakon", 2)
+    (zp,) = parse_structure(["ЗАКОН ЗА ПАТЕНТИТЕ", "Глава първа", "Чл. 1. (1) Едно."])
+    assert (zp.title, zp.amending) == ("Закон за патентите", False)

@@ -1093,9 +1093,18 @@ class Reader:
         return first
 
     def keep(self, ip: IssuePdf, c: Cut) -> dict[str, Any]:
+        """The cut's text under its path; one block cut two ways (in column order for one
+        law, in pdftotext's for another; as a law's base and, its §§ read anew by OCR, as
+        another's amending act) gets a path of its own for each text, or one law's pinned
+        sha256 would not match the file the other wrote (ДВ бр. 34/2001, 41/2001)."""
         text = "\n".join(c.lines) + "\n"
         spec = pdf_spec(ip, c, text)
-        self.texts[spec["text"]] = text
+        path, k = spec["text"], 1
+        while self.texts.get(path, text) != text:
+            k += 1
+            path = spec["text"].removesuffix(".txt") + f"-{k}.txt"
+        spec["text"] = path
+        self.texts[path] = text
         return spec
 
 

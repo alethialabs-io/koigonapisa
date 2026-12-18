@@ -1161,3 +1161,16 @@ def test_points_printed_without_their_dot() -> None:
     assert v["chl-2/al-1/t-1"][-1].node.text == "незамърсени почви;"
     assert v["chl-2/al-1/t-2"][-1].node.text == "неопасни неинертни отпадъци;"
     assert v["chl-2/al-2"][-1].node.text == "Срокът е 1 година."
+
+
+def test_everywhere_replaces_a_designator_inside_citations_too() -> None:
+    """ДВ бр. 21/2024, § 19 on ЗФ чл. 34в: „навсякъде думите „ал. 8“ се заменят с „ал. 10““,
+    also in „по чл. 34б, ал. 8, т. 3“ (sample 9, a false finding)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. (1) Едно.",
+            "Чл. 2. (1) Мерките по чл. 1, ал. 5, т. 1 и ал. 8 се прилагат с разпореждане.",
+            "(2) Разходите по ал. 1 са за сметка на собственика.",
+            "(3) Унищожаването на фураж по чл. 1, ал. 8, т. 3 се извършва по реда на "
+            "чл. 1."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 1. В чл. 2 навсякъде думите „ал. 8“ се заменят с „ал. 10“.", *ZID_TAIL]
+    c = _consolidate(base, (21, "2024-03-12", zid))
+    assert "чл. 1, ал. 10, т. 3" in c.history.versions["chl-2/al-3"][-1].node.text

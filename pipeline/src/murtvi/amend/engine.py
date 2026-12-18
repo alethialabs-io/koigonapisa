@@ -1544,7 +1544,9 @@ class ActState:
             # first occurrence
             step.warnings.append(f"{len(hits)} occurrences of „{needle}“; comma after the first")
             hits = hits[:1]
-        if _BARE_DESIGNATOR_RE.match(needle):
+        if _BARE_DESIGNATOR_RE.match(needle) and not op.everywhere:
+            # (with „навсякъде“, every one: "В чл. 34в навсякъде думите „ал. 8“ се заменят с
+            # „ал. 10“" in "по чл. 34б, ал. 8, т. 3", ДВ бр. 21/2024, § 19, ЗФ; sample 9)
             # "в нея думите „ал. 2“ се заменят с „ал. 3“" in "документите по чл. 39, ал. 2 и
             # 3, като в случаите по ал. 2 …" (ДВ бр. 35/2021, § 12): the words name an алинея
             # of this article, not the "ал. 2" of a citation of another article

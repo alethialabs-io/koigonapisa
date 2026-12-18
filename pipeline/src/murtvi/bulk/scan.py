@@ -306,7 +306,10 @@ def mentions(lines: list[str]) -> list[Mention]:
                 # of the list, its act in the accusative
                 role = "repeal"
             elif re.search(
-                r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\sот\s)?$", prefix
+                # „§ 12. В § 21 от преходните и заключителните разпоредби на Закона за …“
+                # (ДВ бр. 82/2006): a zone's § of the act, „на“ before its name
+                r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\s(?:от|на)\s)?$",
+                prefix,
             ) and re.match(
                 r"^\s*(?:§\s*\d+[а-я]*\.|Параграф\s+единствен\.|Член\s+единствен\.|Чл\.\s*\d+[а-я]*\.|\d+\.\s|В\s|Във\s)",
                 ln,

@@ -230,3 +230,27 @@ def test_nothing_that_cites_a_partial_act_is_checked() -> None:
     assert sem.checkable(c, "zn", live, ("zn", (("chl", "6"),))) == sem.Span(100, 100)  # type: ignore[arg-type]
     full = sem.Corpus(acts=c.acts, records=c.records)
     assert sem.checkable(full, "zn", live, ("zn", (("chl", "5"),))) == live  # type: ignore[arg-type]
+
+
+def test_a_law_last_amended_before_the_index_is_in_force() -> None:
+    """ЗЛС (ДВ бр. 182/1949), last amended by бр. 120/2002, is named in the index only by a
+    КС decision; a law repealed before it („отм., Изв., бр. 89 от 1958 г.“) stays out, and so
+    does a citation that names no history."""
+    recs = [
+        _rec(10, "2014-07-25", 61, "base", title="Закон за горите",
+             lines=["§ 1. По чл. 5 от Закона за лицата и семейството (обн., ДВ, бр. 182 от "
+                    "1949 г.; посл. изм. и доп., ДВ, бр. 120 от 2002 г.) се прилага.",
+                    "§ 2. По чл. 5 от Закона за стопанисване и ползуване на горите (обн., ДВ, бр. "
+                    "71 от 1948 г.; изм., бр. 270 от 1950 г.; отм., Изв., бр. 89 от 1958 г.) се "
+                    "прилага.",
+                    "§ 3. По чл. 6 от Закона за пчеларството (обн., ДВ, бр. 33 от 1993 г.) се "
+                    "прилага."]),
+    ]  # fmt: skip
+    keep, left = census.in_force(census.build(recs, facts={}), html_from="2003-01-28")
+    assert {a.id for a in keep} == {
+        "1949-182:закон за лицата и семейството",
+        "2014-61:закон за горите",
+    }
+    reasons = {x["id"]: x["reason"] for x in left}
+    assert reasons["1948-71:закон за стопанисване и ползуване на горите"].startswith("repealed")
+    assert reasons["1993-33:закон за пчеларството"].startswith("only cited")

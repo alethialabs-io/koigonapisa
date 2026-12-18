@@ -778,6 +778,23 @@ and false — „т. 14 – 16 от Общите принципи по прил�
   stopped on one) is placed, at judge time, in the one zone of the cited act that has it, or
   in the act's only zone; otherwise the reference is left unresolved and never judged.
 - **ЗС** is curated on `corpus-zs` and left out of the automatic batch.
+- **Census facts** (`data/bulk/census-facts.yaml`, round R1). What the law index cannot
+  settle is read in ДВ and kept as data with its evidence, never as a rule on titles: a
+  **renamed law** is one act under its title today, each former title kept with the ДВ act
+  that renamed it (issue, idMat, provision, words); a **misprinted promulgation** in a
+  history note; a **repeal** the index cannot see; a **promulgation** no note prints with
+  „обн.“; an **act that is not a law**. A rename the index alone suggests and the facts lack
+  is left out as „renamed … (not in the census facts)“: read it in ДВ and add it. The
+  former titles go to the generated registry entry (`former`), so a citation by a former
+  title resolves to the act.
+- **Partial acts.** A law promulgated before 1989 (the oldest ДВ issue dv.parliament.bg
+  offers) has no text we may use as promulgated. It is built from its later amendments
+  alone (recipe `base.unknown`, from its first amendment we hold; its amendments of
+  1989 – 2002 cut from the issue PDFs by `bulk pre2003`, status `partial`) and published with
+  `summary.partial: true`: its units no amendment wrote whole have no text, its own
+  references are not read, and no reference into it is checked (`semantics.checkable`), so
+  no verdict, finding or kernel theorem rests on it. Its failed steps do not hold it back.
+  The site says so on the act's page.
 
 ## How it runs (free GitHub Actions only)
 

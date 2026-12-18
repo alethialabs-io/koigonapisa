@@ -79,6 +79,9 @@ class Act:
     renames: list[dict[str, Any]] = field(default_factory=list)
     #: what the act is when it is not a law (census facts: Указ № 904, a decree)
     not_law: str | None = None
+    #: the latest issue (number, year) any full history note of it names, citations
+    #: included: a law last amended before the index is seen only so (ЗЛС, бр. 120/2002)
+    noted_last: tuple[int, int] | None = None
 
     @property
     def id(self) -> str:
@@ -172,6 +175,10 @@ def build(records: Iterable[dict[str, Any]], facts: dict[str, Any] | None = None
             elif r["kind"] == "correction" and role in ("zid", "ref"):
                 role = "heading"  # a correction of X or of an amending law of X corrects X's text
             a.seen.append((date, r["id_mat"], role))
+            if note.base and not m.get("via") and (iss := note.issues()):
+                last = max(iss, key=lambda i: (i[1], i[0]))
+                if a.noted_last is None or (last[1], last[0]) > (a.noted_last[1], a.noted_last[0]):
+                    a.noted_last = last
             if role == "repeal":
                 a.repealed.append(f"{date} idMat={r['id_mat']}")
             elif (rp := note.repealed) is not None:
@@ -463,7 +470,7 @@ def in_force(
             reason = f"misprint: a note's promulgation of {a.misprint_of}"
         elif a.superseded_by:
             reason = f"superseded: a later act of the same title, {a.superseded_by}"
-        elif a.base_mat is None and not a.amended():
+        elif a.base_mat is None and not a.amended() and not _quiet_since(a, html_from):
             reason = "only cited, never promulgated or amended in the index"
         if reason:
             out.append({"id": a.id, "title": a.title or next(iter(sorted(a.names)), a.key),
@@ -515,6 +522,25 @@ def in_force(
         )
     keep.sort(key=lambda x: (x.base.get("year") or 0, x.base.get("number") or 0, x.title))
     return keep, out
+
+
+def _quiet_since(a: Act, html_from: str) -> bool:
+    """A law promulgated and last amended before the index, cited since with its full
+    history note: in force, though no material of the index amends it. ЗЛС (ДВ бр.
+    182/1949), whose last amendment is бр. 120/2002, is named in the index only by a КС
+    decision of 2014, „(обн., ДВ, бр. 182 от 1949 г.; посл. изм. и доп., ДВ, бр. 120 от 2002
+    г.)“; a law amended since would be seen amended (a citation that names a law with more
+    words than its title, „… от министъра на транспорта …“, ends in a later issue)."""
+    year = int(html_from[:4])
+    return bool(
+        a.base
+        and a.base[1] < year
+        and a.noted_last is not None
+        and a.noted_last != a.base  # a history note, not a bare promulgation
+        and a.noted_last[1] < year
+        and not a.repealed
+        and not a.not_law
+    )
 
 
 def _nominative(name: str) -> str:

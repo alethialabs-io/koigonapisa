@@ -769,6 +769,24 @@ class ActState:
             out.append(r[:-1] if lead and len(r) > 1 else r)
         return replace(op, targets=out)
 
+    def _paraless(self, targets: list[Path]) -> Node | None:
+        """The article that new алинеи from ал. 2 on go into, if it has none yet but has
+        text or points of its own: "Създава се ал. 2" there makes its text ал. 1."""
+        t0 = targets[0]
+        if len(t0) < 2 or t0[-1].t != "para" or t0[-1].n < 2 or t0[-1].s:
+            return None
+        if not all(len(t) == len(t0) and t[:-1] == t0[:-1] and t[-1].t == "para" for t in targets):
+            return None
+        art = self.live(t0[:-1])
+        if art is None or art.path[-1].t not in ("art", "sec"):
+            return None
+        kids = [n for n in self.nodes.values() if n.status == "live" and n.parent == art.slug]
+        if any(k.path[-1].t == "para" for k in kids):
+            return None
+        if any(self.get((*art.path, Segment(t="para", n=k))) is not None for k in (1, 2)):
+            return None  # it had алинеи once: they were repealed, not never there
+        return art if (art.text or any(k.path[-1].t == "item" for k in kids)) else None
+
     def _elided_para(self, targets: list[Path]) -> list[Path] | None:
         """ "В § 1 … се създават т. 95 – 98" (ДВ бр. 51/2022, § 21, ЗПФИ ДР) after бр. 25/2022
         made § 1's text its ал. 1: the points go on the list they continue, the one алинея
@@ -2165,6 +2183,16 @@ class ActState:
             op = replace(op, targets=[h, *op.targets[1:]])
         if op.targets and (el := self._elided_para(op.targets)) is not None:
             op = replace(op, targets=el)
+        if op.targets and (art := self._paraless(op.targets)) is not None:
+            # "Създава се ал. 2" in чл. 25 of the ЗЧРБ, an article of points with no алинеи
+            # (ДВ бр. 36/2009, § 2): the law reads its text as ал. 1, though it does not say
+            # "досегашният текст става ал. 1"; it moves there first
+            step.warnings.append(f"{art.slug}: its text becomes ал. 1 before the new алинеи")
+            self._text_to_para(
+                replace(op, kind="renumber", targets=[], to=[(*art.path, Segment(t="para", n=1))]),
+                change,
+                step,
+            )
         if op.targets and (mv := self._moved_today(op.targets)) is not None:
             step.warnings.append(
                 f"{path_slug(op.targets[0][:-1])} was renumbered {path_slug(mv[0][:-1])} the "
@@ -2555,6 +2583,16 @@ class ActState:
         art = self.live(dst[:-1])
         if art is None:
             raise StepError(f"{path_slug(dst[:-1])} does not exist")
+        if (
+            (made := self.live(dst)) is not None
+            and made.change is not None
+            and made.change.source == change.source
+            and made.change.type == "renumbered"
+        ):
+            # "Създава се ал. 2" before "Досегашният текст става ал. 1" in one §: the text
+            # already went to ал. 1 (:meth:`_paraless`)
+            step.touched.append(made.slug)
+            return
         # "Член 56 се изменя така: „Чл. 56. Декларацията …“" (ДВ бр. 94/2012) repealed its
         # алинеи; "Досегашният текст става ал. 1" (бр. 97/2017, § 45) moves the live text
         # only, and the new ал. 1 takes the slot of the repealed one

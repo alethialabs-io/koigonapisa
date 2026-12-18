@@ -1440,7 +1440,9 @@ def extract_refs(
                     and p[0].t in ("item", "letter")
                     and src
                     and src[-1].t == "item"
-                    and re.search(r"(?:^|\s)по\s+$", text[: k.start()])
+                    # ("… обучението; З.по т. 8 и 9 – …", ЗНЗ чл. 30а, ал. 2, т. 2: the next
+                    # point run on, its „3.“ read as „З.“; AI review round 5)
+                    and re.search(r"(?:^|[\s.])по\s+$", text[: k.start()])
                     # "… следните документи: … 10. … проектното решение … по т. 9 …" (ЗУТ чл.
                     # 147, ал. 2, under „Разрешението за строеж по ал. 1“): an anchor in the
                     # same article owns only the points a list item opens with

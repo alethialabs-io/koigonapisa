@@ -330,3 +330,17 @@ def test_an_act_after_a_comma_in_a_list_of_acts_is_another_member(registry):
             "2016/679;")  # fmt: skip
     rs = got(text, registry, src="чл. 73, ал. 4, т. 1, буква „г“", act="zes")
     assert {a for a, _ in rs} == {"zes"}
+
+
+def test_points_of_a_list_that_names_the_points_of_para_1(registry):
+    """ЗНЗ чл. 30а, ал. 2 „Според предназначението си средствата по ал. 1 се разпределят, както
+    следва:“, т. 2 „по т. 7 - …; З.по т. 8 и 9 - …“ (т. 3 run on, its „3.“ read as „З.“):
+    points of ал. 1 (AI review round 5, cause 5)."""
+    have = {"chl-30a/al-1", "chl-30a/al-1/t-7", "chl-30a/al-1/t-8", "chl-30a/al-1/t-9",
+            "chl-30a/al-2/t-7", "chl-30a/al-2/t-8"}  # fmt: skip
+    text = ("по т. 7 - на обучаващата институция; З.по т. 8 и 9 - на безработни лица, "
+            "регистрирани в поделенията на Агенцията по заетостта;")  # fmt: skip
+    rs = got(text, registry, src="чл. 30а, ал. 2, т. 2", act="znz",
+             exists=lambda p: path_slug(p) in have,
+             bases=(parse_path("чл. 30а, ал. 1"),))  # fmt: skip
+    assert [s for _, s in rs] == ["chl-30a/al-1/t-7", "chl-30a/al-1/t-8", "chl-30a/al-1/t-9"]

@@ -699,6 +699,50 @@ Sample (seed 20261228, sample run 50286581956; an AI reader against ДВ): **39 
 under the finer rule hold, none false, 1 unsettled** (ЗНСО → ЗДСл, before the seed);
 „За проверка“ 20 of 20.
 
+## Held-back laws, round 1 (`scale-heldback-1`)
+
+Held back on main (export-2026-12-17-50271855037): 92 — 17 with more than 10 % of their
+amendment steps not applied, 2 build errors, 4 with no promulgation, 69 promulgated before
+ДВ HTML and not cut. Fixed, each general and tested (`pipeline/tests/test_heldback_round1.py`):
+
+- **Engine.** „в изречение първо … текстът до края се заличава, а изречение второ се изменя“:
+  the end of that sentence, not of the unit (ЗВВ (1998)); „на края“ for „накрая“; a new unit on
+  the instruction's own line („се създава т. 15: „15. …““); a zone created in quotes („се
+  създават „Допълнителни разпоредби“ с нови § 1 и 2“) beside a ПЗР with the same §§, and
+  „досегашните § 1 и 2“ then the ones the law found (ЗСКИ); „Параграф 3 се изменя така:“ over
+  lettered changes, read as „се правят следните изменения“ (ЗВСГЗГФ); „параграф единствен“ is
+  the zone's § 1, and a point named under a zone in the singular („В допълнителната
+  разпоредба: … Точка 2 се изменя така“) is of it (ЗЕЗ); a глава's heading struck (its
+  articles go on in the глава before) and a zone's title struck (nothing to apply); a глава or
+  раздел replaced whole with every unit under it (ЗИ); the act's title changed (no unit,
+  nothing to apply); the second edit of a heading set in capitals; two §§ that trade two
+  articles' numbers run as one cascade (ЗЗВВХВС).
+- **Census.** A renamed law is one act: the amendments made under its former title are its own
+  and its former titles are forms of its name, never its title (ЗБДС merged into ЗБЛД, ЗОДОВ's
+  former title; ЗСОЛЛДМ and ЗЗВВХВС gain their old-title amendments).
+- **Pre-2003 cuts.** A law's annexes printed after the chair's line are cut with it, up to the
+  issue's next section heading, in a file of their own (`…a.txt`; the same block as another
+  law's amending act stays without them); an annex's раздели by their Roman numbers (ЗЗКИ,
+  ЗСОЛЛДМ). Cut run 50309900361.
+
+Final batch: scale run 50338893673, `export-2026-12-17-50338893673`, on main 322f744, as of
+17.12.2026. **Held back 92 → 81**: failed steps 17 → 7, not cut 69 → 68 (ЗОДОВ's duplicate).
+Newly published (9, all „автоматично“, every finding „За проверка“): ЗБЛД (8.5 % of 610 steps;
+8 dangling, 1 misdirected), ЗЕЗ (1.5 %; 11 dangling), ЗИ (2.0 %), ЗСКИ (0 %), ЗСОЛЛДМ (1.1 %),
+ЗВСГЗГФ (8.4 %), ЗВВ (1998) (4.2 %), ЗЗКИ (9.0 %; 1 repealed), ЗЗВВХВС (9.9 %; 21 dangling,
+2 misdirected, 17 repealed). 226 automatic laws published (217), 49 curated. Still held back:
+ЗУЗСО, ЗПК, ЗМСМА, ЗННД, ЗОСОИ, ЗДПНЗРБ, ЗПСК (failed steps), ЗПГРРЛ, ЗВ (a § outside any zone).
+
+Against main (compare run 50361472007): **curated acts: no finding new, healed or changed**;
+provisions with a new version where a step now applies (ЗАНН ДР § 1, т. 2 – 3; ЗЧРБ чл. 8,
+ал. 6; ЗДОИ, ЗДД, ЗМ (1998) ДР § 1; ЗОЗ чл. 19а; ЗЗК). Automatic: 3 new into ЗБЛД (ИК → ПЗР
+§ 9а, dangling: an issue ЗБЛД's history leaves unresolved) and 4 into ЗЗВВХВС (ЗЗР), all „За
+проверка“; annexes of ИК, ЗГМО, ЗКВНВП, ЗВСН, ЗЗТ in раздели.
+
+Sample (seed 20261229, run 50361486382): 5 of the 40 „Вероятно“ under the finer rule are ЗЕЗ's
+and false — „т. 14 – 16 от Общите принципи по приложение № 2“ read as points of чл. 6, ал. 2 and
+чл. 7, ал. 3 (a resolver cause for the next round); the other 35 are of acts published before.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

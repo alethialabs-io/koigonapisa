@@ -67,7 +67,7 @@
   },
   "1970-55:кодекс на търговското корабоплаване": {
    "id": "1970-55:кодекс на търговското корабоплаване",
-   "title": "Кодекс за търговското корабоплаване",
+   "title": "Кодекс на търговското корабоплаване",
    "status": "held",
    "reason": "promulgated in ДВ бр. 55/1970, before the oldest issue dv.parliament.bg offers (1989)",
    "unresolved": [],
@@ -100,14 +100,6 @@
   "1988-60:закон за международния търговски арбитраж": {
    "id": "1988-60:закон за международния търговски арбитраж",
    "title": "Закон за международния търговски арбитраж",
-   "status": "held",
-   "reason": "promulgated in ДВ бр. 60/1988, before the oldest issue dv.parliament.bg offers (1989)",
-   "unresolved": [],
-   "problems": {}
-  },
-  "1988-60:закон за отговорността на държавата за вреди, причинени на граждани": {
-   "id": "1988-60:закон за отговорността на държавата за вреди, причинени на граждани",
-   "title": "Закон за отговорността на държавата за вреди, причинени на граждани",
    "status": "held",
    "reason": "promulgated in ДВ бр. 60/1988, before the oldest issue dv.parliament.bg offers (1989)",
    "unresolved": [],
@@ -254,7 +246,7 @@
      "date": "1991-09-17",
      "idObj": 7499,
      "text": "dvpdf/auto/1991-077-0.txt",
-     "textSha256": "fbf429b71c4b6df3f27451d07d2832f399d52d126d0a66f8bc4485097997f279",
+     "textSha256": "e78703354ca913a08783c1b307a4ad840eee1682ab3d51945eed5b93a2ea2d39",
      "denominate": true,
      "ocr": true
     }
@@ -403,7 +395,7 @@
       "date": "2001-01-02",
       "idObj": 3718,
       "text": "dvpdf/auto/2001-001-1.txt",
-      "textSha256": "b12157d2dd4cb83d27e4fe08e0368762b411c80ea66e144c009c32d902c1237c",
+      "textSha256": "89392a1c655447d5b5b89fd7f0477dcf97826af46341c7abe13afb9cded9ea50",
       "ocr": true
      }
     },
@@ -623,7 +615,7 @@
   },
   "1993-27:закон за патентите и регистрацията на полезните модели": {
    "id": "1993-27:закон за патентите и регистрацията на полезните модели",
-   "title": "Закон за патентите и регистрацията на полезните модели",
+   "title": "Закон за патентите",
    "status": "held",
    "reason": "base issue бр. 27/1993: cut not reliable (чл. 10 after чл. 8)",
    "unresolved": [],
@@ -850,7 +842,7 @@
   },
   "1995-87:закон за българския червен кръст": {
    "id": "1995-87:закон за българския червен кръст",
-   "title": "Закон за Българския Червен кръст",
+   "title": "Закон за Българския червен кръст",
    "status": "held",
    "reason": "1 of 2 amending issues before 2003 not read: бр. 44/1999",
    "unresolved": [
@@ -1165,7 +1157,7 @@
       "date": "2001-01-02",
       "idObj": 3718,
       "text": "dvpdf/auto/2001-001-1.txt",
-      "textSha256": "b12157d2dd4cb83d27e4fe08e0368762b411c80ea66e144c009c32d902c1237c",
+      "textSha256": "89392a1c655447d5b5b89fd7f0477dcf97826af46341c7abe13afb9cded9ea50",
       "ocr": true
      }
     },
@@ -1375,7 +1367,7 @@
       "date": "2001-04-06",
       "idObj": 3763,
       "text": "dvpdf/auto/2001-034-2.txt",
-      "textSha256": "0f92c20117e122c445bd61222a3fba8e080b16ba0440c3f01f782b572cc5512a",
+      "textSha256": "770eac0fced8fc6c73f862a032f3d44d72f68701b34c23cb02c8e866ba946ea4",
       "ocr": true
      }
     },
@@ -1390,7 +1382,7 @@
       "date": "2002-12-29",
       "idObj": 3991,
       "text": "dvpdf/auto/2002-120-0.txt",
-      "textSha256": "0906a3063440f67f15642b6417c4ef22545033d12f7f31d41c1fdabd4559f738"
+      "textSha256": "3870de362069da4514a78d5a39a5bb0cbb69fb8bc1dd2f56c0f6433d65b73699"
      }
     }
    ],
@@ -1683,7 +1675,7 @@
       "date": "2001-04-24",
       "idObj": 3770,
       "text": "dvpdf/auto/2001-041-15.txt",
-      "textSha256": "31f6a049a646b34c0eca24e490ee062c624488f9ad8f3581c7a2e2b9ce333bea",
+      "textSha256": "511240498a87839ac9b23ef4b09f61c70156c539785d4220a74163d33f954cd0",
       "ocr": true
      }
     }
@@ -2118,7 +2110,7 @@
   },
   "1997-110:закон за възстановяване на собствеността върху горите и земите от горския фонд": {
    "id": "1997-110:закон за възстановяване на собствеността върху горите и земите от горския фонд",
-   "title": "Закон за възстановяване собствеността върху горите и земите от горския фонд",
+   "title": "Закон за възстановяване на собствеността на горите и земите от горския фонд",
    "status": "ok",
    "reason": null,
    "base": {
@@ -2675,7 +2667,7 @@
   },
   "1998-83:закон за съсловните организации на лекарите и на лекарите по дентална медицина": {
    "id": "1998-83:закон за съсловните организации на лекарите и на лекарите по дентална медицина",
-   "title": "Закон за съсловните организации на лекарите и на лекарите по дентална медицина",
+   "title": "Закон за съсловните организации на лекарите и стоматолозите",
    "status": "ok",
    "reason": null,
    "base": {
@@ -2687,154 +2679,13 @@
      "date": "1998-07-21",
      "idObj": 5213,
      "text": "dvpdf/auto/1998-083-1.txt",
-     "textSha256": "a198df5db560a97acec795e46872a1c44fa60f10c06358e1b075b1c1aa7a6e35",
+     "textSha256": "78cf751fd33822723bba1b2a3520d500262591753f747407a0a11d837bc6ae1d",
      "denominate": true
     }
    },
    "amendments": [],
    "unresolved": [],
    "problems": {}
-  },
-  "1998-93:закон за българските документи за самоличност": {
-   "id": "1998-93:закон за българските документи за самоличност",
-   "title": "Закон за българските документи за самоличност",
-   "status": "ok",
-   "reason": null,
-   "base": {
-    "pdf": {
-     "idFileAtt": 202111,
-     "sha256": "37cc62176c22818dea3dae31bc19520976bd4d8a0137c12f6583a7f4a105ab4f",
-     "year": 1998,
-     "number": 93,
-     "date": "1998-08-11",
-     "idObj": 5389,
-     "text": "dvpdf/auto/1998-093-2.txt",
-     "textSha256": "9021de547176bced2a2d53036322f17fd588dd6e740386f9d607de0155c9bcdf",
-     "denominate": true
-    }
-   },
-   "amendments": [
-    {
-     "short": "ЗБ",
-     "act": "Закон за бежанците",
-     "pdf": {
-      "idFileAtt": 189737,
-      "sha256": "c75f308cc6274aedbb3d83f44a7ef3eb98af643194564efb80c14ad14af34adc",
-      "year": 1999,
-      "number": 53,
-      "date": "1999-06-11",
-      "idObj": 4902,
-      "text": "dvpdf/auto/1999-053-0.txt",
-      "textSha256": "9d4b8f5d6a7ea69467e47e797e5b29e520b5f3da9583a3a1a15fc5a3bf02e137",
-      "denominate": true
-     }
-    },
-    {
-     "short": "ЗИД на НПК",
-     "act": "Закон за изменение и допълнение на Наказателно-процесуалния кодекс",
-     "pdf": {
-      "idFileAtt": 193688,
-      "sha256": "a31d6fc4ad8421c1d4086f8a5691bfe8f9b0501c5480f48badde0f495932d2df",
-      "year": 1999,
-      "number": 70,
-      "date": "1999-08-06",
-      "idObj": 5117,
-      "text": "dvpdf/auto/1999-070-0.txt",
-      "textSha256": "7825a85e4fe069d461d6edb8d0d9a3f45d4df366d6978943775288dd378f25f7"
-     }
-    },
-    {
-     "short": "ЗИД на ЗБДС",
-     "act": "Закон за изменение на Закона за българските документи за самоличност",
-     "pdf": {
-      "idFileAtt": 204325,
-      "sha256": "c8c6138c4c80852b4d4400ad540f67e4aced1b4c8cacefc22f46c9a3e14292c8",
-      "year": 1999,
-      "number": 113,
-      "date": "1999-12-28",
-      "idObj": 5492,
-      "text": "dvpdf/auto/1999-113-9.txt",
-      "textSha256": "3ef16068ccf34da2c06bc9049d686e4e2270a76b81e15dfb2f96126eb14d9303"
-     }
-    },
-    {
-     "short": "ЗИД на ЗЧРБ",
-     "act": "Закон за изменение и допълнение на Закона за чужденците в Република България",
-     "pdf": {
-      "idFileAtt": 136120,
-      "sha256": "26c21527e8059822ad15c1eb7f5d6c91a830f85f852830856f2a30ffa1c37e2d",
-      "year": 2001,
-      "number": 42,
-      "date": "2001-04-27",
-      "idObj": 3771,
-      "text": "dvpdf/auto/2001-042-0.txt",
-      "textSha256": "f1c6ab8c785dd0a8740b03f5b240954f4ca7c69c3e89e9f02220164134efd866",
-      "ocr": true,
-      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
-     }
-    },
-    {
-     "short": "ЗИД на ДПК",
-     "act": "Закон за изменение и допълнение на Данъчния процесуален кодекс",
-     "pdf": {
-      "idFileAtt": 131186,
-      "sha256": "a84bda6bd3acb5151dbe15fabac77fc81b25a06621552bdced6878fc5bf148e0",
-      "year": 2002,
-      "number": 45,
-      "date": "2002-04-30",
-      "idObj": 3591,
-      "text": "dvpdf/auto/2002-045-0.txt",
-      "textSha256": "da440fec3bad95140e3c2e027ef5a9e5e5aed3909d64bf49d7d9a284cb86aef9"
-     }
-    },
-    {
-     "short": "ЗЗКИ",
-     "act": "Закон за защита на класифицираната информация",
-     "pdf": {
-      "idFileAtt": 131186,
-      "sha256": "a84bda6bd3acb5151dbe15fabac77fc81b25a06621552bdced6878fc5bf148e0",
-      "year": 2002,
-      "number": 45,
-      "date": "2002-04-30",
-      "idObj": 3591,
-      "text": "dvpdf/auto/2002-045-1.txt",
-      "textSha256": "3f03da2503dcefed185a3724d281af7084bfcd6ce4a538865ff813600ea7f3cf"
-     }
-    },
-    {
-     "short": "ЗУБ",
-     "act": "Закон за убежището и бежанците",
-     "pdf": {
-      "idFileAtt": 131228,
-      "sha256": "004f9e9d1729c61d03919ea3b1cec518f5fa0a0a271f19ae1e90a8a27ac8d28d",
-      "year": 2002,
-      "number": 54,
-      "date": "2002-05-31",
-      "idObj": 3600,
-      "text": "dvpdf/auto/2002-054-0.txt",
-      "textSha256": "66f1e0f6c80a49190aed836c7320b1fa7d04df7d8f7ec1fa0afe9f5ae81b2203"
-     }
-    }
-   ],
-   "unresolved": [
-    [
-     67,
-     1999
-    ],
-    [
-     108,
-     2000
-    ]
-   ],
-   "problems": {
-    "1999-67/3": [
-     "§ 13 after § 5",
-     "§ 6 after § 22"
-    ],
-    "2000-108/4": [
-     "no § and no article"
-    ]
-   }
   },
   "1998-93:закон за българските лични документи": {
    "id": "1998-93:закон за българските лични документи",
@@ -3105,7 +2956,7 @@
      "date": "1998-11-11",
      "idObj": 5465,
      "text": "dvpdf/auto/1998-133-0.txt",
-     "textSha256": "8331984e9ace564bc2912dc5f7ff7e68b8ee8b14052dbf897cc1c78a5ef6ad17",
+     "textSha256": "80a4d0add41b8c7d8ea733a16458b02384d60e6f15addccf03761b54421837df",
      "denominate": true
     }
    },
@@ -3135,7 +2986,7 @@
       "date": "2000-04-04",
       "idObj": 4146,
       "text": "dvpdf/auto/2000-028-1.txt",
-      "textSha256": "0439651e1add3072cd48e8a8ed9af08b6d2230bfeecfdcd0e7c9567bbb7e70dc"
+      "textSha256": "377108848b3a11fe394fb8dd210c7efc0ecdebecb71b902256035fcec4da8c70"
      }
     },
     {
@@ -3428,7 +3279,7 @@
       "date": "2000-04-04",
       "idObj": 4146,
       "text": "dvpdf/auto/2000-028-1.txt",
-      "textSha256": "0439651e1add3072cd48e8a8ed9af08b6d2230bfeecfdcd0e7c9567bbb7e70dc"
+      "textSha256": "377108848b3a11fe394fb8dd210c7efc0ecdebecb71b902256035fcec4da8c70"
      }
     },
     {
@@ -3472,7 +3323,7 @@
      "date": "1999-04-02",
      "idObj": 4763,
      "text": "dvpdf/auto/1999-030-5.txt",
-     "textSha256": "5715e65c0769d386fe61c00ab4508ed35b96893533351654cd5becd8c461c3e3",
+     "textSha256": "f65f170dfa3025a7d064c88ddc458be8889a0913a6efe92fd833de340a536b03",
      "denominate": true
     }
    },
@@ -3594,7 +3445,7 @@
      "date": "1999-07-27",
      "idObj": 5092,
      "text": "dvpdf/auto/1999-067-1.txt",
-     "textSha256": "7ba2c8f7417bf64f5b6cc97d907c1fafbbbd293c307826c4db7dbd6f0375d132"
+     "textSha256": "6a6e60b9b59164d45bda8c72cc959281da28836d2cde59c0847af9ab478acc14"
     }
    },
    "amendments": [
@@ -3623,7 +3474,7 @@
       "date": "2001-04-06",
       "idObj": 3763,
       "text": "dvpdf/auto/2001-034-2.txt",
-      "textSha256": "0f92c20117e122c445bd61222a3fba8e080b16ba0440c3f01f782b572cc5512a",
+      "textSha256": "770eac0fced8fc6c73f862a032f3d44d72f68701b34c23cb02c8e866ba946ea4",
       "ocr": true
      }
     },
@@ -3638,7 +3489,7 @@
       "date": "2001-04-24",
       "idObj": 3770,
       "text": "dvpdf/auto/2001-041-15.txt",
-      "textSha256": "31f6a049a646b34c0eca24e490ee062c624488f9ad8f3581c7a2e2b9ce333bea",
+      "textSha256": "511240498a87839ac9b23ef4b09f61c70156c539785d4220a74163d33f954cd0",
       "ocr": true
      }
     },
@@ -3739,7 +3590,7 @@
       "date": "2000-01-04",
       "idObj": 4097,
       "text": "dvpdf/auto/2000-001-0.txt",
-      "textSha256": "1f6c858b1c7743c6c9c2010e61a41fc9be0922226fb081f9a5a0c699523d8c60"
+      "textSha256": "dc5a424183bd5454fade75dc450efa76152b27ee5660e629bf462f83b59d2291"
      }
     },
     {
@@ -3753,7 +3604,7 @@
       "date": "2000-12-29",
       "idObj": 4484,
       "text": "dvpdf/auto/2000-108-0.txt",
-      "textSha256": "bba7e1571c6eafb284df297baa8408a5ec2f8f66d345ec9a0335f98d821e9f0b"
+      "textSha256": "4b4d91e52b3efbe9b73582f80da6f1605a7723bc12b796ab19cf4667c14b2b9e"
      }
     },
     {
@@ -3781,7 +3632,7 @@
       "date": "2002-12-29",
       "idObj": 3991,
       "text": "dvpdf/auto/2002-120-0.txt",
-      "textSha256": "0906a3063440f67f15642b6417c4ef22545033d12f7f31d41c1fdabd4559f738"
+      "textSha256": "3870de362069da4514a78d5a39a5bb0cbb69fb8bc1dd2f56c0f6433d65b73699"
      }
     }
    ],
@@ -4103,7 +3954,7 @@
       "date": "2001-11-16",
       "idObj": 3892,
       "text": "dvpdf/auto/2001-098-0.txt",
-      "textSha256": "30b12b6d08d77b362f70eb34f3c3fccc53a3298b3ed39c180ef571755590fbfc",
+      "textSha256": "883d978fa1ed2ce731aae43b341be2385423fe25b646cef72288217149184449",
       "ocr": true
      }
     }
@@ -4276,7 +4127,7 @@
       "date": "2002-01-04",
       "idObj": 3546,
       "text": "dvpdf/auto/2002-001-2.txt",
-      "textSha256": "789195342258fb464cfa60c08951718d82979abd02549dbbc954ed10033136af",
+      "textSha256": "0451571231df058bd162658d7685c344ed83fa6841861b50bf1e978c89db57c8",
       "ocr": true
      }
     },
@@ -4415,7 +4266,7 @@
       "date": "2001-11-16",
       "idObj": 3892,
       "text": "dvpdf/auto/2001-098-0.txt",
-      "textSha256": "30b12b6d08d77b362f70eb34f3c3fccc53a3298b3ed39c180ef571755590fbfc",
+      "textSha256": "883d978fa1ed2ce731aae43b341be2385423fe25b646cef72288217149184449",
       "ocr": true
      }
     },
@@ -4470,7 +4321,7 @@
   },
   "2000-108:закон за задължителното депозиране на печатни и други произведения и за обявяване на разпространителите и доставчиците на медийни услуги": {
    "id": "2000-108:закон за задължителното депозиране на печатни и други произведения и за обявяване на разпространителите и доставчиците на медийни услуги",
-   "title": "Закон за задължителното депозиране на печатни и други произведения и за обявяване на разпространителите и доставчиците на медийни услуги",
+   "title": "Закон за задължителното депозиране на печатни и други произведения",
    "status": "held",
    "reason": "base issue бр. 108/2000: the law's УКАЗ not found among 8 acts",
    "unresolved": [],
@@ -4482,7 +4333,7 @@
   },
   "2001-12:закон за националния дарителски фонд 13 века българия": {
    "id": "2001-12:закон за националния дарителски фонд 13 века българия",
-   "title": "Закон за националния дарителски фонд „13 века България“",
+   "title": "Закон за Националния дарителски фонд „13 века България“",
    "status": "ok",
    "reason": null,
    "base": {
@@ -4504,7 +4355,7 @@
   },
   "2001-34:закон за електронния документ и електронните удостоверителни услуги": {
    "id": "2001-34:закон за електронния документ и електронните удостоверителни услуги",
-   "title": "Закон за електронния документ и електронните удостоверителни услуги",
+   "title": "Закон за електронния документ и електронния подпис",
    "status": "held",
    "reason": "1 of 1 amending issues before 2003 not read: бр. 112/2001",
    "unresolved": [
@@ -4566,7 +4417,7 @@
       "date": "2002-12-29",
       "idObj": 3991,
       "text": "dvpdf/auto/2002-120-0.txt",
-      "textSha256": "0906a3063440f67f15642b6417c4ef22545033d12f7f31d41c1fdabd4559f738"
+      "textSha256": "3870de362069da4514a78d5a39a5bb0cbb69fb8bc1dd2f56c0f6433d65b73699"
      }
     }
    ],
@@ -4587,7 +4438,7 @@
      "date": "2001-04-24",
      "idObj": 3770,
      "text": "dvpdf/auto/2001-041-15.txt",
-     "textSha256": "31f6a049a646b34c0eca24e490ee062c624488f9ad8f3581c7a2e2b9ce333bea",
+     "textSha256": "511240498a87839ac9b23ef4b09f61c70156c539785d4220a74163d33f954cd0",
      "ocr": true
     }
    },
@@ -4671,7 +4522,7 @@
      "date": "2002-01-04",
      "idObj": 3546,
      "text": "dvpdf/auto/2002-001-2.txt",
-     "textSha256": "789195342258fb464cfa60c08951718d82979abd02549dbbc954ed10033136af",
+     "textSha256": "0451571231df058bd162658d7685c344ed83fa6841861b50bf1e978c89db57c8",
      "ocr": true
     }
    },
@@ -4693,7 +4544,7 @@
      "date": "2002-03-19",
      "idObj": 3574,
      "text": "dvpdf/auto/2002-028-1.txt",
-     "textSha256": "8a4e76b3ed7e38d3ea0510fc7657ef43ca59ef5b1339b865d2d55be13bece7fe"
+     "textSha256": "b36fbd7d143b699ac0c0ae23a0a987ed05eecfa3134d45ceca197560b87657c5"
     }
    },
    "amendments": [
@@ -4741,7 +4592,7 @@
      "date": "2002-04-30",
      "idObj": 3591,
      "text": "dvpdf/auto/2002-045-1.txt",
-     "textSha256": "3f03da2503dcefed185a3724d281af7084bfcd6ce4a538865ff813600ea7f3cf"
+     "textSha256": "2d72d9225c714691fcb1c6dcc5f1ddf2ed28d296942d5d03a2455c441c84dc1c"
     }
    },
    "amendments": [],
@@ -4840,7 +4691,7 @@
       "date": "2002-12-29",
       "idObj": 3991,
       "text": "dvpdf/auto/2002-120-0.txt",
-      "textSha256": "0906a3063440f67f15642b6417c4ef22545033d12f7f31d41c1fdabd4559f738"
+      "textSha256": "3870de362069da4514a78d5a39a5bb0cbb69fb8bc1dd2f56c0f6433d65b73699"
      }
     }
    ],

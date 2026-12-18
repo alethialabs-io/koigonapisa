@@ -354,6 +354,13 @@ def _act_before_exception(
     return None
 
 
+#: "… и Регламент (ЕС) 2016/679", ", Закона за …": another act named after one
+_ANOTHER_ACT_RE = re.compile(
+    r"\s*(?:,|\bи\b|\bили\b)\s*(?:Закона|Кодекса|Регламент|Директива|Наредба|Правилника|"
+    r"Конвенция|Договора)\b"
+)
+
+
 def _act_tail(
     text: str, pos: int, registry: Registry, self_slug: str
 ) -> tuple[str, str | None, int, bool] | None:
@@ -368,12 +375,24 @@ def _act_tail(
             mg = re.match(r",?\s+(?=(?:Закона|Кодекса)\s+(?:за|на)\s)", text[pos:])
             if mg is not None:
                 at = pos + mg.end()
+                got: tuple[str, str | None, int, bool] | None = None
                 if nm := registry.match_at(text, at):
-                    return nm.slug, nm.text, nm.end, nm.slug == self_slug
-                if (on := registry.match_outside(text, at)) is not None:
-                    return on[1] or UNRESOLVED, on[0], at + len(on[0]), False
-                if mu := _UNKNOWN_ACT_RE.match(text, at):
-                    return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
+                    got = nm.slug, nm.text, nm.end, nm.slug == self_slug
+                elif (on := registry.match_outside(text, at)) is not None:
+                    got = on[1] or UNRESOLVED, on[0], at + len(on[0]), False
+                elif mu := _UNKNOWN_ACT_RE.match(text, at):
+                    got = UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
+                if (
+                    got is not None
+                    and mg.group(0).startswith(",")
+                    and _ANOTHER_ACT_RE.match(text, got[2])
+                ):
+                    # "при условията на чл. 251б – 251и, Закона за защита на личните данни
+                    # и Регламент (ЕС) 2016/679" (ЗЕС чл. 73, ал. 4, т. 1, б. „г“; AI
+                    # review round 5): a list of what applies, the act one more member
+                    return None
+                if got is not None:
+                    return got
             return None
         at = pos + ma.end()
         if nm := registry.match_at(text, at):

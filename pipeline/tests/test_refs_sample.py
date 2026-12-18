@@ -320,3 +320,13 @@ def test_articles_after_an_alinea_in_one_list(registry):
                               ("auto", "chl-16")]  # fmt: skip
     assert got("по чл. 5, ал. 2, 3 и 7 се", registry, src="чл. 9", exists=ex) == [
         ("auto", "chl-5/al-2"), ("auto", "chl-5/al-3"), ("auto", "chl-5/al-7")]  # fmt: skip
+
+
+def test_an_act_after_a_comma_in_a_list_of_acts_is_another_member(registry):
+    """ЗЕС чл. 73, ал. 4, т. 1, б. „г“: „при условията на чл. 251б – 251и, Закона за защита на
+    личните данни и Регламент (ЕС) 2016/679“: ЗЕС's own articles (AI review round 5, cause 8)."""
+    text = ("създаване на възможности за прихващане на електронни съобщения при условията на "
+            "чл. 251б – 251и, Закона за защита на личните данни и Регламент (ЕС) "
+            "2016/679;")  # fmt: skip
+    rs = got(text, registry, src="чл. 73, ал. 4, т. 1, буква „г“", act="zes")
+    assert {a for a, _ in rs} == {"zes"}

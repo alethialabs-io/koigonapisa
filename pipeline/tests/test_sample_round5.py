@@ -1068,9 +1068,9 @@ def test_sections_whose_sign_the_ocr_read_as_a_digit() -> None:
     """ДВ бр. 1/2002 (ЗЗЛД) and бр. 41/2001 (ЗРА), cut from the issue PDFs: „61. По смисъла на
     този закон:“ is § 1 ДР, „52.“ § 2, and „… от лодка. 5 2. Лицата …“ a § run on; a point
     52 after a point 51 stays a point (AI review round 5, causes 1 and 2)."""
-    from murtvi.parse.dvpdf import _sections_read_as_digits
+    from murtvi.parse.dvpdf import sections_read_as_digits
 
-    got = _sections_read_as_digits([
+    got = sections_read_as_digits([
         "Чл. 43. Текст.", "ДОПЪЛНИТЕЛНА РАЗПОРЕДБА", "61. По смисъла на този закон:",
         "1. „Обработване“ е всяка операция.", "2. „Чепаре“ е ръчен уред. 5 2. Лицата отглеждат.",
         "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "53. (1) В едномесечен срок.",
@@ -1080,7 +1080,7 @@ def test_sections_whose_sign_the_ocr_read_as_a_digit() -> None:
                        "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
                        "§ 3. (1) В едномесечен срок."]  # fmt: skip
     points = ["ДОПЪЛНИТЕЛНИ РАЗПОРЕДБИ", "§ 1. По смисъла:", "51. точка.", "52. точка."]
-    assert _sections_read_as_digits(points) == points
+    assert sections_read_as_digits(points) == points
 
 
 def test_new_paragraphs_opened_on_the_instructions_own_line() -> None:

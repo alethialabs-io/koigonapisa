@@ -334,7 +334,7 @@ def lines_between(raw: list[str], i0: int, i1: int, vocab: set[str] | None = Non
             split += [m["body"], m["head"]]
             continue
         split.append(x)
-    out = _sections_read_as_digits(split)
+    out = sections_read_as_digits(split)
     # Word-HTML materials set an amendment's quoted new text on lines of its own
     # ("Създава се ал. 2:" / "„(2) …“"); the issue runs it on after the colon
     return [y for x in out for y in _split_new_text(x)]
@@ -346,22 +346,20 @@ _SEC_AS_DIGIT_RE = re.compile(r"^[56Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=\S)")
 _SEC_RUN_IN_RE = re.compile(r"(?<=[.;:“])\s+[56Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=[„А-Я(])")
 
 
-def _sections_read_as_digits(lines: list[str]) -> list[str]:
+def sections_read_as_digits(lines: list[str]) -> list[str]:
     """The §§ of the final zones, their sign read as a digit: one § after another, numbered
     on from the last (a point of a list goes on from the point before it instead)."""
     out: list[str] = []
     want: int | None = None  # the § expected next, inside a zone
     for line in lines:
-        pieces = [line]
-        if want is not None:
-            # a § run on after the last sentence of the one before
-            m = _SEC_RUN_IN_RE.search(line)
-            if m and m.group(1).isdigit() and int(m.group(1)) == want:
-                pieces = [line[: m.start()], line[m.start() :].strip()]
-        for x in pieces:
+        rest: str | None = line
+        while rest is not None:
+            x, rest = rest, None
             if re.search(_ZONE, x, re.IGNORECASE) and x.isupper():
                 want = want or 1
-            elif want is not None:
+                out.append(x)
+                continue
+            if want is not None:
                 sec = re.match(r"^§\s*(\d+)", x)
                 m = _SEC_AS_DIGIT_RE.match(x)
                 prev = re.match(r"^(\d+)\.", out[-1]) if out else None
@@ -374,9 +372,17 @@ def _sections_read_as_digits(lines: list[str]) -> list[str]:
                     and int(m.group(1)) == want
                     and not (prev and whole and int(prev.group(1)) + 1 == int(whole.group(1)))
                 ):
-                    out.append(f"§ {want}. {x[m.end() :]}")
+                    x = f"§ {want}. {x[m.end() :]}"
                     want += 1
-                    continue
+                # a § run on after the last sentence of the one before
+                for r in _SEC_RUN_IN_RE.finditer(x):
+                    if (
+                        r.group(1).isdigit()
+                        and int(r.group(1)) == want
+                        and not re.search(r"(?:\b[Чч]л|\bал|\bт|§)\.$", x[: r.start()])
+                    ):
+                        x, rest = x[: r.start()], x[r.start() :].strip()
+                        break
             out.append(x)
     return out
 

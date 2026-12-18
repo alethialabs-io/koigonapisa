@@ -97,7 +97,7 @@ from murtvi.parse.amending import (
     classify_text,
     extract_in_force,
 )
-from murtvi.parse.dvpdf import denominate_leva
+from murtvi.parse.dvpdf import denominate_leva, sections_read_as_digits
 from murtvi.parse.ks import is_vas_ruling, ks_ops
 from murtvi.parse.normalize import normalize_inline
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
@@ -188,7 +188,9 @@ def load_pdf_lines(spec: dict[str, Any]) -> list[str]:
     text: str = path.read_text(encoding="utf-8")
     if (got := sha256_text(text)) != spec["textSha256"]:
         raise ValueError(f"ДВ PDF text {path}: sha256 {got} != recorded {spec['textSha256']}")
-    lines: list[str] = text.splitlines()
+    # a § whose sign the OCR read as a digit („61. По смисъла на този закон:“, ДВ бр. 1/2002,
+    # ЗЗЛД): read as a § here too, the committed cut staying as it was made
+    lines: list[str] = sections_read_as_digits(text.splitlines())
     if spec.get("denominate"):
         lines = [denominate_leva(x) for x in lines]
     return lines

@@ -1,0 +1,180 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Engine causes of the held-back automatic laws, round 1 (`scale-heldback-1`, docs/SCALE.md).
+
+Each test is one ДВ form a held-back law's failed steps showed; the base and the amending
+act are cut down to the units it needs."""
+
+from __future__ import annotations
+
+from murtvi.amend.engine import ActState, Change, Step, apply_group
+from murtvi.amend.instructions import ops_for_act, split_instructions
+from murtvi.model import Segment
+from murtvi.parse.structure import parse_structure
+
+TITLE = "Закон за примерните препратки"
+
+
+def _run(base: list[str], zid: list[str]) -> tuple[ActState, list[Step]]:
+    st = ActState.from_parsed(parse_structure(["ЗАКОН", "за примерните препратки", *base])[0],
+                              "base")  # fmt: skip
+    head = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки"]
+    tops = split_instructions([*head, *zid, "Законът е приет от 99-ото Народно събрание."])
+    located, _ = ops_for_act(tops, own=True, target_title=TITLE)
+    groups: dict[str, list] = {}
+    for loc in located:
+        groups.setdefault(loc.top.label, []).append(loc.op)
+    steps: list[Step] = []
+    for i, ops in enumerate(groups.values(), start=1):
+        ch = Change("amended", "zid", (Segment(t="sec", n=i),), f"§ {i}")
+        steps += apply_group(st, [(o, ch) for o in ops])
+    return st, steps
+
+
+def _ok(steps: list[Step]) -> None:
+    assert [(s.op.raw, s.reason) for s in steps if not s.ok] == []
+
+
+def _live(st: ActState) -> dict[str, str]:
+    return {n.slug: n.heading or n.text for n in st.ordered() if n.status == "live"}
+
+
+def test_the_text_to_the_end_of_a_sentence() -> None:
+    """ДВ бр. 40/2007, § 1 (ЗВВ (1998) чл. 4, т. 1): „в изречение първо след думата „рецепта“
+    се поставя точка и текстът до края се заличава, а изречение второ се изменя така: …“:
+    the end of sentence one, not of the point; sentence two is still there to change."""
+    st, steps = _run(
+        ["Чл. 4. Ветераните имат право на:",
+         "1. лекарства по лична рецепта, като заплащат 25 на сто. Останалите 75 на сто са за "
+         "сметка на бюджета;"],
+        ["§ 1. В чл. 4, т. 1 в изречение първо след думата „рецепта“ се поставя точка и "
+         "текстът до края се заличава, а изречение второ се изменя така: „Средствата са за "
+         "сметка на държавния бюджет“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert st.nodes["chl-4/t-1"].text.startswith(
+        "лекарства по лична рецепта. Средствата са за сметка на държавния бюджет"
+    )
+
+
+def test_na_kraya_for_nakraya() -> None:
+    """ДВ бр. 54/2002, § 6 (ЗБДС чл. 60): „В чл. 60 на края се поставя запетая и се добавя
+    „…“."""
+    st, steps = _run(["Чл. 60. Документите се издават."],
+                     ["§ 1. В чл. 60 на края се поставя запетая и се добавя „с изключение на "
+                      "тези по чл. 59“."])  # fmt: skip
+    _ok(steps)
+    assert st.nodes["chl-60"].text == "Документите се издават, с изключение на тези по чл. 59."
+
+
+def test_the_new_point_on_the_instructions_own_line() -> None:
+    """ДВ бр. 103/2004, § 2 (ЗБДС): „В § 1 „Допълнителна разпоредба“ се създава т. 15: „15.
+    „Членове на семействата“ са …“ on one line."""
+    st, steps = _run(
+        ["Чл. 1. Едно.", "ДОПЪЛНИТЕЛНА РАЗПОРЕДБА", "§ 1. По смисъла на този закон:",
+         "1. „Едно“ е едно.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 2. В сила."],
+        ["§ 1. В § 1 „Допълнителна разпоредба“ се създава т. 2: „2. „Членове на семействата“ "
+         "са съпрузите.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert st.nodes["dr/par-1/t-2"].text == "„Членове на семействата“ са съпрузите."
+
+
+def test_a_zone_created_with_its_paragraphs() -> None:
+    """ДВ бр. 71/2003, § 5 (ЗСКИ): „След чл. 14 се създават „Допълнителни разпоредби“ с нови
+    §1 и 2:“ in a law whose ПЗР has a § 1 and a § 2: the new §§ are the ДР's."""
+    st, steps = _run(
+        ["Чл. 14. Четиринадесет.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 1. В сила.",
+         "§ 2. Изпълнение."],
+        ["§ 5. След чл. 14 се създават „Допълнителни разпоредби“ с нови §1 и 2:",
+         "„§ 1. (1) Агенцията за приватизация е органът.", "(2) Друго.",
+         "§ 2. Агенцията за приватизация е второ.“",
+         "§ 6. В § 1, ал. 1 от допълнителните разпоредби след думите „Агенцията за "
+         "приватизация“ се добавя „и следприватизационен контрол“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert st.nodes["dr/par-1/al-1"].text.startswith("Агенцията за приватизация и след")
+    assert st.nodes["pzr/par-1"].text == "В сила."
+
+
+def test_changed_thus_by_its_letters() -> None:
+    """ДВ бр. 49/1999, § 13, т. 1 (ЗВСГЗГФ): „Параграф 3 се изменя така: а) досегашният текст
+    става ал. 1; б) създава се ал. 2: „(2) …““: no new text of its own, the changes are its
+    letters."""
+    st, steps = _run(
+        ["Чл. 1. Едно.", "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 2. В сила.",
+         "§ 3. Продажбата е свободна."],
+        ["§ 13. В преходните и заключителните разпоредби се правят следните изменения и "
+         "допълнения:", "1. Параграф 3 се изменя така:", "а) досегашният текст става ал. 1;",
+         "б) създава се ал. 2:", "„(2) При продажба се прилага чл. 33.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["pzr/par-3/al-1"] == "Продажбата е свободна."
+    assert _live(st)["pzr/par-3/al-2"] == "При продажба се прилага чл. 33."
+
+
+_ZEZ = ["Глава първа", "ОБЩИ", "Чл. 1. Едно.", "Глава втора", "ДЕЙНОСТ", "Чл. 2. Две.",
+        "Глава трета", "СЪВЕТ", "Чл. 3. Три.", "ДОПЪЛНИТЕЛНА РАЗПОРЕДБА",
+        "§ 1. По смисъла на този закон:", "1. „Едно“ означава едно.",
+        "2. „Две“ означава две.", "3. „Три“ означава риск.",
+        "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 2. В сила.", "§ 3. Изпълнение."]  # fmt: skip
+
+
+def test_the_sole_paragraph_of_a_zone() -> None:
+    """ДВ бр. 112/2001, § 22 (ЗЕЗ): „В допълнителната разпоредба …: 1. Досегашният § 1 става
+    параграф единствен. 2. Точка 2 се изменя така: …“, and later „В параграф единствен на
+    допълнителната разпоредба се създават т. …“ (бр. 92/2004): the zone's one §, § 1."""
+    st, steps = _run(_ZEZ, [
+        "§ 22. В допълнителната разпоредба се правят следните изменения и допълнения:",
+        "1. Досегашният § 1 става параграф единствен.", "2. Точка 2 се изменя така:",
+        "„2. „Две“ е друго.“", "3. Създава се нова т. 3:", "„3. „Нова“ е нова.“",
+        "4. Досегашната т. 3 става т. 4 и в нея думата „означава“ се заменя с „е“.",
+        "§ 24. Параграфи 2 и 3 се отменят.",
+        "§ 25. В параграф единствен на допълнителната разпоредба се създава т. 5:",
+        "„5. „Пет“ е пет.“"])  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["dr/par-1/t-2"] == "„Две“ е друго."
+    assert live["dr/par-1/t-3"] == "„Нова“ е нова."
+    assert live["dr/par-1/t-4"] == "„Три“ е риск."
+    assert live["dr/par-1/t-5"] == "„Пет“ е пет."
+
+
+def test_a_chapters_heading_struck_and_a_zones_title_struck() -> None:
+    """ДВ бр. 112/2001 (ЗЕЗ): „§ 5. Наименованието „Глава втора Дейност …“ се заличава.“ (the
+    articles go on in глава първа), „§ 13. Досегашната глава трета става глава втора.“, „§ 23.
+    Заглавието „Преходни и заключителни разпоредби“ се заличава.“ (a zone is no unit)."""
+    st, steps = _run(_ZEZ, [
+        "§ 5. Наименованието „Глава втора Дейност“ се заличава.",
+        "§ 13. Досегашната глава трета става глава втора.",
+        "§ 23. Заглавието „Преходни и заключителни разпоредби“ се заличава."])  # fmt: skip
+    _ok(steps)
+    assert st.nodes["glava-2"].heading == "СЪВЕТ" and st.nodes["glava-2"].status == "live"
+    assert st.nodes["chl-2"].parent == "glava-1"
+    assert st.nodes["chl-3"].parent == "glava-2"
+
+
+def test_a_chapter_replaced_whole() -> None:
+    """ДВ бр. 95/2005, § 2 and § 33 (ЗИ): „Глава втора се изменя така: „Глава втора …“" and
+    „В глава шеста раздел III се изменя така: „Раздел III …“": the heading with every unit
+    under it; later laws amend the new articles (чл. 10а, 10е of ЗИ)."""
+    st, steps = _run(
+        ["Глава първа", "ОБЩИ", "Чл. 1. Едно.", "Глава втора", "УПРАВЛЕНИЕ", "Чл. 8. Осем.",
+         "Чл. 9. Девет.", "Глава трета", "ДРУГИ", "Чл. 11. Единадесет.", "Глава шеста",
+         "БУТИЛКИ", "Раздел I", "Първи", "Чл. 60. Шестдесет.", "Раздел III", "Трети",
+         "Чл. 67. Стар.", "Чл. 68. Стар 68.", "Раздел IV", "Четвърти", "Чл. 70. Седемдесет."],
+        ["§ 2. Глава втора се изменя така:", "„Глава втора", "ДЪРЖАВНО УПРАВЛЕНИЕ",
+         "Раздел I", "Политика", "Чл. 8. (1) Нов осем.", "(2) Още.", "Раздел II", "Органи",
+         "Чл. 10. Нов десет.", "Чл. 10а. Десет а.“",
+         "§ 3. В чл. 10а думите „Десет а“ се заменят с „Десет А“.",
+         "§ 33. В глава шеста раздел III се изменя така:", "„Раздел III", "Одобряване",
+         "Чл. 67. Нов.", "Чл. 69. Уведомяват.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["glava-2"] == "ДЪРЖАВНО УПРАВЛЕНИЕ" and live["chl-10a"] == "Десет А."
+    assert "chl-9" not in live and "chl-68" not in live
+    assert st.nodes["chl-10"].parent == "glava-2/razdel-2"
+    assert live["glava-6/razdel-3"] == "Одобряване" and live["chl-67"] == "Нов."
+    assert st.nodes["chl-69"].parent == "glava-6/razdel-3"
+    assert st.nodes["chl-70"].parent == "glava-6/razdel-4"

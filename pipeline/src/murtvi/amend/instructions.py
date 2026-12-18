@@ -111,6 +111,11 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     return depth
 
 
+#: "Параграф 3 се изменя така:" with no quote after it
+_CHANGED_THUS_RE = re.compile(
+    r"^((?:Член|Параграф|Алинея|Точка|Чл\.|§|Ал\.|Т\.)\s*\S+?)"
+    r"\s+се\s+изменя\s+така\s*:$"
+)
 _QART_RE = re.compile(r"^„?Чл\.\s*(\d+)([а-я]*)\.")
 _VERB_RE = re.compile(
     r"\bсе\s+(?:отменя|отменят|изменя|изменят|създава|създават|добавя|добавят|заличава|"
@@ -403,6 +408,16 @@ def ops_for_act(
         ins: Instruction, ctx: _Ctx, top: Instruction, before: list[AmendOp] | None
     ) -> list[AmendOp]:
         text = ins.text[:1].upper() + ins.text[1:]
+        if (
+            ins.children
+            and not ins.payload
+            and (m := _CHANGED_THUS_RE.match(text)) is not None
+            and any(_VERB_RE.search(c.text) or "става" in c.text for c in ins.children)
+        ):
+            # "1. Параграф 3 се изменя така: а) досегашният текст става ал. 1; б) създава се
+            # ал. 2: „(2) …“" (ДВ бр. 49/1999, § 13, ЗВСГЗГФ): no new text of its own, the
+            # changes are its letters, as after "се правят следните изменения"
+            text = f"В {m.group(1)[:1].lower()}{m.group(1)[1:]} се правят следните изменения:"
         ops, sub = classify_text(
             text,
             ctx,

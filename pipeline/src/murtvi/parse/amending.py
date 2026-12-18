@@ -297,11 +297,12 @@ RE_INSERT_WORDS_LOOSE = _rx(
     + r"се\s+добавя(?:т)?\s+„(?P<new>.+)“"
 )
 #: "накрая на изречение първо се поставя запетая и се добавя „…“" (ДВ бр. 62/2016, § 142);
-#: "на края на изречение първо …" (ДВ бр. 33/2016, § 10, ЗБН чл. 48, ал. 1)
+#: "на края на изречение първо …" (ДВ бр. 33/2016, § 10, ЗБН чл. 48, ал. 1); "В чл. 60 на края
+#: се поставя запетая и се добавя „…“" (ДВ бр. 54/2002, § 6, ЗБДС)
 _END = (
     r"(?:(?:накрая|(?:на|в)\s+края)\s+на\s+изречение\s+"
     r"(?P<endsent>първо|второ|трето|четвърто|пето)"
-    r"|накрая|в\s+края(?:\s+на\s+(?:изречението|текста))?)"
+    r"|накрая|(?:в|на)\s+края(?:\s+на\s+(?:изречението|текста))?)"
 )
 #: "… като в него накрая се добавят думите „на осиновяващия с детето“" (ДВ бр. 106/2023,
 #: § 15): "думите" may stand before the words added; "В наименованието на глава пета накрая се
@@ -726,6 +727,10 @@ class _Ctx:
     #: "В останалите текстове на закона:" / "Навсякъде в закона:" (ДВ бр. 8/2011, § 7, ЗВД):
     #: the points below change words throughout the act
     everywhere: bool = False
+    #: The context is a zone named in the singular ("В допълнителната разпоредба се правят
+    #: следните изменения: … 2. Точка 2 се изменя така:", ДВ бр. 112/2001, § 22, ЗЕЗ): a
+    #: point or an алинея named below it is of the zone's one §, its § 1
+    sole: bool = False
 
 
 _ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложени", regex.I)
@@ -813,7 +818,7 @@ def _read_annex(text: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
 def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     """Strip a leading "В <act> (обн. …)" / "В чл. X, ал. Y" / "В <zone>" context."""
     ctx = _Ctx(inherited.act, inherited.path, inherited.zone, inherited.stacked, inherited.many,
-               inner=inherited.inner)  # fmt: skip
+               inner=inherited.inner, sole=inherited.sole)  # fmt: skip
     # "ВЗакона за банковата несъстоятелност (обн., …)" (sic, ДВ бр. 98/2014, § 9)
     rest = regex.sub(r"^В(?=(?:Закона|Кодекса)\s)", "В ", text)
     if m := _CTX_ACT_RE.match(rest):
@@ -878,7 +883,8 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
             return _read_context("В " + rest[mi.end() :], ctx)
         return ctx, rest
     if (zm := _ZONE_RX.match(body)) is not None:
-        ctx = _Ctx(ctx.act, (), zone_from_match(zm), ctx.stacked)
+        ctx = _Ctx(ctx.act, (), zone_from_match(zm), ctx.stacked,
+                   sole=_SOLE_ZONE_RE.match(zm.group(0)) is not None)  # fmt: skip
         rest = body[zm.end() :].strip(" ,")
         # "В допълнителната разпоредба в § 1 се създават т. 9, 10 и 11:"
         if (mi := regex.match(r"^(?:във|в)\s+(?=(?:§|чл\.|параграф))", rest, regex.I)) is not None:
@@ -919,6 +925,10 @@ def _resolve(ctx: _Ctx, targets: list[Target]) -> list[Path]:
             else _merge(ctx.path, _apply_zone(p, ctx.zone))
             for p in _expand(targets)
         ]
+    if ctx.sole and not ctx.path and ctx.zone is not None:
+        one: Path = (Segment(t="sec", n=1, zone=ctx.zone),)
+        return [_merge(one, p) if p and p[0].t in ("para", "item") else _apply_zone(p, ctx.zone)
+                for p in _expand(targets)]  # fmt: skip
     return [_merge(ctx.path, _apply_zone(p, ctx.zone)) for p in _expand(targets)]
 
 
@@ -1189,6 +1199,12 @@ _UNIT_STRUCK_RE = regex.compile(
 )
 
 
+#: A zone named in the singular: it has one §
+_SOLE_ZONE_RE = regex.compile(r"^(?:допълнителната|преходната|заключителната)\s+разпоредба\b",
+                              regex.I)  # fmt: skip
+_SOLE_PAR_RE = regex.compile(r"(?<!\w)параграф\s+единствен(?!\w)", regex.I)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
@@ -1212,6 +1228,11 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     )
     # "Създава се чл. 251г.1:" (ДВ бр. 103/2016, ЗЕС): a stacked suffix printed with a dot
     head = regex.sub(r"(\b[Чч]л\.\s*\d+[а-я])\.(\d{1,2})\b(?![.,]\d)", r"\1\2", head)
+    # "Досегашният § 1 става параграф единствен.", "В параграф единствен на допълнителната
+    # разпоредба се създават т. 7 …", "Досегашният параграф единствен става § 1 и в него:"
+    # (ДВ бр. 112/2001, 92/2004, 41/2007, ЗЕЗ): the one § of its zone is its § 1, as a base
+    # act's "Параграф единствен." is read (parse.structure)
+    head = _SOLE_PAR_RE.sub("§ 1", head)
     text = _WORD_NUMBER_RE.sub(r"\1 ", head) + tail
     # "а след думите „Регламент 1060/2009“ и се добавя „както и в …“" (ДВ бр. 103/2012, §
     # 82, ЗКФН чл. 15, ал. 1, т. 15): a stray "и" before the verb
@@ -1485,6 +1506,24 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # (ДВ бр. 63/2017, § 37): the heading goes, its articles stay in the chapter
         op("repeal", targets=[(*ctx.path, h[0])], note="heading only")
         return ops, ctx
+    hc = regex.match(r"(?:[Нн]аименованието|[Зз]аглавието)\s+„(?P<h>[^„“]+)“\s+се\s+заличава\b",
+                     rest)  # fmt: skip
+    if hc is not None and not ctx.path and parse_zone(hc.group("h")) is not None:
+        # "Заглавието „Преходни и заключителни разпоредби“ се заличава." (ДВ бр. 112/2001, §
+        # 23, ЗЕЗ): a zone is no unit, its §§ stay
+        op("repeal", targets=[], note="zone heading")
+        return ops, ctx
+    if (
+        hc is not None
+        and not ctx.path
+        and (h := parse_heading(hc.group("h"))) is not None
+        and h[0].t == "chapter"
+    ):
+        # "Наименованието „Глава втора Дейност на Българската агенция за експортно
+        # застраховане“ се заличава." (ДВ бр. 112/2001, § 5, ЗЕЗ): the chapter's heading goes,
+        # its articles go on in the chapter before it
+        op("repeal", targets=[(h[0],)], note="heading only")
+        return ops, ctx
 
     consumed: list[tuple[int, int]] = []
 
@@ -1754,6 +1793,23 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             arts = _resolve(ctx, _citations(rest[hm.end() : mr.start()]))
             found.append((mr.start(), mr.end(), "replace",
                           {"payload": payload, "targets": [hp, *arts]}))  # fmt: skip
+        elif (
+            (
+                hw := regex.fullmatch(
+                    r"\s*((?:Глава|Раздел|глава|раздел)\s.+?)\s*", rest[: mr.start()]
+                )
+            )
+            and (h := parse_heading(hw.group(1)[:1].upper() + hw.group(1)[1:])) is not None
+            and not h[1].strip()
+            and (h[0].t == "chapter" or in_chapter)
+            and not ctx.act
+        ):
+            # "Глава втора се изменя така: „Глава втора …“" and "В глава шеста раздел III се
+            # изменя така: „Раздел III …“" (ДВ бр. 95/2005, § 2 and § 33, ЗИ): the heading and
+            # every unit under it, replaced by the new text
+            hp = (*ctx.path, h[0]) if h[0].t == "section" else (h[0],)
+            kw_h = {"payload": payload, "targets": [hp], "note": "whole heading"}
+            found.append((mr.start(), mr.end(), "replace", kw_h))
         else:
             found.append((mr.start(), mr.end(), "replace", {"payload": payload}))
     if (

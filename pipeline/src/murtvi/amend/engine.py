@@ -731,9 +731,16 @@ class ActState:
                 zone = zones.pop()
             return (p[0].model_copy(update={"zone": zone}), *p[1:])
 
+        made: str | None = None
+        if op.kind == "insert" and (
+            zr := re.search(r"се\s+създава(?:т)?\s+„([^“]*разпоредб[аи])“", op.raw)
+        ):
+            # "След чл. 14 се създават „Допълнителни разпоредби“ с нови § 1 и 2:" (ДВ бр.
+            # 71/2003, § 5, ЗСКИ), in an act whose ПЗР has a § 1 too: the zone created
+            made = parse_zone(zr.group(1))
         targets: list[Path] = []
         for t in op.targets:
-            got = fill(t)
+            got = fill(t, made)
             if (
                 got is t
                 and op.kind == "insert"
@@ -1658,6 +1665,17 @@ class ActState:
             if text[i - 1 : i] == "„" and text[j : j + 1] == "“":
                 j += 1  # "след думите „Гражданска отговорност“" in "застраховка „Гражданска
                 # отговорност“ или …" (ДВ бр. 43/2002, § 71): the quoted name stays whole
+            if (
+                op.sentence
+                and (sp := _sentence_span(text, op.sentence)) is not None
+                and sp[0] <= i < sp[1] < len(text)
+            ):
+                # "в изречение първо след думата „рецепта“ се поставя точка и текстът до
+                # края се заличава, а изречение второ се изменя така" (ДВ бр. 40/2007, § 1,
+                # ЗВВ (1998) чл. 4, т. 1): the end of that sentence, the next ones stay
+                own = re.search(r"[.;:,!?]\s*$", text[j : sp[1]])
+                mark = op.new or (own.group(0).strip() if own else ".")
+                return text[:j] + mark + " " + text[sp[1] :].lstrip()
             own = re.search(r"[.;:,]\s*$", text[j:])
             return text[:j] + (op.new or (own.group(0).strip() if own else ""))
         if op.kind == "delete-words" and text[i - 1 : i] == "/" and text[j : j + 1] == "/":
@@ -1852,6 +1870,13 @@ class ActState:
         m = re.search(r"(?:така|следния текст)\s*:\s*(„.*)$", op.raw)
         # "след чл. 479 се създава наименование „Раздел V Решение по …“." (ДВ бр. 63/2017)
         m = m or re.search(r"се\s+създава\s+наименование\s*:?\s*(„(?:Раздел|Глава)\s.*“)", op.raw)
+        # "В § 1 „Допълнителна разпоредба“ се създава т. 15: „15. „Членове на семействата“ са
+        # …“" (ДВ бр. 103/2004, § 2, ЗБДС): the new unit on the instruction's own line
+        m = m or (
+            re.search(r"(?:се\s+създава(?:т)?|[Сс]ъздава(?:т)?\s+се)\s[^„“:]*:\s*(„.*)$", op.raw)
+            if op.kind == "insert"
+            else None
+        )
         return [m.group(1)] if m else []
 
     def _replace_lead(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
@@ -1937,6 +1962,9 @@ class ActState:
         payload = self._payload(op)
         if not payload:
             raise StepError("no new text")
+        if op.note == "whole heading":
+            self._replace_whole_heading(op, change, step, payload)
+            return
         if op.heading:
             self._replace_heading(op, change, step, payload)
             return
@@ -2012,6 +2040,58 @@ class ActState:
                 )
                 self.nodes[node.slug] = node
                 step.touched.append(node.slug)
+
+    def _replace_whole_heading(
+        self, op: AmendOp, change: Change, step: Step, payload: list[str]
+    ) -> None:
+        """ "Глава втора се изменя така: „Глава втора … Раздел I … Чл. 8. … Чл. 10з. …“" (ДВ бр.
+        95/2005, § 2, ЗИ): the heading with every unit under it gives way to the new text.
+        A unit the new text keeps keeps its lineage; one it leaves out is gone from that day,
+        as the points an „Алинея 1 се изменя така“ leaves out (``_replace``)."""
+        t = op.targets[0]
+        head = self.live(t)
+        if head is None or len(op.targets) != 1:
+            raise StepError(f"target {path_slug(t)} does not exist")
+        pnodes = parse_payload(payload, t[:-1], None)
+        if not pnodes or pnodes[0].path != t:
+            got = path_slug(pnodes[0].path) if pnodes and pnodes[0].path else "nothing"
+            raise StepError(f"new text is for {got}, not {path_slug(t)}")
+        old = {n.slug: n for n in [head, *self._members(t)]}
+        for p in pnodes:
+            if (n := self.get(p.path)) is not None and n.status == "live" and n.slug not in old:
+                raise StepError(f"{n.slug} already exists outside {path_slug(t)}")
+        new = {path_slug(p.path) for p in pnodes}
+        for slug, n in old.items():
+            if slug in new:
+                del self.nodes[slug]
+            elif n.status == "live":
+                del self.nodes[slug]
+                step.touched.append(slug)
+        enact = self._enact()
+        under = head.parent
+        for p in pnodes:
+            prev = old.get(path_slug(p.path))
+            if p.path == t:
+                parent = head.parent
+            elif len(p.path) == 1:
+                parent = under
+            else:
+                parent = path_slug(p.path[:-1])
+            node = Node(
+                path=p.path,
+                text=p.text,
+                heading=p.heading if p.heading is not None else (prev.heading if prev else None),
+                lineage=prev.lineage if prev else self._fresh(),
+                consolidation="derived",
+                change=replace(change, type="amended" if prev else "inserted"),
+                parent=parent,
+                enactment=enact,
+                since=prev.since if prev else self.today,
+            )
+            self.nodes[node.slug] = node
+            if _is_heading(node):
+                under = node.slug
+            step.touched.append(node.slug)
 
     def _extra_siblings(self, targets: list[Path], roots: list[PNode]) -> list[Path]:
         """Roots of a new text past the last target, siblings of it, that do not exist yet."""
@@ -2704,6 +2784,9 @@ class ActState:
             step.touched.append(moved.slug)
 
     def _repeal(self, op: AmendOp, change: Change, step: Step) -> None:
+        if not op.targets and op.note == "zone heading":
+            step.warnings.append("a zone's heading struck: a zone is no unit, nothing to apply")
+            return
         if not op.targets:
             raise StepError("no target unit")
         for t in op.targets:
@@ -2731,9 +2814,18 @@ class ActState:
             # goes; its articles belong to the chapter
             for t in op.targets:
                 h = self.nodes[path_slug(t)]
+                into = h.parent or (path_slug(t[:-1]) if len(t) > 1 else None)
+                if into is None and len(t) == 1 and t[0].t == "chapter":
+                    # a глава's heading struck (ДВ бр. 112/2001, § 5, ЗЕЗ): its articles go
+                    # on in the глава before it
+                    order = [n for n in self.ordered() if n.status == "live"]
+                    k = order.index(h) if h in order else -1
+                    prev = next((n for n in reversed(order[:k]) if len(n.path) == 1
+                                 and n.path[0].t == "chapter"), None)  # fmt: skip
+                    into = prev.slug if prev is not None else None
                 for n in self.nodes.values():
                     if n.parent == h.slug:
-                        n.parent = h.parent or (path_slug(t[:-1]) if len(t) > 1 else None)
+                        n.parent = into
                 h.status = "repealed"
                 self._touch(h, change, step, "repealed")
             return

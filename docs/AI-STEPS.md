@@ -143,3 +143,20 @@ under the finer rule hold (1 false: ЗИСС чл. 13, a renumbering followed th
 replacement; 4 unsettled: the ДВ text shown is cut off), **12 of 20** „За проверка“ (5 range
 members, 2 rebuild or parse faults, 1 unsettled). No false finding rests on an AI-applied step
 (the finer pool cannot hold one: those findings are capped). The cap stays as it is.
+
+## On held-back round 1 (19.12.2026)
+
+Rebased on main b513706 (held-back round 1's code, ЗСч). Of the 579 stored keys only 5 dossiers
+were new on that base (2 accepted, 3 declined); the 22 left over from batch 50341443231 got
+proposals (13 accepted, 9 declined). Published batch: scale run 50374380106,
+`export-2026-12-19-50374380106`, as of 19.12.2026: 242 steps applied from proposals, 276
+declined, 0 pending, 240 failed steps superseded. **Held back 92 → 81** (round 1's batch alone,
+50338893673: 92 → 81; the applier adds no law on top of it, ЗВСГЗГФ being published by round 1
+already, and lowers ЗУЗСО 70 → 67 and ЗПСК 134 → 132). 226 automatic and 49 curated acts.
+Against main's export (compare run 50391403578): curated acts no finding new, healed or
+changed; automatic 7 new (round 1's: 3 into ЗБЛД § 9а ПЗР, 4 into ЗЗВВХВС), the ЗЕС one changed
+as above. Precision sample (run 50391414417, seed 20261229): **33 of 40** „Вероятно“ under the
+finer rule (5 ЗЕЗ citations of „т. … от Общите принципи по приложение № 2“ read as the
+article's points, 1 range member, 1 unsettled), **10 of 20** „За проверка“ (4 ЗЗВВХВС citations
+of REACH articles read as its own, 4 range members, 1 parse fault, 1 unsettled). None rests on
+an AI-applied step; the new misses are in the laws round 1 published.

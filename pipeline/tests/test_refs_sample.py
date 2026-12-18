@@ -358,3 +358,13 @@ def test_a_list_in_an_eu_acts_numbering_is_that_acts(registry):
     # the law's own articles before it stay the law's
     text = "по чл. 5 и чл. 7, ал. 2 от този закон и чл. 3 от Регламент (ЕО) № 1907/2006"
     assert ("zzvvhvs", "chl-5") in got(text, registry, src="чл. 35", act="zzvvhvs")
+
+
+def test_points_of_a_document_set_out_in_an_annex(registry):
+    """ЗЕЗ чл. 7, ал. 3: „доколкото в т. 14 - 16 от Общите принципи по приложение № 2 не е
+    предвидено друго“: points of that document, not of чл. 7, ал. 3 (sample 11)."""
+    text = ("В случаите на средносрочен и дългосрочен риск ал. 1 и 2 се прилагат, доколкото в "
+            "т. 14 - 16 от Общите принципи по приложение № 2 не е предвидено друго.")  # fmt: skip
+    rs = got(text, registry, src="чл. 7, ал. 3", act="zez")
+    assert [a for a, s in rs if s.startswith("chl-7/al-3")] == []
+    assert ("zez", "chl-7/al-1") in rs

@@ -323,6 +323,11 @@ def _by_promulgation(
     return (UNRESOLVED, tail[1], tail[2], False)
 
 
+#: "… от Общите принципи по приложение № 2": a document named, then the annex that holds it
+_OF_ANNEX_DOC_RE = re.compile(
+    r"\s*,?\s*(?:от|на)\s+(?P<doc>[А-Я][а-я]+(?:\s+[а-я]+){0,6}?\s+(?:по|към|в|съгласно)\s+"
+    r"[Пп]риложение(?:то)?(?:\s+№\s*\d+[а-я]?)?)"
+)
 #: A run of citations that ends in an EU act: "чл. 43 (1), (3) и (4), чл. 44 (1) и (2) и чл.
 #: 46 (1) и (2) от Регламент (ЕС) № 528/2012"
 _EU_RUN_RE = re.compile(
@@ -909,6 +914,11 @@ def extract_refs(
         elif tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
             tail = (target_act, act_text, mx.end(), False)
+        elif tail is None and (md := _OF_ANNEX_DOC_RE.match(text, end)) is not None:
+            # "в т. 14 - 16 от Общите принципи по приложение № 2" (ЗЕЗ чл. 7, ал. 3; sample
+            # 11): points of a document the act sets out in an annex
+            target_act, act_text = UNRESOLVED, md.group("doc")
+            tail = (target_act, act_text, md.end(), False)
         elif tail is None and _LATER_BASIS_RE.match(text, end) is not None and basis:
             # "Количествените прагове по чл. 58, ал. 7 за непенливо вино и бира от закона са:"
             # (ППЗДДС чл. 51а, ал. 8): "от закона" a few words on

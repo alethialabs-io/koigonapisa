@@ -660,3 +660,33 @@ def test_an_articles_designator_printed_before_the_paragraphs_an_op_names() -> N
     (s,) = apply_group(st_, [(new, ch(3))])
     assert s.ok, s.reason
     assert st_.nodes["chl-2/al-2"].text == "Нова."
+
+
+def test_a_new_al_2_makes_the_text_of_an_article_without_alineas_al_1() -> None:
+    # ЗЧРБ чл. 25 (ДВ бр. 36/2009, § 2): points and no алинеи; "Създава се ал. 2" and "в ал. 1
+    # … т. 3": the text and its points are ал. 1, with or without "Досегашният текст става
+    # ал. 1" after the insertion
+    lines = ["ЗАКОН", "за чужденците", "Чл. 25. Получават:", "1. едни;", "2. други.",
+             "Чл. 26. Друго."]  # fmt: skip
+    for explicit in (False, True):
+        st_ = ActState.from_parsed(parse_structure(lines)[0], "base")
+        ops = [(AmendOp("insert", "§ 2, т. 1", "Създава се ал. 2:", targets=[P("chl-25/al-2")],
+                        payload=["„(2) Нова.“"]), ch(2))]  # fmt: skip
+        if explicit:
+            ops.append((AmendOp("renumber", "§ 2, т. 2", "Досегашният текст става ал. 1.",
+                                targets=[], to=[P("chl-25/al-1")]), ch(2)))  # fmt: skip
+        t3 = AmendOp("insert", "§ 2, т. 3", "В ал. 1 се създава т. 3:",
+                     targets=[P("chl-25/al-1/t-3")], payload=["„3. трети.“"])  # fmt: skip
+        ops.append((t3, ch(2)))
+        steps = apply_group(st_, ops)
+        assert all(s.ok for s in steps), [s.reason for s in steps]
+        assert st_.get(P("chl-25/al-1")).text == "Получават:"  # type: ignore[union-attr]
+        for slug in ("chl-25/al-1/t-1", "chl-25/al-1/t-3", "chl-25/al-2"):
+            assert st_.live(P(slug)) is not None, slug
+
+
+def test_a_new_al_2_where_the_alineas_were_repealed_stays_as_it_was() -> None:
+    # an article whose ал. 1 and 2 once were there (repealed): no text moves
+    lines = ["ЗАКОН", "за чужденците", "Чл. 25. (1) Едно.", "(2) Две.", "Чл. 26. Друго."]
+    st_ = ActState.from_parsed(parse_structure(lines)[0], "base")
+    assert st_._paraless([P("chl-25/al-3")]) is None

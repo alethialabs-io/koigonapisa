@@ -5380,8 +5380,57 @@ acts:
       # бр. 113/2026 (16.12.2026, no in-force clause: in force 19.12.2026). § 32 amends § 30
       # and § 32 of the ПЗР of the ЗИД of бр. 72/2024, § 35 § 193 of the ПЗР of the ЗИД на КСО
       # of бр. 27/2026; § 33 and 34 are its own closing provisions: no step for any of them
-      - {idMat: 248403, idObj: 12779, parliament: 167625, short: ЗИД на ЗСч,
-         act: "Закон за изменение и допълнение на Закона за счетоводството"}
+      - idMat: 248403
+        idObj: 12779
+        parliament: 167625
+        short: ЗИД на ЗСч
+        act: "Закон за изменение и допълнение на Закона за счетоводството"
+        overrides:
+          # § 3 and § 4 replace the lev thresholds of чл. 19, ал. 2–5 and чл. 21, ал. 2–4,
+          # т. 1 and 2 with euro ones. ЗВЕРБ (ДВ бр. 70/2024, § 43, т. 2 and 3) had already
+          # rewritten those points with the same euro amounts: no „… лв.“ is left to replace
+          - {instruction: "§ 3, т. 1, б. „а“", quoted: "900 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 2 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 1, б. „б“", quoted: "1 800 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 2 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 2, б. „а“", quoted: "10 000 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 3 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 2, б. „б“", quoted: "20 000 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 3 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 3, б. „а“", quoted: "50 000 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 4 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 3, б. „б“", quoted: "100 000 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 4 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 4, б. „а“", quoted: "50 000 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 5 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 3, т. 4, б. „б“", quoted: "100 000 000 лв.", redundant: true,
+             reason: "чл. 19, ал. 5 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 4, т. 1, б. „а“", quoted: "10 000 000 лв.", redundant: true,
+             reason: "чл. 21, ал. 2 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 4, т. 1, б. „б“", quoted: "20 000 000 лв.", redundant: true,
+             reason: "чл. 21, ал. 2 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 4, т. 2, б. „а“", quoted: "50 000 000 лв.", redundant: true,
+             reason: "чл. 21, ал. 3 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 4, т. 2, б. „б“", quoted: "100 000 000 лв.", redundant: true,
+             reason: "чл. 21, ал. 3 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 4, т. 3, б. „а“", quoted: "50 000 000 лв.", redundant: true,
+             reason: "чл. 21, ал. 4 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          - {instruction: "§ 4, т. 3, б. „б“", quoted: "100 000 000 лв.", redundant: true,
+             reason: "чл. 21, ал. 4 reads in euro since ЗВЕРБ § 43 (бр. 70/2024), with the amount this § gives"}
+          # § 21: „думите „100 000 до 10 000 000 лв.“ се заменят с „51 100 до 5 112 900 евро““;
+          # чл. 68а, ал. 1 (ДВ бр. 61/2025, § 59) reads „не по-малко от 100 000 лв. и не повече
+          # от 10 000 000 лева“: the words quoted are not in the text
+          - instruction: "§ 21"
+            quoted: "100 000 до 10 000 000 лв."
+            old: "100 000 лв. и не повече от 10 000 000 лева"
+            new: "51 100 евро и не повече от 5 112 900 евро"
+            ambiguous: true
+            reason: >-
+              The quoted words do not stand in чл. 68а, ал. 1, which bounds the sanction with
+              „не по-малко от 100 000 лв. и не повече от 10 000 000 лева“. Read as meant: the
+              floor and the ceiling of that range become 51 100 and 5 112 900 евро (the first
+              pair of § 21 converts the fine the same way, „20 000 до 200 000 лв.“ → „10 200 до
+              102 250 евро“). A reader who takes the words literally leaves the sanction in leva.
     complete:
       through: "2026-12-18"
       evidence: >-

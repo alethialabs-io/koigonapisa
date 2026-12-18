@@ -643,6 +643,40 @@ renumbering read as a new text; ЗНСО → ЗДСл: „never existed“ befor
 in the export). „За проверка“: 13 of 20 hold, 5 are range members with live ends (signals by
 design), 2 unsettled (ЗПФ (1996) → ТЗ, a seed note).
 
+## Round 5 of precision: AI review round 5 (`scale-precision-5`)
+
+Fixed, each general and tested, from `docs/review-ai-round5-causes.md`:
+
+- **A § the OCR read as a digit.** „61. По смисъла на този закон:“, „… лодка. 5 2. Лицата …“
+  in the final zones of a pre-2003 PDF cut are § 1, § 2, numbered on from the last; the
+  committed cut is read so too (ЗЗЛД, ЗРА: their ДР § 1 is back; causes 1, 2).
+- **New алинеи opened on the instruction's line.** „В чл. 44 се създават ал. 7, 8 и 9: „(7) …“
+  with „(8) …“ below (ДВ бр. 37/2003, ЗЧРБ; cause 3).
+- **Words struck from a list another law added to.** Each citation struck, the list keeping
+  its „и“ (ЗГ ПЗР § 42, т. 2; cause 4).
+- **The points of ал. 1.** „З.по т. 8 и 9“, a „3.“ read as „З.“, after „по“ (ЗНЗ чл. 30а, ал. 2;
+  cause 5).
+- **A range written across an end already repealed.** Not misdirected by a later unit at
+  that number (ЗРА чл. 89, „чл. 56 - 78“; rule `range-gap`; cause 6).
+- **A lost dash.** „т. 13, 5, 6“ where the unit has fewer points and the list goes on higher
+  is „За проверка“ (ЗЕ чл. 152, ал. 1; cause 7).
+- **An act after a comma in a list of acts.** „чл. 251б – 251и, Закона за защита на личните
+  данни и Регламент …“: the articles are the citing act's (ЗЕС; cause 8).
+- **Points printed without their dot** in new text („1 незамърсени почви …;“, ЗПБ чл. 22б).
+
+Batch: scale run 50236156328, `export-2026-12-17-50236156328`, on main 3b46868, as of
+17.12.2026; compare run 50248023204. Curated acts (49): no finding new; ЗДАНС ДР § 1, т. 10
+healed (ЗЗЛД's ДР § 1 back); ЗП чл. 21б → ЗА чл. 19, ал. 6 lifted by its AI verdict.
+Headline: 187 → 188 „Вероятно“, median 7,5 → 7,5 years, over 10 years 80 → 81 (the lifted
+finding). Automatic: 7 new „За проверка“ (ЗРА and ЗЗЛД provisions now rebuilt), 8 healed (the
+round-5 false findings), 12 changed (AI verdicts).
+
+Sample (seed 20261227, sample run 50248380167; an AI reader against ДВ): **37 of 40
+„Вероятно“ under the finer rule hold, 1 false, 2 unsettled**. False: ЗФ чл. 34в, ал. 3, whose
+„ал. 8“ ДВ бр. 21/2024, § 19 replaced „навсякъде“ in чл. 34в. Unsettled: ЗНСО → ЗДСл and ЗДРДОПБГДСРСБНА → ТЗ,
+cited before the seed (both „За проверка“ in the export). „За проверка“: 19 of 20 hold (false:
+ЗАДС ПЗР § 12 → чл. 73, the раздел VI repeal of чл. 74 – 76).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

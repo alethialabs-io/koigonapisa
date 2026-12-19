@@ -116,7 +116,7 @@ def voids(dispositive: list[str], a: Act) -> bool:
     if a.kind == "konstitutsiya":
         names = {"Закона за изменение и допълнение на Конституцията"}
     for ln in dispositive:
-        if not re.match(r"^\s*(?:Обявява|ОБЯВЯВА)\b", ln):
+        if not re.match(r"^\s*(?:Обявява|ОБЯВЯВА|Установява)\b", ln):
             continue
         if "противоконституцион" in ln.lower() and any(n in ln for n in names):
             return True
@@ -146,6 +146,24 @@ def generate(
     for r in ks:
         if (r.get("date") or "") >= after and voids(r.get("dispositive") or [], a):
             amend[r["id_mat"]] = _entry(r, ks=True)
+    found = {(e["number"], e["year"]) for e in [*amend.values(), *zid.values()]}
+    # an issue of the history note that no act of it amends by role: an act of that issue that
+    # names the law with its note is the one („§ 12. В § 21 от преходните и заключителните
+    # разпоредби на Закона за българските документи за самоличност (обн., …) думите … се
+    # заменят …“, ДВ бр. 82/2006: the „на“ left the mention a citation)
+    # The one such act of its issue only: of several, which amends cannot be told
+    cites: dict[tuple[int, int], set[int]] = {}
+    for date, id_mat, role in a.seen:
+        r = records.get(id_mat)
+        if role != "ref" or r is None or id_mat == a.base_mat or (after and date < after):
+            continue
+        issue = (r["number"], r["year"])
+        if r.get("kind") != "ks" and issue in a.note_issues and issue not in found:
+            cites.setdefault(issue, set()).add(id_mat)
+    for mats in cites.values():
+        if len(mats) == 1:
+            (id_mat,) = mats
+            amend[id_mat] = _entry(records[id_mat])
     found = {(e["number"], e["year"]) for e in [*amend.values(), *zid.values()]}
     unresolved = sorted(i for i in a.note_issues if i not in found)
     if a.base:

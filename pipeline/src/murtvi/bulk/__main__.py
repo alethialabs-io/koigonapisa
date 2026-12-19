@@ -370,9 +370,9 @@ def pre2003(
         fx.refetch_missing = True
         ocr_show = None
         if ocr:
-            from murtvi.bulk.ocr import ocr_text  # noqa: PLC0415
+            from murtvi.bulk.ocr import ocr_texts  # noqa: PLC0415
 
-            ocr_show = ocr_text
+            ocr_show = ocr_texts
         rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text, ocr=ocr_show,
                         text_columns=lambda p: issue_text(p, columns=True), log=typer.echo,
                         known=pre.known_files(manifest),
@@ -420,9 +420,9 @@ def pre2003(
         todo = [a for a in todo if a.id in want or a.short in want]
     ocr_fn = None
     if ocr:
-        from murtvi.bulk.ocr import ocr_text  # noqa: PLC0415
+        from murtvi.bulk.ocr import ocr_texts  # noqa: PLC0415
 
-        ocr_fn = ocr_text
+        ocr_fn = ocr_texts
     fx = _fetcher(data, interval)
     fx.refetch_missing = True  # the committed manifests name pages a runner's store may lack
     rd = pre.Reader(fx, issues_mod.load(issues_file), text_of=issue_text, ocr=ocr_fn,

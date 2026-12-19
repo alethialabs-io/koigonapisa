@@ -32,6 +32,7 @@ at the polite rate of :class:`murtvi.sources.http.PoliteClient`.
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import unicodedata
@@ -84,7 +85,8 @@ _CHAIR_RE = re.compile(
     r"[Нн]ародно(?:то)?\s+събрание",
     re.IGNORECASE,
 )
-_PROMULGATE_HEAD = r"Да\s+се\s+обнародва\s+в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
+#: „Да се обнародвав „Държавен вестник“ …“: OCR glues the „в“ (ДВ бр. 108/2001)
+_PROMULGATE_HEAD = r"Да\s+се\s+обнародва\s*в\s+[„“\"”]?\s*Държавен\s+вестник\s*[“”\"]?\s+(?P<t>.+?)"
 #: „…, приет от …“
 _PROMULGATE_RE = re.compile(_PROMULGATE_HEAD + r"\s*,?\s+(?:приет|приета|приети)\b")
 #: in 1990 the decree names the law and ends („Законът за събранията, митингите и
@@ -185,6 +187,21 @@ def has_text_layer(text: str) -> bool:
     return cyr >= 2000 and share >= 0.85
 
 
+_MONTHS = ("януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември",
+           "октомври", "ноември", "декември")  # fmt: skip
+
+
+def names_date(text: str, date: str) -> bool:
+    """Whether an issue's head gives the day it came out („Петък, 1 март 1991 г.“): an OCR
+    that lost the issue's number on its masthead (ДВ бр. 17/1991: „Брой“ alone) still
+    reads its date."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        return False
+    y, m, d = (int(x) for x in date.split("-"))
+    head = " ".join(raw_lines(text)[:120])
+    return re.search(rf"\b{d}\s+{_MONTHS[m - 1]}\s+{y}\s*г\.", head) is not None
+
+
 def names_issue(text: str, number: int) -> bool:
     """Whether the issue's own text names its number („БРОЙ 92“, letter-spaced or not)."""
     head = "\n".join(raw_lines(text)[:400])
@@ -197,8 +214,8 @@ def names_issue(text: str, number: int) -> bool:
 def _joined(raw: list[str], i0: int, n: int) -> str:
     out = ""
     for x in raw[i0 : i0 + n]:
-        if not x:
-            continue
+        if not x or _FURNITURE_RE.match(x):
+            continue  # „СТР. 2“ / „ДЪР Ж АВЕН ВЕСТНИК“ inside a decree's title (ДВ бр. 69/1999)
         if out.endswith("-") and re.match(r"[а-я]", x):
             out = out[:-1] + x
         else:
@@ -271,21 +288,63 @@ def _ukaz_alone(raw: list[str], k: int) -> bool:
     return _UKAZ_NUMBER_RE.match(nxt) is not None
 
 
+_ACT_HEAD_RE = re.compile(r"^(?:З\s?А\s?К\s?О\s?Н|К\s?О\s?Д\s?Е\s?К\s?С)$")
+_BODY_START_RE = re.compile(
+    r"^(?:§\s*\d|Чл\.|Член\s|Параграф\s|Глава\s|Г\s?л\s?а\s?в\s?а|Раздел\s)"
+)
+#: the note after an amending law's title („(ДВ, бр. 87 от 1995 г.)“, „(обн., …)“)
+_TITLE_NOTE_RE = re.compile(r"\s*\((?:обн\.|ДВ)[^)]*\)?\s*$")
+
+
+def _heading_title(raw: list[str], i0: int, nxt: int) -> str | None:
+    """The act of an УКАЗ whose decree the text layer sets elsewhere, by the act's own
+    heading right after the УКАЗ („УКАЗ № 135“ / „ЗАКОН“ / „за изменение и допълнение на
+    Закона за Българския Червен кръст (ДВ, бр. 87 от 1995 г.)“ / „§ 1. …“, ДВ бр. 44/1999,
+    the decree 50 lines below, past the chair's line): „Законът за …“, or None."""
+    near = [k for k in range(i0 + 1, min(nxt, i0 + 12))
+            if raw[k].strip() and not _FURNITURE_RE.match(raw[k])][:3]  # fmt: skip
+    head = next((k for k in near if _ACT_HEAD_RE.match(raw[k].strip())), None)
+    if head is None:
+        return None
+    k = head + 1
+    while k < nxt and not raw[k].strip():
+        k += 1
+    n = 0
+    while k + n < nxt and n < 5 and raw[k + n].strip() and not _BODY_START_RE.match(raw[k + n]):
+        n += 1
+    title = _TITLE_NOTE_RE.sub("", _joined(raw, k, n)).strip()
+    if not title.startswith("за "):
+        return None
+    kind = "Кодексът" if raw[head].replace(" ", "") == "КОДЕКС" else "Законът"
+    return f"{kind} {title}"
+
+
 def blocks(raw: list[str]) -> list[Block]:
     """Every act of the Народно събрание promulgated in an issue (:func:`raw_lines`)."""
     starts = [k for k, x in enumerate(raw) if _UKAZ_RE.match(x) or _ukaz_alone(raw, k)]
     out: list[Block] = []
+    late: list[Block] = []
     for j, i0 in enumerate(starts):
         nxt = starts[j + 1] if j + 1 < len(starts) else len(raw)
         # a page's running head may stand between the УКАЗ and its decree (ДВ бр. 153/1998,
         # УКАЗ № 428: „СТР. 43“ and the next column's lines): up to 24 lines, not past the
         # next УКАЗ
         m = _promulgates(_joined(raw, i0, min(24, nxt - i0)))
-        if m is None:
+        title = m["t"] if m is not None else _heading_title(raw, i0, nxt)
+        if title is None:
             continue  # a decree that promulgates no act of the Народно събрание
         i1 = _chair_at(raw, i0 + 1, nxt)
-        out.append(Block(len(out), i0, i1 if i1 is not None else nxt - 1, m["t"], i1 is not None,
-                         annexes=_annexes(raw, i1, nxt) if i1 is not None else None))  # fmt: skip
+        ann = _annexes(raw, i1, nxt) if i1 is not None else None
+        b = Block(len(out), i0, i1 if i1 is not None else nxt - 1, title, i1 is not None,
+                  annexes=ann)  # fmt: skip
+        (out if m is not None else late).append(b)
+    # an act named by its heading comes after the others, so that their texts keep their
+    # names (dvpdf/auto/…-<block>.txt)
+    for b in late:
+        b.index = len(out)
+        out.append(b)
+    if late:
+        out.sort(key=lambda b: b.i0)
     if not any(_LIST_DECREE_RE.search(_joined(raw, k, 16)) for k in starts):
         return out
     # „Да се обнародват в Държавен вестник: 1. … 6. Законът за изменение … 7. …“ (ДВ бр.
@@ -321,6 +380,21 @@ def nominative(title: str) -> str:
     return re.sub(r"^(Закон|Кодекс)ът\b", r"\1", t)
 
 
+#: „Ч л . 2 0 . (1)“ (ДВ бр. 64/2000, ЗПУ), „§ 7 .“ (ДВ бр. 64/2000), „§ 17.(1)“ (бр. 111/2001)
+_SPACED_ARTICLE_RE = re.compile(r"^Ч\s?л\s?\.\s?(\d(?:\s?\d){0,3})\s?\.(?=\s|\(|$)")
+_SPACED_PAR_RE = re.compile(r"^§\s?(\d+[а-я]*)\s\.(?=\s|\(|$)")
+_PAR_BRACKET_RE = re.compile(r"^((?:§|Чл\.)\s*\d+[а-я]*\.)(?=\()")
+
+
+def designators(line: str) -> str:
+    """An article's or a §'s designator as a text layer may space it, set as the ДВ sets it:
+    „Ч л . 2 0 . (1)“ → „Чл. 20. (1)“, „§ 7 . …“ → „§ 7. …“, „§ 17.(1)“ → „§ 17. (1)“; on a
+    physical line's start, before the lines are joined into provisions."""
+    line = _SPACED_ARTICLE_RE.sub(lambda m: "Чл. " + m[1].replace(" ", "") + ".", line)
+    line = _SPACED_PAR_RE.sub(r"§ \1.", line)
+    return _PAR_BRACKET_RE.sub(r"\1 ", line)
+
+
 _OCR_DIGITS = str.maketrans({"б": "6", "З": "3", "з": "3", "О": "0", "о": "0", "l": "1", "I": "1"})
 _OCR_NUMBER_RE = re.compile(r"(?m)^(Чл\.\s*|§\s*)([0-9бЗзОоlI]{1,4})(?=[а-я]?\.(?:\s|$))")
 
@@ -331,9 +405,105 @@ _OCR_ART_RE = re.compile(r"(?m)^Ч\s?[лпn]\s?\.\s*(?=[0-9бЗзОо])")
 def ocr_numbers(text: str) -> str:
     """An article's or a §'s number as OCR misreads it („Чл. б.“, „Чл. 4З.“, „Чп. 6.“): the
     letters that look like digits read as those digits, at the start of a line only."""
+    # „- Чл. 9.“ (a speck before it), „„л. 14. (1)“ (its „Ч“ read as a quote; ДВ бр. 27/1993)
+    text = re.sub(r"(?m)^[-–—|]\s*(?=Ч\s?л\.\s*\d)", "", text)
+    text = re.sub(r"(?m)^[„“\"]\s?л\.\s*(?=\d)", "Чл. ", text)
     text = _OCR_ART_RE.sub("Чл. ", text)
     text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?\.)[-–](?=\()", r"\1 ", text)  # „Чл. 6.-(1)“
-    return _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
+    text = re.sub(r"(?m)^(Чл\.\s*\d+[а-я]?)\s+(?=\(1\)\s)", r"\1. ", text)  # „Чл. 12 (1)“
+    text = _OCR_NUMBER_RE.sub(lambda m: m[1] + m[2].translate(_OCR_DIGITS), text)
+    # „Чл. 71.Лицето“: the space after the number's dot lost
+    text = re.sub(r"(?m)^((?:Чл\.|§)\s*\d+[а-я]?\.)(?=[А-Я„(])", r"\1 ", text)
+    return "\n".join(_garbled_articles(text.split("\n")))
+
+
+#: digits OCR takes one for another in the 1990–1993 scans („Чл. 8. (1)“ for „Чл. 6.“, ДВ бр.
+#: 10/1990)
+_OCR_LOOKALIKE = {frozenset(p) for p in ("68", "38", "56", "08", "17", "06", "98", "35")}
+_DESIGNATOR_RE = re.compile(r"^(Чл\.\s*|§\s*)(\d+)(?=[а-я]?\.(?:\s|\(|$))")
+
+
+def _lookalike(read: int, want: int) -> bool:
+    a, b = str(read), str(want)
+    diff = [(x, y) for x, y in zip(a, b, strict=False) if x != y]
+    return len(a) == len(b) and len(diff) == 1 and frozenset(diff[0]) in _OCR_LOOKALIKE
+
+
+#: a line that may open an article the OCR garbled: „„Чл. 28.“ (a speck read as a quote),
+#: „Чая. 22.“, „Чл. о8.С“ (ДВ бр. 17/1991, 56/1993)
+_GARBLED_RE = re.compile(
+    r"^(?:[„“\"]\s?)?Ч[^\s\d]{0,3}\s*(?P<n>[0-9А-Яа-яA-Za-z]{1,3})\.\s*(?P<rest>\S.*)$"
+)
+
+
+def _could_be(token: str, n: int) -> bool:
+    """Whether OCR may have read the number ``n`` as ``token``: as long, a digit of it right,
+    and each other character a letter or a digit OCR confuses with the right one."""
+    want = str(n)
+    if len(token) != len(want) or not any(a == b for a, b in zip(token, want, strict=True)):
+        return False
+    return all(a == b or not a.isdigit() or frozenset((a, b)) in _OCR_LOOKALIKE
+               for a, b in zip(token, want, strict=True))  # fmt: skip
+
+
+def _garbled_articles(lines: list[str]) -> list[str]:
+    """An article the OCR garbled, read as the number the run of articles wants when the
+    articles before and after it run on to and from it: „Чл. 27.“, „„Чл. 28.“, „Чл. 29.“ (a
+    speck read as a quote), „Чл. 21.“, „Чая. 22.“, „Чл. 23.“, „Чл. 67.“, „Чл. о8.С …“, „Чл.
+    69.“ (ДВ бр. 17/1991, 56/1993). A quoted article of another act („„Чл. 158.“) breaks
+    the run and stays."""
+    out = list(lines)
+    arts = [(k, int(m[1])) for k, x in enumerate(out) if (m := _ARTICLE_RE.match(x))]
+    for k, x in enumerate(out):
+        g = _GARBLED_RE.match(x)
+        if g is None or (_ARTICLE_RE.match(x) and not x.startswith(("„", "“", '"'))):
+            continue
+        before = [n for kk, n in arts if kk < k]
+        after = [n for kk, n in arts if kk > k]
+        n = (before[-1] if before else 0) + 1
+        if after[:1] == [n + 1] and _could_be(g["n"], n):
+            out[k] = f"Чл. {n}. {g['rest']}"
+    return out
+
+
+def ocr_sequence(lines: list[str]) -> list[str]:
+    """An OCR'd act's article or § whose number breaks a run that goes on after it, read as
+    the number the run wants when one digit differs and OCR confuses the two („Чл. 5.“,
+    „Чл. 8. (1)“, „Чл. 7.“ → „Чл. 6.“, ДВ бр. 10/1990). Nothing else is changed."""
+    out = list(lines)
+    for kind in ("Чл.", "§"):
+        idx = [(k, m) for k, x in enumerate(out)
+               if (m := _DESIGNATOR_RE.match(x)) and m[1].startswith(kind)]  # fmt: skip
+        nums = [int(m[2]) for _, m in idx]
+        for j, (k, m) in enumerate(idx):
+            prev = nums[j - 1] if j else 0
+            nxt = nums[j + 1] if j + 1 < len(nums) else None
+            if nums[j] != prev + 1 and nxt == prev + 2 and _lookalike(nums[j], prev + 1):
+                nums[j] = prev + 1
+                out[k] = f"{m[1]}{prev + 1}{out[k][m.end() :]}"
+    return out
+
+
+#: „51. В чл. 1, ал. 3 …“, „8 18. Член 59 …“, „5 19. Създава се …“ (ДВ бр. 25/2001 by OCR):
+#: the „§“ of an amending act read as a 5, 6 or 8
+_OCR_SEC_RE = re.compile(r"^[568Ss§]\s?(\d{1,3})\.\s+(?=\S)")
+
+
+def ocr_sections(lines: list[str]) -> list[str]:
+    """An OCR'd amending act's §§ whose sign the OCR read as a digit, from its first: a line
+    that reads so is the § the act's numbering wants next (§ 1 first), as
+    :func:`murtvi.parse.dvpdf.sections_read_as_digits` reads the final zones of a law."""
+    out: list[str] = []
+    want = 1
+    for x in lines:
+        if m := _PAR_RE.match(x):
+            want = int(m[1]) + 1
+        elif (m := _OCR_SEC_RE.match(x)) and int(m[1]) == want:
+            out.append(f"§ {want}. {x[m.end() :]}")
+            want += 1
+            continue
+        out.append(x)
+    return out
 
 
 def same_act(title: str, keys: set[str]) -> bool:
@@ -385,12 +555,25 @@ def own_lines(lines: list[str]) -> list[str]:
     act it amends."""
     out: list[str] = []
     depth = 0
+    block = False  # the open quote is new text set on lines of its own
+    last = 0  # the act's own last article
     for x in lines:
         if depth and re.match(r"^§\s*\d", x):
             depth = 0  # the act's next §: a quote left open by a misprint ends here
+        art = _ARTICLE_RE.match(x)
+        if depth and (not block or (art and int(art[1]) == last + 1)):
+            # a quote opened inside a provision and left open at its end, or before the act's
+            # next article: „Чл. 5. Събрания, „митинги и манифестации …“, a „ the OCR saw in a
+            # stain, hid the rest of the law (ДВ бр. 10/1990, бр. 27/1993)
+            depth = 0
         if depth == 0 and not x.startswith("„"):
             out.append(x)
+            if art:
+                last = int(art[1])
+        opened = depth == 0
         depth = max(0, depth + x.count("„") - x.count("“"))
+        if opened and depth:
+            block = x.startswith("„")
     return out
 
 
@@ -401,9 +584,16 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
     whole, lines = lines, own_lines(lines)
     prev = 0
     arts = 0
+    sec = False
     for x in lines:
+        sec = sec or _PAR_RE.match(x) is not None
         m = _ARTICLE_RE.match(x)
         if not m:
+            continue
+        if amending and sec:
+            # an amending act's own articles come before its §§; an article after one is new
+            # text the act quotes, its „ on a line the text layer dropped („§ 2. Създава се
+            # чл. 18а:“ / „Чл. 18а. …“, ДВ бр. 110/1996, on the Закон за тютюна): not checked
             continue
         n, letter = int(m[1]), m[2]
         arts += 1
@@ -414,17 +604,24 @@ def check(lines: list[str], *, amending: bool) -> list[str]:
         prev = n
     pars = 0
     prev = 0
-    for x in lines:
-        if _ZONE_RE.match(x) and not x.startswith("§"):
-            continue
-        m = _PAR_RE.match(x)
-        if not m:
-            continue
-        n, letter = int(m[1]), m[2]
+    secs = [
+        (int(m[1]), m[2])
+        for x in lines
+        if not (_ZONE_RE.match(x) and not x.startswith("§")) and (m := _PAR_RE.match(x))
+    ]
+    for k, (n, letter) in enumerate(secs):
         pars += 1
         if letter and n == prev:
             continue
         if n != prev + 1 and n != 1:
+            later = list(itertools.takewhile(lambda t: t[0] != 1, secs[k + 1 :]))
+            if any(n2 == prev + 1 and not l2 for n2, l2 in later):
+                # the act's own §§ go on further below: these are §§ of another act it
+                # quotes, their „ lost („§ 5. В Закона за българските документи за
+                # самоличност …“ + „§ 13. (1) До 31 март 2001 г. …“ … „§ 22.“, then the law's
+                # „§ 6.“, ДВ бр. 67/1999; „§ 4б“ between § 21 and § 22, бр. 27/2000), before
+                # a § 1 starts the numbering anew
+                continue
             problems.append(f"§ {n}{letter} after § {prev}")
         prev = n
     single = any(re.match(r"^(?:Член|Параграф)\s+единствен\b", x) for x in lines)
@@ -444,12 +641,24 @@ _GLUED_AND_RE = re.compile(r"(\b(?:чл|ал|т)\.\s*\d+)и\s*(\d)")
 
 
 def cut(
-    raw: list[str], b: Block, issue: tuple[int, int], vocab: set[str], *, amending: bool
+    raw: list[str],
+    b: Block,
+    issue: tuple[int, int],
+    vocab: set[str],
+    *,
+    amending: bool,
+    ocr: bool = False,
 ) -> Cut:
     if b.hand:
         lines = [x for x in raw[b.i0 : b.i1 + 1] if x]
+    elif b.kind == "correction":
+        lines = [_joined(raw, b.i0, b.i1 - b.i0 + 1)]  # one paragraph
     else:
         lines = [_GLUED_AND_RE.sub(r"\1 и \2", x) for x in lines_between(raw, b.i0, b.i1, vocab)]
+        if b.kind == "ks":  # its title, then its operative part (:func:`rulings_and_corrections`)
+            lines = ["РЕШЕНИЕ" + b.title.removeprefix("Решение"), *lines]
+        if ocr:
+            lines = ocr_sequence(ocr_sections(lines) if amending else lines)
     c = Cut(issue=issue, block=b.index, title=nominative(b.title), lines=lines, kind=b.kind,
             hand=b.hand)  # fmt: skip
     if b.kind == "ks":
@@ -471,6 +680,57 @@ def cut(
     return c
 
 
+_RULING_RE = re.compile(r"^Р\s?Е\s?Ш\s?Е\s?Н\s?И\s?Е\s+№\s*(\d+)\s*$")
+_CASE_RE = re.compile(r"\bпо\s+конституционно\s+дело\s+№\s*\d+\s+от\s+\d{4}\s*г\.")
+_RESHI_RE = re.compile(r"^Р\s?Е\s?Ш\s?И\s*:")
+_SIGNED_RE = re.compile(r"^Председател\s*:")
+_CORRECTION_RE = re.compile(r"^Поправка\.\s+В\s")
+
+
+def rulings_and_corrections(raw: list[str], start: int) -> list[Block]:
+    """The rulings of the Конституционен съд („РЕШЕНИЕ № 8“ / „от 6 юни 1996 г.“ / „по
+    конституционно дело № 7 от 1996 г.“, ДВ бр. 51/1996) and the corrections („Поправка. В
+    Закона за чистотата на атмосферния въздух (ДВ, бр. 45 от 1996 г.) … да се четат …“, ДВ
+    бр. 49/1996) an issue prints, as blocks numbered from ``start``. A ruling's block runs
+    from its „РЕШИ:“ to its chair's signature, the operative part the engine reads
+    (:mod:`murtvi.parse.ks`); a correction's is its paragraph."""
+    out: list[Block] = []
+    for k, x in enumerate(raw):
+        if (m := _RULING_RE.match(x)) is not None:
+            near = [j for j in range(k + 1, min(len(raw), k + 8)) if raw[j].strip()][:3]
+            case = next((j for j in near if _CASE_RE.search(raw[j])), None)
+            if case is None:
+                continue
+            reshi = next(
+                (j for j in range(case, min(len(raw), case + 2000))
+                 if _RESHI_RE.match(raw[j]) or _RULING_RE.match(raw[j])),
+                None,
+            )  # fmt: skip
+            if reshi is None or not _RESHI_RE.match(raw[reshi]):
+                continue
+            signed = next((j for j in range(reshi + 1, min(len(raw), reshi + 120))
+                           if _SIGNED_RE.match(raw[j])), None)  # fmt: skip
+            if signed is None:
+                continue
+            title = f"Решение № {m[1]} " + _joined(raw, k + 1, case - k).strip()
+            out.append(Block(start + len(out), reshi, signed, title, True, kind="ks"))
+        elif _CORRECTION_RE.match(x):
+            end = k
+            # to the paragraph's end: an empty line, the next correction („Поправка.
+            # Министерският съвет …“, ДВ бр. 10/2000), the material's number („10890“) or an
+            # ornament („$ '$“, бр. 92/1995)
+            while (end + 1 < min(len(raw), k + 12) and raw[end + 1].strip()
+                   and not raw[end + 1].startswith("Поправка")
+                   and re.search(r"[^\W\d]", raw[end + 1])):  # fmt: skip
+                end += 1
+            text = _joined(raw, k, end - k + 1)
+            # „… културата, приет на 19 май 1999 г. (обн., ДВ, бр. 50 от 1999 г.; …)“ (бр. 34/2001)
+            t = re.match(r"Поправка\.\s+В\s+(.+?\((?:обн\.,?\s*)?ДВ[^)]*\))", text)
+            title = f"Поправка в {t[1]}" if t else "Поправка"
+            out.append(Block(start + len(out), k, end, title, True, kind="correction"))
+    return out
+
+
 def amends(b: Block, lines: list[str], keys: set[str]) -> bool:
     """Whether an act of an issue amends the law: its title says so, or one of its
     provisions does („В Закона за X (обн., …) …“). A decision of the Конституционен съд or
@@ -481,24 +741,40 @@ def amends(b: Block, lines: list[str], keys: set[str]) -> bool:
     t = zid_target(nominative(b.title))
     if t is not None and same_act(t, keys):
         return True
-    return any(m.key in keys and m.role in ("heading", "amend") for m in mentions(lines))
+    # a name misprinted by a letter is still the law's („Закона за морските пространства,
+    # вътрешните водни пътища и пристанища на Република България“, ДВ бр. 111/2001, § 55)
+    return any(
+        m.role in ("heading", "amend") and (m.key in keys or same_act(m.key, keys))
+        for m in mentions(lines)
+    )
 
 
 _AMEND_VERB_RE = re.compile(
     r"\b(?:се\s+(?:изменя|изменят|отменя|отменят|правят|създава|създават|заменя|заменят|"
-    r"заличава|заличават|допълва|допълват|добавя|добавят)|отменят\s+се|изменя\s+се)\b",
+    r"заличава|заличават|допълва|допълват|добавя|добавят)|отменят\s+се|изменя\s+се|"
+    # „§ 9. Този закон отменя глава девета „Област“ от Закона за местното самоуправление …“
+    # (ДВ бр. 130/1998, the Закон за администрацията)
+    r"(?:закон|кодекс)\s+отменя)\b",
     re.IGNORECASE,
 )
 
 
-def _name_rx(key: str) -> re.Pattern[str]:
+def _name_rx(key: str, *, inflected: bool = False) -> re.Pattern[str]:
     """A law's name key („закон за тютюна и тютюневите изделия“) as it stands in a
-    sentence, in any case form of its head word and with any spacing."""
+    sentence, in any case form of its head word and with any spacing; ``inflected``: a long
+    word also with another ending („Закона за Конституционния съд“ for the Закон за
+    Конституционен съд, ДВ бр. 25/2001, § 112)."""
     words = key.split()
     head = {"закон": r"закон(?:а|ът)?", "кодекс": r"кодекс(?:а|ът)?"}.get(
         words[0], re.escape(words[0])
     )
-    return re.compile(head + "".join(r"\s+" + re.escape(w) for w in words[1:]), re.IGNORECASE)
+
+    def word(w: str) -> str:
+        return re.escape(w[:-3]) + r"\w*" if inflected and len(w) >= 7 else re.escape(w)
+
+    # „Закона за „Държавен вестник“ (ДВ бр. 92/1995): the key has no quotes
+    sep = r"[\s„“\"”]+"
+    return re.compile(head + "".join(sep + word(w) for w in words[1:]) + r"(?!\w)", re.IGNORECASE)
 
 
 def touches(lines: list[str], keys: set[str]) -> bool:
@@ -507,13 +783,38 @@ def touches(lines: list[str], keys: set[str]) -> bool:
     1993 г.)“ in the list of what the Закон за акцизите repeals (ДВ бр. 19/1994, § 3).
     Used only when no act of an issue of the law's history note amends it by
     :func:`amends`: the note says the issue changed the law."""
-    rxs = [_name_rx(k) for k in keys if len(k.split()) >= 3]
+    rxs = [_name_rx(k, inflected=True) for k in keys if len(k.split()) >= 3]
     text = normalize_inline(" ".join(lines))
     for m in (m for rx in rxs for m in rx.finditer(text)):
         lo, hi = max(0, m.start() - 300), m.end() + 300
         if _AMEND_VERB_RE.search(text[lo:hi]):
             return True
+    # an item of a list of what a § repeals, however long the items before it: „Отменят
+    # се: 1. … (ДВ, бр. 11 от 1960 г.; … бр. 69 и 90 от 1993 г.). 2. Алинея 2 на чл. 25 от
+    # Закона за тютюна …“ (ДВ бр. 19/1994, § 3), „3. Параграф 5 от допълнителните
+    # разпоредби на Закона за административно-териториалното устройство …“ (бр. 33/1998)
+    for unit in _units(lines):
+        lead = _REPEAL_LIST_RE.search(unit)
+        if lead and any(rx.search(unit, lead.end()) for rx in rxs):
+            return True
     return False
+
+
+_UNIT_START_RE = re.compile(r"^(?:§\s*\d|Чл\.\s*\d|Член\s|Параграф\s)")
+_REPEAL_LIST_RE = re.compile(
+    r"(?:[Оо]тменят\s+се|се\s+отменят|(?:[Зз]акон|[Кк]одекс)(?:ът)?\s+отменя)\s*:"
+)
+
+
+def _units(lines: list[str]) -> list[str]:
+    """An act's lines as its §§ and articles, each one text."""
+    out: list[str] = []
+    for x in lines:
+        if out and not _UNIT_START_RE.match(x):
+            out[-1] += " " + x
+        else:
+            out.append(x)
+    return [normalize_inline(x) for x in out]
 
 
 # --------------------------------------------------------------------------- one law
@@ -575,7 +876,7 @@ class Reader:
         *,
         text_of: Callable[[Path], str],
         text_columns: Callable[[Path], str] | None = None,
-        ocr: Callable[[Path], str] | None = None,
+        ocr: Callable[[Path], str | tuple[str, str]] | None = None,
         log: Callable[[str], None] = print,
         known: dict[int, int] | None = None,
         hand: dict[str, list[HandText]] | None = None,
@@ -594,6 +895,8 @@ class Reader:
         self.pdfs: dict[tuple[int, int], IssuePdf] = {}
         self.text_columns = text_columns
         self._path: dict[tuple[int, int], Path] = {}
+        #: an OCR'd issue's text in column order (:func:`murtvi.bulk.ocr.ocr_texts`)
+        self._ocr_columns: dict[tuple[int, int], str] = {}
         self._variants: dict[tuple[int, int], list[tuple[list[str], set[str], list[Block]]]] = {}
         self._list: tuple[httpx.Cookies, str, str] | None = None
         self.texts: dict[str, str] = {}
@@ -678,15 +981,21 @@ class Reader:
                 # the materials of an issue transcribed from OCR and checked by hand against
                 # the page images (data/dvpdf/hand), pinned to this PDF by its sha256
                 ip.ocr, ip.hand = not layer, True
-                base = self._variant(text) if layer else None
+                base = self._variant(text) if layer else self._ocr_base(path, ip)
                 self._variants[key] = [hand_variant(hand, base)]
                 ip.blocks = [b.title for b in self._variants[key][0][2]]
                 return
             if not layer and self.ocr is not None:
-                text = ocr_numbers(self.ocr(path))
-                ip.ocr = has_text_layer(text) and names_issue(text, ip.number)
+                got = self.ocr(path)
+                text, cols = (got, None) if isinstance(got, str) else got
+                text = ocr_numbers(text)
+                ip.ocr = has_text_layer(text) and (
+                    names_issue(text, ip.number) or names_date(text, ip.date)
+                )
                 if not ip.ocr:
                     text = ""
+                elif cols is not None:
+                    self._ocr_columns[key] = ocr_numbers(cols)
             elif not layer:
                 text = ""
             self._variants[key] = [self._variant(text)]
@@ -697,9 +1006,20 @@ class Reader:
         if ip.id_file_att is None and ip.error is None:
             ip.error = "the issue list gives no PDF for it"
 
+    def _ocr_base(self, path: Path, ip: IssuePdf) -> tuple[list[str], set[str], list[Block]] | None:
+        """A scan's other acts, read by OCR, beside its hand-checked materials: ДВ бр.
+        42/2001 has the ЗИД of the ЗЧРБ checked by hand and the Закон за занаятите, which
+        was never looked for."""
+        if self.ocr is None:
+            return None
+        got = self.ocr(path)
+        text = ocr_numbers(got if isinstance(got, str) else got[0])
+        ok = has_text_layer(text) and (names_issue(text, ip.number) or names_date(text, ip.date))
+        return self._variant(text) if ok else None
+
     @staticmethod
     def _variant(text: str) -> tuple[list[str], set[str], list[Block]]:
-        raw = raw_lines(text)
+        raw = [designators(x) for x in raw_lines(text)]
         return raw, vocabulary(raw), blocks(raw)
 
     def variants(self, ip: IssuePdf) -> int:
@@ -708,12 +1028,17 @@ class Reader:
         read only when the first gives a cut that fails its checks."""
         if ip.hand:
             return 1
+        if ip.ocr:  # tesseract's reading order, then its word boxes' column order
+            return 2 if (ip.number, ip.year) in self._ocr_columns else 1
         return 2 if ip.text_layer and self.text_columns is not None else 1
 
     def _get(self, ip: IssuePdf, v: int) -> tuple[list[str], set[str], list[Block]]:
         key = (ip.number, ip.year)
         vs = self._variants.get(key) or [([], set(), [])]
-        if v >= len(vs) and self.text_columns is not None and key in self._path:
+        if v >= len(vs) and key in self._ocr_columns:
+            vs.append(self._variant(self._ocr_columns[key]))
+            self._variants[key] = vs
+        elif v >= len(vs) and self.text_columns is not None and key in self._path:
             vs.append(self._variant(self.text_columns(self._path[key])))
             self._variants[key] = vs
         return vs[min(v, len(vs) - 1)]
@@ -731,14 +1056,14 @@ class Reader:
             title = nominative(b.title)
             if not amending:
                 if same_act(title, keys) or (v_renamed is not None and b is v_renamed):
-                    c = cut(raw, b, key, vocab, amending=False)
+                    c = cut(raw, b, key, vocab, amending=False, ocr=ip.ocr and not b.hand)
                     c.columns = v == 1
                     out.append(c)
                     break
                 continue
             if same_act(title, keys):
                 continue  # the law itself
-            c = cut(raw, b, key, vocab, amending=True)
+            c = cut(raw, b, key, vocab, amending=True, ocr=ip.ocr and not b.hand)
             c.columns = v == 1
             if amends(b, c.lines, keys):
                 out.append(c)
@@ -748,6 +1073,13 @@ class Reader:
             # the history note names this issue: an act that names the law next to an
             # amending verb is the one (a repeal in a list, a § with no note)
             out = [c for _, c in loose if touches(c.lines, keys)]
+        if amending and not out:
+            # nor that: a ruling of the Конституционен съд or a „Поправка“ that names it
+            for b in rulings_and_corrections(raw, len(bs)):
+                c = cut(raw, b, key, vocab, amending=True, ocr=ip.ocr and not b.hand)
+                c.columns = v == 1
+                if not c.problems and amends(b, c.lines, keys):
+                    out.append(c)
         return out
 
     def best(self, ip: IssuePdf, keys: set[str], *, amending: bool) -> list[Cut]:
@@ -762,9 +1094,18 @@ class Reader:
         return first
 
     def keep(self, ip: IssuePdf, c: Cut) -> dict[str, Any]:
+        """The cut's text under its path; one block cut two ways (in column order for one
+        law, in pdftotext's for another; as a law's base and, its §§ read anew by OCR, as
+        another's amending act) gets a path of its own for each text, or one law's pinned
+        sha256 would not match the file the other wrote (ДВ бр. 34/2001, 41/2001)."""
         text = "\n".join(c.lines) + "\n"
         spec = pdf_spec(ip, c, text)
-        self.texts[spec["text"]] = text
+        path, k = spec["text"], 1
+        while self.texts.get(path, text) != text:
+            k += 1
+            path = spec["text"].removesuffix(".txt") + f"-{k}.txt"
+        spec["text"] = path
+        self.texts[path] = text
         return spec
 
 

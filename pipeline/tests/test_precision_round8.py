@@ -176,3 +176,14 @@ def test_a_law_in_force_one_year_after_promulgation() -> None:
     got = [(o.in_force_rule, [format_path(t) for t in o.targets]) for o in ops]
     assert got == [("promulgation+1y", []), ("promulgation", ["§ 4", "§ 5"])]
     assert in_force_date("2007-06-12", "promulgation+1y", None)[0] == "2008-06-13"
+
+
+def test_a_unit_moved_aside_takes_its_number_once_it_is_free(registry: Registry) -> None:
+    """The т. 11 of 2015 repealed: the т. 11 the cascade of 2021 moved aside takes the
+    number."""
+    gone = [*ZID_HEAD, "§ 1. В чл. 186, ал. 2 т. 11 „11. Регламента.“ се отменя.", *ZID_TAIL]
+    c = _consolidate(BASE_186, (18, "2011-03-01", Z_2011), (57, "2015-07-28", Z_2015),
+                     (23, "2021-03-19", Z_2021), (40, "2023-05-05", gone))  # fmt: skip
+    assert c.failed == []
+    t11 = c.history.versions["chl-186/al-2/t-11"]
+    assert "Директивите на ЕС" in (t11[-1].node.text or "") and t11[-1].status == "live"

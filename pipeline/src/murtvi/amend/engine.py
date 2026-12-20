@@ -119,6 +119,9 @@ class Held:
     nodes: list[Node]
     step: Step
     clash: str
+    #: moved aside by a renumbering cascade (:func:`_cascade_aside`): it takes its number
+    #: as soon as the unit that holds it leaves
+    aside: bool = False
 
 
 #: "създава се нова т. 11", "създават се нови ал. 3 и 4": the law calls the unit new
@@ -748,6 +751,8 @@ class ActState:
             handler(self, resolved, change, step)
             if self.held and resolved.kind in ("replace", "repeal") and not resolved.sentence:
                 self.drop_held_under(list(resolved.targets), step)
+            if any(h.aside for h in self.held):
+                self._settle_aside(step)
         except StepError as e:
             if self.ai is None or not self.ai.rescue(
                 self, op, resolved=resolved, change=change, step=step, reason=str(e)
@@ -2809,7 +2814,7 @@ class ActState:
         ]
         by = occ.change.source if occ.change else "?"
         clash = f"{path_slug(dst)} is also {by}'s {occ.slug} (from {occ.since})"
-        self.held.append(Held(dst, moved, step, clash))
+        self.held.append(Held(dst, moved, step, clash, aside=True))
         step.warnings.append(
             f"numbering clash: {clash}, which the § leaves in place; "
             f"{path_slug(src)} kept aside as {path_slug(dst)}"
@@ -2838,6 +2843,21 @@ class ActState:
             self.nodes.update(there)
         st.warnings.append(f"applied to the unit kept aside as {root}")
         return st
+
+    def _settle_aside(self, step: Step) -> None:
+        """A unit a cascade moved aside takes its number once the unit that held it is gone
+        (repealed or moved on): the clash is over."""
+        for h in list(self.held):
+            if not h.aside or self.live(h.root) is not None:
+                continue
+            if len(h.root) > 1 and self.live(h.root[:-1]) is None:
+                continue
+            self.held.remove(h)
+            for n in h.nodes:
+                self.nodes[n.slug] = n
+                step.touched.append(n.slug)
+            h.step.warnings.append(f"{path_slug(h.root)} free again: the unit kept aside takes it")
+            step.warnings.append(f"the unit kept aside ({h.clash}) takes {path_slug(h.root)}")
 
     def drop_held_under(self, paths: list[Path], step: Step) -> None:
         """A unit kept aside goes with the unit that holds it, restated or repealed whole ("В

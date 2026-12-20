@@ -1978,6 +1978,7 @@ def _reaffirmed(
     *,
     src_units: dict[str, Unit] | None = None,
     since: str | None = None,
+    restated: Callable[[str, str], bool] | None = None,
 ) -> int | None:
     """ "за нарушения по ал. 1, т. 15 – от …" (ЗПФИ чл. 290, ал. 2, т. 12, of 2018): бр.
     25/2022 repealed т. 15; бр. 99/2025 created a new т. 15 and, in the same law, rewrote the
@@ -2012,6 +2013,30 @@ def _reaffirmed(
         # citing words themselves (later laws may have amended other words of the same list:
         # ЗППЦК чл. 221, ал. 1, т. 4, бр. 26/2020, then бр. 64/2020)
         return now
+    if born is not None and now != intended and restated is not None:
+        # "разпределя по комисии предложенията по чл. 5, ал. 1 и 2" (ЗИСС чл. 13, ал. 1, т. 7):
+        # ДВ бр. 20/2003 put a new ал. 2 in чл. 5; бр. 36/2008 restated чл. 5 whole („Член 5
+        # се изменя така:“, § 4) and, in § 11, struck words of т. 7 without touching its „ал.
+        # 1 и 2“. A law that wrote the cited unit's whole text anew and amended the citing
+        # unit kept the citation for that text (sample 12, false). A renumbering, or a change
+        # of other words of the cited unit, chooses nothing (test_timeline_export)
+        mine = {
+            v.cause.by.act
+            for v in su.versions
+            if v.cause is not None and v.cause.type == "amended" and v.cause.by is not None
+        }
+        for v in tu.versions:
+            if (
+                v.lineage == now
+                and v.span.from_ >= born.span.from_
+                and v.cause is not None
+                and v.cause.type == "amended"
+                and v.cause.by is not None
+                and v.cause.by.act in mine
+                and (stop is None or stop > v.span.from_)
+                and restated(tgt, v.span.from_)
+            ):
+                return now
     if born is None or now == intended or born.cause is None or born.cause.type != "inserted":
         return intended
     if stop is not None and stop <= born.span.from_:
@@ -2362,7 +2387,8 @@ def build_references(
                         tgt_then = (*wp[:nk], *m.path[nk:])
                 intended = _lineage_at(by_slug, path_slug(tgt_then), since)
                 intended = _reaffirmed(by_slug, slug, path_slug(m.path), intended, sp.stop,
-                                       since=since)  # fmt: skip
+                                       since=since,
+                                       restated=lambda u, d: _restated(c, u, d))  # fmt: skip
             refs.append(
                 Reference.model_validate(
                     {
@@ -2945,7 +2971,6 @@ def build_findings(
         # 2005: words enacted before the cited act was promulgated (ЗДДС, 2006) name the act
         # of that title then in force, its predecessor; out of the corpus
         predecessor = bool(r.tgt.act != c.slug and prom and _enacted(c, r, by_slug) < prom)
-        stop = None if r.live.to is None else sem.day(r.live.to)
         sr = sem.Ref(
             r.id,
             lean.unit_key(r.src.act, r.src.path),
@@ -2955,7 +2980,7 @@ def build_findings(
             sem.checkable(
                 corpus,
                 r.tgt.act,
-                sem.Span(sem.day(r.live.from_), stop),
+                kernel_span(r),
                 lean.unit_key(r.tgt.act, r.tgt.path),
             ),
             r.intended,
@@ -3155,6 +3180,15 @@ def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: st
             and not _restated(c, r.src.slug, vs[k].span.from_)
         ):
             k -= 1
+        if (
+            k == 0
+            and r.carriedFrom is not None
+            and vs[0].cause.type == "renumbered"
+            and vs[0].span.from_ <= r.live.from_
+        ):
+            # moved here with its words by a renumbering (ЗТРРЮЛНЦ чл. 15, ал. 5): they stood
+            # under the old number from then
+            return r.carriedFrom
         return vs[k].span.from_
     ups = range(1, r.src.slug.count("/") + 1)
     holders = {r.src.slug.rsplit("/", k)[0] for k in ups}
@@ -3829,6 +3863,55 @@ def prepare_act(
     return Prepared(c, units, refs, origin, summary, since)
 
 
+def carry_renumbered(units: list[Unit], refs: list[Reference]) -> list[Reference]:
+    """„Когато заявлението не се подава от заявител по ал. 1, т. 1 и 2 …“ (ЗТРРЮЛНЦ чл. 15,
+    ал. 4 of 2008, made ал. 5 by ДВ бр. 67/2025 from 1.01.2026): ДВ бр. 34/2011 put a new т. 2
+    in ал. 1 from 1.01.2012, so the citation was misdirected since 2012. References are kept
+    per citing number, and the one at ал. 5 starts in 2026; a citation whose unit a
+    renumbering moved with the same words to the same cited unit, meaning the same one, is
+    the reference it was under the old number: the kernel checks it from the day those words
+    stood there (``carriedFrom``), and its break is dated then (census R1, sample)."""
+    by_slug = {u.slug: u for u in units}
+    out = list(refs)
+    before: dict[tuple[str, str, str, str], list[int]] = {}
+    for i, r in enumerate(out):
+        if r.live.to is not None:
+            before.setdefault((r.src.slug, r.tgt.act, r.tgt.slug, r.quote), []).append(i)
+    for i in sorted(range(len(out)), key=lambda i: out[i].live.from_):
+        r = out[i]
+        su = by_slug.get(r.src.slug)
+        v = None if su is None else _version_at(su, r.live.from_)
+        if v is None or v.cause.type != "renumbered" or not v.cause.from_ or v.lineage is None:
+            continue
+        prev = path_slug(tuple(v.cause.from_))
+        pu = by_slug.get(prev)
+        if pu is None or su is None:
+            continue
+        # the day the unit left its old number, and the first day it stood live under the new
+        left = [w.span.to for w in pu.versions if w.lineage == v.lineage and w.span.to]
+        here = min((w.span.from_ for w in su.versions if w.lineage == v.lineage
+                    and w.status == "live"), default=r.live.from_)  # fmt: skip
+        for j in before.get((prev, r.tgt.act, r.tgt.slug, r.quote), []):
+            p = out[j]
+            if (
+                p.intended == r.intended
+                and p.live.to is not None
+                and r.live.from_ <= p.live.to <= max(here, r.live.from_)
+                and p.live.to in left
+            ):
+                out[i] = r.model_copy(update={"carriedFrom": p.carriedFrom or p.live.from_})
+                break
+    return out
+
+
+def kernel_span(r: Reference) -> sem.Span:
+    """The span the kernel checks a reference over: from the day its words stood in the
+    citing unit, under an earlier number too (``carriedFrom``)."""
+    return sem.Span(
+        sem.day(r.carriedFrom or r.live.from_), None if r.live.to is None else sem.day(r.live.to)
+    )
+
+
 def finish_act(
     p: Prepared,
     as_of: str,
@@ -3836,6 +3919,7 @@ def finish_act(
     corpus: sem.Corpus | None = None,
     targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
 ) -> Act:
+    p.refs = carry_renumbered(p.units, p.refs)
     kept: list[Deliberate] = []
     findings = build_findings(
         p.c, units=p.units, refs=p.refs, origin=p.origin, summary=p.summary, as_of=as_of,

@@ -20,7 +20,7 @@ from __future__ import annotations
 import contextlib
 import datetime as _dt
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from typing import Any, Literal, Protocol
 
@@ -601,6 +601,9 @@ class ActState:
     assumed: list[Path] = field(default_factory=list)
     #: Asked about every op that fails (the AI step applier, docs/AI-STEPS.md); None: off
     ai: StepRescuer | None = None
+    #: A renumbering into a number its § leaves taken is a numbering clash in ДВ: the unit
+    #: moved is kept aside there (set by :func:`apply_group` for that one op)
+    aside: bool = False
 
     # -- construction ---------------------------------------------------------------
 
@@ -743,6 +746,8 @@ class ActState:
                 self._needs_words(zoned)
             resolved = self._resolved(zoned, step)
             handler(self, resolved, change, step)
+            if self.held and resolved.kind in ("replace", "repeal") and not resolved.sentence:
+                self.drop_held_under(list(resolved.targets), step)
         except StepError as e:
             if self.ai is None or not self.ai.rescue(
                 self, op, resolved=resolved, change=change, step=step, reason=str(e)
@@ -2733,6 +2738,9 @@ class ActState:
         for _, dst, _ in moving:
             occ = self.get(dst)
             if occ is not None and occ.status == "live" and occ.slug not in leaving:
+                if self.aside and len(moving) == 1:
+                    self._renumber_aside(moving[0], occ, change, step)
+                    return
                 raise StepError(f"{occ.slug} is occupied")
         for _, _, ns in moving:
             for n in ns:
@@ -2775,6 +2783,70 @@ class ActState:
                     "number, named by its words"
                 )
                 step.warnings.append(f"the unit kept aside ({h.clash}) keeps its number")
+
+    def _renumber_aside(
+        self, moving: tuple[Path, Path, list[Node]], occ: Node, change: Change, step: Step
+    ) -> None:
+        """ "б) създава се нова т. 9 … в) досегашната т. 9 става т. 10; г) досегашната т. 10
+        става т. 11 и в нея: …" (ДВ бр. 23/2021, § 8, т. 13, ЗЗП чл. 186, ал. 2), where ДВ бр.
+        57/2015 had created a т. 11 the § does not name: ДВ has two units of т. 11. The unit
+        moved is kept aside under its new number (:class:`Held`), and the § goes on."""
+        src, dst, ns = moving
+        for n in ns:
+            del self.nodes[n.slug]
+        moved = [
+            replace(
+                n,
+                path=(*dst, *n.path[len(src) :]),
+                since=self.today or n.since,
+                change=replace(change, type="renumbered", prev=n.path),
+                consolidation=n.consolidation
+                if n.consolidation in ("partial", "ai")
+                else "derived",
+                parent=n.parent if n.path == src else path_slug((*dst, *n.path[len(src) : -1])),
+            )
+            for n in ns
+        ]
+        by = occ.change.source if occ.change else "?"
+        clash = f"{path_slug(dst)} is also {by}'s {occ.slug} (from {occ.since})"
+        self.held.append(Held(dst, moved, step, clash))
+        step.warnings.append(
+            f"numbering clash: {clash}, which the § leaves in place; "
+            f"{path_slug(src)} kept aside as {path_slug(dst)}"
+        )
+
+    def apply_aside(self, h: Held, op: AmendOp, change: Change) -> Step:
+        """Apply ``op`` to a unit kept aside, with the unit that holds its number set apart
+        meanwhile: "… става т. 11 и в нея буква „к“ се изменя така" is the moved т. 11's."""
+        root = path_slug(h.root)
+
+        def under(slug: str) -> bool:
+            return slug == root or slug.startswith(root + "/")
+
+        there = {k: n for k, n in self.nodes.items() if under(k)}
+        for k in there:
+            del self.nodes[k]
+        for n in h.nodes:
+            self.nodes[n.slug] = n
+        try:
+            st = self.apply(op, change)
+        finally:
+            h.nodes = sorted((n for k, n in self.nodes.items() if under(k)),
+                             key=lambda n: order_key(n.path))  # fmt: skip
+            for n in h.nodes:
+                del self.nodes[n.slug]
+            self.nodes.update(there)
+        st.warnings.append(f"applied to the unit kept aside as {root}")
+        return st
+
+    def drop_held_under(self, paths: list[Path], step: Step) -> None:
+        """A unit kept aside goes with the unit that holds it, restated or repealed whole ("В
+        чл. 186 ал. 2 се изменя така: …", ДВ бр. 13/2026, ЗЗП): the clash is over."""
+        for h in list(self.held):
+            if any(is_prefix(p, h.root) and p != h.root for p in paths):
+                self.held.remove(h)
+                h.step.warnings.append(f"kept aside until {step.source} restated its parent")
+                step.warnings.append(f"the unit kept aside as {path_slug(h.root)} goes with it")
 
     def _move_held(self, h: Held, dst: Path, change: Change, step: Step) -> None:
         """A unit kept aside in a numbering clash gets a new number: its place if free, else
@@ -3355,8 +3427,74 @@ def apply_group(state: ActState, ops: Iterable[tuple[AmendOp, Change]]) -> list[
                     del waiting[i]
                     progress = True
                     break
+            else:
+                progress = _cascade_aside(state, waiting, steps, needs)
     steps += [state.apply(op, ch) for op, ch in waiting]
     return steps
+
+
+def _cascade_aside(
+    state: ActState,
+    waiting: list[tuple[AmendOp, Change]],
+    steps: list[Step],
+    needs: Callable[[AmendOp, AmendOp], bool],
+) -> bool:
+    """A renumbering cascade that ends on a number the § leaves taken ("създава се нова т.
+    9; досегашната т. 9 става т. 10; досегашната т. 10 става т. 11", where ДВ бр. 57/2015 had
+    put a т. 11 of its own: ДВ бр. 23/2021, § 8, т. 13, ЗЗП чл. 186, ал. 2): ДВ then has two
+    units of that number. The last renumbering moves its unit aside (:class:`Held`), the ops
+    of its own instruction apply to it there, and the cascade goes on. Only when another
+    waiting op wants the number it frees, and no waiting renumbering moves the unit that
+    holds the number it takes."""
+    moved_away = {
+        path_slug(state._no_para(t)) for w, _ in waiting if w.kind == "renumber" for t in w.targets
+    }
+
+    def wanted(slug: str, me: AmendOp) -> bool:
+        for o, _ in waiting:
+            if o is me:
+                continue
+            dests = o.to if o.kind == "renumber" else o.targets if o.kind == "insert" else []
+            if any(path_slug(state._no_para(d)) == slug for d in dests):
+                return True
+        return False
+
+    for i, (op, ch) in enumerate(waiting):
+        if (
+            op.kind != "renumber"
+            or len(op.targets) != 1
+            or len(op.to) != 1
+            or any(needs(op, w) for w, _ in waiting[:i])
+        ):
+            continue
+        dst = state._no_para(op.to[0])
+        occ = state.live(dst)
+        if (
+            occ is None
+            or occ.slug in moved_away
+            or not wanted(path_slug(state._no_para(op.targets[0])), op)
+        ):
+            continue
+        state.aside = True
+        try:
+            st = state.apply(op, ch)
+        finally:
+            state.aside = False
+        steps.append(st)
+        del waiting[i]
+        h = next((h for h in state.held if h.step is st), None) if st.ok else None
+        if h is not None:
+            mine = [
+                w
+                for w in waiting
+                if needs(w[0], op)
+                and all(is_prefix(h.root, state._no_para(t)) for t in w[0].targets)
+            ]
+            waiting[:] = [w for w in waiting if not any(w is m for m in mine)]
+            for o, c in mine:
+                steps.append(state.apply_aside(h, o, c))
+        return True
+    return False
 
 
 __all__ = [

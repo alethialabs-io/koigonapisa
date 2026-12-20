@@ -181,6 +181,10 @@ class Reference(_Model):
     end: int | None = None
     live: Interval
     intended: int | None = Field(default=None, ge=0)
+    #: The citing words stood, under an earlier number of the citing unit, from this day:
+    #: the unit was renumbered with them (:func:`murtvi.export.build.carry_renumbered`). The
+    #: kernel checks the reference from then, so a break before the renumbering is dated.
+    carriedFrom: Date | None = None  # noqa: N815
     kernel: RefKernel | None = None
 
 

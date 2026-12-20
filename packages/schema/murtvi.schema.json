@@ -406,6 +406,10 @@
           "minimum": 0,
           "description": "Lineage of the target unit when the citing words were enacted (what the legislator meant). Enables the 'misdirected' check."
         },
+        "carriedFrom": {
+          "$ref": "#/$defs/Date",
+          "description": "The citing words stood, under an earlier number of the citing unit, from this day: the unit was renumbered with them. The kernel checks the reference from then."
+        },
         "kernel": {
           "$ref": "#/$defs/RefKernel"
         }

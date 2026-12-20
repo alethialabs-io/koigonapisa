@@ -240,7 +240,16 @@ def main() -> int:
             md.append(f"- quote: „{ref['quote']}“")
         su = next((u for u in src_act["units"] if u["slug"] == f["src"]["slug"]), None)
         if su and (v := at(su, day)):
-            md.append(f"- citing text ({f['src']['label']}, {dv(v['cause'].get('dv'))}): {cut(v.get('text') or '', 1500)}")
+            # the ДВ issue that last changed the citing unit is not always the one that wrote
+            # the citing words: a renumbering or a change of other words keeps them (ЗА (1998)
+            # ДР § 1, т. 5; ЗЗНСРПЖ чл. 39, read as re-enacted by sample 12's reader)
+            words = (f.get("timing") or {}).get("enacted")
+            md.append(f"- citing text ({f['src']['label']}, as last changed: {v['cause']['type']} "
+                      f"{dv(v['cause'].get('dv'))}; the citing words stand since {words or '—'}): "
+                      f"{cut(v.get('text') or '', 1500)}")
+            md.append("- citing unit (its number's history; a renumbering moves the words, "
+                      "it does not write them):")
+            md += history(su)
         for an in f.get("anchors") or []:
             md.append(f"- anchor [{an['source']}] {an.get('fact', '')} „{cut(an.get('quote') or '', 300)}“ {an['url']}")
         if tgt_act is None:

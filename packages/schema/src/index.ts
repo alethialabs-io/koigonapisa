@@ -132,6 +132,8 @@ export const Reference = z
     live: Interval,
     /** Lineage of the target when the citing words were enacted: what the legislator meant. */
     intended: z.number().int().min(0).optional(),
+    /** The citing words stood, under an earlier number of the citing unit, from this day. */
+    carriedFrom: DateStr.optional(),
     kernel: RefKernel.optional(),
   })
   .strict();

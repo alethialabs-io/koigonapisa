@@ -252,3 +252,15 @@ def test_an_amending_act_split_into_instructions_after_an_open_quote():
     got = [(i.path[0].n, i.text) for i in split_instructions(lines)]
     assert (57, "Членове 128 и 129 се отменят.") in got, got
     assert all(not i.payload or len(i.payload) == 1 for i in split_instructions(lines))
+
+
+def test_a_point_beside_the_citing_one_under_a_lead_letter():
+    """Приложение № 1, буква „е“, т. 2 of the ЗПИИАНМППРМИЗ: „… посочено(и) в точка 1“ is
+    буква „е“, т. 1, now that the annex's букви hold points."""
+    from murtvi.legal.paths import parse_slug
+    from murtvi.refs.extract import _complete
+
+    assert path_slug(_complete(parse_slug("pril-1/b-e/t-2"), parse_slug("t-1"))) == (
+        "pril-1/b-e/t-1"
+    )
+    assert path_slug(_complete(parse_slug("pril-1/t-3"), parse_slug("t-1"))) == "pril-1/t-1"

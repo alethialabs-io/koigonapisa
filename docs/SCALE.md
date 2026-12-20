@@ -1023,25 +1023,38 @@ without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engi
   (ДВ бр. 16/2018, § 4, т. 9 and т. 10 on ЗПИПИАОИ's annex).
 - **An unclosed quote** ends before „§ 57. Членове 128 и 129 се отменят.“ (ДВ бр. 65/2006, ЗВ:
   the § outside any zone that held ЗВ back).
-- **References.** „т. 14 – 16 от Общите принципи по приложение № 2“ are the annex's (ЗЕЗ чл. 6,
-  ал. 2; чл. 7, ал. 3: 5 and 2 false findings of samples 20261229 and 20261230); „чл. 4 (1),
-  (2) и (3)“, „чл. 65 (3) от същия регламент“ are EU articles (ЗЗВВХВС чл. 35, ал. 1, т. 34 and
-  т. 44, чл. 19а); „по чл. 35, ал. 1, т. 39, 48 – 52“ goes on with points (ЗЗВВХВС чл. 36, ал.
-  3; it read чл. 48 – 52).
+- **The zone „Допълнителни и заключителни разпоредби“** (ДЗР, `dzr`): in the model, the
+  schema, the kernel (`Zone.dzr`, `Zone.idx` 5) and the site. ЗПГРРЛ (ДВ бр. 50/1991: „В
+  допълнителните и заключителните разпоредби се създава § 3а“, бр. 29/2005), ЗТТСТИ and ЗЗРН
+  were held back with a § outside any zone.
+- **Census fact.** ЗСА is the Закон за Националния център за аграрни науки of ДВ бр. 113/1999,
+  renamed by ДВ бр. 43/2008, § 1 (idMat 5127): „В наименованието на закона думите
+  „Националния център за аграрни науки“ се заменят със „Селскостопанската академия“.“ One
+  act: the census goes 341 → 340.
+- **References.** „чл. 4 (1), (2) и (3)“, „чл. 65 (3) от същия регламент“ are EU articles
+  (ЗЗВВХВС чл. 35, ал. 1, т. 34 and т. 44, чл. 19а); „по чл. 35, ал. 1, т. 39, 48 – 52“ and
+  „т. 1 – 38, …, 43 – 47 и 49 – 52“ go on with points (ЗЗВВХВС чл. 36; they read articles); a
+  lead-in that lists crimes („… обвиняем за престъпление по:“) makes its points' bare
+  articles НК's, though the act has articles of those numbers (ЗОНПИ чл. 108, ал. 1); „§ 16 …
+  относно ал. 8“ is the ал. 8 that § 16 creates in the act it amends, not one we can name
+  (ЗПУПС ПЗР § 28, т. 3). The ЗЕЗ annex points („т. 14 – 16 от Общите принципи по приложение
+  № 2“) are precision round 7's rule; the test here covers the longer title too.
+- **Words put before the lead-in** („в ал. 1 в текста преди т. 1 в началото се добавя …“, ДВ
+  бр. 44/2020 on ЗМДВИПОРНСМГ чл. 13) open the lead-in, not т. 1.
 
 Not done, with the reason:
 
 - **parliament.bg** as a stand-in for 2001–2002 texts: its API (`fn-acts`) holds no adopted
   text of the 39th Народно събрание (2001–2005: 0 acts) and 4 of the 40th; nothing earlier.
-  There is no official text there to stand in.
+  There is no official text there to stand in (item dropped, coordinator 20.12).
 - **ЗТРРЮЛНЦ чл. 15, ал. 5** (broken since 1.01.2026, really 2012): the reference begins where
   its words stand today (ал. 4 renumbered ал. 5 by бр. 67/2025); the kernel's first break is
   within that span. Following the words through a renumbering changes the reference's identity
   and every certified span; left for a kernel round.
 - **ЗУЗСО** (zones table of бр. 31/2018, § 21: cells, sentences within cells), **ЗПСК** (annex
   list of companies), **ЗМСМА**, **ЗОСОИ**, **ЗННД** (amending issues of 1997–2001 not read),
-  **ЗДПНЗРБ** (the base cut interleaves the annex with the ДР), **ЗПГРРЛ** (a zone „Допълнителни
-  и заключителни разпоредби“ the model does not have, and its §§ lost in the 1991 OCR).
+  **ЗДПНЗРБ** (the base cut interleaves the annex with the ДР). ЗПГРРЛ builds with the ДЗР zone;
+  its base §§ 1 – 3 are lost in the 1991 OCR („81.“, „62.“) and stay without text.
 
 ## Decisions
 

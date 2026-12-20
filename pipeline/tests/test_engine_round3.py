@@ -197,3 +197,41 @@ def test_a_law_named_with_its_compound_word_closed_up() -> None:
              "2. Член 6, ал. 1, т. 1 от Закона за уреждане на жилищните въпроси на граждани с "
              "многогодишни жилищноспестовни влогове (обн., ДВ, бр. 82 от 1991 г.)."]  # fmt: skip
     assert touches(lines, keys)
+
+
+def test_a_chapter_renumbered_and_rewritten_beside_a_new_one_of_its_number() -> None:
+    """ДВ бр. 102/2022 on ЗПЗП: § 28 „Създават се нова глава пета с нови чл. 48 – 53 и …“
+    while the old глава пета stands, § 29 „Досегашната глава пета с чл. 49а – 53 става глава
+    седма с чл. 85 – 87 и се изменя така: „Глава седма …““. The old chapter and the articles
+    it names give way to глава седма; the new глава пета takes its numbers, whichever §
+    runs first (one § at a time: the new units wait aside, then take their places)."""
+    st = _state(["Глава четвърта", "ДРУГО", "Чл. 47. Четиридесет и седем."])
+    _apply(st, ["§ 1. Създава се глава пета с чл. 49а и 50:", "„Глава пета", "НАКАЗАНИЯ",
+                "Чл. 49а. Стар 49а.", "Чл. 50. (1) Стар 50.", "(2) Две.“"], "2006-01-01")  # fmt: skip
+    _apply(st, ["§ 2. В чл. 50, ал. 2 думата „Две“ се заменя с „Втора“."], "2010-01-01")
+    from murtvi.amend.engine import Change, apply_group
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.model import Segment
+    from tests.test_heldback_round1 import TITLE
+
+    st.today = "2022-12-23"
+    tops = split_instructions([
+        "ЗАКОН", "за изменение на Закона за примерните препратки",
+        "§ 28. Създават се нова глава пета с нови чл. 48 – 50 и глава шеста с чл. 84:",
+        "„Глава пета", "СТРАТЕГИЧЕСКИ ПЛАН", "Чл. 48. Нов 48.", "Чл. 49. Нов 49.",
+        "Чл. 50. Нов 50.", "Глава шеста", "ДРУГИ", "Чл. 84. Нов 84.“",
+        "§ 29. Досегашната глава пета с чл. 49а – 50 става глава седма с чл. 85 – 87 и се "
+        "изменя така:", "„Глава седма", "АДМИНИСТРАТИВНОНАКАЗАТЕЛНИ РАЗПОРЕДБИ",
+        "Чл. 85. Нов 85.", "Чл. 87. Нов 87.“",
+        "Законът е приет от 99-ото Народно събрание."])  # fmt: skip
+    located, _ = ops_for_act(tops, own=True, target_title=TITLE)
+    steps = []
+    for loc in located:  # each § a group of its own: § 28 first
+        ch = Change("amended", "zid-2022", (Segment(t="sec", n=1),), loc.top.label)
+        steps += apply_group(st, [(loc.op, ch)])
+    st.unplaced()
+    assert _failed(steps) == []
+    live = _live(st)
+    assert live["glava-5"] == "СТРАТЕГИЧЕСКИ ПЛАН" and live["chl-50"] == "Нов 50."
+    assert live["glava-7"] == "АДМИНИСТРАТИВНОНАКАЗАТЕЛНИ РАЗПОРЕДБИ" and live["chl-85"] == "Нов 85."
+    assert "chl-49a" not in live and "chl-50/al-2" not in live

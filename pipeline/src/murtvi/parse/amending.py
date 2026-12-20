@@ -1161,6 +1161,13 @@ _HEADING_RENUMBER_RE = regex.compile(
 )
 
 
+_HEADING_RENUMBER_WHOLE_RE = regex.compile(
+    r"^[Дд]осегашната\s+(?P<a>глава\s+[^\s,.]+(?:\s+„[а-я]“)?)(?:\s+с\s+(?P<arts>чл\.\s*[^„]*?))?"
+    r"\s+става\s+(?P<b>глава\s+[^\s,.]+(?:\s+„[а-я]“)?)(?:\s+с\s+чл\.\s*[^„]*?)?"
+    r"\s+и\s+се\s+изменя\s+така\s*:\s*$"
+)
+
+
 def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
     """A heading that gets a new number: a дял of its част, a раздел of its глава, a глава."""
     m = _HEADING_RENUMBER_RE.match(text.strip())
@@ -1323,6 +1330,23 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         ),
         text,
     )
+    if (mw := _HEADING_RENUMBER_WHOLE_RE.match(text.strip())) is not None and payload:
+        # "Досегашната глава пета с чл. 49а – 53 става глава седма с чл. 85 – 87 и се изменя
+        # така: „Глава седма …“" (ДВ бр. 102/2022, § 29, ЗПЗП): the chapter and its articles
+        # give way to the new text under the new number, as "Глава втора се изменя така"
+        a, b = parse_heading(mw["a"]), parse_heading(mw["b"])
+        if a is not None and b is not None and not a[1] and not b[1] and a[0].t == b[0].t:
+            # its articles named („с чл. 49а – 53“): the first and the last, whatever their
+            # parents (a law put чл. 53 in beside them)
+            arts = [x.start for x in _citations(mw["arts"] or "")] + [
+                x.end for x in _citations(mw["arts"] or "") if x.end
+            ]
+            arts = sorted({path_slug(x): x for x in arts if len(x) == 1}.values(),
+                          key=lambda x: (x[0].n, x[0].s))  # fmt: skip
+            ends = [arts[0], arts[-1]] if arts else []
+            return [AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
+                            targets=[(a[0],), *ends], to=[(b[0],)], payload=payload,
+                            note="whole heading")], ctx  # fmt: skip
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr
         hops = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],

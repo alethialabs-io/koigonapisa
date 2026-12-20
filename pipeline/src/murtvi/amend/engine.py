@@ -2156,13 +2156,31 @@ class ActState:
         as the points an „Алинея 1 се изменя така“ leaves out (``_replace``)."""
         t = op.targets[0]
         head = self.live(t)
-        if head is None or len(op.targets) != 1:
+        if head is None or len(op.targets) not in (1, 3):
             raise StepError(f"target {path_slug(t)} does not exist")
+        # "Досегашната глава пета … става глава седма … и се изменя така" (ДВ бр. 102/2022, §
+        # 29, ЗПЗП): the new text is under the new number
+        want = (*t[:-1], *op.to[0][-1:]) if len(op.to) == 1 else t
+        if want != t and (occ := self.live(want)) is not None:
+            raise StepError(f"{occ.slug} is occupied")
         pnodes = parse_payload(payload, t[:-1], None)
-        if not pnodes or pnodes[0].path != t:
+        if not pnodes or pnodes[0].path != want:
             got = path_slug(pnodes[0].path) if pnodes and pnodes[0].path else "nothing"
-            raise StepError(f"new text is for {got}, not {path_slug(t)}")
+            raise StepError(f"new text is for {got}, not {path_slug(want)}")
         old = {n.slug: n for n in [head, *self._members(t)]}
+        if len(op.targets) == 3:
+            # the articles the instruction names with the heading, from the first to the last
+            lo, hi = order_key(op.targets[1]), order_key(op.targets[2])
+            for n in list(self.nodes.values()):
+                if n.status == "live" and len(n.path) == 1 and n.path[0].t == "art" and (
+                    lo <= order_key(n.path) <= hi
+                ):
+                    old |= {m.slug: m for m in self.subtree(n.path)}
+        if len(op.to) == 1:
+            # not the units this law has just put in (its new глава пета, created by the § before)
+            old = {k: n for k, n in old.items()
+                   if k == head.slug or not (n.change and n.change.source == change.source
+                                             and n.change.type == "inserted")}  # fmt: skip
         for p in pnodes:
             if (n := self.get(p.path)) is not None and n.status == "live" and n.slug not in old:
                 raise StepError(f"{n.slug} already exists outside {path_slug(t)}")
@@ -2177,7 +2195,7 @@ class ActState:
         under = head.parent
         for p in pnodes:
             prev = old.get(path_slug(p.path))
-            if p.path == t:
+            if p.path == want:
                 parent = head.parent
             elif len(p.path) == 1:
                 parent = under
@@ -2198,6 +2216,23 @@ class ActState:
             if _is_heading(node):
                 under = node.slug
             step.touched.append(node.slug)
+        self._release_held(change.source, step)
+
+    def _release_held(self, source: str, step: Step) -> None:
+        """Units this law created and kept aside in a numbering clash take their numbers once
+        the law itself has moved the occupants away: ДВ бр. 102/2022, § 28 creates a new
+        глава пета with чл. 48 – 83 while the old one stands; § 29 then makes the old глава
+        пета с чл. 49а – 53 глава седма с чл. 85 – 87 (ЗПЗП)."""
+        for h in list(self.held):
+            src = h.nodes[0].change.source if h.nodes and h.nodes[0].change else None
+            if src != source or any(self.live(m.path) is not None for m in h.nodes):
+                continue
+            self.held.remove(h)
+            for m in h.nodes:
+                self.nodes[m.slug] = m
+                step.touched.append(m.slug)
+            h.step.warnings.append(f"{path_slug(h.root)} placed once the law moved the other "
+                                   "unit of that number")  # fmt: skip
 
     def _extra_siblings(self, targets: list[Path], roots: list[PNode]) -> list[Path]:
         """Roots of a new text past the last target, siblings of it, that do not exist yet."""

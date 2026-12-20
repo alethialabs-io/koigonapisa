@@ -181,10 +181,6 @@ _BEFORE_ACT_RE = re.compile(
 #: annexes are not units of the act
 _OF_ANNEX_RE = re.compile(
     r"\s*,?\s*(?:от|на|в|към)\s+(?:(?:раздел|част)\s+[IVXLCDM\d]+[А-Яа-я]?\s*,?\s+(?:от|на|към)\s+)?"
-    # "в т. 14 – 16 от Общите принципи по приложение № 2" (ЗЕЗ чл. 7, ал. 3): the points of a
-    # titled text the annex holds ("Общите принципи при застраховане на експортни кредити
-    # съгласно приложение № 2"), a capitalised title in lower-case words, then the annex
-    r"(?:[А-Я][а-я]+(?:\s+[а-я]+){0,8}?\s+(?:по|съгласно|от|на|към|в)\s+(?=[Пп]риложени))?"
     # "т. 3 – 10 от Приложение І на Регламент (ЕО) № 110/2008" (ЗВСН чл. 129): an EU act's
     # annex, capitalised and numbered in Roman
     # "по т. 2 – 8 от същото приложение" (ЗДКИСДПКИ чл. 24ж, ал. 1): the annex cited before
@@ -198,6 +194,9 @@ _ANNEX_BEFORE_RE = re.compile(
     r"[Пп]риложение\s+(?:№\s*\d+[а-я]?|[IVXІ]+)"
     r"(?:\s*,\s*(?:раздел|част|глава)\s+[\wІ„“]+)*\s*,\s*$"
 )
+#: "параграф 16, т. 2, буква „в“ … относно ал. 8": a unit an amending § of this act deals
+#: with, named after "относно"
+_ABOUT_SEC_RE = re.compile(r"(?:§|[Пп]араграф)\s*\d+[а-я]?\b[^;]{0,160}?\s+относно\s+$")
 #: "чл. 4 (1), (2) и (3)": the paragraphs of an EU article, numbered in brackets
 _EU_PAREN_RE = re.compile(r"\s*\(\d{1,3}\)(?:\s*(?:,|и|или)\s*\(\d{1,3}\))*")
 _RESPECTIVELY_RE = re.compile(r"(?<=[\dа-я],)\s*съответно(?=\s+(?:ал\.|т\.)\s*\d)")
@@ -722,6 +721,7 @@ def extract_refs(
     names_crimes: Callable[[Path], bool] | None = None,
     sibling: tuple[str, str | None] | None = None,
     basis_has: Callable[[Path], bool] | None = None,
+    crimes_of: tuple[str, str | None] | None = None,
 ) -> list[RefMatch]:
     """All references in one unit's normalized text, in order of appearance.
 
@@ -736,6 +736,10 @@ def extract_refs(
 
     ``sibling`` (optional) is the other act the previous sibling point names: a citation
     naming no act whose units this act never had is that act's.
+
+    ``crimes_of`` (optional) is the act of the crimes the lead-in of the citing point lists
+    ("… обвиняем за престъпление по: 1. членове 114а – 114т; …"): an article cited without
+    an act is that act's, whether or not this act has an article of that number.
 
     ``exists`` (optional) tells whether a unit of this act ever existed. It settles
     elliptical continuations: in "мерките по ал. 1, т. 1 и 2 …, мерките по т. 3"
@@ -1139,6 +1143,28 @@ def extract_refs(
             # установения от него ред, като … мерки по чл. 1, ал. 1, буква „б“ …" (НК чл.
             # 423): a unit this act never had, of the act the sentence named before
             target_act, act_text = UNRESOLVED, mn.group("name")
+            tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t in ("para", "item", "letter")
+            and _ABOUT_SEC_RE.search(text[: k.start()]) is not None
+        ):
+            # "параграф 16, т. 2, буква „в“ от преходните и заключителните разпоредби относно
+            # ал. 8, която влиза в сила от 1 януари 2019 г." (ЗПУПС ПЗР § 28, т. 3; sample
+            # 11): the ал. 8 that § 16 creates in the act it amends, not this act's
+            target_act, act_text = UNRESOLVED, "относно (единица, създадена в друг акт)"
+            tail = (target_act, act_text, end, False)
+        if (
+            tail is None
+            and crimes_of is not None
+            and cm.targets[0].start
+            and cm.targets[0].start[0].t == "art"
+        ):
+            # "Проверката … започва …, когато лице е привлечено като обвиняем за престъпление
+            # по: … 3. член 142; … 25. … от Наказателния кодекс." (ЗОНПИ чл. 108, ал. 1;
+            # sample 11): НК's articles, though ЗОНПИ has a чл. 142 of its own
+            target_act, act_text = crimes_of
             tail = (target_act, act_text, end, False)
         if (
             tail is None

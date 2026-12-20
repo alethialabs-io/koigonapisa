@@ -201,3 +201,37 @@ def test_the_zone_of_additional_and_final_provisions():
              "§ 1. Отменя се Решението.", "§ 2. Законът влиза в сила."]  # fmt: skip
     (act,) = parse_structure(lines)
     assert [u.slug for u in act.units] == ["chl-1", "dzr/par-1", "dzr/par-2"]
+
+
+def test_a_list_of_crimes_cites_the_criminal_code():
+    """ЗОНПИ чл. 108, ал. 1 („… обвиняем за престъпление по: … 3. член 142; …“; sample 11):
+    НК's articles, though ЗОНПИ has a чл. 142; an act the point names still wins."""
+    rs = extract_refs("член 142;", act="self", src=parse_path("чл. 108, ал. 1, т. 3"),
+                      registry=REG, exists=lambda p: True, crimes_of=("nk", None))  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [("nk", "chl-142")]
+    rs = extract_refs("член 5 от този закон;", act="self", src=parse_path("чл. 108, ал. 1, т. 3"),
+                      registry=REG, exists=lambda p: True, crimes_of=("nk", None))  # fmt: skip
+    assert [r.act for r in rs] == ["self"]
+
+
+def test_high_point_ranges_at_the_end_of_a_list():
+    """ЗЗВВХВС чл. 36 („т. 1 – 38, …, 43 – 47 и 49 – 52“; sample 11): points to the end."""
+    have = {f"chl-{i}" for i in range(1, 48)} | {f"chl-35/al-1/t-{i}" for i in range(1, 53)}
+    got = _refs("по чл. 35, ал. 1, т. 1 – 38, 40 – 42, 43 – 47 и 49 – 52 се съставят",
+                "чл. 36, ал. 1", have)  # fmt: skip
+    assert all(s.startswith("chl-35/al-1/t-") for _, s in got), got
+
+
+def test_a_unit_named_after_a_section_that_amends_another_act():
+    """ЗПУПС ПЗР § 28, т. 3 (sample 11): „параграф 16, т. 2, буква „в“ от преходните и
+    заключителните разпоредби относно ал. 8, която влиза в сила …“: the ал. 8 that § 16
+    creates in the act it amends (ЗОНПИ), not a unit of ЗПУПС or of ЗОНПИ we can name."""
+    t = ("параграф 16, т. 2, буква „в“ от преходните и заключителните разпоредби относно ал. 8, "
+         "която влиза в сила от 1 януари 2019 г.;")  # fmt: skip
+    rs = extract_refs(t, act="self", src=parse_path("§ 28, т. 3 от ПЗР"), registry=REG,
+                      exists=lambda p: path_slug(p).startswith("pzr/par-16"),
+                      sibling=("zonpi", None))  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [
+        ("self", "pzr/par-16/t-2/b-v"),
+        (UNRESOLVED, "al-8"),
+    ]

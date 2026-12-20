@@ -2186,6 +2186,19 @@ def build_references(
         )  # fmt: skip
         return v.text if v is not None else None
 
+    def crimes_lead(path: Path, date: str) -> tuple[str, str | None] | None:
+        """The Наказателния кодекс, when the lead-in of the citing point lists crimes
+        ("… обвиняем за престъпление по:") and this act is not the НК."""
+        if len(path) < 2 or path[-1].t != "item" or names_crimes(path):
+            return None
+        text = text_on(path[:-1], date)
+        if not text or not _CRIMES_LEAD_RE.search(text):
+            return None
+        nk = registry.resolve("Наказателния кодекс")
+        if nk == c.slug:
+            return None
+        return (nk, None) if nk else ("unresolved", "Наказателния кодекс")
+
     def lead_act(path: Path, date: str) -> tuple[str, str | None] | None:
         """The one other act the lead-in of the citing point names: "8. … по Закона за
         опазване на околната среда: … в) решение по чл. 116ж, ал. 4"; "… обвиняем за
@@ -2279,6 +2292,7 @@ def build_references(
                 ),
                 names_crimes=names_crimes,
                 basis_has=law_has(rec.start),
+                crimes_of=crimes_lead(rec.node.path, rec.start),
             ):
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])

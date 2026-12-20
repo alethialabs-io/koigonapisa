@@ -102,8 +102,10 @@ def _pair(m: re.Match[str]) -> str:
     a, b, d = int(m.group("a")), int(m.group("b")), int(m.group("d"))
     x = _digits(m.group("x").replace("и", ""))
     want = str(d - (b - a))
-    if not x or not want.endswith(x) or _clean(m.group("x")):
+    if not x or not want.endswith(x) or x == want:
         return m.group(0)
+    # „Зи 14“, or „3 и 14“ once the glue is undone: a pair whose step is not the old pair's
+    # lost the leading digit of its first number
     return m.group(0)[: m.start("x") - m.start()] + f"{want} и {d}"
 
 

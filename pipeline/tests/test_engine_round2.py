@@ -302,6 +302,13 @@ def test_ocr_damage_repaired_from_context():
     assert got[5] == "4. Създават се нови ал. 11 и 12:"
     # 10 and 11 become 13 and 14: what OCR kept („З“) ends 13
     assert got[8] == "5. Досегашните ал. 10 и 11 стават съответно ал. 13 и 14."
+    # the same once the cut's glue reading made „Зи“ „3 и“ (build.load_pdf_lines)
+    assert repair(["Досегашните ал. 10 и 11 стават съответно ал. 3 и 14."]) == [
+        "Досегашните ал. 10 и 11 стават съответно ал. 13 и 14."
+    ]
+    assert repair(["Досегашните ал. 4 и 5 стават съответно ал. 3 и 4."]) == [
+        "Досегашните ал. 4 и 5 стават съответно ал. 3 и 4."
+    ]
     assert got[9] == "§ 4. Създава се чл. 13а:" and got[10].startswith("„Чл. 13а. (1)")
     # § signs OCR read as „5“ and „8“, where the act's numbering calls for § 6, § 7, § 8
     secs = [x.split(".")[0] for x in got if x.startswith("§")]

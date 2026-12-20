@@ -764,6 +764,24 @@ title absorbed the base of the former as another spelling and lost it); ЗИОН
 promulgated in ДВ бр. 95/1997 and ЗИБКП… in бр. 105/1991, both read in their issue PDFs
 (scale run 50314513537, `pre2003 --show`): they wait for the next pre-2003 cut.
 
+**Final batch, on main 82598d8 (held-back round 1 and the AI step applier in)**: scale run
+50605797339, `export-2026-12-19-50605797339`, as of 19.12.2026. **285 published** (49 curated,
+236 automatic) against main's 275 (`export-2026-12-19-50374380106`: 49 + 226); **held back or not
+built 57** against 81 (9 failed steps, 2 build errors, 46 without an HTML base). New: КТК, ЗА
+(1988), ЗБСППМН, ЗДТ, ЗОСИ (partial), ЗН, ЗОДОВ, ЗГВ (starting texts), ЗЗДН, ЗЗДискр,
+ЗПИИАКОРНФС, and nine renamed laws under their titles today; gone from the site: their nine
+former slugs, which redirect (`formerSlugs`: 14 old slugs, the 8 published ones and six former
+titles' slugs never published), and ЗМДВИПОРНСМГ (held back, below). Compare (run 50614046811):
+curated, nothing healed or changed; ГПК чл. 536, ал. 3 → ЗТРРЮЛНЦ чл. 19, ал. 6 (the ЗТР finding
+under its target's new slug); ЗПУПС ПЗР § 28, т. 3 → ЗОНПИ, new, „За проверка“. Sample (seed
+20261230, run 50614073664; AI readers against ДВ): **36 of 40 „Вероятно“ under the finer rule
+hold, 2 false, 2 unsettled**; the two false are ЗЕЗ's „т. 14 – 16 / 15 – 22 от Общите принципи по
+приложение № 2“, the resolver cause already listed for the next round. „За проверка“: 14 of 20
+hold; the 5 false are signals by design or known causes (three EU regulation articles read as
+the law's own, a range of points read as an article, ЗГВ's ambiguous алинея).
+
+The first batch of the round, before the rebase:
+
 **Batch** (scale run 50336235107, `export-2026-12-18-50336235107`, published to this branch):
 **276 acts published** (49 curated, 227 automatic; main 266: 49 + 217), **held back or not
 built 66** (main 92): 18 failed steps, 2 build errors, 46 without an HTML base.

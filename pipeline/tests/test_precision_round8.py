@@ -187,3 +187,17 @@ def test_a_unit_moved_aside_takes_its_number_once_it_is_free(registry: Registry)
     assert c.failed == []
     t11 = c.history.versions["chl-186/al-2/t-11"]
     assert "Директивите на ЕС" in (t11[-1].node.text or "") and t11[-1].status == "live"
+
+
+def test_a_unit_moved_aside_goes_with_its_article(registry: Registry) -> None:
+    """ДВ бр. 13/2026, § 14 on ЗЗП: „раздел IV … с чл. 186, … се отменя“; the т. 11 kept
+    aside since 2021 goes with чл. 186, as the other т. 11 does."""
+    base = [*BASE_186[:2], "Глава девета", "ЗАЩИТА", "Раздел IV", "Колективна защита",
+            *BASE_186[2:]]  # fmt: skip
+    gone = [*ZID_HEAD, "§ 1. В глава девета раздел IV „Колективна защита“ с чл. 186 се отменя.",
+            *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (18, "2011-03-01", Z_2011), (57, "2015-07-28", Z_2015),
+                     (23, "2021-03-19", Z_2021), (13, "2026-02-03", gone))  # fmt: skip
+    assert c.failed == []
+    par = c.history.parallel["chl-186/al-2/t-11"]
+    assert par[-1].stop == "2026-02-03"

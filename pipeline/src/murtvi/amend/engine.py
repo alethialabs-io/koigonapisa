@@ -2846,11 +2846,17 @@ class ActState:
 
     def _settle_aside(self, step: Step) -> None:
         """A unit a cascade moved aside takes its number once the unit that held it is gone
-        (repealed or moved on): the clash is over."""
+        (repealed or moved on), and goes with its parent ("В глава девета раздел IV … с чл.
+        186, 186а, 187, 188, 189, 190 се отменя", ДВ бр. 13/2026, § 14, ЗЗП): the clash is
+        over."""
         for h in list(self.held):
-            if not h.aside or self.live(h.root) is not None:
+            if not h.aside:
                 continue
             if len(h.root) > 1 and self.live(h.root[:-1]) is None:
+                self.held.remove(h)
+                h.step.warnings.append(f"kept aside until {step.source} took its parent away")
+                continue
+            if self.live(h.root) is not None:
                 continue
             self.held.remove(h)
             for n in h.nodes:

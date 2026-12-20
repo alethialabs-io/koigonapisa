@@ -235,3 +235,20 @@ def test_a_unit_named_after_a_section_that_amends_another_act():
         ("self", "pzr/par-16/t-2/b-v"),
         (UNRESOLVED, "al-8"),
     ]
+
+
+def test_an_amending_act_split_into_instructions_after_an_open_quote():
+    """The same ДВ бр. 65/2006 lines as the engine splits them into instructions: § 57 is an
+    instruction of its own, not words of § 56's new чл. 125а."""
+    from murtvi.amend.instructions import split_instructions
+
+    lines = [
+        "§ 56. Създава се чл. 125а:",
+        "„Чл. 125а. Забранява се включването на нови потребители при спазване на условията в "
+        "издаденото по реда на този закон разрешително за заустване на отпадъчни води.",
+        "§ 57. Членове 128 и 129 се отменят.",
+        "§ 58. В чл. 131, ал. 2 думите „и ползвателите“ се заличават.",
+    ]
+    got = [(i.path[0].n, i.text) for i in split_instructions(lines)]
+    assert (57, "Членове 128 и 129 се отменят.") in got, got
+    assert all(not i.payload or len(i.payload) == 1 for i in split_instructions(lines))

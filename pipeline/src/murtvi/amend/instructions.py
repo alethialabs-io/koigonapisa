@@ -20,7 +20,13 @@ from murtvi.legal.alphabet import index_letter, letter_index
 from murtvi.legal.paths import parse_heading, parse_zone
 from murtvi.model import Path, Segment, Zone
 from murtvi.parse.amending import AmendOp, _Ctx, classify_text, follow_new_unit
-from murtvi.parse.structure import _CLOSING_RE, _INSTRUCTION_RE, _quote_balance, _split_run_ins
+from murtvi.parse.structure import (
+    _CLOSING_RE,
+    _INSTRUCTION_RE,
+    _SEC_PLURAL_RE,
+    _quote_balance,
+    _split_run_ins,
+)
 
 _SEC_RE = re.compile(r"^§\s*(\d+)([а-я])?((?<=[а-я])\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.\s*(.*)$")
 #: "Параграф единствен. В чл. 13, ал. 1 …" (a one-§ law, ДВ бр. 34/2016): § 1.
@@ -204,6 +210,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             if (
                 _CLOSING_RE.match(line)
                 or _INSTRUCTION_RE.match(line)
+                or _SEC_PLURAL_RE.match(line)
                 # "„55. „Застраховки „Живот“ са тези … лица.“ / Допълнителна разпоредба"
                 # (ДВ бр. 106/2008, § 15): the amending act's own heading, unquoted
                 or (parse_zone(line) is not None and not line.startswith("„"))

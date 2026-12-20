@@ -167,3 +167,20 @@ def test_laws_of_one_issue_in_the_order_they_were_passed():
     bare = (src(154300), ["ЗАКОН"])
     got = adoption_order([budget, vat, bare])
     assert [s.id_mat for s, _ in got] == [154110, 154257, 154300]
+
+
+def test_words_put_before_the_lead_in():
+    """ДВ бр. 44/2020, § 12, т. 9 on ЗМДВИПОРНСМГ чл. 13: „в ал. 1 в текста преди т. 1 в
+    началото се добавя „По време на …““ opens the lead-in of ал. 1, not its т. 1 (бр. 64/2020
+    then changes those words in the lead-in)."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "а) в ал. 1 в текста преди т. 1 в началото се добавя „По време на извънредното "
+        "положение и два месеца след неговата отмяна“;",
+        _Ctx(None, parse_path("чл. 13")),
+        unit="§ 12",
+    )
+    assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [
+        ("prepend-words", ["chl-13/al-1"])
+    ]

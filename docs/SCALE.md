@@ -991,6 +991,58 @@ next round: a spent amending § of another law's ПЗР whose points cite the ac
 named once after a list's last point (ЗОНПИ чл. 108, ал. 1, НК); „т. 1 – 38, …, 49 – 52“ read as
 articles at the end (ЗЗВВХВС чл. 36).
 
+## Engine round 2 (`scale-engine-2`)
+
+Held back on main (`export-2026-12-19-50605797339`): 57 (9 failed steps, 2 build errors, 46
+without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engine_round2.py`):
+
+- **Census: a title with a date in words.** „Закона за мерките и действията по време на
+  извънредното положение, обявено с решение на Народното събрание от 13 март 2020 г., и за
+  преодоляване на последиците (обн., …)“: the „г.“ of the date ended the name, so no
+  amendment in another law's ПЗР reached ЗМДВИПОРНСМГ(ПП) (бр. 38, 44, 55, 60, 64, 71, 92,
+  103, 105, 107/2020, 23, 36, 77/2021, 32/2022). The cause of the 20 % regression on its ПЗР §
+  51а and § 4а: they are created by бр. 44/2020 (ЗИД на ЗЗдр, § 12) and бр. 64/2020. A date
+  „от <ден> <месец> <година> г.“ is part of a law's title (not of a numbered act's, „Наредба №
+  10 от …“, nor of words that are no law's title). The index's mentions are read at crawl time;
+  `bulk remention` (batch plan, before the census) reads them again from the stored bytes, so
+  a reading fixed after the crawl needs no new crawl (bulk run 49656831806: 23 materials
+  change, all of this act).
+- **Annex forms as units** (decision 18.12). A form's guide („УКАЗАНИЯ ЗА ПОПЪЛВАНЕ НА
+  ПРИЛОЖЕНИЕ № 2:“) ends its части and its points are the annex's own; points under a буква
+  that leads them („а) по отношение на кредитора:“ then „1. …“, cited „част V, буква „а“, т.
+  1“); букви written „(а)“ when the annex writes them so; „4. 3.“ after „4.1.“ is words of т. 4;
+  inside an annex a буква that holds points keeps them in context („в буква „е“: … в т. 1
+  буква „б“ се отменя“). Their steps count toward the 10 % bar as every step. A table's cell is
+  not a unit: „т. 4 колона втора се изменя така:“ is left unparsed rather than replacing the
+  row (ЗПК бр. 91/2012), and a point numbered „2.2“ is refused, not read as т. 2.
+- **Laws of one ДВ issue in the order passed.** ДВ бр. 104/2020 printed the budget law for 2021
+  (passed 26.11.2020; repeals ЗПК чл. 19, ал. 7 and чл. 4, ал. 1, т. 14) before the ЗИД на ЗДДС
+  (passed 19.11.2020, § 93: creates that ал. 7, rewrites т. 14), both in force 1.01.2021; read
+  from the УКАЗ or the closing line, only when every law of the issue says it.
+- **„В останалите текстове на закона“** leaves the units the same law names for the same words
+  (ДВ бр. 16/2018, § 4, т. 9 and т. 10 on ЗПИПИАОИ's annex).
+- **An unclosed quote** ends before „§ 57. Членове 128 и 129 се отменят.“ (ДВ бр. 65/2006, ЗВ:
+  the § outside any zone that held ЗВ back).
+- **References.** „т. 14 – 16 от Общите принципи по приложение № 2“ are the annex's (ЗЕЗ чл. 6,
+  ал. 2; чл. 7, ал. 3: 5 and 2 false findings of samples 20261229 and 20261230); „чл. 4 (1),
+  (2) и (3)“, „чл. 65 (3) от същия регламент“ are EU articles (ЗЗВВХВС чл. 35, ал. 1, т. 34 and
+  т. 44, чл. 19а); „по чл. 35, ал. 1, т. 39, 48 – 52“ goes on with points (ЗЗВВХВС чл. 36, ал.
+  3; it read чл. 48 – 52).
+
+Not done, with the reason:
+
+- **parliament.bg** as a stand-in for 2001–2002 texts: its API (`fn-acts`) holds no adopted
+  text of the 39th Народно събрание (2001–2005: 0 acts) and 4 of the 40th; nothing earlier.
+  There is no official text there to stand in.
+- **ЗТРРЮЛНЦ чл. 15, ал. 5** (broken since 1.01.2026, really 2012): the reference begins where
+  its words stand today (ал. 4 renumbered ал. 5 by бр. 67/2025); the kernel's first break is
+  within that span. Following the words through a renumbering changes the reference's identity
+  and every certified span; left for a kernel round.
+- **ЗУЗСО** (zones table of бр. 31/2018, § 21: cells, sentences within cells), **ЗПСК** (annex
+  list of companies), **ЗМСМА**, **ЗОСОИ**, **ЗННД** (amending issues of 1997–2001 not read),
+  **ЗДПНЗРБ** (the base cut interleaves the annex with the ДР), **ЗПГРРЛ** (a zone „Допълнителни
+  и заключителни разпоредби“ the model does not have, and its §§ lost in the 1991 OCR).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

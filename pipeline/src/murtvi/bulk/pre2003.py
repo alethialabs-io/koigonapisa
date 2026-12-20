@@ -668,8 +668,16 @@ def cut(
     amending: bool,
     ocr: bool = False,
 ) -> Cut:
+    tail: list[str] = []
     if b.hand:
         lines = [x for x in raw[b.i0 : b.i1 + 1] if x]
+        chair = next((k for k in range(len(lines) - 1, -1, -1) if _CHAIR_RE.search(lines[k])), None)
+        if not amending and chair is not None and chair + 1 < len(lines):
+            # a law's annexes after its chair's line, in the hand-checked text too (ЗДПНЗРБ,
+            # ДВ бр. 47/1998: приложения № 1 и 2, set in reading order)
+            if re.match(r"^Приложение\b", lines[chair + 1]):
+                tail = lines[chair + 1 :]
+                lines = lines[: chair + 1]
     elif b.kind == "correction":
         lines = [_joined(raw, b.i0, b.i1 - b.i0 + 1)]  # one paragraph
     else:
@@ -689,6 +697,9 @@ def cut(
         c.problems = [] if re.search(r"да\s+се\s+чет", " ".join(lines)) else ["no „да се чете“"]
         return c
     c.problems = check(lines, amending=amending)
+    if tail:
+        c.lines = [*lines, *tail]
+        c.annexed = True
     if b.annexes is not None and not amending and not b.hand:
         # the law's annexes, after its chair's line; an amending act's are not read (its
         # new annexes are not units of the law it amends)

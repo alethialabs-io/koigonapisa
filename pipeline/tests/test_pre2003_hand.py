@@ -17,7 +17,8 @@ def _cuts() -> dict[str, pre.Cut]:
     for sha, hs in pre.hand_texts(HAND).items():
         raw, vocab, bs = pre.hand_variant(hs)
         for h, b in zip(hs, bs, strict=True):
-            out[h.name] = pre.cut(raw, b, (0, 0), vocab, amending=True)
+            law = not any(k in h.name for k in ("zid", "popr", "-ks-"))
+            out[h.name] = pre.cut(raw, b, (0, 0), vocab, amending=not law)
         assert len(sha) == 64
     return out
 
@@ -89,3 +90,12 @@ def test_a_hand_material_beside_the_text_layer() -> None:
     _, _, bs = pre.hand_variant([h], base)
     assert [(b.index, b.title, b.hand) for b in bs] == [
         (0, "Законът за А", False), (1, "Законът за Б", True)]  # fmt: skip
+
+
+def test_the_zdpnzrb_with_its_annexes_after_the_chairs_line() -> None:
+    """ДВ бр. 47/1998: the law, its ДР and ЗР, then приложения № 1 and 2 in reading order."""
+    c = _cuts()["1998-047-zdpnzrb.txt"]
+    assert c.annexed and c.problems == []
+    heads = [x for x in c.lines if x.startswith("Приложение")]
+    assert heads == ["Приложение № 1 към чл. 3, ал. 2", "Приложение № 2 към чл. 15, ал. 4"]
+    assert any("Комитета по стандартизация и метрология" in x for x in c.lines)

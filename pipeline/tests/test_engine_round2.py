@@ -339,3 +339,31 @@ def test_a_zone_named_after_the_sentence():
         unit="§ 51",
     )
     assert [(path_slug(o.targets[0]), o.sentence) for o in ops] == [("pr/par-2", "второ")]
+
+
+def test_new_sections_set_out_in_quotes_stay_quoted():
+    """ДВ бр. 67/1999, ЗГР ПЗР § 5, т. 4: „а) създават се § 12, 13, … 21 и 22: „§ 12. …“ sets
+    out §§ of the ЗБДС; a closing quote OCR read inside them (or an unpaired one in their
+    text) does not end the quote before § 22, so they are no §§ of the ЗГР's own ПЗР (AI
+    review round 7: 3 false findings, ЗГР ПЗР § 22 → § 16 and § 12)."""
+    from murtvi.parse.structure import parse_structure
+
+    lines = [
+        "ЗАКОН",
+        "за гражданската регистрация",
+        "Чл. 1. Текст.",
+        "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+        "§ 5. В Закона за българските документи за самоличност (обн., ДВ, бр. 93 от 1998 г.) се"
+        " правят следните изменения:",
+        "4. В преходните и заключителните разпоредби:",
+        "а) създават се § 12, 13 и 14:",
+        "„§ 12. (1) До 31 декември 1999 г. се издава „паспорт“ с валидност.",
+        "§ 13. Заявлението се подава по реда на § 12.“ (уточнение)",
+        "§ 14. Параграфи 12 и 13 влизат в сила от 1 април 1999 г.“;",
+        "б) досегашният § 12 става § 15.",
+        "§ 6. Изпълнението на този закон се възлага на министъра.",
+    ]
+    (act,) = parse_structure(lines)
+    slugs = [u.slug for u in act.units if u.slug.startswith("pzr/")]
+    assert "pzr/par-13" not in slugs and "pzr/par-14" not in slugs, slugs
+    assert "pzr/par-6" in slugs

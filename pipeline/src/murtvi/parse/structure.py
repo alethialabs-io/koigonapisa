@@ -266,6 +266,10 @@ _INSTRUCTION_RE = re.compile(
 #: "§ 57. Членове 128 и 129 се отменят." after § 56's „Чл. 125а. …“ left open (ДВ бр. 65/2006,
 #: ЗИД на ЗВ): an amending act's next §, inside a quote only when the source dropped the
 #: closing one
+#: „създават се § 12, 13, … 21 и 22:“: the last of the new §§ an instruction announces
+_ANNOUNCED_SECS_RE = re.compile(
+    r"[Сс]ъздават\s+се\s+(?:нови\s+)?(?:§|параграфи)\s*[\dа-я,\s–-]*?(?:и|–|-)\s*(\d+[а-я]?)\s*:\s*$"
+)
 _SEC_PLURAL_RE = re.compile(
     r"^§\s*\d+[а-я]?\.\s+(?:[Чч]ленове|[Аа]линеи|[Тт]очки)\s\d+[а-я]?"
     r"(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)+\s+се\s(?:изменят|отменят)\b"
@@ -476,10 +480,12 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
     spill: ParsedUnit | None = None
     spilled = False
     last_line_open = False  # previous body line ended with ":"
+    awaited: str | None = None  # the last new § a quoted block announced, not yet seen
     i = 0
     n = len(lines)
     while i < n:
         line = lines[i]
+        prev_line = lines[i - 1] if i else ""
         mt = _TITLE_RE.match(line)
         if (
             mt
@@ -521,6 +527,13 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             if quote_owner is not None:
                 quote_owner.quoted.append(line)
             quote_depth += _quote_balance(line)
+            if awaited is not None and re.match(rf"^„?§\s*{awaited}\.", line):
+                awaited = None
+            if quote_depth <= 0 and awaited is not None:
+                # „а) създават се § 12, 13, …, 21 и 22: „§ 12. …“ (ДВ бр. 67/1999, ЗГР § 5 on
+                # ЗБДС): a stray closing quote OCR read inside the new §§ does not end them
+                # before the last one the instruction announced
+                quote_depth = 1
             if quote_depth <= 0 and quote_owner is not None:
                 spill, spilled = quote_owner, False
             i += 1
@@ -569,6 +582,10 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             if quote_owner is not None:
                 quote_owner.quoted.append(line)
             quote_depth = _quote_balance(line)
+            ma = _ANNOUNCED_SECS_RE.search(prev_line)
+            awaited = ma.group(1) if ma and line.startswith("„§") else None
+            if awaited is not None and re.match(rf"^„?§\s*{awaited}\.", line):
+                awaited = None
             last_line_open = line.endswith(":")
             i += 1
             continue

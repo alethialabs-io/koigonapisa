@@ -1051,6 +1051,11 @@ without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engi
   is „б)“. What context does not settle stays as read and fails (`tests/test_engine_round2.py`).
   Locally, on the round-3 cuts: ЗВСВГЗГФ 9 of 110 steps fail (8.2 %); ЗБГ, ЗОЗЗ, ЗЛОД, ЗГР
   and ЗВ fail fewer steps.
+- **New §§ set out in quotes stay quoted.** „а) създават се § 12, 13, … 21 и 22: „§ 12. …“
+  (ДВ бр. 67/1999, ЗГР ПЗР § 5 on the ЗБДС): a closing quote OCR read inside them no longer
+  ends the quote before the last § the instruction announced, so §§ 12 – 22 are not the ЗГР's
+  own (AI review round 7: ЗГР ПЗР § 22 → § 16, § 12, 3 false findings). ЗЗП ПЗР § 34's start
+  date after ДВ бр. 18/2011 (the numbering line it follows) is left for the next round.
 - **A § zone named after its sentence**: „в § 2, изречение второ от преходните разпоредби“
   (ДВ бр. 104/2020 and 16/2021 on ЗДТ) is ПР § 2; read without its zone it was the § outside
   any zone that stopped the partial ЗДТ from building.

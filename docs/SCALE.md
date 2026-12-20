@@ -841,6 +841,38 @@ their steps fail on its ПЗР § 51а (бр. 98/2020, § 4) and § 4а (бр. 1
 and чл. 15а (бр. 14/2021) and on чл. 26, ал. 1 (бр. 14/2022); the units the ЗИД of бр.
 34/2020 creates are not there. Its old slug `zmdvipornsmg` has no page until it is built.
 
+## Round 7 of precision: sample 11 (`scale-precision-7`)
+
+Fixed, each general and tested:
+
+- **A document in an annex.** „в т. 14 - 16 от Общите принципи по приложение № 2“: points of
+  that document, not of the citing article (ЗЕЗ чл. 6, ал. 2, чл. 7, ал. 3).
+- **A list in an EU act's numbering.** „чл. 40 (4), чл. 41 (4), чл. 46 (2), чл. 49 и чл. 50 (2)
+  и (3) от Регламент (ЕО) № 1907/2006“, „… от Регламент (ЕС) № 528/2012“: every article of the
+  list is that act's (ЗЗВВХВС чл. 15, 17л, 35).
+- **The sample** writes a `range-interior` line for a member inside a range whose ends work,
+  and lists them in `sample.json` (`rangeInterior`).
+- **ЗЗ (#170).** Recipe: КС Решение № 21/2026 (ДВ бр. 114/2026, 18.12.2026) voids чл. 113а, in
+  force three days after promulgation (Конституция чл. 151, ал. 2): from 22.12.2026.
+
+Left: ИК → ЗБЛД ПЗР § 9а (ДВ бр. 108/2000, a ЗИД of ЗБЛД under its former name, in a PDF-only
+issue) to the pre-2003 lane; ЗЧРБ чл. 33к, ал. 23 (a citation that leaves out „т. 1“) stays
+unsettled.
+
+Batch: scale run 50615322441, `export-2026-12-19-50615322441`, on main 01a04f9 (census R1),
+as of 19.12.2026; compare run 50625472860 against `export-2026-12-19-50605797339`. Curated acts:
+no finding new, healed or changed; ЗЗ чл. 113а has a new version (voided from 22.12.2026).
+Headline: 188 „Вероятно“, median 7,5 years, over 10 years 81, as before. Automatic: 32 healed
+(ЗЕЗ ×11, ЗЗВВХВС ×21), none new or changed.
+
+Sample (seed 20261231, sample run 50625811092; an AI reader against ДВ): **35 of 40 „Вероятно“
+under the finer rule hold, 4 false, 1 unsettled** (НК чл. 320, ал. 2, repealed only by the seed's
+note); „За проверка“ 19 of 20, 7 of them range-interior members, all gone. False, causes for the
+next round: a spent amending § of another law's ПЗР whose points cite the act (ЗНЦАН § 3 ×2);
+„относно ал. 8“ after a § of the citing law that creates it in another act (ЗПУПС § 28); an act
+named once after a list's last point (ЗОНПИ чл. 108, ал. 1, НК); „т. 1 – 38, …, 49 – 52“ read as
+articles at the end (ЗЗВВХВС чл. 36).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

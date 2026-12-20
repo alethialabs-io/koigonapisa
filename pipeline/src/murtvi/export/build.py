@@ -1806,6 +1806,7 @@ _ZONE_EN = {
     "zr": "Final Provisions",
     "pzr": "Transitional and Final Provisions",
     "pdr": "Transitional and Additional Provisions",
+    "dzr": "Additional and Final Provisions",
 }
 
 

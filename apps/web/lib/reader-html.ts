@@ -59,7 +59,7 @@ export interface ReaderPage {
 export const PAGE_UNITS = 600;
 
 const zoneOf = (u: Unit) => (u.path[0] && ZONES.has(u.path[0].t) ? u.path[0].t : "");
-const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr"]);
+const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr", "dzr"]);
 const articleLabel = (u: Unit) => u.path.find((s) => s.t === "art" || s.t === "sec") && u.label.split(", ")[0];
 
 /**

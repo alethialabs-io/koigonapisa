@@ -56,7 +56,7 @@ REFKIND = {
     "deadline": "deadline",
 }
 UNIT_STATUS = {"live": "live", "repealed": "repealed", "voided": "voided", "pending": "pending"}
-ZONES = {"dr", "pr", "zr", "pzr", "pdr"}
+ZONES = {"dr", "pr", "zr", "pzr", "pdr", "dzr"}
 
 
 def seg_key(s: Segment) -> sem.SegKey:
@@ -193,7 +193,7 @@ BUCKET_SPAN = 8192
 TIMELINES_PER_MODULE = 500
 """Timeline theorems per generated module, so Lake checks them in parallel."""
 
-_ZONE_IDX = {"dr": 0, "pr": 1, "zr": 2, "pzr": 3, "pdr": 4}
+_ZONE_IDX = {"dr": 0, "pr": 1, "zr": 2, "pzr": 3, "pdr": 4, "dzr": 5}
 
 
 def seg_code(k: sem.SegKey) -> int:

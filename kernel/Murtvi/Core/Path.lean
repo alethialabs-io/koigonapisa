@@ -16,6 +16,7 @@ inductive Zone where
   | zr   -- Заключителни разпоредби
   | pzr  -- Преходни и заключителни разпоредби
   | pdr  -- Преходни и допълнителни разпоредби
+  | dzr  -- Допълнителни и заключителни разпоредби
   deriving DecidableEq, Repr
 
 /-- One structural step. `s` is the Cyrillic letter suffix as a 1-based index in the

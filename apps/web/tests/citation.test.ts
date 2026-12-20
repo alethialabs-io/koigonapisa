@@ -38,6 +38,7 @@ describe("parseCitation", () => {
   it("parses § with a zone", () => {
     expect(parseCitation("§ 1 от ДР на ЗПП", ACTS)).toEqual({ act: "zpp", actText: "ЗПП", path: [{ t: "sec", n: 1, zone: "dr" }] });
     expect(parseCitation("§ 3 от преходните и заключителните разпоредби на КДП", ACTS)?.path).toEqual([{ t: "sec", n: 3, zone: "pzr" }]);
+    expect(parseCitation("§ 3а от допълнителните и заключителните разпоредби на КДП", ACTS)?.path).toEqual([{ t: "sec", n: 3, s: 1, zone: "dzr" }]);
   });
 
   it("accepts 'член' and a missing 'от'", () => {

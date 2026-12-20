@@ -22,7 +22,7 @@ export type SegmentType =
   | "letter"
   | "sec"
   | "annex";
-export type Zone = "dr" | "pr" | "zr" | "pzr" | "pdr";
+export type Zone = "dr" | "pr" | "zr" | "pzr" | "pdr" | "dzr";
 
 export interface Seg {
   t: SegmentType;
@@ -80,9 +80,10 @@ export const ZONE_LABEL: Record<Zone, string> = {
   zr: "ЗР",
   pzr: "ПЗР",
   pdr: "ПДР",
+  dzr: "ДЗР",
 };
 
-const ZONES: Zone[] = ["dr", "pr", "zr", "pzr", "pdr"];
+const ZONES: Zone[] = ["dr", "pr", "zr", "pzr", "pdr", "dzr"];
 
 export function letterOf(index: number): string {
   return BG_ALPHABET[index - 1] ?? "";

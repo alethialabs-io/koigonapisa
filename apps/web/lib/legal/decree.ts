@@ -538,7 +538,7 @@ export function strippedReading(r: DecreeReading): DecreeReading {
 }
 
 const SEG_TYPES = new Set(["part", "division", "chapter", "section", "art", "para", "item", "letter", "sec", "annex"]);
-const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr"]);
+const ZONES = new Set(["dr", "pr", "zr", "pzr", "pdr", "dzr"]);
 const str = (v: unknown, max: number) => typeof v === "string" && v.length <= max;
 const int = (v: unknown, max: number) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max;
 

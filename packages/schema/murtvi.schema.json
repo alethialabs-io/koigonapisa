@@ -37,7 +37,8 @@
         "pr",
         "zr",
         "pzr",
-        "pdr"
+        "pdr",
+        "dzr"
       ]
     },
     "Segment": {

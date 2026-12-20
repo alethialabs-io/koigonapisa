@@ -43,14 +43,22 @@ from murtvi.legal.ordinals import (
 )
 from murtvi.model import Path, Segment, SegType, Zone
 
-ZONES: tuple[Zone, ...] = ("dr", "pr", "zr", "pzr", "pdr")
-ZONE_SHORT: dict[Zone, str] = {"dr": "ДР", "pr": "ПР", "zr": "ЗР", "pzr": "ПЗР", "pdr": "ПДР"}
+ZONES: tuple[Zone, ...] = ("dr", "pr", "zr", "pzr", "pdr", "dzr")
+ZONE_SHORT: dict[Zone, str] = {
+    "dr": "ДР",
+    "pr": "ПР",
+    "zr": "ЗР",
+    "pzr": "ПЗР",
+    "pdr": "ПДР",
+    "dzr": "ДЗР",
+}
 ZONE_TITLE: dict[Zone, str] = {
     "dr": "Допълнителни разпоредби",
     "pr": "Преходни разпоредби",
     "zr": "Заключителни разпоредби",
     "pzr": "Преходни и заключителни разпоредби",
     "pdr": "Преходни и допълнителни разпоредби",
+    "dzr": "Допълнителни и заключителни разпоредби",
 }
 _SHORT_ZONE: dict[str, Zone] = {v: k for k, v in ZONE_SHORT.items()}
 
@@ -60,12 +68,16 @@ _SHORT_ZONE: dict[str, Zone] = {v: k for k, v in ZONE_SHORT.items()}
 _ZONE_LONG_RE: list[tuple[Zone, str]] = [
     ("pzr", r"преходн\w*\s+и\s+заключителн(?:и|а|ите|ата)\s*разпоредб\w*"),
     ("pdr", r"преходн\w*\s+и\s+допълнителн(?:и|а|ите|ата)\s*разпоредб\w*"),
+    # "Допълнителни и заключителни разпоредби" (ЗПГРРЛ, ДВ бр. 50/1991; ЗТТСТИ, ЗЗРН)
+    ("dzr", r"допълнителн\w*\s+и\s+заключителн(?:и|а|ите|ата)\s*разпоредб\w*"),
     ("dr", r"допълнителн(?:и|а|ите|ата)\s*разпоредб\w*"),
     ("pr", r"преходн(?:и|а|ите|ата)\s*разпоредб\w*"),
     ("zr", r"заключителн(?:и|а|ите|ата)\s*разпоредб\w*"),
 ]
 ZONE_PHRASE = (
-    "(?:" + "|".join(f"(?P<z_{z}>{p})" for z, p in _ZONE_LONG_RE) + r"|(?P<zs>ПЗР|ПДР|ДР|ПР|ЗР)\b)"
+    "(?:"
+    + "|".join(f"(?P<z_{z}>{p})" for z, p in _ZONE_LONG_RE)
+    + r"|(?P<zs>ПЗР|ПДР|ДЗР|ДР|ПР|ЗР)\b)"
 )
 _ZONE_PHRASE_RE = re.compile(ZONE_PHRASE, re.IGNORECASE)
 

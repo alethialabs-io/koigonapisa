@@ -42,6 +42,7 @@ const SEGMENT_PATTERNS: { t: Seg["t"]; re: RegExp }[] = [
 
 const ZONE_PATTERNS: { zone: Zone; re: RegExp }[] = [
   { zone: "pzr", re: /^(?:пзр|преходн\S*\s+и\s+заключителн\S*\s+разпоредб\S*)/iu },
+  { zone: "dzr", re: /^(?:дзр|допълнителн\S*\s+и\s+заключителн\S*\s+разпоредб\S*)/iu },
   { zone: "pdr", re: /^(?:пдр|преходн\S*\s+и\s+допълнителн\S*\s+разпоредб\S*)/iu },
   { zone: "dr", re: /^(?:др|допълнителн\S*\s+разпоредб\S*)(?!\S)/iu },
   { zone: "pr", re: /^(?:пр|преходн\S*\s+разпоредб\S*)(?!\S)/iu },

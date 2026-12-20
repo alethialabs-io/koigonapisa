@@ -31,7 +31,7 @@ ActKind = Literal[
     "reshenie-ks",
     "other",
 ]
-Zone = Literal["dr", "pr", "zr", "pzr", "pdr"]
+Zone = Literal["dr", "pr", "zr", "pzr", "pdr", "dzr"]
 SegType = Literal[
     "part", "division", "chapter", "section", "art", "para", "item", "letter", "sec", "annex"
 ]

@@ -56,7 +56,7 @@ _SELF_RE = re.compile(
     re.IGNORECASE,
 )
 #: "… и 393 от особената част на Наказателния кодекс" (НПК чл. 172, ал. 2): the act still
-_ZONES = ("dr", "pr", "zr", "pzr", "pdr")
+_ZONES = ("dr", "pr", "zr", "pzr", "pdr", "dzr")
 _LINK_RE = re.compile(
     # "т. 19 (3) от Насоките за регионална държавна помощ" (ЗКПО чл. 189, т. 4): an EU
     # text's own sub-number between the citation and the act
@@ -280,7 +280,7 @@ class RefMatch:
 
 #: The zones of §§; one law numbers its §§ in one sequence across them (ПР and ЗР; ДР and
 #: ПЗР)
-_ALL_ZONES = ("dr", "pr", "zr", "pzr", "pdr")
+_ALL_ZONES = ("dr", "pr", "zr", "pzr", "pdr", "dzr")
 
 
 def _complete(src: Path, cited: Path) -> Path:

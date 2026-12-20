@@ -30,7 +30,7 @@ def Corpus.forKey (acts : List ActRecord) (parts : KParts K) (k : K) : Corpus :=
 def articleKey (u : UnitId) : ActId × Option Seg := (u.act, u.path.head?)
 
 def Zone.idx : Zone → Nat
-  | .dr => 0 | .pr => 1 | .zr => 2 | .pzr => 3 | .pdr => 4
+  | .dr => 0 | .pr => 1 | .zr => 2 | .pzr => 3 | .pdr => 4 | .dzr => 5
 
 /-- A numeric code for a top-level segment. Collisions are harmless: they only make a
 group larger, never change a verdict (`check_keyed` holds for every key function). -/

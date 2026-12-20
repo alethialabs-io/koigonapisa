@@ -184,3 +184,20 @@ def test_words_put_before_the_lead_in():
     assert [(o.kind, [path_slug(t) for t in o.targets]) for o in ops] == [
         ("prepend-words", ["chl-13/al-1"])
     ]
+
+
+def test_the_zone_of_additional_and_final_provisions():
+    """„Допълнителни и заключителни разпоредби“ (ЗПГРРЛ, ДВ бр. 50/1991; ЗТТСТИ; ЗЗРН): a
+    zone of its own, ДЗР; „В допълнителните и заключителните разпоредби се създава § 3а“
+    (ДВ бр. 29/2005) puts the § there."""
+    from murtvi.legal.paths import format_path, parse_slug, parse_zone
+    from murtvi.parse.structure import parse_structure
+
+    assert parse_zone("Допълнителни и заключителни разпоредби") == "dzr"
+    assert parse_zone("ДЗР") == "dzr"
+    assert parse_zone("Заключителни разпоредби") == "zr"
+    assert format_path(parse_slug("dzr/par-3a/t-4")) == "§ 3а, т. 4 от ДЗР"
+    lines = ["ЗАКОН", "за нещо", "Чл. 1. Текст.", "Допълнителни и заключителни разпоредби",
+             "§ 1. Отменя се Решението.", "§ 2. Законът влиза в сила."]  # fmt: skip
+    (act,) = parse_structure(lines)
+    assert [u.slug for u in act.units] == ["chl-1", "dzr/par-1", "dzr/par-2"]

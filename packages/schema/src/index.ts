@@ -27,7 +27,7 @@ export const ActSlug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 export const ActKind = z.enum([
   "konstitutsiya", "kodeks", "zakon", "zid", "pravilnik", "naredba", "postanovlenie", "reshenie-ks", "other",
 ]);
-export const Zone = z.enum(["dr", "pr", "zr", "pzr", "pdr"]);
+export const Zone = z.enum(["dr", "pr", "zr", "pzr", "pdr", "dzr"]);
 
 export const Segment = z
   .object({

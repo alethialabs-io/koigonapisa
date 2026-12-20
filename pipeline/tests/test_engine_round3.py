@@ -453,3 +453,14 @@ def test_a_zone_retitled_and_a_new_zone_beside_it() -> None:
     live = _live(st)
     assert live["pzr/par-2"] == "Висящите се прекратяват." and live["pzr/par-4/al-2"] == "Още."
     assert "pzr/par-4/al-4" not in live
+
+
+def test_a_chapter_repealed_named_after_the_act() -> None:
+    """ДВ бр. 74/2002, § 106: „В Закона за статистиката (обн., …) глава осма се отменя.“"""
+    st, steps = _run(
+        ["Глава седма", "РЕГИСТРИ", "Чл. 27. Х.", "Глава осма", "НАКАЗАНИЯ", "Чл. 32. Глоба."],
+        ["§ 106. В Закона за примерните препратки (обн., ДВ, бр. 57 от 1999 г.; изм., бр. 42 "
+         "от 2001 г.) глава осма се отменя."],
+    )  # fmt: skip
+    _ok(steps)
+    assert "chl-32" not in _live(st) and "glava-8" not in _live(st)

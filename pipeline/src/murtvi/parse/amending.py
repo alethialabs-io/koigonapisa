@@ -2124,6 +2124,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # a heading in capitals as written ("Глава …"), or a дял of the част named before
         # ("В част трета дял първи …"); a lower-case "глава" after a част stays as before
         cap = head.strip()[:1].upper() + head.strip()[1:]
+        if (
+            ctx.act
+            and regex.match(r"\s*глава\s+\S+\s*$", head)
+            and not any(x.t == "part" for x in ctx.path)
+        ):
+            # "В Закона за статистиката (обн., …) глава осма се отменя." (ДВ бр. 74/2002, §
+            # 106): the act named, then its chapter in lower case
+            head = head.strip()[:1].upper() + head.strip()[1:]
         if (regex.match(r"\s*(?:Част|Дял|Глава)\b", head) or regex.match(r"\s*дял\b", head)) and (
             h := parse_heading(cap)
         ):

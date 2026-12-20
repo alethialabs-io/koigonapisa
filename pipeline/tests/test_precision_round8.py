@@ -155,3 +155,24 @@ def test_a_renumbering_cascade_into_a_number_the_paragraph_leaves_taken(
         f for f in act.findings if f.src.slug.endswith("par-34") and f.tgt.slug.endswith("t-9")
     )
     assert f.brokenSince is not None and f.brokenSince.date == "2026-02-03"
+
+
+# ---------------------------------------------------------- in force a year after promulgation
+
+
+def test_a_law_in_force_one_year_after_promulgation() -> None:
+    """ЗЕУ § 7 (ДВ бр. 46/2007): „Законът влиза в сила една година след обнародването му …“;
+    „една“ was not read, so its § 3, which put a new т. 3 in ЗА (1998) ДР § 1, was dated
+    16.06.2007, three days after the issue, instead of 13.06.2008 (sample 12)."""
+    from murtvi.legal.paths import format_path
+    from murtvi.parse.amending import _Ctx, classify_text
+    from murtvi.timeline import in_force_date
+
+    ops, _ = classify_text(
+        "Законът влиза в сила една година след обнародването му в „Държавен вестник“, с "
+        "изключение на разпоредбите на § 4 и 5, които влизат в сила от деня на обнародването.",
+        _Ctx(), unit="x",
+    )  # fmt: skip
+    got = [(o.in_force_rule, [format_path(t) for t in o.targets]) for o in ops]
+    assert got == [("promulgation+1y", []), ("promulgation", ["§ 4", "§ 5"])]
+    assert in_force_date("2007-06-12", "promulgation+1y", None)[0] == "2008-06-13"

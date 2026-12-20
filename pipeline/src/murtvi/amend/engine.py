@@ -2220,11 +2220,14 @@ class ActState:
         if len(op.targets) == 3:
             # the articles the instruction names with the heading, from the first to the last
             lo, hi = order_key(op.targets[1]), order_key(op.targets[2])
-            for n in list(self.nodes.values()):
-                if n.status == "live" and len(n.path) == 1 and n.path[0].t == "art" and (
-                    lo <= order_key(n.path) <= hi
+            for nd in list(self.nodes.values()):
+                if (
+                    nd.status == "live"
+                    and len(nd.path) == 1
+                    and nd.path[0].t == "art"
+                    and (lo <= order_key(nd.path) <= hi)
                 ):
-                    old |= {m.slug: m for m in self.subtree(n.path)}
+                    old |= {m.slug: m for m in self.subtree(nd.path)}
         if len(op.to) == 1:
             # not the units this law has just put in (its new глава пета, created by the § before)
             old = {k: n for k, n in old.items()
@@ -2647,14 +2650,14 @@ class ActState:
             len(pnodes[0].path) == 1
             and pnodes[0].path[0].t == "art"
             and (mh := re.match(r"^[Вв]\s+(глава\s+\S+(?:\s+„[а-я]“)?)\s+се\s+създава", op.raw))
-            and (h := parse_heading(mh[1])) is not None
-            and not h[1]
-            and (head := self.live((h[0],))) is not None
-            and prev_parent != head.slug
+            and (hh := parse_heading(mh[1])) is not None
+            and not hh[1]
+            and (named_ch := self.live((hh[0],))) is not None
+            and prev_parent != named_ch.slug
         ):
             # "В глава седма се създават чл. 33а – 33г:" (ДВ бр. 6/2009, § 15, ЗЧАВ), where чл. 33
             # ends глава шеста: the new articles open глава седма, as the law says
-            prev_parent = head.slug
+            prev_parent = named_ch.slug
         if pnodes[0].path and len(pnodes[0].path) == 1 and pnodes[0].path[0].t == "section":
             # "След чл. 69 се създават раздел IIа с чл. 69а – 69в и раздел IIб …" (ДВ бр.
             # 39/2005, § 34, ЗППЦК): a раздел among articles of a глава is that глава's, as

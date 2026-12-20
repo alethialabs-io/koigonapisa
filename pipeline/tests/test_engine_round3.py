@@ -106,7 +106,9 @@ def test_a_new_chapters_spaced_heading_on_the_instructions_line() -> None:
     )  # fmt: skip
     _ok(steps)
     live = _live(st)
-    assert live["glava-6a"] == "ЗАЯВКИ ЗА ЕВРОПЕЙСКИ ПАТЕНТ" and live["chl-72b"] == "Еквивалентност."
+    assert (
+        live["glava-6a"] == "ЗАЯВКИ ЗА ЕВРОПЕЙСКИ ПАТЕНТ" and live["chl-72b"] == "Еквивалентност."
+    )
     assert st.nodes["chl-72a"].parent == "glava-6a" and st.nodes["chl-73"].parent == "glava-7"
 
 
@@ -206,8 +208,9 @@ def test_a_chapter_renumbered_and_rewritten_beside_a_new_one_of_its_number() -> 
     it names give way to глава седма; the new глава пета takes its numbers, whichever §
     runs first (one § at a time: the new units wait aside, then take their places)."""
     st = _state(["Глава четвърта", "ДРУГО", "Чл. 47. Четиридесет и седем."])
-    _apply(st, ["§ 1. Създава се глава пета с чл. 49а и 50:", "„Глава пета", "НАКАЗАНИЯ",
-                "Чл. 49а. Стар 49а.", "Чл. 50. (1) Стар 50.", "(2) Две.“"], "2006-01-01")  # fmt: skip
+    first = ["§ 1. Създава се глава пета с чл. 49а и 50:", "„Глава пета", "НАКАЗАНИЯ",
+             "Чл. 49а. Стар 49а.", "Чл. 50. (1) Стар 50.", "(2) Две.“"]  # fmt: skip
+    _apply(st, first, "2006-01-01")
     _apply(st, ["§ 2. В чл. 50, ал. 2 думата „Две“ се заменя с „Втора“."], "2010-01-01")
     from murtvi.amend.engine import Change, apply_group
     from murtvi.amend.instructions import ops_for_act, split_instructions
@@ -233,7 +236,9 @@ def test_a_chapter_renumbered_and_rewritten_beside_a_new_one_of_its_number() -> 
     assert _failed(steps) == []
     live = _live(st)
     assert live["glava-5"] == "СТРАТЕГИЧЕСКИ ПЛАН" and live["chl-50"] == "Нов 50."
-    assert live["glava-7"] == "АДМИНИСТРАТИВНОНАКАЗАТЕЛНИ РАЗПОРЕДБИ" and live["chl-85"] == "Нов 85."
+    assert (
+        live["glava-7"] == "АДМИНИСТРАТИВНОНАКАЗАТЕЛНИ РАЗПОРЕДБИ" and live["chl-85"] == "Нов 85."
+    )
     assert "chl-49a" not in live and "chl-50/al-2" not in live
 
 

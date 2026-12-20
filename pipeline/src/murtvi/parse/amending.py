@@ -36,6 +36,7 @@ from typing import Any, Literal
 
 import regex
 
+from murtvi.legal.alphabet import letter_index
 from murtvi.legal.paths import (
     ANNEX_RE,
     ZONE_PHRASE,
@@ -50,7 +51,6 @@ from murtvi.legal.paths import (
     seg_rank,
     zone_from_match,
 )
-from murtvi.legal.alphabet import letter_index
 from murtvi.model import Path, Segment, Zone
 from murtvi.parse.structure import ParsedAct, ParsedUnit
 
@@ -311,8 +311,10 @@ _END = (
 #: § 15): "думите" may stand before the words added; "В наименованието на глава пета накрая се
 #: добавя: „и ангажименти …“" (ДВ бр. 72/2024, § 7, ЗСч): a colon may stand before them
 #: "В чл. 30, ал. 2 накрая се добавя числото „112“." (ДВ бр. 80/2011, ЗЗБ): a number too
-_APPEND = (r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата|числото|числата|текстът|текста)\s+)?"
-           r"(?P<new>")
+_APPEND = (
+    r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата|числото|числата|текстът|текста)\s+)?"
+    r"(?P<new>"
+)
 RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + _APPEND + _Q + ")")
 #: "В чл. 127, ал. 5 се добавя „както и нейните временни или извънредни управители“." (ДВ бр.
 #: 62/2015, § 6, ЗКИ): words added with no place named go at the end of the unit
@@ -321,7 +323,8 @@ RE_APPEND_BARE = _rx(r"(?<=^|\s)се\s+добавя(?:т)?\s+(?P<new>" + _Q + r"
 #: бр. 61/2002, § 60, т. 2, ЗППЦК чл. 122, ал. 5): "думите", and a comma after them
 RE_PREPEND_WORDS = _rx(
     r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+"
-    r"(?:(?:думите|думата|текстът|текста)\s+)?(?P<new>" + _Q
+    r"(?:(?:думите|думата|текстът|текста)\s+)?(?P<new>"
+    + _Q
     + r")(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
 )
 #: "след думите „изцяло с лично имущество“ се поставя точка и текстът докрая се заличава"
@@ -1178,7 +1181,7 @@ _WHOLE_ANNEX_RE = regex.compile(
 )
 
 
-def _whole_annex(text: str) -> tuple[str, Segment] | None:
+def _whole_annex(text: str) -> tuple[OpKind, Segment] | None:
     """An annex replaced or created whole, its new text below: (op kind, annex segment)."""
     m = _WHOLE_ANNEX_RE.match(text.strip())
     if m is None:
@@ -1186,7 +1189,8 @@ def _whole_annex(text: str) -> tuple[str, Segment] | None:
     n, suf = (m["n"], m["s"]) if m["rep"] else (m["n2"], m["s2"])
     suf = (suf or "").replace("a", "а")  # "приложение № 4a" with a Latin a (ДВ бр. 94/2007)
     seg = Segment(t="annex", n=int(n) if n else 0, s=letter_index(suf) if suf else 0)
-    return ("replace" if m["rep"] else "insert"), seg
+    kind: OpKind = "replace" if m["rep"] else "insert"
+    return kind, seg
 
 
 _HEADING_RENUMBER_WHOLE_RE = regex.compile(
@@ -1368,8 +1372,8 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "Досегашната глава пета с чл. 49а – 53 става глава седма с чл. 85 – 87 и се изменя
         # така: „Глава седма …“" (ДВ бр. 102/2022, § 29, ЗПЗП): the chapter and its articles
         # give way to the new text under the new number, as "Глава втора се изменя така"
-        a, b = parse_heading(mw["a"]), parse_heading(mw["b"])
-        if a is not None and b is not None and not a[1] and not b[1] and a[0].t == b[0].t:
+        ha, hb = parse_heading(mw["a"]), parse_heading(mw["b"])
+        if ha is not None and hb is not None and not ha[1] and not hb[1] and ha[0].t == hb[0].t:
             # its articles named („с чл. 49а – 53“): the first and the last, whatever their
             # parents (a law put чл. 53 in beside them)
             arts = [x.start for x in _citations(mw["arts"] or "")] + [
@@ -1379,7 +1383,7 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                           key=lambda x: (x[0].n, x[0].s))  # fmt: skip
             ends = [arts[0], arts[-1]] if arts else []
             return [AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
-                            targets=[(a[0],), *ends], to=[(b[0],)], payload=payload,
+                            targets=[(ha[0],), *ends], to=[(hb[0],)], payload=payload,
                             note="whole heading")], ctx  # fmt: skip
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr

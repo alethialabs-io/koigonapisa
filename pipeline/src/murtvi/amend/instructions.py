@@ -207,7 +207,7 @@ _SEC_RUN_IN_RE = re.compile(r"(?<=[.;“])\s+(?=§\s*(\d+)\.\s+[А-Я„])")
 
 
 def _sec_run_in(lines: list[str]) -> list[str]:
-    """"§ 34. В чл. 74 ал. 2 се отменя. § 35. Член 75 се изменя така:" (ДВ бр. 18/2003, ЗННД):
+    """ "§ 34. В чл. 74 ал. 2 се отменя. § 35. Член 75 се изменя така:" (ДВ бр. 18/2003, ЗННД):
     the act's next § run into the line of the one before, outside quotes."""
     out: list[str] = []
     last = 0

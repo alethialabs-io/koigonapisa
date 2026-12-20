@@ -429,8 +429,9 @@ def layout_1949(text: str) -> str:
     two lines ("… отм. - ДВ, бр. 67 от" / "1999 г.)") is one. Headings: "I. ФИЗИЧЕСКИ ЛИЦА"
     is a chapter; a line with no closing punctuation before an article or another such
     line ("А. Брак", "Условия за встъпване в брак", "Сдружения") is a heading, left as a
-    line before the article (two in a row, one line). "V. ИЗМЕНЕНИЕ НА ДРУГИ ЗАКОНИ" (§§ 1 – 9: new articles of
-    other 1949 acts, set out in quotes) is not this act's text and is left out, as ЗЗД's
+    line before the article (two in a row, one line). "V. ИЗМЕНЕНИЕ НА ДРУГИ ЗАКОНИ" (§§ 1 –
+    9: new articles of other 1949 acts, set out in quotes) is not this act's text and is
+    left out, as ЗЗД's
     "ИЗМЕНЕНИЯ НА ДРУГИ ЗАКОНИ"; "Преходни разпоредби" after it (§ 1, of 1994) is the
     transitional zone. The 1949 chapter "IV. ПРЕХОДНИ РАЗПОРЕДБИ" holds articles and stays
     a chapter."""

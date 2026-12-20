@@ -1265,8 +1265,9 @@ def write(
         if p in kept and (root / p).exists() and (root / p).read_text("utf-8") != rd.texts[p]:
             # a text another law's entry pins by sha256: a new cut of it goes in a file of
             # its own name only when the bytes agree; otherwise the run must cover both laws
-            raise ValueError(f"{p}: cut anew differs from the text another law pins; "
-                             "run on both laws")
+            raise ValueError(
+                f"{p}: cut anew differs from the text another law pins; run on both laws"
+            )
         (root / p).write_text(rd.texts[p], encoding="utf-8")
     doc = {
         "about": (

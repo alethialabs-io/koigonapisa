@@ -264,3 +264,78 @@ def test_a_point_beside_the_citing_one_under_a_lead_letter():
         "pril-1/b-e/t-1"
     )
     assert path_slug(_complete(parse_slug("pril-1/t-3"), parse_slug("t-1"))) == "pril-1/t-1"
+
+
+# ---------------------------------------------------------------- OCR of a scanned amending act
+
+#: ДВ бр. 26/2001, ЗИД на ЗВСВГЗГФ, as OCR read it (pre-2003 round 3 cut 2001-026-3)
+OCR_26_2001 = [
+    "§ 1. Вчл. 3 се правят следните изменения и допълнения:",
+    "§ 2. В чл. Шал. 4 се изменя така:",
+    "„(4) Извършването на техническите дейности се възлага от министъра.“",
+    "§ 3. Вчл. 13 се правят следните изменения и допълнения:",
+    "1. Вал. 7 накрая точката става запетая и се добавят думите „както и изискванията“.",
+    "4. Създават се нови ал. Ши 12:",
+    "„(11) Решенията по ал. 9 и 10 се съобщават.",
+    "(12) В случаите правото на собственост се възстановява.“",
+    "5. Досегашните ал. 10 и 11 стават съответно ал. Зи 14.",
+    "§ 4. Създава се чл. За:",
+    "„Чл. 1За. (1) Влязлото в сила решение удостоверява правото на собственост.“",
+    "§ 5. Вчл. 14 се правят следните изменения: 1. Вал. 4 думите „а“ се заличават. 5 6. Член 16"
+    " се изменя така:",
+    "„Чл. 16. Собствениците се освобождават от такси.“ 5 7. В допълнителната разпоредба се"
+    " правят следните изменения и допълнения:",
+    "2. В 1 се правят следните изменения и допълнения:",
+    "а) вт. | думите „със застроителен“ се заменят със „с подробен“; 0) създава се т. 9:",
+    "58. В преходните и заключителните разпоредби се правят следните изменения:",
+]
+
+
+def test_ocr_damage_repaired_from_context():
+    from murtvi.amend.ocr import repair
+
+    got = repair(OCR_26_2001)
+    assert got[0] == "§ 1. В чл. 3 се правят следните изменения и допълнения:"
+    assert got[1] == "§ 2. В чл. 11, ал. 4 се изменя така:"
+    assert got[4].startswith("1. В ал. 7 накрая")
+    # the instruction takes the designators its new text numbers
+    assert got[5] == "4. Създават се нови ал. 11 и 12:"
+    # 10 and 11 become 13 and 14: what OCR kept („З“) ends 13
+    assert got[8] == "5. Досегашните ал. 10 и 11 стават съответно ал. 13 и 14."
+    assert got[9] == "§ 4. Създава се чл. 13а:" and got[10].startswith("„Чл. 13а. (1)")
+    # § signs OCR read as „5“ and „8“, where the act's numbering calls for § 6, § 7, § 8
+    secs = [x.split(".")[0] for x in got if x.startswith("§")]
+    assert secs == ["§ 1", "§ 2", "§ 3", "§ 4", "§ 5", "§ 6", "§ 7", "§ 8"]
+    # a zone in the singular has one §
+    assert "2. В § 1 се правят следните изменения и допълнения:" in got
+    assert any(x.startswith("а) в т. 1 думите") and "; б) създава се т. 9:" in x for x in got)
+
+
+def test_ocr_repair_leaves_what_context_does_not_settle():
+    from murtvi.amend.ocr import repair
+
+    lines = [
+        "§ 1. За да се приложи чл. 5, се прави следното:",
+        "§ 2. Досегашните ал. 10 и 11 стават съответно ал. Зи 15.",
+        "§ 3. Създава се чл. За:",
+        "„Чл. 8. Текст.“",
+    ]
+    got = repair(lines)
+    assert got[0] == lines[0]
+    assert got[1] == lines[1]  # 10 and 11 would be 14 and 15: „З“ does not end 14
+    assert got[2] == "§ 3. Създава се чл. За:"  # the new text numbers it otherwise: left
+
+
+def test_a_zone_named_after_the_sentence():
+    """ДВ бр. 104/2020, § 51 on the ЗДТ: „в § 2, изречение второ от преходните разпоредби“ is
+    § 2 of the ПР (without it the partial ЗДТ had a § outside any zone)."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "В Закона за държавните такси (обн., Изв., бр. 104 от 1951 г.) в § 2, изречение второ "
+        "от преходните разпоредби пред думите „се определя“ се добавя „с изключение“ и се "
+        "поставя запетая.",
+        _Ctx(),
+        unit="§ 51",
+    )
+    assert [(path_slug(o.targets[0]), o.sentence) for o in ops] == [("pr/par-2", "второ")]

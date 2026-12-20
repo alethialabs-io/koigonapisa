@@ -30,6 +30,7 @@ from referencing import Registry as SchemaRegistry
 from referencing import Resource
 
 from murtvi import config
+from murtvi.amend import ocr
 from murtvi.amend.ai import provenance
 from murtvi.amend.ai.applier import AiApplier
 from murtvi.amend.ai.store import store_from_env
@@ -1484,6 +1485,11 @@ def consolidate_sources(
                     if t and path_slug(t) in state.nodes:
                         base_later[path_slug(t)] = max(day, base_later.get(path_slug(t), day))
     amendments = adoption_order(apply_corrections(amendments))
+    # an amending act read from a scan: OCR's damage to its designators, repaired from
+    # context (amend.ocr; ДВ бр. 26/2001 on ЗВСВГЗГФ)
+    amendments = [
+        (s, ocr.repair(ls) if "fileUploadShowing" in s.url else ls) for s, ls in amendments
+    ]
     groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
     names = sorted({target_gen, *(ks_names or [])}, key=len, reverse=True)

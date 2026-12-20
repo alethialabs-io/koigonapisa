@@ -1140,6 +1140,67 @@ Not done, with the reason:
   **ЗДПНЗРБ** (the base cut interleaves the annex with the ДР). ЗПГРРЛ builds with the ДЗР zone;
   its base §§ 1 – 3 are lost in the 1991 OCR („81.“, „62.“) and stay without text.
 
+## Round 8 of precision: sample 12 and its signal pool (`scale-precision-8`)
+
+The false or misdated findings of sample 12 (seed 20261231, sample run 50651470595, on
+`export-2026-12-19-50640954026`) and of census R1's sample. Fixed, each general and tested
+(`pipeline/tests/test_precision_round8.py`):
+
+- **A law that restated the cited unit and amended the citing words.** ЗИСС чл. 13, ал. 1,
+  т. 7 „по чл. 5, ал. 1 и 2“: ДВ бр. 20/2003 put a new ал. 2 in чл. 5; бр. 36/2008 restated
+  чл. 5 whole (§ 4, „Член 5 се изменя така:“) and struck words of т. 7 (§ 11) without touching
+  „ал. 1 и 2“. The citation is that law's, for the ал. 2 it wrote: no finding. A renumbering,
+  or a change of other words of the cited unit, still chooses nothing
+  (`test_a_law_that_rewrote_the_cited_unit_and_amended_the_citing_words`, control
+  `test_the_citing_words_amended_alone_keep_the_misdirection`).
+- **A citation moved with its unit is dated from its words.** References are kept per citing
+  number; ЗТРРЮЛНЦ чл. 15, ал. 5 „по ал. 1, т. 1 и 2“ was ал. 4 until ДВ бр. 67/2025 (from
+  1.01.2026), and its т. 2 has been another point since ДВ бр. 34/2011 (from 1.01.2012). The
+  reference under the new number now carries the day its words stood under the old one
+  (`Reference.carriedFrom`, schema and kernel span): broken since 2012, not 2026; its timing
+  „ended after source“ (`test_a_citation_moved_with_its_unit_is_broken_since_the_first_break`).
+- **A renumbering cascade into a number its § leaves taken.** ДВ бр. 23/2021, § 8, т. 13 on
+  ЗЗП чл. 186, ал. 2: „б) създава се нова т. 9 … в) досегашната т. 9 става т. 10; г)
+  досегашната т. 10 става т. 11 и в нея: …“, where ДВ бр. 57/2015 had put a т. 11 the § does
+  not name. ДВ has two т. 11 from 2022: the old т. 10 is kept aside as т. 11 (a numbering
+  clash, `Unit.parallel`), the ops of its own instruction apply to it there, and the cascade
+  goes on; before, every step of it failed and the new т. 9, kept aside, was pending from
+  2021, so ЗЗП ПЗР § 34 („… ал. 2, т. 9 …“, an entry-into-force provision) was dated broken
+  from 2021 instead of ДВ бр. 13/2026, which restated ал. 2 without points. A unit kept aside
+  goes with a parent restated or repealed whole, and takes its number once the unit that held
+  it is gone (`test_a_renumbering_cascade_into_a_number_the_paragraph_leaves_taken`,
+  `test_a_unit_moved_aside_takes_its_number_once_it_is_free`).
+- **„една година след обнародването“.** ЗЕУ § 7 (ДВ бр. 46/2007): its § 3, which put a new т.
+  3 in ЗА (1998) ДР § 1, is in force from 13.06.2008, not three days after the issue
+  (`test_a_law_in_force_one_year_after_promulgation`).
+- **The sample shows the citing unit's history** and the day its citing words stand since,
+  beside the issue that last changed the unit (`scripts/precision-sample.py`): two readers of
+  sample 12 took the issue that last touched the citing unit for the one that wrote its words.
+
+Read against ДВ and left as they are (the findings hold):
+
+- **ЗА (1998) ДР § 1, т. 5 → т. 3.** „… услугите по т. 3“ was written by the АПК (ДВ бр.
+  30/2006, § 19), when т. 3 defined „обществени услуги“. ЗЕУ § 3 (ДВ бр. 46/2007, idMat
+  3790) put a new т. 3 („вътрешна административна услуга“) and made „досегашните т. 3 и 4“
+  т. 4 and 5; it did not write the citing words, which now point at the wrong definition.
+  The same as ЗДКИСДПКИ ДР § 1, т. 31 → т. 29, held in round 7's signal pool. Its break is now
+  13.06.2008 (ЗЕУ in force a year after promulgation, above).
+- **ЗЗНСРПЖ чл. 39 → чл. 38, ал. 4 and 6.** ДВ бр. 27/1998 (параграф единствен) put a new ал.
+  3 in чл. 38 and moved ал. 3 – 13 on by one; чл. 39's „чл. 38, ал. 4 и 6“ (the deadlines of
+  the name and of the reply, ал. 5 and 7 since) stayed. ДВ бр. 24/2026, § 83, т. 5 („В
+  останалите текстове на закона думите „молба“ и „молбата“ се заменят …“, idMat 241627)
+  changed other words of чл. 39 only; under the decision of 17.12.2026 that re-enacts nothing.
+  The same for чл. 47, ал. 1, т. 3 → чл. 38, ал. 4.
+
+Already on `scale-engine-2` (merged before this round), not repeated here: ЗПУПС ПЗР § 28,
+т. 3 „относно ал. 8“ (`test_a_unit_named_after_a_section_that_amends_another_act`), ЗОНПИ чл.
+108, ал. 1 (`test_a_list_of_crimes_cites_the_criminal_code`), ЗЗВВХВС чл. 36, ал. 1 „т. 1 –
+38, 40, 41, 43 – 47 и 49 – 52“ (`test_high_point_ranges_at_the_end_of_a_list`; checked with
+the exact words), ЗГР ПЗР § 22 → § 16/§ 12: the ЗБДС's §§ that ЗГР § 5 sets out in quotes
+(pre-2003 round 3's rule ended the quote at the first § that broke the numbering; engine round
+2 keeps it to the last § the instruction announced, `test_new_sections_set_out_in_quotes_stay_quoted`),
+and the spent amending §§ (ЗНЦАН ПЗР § 3, `test_references_in_a_spent_amending_paragraph_are_not_findings`).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

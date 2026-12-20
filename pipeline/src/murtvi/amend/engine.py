@@ -24,7 +24,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from typing import Any, Literal, Protocol
 
-from murtvi.legal.alphabet import letter_index
+from murtvi.legal.alphabet import index_letter, letter_index
 from murtvi.legal.paths import (
     RANK,
     ZONES,
@@ -2068,6 +2068,9 @@ class ActState:
         payload = self._payload(op)
         if not payload:
             raise StepError("no new text")
+        if op.note == "whole annex":
+            self._whole_annex(op, change, step, payload)
+            return
         if op.note == "whole heading":
             self._replace_whole_heading(op, change, step, payload)
             return
@@ -2146,6 +2149,52 @@ class ActState:
                 )
                 self.nodes[node.slug] = node
                 step.touched.append(node.slug)
+
+    def _whole_annex(self, op: AmendOp, change: Change, step: Step, payload: list[str]) -> None:
+        """ "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така: „…“", "Създава се
+        приложение № 2а към чл. 35а: „…“" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex with
+        all its units gives way to the new text, read as the base act's annexes are read
+        (:func:`murtvi.parse.structure.annex_units`: a list by its units, a table as one)."""
+        from murtvi.legal.paths import ANNEX_RE  # noqa: PLC0415
+        from murtvi.parse.structure import Annex, annex_units  # noqa: PLC0415
+
+        t = op.targets[0]
+        old = self.live(t)
+        if op.kind == "replace" and old is None:
+            raise StepError(f"target {path_slug(t)} does not exist")
+        if op.kind == "insert" and old is not None:
+            raise StepError(f"{old.slug} already exists")
+        lines = [x.strip() for x in strip_outer_quotes(payload) if x.strip()]
+        label = f"Приложение № {t[0].n}{index_letter(t[0].s) if t[0].s else ''}"
+        if lines and (m := ANNEX_RE.match(lines[0])) is not None and m.start() == 0:
+            title, lines = lines[0], lines[1:]
+        else:
+            title = label
+        units = annex_units(Annex(title=title, lines=lines))
+        if not units or units[0].path != t:
+            got = path_slug(units[0].path) if units else "nothing"
+            raise StepError(f"new text is for {got}, not {path_slug(t)}")
+        before = {n.slug: n for n in self.subtree(t)} if old is not None else {}
+        for slug in before:
+            del self.nodes[slug]
+        new = {u.slug for u in units}
+        step.touched += [s for s in before if s not in new]
+        enact = self._enact()
+        for u in units:
+            prev = before.get(u.slug)
+            node = Node(
+                path=u.path,
+                text=" ".join(u.text_lines),
+                heading=u.heading,
+                lineage=prev.lineage if prev else self._fresh(),
+                consolidation="derived",
+                change=replace(change, type="amended" if prev else "inserted"),
+                parent=u.parent,
+                enactment=enact,
+                since=prev.since if prev else self.today,
+            )
+            self.nodes[node.slug] = node
+            step.touched.append(node.slug)
 
     def _replace_whole_heading(
         self, op: AmendOp, change: Change, step: Step, payload: list[str]
@@ -2440,6 +2489,12 @@ class ActState:
         self._touch(n, change, step)
 
     def _insert(self, op: AmendOp, change: Change, step: Step) -> None:
+        if op.note == "whole annex":
+            payload = self._payload(op)
+            if not payload:
+                raise StepError("no new text")
+            self._whole_annex(op, change, step, payload)
+            return
         if op.sentence and op.targets:
             self._insert_sentence(op, change, step)
             return

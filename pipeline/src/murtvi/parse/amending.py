@@ -50,6 +50,7 @@ from murtvi.legal.paths import (
     seg_rank,
     zone_from_match,
 )
+from murtvi.legal.alphabet import letter_index
 from murtvi.model import Path, Segment, Zone
 from murtvi.parse.structure import ParsedAct, ParsedUnit
 
@@ -1165,6 +1166,25 @@ _HEADING_RENUMBER_RE = regex.compile(
 )
 
 
+_WHOLE_ANNEX_RE = regex.compile(
+    r"^(?:(?P<rep>[Пп]риложение(?:то)?(?:\s*№\s*(?P<n>\d+)(?P<s>[а-яa])?)?)(?:\s+към\s+[^„:]*?)?"
+    r"\s+се\s+изменя\s+така"
+    r"|(?:[Сс]ъздава\s*се|[Сс]е\s+създава)\s*(?:ново\s+)?(?P<ins>приложение\s*№\s*(?P<n2>\d+)"
+    r"(?P<s2>[а-яa])?)(?:\s+към\s+[^„:]*?)?)\s*[:.]?\s*$"
+)
+
+
+def _whole_annex(text: str) -> tuple[str, Segment] | None:
+    """An annex replaced or created whole, its new text below: (op kind, annex segment)."""
+    m = _WHOLE_ANNEX_RE.match(text.strip())
+    if m is None:
+        return None
+    n, suf = (m["n"], m["s"]) if m["rep"] else (m["n2"], m["s2"])
+    suf = (suf or "").replace("a", "а")  # "приложение № 4a" with a Latin a (ДВ бр. 94/2007)
+    seg = Segment(t="annex", n=int(n) if n else 0, s=letter_index(suf) if suf else 0)
+    return ("replace" if m["rep"] else "insert"), seg
+
+
 _HEADING_RENUMBER_WHOLE_RE = regex.compile(
     r"^[Дд]осегашната\s+(?P<a>глава\s+[^\s,.]+(?:\s+„[а-я]“)?)(?:\s+с\s+(?P<arts>чл\.\s*[^„]*?))?"
     r"\s+става\s+(?P<b>глава\s+[^\s,.]+(?:\s+„[а-я]“)?)(?:\s+с\s+чл\.\s*[^„]*?)?"
@@ -1334,6 +1354,12 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         ),
         text,
     )
+    if payload and (aw := _whole_annex(text)) is not None:
+        # "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така:", "Създава се приложение
+        # № 2а към чл. 35а:" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex whole, with its units
+        kind, seg = aw
+        return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
+                        payload=payload, note="whole annex")], ctx  # fmt: skip
     if (mw := _HEADING_RENUMBER_WHOLE_RE.match(text.strip())) is not None and payload:
         # "Досегашната глава пета с чл. 49а – 53 става глава седма с чл. 85 – 87 и се изменя
         # така: „Глава седма …“" (ДВ бр. 102/2022, § 29, ЗПЗП): the chapter and its articles

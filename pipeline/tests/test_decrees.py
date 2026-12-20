@@ -260,7 +260,10 @@ def test_annex_replacement_is_never_its_article() -> None:
     # ДВ бр. 17/2019, § 2, т. 100: "Приложение № 1 към чл. 8, ал. 4 се изменя така:"
     ops, _ = classify_text("Приложение № 1 към чл. 8, ал. 4 се изменя така:", _Ctx(),
                            payload=["„Приложение № 1 …“"])  # fmt: skip
-    assert [(o.kind, o.note, o.targets) for o in ops] == [("unparsed", "annex", [])]
+    # the annex whole (engine round 3), never the article it is attached to
+    assert [(o.kind, o.note, [path_slug(t) for t in o.targets]) for o in ops] == [
+        ("replace", "whole annex", ["pril-1"])
+    ]
 
 
 def test_in_force_date_without_a_space() -> None:

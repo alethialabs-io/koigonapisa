@@ -283,3 +283,24 @@ def test_a_new_chapters_heading_spaced_over_lines() -> None:
     live = _live(st)
     assert live["glava-10a"] == "ПРАВА НА ФИЛМОВИТЕ ПРОДУЦЕНТИ"
     assert live["chl-90a/al-2"] == "Друго." and st.nodes["chl-91"].parent == "glava-11"
+
+
+def test_an_annex_replaced_or_created_whole() -> None:
+    """ДВ бр. 94/2007 on ЗБР: „Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така:“
+    (§ 61), „Създава се приложение № 2а към чл. 35а:“ (§ 62), „Създава сеприложение № 4a …“
+    (§ 65, the word glued, a Latin a): the annex with its units, read as a base act's are."""
+    st, steps = _run(
+        ["Чл. 1. Едно.", "Приложение № 2 към чл. 1", "1. Вид А;", "2. Вид Б.",
+         "Приложение № 3 към чл. 1", "Таблица."],
+        ["§ 61. Приложение № 2 към чл. 1 се изменя така:", "„Приложение № 2 към чл. 1",
+         "1. Вид В;", "2. Вид Г;", "3. Вид Д.“",
+         "§ 62. Създава се приложение № 2а към чл. 1:", "„Приложение № 2а към чл. 1",
+         "1. Нов.“", "§ 65. Създава сеприложение № 4a към чл. 1:", "„Приложение № 4а", "Друг.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["pril-2/t-3"] == "Вид Д." and live["pril-2/t-1"] == "Вид В;"
+    assert live["pril-2a/t-1"] == "Нов." and st.nodes["pril-4a"].text == "Друг."
+    assert [n.slug for n in st.ordered() if n.slug.startswith("pril-") and "/" not in n.slug] == [
+        "pril-2", "pril-2a", "pril-3", "pril-4a"
+    ]  # fmt: skip

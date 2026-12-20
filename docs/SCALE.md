@@ -495,8 +495,38 @@ Sample (seed 20261231, sample run 50651470595; an AI reader against the dossiers
 for „и 6 и чл.“, read since as such (`dvpdf.ocr_glue`). The other false are a renumbering by
 the very law that wrote the reference (ЗА (1998) ДР § 1, т. 5; ЗИСС чл. 13, ал. 1, т. 7) and
 a reference re-enacted in 2026 (ЗЗНСРПЖ чл. 39); unsettled: ЗН чл. 91 (a partial act), ЗО
-чл. 15, ал. 4, ЗДРДОПБГДСРСБНА чл. 9, т. 7 ×2, ЗОНПИ чл. 108, ал. 1, т. 4. The signal pool
-(20) was not read.
+чл. 15, ал. 4, ЗДРДОПБГДСРСБНА чл. 9, т. 7 ×2, ЗОНПИ чл. 108, ал. 1, т. 4.
+
+AI review round 7 (`scale-aireview-7`, dossiers run 50653883636, pool `unreviewed` of
+`export-2026-12-19-50640954026`): the 23 ЗВД findings on ПЗР § 27, т. 4 whose verdicts went
+stale when ДВ бр. 88/2006 was read (its § 8 only adds „чл. 56“ and „чл. 61, ал. 1“ to the
+list, and moves чл. 56 and 61 out of т. 3) were read again against ДВ: **23 hold, none false
+or unsettled** — a spent entry-into-force provision whose articles were repealed (чл. 60, 61,
+89, 112, 195, 382, 401, 410, 343, ал. 5) or replaced with other text by ДВ бр. 23/2024 (чл. 289,
+330 – 339, 342). The other 190 findings of that pool were not read in this round.
+
+Signal pool of sample run 50651470595 (20 „За проверка“ under the finer rule; a note only,
+tiers unchanged): **15 hold, 4 false, 1 unsettled.**
+- False: ЗЗВВХВС чл. 36, ал. 1 → чл. 43 („чл. 35, ал. 1, т. 1 – 38, 40, 41, 43 – 47“: т. 43 of
+  чл. 35, ал. 1, read as an article; the resolver cause of round 6). ЗГР ПЗР § 22 → § 12 and
+  § 16, § 22, б. „б“ → § 12 (×3): § 22 and its „б) досегашният § 12 става § 23“ are the ЗБДС's
+  ПЗР that ЗГР § 5 sets out in quotes (ДВ бр. 67/1999), not ЗГР's own §§; its own ПЗР goes on
+  with § 6 and § 7. This export still reads them as ЗГР's (a cause for the next round).
+- Unsettled: ЗПФ (1996) чл. 10а, ал. 3 → ТЗ чл. 170, ал. 3 (no ДВ block for the repeal by ДВ
+  бр. 84/2000 in the dossier; „broken since“ is the curated ТЗ's first day, 31.07.2026).
+- Hold: ЗВД ПЗР § 27, т. 4 → чл. 332 (range member, ДВ бр. 23/2024); ИК чл. 434, ал. 2 → ал. 1,
+  т. 10 and т. 12 (ДВ бр. 88/2020, § 13; not recreated in 2021); ЗОБВВПИ чл. 17, ал. 1, т. 14 →
+  чл. 58, ал. 1, т. 6 (ДВ бр. 37/2019); ЗЗДН ЗР § 4 → ЗЮЛНЦ чл. 45 (ДВ бр. 74/2016) and ЗСП чл.
+  18, ал. 3 (ДВ бр. 24/2019, whose § 5 amends ЗЗДН чл. 6 and 13 but not § 4); ЗАДС ПЗР § 12, т. 1
+  → чл. 63; ЗРБ чл. 10, ал. 2 → чл. 3, ал. 1, т. 2; ЗХУ ПЗР § 28, т. 3 → § 13 (ДВ бр. 8/2023);
+  ЗЕВИ ПЗР § 25, т. 4 → чл. 23, ал. 3; ЗЗП ПЗР § 34 → чл. 186, ал. 2, т. 9 (spent; the т. 9 of
+  2006 is т. 10 since ДВ бр. 18/2011, and the whole ал. 2 went with ДВ бр. 13/2026, so the
+  rebuild follows the wrong line and dates it 2021, but the finding stands); ЗДС (1996) чл.
+  34в, ал. 3 → АПК чл. 61, ал. 3; ЗДКИСДПКИ ДР § 1, т. 31 → т. 29 (ДВ бр. 76/2016 renumbered
+  т. 28 – 37 without changing „т. 29“: the feeder fund is т. 30 since); ЗКВНВП чл. 36д, ал. 1
+  → чл. 36а, ал. 2, т. 2 (ДВ бр. 22/2010 prints „чл. 36а, ал. 2, т. 1 – 8, 11 и 16“, meant
+  чл. 36, ал. 2); ЗПБ ДР § 1, т. 60 → ЗК ДР § 1, т. 16 („Свързани лица“ is т. 23 since ДВ
+  бр. 17/2021, § 70).
 Still held among the E laws: ЗМДТ (9 of its 21 amending issues name it nowhere in the
 issue's text), ЗДЛ (бр. 20/1999 has no PDF; its contents page links no file), ЗСА and ЗСПЗЗ
 (бр. 34/1991): ЗСПЗЗ is a census duplicate of the law of бр. 17/1991, ЗСА probably the ЗНЦАН

@@ -1105,8 +1105,8 @@ as above. Automatic acts: healed ЗГР ×8 (quoted §§), ЗЗВВХВС ×14, 
 § 28, and by the spent rule ЗДД § 2, ЗОД § 3, ЗУБ § 9 ×2, ЗЧРБ § 4 (→ ЗНИ чл. 9, ал. 2),
 ЗМПВВППРБ § 6 (→ ЗДС (1996) чл. 16, ал. 4), ЗНАП § 8 (→ ЗЗО чл. 7, ал. 5); 13 ЗВД findings
 changed by main's AI review round 7. New: 5 signals into the newly published ЗВ (ЗООС ×2,
-ЗОПОЕЩ, ЗРА, ЗРВКУ): ЗВ's rebuild lacks чл. 156а – 156ж (an amending step it did not apply;
-ЗВ is under the bar), so these are „За проверка“ and wrong; the next ЗВ step fix heals them.
+ЗОПОЕЩ, ЗРА, ЗРВКУ): ЗВ's rebuild has no чл. 156а – 156ж (cause not yet traced; ЗВ is under
+the bar), so these stay „За проверка“ and are likely wrong.
 Spent references: 21 in curated acts, 53 in automatic ones.
 
 Precision sample (seed 20261232, run 50688619284, 40 of 98 „Вероятно“ under the finer rule,

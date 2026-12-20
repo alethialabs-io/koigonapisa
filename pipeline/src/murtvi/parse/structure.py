@@ -818,6 +818,11 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
         ms = _ANNEX_SECTION_RE.match(line)
         if h is not None and h[0].t not in ("part", "section"):
             h = None
+        roman_run = bool(heads) and heads[-1].path[-1].t == "section" and heads[-1].path[-1].n > 0
+        if h is None and ms is not None and roman_run and _ANNEX_ROMAN_RE.match(line):
+            # "Х. Министерство на финансите" after "IХ. Министерство на икономиката" (ЗПСК,
+            # приложение № 1, ДВ бр. 28/2002): the tenth раздел, not раздел „Х“
+            ms = None
         if h is None and ms is not None:
             ch = ms.group(1).translate(_LATIN_CAPITALS)
             h = (Segment(t="section", n=0, s=letter_index(ch.lower())), ms.group(2))

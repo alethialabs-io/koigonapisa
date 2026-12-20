@@ -1173,6 +1173,19 @@ _HEADING_RENUMBER_RE = regex.compile(
 )
 
 
+_QUOTED_SECTION_RE = regex.compile(
+    # "Във „II. Министерство на транспорта“" (ДВ бр. 42/2009); "В р. V думите …" (бр. 68/2013)
+    r"(\b(?:[Вв]ъв|[Вв])\s+)(?:„([IVXХІ]{1,6})\.?\s+[А-Я][^„“]{3,}“|р\.\s*([IVXХІ]{1,6})(?=\s))"
+)
+_ROMAN_LOOKALIKES = str.maketrans("ХІ", "XI")
+_QUOTED_SECTION_FIRST_RE = regex.compile(r"^„([IVXХІ]{1,6})\.?\s+[А-Я][^„“]{3,}“(?=\s+се\s)")
+_ANNEX_TITLE_QUOTED_RE = regex.compile(
+    r"(\b[Пп]риложение(?:то)?(?:\s*№\s*\d+[а-я]?)?\s+към\s+[^„“]*?)\s+„[^„“]+“,?(?=\s+в\s+раздел\s)"
+)
+_ANNEX_RETITLED_RE = regex.compile(
+    r"^[Зз]аглавието\s+„Приложение\s+(?:№\s*(?P<a>\d+)\s+)?към\s[^„“]*“\s+се\s+заменя\s+с\s+"
+    r"„Приложение\s+№\s*(?P<b>\d+)\s+към\s[^„“]*“(?:\s+и\s+(?P<rest>.*))?$"
+)
 _GRAPHIC_RE = regex.compile(
     r"^Графичното\s+изображение\b[^„“]*\bда\s+се\s+приведе\s+в\s+съответствие\b[^„“]*\.?$"
 )
@@ -1375,6 +1388,38 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # (ДВ бр. 33/1999, § 1, ЗДПНЗРБ): sentences added at the end of the unit
         text = text[: mt.start()] + "накрая се добавя " + payload[0].strip().rstrip(" ;")
         payload = []
+    # "в „IХ. Министерство на икономиката“ се създава т. 7" (ДВ бр. 78/2002 on ЗПСК, its
+    # annex a list of companies by ministry): a раздел of an annex, named by its heading
+    text = _QUOTED_SECTION_RE.sub(
+        lambda m: (
+            "в раздел " + (m[2] or m[3]).translate(_ROMAN_LOOKALIKES)
+            if m[1][:1] == "в"
+            else "В раздел " + (m[2] or m[3]).translate(_ROMAN_LOOKALIKES)
+        ),
+        text,
+    )
+    # "„VIII. Министерство на енергетиката и енергийните ресурси“ се изменя така:" (ДВ бр.
+    # 65/2008, § 24, ЗПСК): the раздел, named first
+    text = _QUOTED_SECTION_FIRST_RE.sub(
+        lambda m: "Раздел " + m[1].translate(_ROMAN_LOOKALIKES), text
+    )
+    # "В приложението към чл. 3, ал. 1 „Списък на търговските дружества …“ в раздел IX …": the
+    # annex's title, quoted after it, names nothing more
+    text = _ANNEX_TITLE_QUOTED_RE.sub(r"\1", text)
+    if (mr := _ANNEX_RETITLED_RE.match(text.strip())) is not None:
+        # "Заглавието „Приложение към чл. 3, ал. 1“ се заменя с „Приложение № 1 към чл. 3, ал.
+        # 1“ и в „I Министерство …“ се създава т. 39:" (ДВ бр. 20/2003, § 4, ЗПСК): the annex
+        # gets a number; what follows the „и“ is an instruction within it
+        src_a = Segment(t="annex", n=int(mr["a"]) if mr["a"] else 0)
+        dst_a = Segment(t="annex", n=int(mr["b"]))
+        ops0 = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[(src_a,)],
+                        to=[(dst_a,)])]  # fmt: skip
+        rest = mr["rest"].strip()
+        if rest:
+            more, _ = classify_text(rest[:1].upper() + rest[1:], replace(ctx, path=(dst_a,)),
+                                       unit=unit, payload=payload)  # fmt: skip
+            return ops0 + more, ctx
+        return ops0, ctx
     if _GRAPHIC_RE.match(text.strip()):
         # "Графичното изображение на държавния печат … в приложение № 1 … да се приведе в
         # съответствие с изискванията по § 1." (ДВ бр. 33/1999, § 2, ЗДПНЗРБ): an image is
@@ -1916,13 +1961,22 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             )
             and (h := parse_heading(hw.group(1)[:1].upper() + hw.group(1)[1:])) is not None
             and not h[1].strip()
-            and (h[0].t == "chapter" or in_chapter)
+            and (
+                h[0].t == "chapter"
+                or in_chapter
+                # "„VIII. Министерство на …“ се изменя така:" in an annex (ДВ бр. 65/2008, §
+                # 24, ЗПСК): a раздел of the annex, with its points
+                or (h[0].t == "section" and ctx.path[:1] and ctx.path[0].t == "annex")
+            )
             and not ctx.act
         ):
             # "Глава втора се изменя така: „Глава втора …“" and "В глава шеста раздел III се
             # изменя така: „Раздел III …“" (ДВ бр. 95/2005, § 2 and § 33, ЗИ): the heading and
             # every unit under it, replaced by the new text
-            hp = (*ctx.path, h[0]) if h[0].t == "section" else (h[0],)
+            if h[0].t == "section" and ctx.path[:1] and ctx.path[0].t == "annex":
+                hp = (ctx.path[0], h[0])
+            else:
+                hp = (*ctx.path, h[0]) if h[0].t == "section" else (h[0],)
             kw_h = {"payload": payload, "targets": [hp], "note": "whole heading"}
             found.append((mr.start(), mr.end(), "replace", kw_h))
         else:

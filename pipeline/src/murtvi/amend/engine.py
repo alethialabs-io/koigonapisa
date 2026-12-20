@@ -2225,7 +2225,10 @@ class ActState:
         want = (*t[:-1], *op.to[0][-1:]) if len(op.to) == 1 else t
         if want != t and (occ := self.live(want)) is not None:
             raise StepError(f"{occ.slug} is occupied")
-        pnodes = parse_payload(payload, t[:-1], None)
+        if t[0].t == "annex":
+            pnodes = self._annex_part(t[0], payload, want[-1] if len(want) == 2 else None)
+        else:
+            pnodes = parse_payload(payload, t[:-1], None)
         if not pnodes or pnodes[0].path != want:
             got = path_slug(pnodes[0].path) if pnodes and pnodes[0].path else "nothing"
             raise StepError(f"new text is for {got}, not {path_slug(want)}")
@@ -2282,6 +2285,38 @@ class ActState:
                 under = node.slug
             step.touched.append(node.slug)
         self._release_held(change.source, step)
+
+    def _annex_part(
+        self, annex: Segment, payload: list[str], want: Segment | None = None
+    ) -> list[PNode]:
+        """A part of an annex (its раздел with the points under it) set out as new text: read
+        as the annex's own lines are (:func:`murtvi.parse.structure.annex_units`), "II. …" a
+        раздел by its Roman number."""
+        from murtvi.parse.structure import Annex, annex_units  # noqa: PLC0415
+
+        label = f"Приложение № {annex.n}{index_letter(annex.s) if annex.s else ''}"
+        lines = [x.strip() for x in strip_outer_quotes(payload) if x.strip()]
+        units = annex_units(Annex(title=label, lines=lines))[1:]
+        out = [PNode(u.path, " ".join(u.text_lines), u.heading) for u in units]
+        if (
+            want is not None
+            and want.t == "section"
+            and want.n
+            and out
+            and len(out[0].path) == 2
+            and out[0].path[1].t == "section"
+            and not out[0].path[1].n
+            and lines
+            and re.match(r"^[IVXХІ]{1,6}\.\s", lines[0])
+        ):
+            # „Х. Министерство на финансите …“ alone: раздел X, as the law names it, not раздел
+            # „Х“ (the letter; :func:`annex_units` reads it so with no раздел IX before it)
+            first = out[0].path[1]
+            out = [
+                replace(q, path=(q.path[0], want, *q.path[2:])) if q.path[1:2] == (first,) else q
+                for q in out
+            ]
+        return out
 
     def _release_held(self, source: str, step: Step) -> None:
         """Units this law created and kept aside in a numbering clash take their numbers once

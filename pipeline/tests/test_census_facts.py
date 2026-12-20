@@ -177,12 +177,12 @@ def test_misprint_repeal_promulgation_and_not_a_law() -> None:
 def test_the_committed_facts_carry_their_evidence() -> None:
     facts = census.load_facts()
     renames = facts["renames"]
-    assert len(renames) == 19
+    assert len(renames) == 20
     for f in renames:
         for x in f["former"]:
             by = x["renamedBy"]
             assert {"number", "year", "date", "act", "provision", "text"} <= set(by)
-            assert re.search(r"(?i)наименованието на закона", by["text"]), by
+            assert re.search(r"(?i)(?:наименованието|заглавието) на закона", by["text"]), by
             assert by["year"] >= 2003 or by.get("idMat") is None
             assert x["title"] != f["title"]
     titles = [f["title"] for f in renames]

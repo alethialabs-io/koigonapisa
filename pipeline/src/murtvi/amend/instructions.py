@@ -182,13 +182,36 @@ def _new_head_on_line(lines: list[str]) -> list[str]:
     return out
 
 
+_SEC_RUN_IN_RE = re.compile(r"(?<=[.;“])\s+(?=§\s*(\d+)\.\s+[А-Я„])")
+
+
+def _sec_run_in(lines: list[str]) -> list[str]:
+    """"§ 34. В чл. 74 ал. 2 се отменя. § 35. Член 75 се изменя така:" (ДВ бр. 18/2003, ЗННД):
+    the act's next § run into the line of the one before, outside quotes."""
+    out: list[str] = []
+    last = 0
+    for x in lines:
+        if m := _SEC_RE.match(x):
+            last = int(m[1])
+            parts, pos = [], 0
+            for r in _SEC_RUN_IN_RE.finditer(x):
+                if int(r[1]) == last + 1 and _quote_balance(x[: r.start()]) == 0:
+                    parts.append(x[pos : r.start()])
+                    pos = r.end()
+                    last += 1
+            out += [*parts, x[pos:]]
+            continue
+        out.append(x)
+    return out
+
+
 def split_instructions(lines: list[str]) -> list[Instruction]:
     """Top-level § instructions of every act in a material, in document order.
 
     Article bodies of non-amending acts (a new law whose ПЗР amends ours) are skipped:
     only § units carry amendments.
     """
-    lines = _new_head_on_line(_split_run_ins(lines))
+    lines = _sec_run_in(_new_head_on_line(_split_run_ins(lines)))
     # "Поправка. В Закона за пазарите на финансови инструменти (ДВ, бр. 15 от 2018 г.) в §
     # 42 се правят следните поправки: 1. …" (ДВ бр. 16/2018): an erratum has no §; its one
     # paragraph is its one instruction

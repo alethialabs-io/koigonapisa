@@ -2643,6 +2643,18 @@ class ActState:
                     )
         enact = self._enact()
         prev_parent = self._parent_for(pnodes[0].path)
+        if (
+            len(pnodes[0].path) == 1
+            and pnodes[0].path[0].t == "art"
+            and (mh := re.match(r"^[Вв]\s+(глава\s+\S+(?:\s+„[а-я]“)?)\s+се\s+създава", op.raw))
+            and (h := parse_heading(mh[1])) is not None
+            and not h[1]
+            and (head := self.live((h[0],))) is not None
+            and prev_parent != head.slug
+        ):
+            # "В глава седма се създават чл. 33а – 33г:" (ДВ бр. 6/2009, § 15, ЗЧАВ), where чл. 33
+            # ends глава шеста: the new articles open глава седма, as the law says
+            prev_parent = head.slug
         if pnodes[0].path and len(pnodes[0].path) == 1 and pnodes[0].path[0].t == "section":
             # "След чл. 69 се създават раздел IIа с чл. 69а – 69в и раздел IIб …" (ДВ бр.
             # 39/2005, § 34, ЗППЦК): a раздел among articles of a глава is that глава's, as

@@ -115,7 +115,7 @@ export const RefKernel = z
     theorem: z.string().optional(),
     index: z.number().int().min(0).optional(),
     verdict: z.string().regex(/^(ok|inactive|defect:[A-Za-z]+)$/).optional(),
-    scope: z.enum(["outside", "act"]).optional(),
+    scope: z.enum(["outside", "act", "spent"]).optional(),
     unchecked: z.string().optional(),
   })
   .strict();
@@ -242,7 +242,7 @@ export const ActKernel = z
   })
   .strict();
 
-/** Denominators: extracted = inScope + outside + wholeAct; the kernel-checked count is kernel.checked. */
+/** Denominators: extracted = inScope + outside + wholeAct + spent; the kernel-checked count is kernel.checked. */
 export const Coverage = z
   .object({
     extracted: z.number().int().min(0),
@@ -258,6 +258,8 @@ export const Coverage = z
     supersededSteps: z.number().int().min(0).optional(),
     /** Steps applied from a gated AI proposal (provenance "ai"; counted as applied). */
     aiSteps: z.number().int().min(0).optional(),
+    /** References in a spent amending § (kept, never judged). */
+    spent: z.number().int().min(0).optional(),
   })
   .strict();
 
@@ -344,6 +346,7 @@ export const Totals = z
     failedSteps: z.number().int().min(0).optional(),
     signalRanges: z.number().int().min(0).optional(),
     deliberate: z.number().int().min(0).optional(),
+    spent: z.number().int().min(0).optional(),
   })
   .strict();
 

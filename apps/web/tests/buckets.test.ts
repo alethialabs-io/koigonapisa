@@ -36,7 +36,7 @@ describe("headline counts (docs/PEERS.md C)", () => {
       expect(h.deliberate).toBe(a.deliberate?.length ?? 0);
       const c = a.summary.coverage;
       expect(c.extracted).toBe(a.references.length);
-      expect(c.inScope + c.outside + c.wholeAct).toBe(c.extracted);
+      expect(c.inScope + c.outside + c.wholeAct + (c.spent ?? 0)).toBe(c.extracted);
       // a deliberate reference is never a finding, and keeps its kernel verdict
       const found = new Set(a.findings.map((x) => x.reference));
       for (const d of a.deliberate ?? []) {

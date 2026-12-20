@@ -21,7 +21,7 @@ export type RefKernelState =
   /** The kernel checked this reference's verdict on asOf. */
   | { kind: "checked"; verdict: string; theorem: string; index: number; asOf: string }
   /** Judged by nothing: the cited act is outside the corpus, or the act as a whole is cited. */
-  | { kind: "out-of-scope"; scope: "outside" | "act" }
+  | { kind: "out-of-scope"; scope: "outside" | "act" | "spent" }
   /** In scope, but no theorem was checked for it (or the export was not certified). */
   | { kind: "unchecked"; reason?: string };
 

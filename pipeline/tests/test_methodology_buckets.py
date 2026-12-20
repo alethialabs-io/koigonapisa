@@ -135,7 +135,7 @@ def test_a_predecessor_citation_is_listed_as_deliberate(registry: Registry) -> N
     assert "предшественика" in d.reason.bg and "predecessor" in d.reason.en
     cov = act.summary.coverage
     assert cov is not None and cov.deliberate == 1
-    assert cov.extracted == cov.inScope + cov.outside + cov.wholeAct
+    assert cov.extracted == cov.inScope + cov.outside + cov.wholeAct + (cov.spent or 0)
     assert cov.inScope >= 1
     # never in the counts or the score
     assert act.summary.health.findings.probable == len(act.findings)

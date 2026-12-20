@@ -1080,6 +1080,17 @@ Not done, with the reason:
   by Claude Code from step dossiers and committed to `data/review/applier`, keyed by the
   dossier's content hash; builds read them and call no API. AI-written units are marked
   `consolidation: "ai"` and findings on them stay „За проверка“ (docs/AI-STEPS.md).
+- **Spent amending §§** (coordinator, 20.12.2026). A § of an act's ДР, ПР, ЗР, ПЗР, ПДР or ДЗР
+  that only amends another act and is in force has done its work: its references are kept in
+  the export but judged by nothing — no finding, no kernel verdict (`kernel.scope: "spent"`),
+  counted apart (`coverage.spent`, `totals.spent`; `extracted` = `inScope` + `outside` +
+  `wholeAct` + `spent`), like references outside the corpus. Such a § opens on the other act
+  and its history note („В Закона за … (обн., ДВ, …) се правят следните изменения: …“, or one
+  change „… в чл. 5 думите „…“ се заменят …“), or changes words in points that each name an act
+  with its note („Думите „…“ се заменят с „…“: 1. в чл. 9 … от Закона за висшето образование
+  (обн., …);“, ЗНЦАН ПЗР § 3). A § that also governs (a deadline, „влиза в сила“, a
+  transitional rule), one whose wording does not open so, and one not yet in force stay checked
+  (`pipeline/src/murtvi/export/spent.py`, `tests/test_spent.py`).
 - **Totals.** `index.totals` counts the curated acts only (the headline); `index.totalsAutomatic`
   the automatic ones. The site labels an automatic act „автоматично“ and says so once on
   /metodologia; home-page figures come from curated acts.

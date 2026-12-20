@@ -167,7 +167,7 @@ class RefKernel(_Model):
     theorem: str | None = None
     index: int | None = Field(default=None, ge=0)
     verdict: str | None = None
-    scope: Literal["outside", "act"] | None = None
+    scope: Literal["outside", "act", "spent"] | None = None
     unchecked: str | None = None
 
 
@@ -294,8 +294,8 @@ class ActKernel(_Model):
 
 class Coverage(_Model):
     """Denominators: what the act's references and amendment steps were, and where each went.
-    ``extracted`` = ``inScope`` + ``outside`` + ``wholeAct``; the kernel-checked count is
-    ``kernel.checked``."""
+    ``extracted`` = ``inScope`` + ``outside`` + ``wholeAct`` + ``spent``; the kernel-checked
+    count is ``kernel.checked``."""
 
     extracted: int = Field(ge=0)
     inScope: int = Field(ge=0)  # noqa: N815
@@ -310,6 +310,8 @@ class Coverage(_Model):
     supersededSteps: int | None = Field(default=None, ge=0)  # noqa: N815
     #: steps applied from a model's proposal the deterministic gate accepted
     aiSteps: int | None = Field(default=None, ge=0)  # noqa: N815
+    #: references in a spent amending § (kept, never judged)
+    spent: int | None = Field(default=None, ge=0)
 
 
 class ActSummary(_Model):
@@ -386,6 +388,7 @@ class Totals(_Model):
     failedSteps: int | None = None  # noqa: N815
     signalRanges: int | None = None  # noqa: N815
     deliberate: int | None = None
+    spent: int | None = None
 
 
 class HeldBack(_Model):

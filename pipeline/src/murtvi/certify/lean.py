@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from murtvi.certify import semantics as sem
+from murtvi.export.spent import spent_refs
 from murtvi.model import Act, Finding, Proof, Segment
 
 KIND_TO_LEAN: dict[str, str] = {
@@ -516,9 +517,13 @@ def emit_refs(
         # a finding an AI review found false against ДВ (docs/REVIEW-AI.md): out of the
         # findings, its kernel verdict stays on the reference
         kept |= {f.reference: "ai-rejected" for f in a.rejected or []}
+        spent = spent_refs(a.units, a.references, as_of)
         for r in sorted(a.references, key=lambda r: r.id):
             if r.tgt.act not in ids:
                 em.scope[r.id] = "outside"
+                continue
+            if r.id in spent and r.tgt.path:
+                em.scope[r.id] = "spent"
                 continue
             if not r.tgt.path:
                 em.scope[r.id] = "act"

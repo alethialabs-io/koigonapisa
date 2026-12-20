@@ -52,6 +52,7 @@ from murtvi.amend.instructions import (
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
 from murtvi.export import aireview
+from murtvi.export.spent import spent_refs
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
 from murtvi.legal.ordinals import from_roman
 from murtvi.legal.paths import (
@@ -2926,9 +2927,12 @@ def build_findings(
     by_slug = {u.slug: u for u in units}
     target_slugs = {a: {u.slug: u for u in us} for a, (_, us) in targets.items()}
     out: list[Finding] = []
+    spent = spent_refs(units, refs, as_of)
     for r in refs:
         if r.tgt.act not in targets or not r.tgt.path:
             continue  # out of the corpus, or the act as a whole ("този закон")
+        if r.id in spent:
+            continue  # in a spent amending § (export.spent): kept, never judged
         tc, tunits = targets[r.tgt.act]
         prom = (tc.promulgated or tc.base.dv).date
         # "чл. 6а, ал. 1, т. 1 от Закона за данък върху добавената стойност" in ДОПК's ПЗР of
@@ -3833,7 +3837,9 @@ def finish_act(
     )  # fmt: skip
     p.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), findings)
     in_corpus = set(targets) if targets else {p.c.slug}
-    p.summary.coverage = coverage(p.c, p.refs, findings, kept, in_corpus)
+    p.summary.coverage = coverage(
+        p.c, p.refs, findings, kept, in_corpus, spent=spent_refs(p.units, p.refs, as_of)
+    )
     return Act(
         summary=p.summary, timeline=timeline(p.c), units=p.units, references=p.refs,
         findings=findings, deliberate=kept,
@@ -3846,19 +3852,23 @@ def coverage(
     findings: list[Finding],
     kept: list[Deliberate],
     in_corpus: set[str],
+    *,
+    spent: set[str] | None = None,
 ) -> Coverage:
     """The act's denominators (METHODOLOGY §3b): every reference extracted, where it went,
     the amendment steps and those not applied, the ranges with a Сигнал member (each
     once) and the deliberate references."""
+    spent = spent or set()
     outside = sum(1 for r in refs if r.tgt.act not in in_corpus)
     whole = sum(1 for r in refs if r.tgt.act in in_corpus and not r.tgt.path)
+    gone = sum(1 for r in refs if r.id in spent and r.tgt.act in in_corpus and r.tgt.path)
     log = c.step_log()
     failed = [s for s in log if not s["ok"]]
     sup = sum(1 for s in failed if s.get("superseded"))
     ai = sum(1 for s in log if s.get("by") == "ai")
     return Coverage(
         extracted=len(refs),
-        inScope=len(refs) - outside - whole,
+        inScope=len(refs) - outside - whole - gone,
         outside=outside,
         wholeAct=whole,
         steps=len(log),
@@ -3868,6 +3878,7 @@ def coverage(
         deliberate=len(kept),
         supersededSteps=sup or None,
         aiSteps=ai or None,
+        spent=gone or None,
     )
 
 
@@ -4310,8 +4321,10 @@ def totals(summaries: list[ActSummary]) -> Totals:
     covs = [s.coverage for s in summaries if s.coverage is not None]
     if covs:
         for k in ("extracted", "inScope", "outside", "wholeAct", "steps", "failedSteps",
-                  "signalRanges", "deliberate"):  # fmt: skip
-            extra[k] = sum(getattr(cv, k) for cv in covs)
+                  "signalRanges", "deliberate", "spent"):  # fmt: skip
+            extra[k] = sum(getattr(cv, k) or 0 for cv in covs)
+        if not extra["spent"]:
+            del extra["spent"]
     kernels = [s.kernel for s in summaries if s.kernel is not None]
     if kernels:
         extra["checked"] = sum(k.checked for k in kernels)

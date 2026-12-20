@@ -331,7 +331,10 @@ def annotate_refs(
     for r in a.references:
         p = em.refs.get(r.id)
         if r.id in em.scope:
-            r.kernel = RefKernel(scope="outside" if em.scope[r.id] == "outside" else "act")
+            sc = em.scope[r.id]
+            r.kernel = RefKernel(
+                scope="outside" if sc == "outside" else "spent" if sc == "spent" else "act"
+            )
             counts["outOfScope"] += 1
         elif p is None or r.id in unchecked:
             r.kernel = RefKernel(unchecked=unchecked.get(r.id, "not emitted"))

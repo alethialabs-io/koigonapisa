@@ -352,9 +352,10 @@
         "scope": {
           "enum": [
             "outside",
-            "act"
+            "act",
+            "spent"
           ],
-          "description": "Out of scope, judged by nothing: 'outside' (the cited act is not in the corpus) or 'act' (the act as a whole is cited)."
+          "description": "Out of scope, judged by nothing: 'outside' (the cited act is not in the corpus) or 'act' (the act as a whole is cited), or 'spent' (the citing § only amended another act, and that amendment has taken effect: its references are kept, never judged)."
         },
         "unchecked": {
           "type": "string",
@@ -834,7 +835,7 @@
         "signalRanges",
         "deliberate"
       ],
-      "description": "Denominators: extracted = inScope + outside + wholeAct. The kernel-checked count is kernel.checked.",
+      "description": "Denominators: extracted = inScope + outside + wholeAct + spent. The kernel-checked count is kernel.checked.",
       "properties": {
         "extracted": {
           "type": "integer",
@@ -890,6 +891,11 @@
           "type": "integer",
           "minimum": 0,
           "description": "Amendment steps applied from a language model's proposal that the deterministic gate accepted (provenance 'ai' in the step log). Counted as applied; their units carry consolidation 'ai'."
+        },
+        "spent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "In a § of the act's ПЗР/ДР that only amended another act, an amendment that has taken effect: kept, never judged."
         }
       }
     },
@@ -1156,7 +1162,9 @@
         },
         "formerSlugs": {
           "type": "object",
-          "additionalProperties": {"type": "string"},
+          "additionalProperties": {
+            "type": "string"
+          },
           "description": "A slug an act was published under before a rename → its slug now (from the registry's former titles, data/bulk/census-facts.yaml). The site redirects /akt/<old> and its subpaths to /akt/<new> (308)."
         }
       }
@@ -1231,6 +1239,11 @@
           "type": "integer",
           "minimum": 0,
           "description": "Deliberate references."
+        },
+        "spent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "References in a spent amending §."
         }
       }
     },

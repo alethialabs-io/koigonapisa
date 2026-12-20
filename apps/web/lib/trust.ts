@@ -124,7 +124,11 @@ export function refTrustBoundary(state: RefKernelState, lang: Lang): TrustBounda
     const why =
       state.scope === "outside"
         ? lang === "bg" ? "актът не е сред проверените" : "the cited act is not in the corpus"
-        : lang === "bg" ? "препратката е към целия акт" : "it cites the act as a whole";
+        : state.scope === "spent"
+          ? lang === "bg"
+            ? "параграфът само изменя друг акт и изменението вече е в сила"
+            : "the § only amended another act, and that amendment has taken effect"
+          : lang === "bg" ? "препратката е към целия акт" : "it cites the act as a whole";
     return lang === "bg"
       ? {
           proves: `Машинно доказано: нищо, защото ${why}.`,

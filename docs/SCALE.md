@@ -474,6 +474,29 @@ cancelled in certify) held back 19 of the newly cut laws, 16 over the 10 % bar o
 steps (ЗСММ, ЗУКТС, ЗСПЗЗ, ЗУПГМЖСВ, ЗБАН, ЗВСВОНИ, ЗПРПМ, ЗАПСМП, ЗОЗЗ, ЗЧАВ, ЗАЗ, ЗНИ, ЗБГ,
 ЗРТ, ЗС, ЗБР) and 3 on the zone „Допълнителни и заключителни разпоредби“, which the kernel
 does not know (ЗТТСТИ, ЗЗРН; ЗПГРРЛ as before): engine round R3.
+
+Batch on main 21359f3 (scale run 50640954026, `export-2026-12-19-50640954026`, as of
+19.12.2026; compare run 50651267680 against `export-2026-12-19-50615322441`): **308 acts
+published (285), held back 34 (57)**. 25 laws newly published, all automatic, 60 findings,
+all „За проверка“: ВЗ, ЗАТУРБ, ЗБЧК, ЗБЖИРБ, ЗДВ, ЗЕДЕУУ, ЗГР, ЗИОНК, ЗКИР, ЗКС (1991), ЗЛОД,
+ЗЛР, ЗМПВВППРБ, ЗМСМА, ЗНАП, ЗНИ, ЗОСОИ, ЗПУ, ЗСН, ЗСПД, ЗЗ (2001), ЗЗБУТ, ЗЗДПДПОРДМУ,
+ЗЗХОКТХВТП, ЗЖТ. Held back now that were published: ЗВСГЗГФ (16 of 108 steps: its бр.
+26/2001, a scan, now read, its OCR „В чл. Шал. 4“, „чл. За“ not parsed) and ЗДТ (a partial
+act before 1989: its amendments of 1995 – 2002, cut for the first time, leave a § 2 outside
+a zone). Curated acts: headline 188 „Вероятно“ as before; 2 new „За проверка“ (ЗДвП чл. 91,
+ал. 4а → ЗНАП чл. 3, ал. 5; ЗП ПЗР § 4 → ЗМСМА ПЗР § 7, т. 4). Automatic: ИК → ЗБЛД ПЗР § 9а ×3
+healed (ЗБЛД's бр. 67/1999 and 108/2000 read), ЗБЛД 8 healed; ЗВД's ПЗР § 27, т. 3 – 4 take
+ДВ бр. 88/2006, read for the first time, so 13 AI verdicts on it are stale („Вероятно“ 241 →
+228 until they are read again); ЗГ ПЗР § 9 → ЗЛОД (25, a law now in the corpus).
+
+Sample (seed 20261231, sample run 50651470595; an AI reader against the dossiers' ДВ lines):
+**31 of 40 „Вероятно“ under the finer rule hold, 4 false, 5 unsettled.** Of the round's laws:
+ЗЖТ ПЗР § 6 → чл. 8, ал. 2 holds; ЗСН чл. 77 → чл. 77, ал. 3, т. 2 is false — OCR's „ибичл.“
+for „и 6 и чл.“, read since as such (`dvpdf.ocr_glue`). The other false are a renumbering by
+the very law that wrote the reference (ЗА (1998) ДР § 1, т. 5; ЗИСС чл. 13, ал. 1, т. 7) and
+a reference re-enacted in 2026 (ЗЗНСРПЖ чл. 39); unsettled: ЗН чл. 91 (a partial act), ЗО
+чл. 15, ал. 4, ЗДРДОПБГДСРСБНА чл. 9, т. 7 ×2, ЗОНПИ чл. 108, ал. 1, т. 4. The signal pool
+(20) was not read.
 Still held among the E laws: ЗМДТ (9 of its 21 amending issues name it nowhere in the
 issue's text), ЗДЛ (бр. 20/1999 has no PDF; its contents page links no file), ЗСА and ЗСПЗЗ
 (бр. 34/1991): ЗСПЗЗ is a census duplicate of the law of бр. 17/1991, ЗСА probably the ЗНЦАН

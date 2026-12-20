@@ -394,3 +394,15 @@ def test_a_corrections_title_with_its_promulgation_note() -> None:
     (b,) = pre.rulings_and_corrections(raw, 0)
     assert b.title == ("Поправка в Закона за закрила и развитие на културата, приет на 19 май "
                        "1999 г. (обн., ДВ, бр. 50 от 1999 г.)")  # fmt: skip
+
+
+def test_ocr_glue_of_a_point_and_its_conjunctions() -> None:
+    """ДВ бр. 34/2001, ЗСН чл. 77: „по чл. 66, т. 4, 5 ибичл. 67, ал. 1“ is „т. 4, 5 и 6 и чл.
+    67“; read as it was, „ал. 3, т. 1 и 2“ went to чл. 77 (sample of round 3, a false
+    finding)."""
+    from murtvi.parse.dvpdf import ocr_glue
+
+    assert (
+        ocr_glue("по чл. 66, т. 4, 5 ибичл. 67, ал. 1") == "по чл. 66, т. 4, 5 и 6 и чл. 67, ал. 1"
+    )
+    assert ocr_glue("свидетелства и бичове") == "свидетелства и бичове"

@@ -260,13 +260,20 @@ _INSTRUCTION_RE = re.compile(
     r"(?:[Вв]\s.*\sсе\s(?:правят|създава|създават|изменя|изменят|заменя|заменят|отменя"
     r"|отменят|заличава|заличават|добавя|добавят|поставя)\b"
     r"|(?:[Сс]ъздава|[Сс]ъздават)\sсе\s|(?:[Чч]лен|[Аа]линея|[Тт]очка)\s\S+\sсе\s(?:изменя|отменя)"
-    # "§ 57. Членове 128 и 129 се отменят." after § 56's „Чл. 125а. …“ left open (ДВ бр.
-    # 65/2006, ЗИД на ЗВ)
-    r"|(?:[Чч]ленове|[Аа]линеи|[Тт]очки)\s\d+[а-я]?(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)+\s+се\s"
-    r"(?:изменят|отменят)\b"
     # "з) досегашната т. 6 става т. 8 и се изменя така:" after an unclosed quote (бр. 102/2019)
     r"|[Дд]осегашн\w+\s+(?:чл\.|ал\.|т\.|б\.|буква|алинея|точка)\s*\S+(?:\s+и\s+\S+)?\s+стават?\s)"
 )
+#: "§ 57. Членове 128 и 129 се отменят." after § 56's „Чл. 125а. …“ left open (ДВ бр. 65/2006,
+#: ЗИД на ЗВ): an amending act's next §, inside a quote only when the source dropped the
+#: closing one
+_SEC_PLURAL_RE = re.compile(
+    r"^§\s*\d+[а-я]?\.\s+(?:[Чч]ленове|[Аа]линеи|[Тт]очки)\s\d+[а-я]?"
+    r"(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)+\s+се\s(?:изменят|отменят)\b"
+)
+
+
+def _is_instruction(line: str) -> bool:
+    return bool(_INSTRUCTION_RE.match(line) or _SEC_PLURAL_RE.match(line))
 
 
 # --------------------------------------------------------------------------- parser
@@ -508,7 +515,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
 
         # Quoted block continuation (new text inside an amending act). An unbalanced
         # quote must not swallow the closing formula of the act.
-        if quote_depth > 0 and (_CLOSING_RE.match(line) or _INSTRUCTION_RE.match(line)):
+        if quote_depth > 0 and (_CLOSING_RE.match(line) or _is_instruction(line)):
             quote_depth, quote_owner = 0, None
         if quote_depth > 0:
             if quote_owner is not None:
@@ -521,7 +528,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
         if spill is not None:
             if _spills(spill, line, act) or (
                 spilled and not line.startswith("§") and not _CLOSING_RE.match(line)
-                and not _INSTRUCTION_RE.match(line)
+                and not _is_instruction(line)
             ):  # fmt: skip
                 # „Създават се чл. 63а - 63г:“ with ДВ's closing quote after чл. 63в and чл.
                 # 63г set after it (ДВ бр. 70/2008, § 58, ЗПБ): the new articles run on

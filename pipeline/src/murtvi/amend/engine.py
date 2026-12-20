@@ -173,6 +173,28 @@ def order_key(path: Path) -> tuple[tuple[int, int, int, int, int], ...]:
 
 #: "1000 до 10 000 лв.", "500 лева": an amount in leva, a range or one sum
 _LEVA_AMOUNT_RE = re.compile(r"(?:\d[\d ]*(?:,\d+)?\s+до\s+)?\d[\d ]*(?:,\d+)?\s*(?:лв\.|лева\b)")
+#: Words that open a sentence and go on in lower case after words put before them
+_OPENING_PREPOSITIONS = frozenset(
+    [
+        "При",
+        "В",
+        "Във",
+        "За",
+        "По",
+        "С",
+        "Със",
+        "От",
+        "На",
+        "До",
+        "След",
+        "Без",
+        "Чрез",
+        "Срещу",
+        "Съгласно",
+        "Когато",
+        "Ако",
+    ]
+)
 _PARA_RE = re.compile(r"^\((\d+)([а-я])?\)\s*(.*)$")
 _ITEM_RE = re.compile(r"^(\d+)([а-я])?\.(?!\d)\s*(\S.*)$")
 _LETTER_RE = re.compile(r"^([а-я])\)\s*(\S.*)$")
@@ -1872,6 +1894,15 @@ class ActState:
                     sep = ", "
                     seg = seg[:1].lower() + seg[1:]
                     out = new + sep + seg
+                elif (
+                    not re.search(r"[.;:,]$", new)
+                    and (w := re.match(r"(\w+)\s", seg)) is not None
+                    and w.group(1) in _OPENING_PREPOSITIONS
+                ):
+                    # „В съответствие с чл. 5 от Регламент (ЕС) № 1024/2013“ before „При
+                    # упражняване на макропруденциалния надзор …“ (ДВ бр. 70/2024 on ЗКИ чл. 79,
+                    # ал. 3): the old opening preposition goes on in lower case
+                    out = new + " " + seg[:1].lower() + seg[1:]
                 else:
                     out = new + " " + seg
             else:

@@ -2196,12 +2196,7 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                     o.targets = [(*ctx.path, Segment(t="letter", n=1))]
         lead_pt = regex.search(r"в\s+текста\s+преди\s+(?:т\.|точка)\s*(\d+)\b", text, regex.I)
         for o in ops:
-            if (
-                id(o) not in points
-                and lead_pt
-                and o.kind in ("prepend-words", "append-words")
-                and o.targets
-            ):
+            if id(o) not in points and lead_pt and o.kind == "prepend-words" and o.targets:
                 # "в ал. 1 в текста преди т. 1 в началото се добавя „По време на извънредното
                 # положение …“" (ДВ бр. 44/2020, § 12, т. 9 on ЗМДВИПОРНСМГ чл. 13): the
                 # words open the lead-in, not т. 1

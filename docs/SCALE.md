@@ -1166,7 +1166,7 @@ The false or misdated findings of sample 12 (seed 20261231, sample run 506514705
   clash, `Unit.parallel`), the ops of its own instruction apply to it there, and the cascade
   goes on; before, every step of it failed and the new т. 9, kept aside, was pending from
   2021, so ЗЗП ПЗР § 34 („… ал. 2, т. 9 …“, an entry-into-force provision) was dated broken
-  from 2021 instead of ДВ бр. 13/2026, which restated ал. 2 without points. A unit kept aside
+  from 2021 instead of ДВ бр. 13/2026, whose § 14 repealed раздел IV with чл. 186. A unit kept aside
   goes with a parent restated or repealed whole, and takes its number once the unit that held
   it is gone (`test_a_renumbering_cascade_into_a_number_the_paragraph_leaves_taken`,
   `test_a_unit_moved_aside_takes_its_number_once_it_is_free`).

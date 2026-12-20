@@ -97,10 +97,12 @@ def remention(
     index: Annotated[Path, typer.Option()],
     data: Data = Path("data"),
 ) -> None:
-    """Read every material's mentions again from the stored bytes (no fetching), with the
-    current ``scan.mentions``: a reading fixed after the crawl (a title with a date in words,
-    „… обявено с решение на Народното събрание от 13 март 2020 г., …“) reaches the census
-    without a new crawl. Rewrites ``index`` in place; a material not stored keeps its own."""
+    """Read every material's mentions again from the stored bytes (no fetching) and add the
+    ones of a law's title with a date in words („Закона за мерките и действията по време на
+    извънредното положение, обявено с решение на Народното събрание от 13 март 2020 г., …“),
+    which the crawl's reading cut: they reach the census without a new crawl. Only those: the
+    rest of today's reading waits for the next crawl, as the index is that crawl's. Rewrites
+    ``index`` in place; a material not stored keeps its own."""
     from murtvi.sources import dv  # noqa: PLC0415
 
     fx = Fetcher(RawStore(data / "raw"), data / "manifests")
@@ -116,10 +118,16 @@ def remention(
                 missing += 1
             else:
                 lines = dv.parse_material(dv.decode_html(got.content, got.content_type)).lines
-                now = [asdict(m) for m in scan_mod.mentions(lines)]
-                if now != (r.get("mentions") or []):
+                had = list(r.get("mentions") or [])
+                seen = {(m["key"], m["line"]) for m in had}
+                dated = [
+                    asdict(m)
+                    for m in scan_mod.mentions(lines)
+                    if scan_mod.dated_title(m.name) and (m.key, m.line) not in seen
+                ]
+                if dated:
                     changed += 1
-                    r["mentions"] = now
+                    r["mentions"] = had + dated
         out.append(json.dumps(r, ensure_ascii=False))
     index.write_text("\n".join(out) + "\n", encoding="utf-8")
     typer.echo(f"mentions read again: {changed} materials changed, {missing} not stored")
@@ -331,6 +339,17 @@ def batch(
     from murtvi.bulk import pre2003 as pre  # noqa: PLC0415
 
     pdf = pre.load(repo_data / "bulk" / "pre2003.json")
+    # a renamed law cut under its former title (ЗСА was cut as the ЗНЦАН of ДВ бр. 113/1999,
+    # census facts): the cut of the act is the one made under any of its titles
+    for a in keep:
+        if (pdf.get(a.id) or {}).get("status") == "ok":
+            continue
+        prefix = a.id.split(":", 1)[0]
+        for f in a.former:
+            old = pdf.get(f"{prefix}:{scan_mod.name_key(f['title'])}")
+            if old and old.get("status") == "ok":
+                pdf[a.id] = {**old, "id": a.id}
+                break
     seeds_path = repo_data / "bulk" / "seeds.yaml"
     seeds = yaml.safe_load(seeds_path.read_text("utf-8")) if seeds_path.exists() else {}
     chosen, passed = dr.pick_all(keep, curated_keys=curated_keys, pdf=pdf, seeds=seeds,

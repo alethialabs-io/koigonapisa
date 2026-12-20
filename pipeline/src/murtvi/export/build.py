@@ -4498,7 +4498,12 @@ def judge_all(
             a.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), a.findings)
             if a.summary.coverage is not None:
                 a.summary.coverage = coverage(
-                    p.c, p.refs, a.findings, a.deliberate or [], set(targets)
+                    p.c,
+                    p.refs,
+                    a.findings,
+                    a.deliberate or [],
+                    set(targets),
+                    spent=spent_refs(p.units, p.refs, as_of),
                 )
         doc = dump(a)
         validate(doc, "Act")

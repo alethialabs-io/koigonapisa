@@ -657,6 +657,17 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
         elif m := _SEC_SOLE_RE.match(line):
             b.top_unit(Segment(t="sec", n=1, zone=b.zone), m.group(1), i)
         elif m := _SEC_RE.match(line):
+            if (
+                b.zone is None
+                and re.match(
+                    r"(?:\(1\)\s*)?По\s+смисъла\s+на\s+(?:този|настоящия)\s+закон", m.group(4)
+                )
+                and any(u.path and u.path[0].t == "art" for u in act.units)
+            ):
+                # „§ 1. По смисъла на този закон:“ after the articles of a law whose cut lost
+                # the heading „Допълнителна разпоредба“ (ЗЗРН, ДВ бр. 50/1999): the
+                # definitions of a law are its ДР
+                b.zone = "dr"
             seg = Segment(t="sec", n=int(m.group(1)), s=_suffix(m.group(2)), sup=_sup(m.group(3)),
                           zone=b.zone)  # fmt: skip
             b.top_unit(seg, m.group(4), i)

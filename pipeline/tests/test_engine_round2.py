@@ -374,3 +374,19 @@ def test_new_sections_set_out_in_quotes_stay_quoted():
     slugs = [u.slug for u in act.units if u.slug.startswith("pzr/")]
     assert "pzr/par-13" not in slugs and "pzr/par-14" not in slugs, slugs
     assert "pzr/par-6" in slugs
+
+
+def test_definitions_after_the_articles_are_the_dr():
+    """ЗЗРН (ДВ бр. 50/1999): the cut lost „Допълнителна разпоредба“ before „§ 1. По смисъла
+    на този закон:“; the definitions of a law are its ДР, not a § outside any zone."""
+    from murtvi.parse.structure import parse_structure
+
+    lines = ["ЗАКОН", "за нещо", "Чл. 1. Текст.", "АДМИНИСТРАТИВНОНАКАЗАТЕЛНИ РАЗПОРЕДБИ",
+             "Чл. 2. Глоба.", "§ 1. По смисъла на този закон:", "1. „Нещо“ е нещо.",
+             "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 2. Законът влиза в сила."]  # fmt: skip
+    (act,) = parse_structure(lines)
+    assert [u.slug for u in act.units if "par-" in u.slug] == [
+        "dr/par-1",
+        "dr/par-1/t-1",
+        "pzr/par-2",
+    ]

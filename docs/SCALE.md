@@ -1004,9 +1004,11 @@ without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engi
   51а and § 4а: they are created by бр. 44/2020 (ЗИД на ЗЗдр, § 12) and бр. 64/2020. A date
   „от <ден> <месец> <година> г.“ is part of a law's title (not of a numbered act's, „Наредба №
   10 от …“, nor of words that are no law's title). The index's mentions are read at crawl time;
-  `bulk remention` (batch plan, before the census) reads them again from the stored bytes, so
-  a reading fixed after the crawl needs no new crawl (bulk run 49656831806: 23 materials
-  change, all of this act).
+  `bulk remention` (batch plan, before the census) reads them again from the stored bytes and
+  adds the mentions of a title with a date in words, only those (bulk run 49656831806: 23
+  materials, all of this act); the rest of today's reading waits for the next crawl (a first
+  version took it all and let three non-laws into the census: „Закона за собствеността и
+  Правилника за вписванията“ and two more).
 - **Annex forms as units** (decision 18.12). A form's guide („УКАЗАНИЯ ЗА ПОПЪЛВАНЕ НА
   ПРИЛОЖЕНИЕ № 2:“) ends its части and its points are the annex's own; points under a буква
   that leads them („а) по отношение на кредитора:“ then „1. …“, cited „част V, буква „а“, т.
@@ -1027,6 +1029,11 @@ without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engi
   schema, the kernel (`Zone.dzr`, `Zone.idx` 5) and the site. ЗПГРРЛ (ДВ бр. 50/1991: „В
   допълнителните и заключителните разпоредби се създава § 3а“, бр. 29/2005), ЗТТСТИ and ЗЗРН
   were held back with a § outside any zone.
+- **A renamed law cut under its former title** takes that cut (`bulk batch`): ЗСА's cut is
+  the ЗНЦАН's of ДВ бр. 113/1999; `zntsan` redirects to the act's slug.
+- **Definitions after the articles are the ДР**: „§ 1. По смисъла на този закон:“ after a
+  law's articles, its heading „Допълнителна разпоредба“ lost in the cut (ЗЗРН, ДВ бр.
+  50/1999), is ДР § 1, not a § outside any zone.
 - **Census fact.** ЗСА is the Закон за Националния център за аграрни науки of ДВ бр. 113/1999,
   renamed by ДВ бр. 43/2008, § 1 (idMat 5127): „В наименованието на закона думите
   „Националния център за аграрни науки“ се заменят със „Селскостопанската академия“.“ One

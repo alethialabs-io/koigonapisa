@@ -1093,12 +1093,40 @@ Findings the rules here remove (all automatic acts): spent amending §§ — З�
 буква „е“ („… посочено(и) в точка 1“ read as приложение № 1, т. 1), fixed after the batch: a
 point beside the citing one under the буква that holds them.
 
+Final batch on main eccf9b9f: scale run 50675006119, release
+`export-2026-12-19-50675006119` (as of 2026-12-19), compare run 50688609246 against
+`export-2026-12-19-50640954026`: **317 published** (49 curated, 268 automatic; main 308),
+held back or not built **24** (main 34): 19 failed steps, 1 build error (ЗЗРН), 4 without an
+HTML base. Published here and held back on main: ЗБГ, ЗВ, ЗВСГЗГФ, ЗДТ, ЗМДВИПОРНСМГПП, ЗОЗЗ,
+ЗПГРРЛ, ЗПИПИАОИ, ЗПК, ЗСА (`zntsan` is now `zsa`, under the ЗСА rename). Curated acts: no
+finding new, healed or changed except ЗП ПЗР § 4 → ЗМСМА ПЗР § 7, т. 4 (dangling, signal),
+healed by the spent rule (ЗП § 4 only amends ЗМСМА); new versions only in КСО, ЗКИ and ЗКПО,
+as above. Automatic acts: healed ЗГР ×8 (quoted §§), ЗЗВВХВС ×14, ЗСН ×3, ЗОНПИ ×2, ЗПУПС
+§ 28, and by the spent rule ЗДД § 2, ЗОД § 3, ЗУБ § 9 ×2, ЗЧРБ § 4 (→ ЗНИ чл. 9, ал. 2),
+ЗМПВВППРБ § 6 (→ ЗДС (1996) чл. 16, ал. 4), ЗНАП § 8 (→ ЗЗО чл. 7, ал. 5); 13 ЗВД findings
+changed by main's AI review round 7. New: 5 signals into the newly published ЗВ (ЗООС ×2,
+ЗОПОЕЩ, ЗРА, ЗРВКУ): ЗВ's rebuild lacks чл. 156а – 156ж (an amending step it did not apply;
+ЗВ is under the bar), so these are „За проверка“ and wrong; the next ЗВ step fix heals them.
+Spent references: 21 in curated acts, 53 in automatic ones.
+
+Precision sample (seed 20261232, run 50688619284, 40 of 98 „Вероятно“ under the finer rule,
+20 signals): of the 40, 2 are wrong — ЗСН чл. 61 and чл. 8, ал. 3, the 1990 base OCR („чл.
+б,ал. 2“, „0б“ for 6 and 6б); the rest hold against ДВ as stated (repealed or voided targets
+of transitional §§, renumberings), with ЗЗК чл. 118, ал. 9, ЗН чл. 50 and ЗСУ чл. 81, ал. 1 not
+checked further. Signals: the ЗВ chapter above (5), „НК „ЖИ““ read as the Наказателен кодекс
+(ЗЖТ чл. 23, ал. 2) and ЗЗП ПЗР § 34 are wrong; precision round 8 has the last.
+
 Void releases (left as they are, not named by any `data/export.json` to be merged):
 `export-2026-12-19-50655085405` (a batch cancelled late, which still published) and
 `export-2026-12-19-50658781699` (its census took three non-laws from a full re-read of the
 mentions, and ЗНЦАН dropped out under the ЗСА rename; both fixed before the next batch).
 
 Not done, with the reason:
+
+- **ЗЗРН** (build error): ДВ бр. 96/2015, § 8 sets раздел Iа out in quotes whose heading
+  opens a quote it never closes, so the budget law's own § 9 is read into ЗЗРН as a § outside
+  any zone. A fix (the amending act's next § after a text that ends in a closing quote closes
+  it) is ready on local branch `engine-2-zzrn`, not in this export: it needs a batch.
 
 - **parliament.bg** as a stand-in for 2001–2002 texts: its API (`fn-acts`) holds no adopted
   text of the 39th Народно събрание (2001–2005: 0 acts) and 4 of the 40th; nothing earlier.

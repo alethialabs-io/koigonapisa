@@ -1039,6 +1039,21 @@ without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engi
   относно ал. 8“ is the ал. 8 that § 16 creates in the act it amends, not one we can name
   (ЗПУПС ПЗР § 28, т. 3). The ЗЕЗ annex points („т. 14 – 16 от Общите принципи по приложение
   № 2“) are precision round 7's rule; the test here covers the longer title too.
+- **OCR damage in a scanned amending act, repaired from context** (`amend.ocr`, for an
+  amendment read from an issue PDF). ДВ бр. 26/2001 (ЗИД на ЗВСВГЗГФ, newly read in pre-2003
+  round 3) failed 12 of its 22 steps and put ЗВСВГЗГФ over the bar (16 of 108). Repaired: a
+  preposition glued to a designator („Вчл. 3“, „Вал. 7“, „вт. |“); „Ш“ for 11, „|“ for 1, „З“
+  among digits for 3 in a designator's number („чл. Шал. 4“ is чл. 11, ал. 4); designators of
+  created units taken from the new text when what OCR kept ends them („чл. За“ over „Чл. 1За.“
+  is чл. 13а); a renumbered pair that keeps its step („ал. 10 и 11 … ал. Зи 14“ is 13 и 14);
+  § signs read as „5“, „6“, „8“ where the act's own numbering calls for the next §; the § of a
+  zone in the singular („В допълнителната разпоредба …: 2. В 1 …“ is § 1); „0)“ after „а)“
+  is „б)“. What context does not settle stays as read and fails (`tests/test_engine_round2.py`).
+  Locally, on the round-3 cuts: ЗВСВГЗГФ 9 of 110 steps fail (8.2 %); ЗБГ, ЗОЗЗ, ЗЛОД, ЗГР
+  and ЗВ fail fewer steps.
+- **A § zone named after its sentence**: „в § 2, изречение второ от преходните разпоредби“
+  (ДВ бр. 104/2020 and 16/2021 on ЗДТ) is ПР § 2; read without its zone it was the § outside
+  any zone that stopped the partial ЗДТ from building.
 - **Words put before the lead-in** („в ал. 1 в текста преди т. 1 в началото се добавя …“, ДВ
   бр. 44/2020 on ЗМДВИПОРНСМГ чл. 13) open the lead-in, not т. 1.
 

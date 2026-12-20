@@ -596,6 +596,9 @@ class ActState:
     #: amendments create).
     assume: bool = True
     unknown_source: str = ""
+    #: The act starts from a consolidated text (a seed), not its promulgated one: a unit's
+    #: number there is no evidence that the act was promulgated with it.
+    seeded: bool = False
     created: set[str] = field(default_factory=set)
     #: Words a replacement without „навсякъде“ changed at the first of several occurrences
     #: in a unit (slug -> [(old, new)]), for a later „навсякъде“ that reads them as changed
@@ -2510,6 +2513,23 @@ class ActState:
             raise StepError(
                 f"new text is for {', '.join(sorted(got))}, not {', '.join(sorted(want))}"
             )
+        if (
+            len(roots) == 1
+            and roots[0].path[-1].t in ("para", "item")
+            and roots[0].path[-1].s == 0
+            and _NEW_UNIT_RE.search(op.raw)
+            and not self.seeded
+            and not self.unknown_base
+            and (occ := self.live(roots[0].path)) is not None
+            and not occ.since
+            and not occ.unknown
+        ):
+            # "В чл. 11 … се създава нова ал. 3: „(3) Бюджетът …“" (ДВ бр. 123/1997, § 50,
+            # ЗБАН), where ал. 3 has stood since the act was promulgated and the § renumbers
+            # nothing: the new ал. 3 goes in before it, and the act's ал. 3 and those after
+            # it move down one (бр. 103/2018: „Досегашната ал. 3 става ал. 7, а досегашната
+            # ал. 4 става ал. 6“). Not when a law put the unit there (a numbering clash)
+            self._shift_down(roots[0].path, change, step)
         clash: dict[Path, Node] = {}
         for p in pnodes:
             if (n := self.get(p.path)) is not None and n.status == "live":
@@ -2656,6 +2676,26 @@ class ActState:
             if empty:
                 return min(empty, key=lambda h: order_key(h.path)).slug
         return parent
+
+    def _shift_down(self, at: Path, change: Change, step: Step) -> None:
+        """The units of ``at``'s kind beside it from ``at`` on move down one number: an
+        implicit renumbering before a new unit put at ``at`` (see :meth:`_insert`)."""
+        seg = at[-1]
+        sibs = sorted(
+            (n.path for n in self.nodes.values()
+             if len(n.path) == len(at) and n.path[:-1] == at[:-1] and n.path[-1].t == seg.t
+             and n.path[-1].zone == seg.zone and n.path[-1].n >= seg.n),
+            key=lambda p: (p[-1].n, p[-1].s),
+        )  # fmt: skip
+        if any(p[-1].s for p in sibs):
+            raise StepError(f"{path_slug(at)} already exists (lettered units after it)")
+        to = [(*p[:-1], p[-1].model_copy(update={"n": p[-1].n + 1})) for p in sibs]
+        shift = AmendOp(kind="renumber", unit="", raw="", targets=sibs, to=to)
+        self._renumber(shift, change, step)
+        step.warnings.append(
+            f"{path_slug(at)} taken by a new unit: {path_slug(sibs[0])} – "
+            f"{path_slug(sibs[-1])} move down one"
+        )
 
     def _renumber(self, op: AmendOp, change: Change, step: Step) -> None:
         if not op.targets and len(op.to) == 1 and re.search(r"текст", op.raw):

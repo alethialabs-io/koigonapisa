@@ -410,6 +410,7 @@ def seed_state(parsed: ParsedAct, doc: SeedDoc, src: Source) -> ActState:
     consolidation ``derived`` (not read from ДВ); units whose text is only an
     "Отм." note are repealed, dated by that note's ДВ issue."""
     st = ActState.from_parsed(parsed, src.id)
+    st.seeded = True
     owner: dict[int, str] = {}
     for u in parsed.units:  # several units can start on one line: the note is the deepest's
         owner[u.line] = u.slug

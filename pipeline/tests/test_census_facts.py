@@ -270,11 +270,12 @@ def test_the_committed_seeds_read_and_match_their_pins() -> None:
         "1949-22:закон за наследството",
         "1988-60:закон за отговорността на държавата и общините за вреди",
         "1972-94:закон за гражданското въздухоплаване",
+        "1949-182:закон за лицата и семейството",
     }
     for spec in seeds.values():
         text = (data / spec["text"]).read_text("utf-8")
         assert sha256_text(text) == spec["textSha256"]
-        doc = read_seed(text, type_word="ЗАКОН")
+        doc = read_seed(text, type_word="ЗАКОН", layout=spec.get("layout"))
         assert (doc.last.year, doc.last.number) == (spec["through"]["year"],
                                                     spec["through"]["number"])  # fmt: skip
         assert doc.lines and spec["publisher"] and spec["sha256"]

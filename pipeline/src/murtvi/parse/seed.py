@@ -411,6 +411,91 @@ def _number_alineas(art: list[str]) -> list[str]:
     return out
 
 
+#: "(Изм. - Изв., бр. 89 от 1953 г.)": the Известия на Президиума на Народното събрание,
+#: as the Държавен вестник was named from 1950 to 1962; a note of its issue is a ДВ note
+_IZV_NOTE_RE = re.compile(r"(\([^()]*?)\bИзв\.,(?=\s*бр\.)")
+#: "(Ал 2. отм. - …)": the consolidator's slip for "(Ал. 2 отм. - …)"
+_AL_SLIP_RE = re.compile(r"^\(Ал\s+(\d+[а-я]?)\.\s")
+_TERMINAL_RE = re.compile(r"[.;:,!?\"“”)]$")
+
+
+def layout_1949(text: str) -> str:
+    """ЗЛС (1949) in the shape of a modern ДВ text: as the 1950 layout (:func:`old_layout`)
+    reads ЗЗД, with what ЗЛС's text has and ЗЗД's has not.
+
+    Its articles come numbered "Чл. N." from the converter (``apis_html_text(…,
+    bare_articles=True)``); its алинеи have no numbers and get them as ЗЗД's. A note on an
+    issue of the "Изв." (Известия, the ДВ's name 1950 – 1962) is a ДВ note; a note cut over
+    two lines ("… отм. - ДВ, бр. 67 от" / "1999 г.)") is one. Headings: "I. ФИЗИЧЕСКИ ЛИЦА"
+    is a chapter; a line with no closing punctuation before an article or another such
+    line ("А. Брак", "Условия за встъпване в брак", "Сдружения") is a heading, left as a
+    line before the article (two in a row, one line). "V. ИЗМЕНЕНИЕ НА ДРУГИ ЗАКОНИ" (§§ 1 – 9: new articles of
+    other 1949 acts, set out in quotes) is not this act's text and is left out, as ЗЗД's
+    "ИЗМЕНЕНИЯ НА ДРУГИ ЗАКОНИ"; "Преходни разпоредби" after it (§ 1, of 1994) is the
+    transitional zone. The 1949 chapter "IV. ПРЕХОДНИ РАЗПОРЕДБИ" holds articles and stays
+    a chapter."""
+    raw = [x.strip() for x in text.splitlines()]
+    lines: list[str] = []
+    for x in raw:
+        if not x:
+            continue
+        if lines and lines[-1].count("(") > lines[-1].count(")"):
+            lines[-1] += " " + x  # a note cut over two lines
+            continue
+        lines.append(x)
+    lines = [_AL_SLIP_RE.sub(r"(Ал. \1 ", _IZV_NOTE_RE.sub(r"\1ДВ,", x)) for x in lines]
+    out: list[str] = []
+    art: list[str] = []
+    skipping = False
+
+    def flush() -> None:
+        if art:
+            out.extend(_number_alineas(art))
+            art.clear()
+
+    def is_heading(k: int) -> bool:
+        x = _NOTE_RE.sub(" ", lines[k]).strip()
+        if not x or _TERMINAL_RE.search(x) or len(x) > 80 or _OLD_ITEM_RE.match(x):
+            return False
+        nxt = lines[k + 1] if k + 1 < len(lines) else ""
+        return bool(_OLD_ART_RE.match(nxt)) or (k + 1 < len(lines) and is_heading(k + 1))
+
+    for k, s in enumerate(lines):
+        bare = _NOTE_RE.sub(" ", s).strip()
+        if (m := _OLD_ROMAN_HEAD_RE.match(bare)) and _upper(bare):
+            flush()
+            if re.match(r"ИЗМЕНЕНИ[ЕЯ]\s+НА\s+ДРУГИ\s+ЗАКОНИ$", m.group(2)):
+                skipping = True
+                continue
+            skipping = False
+            out.append(f"Глава {m.group(1)} {m.group(2)}")
+            continue
+        if parse_zone(bare) is not None and not _OLD_ART_RE.match(s):
+            flush()
+            skipping = False
+            out.append(s)
+            continue
+        if skipping:
+            continue
+        if _OLD_ART_RE.match(s):
+            flush()
+            art.append(s)
+            continue
+        if is_heading(k):
+            if not art and k and is_heading(k - 1) and out and out[-1] == lines[k - 1]:
+                out[-1] += " " + s  # "ЮРИДИЧЕСКИ ЛИЦА С НЕСТОПАНСКА ЦЕЛ" / "Сдружения": one heading
+                continue
+            flush()
+            out.append(s)
+            continue
+        if art:
+            art.append(s)
+            continue
+        out.append(s)
+    flush()
+    return "\n".join(out) + "\n"
+
+
 def read_seed(text: str, *, type_word: str, layout: str | None = None) -> SeedDoc:
     """Clean a seed's plain text (one paragraph per line)."""
     lines: list[str] = [type_word]
@@ -420,6 +505,8 @@ def read_seed(text: str, *, type_word: str, layout: str | None = None) -> SeedDo
     started = False
     if layout == "1950":
         text = old_layout(text)
+    elif layout == "1949":
+        text = layout_1949(text)
     elif layout is not None:
         raise ValueError(f"seed: unknown layout {layout!r}")
     raw_lines = text.splitlines()
@@ -858,14 +945,18 @@ def word_pdf_layout_text(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def apis_html_text(raw: bytes) -> str:
+def apis_html_text(raw: bytes, *, bare_articles: bool = False) -> str:
     """One provision per line from an APIS HTML export (the consolidated texts the
     Ministry of Justice serves at mjs.bg/home/normdoc/…).
 
     A heading block prints its designator and title as lines of one paragraph ("Глава
     първа." / "ЗАДАЧА И ПРЕДЕЛИ …"); they are joined with a space, as in the APIS .doc
     exports ("Глава първа. ПРЕДМЕТ И ОСНОВНИ ПРИНЦИПИ", НАП's ДОПК). Each paragraph of an
-    article is a <div> of its own and becomes a line."""
+    article is a <div> of its own and becomes a line.
+
+    ``bare_articles``: the export numbers articles without "Чл." ("1. Всяко лице …", ЗЛС
+    of 1949, whose own text so numbers them and is cited "чл. 18"): the first paragraph of
+    an article block that opens on a number gets "Чл. " before it; nothing else does."""
     # the server sends UTF-8 (Content-Type); the page itself may not say so
     body = lhtml.document_fromstring(raw.decode("utf-8")).find("body")
     if body is None:
@@ -887,10 +978,17 @@ def apis_html_text(raw: bytes) -> str:
                 out.append(line)
         elif cls in _APIS_HTML_UNITS:
             divs = [d for d in el if d.tag == "div"]
+            first = True
             for d in divs or [el]:
                 if line := text(d):
+                    if first and bare_articles and cls == "Article" and _BARE_ART_RE.match(line):
+                        line = "Чл. " + line
+                    first = False
                     out.append(line)
     return "\n".join(out) + "\n"
+
+
+_BARE_ART_RE = re.compile(r"^\d+[а-я]?\.\s")
 
 
 def sha256_text(text: str) -> str:

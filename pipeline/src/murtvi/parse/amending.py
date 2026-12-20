@@ -609,7 +609,7 @@ def _citations(text: str) -> list[Target]:
         if (
             tgts
             and all(t.start and seg_rank(t.start[0]) > 0 for t in tgts)
-            and (mo := regex.match(r"\s+на\s+(?=чл\.)", text[pos:])) is not None
+            and (mo := regex.match(r"\s+на\s+(?=чл\.|§)", text[pos:])) is not None
             and (up := parse_citation(text, pos + mo.end())) is not None
             and len(up.targets) == 1
             and not up.targets[0].is_range
@@ -1237,6 +1237,8 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         "накрая се поставя запетая и се добав",
         text,
     )
+    # "Алинея 1 на чл. 18 се изменя, както следва:" (ДВ бр. 27/1991, ЗУКТС): "се изменя така:"
+    text = regex.sub(r"\bсе\s+изменя(т?),?\s+както\s+следва\s*:", r"се изменя\1 така:", text)
     # "дд) точка14 се отменя;" (ДВ бр. 67/2003, § 121, ЗКФН чл. 17, ал. 1): the word and the
     # number typed together still name т. 14, not the алинея around it
     q = text.find("„")

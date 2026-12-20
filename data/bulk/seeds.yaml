@@ -66,3 +66,27 @@
   through: {year: 2026, number: 32}
   # бр. 32/2026: „в сила от 16.04.2026 г.“ (the seed's history line)
   inForce: "2026-04-16"
+
+"1949-182:закон за лицата и семейството":
+  url: "https://mjs.bg/home/normdoc/2121624577"
+  original: "https://mjs.bg/home/normdoc/2121624577"
+  publisher: "Министерство на правосъдието"
+  origin: >-
+    Consolidated text served by the Ministry of Justice at mjs.bg („Нормативни актове →
+    Закони“), in the HTML export layout of the ЗЗД, ЗН and ЗОДОВ seeds. The export numbers
+    the articles „1.“, „2.“, … without „Чл.“, as the 1949 text does (cited „чл. 18“); the
+    converter puts „Чл.“ before the number that opens an article block and nothing else.
+    Its алинеи have no numbers and are counted as ЗЗД's (layout 1949). Approved by the user
+    as a labelled mjs.bg seed (20.12.2026), like ЗН and ЗОДОВ.
+  captured: "2026-12-20"
+  fetched: "2026-12-20"
+  sha256: dcd0c3a6d1cd83aeec298d2d7c51d7eefa7e8a5c436d8e0e36d154b04f7325dd
+  format: "text/html"
+  converter: "murtvi.parse.seed.apis_html_text(bare_articles=True) (lxml 6.2.1)"
+  text: seeds/zls.txt
+  textSha256: 40b29199fc5d96181a9c7d0f6c858d051e689e266c1d92eb766d0a3ebb8f5d20
+  layout: "1949"
+  through: {year: 2002, number: 120}
+  # бр. 120/2002 of 29.12.2002 repeals чл. 133а and prints no „в сила от“ in the seed's
+  # notes: three days after it (Конституция, чл. 5, ал. 5)
+  inForce: "2003-01-01"

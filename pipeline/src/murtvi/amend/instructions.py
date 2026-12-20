@@ -159,13 +159,36 @@ def _next_item(line: str, stack: list[Instruction]) -> bool:
     return bool(nums) and nums[-1] + 1 != int(m.group(1)) and _VERB_RE.search(line) is not None
 
 
+#: "§ 39. Създава се глава шеста „а“. „Г л а в а ш е с т а „а “" (ДВ бр. 66/2002, ЗПРПМ): the
+#: new heading, letter-spaced, on the instruction's line
+_NEW_HEAD_ON_LINE_RE = re.compile(
+    r"^(?P<head>.*?(?:[Сс]ъздава(?:т)?\s+се|се\s+създава(?:т)?)\s+(?:нов[аи]?\s+)?"
+    r"(?:глава|раздел|част|дял)\b[^„]*(?:„[^“„]*“)?)\s*[.:]\s+"
+    r"„(?P<spaced>(?:[А-Яа-я] ){4,}[А-Яа-я])(?P<rest>(?:\s*„\s*[а-я]\s*“)?)\s*$"
+)
+
+
+def _new_head_on_line(lines: list[str]) -> list[str]:
+    from murtvi.parse.dvpdf import _closed_up  # noqa: PLC0415
+
+    out: list[str] = []
+    for x in lines:
+        m = _NEW_HEAD_ON_LINE_RE.match(x)
+        if m is None:
+            out.append(x)
+            continue
+        rest = re.sub(r"\s+", "", m["rest"])
+        out += [m["head"] + ":", "„" + _closed_up(m["spaced"]) + (f" {rest}" if rest else "")]
+    return out
+
+
 def split_instructions(lines: list[str]) -> list[Instruction]:
     """Top-level § instructions of every act in a material, in document order.
 
     Article bodies of non-amending acts (a new law whose ПЗР amends ours) are skipped:
     only § units carry amendments.
     """
-    lines = _split_run_ins(lines)
+    lines = _new_head_on_line(_split_run_ins(lines))
     # "Поправка. В Закона за пазарите на финансови инструменти (ДВ, бр. 15 от 2018 г.) в §
     # 42 се правят следните поправки: 1. …" (ДВ бр. 16/2018): an erratum has no §; its one
     # paragraph is its one instruction

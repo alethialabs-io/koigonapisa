@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Engine round 3 (`scale-engine-3`): each rule with the ДВ wording that called for it."""
+
+from __future__ import annotations
+
+from murtvi.amend.engine import ActState, Step
+from tests.test_heldback_round1 import _live, _ok, _run
+
+
+def _failed(steps: list[Step]) -> list[str]:
+    return [s.reason or "" for s in steps if not s.ok]
+
+
+def _apply(st: ActState, zid: list[str], today: str = "2020-01-01") -> list[Step]:
+    """``zid``'s §§ applied to ``st`` on ``today``, each § a law of its own."""
+    from murtvi.amend.engine import Change, apply_group
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.model import Segment
+    from tests.test_heldback_round1 import TITLE
+
+    st.today = today
+    tops = split_instructions(["ЗАКОН", "за изменение на Закона за примерните препратки", *zid,
+                               "Законът е приет от 99-ото Народно събрание."])  # fmt: skip
+    located, _ = ops_for_act(tops, own=True, target_title=TITLE)
+    steps: list[Step] = []
+    for loc in located:
+        ch = Change("amended", f"zid-{loc.top.label}", (Segment(t="sec", n=1),), loc.top.label)
+        steps += apply_group(st, [(loc.op, ch)])
+    return steps
+
+
+def _state(base: list[str]) -> ActState:
+    from murtvi.parse.structure import parse_structure
+
+    return ActState.from_parsed(
+        parse_structure(["ЗАКОН", "за примерните препратки", *base])[0], "base"
+    )
+
+
+def test_changed_as_follows() -> None:
+    """ДВ бр. 27/1991 on ЗУКТС: „Алинея 1 на чл. 18 се изменя, както следва:“ is „се изменя
+    така:“; its new text opens with the article's designator."""
+    st, steps = _run(
+        ["Чл. 18. (1) Работникът не получава.", "(2) Забранява се."],
+        ["Параграф единствен. Алинея 1 на чл. 18 се изменя, както следва:",
+         "„Чл. 18. (1) Работникът не получава нищо.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-18/al-1"] == "Работникът не получава нищо."
+    assert _live(st)["chl-18/al-2"] == "Забранява се."
+
+
+def test_a_new_paragraph_where_the_act_has_one() -> None:
+    """ДВ бр. 123/1997, § 50 on ЗБАН: „В чл. 11 … се създава нова ал. 3:“ where ал. 3 has stood
+    since 1991 and nothing renumbers it: the new ал. 3 goes in, the old one is ал. 4, as бр.
+    103/2018 then reads them („Досегашната ал. 3 става ал. 7, а досегашната ал. 4 става ал.
+    6“)."""
+    st, steps = _run(
+        ["Чл. 11. (1) Има бюджет.", "(2) Приходи:", "1. субсидии;", "(3) Средствата се харчат."],
+        ["§ 50. В чл. 11 се създава нова ал. 3:", "„(3) Бюджетът се приема.“",
+         "§ 51. В чл. 11 досегашната ал. 3 става ал. 7, а досегашната ал. 4 става ал. 6."],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["chl-11/al-6"] == "Средствата се харчат."
+    assert live["chl-11/al-7"] == "Бюджетът се приема."
+    assert "chl-11/al-3" not in live and live["chl-11/al-2/t-1"] == "субсидии;"
+
+
+def test_a_new_paragraph_where_a_law_put_one_still_clashes() -> None:
+    """Not when a law put the unit at that number: a numbering clash (ЗКФН, ДВ бр. 63/2025),
+    kept aside as before; nor in a seed, whose text may hold the new unit already."""
+    st = _state(["Чл. 11. (1) Има бюджет."])
+    _apply(st, ["§ 1. В чл. 11 се създава ал. 2:", "„(2) Първа втора.“"], "2019-01-01")
+    _apply(st, ["§ 2. В чл. 11 се създава нова ал. 2:", "„(2) Друга втора.“"])
+    assert _live(st)["chl-11/al-2"] == "Първа втора." and "chl-11/al-3" not in _live(st)
+    seed = _state(["Чл. 11. (1) Едно.", "(2) Две."])
+    seed.seeded = True
+    steps = _apply(seed, ["§ 1. В чл. 11 се създава нова ал. 2:", "„(2) Две.“"])
+    assert _failed(steps) == ["chl-11/al-2 already exists"]
+    assert "chl-11/al-3" not in _live(seed)
+
+
+def test_a_paragraph_of_a_section_named_after_it() -> None:
+    """ДВ бр. 66/2002, § 40 on ЗПРПМ: „Алинея 7 на § 2 от преходните и заключителните
+    разпоредби се отменя.“ is ПЗР § 2, ал. 7."""
+    st, steps = _run(
+        ["Чл. 1. Едно.", "Преходни и заключителни разпоредби", "§ 2. (1) Първа.", "(7) Седма.",
+         "§ 3. Три."],
+        ["§ 40. Алинея 7 на § 2 от преходните и заключителните разпоредби се отменя."],
+    )  # fmt: skip
+    _ok(steps)
+    assert "pzr/par-2/al-7" not in _live(st) and _live(st)["pzr/par-2/al-1"] == "Първа."
+
+
+def test_a_new_chapters_spaced_heading_on_the_instructions_line() -> None:
+    """ДВ бр. 66/2002, § 39 on ЗПРПМ: „Създава се глава шеста „а“. „Г л а в а ш е с т а „а ““
+    and the chapter's text on the lines below."""
+    st, steps = _run(
+        ["Глава шеста", "МЕЖДУНАРОДНИ ЗАЯВКИ", "Чл. 71. Такса.", "Глава седма", "СПОРОВЕ",
+         "Чл. 73. Съд."],
+        ["§ 39. Създава се глава шеста „а“. „Г л а в а ш е с т а „а “",
+         "ЗАЯВКИ ЗА ЕВРОПЕЙСКИ ПАТЕНТ", "Подаване на заявки", "Чл. 72а. (1) Заявките.",
+         "(2) Заявители.", "Чл. 72б. Еквивалентност.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["glava-6a"] == "ЗАЯВКИ ЗА ЕВРОПЕЙСКИ ПАТЕНТ" and live["chl-72b"] == "Еквивалентност."
+    assert st.nodes["chl-72a"].parent == "glava-6a" and st.nodes["chl-73"].parent == "glava-7"
+
+
+def test_the_zls_seed_of_1949() -> None:
+    """ЗЛС (ДВ бр. 182/1949) from the Ministry of Justice's text (data/bulk/seeds.yaml): its
+    articles „Чл. N.“ (the export numbers them bare), its алинеи counted, its chapters, its
+    1949 amendments of other acts left out, its ПР § 1 of 1994; „Изв.“ notes read."""
+    import yaml
+
+    from murtvi.config import repo_root
+    from murtvi.parse.seed import read_seed
+    from murtvi.parse.structure import parse_structure
+
+    data = repo_root() / "data"
+    spec = yaml.safe_load((data / "bulk" / "seeds.yaml").read_text("utf-8"))[
+        "1949-182:закон за лицата и семейството"
+    ]
+    doc = read_seed((data / spec["text"]).read_text("utf-8"), type_word="ЗАКОН", layout="1949")
+    (act,) = parse_structure(doc.lines)
+    units = {u.slug: u for u in act.units}
+    assert [s for s in units if s.startswith("glava")] == [f"glava-{i}" for i in range(1, 5)]
+    assert units["chl-3/al-2"].text_lines[0].startswith("Вместо тях")
+    assert [s for s in units if s.startswith("chl-18/")] == [
+        "chl-18/al-1", "chl-18/al-1/b-a", "chl-18/al-1/b-b", "chl-18/al-1/b-v", "chl-18/al-2"
+    ]  # fmt: skip
+    assert "chl-165" in units and "chl-212a" not in units and "chl-924" not in units
+    assert [s for s in units if s.startswith("pr/")] == ["pr/par-1", "pr/par-1/al-1",
+                                                         "pr/par-1/al-2"]  # fmt: skip
+    # „(Изм. - Изв., бр. 89 от 1953 г.)“ is a note, not words of чл. 5
+    assert units["chl-5/al-1"].text_lines[0].startswith("Непълнолетните")
+    assert units["chl-134"].heading == "ЮРИДИЧЕСКИ ЛИЦА С НЕСТОПАНСКА ЦЕЛ Сдружения"
+
+
+def test_bare_article_numbers_in_an_apis_export() -> None:
+    from murtvi.parse.seed import apis_html_text
+
+    raw = (
+        '<html><body><div class="Heading">I. ЛИЦА</div>'
+        '<div class="Article"><div>1. Всяко лице.</div><div>2. точка?</div></div>'
+        '<div class="Article"><div>Чл. 2. Вече с чл.</div></div>'
+        '<div class="FinalEdictsArticle"><div>§ 1. Нов.</div></div></body></html>'
+    ).encode()
+    assert apis_html_text(raw, bare_articles=True).splitlines() == [
+        "I. ЛИЦА", "Чл. 1. Всяко лице.", "2. точка?", "Чл. 2. Вече с чл.", "§ 1. Нов."
+    ]  # fmt: skip
+    assert apis_html_text(raw).splitlines()[1] == "1. Всяко лице."

@@ -1,0 +1,163 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Engine round 2 (`scale-engine-2`): each rule with the ДВ wording that called for it."""
+
+from __future__ import annotations
+
+from murtvi.bulk.scan import mentions, name_key
+from murtvi.legal.paths import parse_path, path_slug
+from murtvi.refs.extract import UNRESOLVED, extract_refs
+from murtvi.refs.registry import load_registry
+
+REG = load_registry()
+
+
+def _refs(text: str, src: str, have: set[str] | None = None) -> list[tuple[str, str]]:
+    rs = extract_refs(
+        text,
+        act="self",
+        src=parse_path(src),
+        registry=REG,
+        exists=(lambda p: True) if have is None else (lambda p: path_slug(p) in have),
+    )
+    return [(r.act, path_slug(r.path)) for r in rs]
+
+
+# ---------------------------------------------------------------- census: a dated title
+
+
+def test_a_title_with_a_date_in_words_is_named():
+    """ДВ бр. 44/2020, § 12 of the ЗИД на ЗЗдр amends ЗМДВИПОРНСМГ; the „13 март 2020 г.“
+    of its title is no end of a sentence. Without it the act lost every amendment made
+    in another law's ПЗР (бр. 38, 44, 55, 64, 71 … of 2020: 20 % of its steps failed)."""
+    ln = (
+        "§ 12. В Закона за мерките и действията по време на извънредното положение, обявено с "
+        "решение на Народното събрание от 13 март 2020 г. (обн., ДВ, бр. 28 от 2020 г.; изм., "
+        "бр. 34 и 38 от 2020 г.) се правят следните изменения и допълнения:"
+    )
+    got = [(m.key, m.role) for m in mentions([ln])]
+    key = name_key(
+        "Закон за мерките и действията по време на извънредното положение, обявено с решение "
+        "на Народното събрание от 13 март 2020 г."
+    )
+    assert got == [(key, "amend")]
+    later = (
+        "§ 4. В Закона за мерките и действията по време на извънредното положение, обявено с "
+        "решение на Народното събрание от 13 март 2020 г., и за преодоляване на последиците "
+        "(обн., ДВ, бр. 28 от 2020 г.; изм., бр. 34, 38, 44 и 54 от 2020 г.) в чл. 12 се "
+        "правят следните изменения:"
+    )
+    assert [m.role for m in mentions([later])] == ["amend"]
+
+
+def test_the_date_of_a_numbered_act_still_ends_the_name():
+    """„Закона за медиацията и Наредба № 10 от 30 октомври 2023 г. …“ names two acts."""
+    ln = (
+        "§ 3. Съгласно Закона за медиацията и Наредба № 10 от 30 октомври 2023 г. за подбора "
+        "на медиаторите (ДВ, бр. 95 от 2023 г.) медиаторите се вписват."
+    )
+    assert not [m for m in mentions([ln]) if "медиацията" in m.key]
+
+
+# ---------------------------------------------------------------- references
+
+
+def test_points_of_a_titled_text_in_an_annex():
+    """ЗЕЗ чл. 6, ал. 2 and чл. 7, ал. 3 (ДВ бр. 41/2007): „т. 15 – 22 / 14 – 16 от Общите
+    принципи по приложение № 2“ are points of the annex's Общи принципи, not the article's
+    own (sample of seed 20261229: 5 false findings; seed 20261230: 2)."""
+    for text in (
+        "ал. 1 и 2 се прилагат, доколкото в т. 14 - 16 от Общите принципи по приложение № 2 "
+        "не е предвидено друго.",
+        "ал. 1 се прилага, доколкото в т. 15 - 22 от Общите принципи при застраховане на "
+        "експортни кредити съгласно приложение № 2 не е предвидено друго.",
+    ):
+        got = _refs(text, "чл. 7, ал. 3")
+        assert ("self", "chl-7/al-1") in got
+        assert all(a == UNRESOLVED for a, s in got if "/t-" in s or s.startswith("t-")), got
+
+
+def test_an_eu_article_with_its_paragraphs_in_brackets():
+    """ЗЗВВХВС чл. 35, ал. 1, т. 44 and т. 34, чл. 19а (sample of seed 20261230): „съгласно
+    чл. 4 (1), (2) и (3) … чл. 5 (1) от Регламент (ЕС) 2017/852“, „чл. 65 (3) от същия
+    регламент“: EU articles, never the law's own."""
+    for text in (
+        "наруши забраната за внос на живак съгласно чл. 4 (1), (2) и (3) и продукти с добавен "
+        "живак съгласно чл. 5 (1) от Регламент (ЕС) 2017/852;",
+        "в изделия съгласно чл. 7 (3), чл. 8 (3), чл. 13 (1), (2) и (3), чл. 28 (1) и (6) от "
+        "Регламент (ЕО) № 1907/2006 (REACH);",
+        "доклад за прилагането на Регламент (ЕС) № 528/2012 до Европейската комисия в "
+        "съответствие с чл. 65 (3) от същия регламент.",
+    ):
+        got = _refs(text, "чл. 35, ал. 1, т. 44")
+        assert got and all(a != "self" for a, _ in got), got
+    # a bracket that is no paragraph changes nothing
+    assert ("self", "chl-4") in _refs("по чл. 3 (виж чл. 4) и чл. 5 се", "чл. 9")
+
+
+def test_a_list_of_high_points_goes_on_with_points():
+    """ЗЗВВХВС чл. 36, ал. 3 (ДВ бр. 13/2026): „по чл. 35, ал. 1, т. 39, 48 – 52“ are points
+    of чл. 35, ал. 1, not чл. 48 – 52 (sample of seed 20261230); a point list that jumps far
+    is still read back to articles („чл. 116, ал. 1, точка 2, 123, 126“)."""
+    have = {f"chl-{i}" for i in range(1, 48)} | {f"chl-35/al-1/t-{i}" for i in range(1, 53)}
+    got = _refs("Актовете за нарушения по чл. 35, ал. 1, т. 39, 48 – 52 се съставят",
+                "чл. 36, ал. 3", have)  # fmt: skip
+    assert {s for _, s in got} == {f"chl-35/al-1/t-{n}" for n in (39, 48, 49, 50, 51, 52)}
+    got = _refs("по чл. 35, ал. 1, т. 39, 40 и 41 се", "чл. 36, ал. 3", have)
+    assert ("self", "chl-35/al-1/t-41") in got
+    got = _refs("по чл. 116, ал. 1, точка 2, 123, 126 се", "чл. 9")
+    assert ("self", "chl-123") in got and ("self", "chl-126") in got
+
+
+# ---------------------------------------------------------------- amending acts
+
+
+def test_a_quote_left_open_before_a_plural_repeal():
+    """ДВ бр. 65/2006, ЗИД на ЗВ: § 56's „Чл. 125а. …“ has no closing quote; „§ 57. Членове
+    128 и 129 се отменят.“ is the act's next §, not words of чл. 125а (ЗВ was held back with
+    a § outside any zone)."""
+    from murtvi.parse.structure import parse_structure
+
+    lines = [
+        "ЗАКОН",
+        "за изменение и допълнение на Закона за водите",
+        "§ 56. Създава се чл. 125а:",
+        "„Чл. 125а. Забранява се включването на нови потребители при спазване на условията в "
+        "издаденото по реда на този закон разрешително за заустване на отпадъчни води.",
+        "§ 57. Членове 128 и 129 се отменят.",
+        "§ 58. В чл. 131, ал. 2 думите „и ползвателите“ се заличават.",
+    ]
+    (act,) = parse_structure(lines)
+    by = {u.slug: u for u in act.units}
+    assert len(by["par-56"].quoted) == 1
+    assert by["par-57"].text.startswith("Членове 128 и 129 се отменят")
+
+
+def test_laws_of_one_issue_in_the_order_they_were_passed():
+    """ДВ бр. 104/2020: the budget law for 2021 (passed 26.11.2020) repeals ЗПК чл. 19,
+    ал. 7, which the ЗИД на ЗДДС (passed 19.11.2020, again on 3.12.2020) creates; ДВ prints
+    the budget first. Applied in the order passed, both steps apply."""
+    from murtvi.export.build import adoption_order
+    from murtvi.model import DvIssue
+    from murtvi.timeline import Source
+
+    def src(i: int, n: int = 104) -> Source:
+        dv = DvIssue(year=2020, number=n, date="2020-12-08")
+        return Source(id=f"s{i}", title="t", short="t", dv=dv, url="u", sha256="h", id_mat=i)
+
+    budget = (src(154110), ["Да се обнародва … Законът за държавния бюджет на Република "
+                            "България за 2021 г., приет от 44-то Народно събрание на 26 "
+                            "ноември 2020 г."])  # fmt: skip
+    vat_line = (
+        "Да се обнародва … Законът за изменение и допълнение на Закона за данък върху "
+        "добавената стойност, приет от 44-то Народно събрание на 19 ноември 2020 г., "
+        "повторно приет на 3 декември 2020 г."
+    )
+    vat = (src(154257), [vat_line])
+    other = (src(1, n=98), ["приет от 44-то Народно събрание на 1 декември 2020 г."])
+    got = adoption_order([other, budget, vat])
+    assert [s.id_mat for s, _ in got] == [1, 154257, 154110]
+    # a law that does not say when it was passed keeps the issue in its printed order
+    bare = (src(154300), ["ЗАКОН"])
+    got = adoption_order([budget, vat, bare])
+    assert [s.id_mat for s, _ in got] == [154110, 154257, 154300]

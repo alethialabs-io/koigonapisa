@@ -181,6 +181,10 @@ _BEFORE_ACT_RE = re.compile(
 #: annexes are not units of the act
 _OF_ANNEX_RE = re.compile(
     r"\s*,?\s*(?:от|на|в|към)\s+(?:(?:раздел|част)\s+[IVXLCDM\d]+[А-Яа-я]?\s*,?\s+(?:от|на|към)\s+)?"
+    # "в т. 14 – 16 от Общите принципи по приложение № 2" (ЗЕЗ чл. 7, ал. 3): the points of a
+    # titled text the annex holds ("Общите принципи при застраховане на експортни кредити
+    # съгласно приложение № 2"), a capitalised title in lower-case words, then the annex
+    r"(?:[А-Я][а-я]+(?:\s+[а-я]+){0,8}?\s+(?:по|съгласно|от|на|към|в)\s+(?=[Пп]риложени))?"
     # "т. 3 – 10 от Приложение І на Регламент (ЕО) № 110/2008" (ЗВСН чл. 129): an EU act's
     # annex, capitalised and numbered in Roman
     # "по т. 2 – 8 от същото приложение" (ЗДКИСДПКИ чл. 24ж, ал. 1): the annex cited before
@@ -194,6 +198,8 @@ _ANNEX_BEFORE_RE = re.compile(
     r"[Пп]риложение\s+(?:№\s*\d+[а-я]?|[IVXІ]+)"
     r"(?:\s*,\s*(?:раздел|част|глава)\s+[\wІ„“]+)*\s*,\s*$"
 )
+#: "чл. 4 (1), (2) и (3)": the paragraphs of an EU article, numbered in brackets
+_EU_PAREN_RE = re.compile(r"\s*\(\d{1,3}\)(?:\s*(?:,|и|или)\s*\(\d{1,3}\))*")
 _RESPECTIVELY_RE = re.compile(r"(?<=[\dа-я],)\s*съответно(?=\s+(?:ал\.|т\.)\s*\d)")
 _AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|ал\.|т\.))")
 #: "по т. 3 – 70 на сто за сметка на бюджета" (ЗОВСРБ чл. 226д, ал. 2, т. 1), "а по ал. 1, т. 2
@@ -860,6 +866,12 @@ def extract_refs(
             continue
         if md := _DOUBLE_LETTER_RE.match(text, end):
             end = md.end()
+        # "съгласно чл. 4 (1), (2) и (3) и … чл. 5 (1) от Регламент (ЕС) 2017/852"; "чл. 65 (3)
+        # от същия регламент" (ЗЗВВХВС чл. 35, ал. 1, т. 44; чл. 19а): an EU article's
+        # paragraphs in brackets; Bulgarian acts write "ал." (precision sample, seed 20261230)
+        eu_paren = None
+        if cm.targets[-1].start[-1].t == "art" and (eu_paren := _EU_PAREN_RE.match(text, end)):
+            end = eu_paren.end()
         # "чл. 80, ал. 7, изречение второ от ЗОП"; "букви „г“ „ж“ от ЗОП" (a dropped "и"):
         # the act named after them is still the act of the citation
         if (mskip := _BEFORE_ACT_RE.match(text, end)) and _LINK_RE.match(text, mskip.end()):
@@ -973,7 +985,8 @@ def extract_refs(
         if (
             tail is None
             and (
-                _EU_PARAGRAPH_RE.search(text, k.start(), end)
+                eu_paren is not None
+                or _EU_PARAGRAPH_RE.search(text, k.start(), end)
                 or _EU_PARAGRAPH_RE.match(text, k.start())
                 # "…, втори параграф, буква „б“": a part of the EU article just named
                 or re.search(r"\bпараграф\s*,\s*$", text[max(0, k.start() - 40) : k.start()])

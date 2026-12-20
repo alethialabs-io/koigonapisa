@@ -260,6 +260,10 @@ _INSTRUCTION_RE = re.compile(
     r"(?:[Вв]\s.*\sсе\s(?:правят|създава|създават|изменя|изменят|заменя|заменят|отменя"
     r"|отменят|заличава|заличават|добавя|добавят|поставя)\b"
     r"|(?:[Сс]ъздава|[Сс]ъздават)\sсе\s|(?:[Чч]лен|[Аа]линея|[Тт]очка)\s\S+\sсе\s(?:изменя|отменя)"
+    # "§ 57. Членове 128 и 129 се отменят." after § 56's „Чл. 125а. …“ left open (ДВ бр.
+    # 65/2006, ЗИД на ЗВ)
+    r"|(?:[Чч]ленове|[Аа]линеи|[Тт]очки)\s\d+[а-я]?(?:\s*(?:,|и|–|-)\s*\d+[а-я]?)+\s+се\s"
+    r"(?:изменят|отменят)\b"
     # "з) досегашната т. 6 става т. 8 и се изменя така:" after an unclosed quote (бр. 102/2019)
     r"|[Дд]осегашн\w+\s+(?:чл\.|ал\.|т\.|б\.|буква|алинея|точка)\s*\S+(?:\s+и\s+\S+)?\s+стават?\s)"
 )
@@ -688,6 +692,10 @@ _LATIN_CAPITALS = str.maketrans("ABEKMHOPCTX", "АВЕКМНОРСТХ")
 #: a раздел of an annex designated by a Roman number, as the laws amending it name it („в
 #: приложение № 1, раздел II, т. 5“)
 _ANNEX_ROMAN_RE = re.compile(r"^([IVXІХ]{1,6})\.\s+(\S.*)$")
+_PAREN_LETTER_RE = re.compile(r"^\(([а-я])\)\s*(\S.*)$")
+_PAREN_IN_ITEM_RE = re.compile(r"^(\d+)\.\s*\(([а-я])\)\s*(\S.*)$")
+#: "УКАЗАНИЯ ЗА ПОПЪЛВАНЕ НА ПРИЛОЖЕНИЕ № 2:" (ЗПК): a form's guide after the form
+_ANNEX_GUIDE_RE = re.compile(r"^указания\s+(?:за|по)\s+попълване\b", re.IGNORECASE)
 
 
 def annex_units(annex: Annex) -> list[ParsedUnit]:
@@ -716,7 +724,61 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
         units.append(u)
         return u
 
+    #: a буква that leads points of its own ("а) по отношение на кредитора:" then "1. …",
+    #: ЗПК, приложения № 2 и 3, част V; their указания cite "част V, буква „а“, т. 1")
+    lead: ParsedUnit | None = None
+    #: букви written "(а)", "(б)" … (ЗПИПИАОИ, приложение към чл. 3, an EU form: "(д) Акт
+    #: за обезпечаване: 1. …"; ДВ бр. 16/2018 amends "букви „а“ и „б“", "в буква „е“"), when
+    #: the annex writes its букви so and never "а)"
+    paren = (
+        any(x.startswith("(а) ") for x in annex.lines)
+        and any(x.startswith("(б) ") for x in annex.lines)
+        and not any(_LETTER_RE.match(cyrillic_letter(x)) for x in annex.lines)
+    )
+
+    def letter_parent(n: int) -> ParsedUnit:
+        """Where a "(в)" goes: under the open point when it goes on that point's букви,
+        else beside the буква that led the points (or under the heading)."""
+        nonlocal item, lead
+        under = [u for u in units if item is not None and u.parent == item.slug
+                 and u.path[-1].t == "letter"]  # fmt: skip
+        if item is not None and (
+            (n == 1 and not under) or (under and under[-1].path[-1].n == n - 1)
+        ):
+            return item
+        if lead is not None:
+            up = next(x for x in units if x.slug == lead.parent)
+            item, lead = None, None
+            return up
+        return item or (heads[-1] if heads else root)
+
     for k, line in enumerate(annex.lines):
+        if paren and (mp := _PAREN_LETTER_RE.match(line)) is not None:
+            seg = Segment(t="letter", n=letter_index(mp.group(1)))
+            letter = add(seg, letter_parent(seg.n), mp.group(2), k)
+            sub = None
+            continue
+        if paren and (mi := _PAREN_IN_ITEM_RE.match(line)) is not None:
+            # "1. (а) Точно описание на имуществото …" then "(б) …": a point whose words are
+            # its букви
+            seg = Segment(t="item", n=int(mi.group(1)))
+            if (
+                lead is None
+                and letter is not None
+                and ((letter.text_lines or [""])[-1].rstrip().endswith(":"))
+            ):
+                lead = letter
+            item = add(seg, lead or (heads[-1] if heads else root), "", k)
+            letter = add(Segment(t="letter", n=letter_index(mi.group(2))), item, mi.group(3), k)
+            sub = None
+            continue
+        if _ANNEX_GUIDE_RE.match(line):
+            # "УКАЗАНИЯ ЗА ПОПЪЛВАНЕ НА ПРИЛОЖЕНИЕ № 2:" (ЗПК): the form's parts end; the
+            # points of the указания are the annex's own ("В указанията за попълване на
+            # приложение № 3: … Досегашните т. 14 … стават …", ДВ бр. 61/2014, § 86)
+            heads, item, letter, sub, lead = [], None, None, None, None
+            root.text_lines.append(line)
+            continue
         h = parse_heading(line)
         ms = _ANNEX_SECTION_RE.match(line)
         if h is not None and h[0].t not in ("part", "section"):
@@ -734,14 +796,37 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
             u = add(seg, heads[-1] if heads else root, "", k)
             u.heading = bare_title(title) or None
             heads.append(u)
-            item = letter = sub = None
+            item = letter = sub = lead = None
+        elif (
+            (m := _ITEM_RE.match(line))
+            and item is not None
+            and int(m.group(1)) == item.path[-1].n
+            and re.match(r"\d+\.\s", m.group(3))
+        ):
+            # "4. 3. Когато е приложимо …" after "4.1.", "4.2." (ЗПК, приложение № 2, част
+            # III): a sub-point of т. 4 with a stray space, words of т. 4
+            item.text_lines.append(line)
         elif m := _ITEM_RE.match(line):
             seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
-            item = add(seg, heads[-1] if heads else root, m.group(3), k)
+            if (
+                lead is None
+                and letter is not None
+                and seg.n == 1
+                and not seg.s
+                and ((letter.text_lines or [""])[-1].rstrip().endswith(":"))
+            ):
+                lead = letter
+            item = add(seg, lead or (heads[-1] if heads else root), m.group(3), k)
             letter = sub = None
         elif m := _LETTER_RE.match(cyrillic_letter(line)):
             seg = Segment(t="letter", n=letter_index(m.group(1)))
-            letter = add(seg, item or (heads[-1] if heads else root), m.group(2), k)
+            if lead is not None:
+                # the next буква of the same list, beside the one that led its points
+                parent = next(x for x in units if x.slug == lead.parent)
+                item, lead = None, None
+            else:
+                parent = item or (heads[-1] if heads else root)
+            letter = add(seg, parent, m.group(2), k)
             sub = None
         elif letter is not None and (m := SUBLETTER_RE.match(line)):
             i = letter_index(m.group(1))

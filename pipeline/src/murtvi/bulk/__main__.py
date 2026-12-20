@@ -93,6 +93,39 @@ def scan(
 
 
 @app.command()
+def remention(
+    index: Annotated[Path, typer.Option()],
+    data: Data = Path("data"),
+) -> None:
+    """Read every material's mentions again from the stored bytes (no fetching), with the
+    current ``scan.mentions``: a reading fixed after the crawl (a title with a date in words,
+    „… обявено с решение на Народното събрание от 13 март 2020 г., …“) reaches the census
+    without a new crawl. Rewrites ``index`` in place; a material not stored keeps its own."""
+    from murtvi.sources import dv  # noqa: PLC0415
+
+    fx = Fetcher(RawStore(data / "raw"), data / "manifests")
+    out: list[str] = []
+    changed = missing = 0
+    for ln in index.read_text(encoding="utf-8").splitlines():
+        if not ln:
+            continue
+        r = json.loads(ln)
+        if r.get("kind") != "issue-done" and r.get("id_mat"):
+            got = fx.cached("GET", dv.material_url(int(r["id_mat"])))
+            if got is None:
+                missing += 1
+            else:
+                lines = dv.parse_material(dv.decode_html(got.content, got.content_type)).lines
+                now = [asdict(m) for m in scan_mod.mentions(lines)]
+                if now != (r.get("mentions") or []):
+                    changed += 1
+                    r["mentions"] = now
+        out.append(json.dumps(r, ensure_ascii=False))
+    index.write_text("\n".join(out) + "\n", encoding="utf-8")
+    typer.echo(f"mentions read again: {changed} materials changed, {missing} not stored")
+
+
+@app.command()
 def census(
     index: Annotated[Path, typer.Option()],
     out: Annotated[Path, typer.Option()],

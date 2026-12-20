@@ -121,6 +121,12 @@ _STARTER_RE = re.compile(
 )
 _NOTE_RE = re.compile(r"\(\s*(?:обн|ДВ)[^()]*(?:\([^()]*\)[^()]*)*\)")
 _BAD_IN_NAME = re.compile(r"[.;:()\n]|\s—\s")
+#: (not the date of a numbered act: „Закона за медиацията и Наредба № 10 от 30 октомври 2023 г.
+#: …“ names two acts)
+_DATE_IN_NAME = re.compile(
+    r"(?<!\d )\bот\s+\d{1,2}\s+(?:януари|февруари|март|април|май|юни|юли|август|септември|октомври|"
+    r"ноември|декември)\s+\d{4}\s*г\.(?=,|\s|$)"
+)
 #: a sentence, not a title: „Този закон отменя Закона за хазарта (…)“, „Законът влиза в сила …“
 _VERB_IN_NAME = re.compile(
     r"(?<![\w-])(?:се|е|са|отменя|отменят|влиза|влизат|изменя|допълва|прилага|прилагат|"
@@ -252,7 +258,12 @@ def _name_before(text: str, end: int) -> tuple[int, str] | None:
     window = text[lo:end]
     for m in _STARTER_RE.finditer(window):
         span = window[m.start() :].rstrip()
-        if not span or _BAD_IN_NAME.search(span) or _VERB_IN_NAME.search(span):
+        # „Закона за мерките и действията по време на извънредното положение, обявено с
+        # решение на Народното събрание от 13 март 2020 г., и за преодоляване на последиците
+        # (обн., ДВ, бр. 28 от 2020 г.; …)“: a date in words is part of the title, its „г.“
+        # no end of a sentence
+        bare = _DATE_IN_NAME.sub("DATE", span)
+        if not span or _BAD_IN_NAME.search(bare) or _VERB_IN_NAME.search(span):
             continue
         if (
             span.startswith("Конституцията")

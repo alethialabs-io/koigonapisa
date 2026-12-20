@@ -1232,6 +1232,78 @@ def _close_quote(s: str) -> str:
     return s
 
 
+#: "приет от 44-то Народно събрание на 19 ноември 2020 г., повторно приет на 3 декември
+#: 2020 г." (the УКАЗ or the closing line): the day a law was first passed
+_ADOPTED_RE = re.compile(
+    r"прие[тм]\w*\s+от\s+[^.;]{0,60}?Народно\s+събрание\s+на\s+(\d{1,2}\s+\w+\s+\d{4}\s*г\.)"
+)
+
+
+def _adopted(lines: list[str]) -> str | None:
+    for x in [*lines[:40], *lines[-40:]]:
+        if (m := _ADOPTED_RE.search(x)) is not None:
+            return _bg_date(m.group(1))
+    return None
+
+
+def adoption_order(
+    amendments: list[tuple[Source, list[str]]],
+) -> list[tuple[Source, list[str]]]:
+    """Laws of one ДВ issue in the order the Народно събрание passed them. ДВ бр. 104/2020
+    printed the budget law for 2021 (passed 26.11.2020), whose § 13 repeals чл. 19, ал. 7
+    of the ЗПК and т. 14 of its чл. 4, ал. 1, before the ЗИД на ЗДДС (passed 19.11.2020,
+    again after a veto on 3.12.2020), whose § 93 created that ал. 7 and rewrote т. 14; both
+    in force on 1.01.2021. In the order of the issue the repeal finds nothing and the ЗДДС's
+    words stay. Only when every law of the issue in the recipe says when it was passed;
+    otherwise, and for rulings and corrections, the recipe's order stands."""
+    out = list(amendments)
+    by_issue: dict[tuple[int, int], list[int]] = {}
+    for i, (src, _) in enumerate(out):
+        by_issue.setdefault((src.dv.number, src.dv.year), []).append(i)
+    for idx in by_issue.values():
+        if len(idx) < 2 or any(out[i][0].ks for i in idx):
+            continue
+        days = [_adopted(out[i][1]) for i in idx]
+        if any(d is None for d in days):
+            continue
+        ordered = [out[i] for _, i in sorted(zip(days, idx, strict=True))]
+        for i, item in zip(idx, ordered, strict=True):
+            out[i] = item
+    return out
+
+
+_REST_RE = re.compile(
+    r"^(?:§\s*\d+[а-я]?\.\s*|\d+[а-я]?\.\s*)?В\s+останалите\s+(?:текстове|разпоредби)\b"
+)
+
+
+def rest_excludes(located: list[Located]) -> list[Located]:
+    """ "9. В останалите текстове на закона думите „или доказателства“, „или
+    доказателствата“ … се заличават. 10. В приложението към чл. 3: … в) в буква „е“: аа)
+    думите „Описание на имуществото или доказателствата и местонахождението им“ се
+    заменят с „Описание на имуществото и местонахождението му“; … вв) навсякъде думите „или
+    доказателствата“ … се заличават." (ДВ бр. 16/2018, § 4, on ЗПИПИАОИ): the remaining
+    texts are those the law does not change by name for the same words; a unit it names for
+    them is left to that instruction."""
+    out = list(located)
+    for k, loc in enumerate(out):
+        op = loc.op
+        if not (op.everywhere and not op.targets and op.old and _REST_RE.match(op.raw.strip())):
+            continue
+        words = _fold_ws(op.old)
+        named = [
+            t
+            for other in out
+            if other.op.targets and other is not loc
+            for w in (other.op.old, other.op.anchor)
+            if w and len(w) > 3 and (words in _fold_ws(w) or _fold_ws(w) in words)
+            for t in other.op.targets
+        ]
+        if named:
+            out[k] = replace(loc, op=replace(op, exclude=[*op.exclude, *named]))
+    return out
+
+
 def apply_corrections(
     amendments: list[tuple[Source, list[str]]],
 ) -> list[tuple[Source, list[str]]]:
@@ -1410,7 +1482,7 @@ def consolidate_sources(
                 for t in c.targets:
                     if t and path_slug(t) in state.nodes:
                         base_later[path_slug(t)] = max(day, base_later.get(path_slug(t), day))
-    amendments = apply_corrections(amendments)
+    amendments = adoption_order(apply_corrections(amendments))
     groups: list[Group] = []
     target_gen = genitive or act_genitive(title)
     names = sorted({target_gen, *(ks_names or [])}, key=len, reverse=True)
@@ -1502,7 +1574,7 @@ def consolidate_sources(
                     ops[k] = replace(
                         o, in_force=new_date, in_force_rule="date", raw=f"{o.raw} [{by}]"
                     )
-        located = [_override(loc, src, recipe) for loc in located]
+        located = rest_excludes([_override(loc, src, recipe) for loc in located])
         located, ops = split_partial(located, ops, src.promulgated)
         located = split_by_clauses(located, ops, src.promulgated)
         seen[(src.dv.number, src.dv.year)] = located

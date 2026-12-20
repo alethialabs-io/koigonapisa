@@ -588,6 +588,8 @@ jobs:
           # the issue PDFs of the laws before 2003 (bulk.pre2003; their bytes are in the raw store)
           [ -f ../data/bulk/pre2003-fetches.jsonl ] && cat ../data/bulk/pre2003-fetches.jsonl >> "$W/data/manifests/dv.jsonl"
           rm -rf "$W/bulkdata"
+          # mentions read again from the stored bytes with today's reading (bulk remention)
+          uv run python -m murtvi.bulk remention --index "$W/index/laws.jsonl" --data "$W/data"
           uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
           uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" \
             --out "$W/shorts.json" | tee "$W/shorts.log"

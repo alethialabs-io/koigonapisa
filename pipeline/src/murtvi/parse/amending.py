@@ -647,6 +647,10 @@ def _merge(ctx: Path, local: Path) -> Path:
         return ctx
     r = seg_rank(local[0])
     if in_annex(ctx) and not in_annex(local):
+        if local[0].t == "item" and ctx[-1].t == "letter" and not any(s.t == "item" for s in ctx):
+            # "10. В приложението към чл. 3: … в) в буква „е“: … бб) в т. 1 буква „б“ се
+            # отменя" (ДВ бр. 16/2018, § 4, ЗПИПИАОИ): an annex's буква that holds points
+            return (*ctx, *local)
         return (*[s for s in ctx if seg_rank(s) < r], *local)
     if r >= 0:
         keep = [s for s in ctx if 0 <= seg_rank(s) < r]
@@ -2229,6 +2233,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         else:
             op("unparsed", targets=here)
     ops = _with_exceptions(ops)
+    if regex.search(r"(?:\bт\.|\bточк[аи])\s*\d+\.\d", regex.sub(r"„[^“]*“", "", text)):
+        # "в буква „д“ т. 2.2 и т. 3 се отменят" (ДВ бр. 16/2018, § 4, ЗПИПИАОИ): a point
+        # numbered "2.2" is no unit of ours; read as т. 2 it would strike the whole point
+        for o in ops:
+            if o.targets and o.kind not in ("unparsed", "provision"):
+                o.kind, o.note = "unparsed", "decimal point"
     mh = _EVERYWHERE_IN_RE.match(text)
     in_heads = _heading_list(mh.group("h")) if mh is not None else None
     if in_heads:
@@ -2246,6 +2256,11 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 # така: „Код по КН“." (ДВ бр. 14/2022, § 47 on ЗДДС): something inside the
                 # annex we do not name, never the whole annex
                 o.kind, o.targets, o.note = "unparsed", [], "annex"
+            elif o.kind in ("replace", "insert", "repeal") and regex.search(r"\bколон", text):
+                # "в част III „Разходи по овърдрафта“, т. 4 колона втора се изменя така:" (ДВ
+                # бр. 91/2012, § 3 on ЗПК): one cell of a table's row; the row as a unit holds
+                # every column, so it is not to be replaced whole
+                o.kind, o.note = "unparsed", "annex column"
     # "7. Досегашната ал. 6 става ал. 7 и в нея:" — its points (а), б), …) speak of ал. 7;
     # so with an article: "Досегашният чл. 9б става чл. 9г и в него се правят следните
     # изменения и допълнения:" (ДВ бр. 84/2023, § 5 on ЗМИП)

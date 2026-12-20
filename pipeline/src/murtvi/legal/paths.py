@@ -410,7 +410,11 @@ _THEN_PARA_RE = re.compile(r"\s*,?\s*(?:ал\.|алинея|алинеи)\s*\d")
 
 
 def _is_article_in_list(
-    level: Level, prefix: tuple[Segment, ...], d: tuple[Segment, int], text: str
+    level: Level,
+    prefix: tuple[Segment, ...],
+    d: tuple[Segment, int],
+    text: str,
+    prev: Segment | None = None,
 ) -> bool:
     """A bare number in a list of алинеи or точки that is an article: followed by an
     алинея of its own ("чл. 17, ал. 3 и 18, ал. 3"), or, after a high article, higher
@@ -428,6 +432,16 @@ def _is_article_in_list(
         # "чл. 38г, ал. 1, 38д, 38е и 38ж" (ЗЕ чл. 207б, ал. 1): a later lettered article of
         # the same number; no алинея is numbered "38д"
         return True
+    if (
+        level == "item"
+        and prev is not None
+        and prev.t == "item"
+        and prev.n >= _MAX_SUBUNIT - 10
+        and 0 < d[0].n - prev.n <= 20
+    ):
+        # "по чл. 35, ал. 1, т. 39, 48 – 52" (ЗЗВВХВС чл. 36, ал. 3, ДВ бр. 13/2026): a list
+        # of points already in the high thirties goes on with points, not with articles
+        return False
     # no алинея or точка of an article runs past 40; articles do
     return art >= 30 and d[0].n > _MAX_SUBUNIT
 
@@ -492,7 +506,8 @@ def parse_citation(text: str, pos: int = 0) -> CitationMatch | None:
                     d2 = None  # "т. 1, 2 и 3, 50 на сто": a share, not a точка
                 if d2 is not None:
                     targets.append(last)
-                    if _is_article_in_list(level, group_prefix, d2, text):
+                    was = last.end if last.end is not None else last.start
+                    if _is_article_in_list(level, group_prefix, d2, text, was[-1]):
                         # "чл. 17, ал. 3 и 18, ал. 3"; "чл. 372, ал. 1, 373, 374" (НК):
                         # the list goes back to articles
                         level, group_prefix = "art", ()

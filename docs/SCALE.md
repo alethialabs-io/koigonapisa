@@ -1042,6 +1042,30 @@ without an HTML base). Fixed, each general and tested (`pipeline/tests/test_engi
 - **Words put before the lead-in** („в ал. 1 в текста преди т. 1 в началото се добавя …“, ДВ
   бр. 44/2020 on ЗМДВИПОРНСМГ чл. 13) open the lead-in, not т. 1.
 
+Preview batches on main 21359f32 (precision round 7 in): scale run 50643518512, compare run
+50651335803 against `export-2026-12-19-50615322441`: **288 published** (49 curated, 239
+automatic; main 285), held back or not built 53 (6 failed steps, 1 build error — ЗВ, fixed
+after it: the instruction splitter, `amend.instructions`, did not end the open quote — 46
+without an HTML base). Curated acts: no finding new or changed; provisions with a new version
+where a rule here reads the text otherwise, each checked against ДВ:
+
+- **ЗКПО** приложение № 1 (52 units): the list of companies in букви „(а)“ … „(щ)“ is units
+  now; the annex was repealed from 1.01.2009 (ДВ бр. 69/2008) and its units with it.
+- **КСО** чл. 176, ал. 1, т. 1, б. „в“, т. 2, б. „б“ and т. 12: ДВ бр. 104/2026 capitalises
+  „комисията“ „в останалите текстове“ from 21.11.2026 and rewrites these units by name from
+  1.01.2027; they are not remaining texts, so until 1.01.2027 they keep „комисията“.
+- **ЗКИ** чл. 79, ал. 3: „в текста преди т. 1 в началото се добавя „В съответствие с чл. 5 от
+  Регламент (ЕС) № 1024/2013““ (ДВ бр. 70/2024) opens the lead-in, not т. 1 („… 1024/2013 при
+  упражняване …“).
+
+Findings the rules here remove (all automatic acts): spent amending §§ — ЗДД ПЗР § 2 → ал. 3 от
+ЗППЦК (dangling), ЗОД ПЗР § 3 → ЗОЗ чл. 3, ал. 4 (repealed), ЗУБ ПЗР § 9 → ЗНЗ чл. 70 and чл.
+70, ал. 3 (repealed); the crimes lead-in — ЗОНПИ чл. 108, ал. 1, т. 4 → чл. 158а, ал. 2 and чл.
+159, ал. 5 of ЗОНПИ (НК's); „относно ал. 8“ — ЗПУПС ПЗР § 28, т. 3 → ЗОНПИ ал. 8; ЗЗВВХВС ×14
+(EU paragraphs in brackets, high point lists). New: 3 signals in ЗПИИАНМППРМИЗ приложение № 1,
+буква „е“ („… посочено(и) в точка 1“ read as приложение № 1, т. 1), fixed after the batch: a
+point beside the citing one under the буква that holds them.
+
 Not done, with the reason:
 
 - **parliament.bg** as a stand-in for 2001–2002 texts: its API (`fn-acts`) holds no adopted

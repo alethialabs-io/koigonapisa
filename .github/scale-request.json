@@ -1,1 +1,1 @@
-{"job": "compare", "from_run": "50640954026", "compare": "main"}
+{"job": "sample", "from_run": "50640954026", "data_run": "50640954026", "seed": "20261231", "n": "40", "pool": "finer", "n_signal": "20"}

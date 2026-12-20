@@ -1093,6 +1093,11 @@ Findings the rules here remove (all automatic acts): spent amending §§ — З�
 буква „е“ („… посочено(и) в точка 1“ read as приложение № 1, т. 1), fixed after the batch: a
 point beside the citing one under the буква that holds them.
 
+Void releases (left as they are, not named by any `data/export.json` to be merged):
+`export-2026-12-19-50655085405` (a batch cancelled late, which still published) and
+`export-2026-12-19-50658781699` (its census took three non-laws from a full re-read of the
+mentions, and ЗНЦАН dropped out under the ЗСА rename; both fixed before the next batch).
+
 Not done, with the reason:
 
 - **parliament.bg** as a stand-in for 2001–2002 texts: its API (`fn-acts`) holds no adopted

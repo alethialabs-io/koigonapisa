@@ -467,7 +467,13 @@ general and tested (`pipeline/tests/test_pre2003_round3.py`):
 
 Cut on the worker VM (OCR, 129 laws): **98 cut** (56 on main), none lost; 42 newly cut.
 On Actions after held-back round 1 (cut run 50402418982, census of 127 laws): **97 cut**
-(55 on main), none lost.
+(55 on main), none lost. On main after census R1 (cut run 50616240764, 109 entries): **96
+cut, 9 partial** (before 1989), 4 held (ЗИБКП: бр. 105/1991 „чл. 5 after чл. 3“; ЗМДТ; ЗДЛ;
+ЗСА); 41 newly cut, none lost. The judge of a batch on the earlier cut (run 50605831078,
+cancelled in certify) held back 19 of the newly cut laws, 16 over the 10 % bar of failed
+steps (ЗСММ, ЗУКТС, ЗСПЗЗ, ЗУПГМЖСВ, ЗБАН, ЗВСВОНИ, ЗПРПМ, ЗАПСМП, ЗОЗЗ, ЗЧАВ, ЗАЗ, ЗНИ, ЗБГ,
+ЗРТ, ЗС, ЗБР) and 3 on the zone „Допълнителни и заключителни разпоредби“, which the kernel
+does not know (ЗТТСТИ, ЗЗРН; ЗПГРРЛ as before): engine round R3.
 Still held among the E laws: ЗМДТ (9 of its 21 amending issues name it nowhere in the
 issue's text), ЗДЛ (бр. 20/1999 has no PDF; its contents page links no file), ЗСА and ЗСПЗЗ
 (бр. 34/1991): ЗСПЗЗ is a census duplicate of the law of бр. 17/1991, ЗСА probably the ЗНЦАН

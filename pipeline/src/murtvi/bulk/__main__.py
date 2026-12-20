@@ -498,7 +498,7 @@ def pre2003(
                    f"{r.reason or ''}")  # fmt: skip
         for k, v in r.problems.items():
             typer.echo(f"     {k}: {'; '.join(v)[:700]}")
-    pre.write(results, rd, repo_data, manifest)
+    pre.write(results, rd, repo_data, manifest, keep_others=bool(only))
     st = Counter(r.status for r in results)
     typer.echo(f"{len(results)} laws: {dict(st)}; {len(rd.pdfs)} issues; "
                f"{rd.fx.client.requests_sent} requests, {time.monotonic() - t0:.0f} s")  # fmt: skip

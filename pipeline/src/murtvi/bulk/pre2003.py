@@ -36,7 +36,7 @@ import itertools
 import json
 import re
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -557,9 +557,16 @@ def own_lines(lines: list[str]) -> list[str]:
     depth = 0
     block = False  # the open quote is new text set on lines of its own
     last = 0  # the act's own last article
-    for x in lines:
-        if depth and re.match(r"^§\s*\d", x):
-            depth = 0  # the act's next §: a quote left open by a misprint ends here
+    closed = False  # the open quote, set on lines of its own, closes before the act ends
+    for k, x in enumerate(lines):
+        if depth and _PAR_RE.match(x) and not closed:
+            # the act's next §: a quote left open by a misprint ends here. Not in new text set
+            # out on lines of its own whose quote closes further on: the §§ of a zone it
+            # creates („§ 27. Създават се преходни и заключителни разпоредби:“ / „„ПРЕХОДНИ И
+            # ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ“ / „§ 3. …“ / „§ 4. … .““, ДВ бр. 35/1999 on ЗАЗ), the
+            # new §§ of the act it amends („Създават се параграфи 2, 3 и 4:“ / „„§ 2. …“ … „§
+            # 4. … .““, бр. 51/1996 on ЗВСВОНИ)
+            depth = 0
         art = _ARTICLE_RE.match(x)
         if depth and (not block or (art and int(art[1]) == last + 1)):
             # a quote opened inside a provision and left open at its end, or before the act's
@@ -574,7 +581,19 @@ def own_lines(lines: list[str]) -> list[str]:
         depth = max(0, depth + x.count("„") - x.count("“"))
         if opened and depth:
             block = x.startswith("„")
+            closed = block and _quote_closes(lines[k + 1 :], depth)
     return out
+
+
+def _quote_closes(rest: list[str], depth: int) -> bool:
+    """Whether a quote open to ``depth`` closes in ``rest`` before the act's closing line."""
+    for y in rest:
+        if _CHAIR_RE.search(y) or re.match(r"^Законът\s+е\s+приет", y):
+            return False
+        depth += y.count("„") - y.count("“")
+        if depth <= 0:
+            return True
+    return False
 
 
 def check(lines: list[str], *, amending: bool) -> list[str]:
@@ -770,7 +789,10 @@ def _name_rx(key: str, *, inflected: bool = False) -> re.Pattern[str]:
     )
 
     def word(w: str) -> str:
-        return re.escape(w[:-3]) + r"\w*" if inflected and len(w) >= 7 else re.escape(w)
+        x = re.escape(w[:-3]) + r"\w*" if inflected and len(w) >= 7 else re.escape(w)
+        # „жилищно-спестовни“ also as one word, „жилищноспестовни“ (ДВ бр. 33/1998, § 4, т.
+        # 2 of the Закон за общинските бюджети, on ЗУПГМЖСВ)
+        return x.replace(r"\-", "-?")
 
     # „Закона за „Държавен вестник“ (ДВ бр. 92/1995): the key has no quotes
     sep = r"[\s„“\"”]+"
@@ -1206,29 +1228,53 @@ def slug_hint(a: InForce) -> str:
     return re.sub(r"[^a-z0-9]+", "", transliterate(a.short).lower())
 
 
-def write(results: list[Result], rd: Reader, root: Path, manifest: Path) -> None:
-    """The cut texts under ``root`` (the repository's data/), and the manifest."""
-    used = {
+def _texts_of(rows: Iterable[dict[str, Any]]) -> set[str]:
+    return {
         s["text"]
-        for r in results
-        if r.status in ("ok", "partial")
-        for s in [r.base["pdf"] if r.base else None, *(x["pdf"] for x in r.amendments)]
+        for r in rows
+        if r.get("status") in ("ok", "partial")
+        for s in [(r.get("base") or {}).get("pdf"), *(x["pdf"] for x in r.get("amendments") or [])]
         if s
     }
+
+
+def write(
+    results: list[Result], rd: Reader, root: Path, manifest: Path, *, keep_others: bool = False
+) -> None:
+    """The cut texts under ``root`` (the repository's data/), and the manifest. With
+    ``keep_others`` (a run on some laws, ``--only``) the manifest's other laws stay as they
+    are, with their texts and issues."""
+    rows = {r.id: _row(r) for r in results}
+    issues = {f"{p.year}-{p.number}": asdict(p) for p in rd.pdfs.values()}
+    kept: set[str] = set()
+    if keep_others and manifest.exists():
+        before = json.loads(manifest.read_text(encoding="utf-8"))
+        others = {k: v for k, v in before.get("acts", {}).items() if k not in rows}
+        kept = _texts_of(others.values())
+        new = rows
+        rows = {k: new.get(k, v) for k, v in before.get("acts", {}).items()}
+        rows |= {k: v for k, v in new.items() if k not in rows}
+        issues = {**before.get("issues", {}), **issues}
+    used = _texts_of(rows[r.id] for r in results)
     auto = root / "dvpdf" / "auto"
     auto.mkdir(parents=True, exist_ok=True)
     for old in auto.glob("*.txt"):
-        if f"dvpdf/auto/{old.name}" not in used:
+        if f"dvpdf/auto/{old.name}" not in used | kept:
             old.unlink()
     for p in sorted(used):
+        if p in kept and (root / p).exists() and (root / p).read_text("utf-8") != rd.texts[p]:
+            # a text another law's entry pins by sha256: a new cut of it goes in a file of
+            # its own name only when the bytes agree; otherwise the run must cover both laws
+            raise ValueError(f"{p}: cut anew differs from the text another law pins; "
+                             "run on both laws")
         (root / p).write_text(rd.texts[p], encoding="utf-8")
     doc = {
         "about": (
             "Laws in force promulgated before 2003, cut from the ДВ issue PDFs by murtvi.bulk "
             "pre2003 (docs/SCALE.md). Not checked by a person."
         ),
-        "acts": {r.id: _row(r) for r in results},
-        "issues": {f"{p.year}-{p.number}": asdict(p) for p in rd.pdfs.values()},
+        "acts": rows,
+        "issues": issues,
     }
     manifest.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

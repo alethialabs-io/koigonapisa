@@ -181,6 +181,13 @@ def test_new_sections_set_out_in_a_quote_that_closes() -> None:
                "Законът е приет от 37-о Народно събрание на 30 май 1996 г.",
                "Председател на Народното събрание: Благовест Сендов"]  # fmt: skip
     assert pre.check(zvsvoni, amending=True) == []
+    # new articles whose quote OCR spoiled end at the act's next § (бр. 45/1995 on ЗСПЗЗ)
+    zspzz = ["§ 3. Създават се нови членове 9 и 9а:", "„Чл. 9. (1) Собственикът „продава.",
+             "Чл. 9а. Нещо.“", "§ 4. В чл. 10 се правят изменения:", "„(1) Ново.“",
+             "§ 5. Нещо друго „със „кавички“.",
+             "Законът е приет от 37-о Народно събрание на 6 май 1995 г.",
+             "Председател на Народното събрание: Благовест Сендов"]  # fmt: skip
+    assert pre.check(["§ 1. Едно.", "§ 2. Две.", *zspzz], amending=True) == []
     # a quote left open by a misprint still ends at the act's next §
     assert pre.own_lines(["§ 1. В чл. 5 думите „събрания се заличават.", "§ 2. Член 6 се отменя."]
                          )[-1] == "§ 2. Член 6 се отменя."  # fmt: skip

@@ -558,14 +558,19 @@ def own_lines(lines: list[str]) -> list[str]:
     block = False  # the open quote is new text set on lines of its own
     last = 0  # the act's own last article
     closed = False  # the open quote, set on lines of its own, closes before the act ends
+    of_secs = False  # and sets out §§ or a zone (it opens on „§ …“ or a zone's heading)
+    last_sec = 0  # the act's own last §
     for k, x in enumerate(lines):
-        if depth and _PAR_RE.match(x) and not closed:
+        sm = _PAR_RE.match(x)
+        if depth and sm and (not closed or (not of_secs and int(sm[1]) == last_sec + 1)):
             # the act's next §: a quote left open by a misprint ends here. Not in new text set
             # out on lines of its own whose quote closes further on: the §§ of a zone it
             # creates („§ 27. Създават се преходни и заключителни разпоредби:“ / „„ПРЕХОДНИ И
             # ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ“ / „§ 3. …“ / „§ 4. … .““, ДВ бр. 35/1999 on ЗАЗ), the
             # new §§ of the act it amends („Създават се параграфи 2, 3 и 4:“ / „„§ 2. …“ … „§
-            # 4. … .““, бр. 51/1996 on ЗВСВОНИ)
+            # 4. … .““, бр. 51/1996 on ЗВСВОНИ). New articles whose quote OCR spoiled end at
+            # the act's next § („§ 3. Създават се нови членове 9 и 9а: „Чл. 9. …“ … „§ 4. …“,
+            # бр. 45/1995 on ЗСПЗЗ)
             depth = 0
         art = _ARTICLE_RE.match(x)
         if depth and (not block or (art and int(art[1]) == last + 1)):
@@ -577,11 +582,15 @@ def own_lines(lines: list[str]) -> list[str]:
             out.append(x)
             if art:
                 last = int(art[1])
+            if sm:
+                last_sec = int(sm[1])
         opened = depth == 0
         depth = max(0, depth + x.count("„") - x.count("“"))
         if opened and depth:
             block = x.startswith("„")
             closed = block and _quote_closes(lines[k + 1 :], depth)
+            head = x[1:].lstrip()
+            of_secs = block and (head.startswith("§") or _ZONE_RE.match(head) is not None)
     return out
 
 

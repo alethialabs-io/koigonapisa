@@ -42,9 +42,9 @@ def test_the_one_act_of_a_history_issue_that_names_the_law() -> None:
                [f"§ 3. Документите по {_NAME} (обн., ДВ, бр. 93 от 1998 г.) се представят."])
           for k in range(2)),
     ]  # fmt: skip
-    a = next(
-        x for x in census.build(recs) if x.key == "закон за българските документи за самоличност"
-    )
+    # without the census facts, which make this title a former one of the ЗБЛД
+    key = "закон за българските документи за самоличност"
+    a = next(x for x in census.build(recs, facts={}) if x.key == key)
     assert {(82, 2006), (70, 2006)} <= a.note_issues
     g = recipes.generate(a, {r["id_mat"]: r for r in recs}, [], through="2026-12-15")
     assert [e["idMat"] for e in g.amendments] == [10, 20, 30]

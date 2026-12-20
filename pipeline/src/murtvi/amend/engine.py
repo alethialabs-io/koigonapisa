@@ -741,6 +741,10 @@ class ActState:
             # under the title it has now (bulk.census), and the step names the change
             step.warnings.append("the act's title changed: not a unit, nothing to apply")
             return step
+        if op.kind == "provision" and op.note == "graphic image":
+            # ДВ бр. 33/1999, § 2 (ЗДПНЗРБ): an annex's image to be redrawn, no words changed
+            step.warnings.append("an image of an annex to be redrawn: no words change")
+            return step
         try:
             handler = _HANDLERS.get(op.kind)
             if handler is None:
@@ -1924,6 +1928,15 @@ class ActState:
                 core = seg[: -len(trail)] if trail else seg
                 sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "
                 out = core + sep + new + ("" if re.search(r"[.;:,]$", new) else trail)
+                if (
+                    re.search(r"добавя\s+следният\s+текст", op.raw)
+                    and trail == "."
+                    and re.match(r"[А-Я]", new)
+                    and re.search(r"[.!?]$", new)
+                ):
+                    # "в т. 1 се добавя следният текст: „Текстът е разположен … .“" (ДВ бр.
+                    # 33/1999, § 1, ЗДПНЗРБ): sentences of their own, after the unit's last
+                    out = seg + " " + new
             n.text = _tidy(text[:lo] + out + " " + text[hi:])
             self._reenact_if_cites(n, op)
             self._touch(n, change, step)

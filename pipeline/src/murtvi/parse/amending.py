@@ -1173,6 +1173,9 @@ _HEADING_RENUMBER_RE = regex.compile(
 )
 
 
+_GRAPHIC_RE = regex.compile(
+    r"^Графичното\s+изображение\b[^„“]*\bда\s+се\s+приведе\s+в\s+съответствие\b[^„“]*\.?$"
+)
 _WHOLE_ANNEX_RE = regex.compile(
     r"^(?:(?P<rep>[Пп]риложение(?:то)?(?:\s*№\s*(?P<n>\d+)(?P<s>[а-яa])?)?)(?:\s+към\s+[^„:]*?)?"
     r"\s+се\s+изменя\s+така"
@@ -1362,6 +1365,22 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         ),
         text,
     )
+    if (
+        payload
+        and len(payload) == 1
+        and (mt := regex.search(r"\bсе\s+добавя\s+следният\s+текст\s*:\s*$", text))
+        and payload[0].strip().startswith("„")
+    ):
+        # "В приложение № 1 … в т. 1 се добавя следният текст:" + „Текстът е разположен …“
+        # (ДВ бр. 33/1999, § 1, ЗДПНЗРБ): sentences added at the end of the unit
+        text = text[: mt.start()] + "накрая се добавя " + payload[0].strip().rstrip(" ;")
+        payload = []
+    if _GRAPHIC_RE.match(text.strip()):
+        # "Графичното изображение на държавния печат … в приложение № 1 … да се приведе в
+        # съответствие с изискванията по § 1." (ДВ бр. 33/1999, § 2, ЗДПНЗРБ): an image is
+        # to be redrawn; no words of the act change
+        return [AmendOp(kind="provision", unit=unit, raw=text, act=ctx.act,
+                        note="graphic image")], ctx  # fmt: skip
     if payload and (aw := _whole_annex(text)) is not None:
         # "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така:", "Създава се приложение
         # № 2а към чл. 35а:" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex whole, with its units

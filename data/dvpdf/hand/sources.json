@@ -56,6 +56,17 @@
   ],
   "title": "Законът за изменение и допълнение на Закона за чужденците в Република България"
  },
+ "2001-042-zid-zs.txt": {
+  "issue": "бр. 42/2001",
+  "idFileAtt": 136120,
+  "sha256": "26c21527e8059822ad15c1eb7f5d6c91a830f85f852830856f2a30ffa1c37e2d",
+  "pages": [
+   3,
+   4
+  ],
+  "title": "Законът за изменение и допълнение на Закона за статистиката",
+  "from": "read from the page images (the issue's fonts carry no usable text layer) and checked word by word against them; the issue's other acts are read as before"
+ },
  "2001-099-zid-za.txt": {
   "issue": "бр. 99/2001",
   "idFileAtt": 139566,
@@ -76,5 +87,17 @@
   ],
   "title": "Поправка в Закона за изменение и допълнение на Закона за администрацията (ДВ, бр. 99 от 2001 г.)",
   "kind": "correction"
+ },
+ "2001-102-zid-zchav.txt": {
+  "issue": "бр. 102/2001",
+  "idFileAtt": 140902,
+  "sha256": "51ee388ef9a66c8a2a768a851249e851a3d8cdc386bd71f4a47c327518f6ebb7",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "title": "Законът за изменение и допълнение на Закона за чистотата на атмосферния въздух",
+  "from": "read from the page images (the issue has no usable text layer; its OCR spoils the designators: „1Ва“, „180“, „306“, „55.“) and checked word by word against them"
  }
 }

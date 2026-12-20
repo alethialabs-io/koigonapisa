@@ -201,3 +201,88 @@ def test_a_unit_moved_aside_goes_with_its_article(registry: Registry) -> None:
     assert c.failed == []
     par = c.history.parallel["chl-186/al-2/t-11"]
     assert par[-1].stop == "2026-02-03"
+
+
+# ---------------------------------------------------------- OCR: a 6 read as „б“ or „0б“
+
+
+def test_ocr_six_read_as_be_in_a_citation() -> None:
+    """ЗСН (ДВ бр. 34/2001, a scan): „изискванията на чл. б,ал. 2“ (чл. 61) and „чл. 6, ал. 1
+    и 0б“ (чл. 8, ал. 3) are чл. 6, ал. 2 and ал. 6: no unit is numbered „б“ or „0б“ (engine
+    round 2's sample, false). Letters stay letters."""
+    from murtvi.parse.dvpdf import ocr_glue
+
+    assert ocr_glue("изискванията на чл. б,ал. 2.") == "изискванията на чл. 6, ал. 2."
+    assert ocr_glue("изискванията на чл. 6, ал. 1 и 0б.") == "изискванията на чл. 6, ал. 1 и 6."
+    for kept in ("т. б) и в)", "съгласно б. „а“", "по т. 2, б. „б“"):
+        assert ocr_glue(kept) == kept
+
+
+# ------------------------------------------------- an abbreviation before a company's name
+
+
+def test_an_abbreviation_before_a_quoted_name_is_not_the_act(registry: Registry) -> None:
+    """ЗЖТ чл. 3, ал. 1: „… от Националната компания „Железопътна инфраструктура“ (НК „ЖИ“)“
+    and „Правилника на НК „ЖИ““: the company, not the Наказателния кодекс (engine round 2's
+    sample)."""
+    from murtvi.legal.paths import parse_path
+    from murtvi.refs.extract import extract_refs
+
+    for text in ("се осъществява от Националната компания „Железопътна инфраструктура“ "
+                 "(НК „ЖИ“) или от търговци", "издава Правилника на НК „ЖИ“;"):  # fmt: skip
+        got = extract_refs(text, act="zzht", src=parse_path("чл. 3"), registry=registry)
+        assert [r.act for r in got if r.act == "nk"] == []
+    got = extract_refs("по реда на НК се наказва", act="zzht", src=parse_path("чл. 3"),
+                       registry=registry)  # fmt: skip
+    assert [r.act for r in got] == ["nk"]
+
+
+# ------------------------------------------- a cascade of раздели spread over several §§
+
+BASE_ZV = ["ЗАКОН", "за примерните препратки", "Глава десета", "УПРАВЛЕНИЕ",
+           "Раздел I", "Общи положения", "Чл. 150. Общо.",
+           "Раздел II", "Органи", "Чл. 151. Органи.",
+           "Раздел III", "Планиране", "Чл. 157. Планове.",
+           "Раздел IV", "Мониторинг", "Чл. 169. Мониторинг.",
+           "Раздел V", "Кадастър", "Чл. 175. Кадастър.",
+           "Раздел VI", "Регистри", "Чл. 182. Регистри.",
+           "Раздел VII", "Контрол", "Чл. 187. Контролът се осъществява от министъра.",
+           "Заключителни разпоредби",
+           "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+Z_ZV = [*ZID_HEAD,
+        "§ 75. В глава десета се създават нови раздел III с чл. 156а - 156б и раздел IV с чл. "
+        "156в:",
+        "„Раздел III", "Цели", "Чл. 156а. Цели.", "Чл. 156б. Мерки.", "Раздел IV", "Програми",
+        "Чл. 156в. Програми.“",
+        "§ 76. Досегашният раздел III от глава десета става раздел V и наименованието му се "
+        "изменя така: „Планове за управление“.",
+        "§ 77. В чл. 157 думата „Планове“ се заменя с „Плановете“.",
+        "§ 83. В глава десета досегашният раздел IV става раздел VI.",
+        "§ 90. В глава десета досегашният раздел V става раздел VII.",
+        "§ 97. В глава десета досегашният раздел VI става раздел VIII.",
+        "§ 100. В глава десета досегашният раздел VII става раздел IХ и в него в чл. 187 се "
+        "правят следните изменения:",
+        "1. Думата „министъра“ се заменя с „министъра на околната среда“.",
+        *ZID_TAIL]  # fmt: skip
+
+
+def test_a_cascade_of_sections_spread_over_paragraphs() -> None:
+    """ЗВ (ДВ бр. 65/2006): § 75 creates new раздели III – V with чл. 156а – 156р; §§ 76, 83,
+    90, 97 and 100, with §§ on articles between them, move the old раздели III – VII on. One
+    cascade: before, § 75 found раздел III taken and ЗВ had no чл. 156а – 156р (5 signals into
+    ЗВ, engine round 2's sample). „… става раздел ХI и в него в чл. 187 се правят следните
+    изменения:“ moves the раздел and amends чл. 187."""
+    c = _consolidate(BASE_ZV, (65, "2006-08-11", Z_ZV))
+    assert c.failed == []
+    final = c.history.final
+    heads = {s: n.heading for s, n in final.nodes.items() if s.startswith("glava-10/razdel-")}
+    assert heads == {
+        "glava-10/razdel-1": "Общи положения", "glava-10/razdel-2": "Органи",
+        "glava-10/razdel-3": "Цели", "glava-10/razdel-4": "Програми",
+        "glava-10/razdel-5": "Планове за управление", "glava-10/razdel-6": "Мониторинг",
+        "glava-10/razdel-7": "Кадастър", "glava-10/razdel-8": "Регистри",
+        "glava-10/razdel-9": "Контрол",
+    }  # fmt: skip
+    assert final.nodes["chl-156a"].parent == "glava-10/razdel-3"
+    assert final.nodes["chl-169"].parent == "glava-10/razdel-6"
+    assert "министъра на околната среда" in final.nodes["chl-187"].text

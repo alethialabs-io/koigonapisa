@@ -1173,6 +1173,22 @@ The false or misdated findings of sample 12 (seed 20261231, sample run 506514705
 - **„една година след обнародването“.** ЗЕУ § 7 (ДВ бр. 46/2007): its § 3, which put a new т.
   3 in ЗА (1998) ДР § 1, is in force from 13.06.2008, not three days after the issue
   (`test_a_law_in_force_one_year_after_promulgation`).
+- **A cascade of раздели spread over §§.** ЗВ (ДВ бр. 65/2006): § 75 creates new раздели III
+  – V with чл. 156а – 156р; §§ 76, 83, 90, 97 and 100, with §§ on articles between them, move
+  the old раздели III – VII to VI – XI. They are one cascade, ordered together; before, § 75
+  found раздел III taken and ЗВ had no чл. 156а – 156р (and their 2009 – 2010 amendments
+  failed), so the signals into them (ЗООС ×2, ЗОПОЕЩ, ЗРА, ЗРВКУ) were dangling. „… става
+  раздел ХI и в него в чл. 187 се правят следните изменения:“ (§ 100) is read: the раздел
+  moves, the points amend чл. 187 (`test_a_cascade_of_sections_spread_over_paragraphs`).
+- **OCR: a 6 read as „б“ or „0б“.** ЗСН (ДВ бр. 34/2001, a scan): „изискванията на чл.
+  б,ал. 2“ (чл. 61) and „чл. 6, ал. 1 и 0б“ (чл. 8, ал. 3) are чл. 6, ал. 2 and ал. 6. Read so
+  only where a number must stand (after a designator, or after „и“ or a comma in its list):
+  no unit is numbered „б“ or „0б“ (`test_ocr_six_read_as_be_in_a_citation`).
+- **An abbreviation before a quoted name.** ЗЖТ: „Националната компания „Железопътна
+  инфраструктура“ (НК „ЖИ“)“ is a company, not the Наказателния кодекс
+  (`test_an_abbreviation_before_a_quoted_name_is_not_the_act`).
+- **ЗЗРН's build error** (ДВ бр. 96/2015, § 8, a quote left open): engine-2-zzrn's fix
+  (b80339a7), taken into this batch.
 - **The sample shows the citing unit's history** and the day its citing words stand since,
   beside the issue that last changed the unit (`scripts/precision-sample.py`): two readers of
   sample 12 took the issue that last touched the citing unit for the one that wrote its words.

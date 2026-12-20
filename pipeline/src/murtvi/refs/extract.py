@@ -1581,6 +1581,10 @@ def extract_refs(
             out.append(RefMatch(ms.start(), ms.end(), ms.group(0), "self", act, ms.group(0), ()))
             covered.append(ms.span())
     for nm in registry.find_all(text):
+        if nm.text.isupper() and re.match(r"\s*„", text[nm.end :]):
+            # „Националната компания „Железопътна инфраструктура“ (НК „ЖИ“)“ (ЗЖТ чл. 3): an
+            # abbreviation followed by a quoted name is a company's, not the act's (НК)
+            continue
         if free(nm.start, nm.end) and nm.slug != act:
             out.append(RefMatch(nm.start, nm.end, nm.text, "explicit", nm.slug, nm.text, ()))
             covered.append((nm.start, nm.end))

@@ -406,6 +406,16 @@ def ocr_glue(line: str) -> str:
         line,
     )
     line = _OCR_ONE_RE.sub(lambda m: m[1] + {"|": "1", "Г": "1", "З": "3"}[m[2]], line)
+    # „изискванията на чл. б,ал. 2“, „чл. 6, ал. 1 и 0б“ (ДВ бр. 34/2001, ЗСН чл. 61, чл. 8,
+    # ал. 3): a 6 read as „б“ or „0б“ where a number must stand — right after a designator,
+    # or after „и“/a comma in a list of its numbers; no unit is numbered „б“ or „0б“
+    line = re.sub(r"(\b(?:чл|ал|т)\.\s*)0?б(?=\s*[,;.]|\s+(?:и|или)\s|\s*$)", r"\g<1>6", line)
+    line = re.sub(
+        r"(\b(?:чл|ал|т)\.\s*\d+[а-я]?(?:\s*(?:,|и)\s*\d+[а-я]?)*\s*(?:,\s*|\s+и\s+))0б(?![а-я\d])",
+        r"\g<1>6",
+        line,
+    )
+    line = re.sub(r"(\b(?:чл|ал|т)\.\s*\d+[а-я]?),(?=(?:ал|т)\.)", r"\1, ", line)
     line = re.sub(r"(\b(?:ал|т|чл)\.\s*\d+[а-я]?)и(?=чл\.|ал\.|т\.)", r"\1 и ", line)
     line = re.sub(r"(\b(?:ал|т|чл)\.\s*\d+)и\s*(?=\d)", r"\1 и ", line)  # „ал. 1и 2“
     return re.sub(r"(\b(?:ал|т)\.\s*)Г(е)(?=\s)", r"\g<1>1 \2", line)

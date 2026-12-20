@@ -219,6 +219,15 @@ def _moves_articles(g: Group, *, some: bool = False) -> bool:
     )
 
 
+def _moves_headings(g: Group) -> bool:
+    """The § creates or renumbers a глава, раздел, дял or част."""
+    return any(
+        loc.op.kind in ("insert", "renumber")
+        and any(t and t[-1].t in ("chapter", "part", "division", "section") for t in loc.op.targets)
+        for loc in g.ops
+    )
+
+
 def _defer_held_slots(ordered: list[Group]) -> dict[int, str]:
     """ "3. Създава се нова ал. 4 … 4. Досегашните ал. 4 и 5 стават съответно ал. 5 и 6.
     5. Досегашната ал. 6 става ал. 7 …" (ДВ бр. 67/2026, § 46, ЗКИ чл. 73), where § 103 puts
@@ -323,6 +332,21 @@ def run(
                 or (_moves_articles(run_[0], some=True) and _moves_articles(run_[1], some=True))
             ):
                 run_ = run_[:1]
+            contiguous = len(run_)
+            if len(run_) > 1 and any(_moves_headings(g) for g in run_):
+                # "§ 75. В глава десета се създават нови раздел III … § 76. Досегашният раздел
+                # III … става раздел VI … § 83. … досегашният раздел IV става раздел VIII … §
+                # 97. … досегашният раздел VI става раздел Х. § 100. … досегашният раздел VII
+                # става раздел ХI …" (ДВ бр. 65/2006, ЗВ): one cascade of раздели spread over
+                # §§ that amend articles between them; its later §§ join it
+                later = [
+                    g for g in ordered[i + contiguous :]
+                    if g.in_force == date and g.source.id == run_[0].source.id
+                    and _moves_headings(g)
+                    and (_moves_articles(g) or _moves_articles(g, some=True))
+                ]  # fmt: skip
+                run_ += later
+                ordered = [g for g in ordered if not any(g is x for x in later)]
             owner: dict[int, Group] = {}
             pairs = []
             revived: list[Step] = []
@@ -345,7 +369,7 @@ def run(
                         f"later point of the same § frees it; applied with that point"
                     )
             hist.steps += [(owner[id(s.op)], s) for s in done]
-            i += len(run_)
+            i += contiguous
         snaps.append((date, _snapshot(base)))
         held.append((date, _held_snapshot(base)))
     base.unplaced()

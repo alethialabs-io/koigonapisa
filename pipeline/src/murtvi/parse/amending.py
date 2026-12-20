@@ -1154,7 +1154,10 @@ _HEADING_RENUMBER_RE = regex.compile(
     r"[Дд]осегашн(?:ата|ият)\s+(?P<a>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
     r"(?:\s+(?:на|от)\s+(?P<of>(?:част|глава)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?))?"
     r"\s+става\s+(?P<b>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
-    r"(?:\s+и\s+наименованието\s+му\s+се\s+изменя\s+така\s*:\s*(?P<title>„.*“))?\s*\.?\s*$"
+    r"(?:\s+и\s+наименованието\s+му\s+се\s+изменя\s+така\s*:\s*(?P<title>„.*“))?"
+    # "… става раздел ХI и в него в чл. 187 се правят следните изменения:" (ДВ бр. 65/2006, §
+    # 100, ЗВ): the points below amend its articles by their own numbers
+    r"(?:\s+и\s+в\s+него\s+(?P<rest>в\s+.*))?\s*\.?\s*$"
 )
 
 
@@ -1328,6 +1331,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                 title = ph[1]  # „Раздел III Помирителни комисии …“: the words after the number
             hops.append(AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
                                 targets=[dst_h], payload=[f"„{title}“"], heading=True))  # fmt: skip
+        if mt is not None and mt["rest"]:
+            # "… и в него в чл. 187 се правят следните изменения:": the points below are чл. 187's
+            more, ctx = classify_text(
+                "В" + mt["rest"][1:], ctx, unit=unit, payload=payload,
+                in_supplementary=in_supplementary,
+            )  # fmt: skip
+            hops += [o for o in more if o.kind != "unparsed"]
         return hops, ctx
     _LETTERED.clear()
     ops, out = _classify_text(text, ctx, unit=unit, payload=payload,

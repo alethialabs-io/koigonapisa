@@ -825,10 +825,14 @@ class ActState:
 
         made: str | None = None
         if op.kind == "insert" and (
-            zr := re.search(r"се\s+създава(?:т)?\s+„([^“]*разпоредб[аи])“", op.raw)
+            zr := re.search(
+                r"(?:се\s+създава(?:т)?|[Сс]ъздава(?:т)?\s+се)\b[^„:]*?„([^“]*разпоредб[аи])“",
+                op.raw,
+            )
         ):
             # "След чл. 14 се създават „Допълнителни разпоредби“ с нови § 1 и 2:" (ДВ бр.
-            # 71/2003, § 5, ЗСКИ), in an act whose ПЗР has a § 1 too: the zone created
+            # 71/2003, § 5, ЗСКИ), in an act whose ПЗР has a § 1 too: the zone created; "Създава
+            # се нов § 1 като „Допълнителна разпоредба“:" (ДВ бр. 33/2000, § 40, ЗТТИ)
             made = parse_zone(zr.group(1))
         targets: list[Path] = []
         for t in op.targets:
@@ -2850,7 +2854,31 @@ class ActState:
             f"{path_slug(sibs[-1])} move down one"
         )
 
+    def _rezone(self, op: AmendOp, change: Change, step: Step) -> None:
+        """A zone's §§ become another zone's (its heading changed: „Допълнителни и
+        заключителни разпоредби“ → „Преходни и заключителни разпоредби“, ДВ бр. 33/2000)."""
+        za, zb = op.targets[0][0].zone, op.to[0][0].zone
+        moving = [n for n in self.nodes.values() if n.path and n.path[0].t == "sec"
+                  and n.path[0].zone == za]  # fmt: skip
+        if not moving:
+            raise StepError(f"no § in zone {za}")
+        tops = {n.path[0].model_copy(update={"zone": zb}) for n in moving}
+        if any(self.get((t,)) is not None for t in tops):
+            raise StepError(f"zone {zb} already has a § of zone {za}'s numbers")
+        for n in moving:
+            del self.nodes[n.slug]
+        for n in moving:
+            new_path = (n.path[0].model_copy(update={"zone": zb}), *n.path[1:])
+            parent = None if len(new_path) == 1 else path_slug(new_path[:-1])
+            moved = replace(n, path=new_path, parent=parent)
+            self.nodes[moved.slug] = moved
+            step.touched.append(moved.slug)
+        step.warnings.append(f"zone {za} became zone {zb}: {len(tops)} §§")
+
     def _renumber(self, op: AmendOp, change: Change, step: Step) -> None:
+        if op.note == "zone" and len(op.targets) == 1 and len(op.to) == 1:
+            self._rezone(op, change, step)
+            return
         if not op.targets and len(op.to) == 1 and re.search(r"текст", op.raw):
             self._text_to_para(op, change, step)
             return

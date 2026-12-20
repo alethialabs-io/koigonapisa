@@ -1186,6 +1186,13 @@ _ANNEX_RETITLED_RE = regex.compile(
     r"^[Зз]аглавието\s+„Приложение\s+(?:№\s*(?P<a>\d+)\s+)?към\s[^„“]*“\s+се\s+заменя\s+с\s+"
     r"„Приложение\s+№\s*(?P<b>\d+)\s+към\s[^„“]*“(?:\s+и\s+(?P<rest>.*))?$"
 )
+_ZONE_RETITLED_RE = regex.compile(
+    r"^(?:\d+\.\s*)?(?:[Дд]осегашн(?:ите|ата|ият)\s+„(?P<a>[^„“]*разпоредб[аи])“\s+(?:разпоредби\s+)?"
+    r"става(?:т)?\s+„(?P<b>[^„“]*разпоредб[аи])“"
+    r"|(?:[Зз]аглавието|[Нн]аименованието)\s+„(?P<a2>[^„“]*разпоредб[аи])“\s+се\s+изменя\s+така\s*:"
+    r"\s*„(?P<b2>[^„“]*разпоредб[аи])“)"
+    r"(?:\s+и\s+в\s+(?:тях|нея|него)\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?\s*:)?\s*[.;]?$"
+)
 _GRAPHIC_RE = regex.compile(
     r"^Графичното\s+изображение\b[^„“]*\bда\s+се\s+приведе\s+в\s+съответствие\b[^„“]*\.?$"
 )
@@ -1290,6 +1297,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     text = regex.sub(
         r"накрая\s+точката\s+става\s+запетая\s+и\s+се\s+добав",
         "накрая се поставя запетая и се добав",
+        text,
+    )
+    # "Досегашният § 2 става § 4, като ал. 4 се отменя." (ДВ бр. 87/1995, § 3, т. 3, ЗВСВОНИ):
+    # the change is in the unit under its new number, as "… и в него …"
+    text = regex.sub(
+        r"^([Дд]осегашн(?:ият|ата|ото)\s+[^„“,]+?\s+става\s+[^„“,]+?),\s+като\s+(?=\S)",
+        lambda m: m[1] + (" и в нея " if m[1].lower().startswith("досегашната") else " и в него "),
         text,
     )
     # "Алинея 1 на чл. 18 се изменя, както следва:" (ДВ бр. 27/1991, ЗУКТС): "се изменя така:"
@@ -1420,6 +1434,18 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                                        unit=unit, payload=payload)  # fmt: skip
             return ops0 + more, ctx
         return ops0, ctx
+    if (zm2 := _ZONE_RETITLED_RE.match(text.strip())) is not None:
+        za, zb = parse_zone(zm2["a"] or zm2["a2"]), parse_zone(zm2["b"] or zm2["b2"])
+        if za is not None and zb is not None and za != zb:
+            # "Досегашните „Допълнителни и заключителни разпоредби“ стават „Преходни и
+            # заключителни разпоредби“ и в тях се правят следните изменения:" (ДВ бр. 33/2000, §
+            # 41, ЗТТИ); "Заглавието „Заключителна разпоредба“ се изменя така: „Преходни и
+            # заключителни разпоредби“" (бр. 87/1995, § 3, ЗВСВОНИ): the zone's §§ are another
+            # zone's from now on; the points below amend them there
+            zop = AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, note="zone",
+                          targets=[(Segment(t="sec", n=0, zone=za),)],
+                          to=[(Segment(t="sec", n=0, zone=zb),)])  # fmt: skip
+            return [zop], replace(ctx, path=(), zone=zb)
     if _GRAPHIC_RE.match(text.strip()):
         # "Графичното изображение на държавния печат … в приложение № 1 … да се приведе в
         # съответствие с изискванията по § 1." (ДВ бр. 33/1999, § 2, ЗДПНЗРБ): an image is

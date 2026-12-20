@@ -193,8 +193,18 @@ def apply(
     kept: list[Finding] = []
     rejected = list(a.rejected or [])
     changed = 0
+    # a finding renumbered since its verdict (its id ends in the reference's ordinal in the
+    # act, which moves when the act cites more: ЗВД ПЗР § 27, т. 4 „--r60“ → „--r126“ once the
+    # laws cut from pre-2003 PDFs were built) keeps the verdict whose fingerprint it has; the
+    # fingerprint is everything the verdict rests on. Ids still in use keep theirs only
+    ids = {f.id for f in a.findings}
+    by_fp: dict[str, dict[str, Any]] = {}
+    for fid, lines in mine.items():
+        if fid not in ids and (v := current(lines, (lines or [{}])[-1].get("fingerprint", ""))):
+            by_fp[v["fingerprint"]] = v
     for f in a.findings:
-        v = current(mine.get(f.id), finding_fingerprint(f, units_of)) if f.id in mine else None
+        fp = finding_fingerprint(f, units_of)
+        v = current(mine.get(f.id), fp) if f.id in mine else by_fp.get(fp)
         if v is None or v["verdict"] == "unsettled":
             kept.append(f)
             continue

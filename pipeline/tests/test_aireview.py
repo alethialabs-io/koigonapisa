@@ -84,6 +84,22 @@ def test_holds_lifts_an_automatic_finding_to_probable(
     assert index["totalsAutomatic"]["proven"] == 0
 
 
+def test_a_renumbered_finding_keeps_its_verdict(
+    registry: Registry, tmp_path: Path, judged: tuple[Path, dict[str, tuple[str, str]]]
+) -> None:
+    """ЗВД ПЗР § 27, т. 4: its findings' ids end in the reference's ordinal, which moved
+    („--r60“ → „--r126“) when the laws cut from pre-2003 PDFs were built; a verdict on the
+    old id with the finding's fingerprint still holds. One on a live id is that finding's."""
+    _, fps = judged
+    fid, fp = fps["chl-6>chl-9"]
+    other = fps["chl-8>chl-10"][0]
+    a = rejudge(registry, tmp_path / "after", [verdict("zpp-chl-6--r99", fp, "holds")])
+    by = {f["id"]: f for f in a["findings"]}
+    assert by[fid]["tier"] == "probable" and by[other]["tier"] == "signal"
+    b = rejudge(registry, tmp_path / "again", [verdict(other, fp, "holds")])
+    assert {f["id"]: f["tier"] for f in b["findings"]}[fid] == "signal"
+
+
 def test_false_moves_a_finding_out_of_the_counts(
     registry: Registry, tmp_path: Path, judged: tuple[Path, dict[str, tuple[str, str]]]
 ) -> None:

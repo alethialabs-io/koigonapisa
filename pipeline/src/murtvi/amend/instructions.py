@@ -159,26 +159,47 @@ def _next_item(line: str, stack: list[Instruction]) -> bool:
     return bool(nums) and nums[-1] + 1 != int(m.group(1)) and _VERB_RE.search(line) is not None
 
 
-#: "§ 39. Създава се глава шеста „а“. „Г л а в а ш е с т а „а “" (ДВ бр. 66/2002, ЗПРПМ): the
-#: new heading, letter-spaced, on the instruction's line
+#: "§ 39. Създава се глава шеста „а“. „Г л а в а ш е с т а „а “" (ДВ бр. 66/2002, ЗПРПМ) and "§
+#: 35. Създава се глава десета „а“: “ Г л а в а" / "десета" / "„а “" (бр. 28/2000, ЗАПСМП):
+#: the new heading, letter-spaced, its opening quote misread, on the instruction's line
 _NEW_HEAD_ON_LINE_RE = re.compile(
     r"^(?P<head>.*?(?:[Сс]ъздава(?:т)?\s+се|се\s+създава(?:т)?)\s+(?:нов[аи]?\s+)?"
-    r"(?:глава|раздел|част|дял)\b[^„]*(?:„[^“„]*“)?)\s*[.:]\s+"
-    r"„(?P<spaced>(?:[А-Яа-я] ){4,}[А-Яа-я])(?P<rest>(?:\s*„\s*[а-я]\s*“)?)\s*$"
+    r"(?:глава|раздел|част|дял)\b[^„“]*(?:„[^“„]*“)?)\s*[.:]\s+[„“\"]\s*"
+    r"(?P<spaced>(?:[А-Яа-я] ){4,}[А-Яа-я])(?P<rest>(?:\s*„\s*[а-я]\s*“)?)\s*$"
 )
+_LETTER_LINE_RE = re.compile(r"^„\s*([а-я])\s*“$")
 
 
 def _new_head_on_line(lines: list[str]) -> list[str]:
+    from murtvi.legal.paths import parse_heading  # noqa: PLC0415
     from murtvi.parse.dvpdf import _closed_up  # noqa: PLC0415
 
     out: list[str] = []
-    for x in lines:
+    k = 0
+    while k < len(lines):
+        x = lines[k]
         m = _NEW_HEAD_ON_LINE_RE.match(x)
         if m is None:
             out.append(x)
+            k += 1
             continue
+        head = _closed_up(m["spaced"])
         rest = re.sub(r"\s+", "", m["rest"])
-        out += [m["head"] + ":", "„" + _closed_up(m["spaced"]) + (f" {rest}" if rest else "")]
+        k += 1
+        if parse_heading(head) is None and k < len(lines):
+            # "Г л а в а" / "десета" / "„а “": the ordinal and its letter on lines below
+            nxt = lines[k].strip()
+            word = _closed_up(nxt) if " " in nxt else nxt
+            if parse_heading(f"{head} {word}") is not None:
+                head = f"{head} {word}"
+                k += 1
+                if not rest and k < len(lines) and (lm := _LETTER_LINE_RE.match(lines[k].strip())):
+                    rest = f"„{lm[1]}“"
+                    k += 1
+        if parse_heading(head) is None:
+            out += [x]
+            continue
+        out += [m["head"] + ":", "„" + head + (f" {rest}" if rest else "")]
     return out
 
 

@@ -267,3 +267,19 @@ def test_the_next_section_run_into_the_line() -> None:
     )
     _ok(steps)
     assert _live(st)["chl-75"] == "Ново." and "chl-74/al-2" not in _live(st)
+
+
+def test_a_new_chapters_heading_spaced_over_lines() -> None:
+    """ДВ бр. 28/2000, § 35 on ЗАПСМП: „Създава се глава десета „а“: “ Г л а в а“ / „десета“ /
+    „„а ““ and the chapter's title and articles below (also § 41, бр. 77/2002, § 26)."""
+    st, steps = _run(
+        ["Глава десета", "ДРУГО", "Чл. 90. Такса.", "Глава единадесета", "СПОРОВЕ",
+         "Чл. 91. Съд."],
+        ["§ 35. Създава се глава десета „а“: “ Г л а в а", "десета", "„а “",
+         "ПРАВА НА ФИЛМОВИТЕ ПРОДУЦЕНТИ", "Съдържание на правото", "Чл. 90а. (1) Правото.",
+         "(2) Друго.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["glava-10a"] == "ПРАВА НА ФИЛМОВИТЕ ПРОДУЦЕНТИ"
+    assert live["chl-90a/al-2"] == "Друго." and st.nodes["chl-91"].parent == "glava-11"

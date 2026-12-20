@@ -8325,15 +8325,19 @@ acts:
       # бр. 68/2026
       - {idMat: 244982, idObj: 12605, parliament: 167156, short: ЗБДООГ,
          act: "Закон за бюджета на държавното обществено осигуряване за 2026 г."}
+      # бр. 114/2026: обявява за противоконституционен чл. 113а (#170)
+      - {idMat: 248301, idObj: 12764, parliament: null, ks: true, short: Решение № 21 на КС,
+         act: "Решение № 21 от 8 декември 2026 г. по конституционно дело № 17 от 2026 г."}
     complete:
-      through: "2026-12-16"
+      through: "2026-12-18"
       evidence: >-
         History note of ЗЗ in ДВ бр. 68/2026 (idMat=244982, ЗБДООГ за 2026 г.), plus бр. 68/2026
         itself. Each issue's material was located by murtvi discover (parliament.bg adopted
         laws, ДВ issue contents); the issues it left open were read: бр. 99/2009 (§ 75 of the
         ЗДБРБ за 2010 г.); бр. 80/2006 and 53/2007 move § 56 of the ЗТР (бр. 34/2006), and бр.
         101/2019, 8/2022 and 104/2022 move § 45 of the ЗСУ (бр. 24/2019), both of which amend
-        the act: applied as postponements. бр. 94/2022 is Решение № 14/2022 of the КС.
+        the act: applied as postponements. бр. 94/2022 is Решение № 14/2022 of the КС. бр.
+        114/2026 (18.12.2026) is Решение № 21/2026 of the КС, which voids чл. 113а (#170).
   zpups:
     # Rebuilt from ДВ alone (#122, rule 1): the law (ДВ бр. 20/2018) and every amendment are in
     # the ДВ HTML archive. Materials: the issues of the history note of бр. 87/2026 (idMat

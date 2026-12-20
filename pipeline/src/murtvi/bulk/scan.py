@@ -262,7 +262,7 @@ def _name_before(text: str, end: int) -> tuple[int, str] | None:
         # решение на Народното събрание от 13 март 2020 г., и за преодоляване на последиците
         # (обн., ДВ, бр. 28 от 2020 г.; …)“: a date in words is part of the title, its „г.“
         # no end of a sentence
-        bare = _DATE_IN_NAME.sub("DATE", span)
+        bare = _DATE_IN_NAME.sub("DATE", span) if span.startswith(("Закон", "Кодекс")) else span
         if not span or _BAD_IN_NAME.search(bare) or _VERB_IN_NAME.search(span):
             continue
         if (

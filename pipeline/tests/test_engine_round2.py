@@ -57,6 +57,12 @@ def test_the_date_of_a_numbered_act_still_ends_the_name():
         "на медиаторите (ДВ, бр. 95 от 2023 г.) медиаторите се вписват."
     )
     assert not [m for m in mentions([ln]) if "медиацията" in m.key]
+    # nor does a date after words that are no law's title
+    ln = (
+        "§ 2. Конвенцията, ратифицирана от Република България със закон от 15 март 2002 г. "
+        "(ДВ, бр. 30 от 2002 г.), се прилага."
+    )
+    assert not [m for m in mentions([ln]) if "2002 г" in m.key]
 
 
 # ---------------------------------------------------------------- references

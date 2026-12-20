@@ -390,3 +390,18 @@ def test_definitions_after_the_articles_are_the_dr():
         "dr/par-1/t-1",
         "pzr/par-2",
     ]
+
+
+def test_next_sec_after_an_unbalanced_quote_is_the_acts_own():
+    """ДВ бр. 96/2015, § 8 (ЗЗРН раздел Iа): the heading opened a quote it never closed;
+    the budget law's own § 9 after the closing „…институти.“ is not part of the new text."""
+    from murtvi.amend.instructions import split_instructions as split
+
+    lines = ["§ 8. В Закона за закрила и развитие на културата "
+             "в глава пета се създава раздел Iа с чл. 23д:",
+             "„Раздел Іа", "„Финансиране на държавни културни институти",
+             "Чл. 23д. Средствата се определят.“",
+             "§ 9. (1) Приходите се внасят до 31 декември 2015 г."]  # fmt: skip
+    tops = split(lines)
+    assert [t.label for t in tops] == ["§ 8", "§ 9"]
+    assert tops[0].payload[-1] == "Чл. 23д. Средствата се определят.“"

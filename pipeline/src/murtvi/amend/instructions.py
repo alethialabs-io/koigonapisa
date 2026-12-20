@@ -80,6 +80,22 @@ class Instruction:
             yield from c.walk()
 
 
+def _next_sec(line: str, prev: str, stack: list[Instruction]) -> bool:
+    """„§ 9. (1) …“ right after a quoted text that ends with a closing quote, numbered next
+    after the § open: the amending act's next §, the quoted text having opened one quote
+    more than it closed (ДВ бр. 96/2015, § 8, ЗЗРН раздел Iа: „„Раздел Іа“ / „„Финансиране
+    …“ without its own closing quote)."""
+    if not stack or not prev.endswith(("“", "”")) or not (m := _SEC_RE.match(line)):
+        return False
+    top = stack[0].path[0] if stack[0].path else None
+    return (
+        top is not None
+        and top.t == "sec"
+        and top.zone == stack[0].zone
+        and int(m.group(1)) == top.n + 1
+    )
+
+
 def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int) -> int:
     """ "Алинеи 3 – 6 се изменят така: „(3) … (4) … класирани.“ (5) … (6) … 6. мотивите за
     предложенията по т. 4 и 5.“" (ДВ бр. 29/2020, § 46): a stray closing quote. An алинея
@@ -215,6 +231,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
                 # (ДВ бр. 106/2008, § 15): the amending act's own heading, unquoted
                 or (parse_zone(line) is not None and not line.startswith("„"))
                 or _next_item(line, stack)
+                or _next_sec(line, lines[i - 1] if i else "", stack)
             ):
                 depth = 0  # the source dropped a closing quote
             else:

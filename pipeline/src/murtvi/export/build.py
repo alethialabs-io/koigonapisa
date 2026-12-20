@@ -1526,7 +1526,9 @@ def consolidate_sources(
                     g.in_force = max(later)
             groups += kgroups
             continue
-        own = amends_by_title(src.title, names)
+        own = amends_by_title(src.title, names) or (
+            "fileUploadShowing" in src.url and pdf_zid_of(src.title, names)
+        )
         located, clauses = ops_for_act(
             split_instructions(am_lines),
             own=own,
@@ -1608,6 +1610,18 @@ def consolidate_sources(
         seed=seed,
         voided_before=voided_before or {},
     )
+
+
+def pdf_zid_of(title: str, names: Sequence[str]) -> bool:
+    """An amending law cut from an issue PDF (bulk.pre2003) amends the act its title names,
+    as the cut read the name: a letter or a word apart („Закон са изменение и допълнение на
+    Закона за възстановяване на собствеността върху одържавени недвижими имоти“, ДВ бр.
+    20/1995, for the Закон за възстановяване собствеността …; OCR's „са“ for „за“)."""
+    from murtvi.bulk.pre2003 import same_act  # noqa: PLC0415
+    from murtvi.bulk.scan import name_key, zid_target  # noqa: PLC0415
+
+    t = zid_target(re.sub(r"^(Закон)\s+са\s+(изменение|допълнение)\b", r"\1 за \2", title))
+    return t is not None and same_act(t, {name_key(n) for n in names})
 
 
 def amends_by_title(title: str, names: Sequence[str]) -> bool:

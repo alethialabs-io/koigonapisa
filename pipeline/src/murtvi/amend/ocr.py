@@ -51,8 +51,16 @@ def _clean(tok: str) -> bool:
     return re.fullmatch(r"\d+[а-я]?", tok) is not None
 
 
+#: the issue's price, printed on its first page, run into a provision by the text layer: „…
+#: или чрез Цена 10 лв. злоупотреба с власт“ (ДВ бр. 40/1995, § 2 on ЗВСВОНИ), „… в
+#: „Държавен вестник“. Цена 10 лв.“ (бр. 20/1995, § 3)
+_PRICE_IN_RE = re.compile(r"(?<=[а-я,])\s+Цена\s+\d+(?:,\d\d)?\s+лв\.\s+(?=[а-я])")
+_PRICE_END_RE = re.compile(r"(?<=[.“”])\s+Цена\s+\d+(?:,\d\d)?\s+лв\.\s*$")
+
+
 def repair_line(line: str) -> str:
-    out = _GLUED_RE.sub(r"\1 \2", line)
+    out = _PRICE_END_RE.sub("", _PRICE_IN_RE.sub(" ", line))
+    out = _GLUED_RE.sub(r"\1 \2", out)
     out = _GLUED_NEXT_RE.sub("11, ", out)
     out = _SHI_RE.sub(r"\g<1>11 и", out)
     return _NUM_RE.sub(lambda m: m.group(1) + _digits(m.group(2)), out)

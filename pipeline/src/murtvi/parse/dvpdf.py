@@ -385,7 +385,7 @@ def lines_between(raw: list[str], i0: int, i1: int, vocab: set[str] | None = Non
 
 #: "61. По смисъла на този закон:", "… от лодка. 5 2. Лицата, които …" (ДВ бр. 41/2001, ЗРА;
 #: бр. 1/2002, ЗЗЛД): the OCR read „§“ as a 5 or a 6
-_SEC_AS_DIGIT_RE = re.compile(r"^[56Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=\S)")
+_SEC_AS_DIGIT_RE = re.compile(r"^[568Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=\S)")
 _SEC_RUN_IN_RE = re.compile(r"(?<=[.;:“])\s+[56Ss§]\s?(\d{1,3}[а-я]?)\.\s+(?=[„А-Я(])")
 
 
@@ -430,7 +430,9 @@ def sections_read_as_digits(lines: list[str]) -> list[str]:
         rest: str | None = line
         while rest is not None:
             x, rest = rest, None
-            if re.search(_ZONE, x, re.IGNORECASE) and x.isupper():
+            # "ДОПЪЛНИТЕЛНИ РАЗПОРЕДБИ"; "Допълнителна разпоредба" on a line of its own (ДВ бр.
+            # 15/1992, ЗВСВОНИ: its §§ read „81.“, „82.“)
+            if (re.search(_ZONE, x, re.IGNORECASE) and x.isupper()) or re.match(_ZONE, x):
                 want = want or 1
                 out.append(x)
                 continue

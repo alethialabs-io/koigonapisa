@@ -451,7 +451,23 @@ general and tested (`pipeline/tests/test_pre2003_round3.py`):
   scan's other acts are read by OCR beside its hand-checked material (бр. 42/2001: the Закон
   за занаятите beside the ЗИД of the ЗЧРБ).
 
+- **One block, two texts.** A block cut in column order for one law and in pdftotext's for
+  another, or as a base and (its §§ read anew by OCR) as an amending act, gets a file per
+  text; one law's pinned sha256 no longer fails on the other's file (ДВ бр. 34/2001,
+  41/2001). „ВАЛУТЕН ЗАКОН“ and „ЗАКОН ЗА ПАТЕНТИТЕ“ open a law in the parser (no base act
+  was found in the ВЗ and ЗПРПМ cuts).
+- **History issues of the recipes** (from ЗБЛД's unresolved issues): an issue of the
+  history note that no act amends by role takes the one act of it that names the law with
+  its note (ДВ бр. 82/2006, „§ 12. В § 21 от преходните и заключителните разпоредби на
+  Закона за българските документи за самоличност …“); the КС's older „Установява
+  противоконституционност на чл. 75, т. 5 и 6 …“ voids (бр. 32/2011); the scanner reads
+  „В § 21 от … разпоредби на Закона за …“ as an amendment for the next crawl. ЗБЛД's бр.
+  67/1999 and 108/2000 (as the ЗБДС) are read by the cut rules above; бр. 101/2019 has no
+  act that names it.
+
 Cut on the worker VM (OCR, 129 laws): **98 cut** (56 on main), none lost; 42 newly cut.
+On Actions after held-back round 1 (cut run 50402418982, census of 127 laws): **97 cut**
+(55 on main), none lost.
 Still held among the E laws: ЗМДТ (9 of its 21 amending issues name it nowhere in the
 issue's text), ЗДЛ (бр. 20/1999 has no PDF; its contents page links no file), ЗСА and ЗСПЗЗ
 (бр. 34/1991): ЗСПЗЗ is a census duplicate of the law of бр. 17/1991, ЗСА probably the ЗНЦАН

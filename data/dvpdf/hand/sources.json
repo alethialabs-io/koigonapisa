@@ -1,4 +1,26 @@
 {
+ "1990-010-zsmm.txt": {
+  "issue": "бр. 10/1990",
+  "idFileAtt": 313024,
+  "sha256": "33a4dafa3ee34bab256afb16e0b61aa322fb4913ad03b61ef0f1384e8559284c",
+  "pages": [
+   1,
+   2
+  ],
+  "title": "Законът за събранията, митингите и манифестациите",
+  "from": "read from the page images of the scan (its OCR loses the „§“ signs of the final provisions) and checked word by word against them; in чл. 10, ал. 3 the number after „чл. 6, ал.“ is not printed legibly and is left out; „Чл. 12 (1)“ printed without its dot set as „Чл. 12. (1)“"
+ },
+ "1991-105-zibkp.txt": {
+  "issue": "бр. 105/1991",
+  "idFileAtt": 288762,
+  "sha256": "bd7351405cfd8118572d243e329f21c537de6a66a7ef0807df2aa409f09ca738",
+  "pages": [
+   1,
+   2
+  ],
+  "title": "Законът за имуществото на Българската комунистическа партия, Българския земеделски народен съюз, Отечествения фронт, Димитровския комунистически младежки съюз, Съюза на активните борци против фашизма и капитализма и Българските професионални съюзи",
+  "from": "read from the page images of the scan (its OCR loses чл. 4) and checked word by word against them; ДВ's straight quotes set as „“, its misprint „сз“ (чл. 4, ал. 2) kept"
+ },
  "1998-047-zdpnzrb.txt": {
   "issue": "бр. 47/1998",
   "idFileAtt": 189837,

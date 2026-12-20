@@ -296,11 +296,10 @@ def _complete(src: Path, cited: Path) -> Path:
         # "… разходи по т. 5" (ППЗОП, приложение № 1, т. 1): a point of the annex; its
         # paths nest fully, through its части and раздели
         keep = [s for s in src if seg_rank(s) < r]
-        if cited[0].t == "item":
-            # "… посочено(и) в точка 1" in приложение № 1, буква „е“, т. 2 (ЗПИИАНМППРМИЗ): a
-            # point beside the citing one, under the буква that holds them both
-            if len(src) > 1 and src[-1].t == "item" and src[-2].t == "letter":
-                keep = list(src[:-1])
+        # "… посочено(и) в точка 1" in приложение № 1, буква „е“, т. 2 (ЗПИИАНМППРМИЗ): a
+        # point beside the citing one, under the буква that holds them both
+        if cited[0].t == "item" and len(src) > 1 and src[-1].t == "item" and src[-2].t == "letter":
+            keep = list(src[:-1])
         return (*keep, *cited)
     prefix = [s for s in src if 0 <= seg_rank(s) < r]
     if not prefix:

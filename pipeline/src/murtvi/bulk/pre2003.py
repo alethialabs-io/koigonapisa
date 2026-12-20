@@ -672,12 +672,16 @@ def cut(
     if b.hand:
         lines = [x for x in raw[b.i0 : b.i1 + 1] if x]
         chair = next((k for k in range(len(lines) - 1, -1, -1) if _CHAIR_RE.search(lines[k])), None)
-        if not amending and chair is not None and chair + 1 < len(lines):
+        if (
+            not amending
+            and chair is not None
+            and chair + 1 < len(lines)
+            and re.match(r"^Приложение\b", lines[chair + 1])
+        ):
             # a law's annexes after its chair's line, in the hand-checked text too (ЗДПНЗРБ,
             # ДВ бр. 47/1998: приложения № 1 и 2, set in reading order)
-            if re.match(r"^Приложение\b", lines[chair + 1]):
-                tail = lines[chair + 1 :]
-                lines = lines[: chair + 1]
+            tail = lines[chair + 1 :]
+            lines = lines[: chair + 1]
     elif b.kind == "correction":
         lines = [_joined(raw, b.i0, b.i1 - b.i0 + 1)]  # one paragraph
     else:

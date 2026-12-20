@@ -127,6 +127,8 @@ _DATE_IN_NAME = re.compile(
     r"(?<!\d )\bот\s+\d{1,2}\s+(?:януари|февруари|март|април|май|юни|юли|август|септември|октомври|"
     r"ноември|декември)\s+\d{4}\s*г\.(?=,|\s|$)"
 )
+
+
 def dated_title(name: str) -> bool:
     """A law's title with a date in words in it (``_DATE_IN_NAME``)."""
     return name.startswith(("Закон", "Кодекс")) and _DATE_IN_NAME.search(name) is not None

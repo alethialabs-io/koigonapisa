@@ -177,7 +177,7 @@ def test_misprint_repeal_promulgation_and_not_a_law() -> None:
 def test_the_committed_facts_carry_their_evidence() -> None:
     facts = census.load_facts()
     renames = facts["renames"]
-    assert len(renames) == 18
+    assert len(renames) == 19
     for f in renames:
         for x in f["former"]:
             by = x["renamedBy"]

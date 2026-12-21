@@ -3546,6 +3546,15 @@ def _blocked(state: ActState, op: AmendOp) -> bool:
         with contextlib.suppress(StepError):
             op = state._zoned(op)  # "§ 1" is the ДР's: the § it names is there
     if op.kind == "insert" and not op.sentence:
+        if any(t and RANK[t[-1].t] < 0 for t in op.targets) and op.payload:
+            # "Създава се глава единадесета:" with new чл. 36 – 43 (ДВ бр. 33/2000, § 27, ЗТТИ)
+            # while the old чл. 36 – 44 wait for §§ 28 – 39 to move them: the articles of the
+            # new text are its destinations too
+            for x in op.payload:
+                if (ma := re.match(r"^„?Чл\.\s*(\d+)([а-я]?)\.", x)) is not None:
+                    art = (Segment(t="art", n=int(ma[1]), s=_sfx(ma[2] or None)),)
+                    if state.live(art) is not None:
+                        return True
         return any(state.live(state._no_para(t)) is not None for t in op.targets)
     if op.kind == "renumber" and op.targets and len(op.targets) == len(op.to):
         leaving = {n.slug for t in op.targets for n in state.subtree(state._no_para(t))}

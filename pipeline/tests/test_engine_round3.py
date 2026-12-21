@@ -526,3 +526,24 @@ def test_a_ruling_voids_a_law_that_renumbered_and_retitled_a_zone() -> None:
     v = c.history.versions
     assert v["chl-7"][-1].status == "live" and v["zr/par-1"][-1].status == "live"
     assert v["pzr/par-4"][-1].status == "voided" and v["pzr/par-2"][-1].status == "voided"
+
+
+def test_a_new_chapter_takes_numbers_the_next_paragraphs_free() -> None:
+    """ДВ бр. 33/2000 on ЗТТИ: „§ 27. Създава се глава единадесета:“ with new чл. 36 – 37,
+    „§ 28. Досегашният чл. 36 става чл. 44 …“ … „§ 32. Членове 39 и 40 се отменят.“ … „§ 39.
+    Досегашният чл. 44 става чл. 53.“: one cascade, the repeal inside it too."""
+    from tests.test_sample_round5 import ZID_HEAD, ZID_TAIL, _consolidate
+
+    base = ["ЗАКОН", "за примерните препратки", "Глава десета", "НАКАЗАНИЯ",
+            "Чл. 36. Стар 36.", "Чл. 37. Стар 37.", "Чл. 38. Стар 38.", "Чл. 39. Стар 39.",
+            "Заключителни разпоредби", "§ 1. Законът влиза в сила."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 27. Създава се глава единадесета:", "„Глава единадесета",
+           "РАЗРЕШЕНИЯ", "Чл. 36. Нов 36.", "Чл. 37. Нов 37.“",
+           "§ 28. Досегашният чл. 36 става чл. 44 и се изменя така:", "„Чл. 44. Изм.“",
+           "§ 29. Досегашният чл. 37 става чл. 45.", "§ 30. Член 38 се отменя.",
+           "§ 31. Досегашният чл. 39 става чл. 46.", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (33, "2000-04-25", zid))
+    assert c.failed == []
+    v = c.history.versions
+    assert v["chl-36"][-1].node.text == "Нов 36." and v["chl-44"][-1].node.text == "Изм."
+    assert v["chl-46"][-1].node.text == "Стар 39."

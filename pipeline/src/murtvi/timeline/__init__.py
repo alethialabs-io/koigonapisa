@@ -196,6 +196,16 @@ def _headings_only(g: Group) -> bool:
     )  # fmt: skip
 
 
+def _repeals_articles(g: Group) -> bool:
+    """The § repeals whole articles only ("§ 32. Членове 39 и 40 се отменят.", ДВ бр. 33/2000,
+    ЗТТИ, between §§ that move the articles after them)."""
+    return bool(g.ops) and all(
+        loc.op.kind == "repeal" and loc.op.targets
+        and all(len(t) == 1 and t[0].t == "art" for t in loc.op.targets)
+        for loc in g.ops
+    )  # fmt: skip
+
+
 def _moves_articles(g: Group, *, some: bool = False) -> bool:
     """The § only creates or renumbers whole articles or chapters (``some``: it renumbers
     one, and may then amend it: "Досегашният чл. 148б става чл. 148в и в него …"; or it
@@ -304,7 +314,7 @@ def run(
                     # Досегашният чл. 30 става чл. 29 и в него …" (ДВ бр. 114/2003, ЗЗВВХВС):
                     # two §§ that trade two articles' numbers
                     or _moves_articles(run_[-1], some=True)
-                    or (len(run_) > 1 and _headings_only(run_[-1]))
+                    or (len(run_) > 1 and (_headings_only(run_[-1]) or _repeals_articles(run_[-1])))
                 )
                 and i + len(run_) < len(ordered)
                 and (nx := ordered[i + len(run_)]).in_force == date
@@ -316,7 +326,7 @@ def run(
                     # раздел IIб думите … се заличават. § 23. Досегашният чл. 69г става чл.
                     # 69е …" (ДВ бр. 86/2006, ЗППЦК): a § on a heading inside the cascade
                     or (
-                        _headings_only(nx)
+                        (_headings_only(nx) or _repeals_articles(nx))
                         and i + len(run_) + 1 < len(ordered)
                         and (nn := ordered[i + len(run_) + 1]).in_force == date
                         and nn.source.id == run_[0].source.id
@@ -325,7 +335,14 @@ def run(
                 )
             ):
                 run_.append(nx)
-            while run_ and _headings_only(run_[-1]) and len(run_) > 1:
+            while (
+                run_
+                and len(run_) > 1
+                and (
+                    _headings_only(run_[-1])
+                    or (_repeals_articles(run_[-1]) and not _moves_articles(run_[-1], some=True))
+                )
+            ):
                 run_.pop()
             if len(run_) == 1 or not (
                 _moves_articles(run_[0])

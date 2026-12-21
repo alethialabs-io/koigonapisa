@@ -522,13 +522,23 @@ _SCALED_LEVA_RE = re.compile(r"(?<![\d,])(?P<n>\d+)(?P<sp>\s+)(?P<unit>хил|м
 _SCALE_DOWN = {"хил": "", "млн": "хил. ", "млрд": "млн. "}
 
 
+#: An amount under 1000 old leva, whole or with стотинки ("от 50 до 150 лв.", "12,50 лв.")
+_SMALL = r"(?<![\d,.])\d{1,3}(?:,\d{1,2})?(?![\d])"
+_LEVA_SMALL_RE = re.compile(
+    rf"(?:(?P<a>{_NUM}|{_SMALL})(?P<mid>\s+до\s+))?(?P<b>{_NUM}|{_SMALL})(?P<tail>\s+лв\.|\s+лева)"
+)
+
+
 def _thousandth(num: str) -> str:
-    n = int(re.sub(r"\s", "", num))
-    whole, rest = divmod(n, 1000)
-    return str(whole) if rest == 0 else f"{whole},{rest:03d}".rstrip("0")
+    raw = re.sub(r"\s", "", num)
+    whole_s, _, frac = raw.partition(",")
+    # in thousandths of a стотинка, so „12,50“ old leva is exact
+    n = int(whole_s) * 100 + int((frac + "00")[:2])
+    whole, rest = divmod(n, 100_000)
+    return str(whole) if rest == 0 else f"{whole},{rest:05d}".rstrip("0")
 
 
-def denominate_leva(line: str) -> str:
+def denominate_leva(line: str, *, small: bool = False) -> str:
     """Amounts in old leva as the denominated amounts: "глоба от 50 000 до 150 000 лв."
     → "глоба от 50 до 150 лв." (Закон за деноминация на лева, ДВ бр. 20/1999, чл. 1–2:
     from 5 July 1999, 1000 old leva are 1 new lev, by force of law, for every amount
@@ -540,7 +550,11 @@ def denominate_leva(line: str) -> str:
 
     # "не повече от 300 млн. лв." → "300 хил. лв." (ЗЛЗ чл. 111, ал. 4, ДВ бр. 62/1999, as
     # the ЗИД of бр. 108/2000 quotes it), after the plain amounts: "5 хил. лв." → "5 лв."
-    line = _LEVA_RE.sub(one, line)
+    # ``small``: amounts under 1000 old leva too ("от 50 до 150 лв. на 1 куб. м" → "от 0,05 до
+    # 0,15 лв. …", ЗМДТ чл. 101 of ДВ бр. 117/1997, as бр. 119/2002 quotes the amounts бр.
+    # 153/1998 put there: „от 0,1 до 0,2 лв.“). For texts promulgated before 1999 only: laws of
+    # the first half of 1999 may already state amounts in new leva
+    line = (_LEVA_SMALL_RE if small else _LEVA_RE).sub(one, line)
     return _SCALED_LEVA_RE.sub(lambda m: f"{m['n']}{m['sp']}{_SCALE_DOWN[m['unit']]}лв.", line)
 
 

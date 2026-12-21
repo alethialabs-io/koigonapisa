@@ -28,7 +28,10 @@ under its letter as `.letter c s`, `c` and `s` the indices of its two letters: �
 An annex (приложение) is a top-level step after the act's provisions: Приложение № 1 =
 `.annex 1`, a sole unnumbered Приложение `.annex 0`. Inside it a path nests fully
 (`[.annex 0, .part 1, .section 0 2, .letter 23]`: Приложение, част I, раздел „Б“, б. „ц“; a
-раздел designated by its letter alone has number 0). -/
+раздел designated by its letter alone has number 0). An annex that is a table has its columns
+as `.col c` units under it, its numbered rows as точки (`.item n`, as ДВ names them: „т. 5“),
+its rows without a number as `.row k` (k their place among such rows), and each cell under its
+row: `[.annex 0, .item 5, .col 6]` is колона 6 of т. 5. -/
 inductive Seg where
   | part     (n : Nat) (s : Nat := 0)                     -- Част (част четвърта „а“ = `.part 4 1`)
   | division (n : Nat) (s : Nat := 0)                     -- Дял
@@ -40,6 +43,8 @@ inductive Seg where
   | letter   (c : Nat) (s : Nat := 0)                     -- Буква (подбуква „бб“ = `.letter 2 2`)
   | sec      (z : Zone) (n : Nat) (s : Nat := 0) (sup : Nat := 0)  -- § in a supplementary zone
   | annex    (n : Nat) (s : Nat := 0)                     -- Приложение (№ n; 0: the sole one)
+  | row      (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- ред of an annex's table, without a number
+  | col      (n : Nat) (s : Nat := 0) (sup : Nat := 0)    -- колона of an annex's table (a cell, under a row)
   deriving DecidableEq, Repr
 
 abbrev Path := List Seg

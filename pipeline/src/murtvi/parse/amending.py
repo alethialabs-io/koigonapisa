@@ -37,6 +37,7 @@ from typing import Any, Literal
 import regex
 
 from murtvi.legal.alphabet import letter_index
+from murtvi.legal.ordinals import parse_ordinal_prefix
 from murtvi.legal.paths import (
     ANNEX_RE,
     ZONE_PHRASE,
@@ -103,6 +104,13 @@ class AmendOp:
     #: Headings an op "everywhere" leaves out ("… с изключение на глава втора, …"): their
     #: units are not in its scope
     exclude: list[Path] = field(default_factory=list)
+    #: A row of an annex's table named by its words („в колона 6 на ред „Група жилищни
+    #: устройствени зони““, ДВ бр. 31/2018, § 21 on ЗУЗСО): the targets hold
+    #: :data:`NAMED_ROW` in its place, which the engine reads off the table
+    row: str | None = None
+    #: The row of an annex's table right after the numbered row this path names („Точки 1 –
+    #: 9 след досегашната т. 68 се отменят“, the same §): the targets hold :data:`NAMED_ROW`
+    row_after: Path | None = None
 
     def to_json(self) -> dict[str, Any]:
         def p(path: Path) -> dict[str, str]:
@@ -126,6 +134,10 @@ class AmendOp:
             d["heading"] = True
         if self.payload:
             d["payload"] = self.payload
+        if self.row is not None:
+            d["row"] = self.row
+        if self.row_after is not None:
+            d["rowAfter"] = p(self.row_after)
         d["raw"] = self.raw
         return d
 
@@ -754,13 +766,17 @@ class _Ctx:
     #: следните изменения: … 2. Точка 2 се изменя така:", ДВ бр. 112/2001, § 22, ЗЕЗ): a
     #: point or an алинея named below it is of the zone's one §, its § 1
     sole: bool = False
+    #: A row of an annex's table named by its words (:attr:`AmendOp.row`)
+    row: str | None = None
 
 
 _ANNEX_CTX_RE = regex.compile(r"^(?:Във|В)\s+приложени", regex.I)
 #: What an annex is attached to: "към закона", "към чл. 3, ал. 1 и 3", "към глава
 #: деветнадесета „а“"; it names the annex, no unit inside it.
 _ANNEX_OF_ACT_RE = regex.compile(r"\s+към\s+(?:закона|кодекса|правилника|наредбата)\b", regex.I)
-_ANNEX_OF_RE = regex.compile(r"\s+към\s+", regex.I)
+#: "в приложението по чл. 3, ал. 2" (ДВ бр. 82/2012, § 147 on ЗУЗСО): "по" before an
+#: article is "към"
+_ANNEX_OF_RE = regex.compile(r"\s+(?:към|по(?=\s+(?:чл\.|член)))\s+", regex.I)
 #: "ал. 1 т. 3" without the comma: the deeper designator is no longer the citation the annex
 #: is attached to ("В приложение № 20 към чл. 187, ал. 1 т. 3 се изменя така:", ДВ бр.
 #: 86/2018, § 130 on ЗОП: т. 3 of the annex)
@@ -836,6 +852,150 @@ def _read_annex(text: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
         pos = len(text) - len(h[1]) if h[1] else len(text)
     rest = text[pos:].strip(" ,")
     return _Ctx(ctx.act, path, None, ctx.stacked, inner=False), rest
+
+
+# --------------------------------------------------------------------------- annex tables
+
+#: The place of a row of an annex's table named by its words or by the row before it
+#: (:attr:`AmendOp.row`, :attr:`AmendOp.row_after`); the engine puts the row's own segment in
+NAMED_ROW = Segment(t="row", n=0)
+_COL_NUM = r"(?P<{k}>\d+|[а-я]+)"
+#: "колона 6", "колона първа"
+_COLUMN = r"колона\s+" + _COL_NUM.format(k="c")
+_ROW_NAME = r"(?:ред|графа)\s+(?P<q>„(?:[^„“]++|(?&qq))*+“)"
+_ROW_NUM = r"(?:ред|т\.|точка)\s*(?P<r>\d+)(?P<rs>[а-я])?(?![\d])"
+#: what names a cell, a row or a column of an annex's table, at the start of an
+#: instruction's words (after "В приложението към …" or under a point that named the row)
+_TABLE_RE = _rx(
+    r"^\s*,?\s*(?:(?:във|в|на)\s+)?(?:текста\s+на\s+)?(?:"
+    # "наименованието на колона 6"
+    r"(?P<name>наименованието\s+на\s+)"
+    + _COLUMN
+    # "колона 6 на ред „…“" / "колона 6 на графа „…“" / "колона 6 на т. 1"
+    + r"|"
+    + _COLUMN
+    + r"\s+на\s+(?:"
+    + _ROW_NAME
+    + r"|"
+    + _ROW_NUM
+    + r")"
+    # "ред „…“ в колона 6" (a row named alone, „Ред „Дата: …“ се изменя така“, ДВ бр.
+    # 58/2018 on ППЗДДС, is a line of a form, no table's)
+    + r"|"
+    + _ROW_NAME
+    + r"\s*,?\s+(?:(?:във|в)\s+)?"
+    + _COLUMN.replace("<c>", "<c2>")
+    # "ред 28, колона първа" / "т. 7, колона 6"
+    + r"|"
+    + _ROW_NUM
+    + r"\s*,\s*"
+    + _COLUMN.replace("<c>", "<c3>")
+    # "колона 6" under a point that named the row
+    + r"|"
+    + _COLUMN.replace("<c>", "<c4>")
+    + r")(?![а-я\d])\s*,?"
+)
+
+
+def _column_number(word: str | None) -> int | None:
+    if word is None:
+        return None
+    if word.isdigit():
+        return int(word)
+    got = parse_ordinal_prefix([word])
+    return got[0] if got is not None else None
+
+
+def _read_table(rest: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
+    """A cell, a row or a column of an annex's table named first in ``rest`` (ДВ бр.
+    31/2018, § 21 on ЗУЗСО: „В колона 6 на ред „Урбанизирани територии“ …“, „В т. 7, колона
+    6 …“, „В наименованието на колона 6 …“, „В текста на ред „Група …“ в колона 6:“; бр.
+    41/2007: „на ред 28, колона първа“; бр. 82/2012: „в колона 6 на графа „ГРУПА …““): the
+    context path down to it, and what follows. ``None`` outside an annex or when nothing
+    of a table is named."""
+    if not in_annex(ctx.path):
+        return None
+    m = _TABLE_RE.match(rest)
+    if m is None:
+        return None
+    annex = ctx.path[:1]
+    # rows are named within the part of the annex the context names („в приложение № 2,
+    # част IV, т. 4, колона първа“, ДВ бр. 61/2014 on ЗПК)
+    base = ctx.path if ctx.path[-1].t in ("annex", "part", "section") else annex
+    col = _column_number(m["c"] or m["c2"] or m["c3"] or m["c4"])
+    if (m["c"] or m["c2"] or m["c3"] or m["c4"]) and col is None:
+        return None
+    row: Path | None = None
+    name: str | None = None
+    if m["q"]:
+        name = _unquote(m["q"])
+        row = (*annex, NAMED_ROW)
+    elif m["r"]:
+        row = (*base, Segment(t="item", n=int(m["r"]), s=letter_index(m["rs"]) if m["rs"] else 0))
+    elif m["name"]:
+        row = annex  # the column's own unit holds its name
+    elif m["c4"]:
+        if len(ctx.path) < 2 or ctx.path[-1].t == "col":
+            return None
+        row, name = ctx.path, ctx.row
+    if row is None:
+        return None
+    path: Path = row if col is None else (*row, Segment(t="col", n=col))
+    return replace(ctx, path=path, many=(), row=name, inner=False), rest[m.end() :].strip(" ,")
+
+
+#: "Създава се нов ред т. 11а: „Смесена многофункционална зона …“, като в нея в колона 6 се
+#: вписва текстът „…“, в колона 7 се вписва „Смфв“, а в колона 8 се вписва „керемидено“." (ДВ
+#: бр. 31/2018, § 21, т. 15 on ЗУЗСО)
+_NEW_ROW_RE = _rx(
+    r"^Създава\s+се\s+нов\s+ред\s+(?:т\.|точка)\s*(?P<n>\d+)(?P<s>[а-я])?\s*:?\s*"
+    r"(?P<q>„(?:[^„“]++|(?&qq))*+“)(?P<rest>.*)$"
+)
+_CELL_WRITTEN_RE = _rx(
+    r"колона\s+(?P<c>\d+|[а-я]+)\s+се\s+вписва\s+(?:текстът\s+)?(?P<q>„(?:[^„“]++|(?&qq))*+“)"
+)
+#: "Точки 1 – 9 след досегашната т. 68 се отменят." (ДВ бр. 31/2018, § 21, т. 35 on ЗУЗСО):
+#: the points of the row across the table after т. 68 (its notes)
+_POINTS_AFTER_RE = _rx(
+    r"^Точки\s+(?P<a>\d+)\s*(?:[–-]|до)\s*(?P<b>\d+)\s+след\s+(?:досегашната\s+)?"
+    r"(?:т\.|точка)\s*(?P<r>\d+)\s+се\s+отменят\.?$"
+)
+#: "В колона 6 на ред „Урбанизирани територии“ се създава нов текст:" + the text (ДВ бр.
+#: 31/2018, § 21, т. 2 on ЗУЗСО): a cell's words where it had none
+_CELL_TEXT_RE = regex.compile(r"^се\s+създава\s+(?:нов\s+)?текст\s*:?\s*$", regex.I)
+#: "Досегашната т. 61 става т. 60 и в нея в колона 6 думите …" (the same §): the cell of
+#: the row under its new number
+_IN_IT_COLUMN_RE = regex.compile(r"\s+в\s+н(?:ея|него)\s+в\s+колона\s+(\d+|[а-я]+)\b", regex.I)
+
+
+def _table_ops(text: str, ctx: _Ctx, unit: str, payload: list[str]) -> list[AmendOp] | None:
+    """The ops of an instruction on an annex's table the general reading has no form for:
+    a new row with its cells, the points after a row, a cell's new text."""
+    if not in_annex(ctx.path):
+        return None
+    annex = ctx.path[:1]
+    if (m := _NEW_ROW_RE.match(text)) is not None:
+        seg = Segment(t="item", n=int(m["n"]), s=letter_index(m["s"]) if m["s"] else 0)
+        cells = [f"⟦клетка 1⟧ {_unquote(m['q'])}"]
+        for c in _CELL_WRITTEN_RE.finditer(m["rest"]):
+            n = _column_number(c["c"])
+            if n is None:
+                return None
+            cells.append(f"⟦клетка {n}⟧ {_unquote(c['q'])}")
+        return [AmendOp(kind="insert", unit=unit, raw=text, act=ctx.act,
+                        targets=[(*annex, seg)], payload=cells, note="table row")]  # fmt: skip
+    if (m := _POINTS_AFTER_RE.match(text)) is not None:
+        a, b = int(m["a"]), int(m["b"])
+        if not 0 < a <= b:
+            return None
+        return [AmendOp(kind="repeal", unit=unit, raw=text, act=ctx.act,
+                        targets=[(*annex, NAMED_ROW, Segment(t="item", n=k))
+                                 for k in range(a, b + 1)],
+                        row_after=(*annex, Segment(t="item", n=int(m["r"]))))]  # fmt: skip
+    if ctx.path[-1].t == "col" and _CELL_TEXT_RE.match(text) and payload:
+        return [AmendOp(kind="insert", unit=unit, raw=text, act=ctx.act, targets=[ctx.path],
+                        payload=list(payload), row=ctx.row, note="cell text")]  # fmt: skip
+    return None
 
 
 def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
@@ -1411,6 +1571,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         lambda m: m[1] + (" и в нея " if m[1].lower().startswith("досегашната") else " и в него "),
         text,
     )
+    # "Текстът на чл. 5 става ал. 1 и се създава ал. 2:" (ДВ бр. 107/1997, ЗОСОИ § 1, т. 3
+    # on ЗВСВОНИ): "В чл. 5 текстът става ал. 1 и …"
+    text = regex.sub(
+        r"^(?:[Дд]осегашният\s+)?[Тт]екстът\s+на\s+(чл\.\s*\d+[а-я]?)\s+става\s+ал\.\s*1\b",
+        r"В \1 текстът става ал. 1",
+        text,
+    )
     # "Алинея 1 на чл. 18 се изменя, както следва:" (ДВ бр. 27/1991, ЗУКТС): "се изменя така:"
     text = regex.sub(r"\bсе\s+изменя(т?),?\s+както\s+следва\s*:", r"се изменя\1 така:", text)
     # "дд) точка14 се отменя;" (ДВ бр. 67/2003, § 121, ЗКФН чл. 17, ал. 1): the word and the
@@ -1788,6 +1955,7 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                    in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
+    row_name = ctx.row  # a row of an annex's table named by its words above this point
     if (
         len(payload) == 1
         and payload[0].lstrip().startswith("„")
@@ -1796,6 +1964,15 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # "В чл. 83, ал. 5 думите „…“ се заменят с" + "„и/или чрез …“." on a line of its own
         # (ДВ бр. 42/2019, § 4): the new words are the next line
         text, payload = f"{text} {payload[0].strip()}", []
+    if (
+        len(payload) == 1
+        and payload[0].lstrip().startswith("„")
+        and regex.search(r"\bнакрая\s+се\s+добавя(?:т)?\s+текстът\s*:\s*$", text)
+    ):
+        # "а) в ал. 1 накрая се добавя текстът:" + „Закона за Държавния застрахователен
+        # институт (обн., …); …“ on a line of its own (ДВ бр. 107/1997, ЗОСОИ § 1, т. 1 on
+        # ЗВСВОНИ чл. 2, ал. 1): the words go on after the unit's
+        text, payload = f"{text.rstrip()[:-1].rstrip()} {payload[0].strip()}", []
     if (
         (mu := _POINT_OF_ANNEX_RE.search(text)) is not None
         and (ma := ANNEX_RE.match(text, mu.start("a"))) is not None
@@ -1840,6 +2017,20 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             ctx, rest = an
             if (mi := regex.match(r"^(?:във|в)\s+", rest, regex.I)) is not None:
                 ctx, rest = _read_context("В " + rest[mi.end() :], ctx)
+    if (tab := _read_table(rest, ctx)) is not None:
+        # a cell, a row or a column of an annex's table (ДВ бр. 31/2018, § 21 on ЗУЗСО)
+        ctx, rest = tab
+    # "В т. 20, колона 6 изречение второ и думите „за здравна защита …“ се заличават." (ДВ бр.
+    # 31/2018, § 21 on ЗУЗСО): the sentence and, apart from it, the words; the words first,
+    # so the sentence keeps its number
+    rest = regex.sub(
+        r"(?:^|(?<=^[^„]*,\s*))(изречение\s+\w+)\s+и\s+((?:думите|думата)\s+„[^„“]+“)\s+се\s+"
+        r"заличава(?:т)?",
+        r"\2 се заличават, а \1 се заличава",
+        rest,
+    )
+    if (tops := _table_ops(rest, ctx, unit, payload)) is not None:
+        return tops, ctx
     rest = regex.sub(r"\bбувка\b", "буква", rest)  # "се създава бувка „г“" (ДВ бр. 88/2023, § 30)
     rest = regex.sub(r"“(?=се\s)", "“ ", rest)  # "„възражения“се добавя" (ДВ бр. 50/2008)
     rest = _close_nested(rest)
@@ -2669,7 +2860,11 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 # така: „Код по КН“." (ДВ бр. 14/2022, § 47 on ЗДДС): something inside the
                 # annex we do not name, never the whole annex
                 o.kind, o.targets, o.note = "unparsed", [], "annex"
-            elif o.kind in ("replace", "insert", "repeal") and regex.search(r"\bколон", text):
+            elif (
+                o.kind in ("replace", "insert", "repeal")
+                and regex.search(r"\bколон", text)
+                and not any(t and t[-1].t == "col" for t in o.targets)
+            ):
                 # "в част III „Разходи по овърдрафта“, т. 4 колона втора се изменя така:" (ДВ
                 # бр. 91/2012, § 3 on ЗПК): one cell of a table's row; the row as a unit holds
                 # every column, so it is not to be replaced whole
@@ -2691,6 +2886,19 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         if mren.group("sub") and (sc := parse_citation(mren.group("sub"), 0)) is not None:
             to = _merge(to, sc.targets[0].start)
         ctx = _Ctx(ctx.act, to, ctx.zone, ctx.stacked)
+    if in_annex(ctx.path) and (mc := _IN_IT_COLUMN_RE.search(text)) is not None:
+        # "Досегашната т. 61 става т. 60 и в нея в колона 6 думите „…“ се заменят …" (ДВ бр.
+        # 31/2018, § 21 on ЗУЗСО): the words are in that cell of the row
+        col = _column_number(mc.group(1))
+        for o in ops:
+            if col is not None and o.kind != "renumber":
+                o.targets = [(*x, Segment(t="col", n=col)) if x and x[-1].t == "item" else x
+                             for x in o.targets]  # fmt: skip
+    if ctx.row is None and row_name is not None and NAMED_ROW in ctx.path:
+        ctx = replace(ctx, row=row_name)
+    for o in ops:
+        if ctx.row is not None and o.row is None and any(NAMED_ROW in x for x in o.targets):
+            o.row = ctx.row
     return ops, ctx
 
 

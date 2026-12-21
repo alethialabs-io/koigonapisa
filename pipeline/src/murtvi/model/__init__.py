@@ -33,7 +33,18 @@ ActKind = Literal[
 ]
 Zone = Literal["dr", "pr", "zr", "pzr", "pdr", "dzr"]
 SegType = Literal[
-    "part", "division", "chapter", "section", "art", "para", "item", "letter", "sec", "annex"
+    "part",
+    "division",
+    "chapter",
+    "section",
+    "art",
+    "para",
+    "item",
+    "letter",
+    "sec",
+    "annex",
+    "row",
+    "col",
 ]
 ReferenceKind = Literal["explicit", "self", "definition", "delegation", "deadline"]
 DefectKind = Literal[

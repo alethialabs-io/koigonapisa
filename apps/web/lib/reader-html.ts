@@ -111,6 +111,15 @@ export function readerHtml(
   const targets = targetsFor(act.findings);
   const hrefs = targetHrefs(act.references);
   const depthOf = (u: Unit) => u.path.filter((s) => !STRUCTURE.has(s.t)).length - 1;
+  // an annex that is a table: a cell (`pril/t-5/kol-6`) is labelled by its column's name, the
+  // column's own unit (`pril/kol-6`), and keeps its lines (paragraphs, values of sub-rows)
+  const bySlug = new Map(act.units.map((u) => [u.slug, u]));
+  const columnName = (u: Unit): string | undefined => {
+    const last = u.path.at(-1)!;
+    if (last.t !== "col" || u.path.length < 3) return undefined;
+    const col = bySlug.get(`${u.slug.split("/")[0]}/kol-${u.slug.split("/").at(-1)!.slice(4)}`);
+    return col ? (versionAt(col, day)?.text ?? undefined) : undefined;
+  };
 
   const out: string[] = [];
   for (const { unit: u, structure } of units ?? shownUnits(act, day)) {
@@ -125,7 +134,10 @@ export function readerHtml(
     const depth = Math.min(4, Math.max(0, depthOf(u)));
     const isArticle = kind === "art" || kind === "sec";
     const cls = `rd-u${isArticle ? " rd-a" : ""}${depth ? ` rd-${depth}` : ""}`;
-    const label = `<a href='${esc(`${base}/${u.slug}${dayQuery}`)}'>${esc(u.label.split(", ").at(-1)!)}</a>`;
+    const colName = columnName(u);
+    const title = colName ? ` title='${esc(colName)}'` : "";
+    const label = `<a href='${esc(`${base}/${u.slug}${dayQuery}`)}'${title}>${esc(u.label.split(", ").at(-1)!)}</a>`;
+    const txt = kind === "col" ? (s: string) => esc(s).replace(/\n/g, "<br>") : esc;
     if (v.status === "repealed" || v.status === "voided") {
       const word = v.status === "repealed" ? labels.repealed : labels.voided;
       out.push(`<p id='${id}' class='${cls} rd-x'>${label} (${esc(word)})</p>`);
@@ -145,14 +157,14 @@ export function readerHtml(
     if (v.text) body += " ";
     for (const run of runs) {
       if (!run.mark) {
-        body += esc(run.text);
+        body += txt(run.text);
         continue;
       }
       const { ref, state, finding } = run.mark;
       const target = hrefs[key(ref.tgt)];
       const href = finding ? `${prefix}/nahodka/${finding.id}` : target ? `${prefix}${target}${dayQuery}` : undefined;
       const attrs = `class='mc-ref mc-ref--${state}' title='${esc(`${ref.tgt.label} — ${labels.state(state)}`)}'`;
-      body += href ? `<a href='${esc(href)}' ${attrs}>${esc(run.text)}</a>` : `<span ${attrs}>${esc(run.text)}</span>`;
+      body += href ? `<a href='${esc(href)}' ${attrs}>${txt(run.text)}</a>` : `<span ${attrs}>${txt(run.text)}</span>`;
     }
     out.push(`<p id='${id}' class='${cls}'>${body}</p>`);
   }

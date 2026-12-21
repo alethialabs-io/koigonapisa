@@ -118,6 +118,8 @@ _SLUG_KW: dict[SegType, str] = {
     "letter": "b",
     "sec": "par",
     "annex": "pril",
+    "row": "red",
+    "col": "kol",
 }
 _KW_SLUG: dict[str, SegType] = {v: k for k, v in _SLUG_KW.items()}
 
@@ -133,6 +135,11 @@ RANK: dict[SegType, int] = {
     "para": 1,
     "item": 2,
     "letter": 3,
+    #: a row of an annex's table without a number of its own (a numbered row is a точка):
+    #: a sibling of the numbered rows
+    "row": 2,
+    #: a column of an annex's table (its name), or a cell of a row: below everything else
+    "col": 5,
 }
 #: A подбуква ("аа)") nests under its буква.
 SUBLETTER_RANK = 4
@@ -184,6 +191,12 @@ def format_segment(seg: Segment) -> str:
         return f"дял {ordinal_word(seg.n, 'm')}" + (f" „{suf}“" if suf else "")
     if seg.t == "section":
         return f"раздел {to_roman(seg.n)}{suf}"
+    if seg.t == "row":
+        # a row of an annex's table without a number (its label in an export names it by
+        # its heading, :func:`murtvi.export.build.build_units`)
+        return f"ред {seg.n}{suf}"
+    if seg.t == "col":
+        return f"колона {seg.n}{suf}"
     raise ValueError(f"unknown segment type {seg.t}")  # pragma: no cover
 
 

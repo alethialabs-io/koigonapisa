@@ -224,14 +224,21 @@ def test_annex_edits_we_do_not_read_stay_unparsed() -> None:
     """ "В приложение № 4 към чл. 137, т. 3 накрая се добавя нов ред:" (ДВ бр. 108/2007,
     § 35 on ЗКПО) is an edit, not a context; "В приложение № 1 към чл. 32, ал. 1
     наименованието на колона 2 се изменя така: „Код по КН“." (ДВ бр. 14/2022, § 47 on
-    ЗДДС) never replaces the whole annex."""
-    for text in (
-        "В приложение № 4 към чл. 137, т. 3 накрая се добавя нов ред:",
+    ЗДДС) never replaces the whole annex: it names the column (engine round 4), which the
+    engine reads as an edit not read where the annex is no table
+    (``test_engine_round4.py``)."""
+    ops, _ = classify_text("В приложение № 4 към чл. 137, т. 3 накрая се добавя нов ред:",
+                           _Ctx(), unit="§ 1")  # fmt: skip
+    assert [o.kind for o in ops] == ["unparsed"]
+    ops, _ = classify_text(
         "В приложение № 1 към чл. 32, ал. 1 наименованието на колона 2 се изменя така: "
         "„Код по КН“.",
-    ):
-        ops, _ = classify_text(text, _Ctx(), unit="§ 1")
-        assert [o.kind for o in ops] == ["unparsed"], text
+        _Ctx(),
+        unit="§ 1",
+    )
+    assert [(o.kind, [path_slug(x) for x in o.targets]) for o in ops] == [
+        ("replace", ["pril-1/kol-2"])
+    ]
 
 
 def test_an_amending_acts_annex_is_no_unit() -> None:

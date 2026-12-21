@@ -8,7 +8,9 @@
  * both its letters, `{ t: "letter", n: 4, s: 4 }`: slug `b-gg`, label `б. „гг“`. An annex (приложение) is a
  * top-level step `{ t: "annex", n: 1 }` (slug `pril-1`, label `Приложение № 1`; the sole unnumbered one has n 0,
  * slug `pril`); inside it a раздел designated by its letter alone is `{ t: "section", n: 0, s: 2 }` (slug `razdel-b`,
- * label `раздел „Б“`). Pure and dependency-free so the demo-data generator can run it under plain Node type stripping.
+ * label `раздел „Б“`). An annex that is a table has its columns `{ t: "col", n: 6 }` (slug `kol-6`, label
+ * `колона 6`), its numbered rows as точки, its rows without a number `{ t: "row", n: 2 }` (slug `red-2`), and each
+ * cell under its row (`pril/t-5/kol-6`). Pure and dependency-free so the demo-data generator can run it under plain Node type stripping.
  */
 
 export type SegmentType =
@@ -21,7 +23,9 @@ export type SegmentType =
   | "item"
   | "letter"
   | "sec"
-  | "annex";
+  | "annex"
+  | "row"
+  | "col";
 export type Zone = "dr" | "pr" | "zr" | "pzr" | "pdr" | "dzr";
 
 export interface Seg {
@@ -59,6 +63,8 @@ const SLUG_PREFIX: Record<SegmentType, string> = {
   letter: "b",
   sec: "par",
   annex: "pril",
+  row: "red",
+  col: "kol",
 };
 
 const LABEL_PREFIX: Record<SegmentType, string> = {
@@ -72,6 +78,8 @@ const LABEL_PREFIX: Record<SegmentType, string> = {
   letter: "б.",
   sec: "§",
   annex: "Приложение",
+  row: "ред",
+  col: "колона",
 };
 
 export const ZONE_LABEL: Record<Zone, string> = {

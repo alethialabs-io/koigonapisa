@@ -750,6 +750,8 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
         return []
     root = ParsedUnit(path=(annex_segment(ma),), line=annex.line)
     root.heading = annex.title[ma.end() :].strip() or None
+    if TABLE_OPEN in annex.lines:
+        return table_units(root, annex)
     units = [root]
     heads: list[ParsedUnit] = []  # open части / раздели, outermost first
     item: ParsedUnit | None = None
@@ -881,6 +883,139 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
         return units
     root.text_lines = list(annex.lines)
     return [root]
+
+
+# --------------------------------------------------------------------------- annex tables
+
+#: An annex's table, written out in lines (``data/dvpdf/annexes.yaml``: an annex ДВ's HTML
+#: leaves to the issue's PDF, read from the page images): the markup opens with this line
+#: and ends with :data:`TABLE_CLOSE`. Inside, a line ``⟦колона 6⟧ <name>`` names a column,
+#: ``⟦колони 2 – 5⟧ <words>`` a heading over several, ``⟦ред 5⟧`` / ``⟦ред 11а⟧`` opens a row
+#: the table numbers, ``⟦ред⟧`` a row without a number, ``⟦клетка 6⟧ <words>`` a cell of the
+#: row; a plain line goes on in the cell (a paragraph, or a value of a lower sub-row), or, in
+#: a row without cells, is the row's own words (a row across the table, its points a list).
+TABLE_OPEN = "⟦таблица⟧"
+TABLE_CLOSE = "⟦край на таблицата⟧"
+_TABLE_MARK_RE = re.compile(r"^⟦(?P<k>колони|колона|ред|клетка)(?:\s+(?P<n>\d+)(?P<s>[а-я])?"
+                            r"(?:\s*[–-]\s*(?P<m>\d+))?)?⟧\s*(?P<text>.*)$")  # fmt: skip
+
+
+def table_units(root: ParsedUnit, annex: Annex) -> list[ParsedUnit]:
+    """An annex that is a table, from its markup (:data:`TABLE_OPEN`): the annex, its
+    columns (``pril/kol-6``, the column's name as text, a heading over several columns as
+    heading), its rows and their cells. A row the table numbers is a точка, as ДВ names it
+    („В т. 5, колона 6 …“): ``pril/t-5``; a row without a number is ``pril/red-2``, numbered
+    by its place among such rows, its heading the words of its first cell („ред „Група
+    жилищни устройствени зони““). A cell is ``pril/t-5/kol-6``, its lines kept apart.
+
+    Rows go by their group: a numbered row's parent is the row without a number before it
+    (the „ГРУПА …“ it is under), such a row's parent the one right before it (the category
+    over the group); so a later row can be put in and the order kept. A row across the
+    table without cells holds its own words; points in it (the notes after the last row,
+    „Точки 1 – 9 след досегашната т. 68 …“, ДВ бр. 31/2018, § 21 on ЗУЗСО) are its points.
+    Lines after the table's end are the annex's own words."""
+    units = [root]
+    spans: list[tuple[int, int, str]] = []
+    row: ParsedUnit | None = None
+    cell: ParsedUnit | None = None
+    col: ParsedUnit | None = None
+    group: ParsedUnit | None = None  # the last row without a number
+    prev_bare = False  # the row before this one has no number
+    bare = 0
+    state = "before"
+    for k, line in enumerate(annex.lines):
+        at = annex.line + 1 + k
+        if line == TABLE_OPEN:
+            state = "table"
+            continue
+        if line == TABLE_CLOSE:
+            state = "after"
+            row = cell = col = None
+            continue
+        if state != "table":
+            root.text_lines.append(line)
+            continue
+        m = _TABLE_MARK_RE.match(line)
+        if m is None:
+            target = cell or col or row
+            if target is None:
+                root.text_lines.append(line)
+            else:
+                target.text_lines.append(line)
+            continue
+        kind, text = m["k"], m["text"].strip()
+        if kind == "колони":
+            spans.append((int(m["n"]), int(m["m"] or m["n"]), text))
+            continue
+        if kind == "колона":
+            n = int(m["n"])
+            col = ParsedUnit(path=(*root.path, Segment(t="col", n=n, s=_suffix(m["s"]))),
+                             parent=root.slug, line=at)  # fmt: skip
+            col.heading = next((w for a, b, w in spans if a <= n <= b), None)
+            if text:
+                col.text_lines.append(text)
+            units.append(col)
+            row = cell = None
+            continue
+        if kind == "ред":
+            col = cell = None
+            if m["n"] is None:
+                bare += 1
+                parent = group.slug if prev_bare and group is not None else root.slug
+                row = ParsedUnit(path=(*root.path, Segment(t="row", n=bare)),
+                                 parent=parent, line=at)  # fmt: skip
+                group, prev_bare = row, True
+            else:
+                seg = Segment(t="item", n=int(m["n"]), s=_suffix(m["s"]))
+                row = ParsedUnit(path=(*root.path, seg),
+                                 parent=group.slug if group else root.slug, line=at)  # fmt: skip
+                prev_bare = False
+            if text:
+                row.text_lines.append(text)
+            units.append(row)
+            continue
+        # a cell
+        if row is None:
+            raise ValueError(f"{annex.title}: a cell outside a row: {line}")
+        cell = ParsedUnit(path=(*row.path, Segment(t="col", n=int(m["n"]), s=_suffix(m["s"]))),
+                          parent=row.slug, line=at)  # fmt: skip
+        if text:
+            cell.text_lines.append(text)
+        units.append(cell)
+        if row.path[-1].t == "row" and cell.path[-1].n == 1 and row.heading is None:
+            row.heading = " ".join(cell.text_lines) or None
+    out: list[ParsedUnit] = []
+    for u in units:
+        out.append(u)
+        if u.path[-1].t == "row" and u.text_lines and not any(x.parent == u.slug for x in units):
+            out.extend(_row_points(u))
+    if len({u.slug for u in out}) != len(out):
+        raise ValueError(f"{annex.title}: a row or a column twice in the table")
+    return out
+
+
+def _row_points(row: ParsedUnit) -> list[ParsedUnit]:
+    """The points of a row across the table („1. За териториите …“ … „9. …“), each under
+    the row, when its lines are such a list from 1 in order; else none (the row keeps its
+    words)."""
+    pts: list[ParsedUnit] = []
+    for k, line in enumerate(row.text_lines):
+        m = _ITEM_RE.match(line)
+        if m is None:
+            if not pts:
+                return []
+            pts[-1].text_lines.append(line)
+            continue
+        n = int(m.group(1))
+        if n != len(pts) + 1 or m.group(2):
+            return []
+        u = ParsedUnit(path=(*row.path, Segment(t="item", n=n)), parent=row.slug,
+                       line=row.line + 1 + k)  # fmt: skip
+        u.text_lines.append(m.group(3))
+        pts.append(u)
+    if pts:
+        row.text_lines = []
+    return pts
 
 
 def _is_list(units: list[ParsedUnit]) -> bool:

@@ -111,6 +111,8 @@ from murtvi.parse.amending import (
     extract_in_force,
 )
 from murtvi.parse.dvpdf import denominate_leva, ocr_glue, sections_read_as_digits
+from murtvi.parse.ks import _OPERATIVE_RE as KS_OPERATIVE_RE
+from murtvi.parse.ks import _VOIDS_RE as KS_VOIDS_RE
 from murtvi.parse.ks import is_vas_ruling, ks_ops
 from murtvi.parse.normalize import normalize_inline
 from murtvi.parse.seed import REPEALED_MARK, SeedDoc, read_seed, sha256_text
@@ -205,7 +207,8 @@ def load_pdf_lines(spec: dict[str, Any]) -> list[str]:
     # ЗЗЛД): read as a § here too, the committed cut staying as it was made
     lines: list[str] = sections_read_as_digits([ocr_glue(x) for x in text.splitlines()])
     if spec.get("denominate"):
-        lines = [denominate_leva(x) for x in lines]
+        small = int(spec.get("year") or 9999) < 1999
+        lines = [denominate_leva(x, small=small) for x in lines]
     return lines
 
 
@@ -240,7 +243,39 @@ def _load_lines(
     if "pdf" in spec:
         return _load_pdf(fetcher, spec, short, slug)
     src, mat = _load(fetcher, spec, short, slug)
-    return src, apply_reads(mat.lines, spec)
+    return src, with_pdf_annexes(int(spec["idMat"]), apply_reads(mat.lines, spec))
+
+
+#: "(Забележка на редакцията: виж приложението в PDF-а на броя)" (ДВ бр. 106/2006, ЗУЗСО):
+#: the HTML page leaves the material's annex to the issue's PDF
+_SEE_PDF_RE = re.compile(r"^\(?Забележка на редакцията:\s*виж\s+приложени\w*\s+в\s+PDF", re.I)
+
+
+def pdf_annexes(path: FsPath | None = None) -> dict[int, dict[str, Any]]:
+    """``data/dvpdf/annexes.yaml``: annexes ДВ's HTML leaves to the issue's PDF, written out
+    by hand from the page images (a table in the markup of
+    :data:`murtvi.parse.structure.TABLE_OPEN`), by the material's idMat."""
+    p = path or config.data_dir() / "dvpdf" / "annexes.yaml"
+    if not p.exists():
+        return {}
+    raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {int(a["idMat"]): a for a in raw.get("annexes") or []}
+
+
+def with_pdf_annexes(id_mat: int, lines: list[str]) -> list[str]:
+    """A material's lines with the annex its HTML leaves to the issue's PDF put in where
+    the page says so (:func:`pdf_annexes`); the text is checked against its sha256."""
+    spec = pdf_annexes().get(id_mat)
+    if spec is None:
+        return lines
+    path = config.data_dir() / str(spec["text"])
+    text = path.read_text(encoding="utf-8")
+    if (got := sha256_text(text)) != spec["textSha256"]:
+        raise ValueError(f"annex text {path}: sha256 {got} != recorded {spec['textSha256']}")
+    hits = [i for i, x in enumerate(lines) if _SEE_PDF_RE.match(x.strip())]
+    if len(hits) != 1:
+        raise ValueError(f"idMat={id_mat}: the note on the PDF's annex found {len(hits)}×")
+    return [*lines[: hits[0]], *(x for x in text.splitlines() if x.strip()), *lines[hits[0] + 1 :]]
 
 
 def apply_reads(lines: list[str], spec: dict[str, Any]) -> list[str]:
@@ -1524,11 +1559,21 @@ def consolidate_sources(
     amendments, rewritten = apply_zid_rewrites(amendments, names)
     moved = postponements([(src, ls) for src, ls in amendments if not src.ks], names)
     seen: dict[tuple[int, int], list[Located]] = {}
+    corrected = ks_corrections([(src, ls) for src, ls in amendments if src.ks])
     for i, (src, am_lines) in enumerate(amendments):
         if src.ks:
             # Конституция чл. 151, ал. 2: in force three days after promulgation (the default)
             ins = Instruction(path=(), text="", line=0)
             kops = [_ks_amending(o, am_lines, seen) for o in ks_ops(am_lines, names)]
+            for reading in corrected.get((src.dv.number, src.dv.year), []):
+                # the ruling as a later ruling of the court corrected it (КС Решение № 16/1996
+                # on № 11/1996, ЗВСВОНИ): what it voids is read in the corrected words
+                read = ks_ops(["Р Е Ш И :", f"Обявява за противоконституционен {reading}"], names)
+                if read:
+                    kops = [o for o in kops if o.note != "voids an amending provision"
+                            and o.kind != "revive"] + [
+                        replace(o, raw=f"{o.raw} [поправка: „{reading}“]") for o in read
+                    ]  # fmt: skip
             located = [Located(o, ins, ins) for o in kops]
             kgroups = build_groups(src, located, [], order0=i * 100_000)
             if is_vas_ruling(am_lines):
@@ -1815,6 +1860,45 @@ _KS_AMENDING_LAW_RE = re.compile(
 )
 
 
+#: "Допуска поправка на очевидна фактическа грешка в Решение № 11 от 9 юли 1996 г. по к.д.
+#: № 10 от 1996 г. (ДВ, бр. 61 от 1996 г.), като изразът „§ 4 ЗИДЗВСОНИ (ДВ, бр. 51 от 1996
+#: г.)“ навсякъде в решението да се чете „§ 4 от допълнителните разпоредби на Закона за …,
+#: създаден с § 2, т. 2 от Закона за изменение и допълнение … (ДВ, бр. 51 от 1996 г.)“." (КС
+#: Решение № 16/1996, ДВ бр. 87/1996)
+_KS_CORRECTION_RE = re.compile(
+    r"Допуска\s+поправка\s+на\s+очевидна\s+фактическа\s+грешка\s+в\s+Решение\s+№\s*\d+"
+    r"[^()]*\(ДВ,?\s*бр\.\s*(?P<n>\d+)\s+от\s+(?P<y>\d{4})\s*г\.\),?\s+като\s+"
+    r"(?:изразът|израза|текстът|думите)\s+„(?P<a>(?:[^„“]|„[^„“]*“)*)“\s+навсякъде\s+в\s+"
+    r"решението\s+да\s+се\s+чете\s+„(?P<b>(?:[^„“]|„[^„“]*“)*)“"
+)
+
+
+def ks_corrections(rulings: list[tuple[Source, list[str]]]) -> dict[tuple[int, int], list[str]]:
+    """Rulings of the Constitutional Court that correct an obvious error in an earlier one
+    („Допуска поправка на очевидна фактическа грешка …“), by the corrected ruling's ДВ
+    issue: the words to read in it. The correction is the ruling's own reading from the
+    start, so it takes effect with the ruling it corrects."""
+    out: dict[tuple[int, int], list[str]] = {}
+    for _, lines in rulings:
+        text = normalize_inline(" ".join(lines))
+        for m in _KS_CORRECTION_RE.finditer(text):
+            out.setdefault((int(m["n"]), int(m["y"])), []).append(m["b"].strip())
+    return out
+
+
+def ks_sentence(lines: list[str], unit: str) -> str:
+    """The sentence of a ruling's operative part an op of :func:`ks_ops` comes from (its
+    ``unit``, „т. 2“: the second); the whole text when it cannot be told."""
+    text = normalize_inline(" ".join(lines))
+    m = re.fullmatch(r"т\.\s*(\d+)", unit or "")
+    op = KS_OPERATIVE_RE.search(text)
+    if m is None or op is None:
+        return text
+    found = list(KS_VOIDS_RE.finditer(op.group("body")))
+    k = int(m.group(1))
+    return found[k - 1].group(0) if 0 < k <= len(found) else text
+
+
 def _ks_amending(
     op: AmendOp, lines: list[str], seen: dict[tuple[int, int], list[Located]]
 ) -> AmendOp:
@@ -1824,14 +1908,27 @@ def _ks_amending(
     existing text would revive the old text, which the engine cannot replay, so it stays
     ``unparsed``."""
     if op.kind == "unparsed" and op.note == "voids an amending law":
-        mw = _KS_AMENDING_LAW_RE.search(normalize_inline(" ".join(lines)))
+        # the law of this sentence of the ruling, not the first one it names („Обявява за
+        # противоконституционен Закона … (ДВ, бр. 20 от 1995 г.). Обявява за
+        # противоконституционен Закона … (ДВ, бр. 40 от 1995 г.).“, КС Решение № 9/1995)
+        mw = _KS_AMENDING_LAW_RE.search(ks_sentence(lines, op.unit))
         if mw is None or (int(mw["n"]), int(mw["y"])) not in seen:
             return op
         return replace(op, kind="revive", anchor=f"{int(mw['n'])}/{int(mw['y'])}")
     if op.kind != "unparsed" or op.note != "voids an amending provision":
         return op
-    ruling = normalize_inline(" ".join(lines))
-    m = _KS_AMENDING_RE.search(ruling)
+    # in the ruling's sentence the op comes from, the § the op names („… чл. 33, ал. 2 и § 52
+    # от Закона за изменение и допълнение …“, КС Решение № 11/2011 on ЗДС: not a § named
+    # elsewhere in the ruling)
+    ruling = ks_sentence(lines, op.unit)
+    m = next(
+        (
+            x
+            for x in _KS_AMENDING_RE.finditer(ruling)
+            if re.search(rf"§\s*{x.group('sec')}(?!\d)", op.raw)
+        ),
+        None,
+    )
     if m is None:
         return op
     # "§ 2 от Закона за изменение и допълнение на Закона за приватизация … (ДВ, бр. 20 от 2003
@@ -1849,8 +1946,17 @@ def _ks_amending(
         and (item is None or (len(loc.instruction.path) > 1
                               and loc.instruction.path[1].n == int(item)))
     ]  # fmt: skip
-    if not point or any(loc.op.kind != "insert" or loc.op.sentence for loc in point):
+    if not point:
         return op
+    if any(loc.op.kind != "insert" or loc.op.sentence for loc in point):
+        if in_part:
+            return op  # a part of a point that changed text: not undone
+        # the point changed text the act had: the units it touched take back their words
+        # from the ruling's day (:func:`murtvi.timeline._revive`, by § and point)
+        where = f"{int(m.group('n'))}/{int(m.group('y'))} § {sec}" + (
+            f", т. {item}" if item else ""
+        )
+        return replace(op, kind="revive", anchor=where)
     targets = [t for loc in point for t in loc.op.targets]
     if in_part:
         # the § only created units (checked above): the ones the ruling names are among them
@@ -1970,6 +2076,24 @@ def is_annex_op(op: Any, heads: list[str] | None = None) -> bool:
     return any(_ANNEX_LEAD_RE.match(h or "") for h in heads or [])
 
 
+def table_label(path: Path, versions: dict[str, list[Any]]) -> str:
+    """A unit's label; a row of an annex's table without a number is named by its words, as
+    ДВ names it: „Приложение, ред „Група жилищни устройствени зони“, колона 6“ (the row's
+    number among such rows is only its place)."""
+    label = format_path(path)
+    k = next((i for i, s in enumerate(path) if s.t == "row"), None)
+    if k is None:
+        return label
+    recs = versions.get(path_slug(path[: k + 1])) or []
+    name = recs[-1].node.heading if recs else None
+    if not name:
+        return label
+    name = " ".join(name.split())
+    head = format_path(path[:k])
+    tail = format_path(path[k + 1 :]) if len(path) > k + 1 else ""
+    return ", ".join(x for x in (head, f"ред „{name}“", tail) if x)
+
+
 def build_units(c: Consolidated) -> list[Unit]:
     st = c.history.final
     assert st is not None
@@ -1989,7 +2113,7 @@ def build_units(c: Consolidated) -> list[Unit]:
             Unit(
                 slug=slug,
                 path=list(last.path),
-                label=format_path(last.path),
+                label=table_label(last.path, c.history.versions),
                 heading=last.heading,
                 # a parent changes without a new version ("наименованието „Раздел І …“ се
                 # заличава", ДВ бр. 63/2017, § 37 on НПК): the final state's

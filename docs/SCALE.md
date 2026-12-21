@@ -1208,6 +1208,31 @@ Read against ДВ and left as they are (the findings hold):
   changed other words of чл. 39 only; under the decision of 17.12.2026 that re-enacts nothing.
   The same for чл. 47, ал. 1, т. 3 → чл. 38, ал. 4.
 
+Batch on main 9761884 (scale run 50690733195, `export-2026-12-19-50690733195`, as of
+19.12.2026; compare run 50703559174 against `export-2026-12-19-50675006119`): **318 published
+(317), held back 23 (24)**: ЗЗРН built. Curated acts: headline 188 „Вероятно“ as before; 2
+„За проверка“ healed, ЗООС чл. 124, ал. 2, т. 6 and чл. 93, ал. 9, т. 3 → ЗВ чл. 156а and 156е
+(signals into ЗВ, now rebuilt). Automatic: ЗВ 43 healed (its чл. 156а – 156р are back), ЗОПОЕЩ →
+ЗВ, ЗИСС чл. 13, ал. 1, т. 7, ЗСН чл. 61, ЗОСОИ чл. 4, ал. 6 healed; ЗА (1998) ДР § 1, т. 5,
+ЗЗП ПЗР § 34, ЗАДС ПЗР § 12, т. 1 and ЗОД ПЗР § 2 ×2 are dated anew, so their AI verdicts are
+stale („Вероятно“ 235 → 230 until they are read again). Signals 329 → 288.
+
+Sample (seed 20261233, sample run 50703504277; AI readers against the dossiers' ДВ lines,
+three ДВ issues fetched besides): **38 of 40 „Вероятно“ under the finer rule hold, 2 false,
+none unsettled.** False: ЗСН чл. 8, ал. 3 („ал. |и0б“ in the cut: the glue rules ran after the
+OCR-6 rule; fixed since, `test_ocr_six_read_as_be_in_a_citation`) and ЗТРРЮЛНЦ чл. 13, ал. 10
+(„по чл. 62а, ал. 2, т. 2 от наредбата по чл. 31“: the наредба's article, fixed since,
+`test_units_of_a_naredba_named_by_its_basis`). ЗТРРЮЛНЦ чл. 15, ал. 5 holds, broken since
+2012 (its timing still said 2026: fixed since). ЗДД ПЗР § 6 holds, its timing wrong (2002,
+not 2016): left. „За проверка“: 13 of 20 hold; false: ЗЗДН ДР § 1, т. 5 („букви е) и ж) от
+т. 4“ attached to т. 5), ЗВ чл. 201, ал. 11 („по т. 38 – 42“ of чл. 200, ал. 1), ЗПК приложения
+№ 2 and 3 („В част V, буква „в““: a part of the form), ЗГВ чл. 19, ал. 6 („т. 21.Б.325“ of
+Регламент (ЕС) № 748/2012), ЗГ ПЗР § 9, ал. 2 ×2 (ЗЛОД приложение № 2 points, the annex
+dropped): resolver causes for the next round.
+
+A second batch with the sample's fixes (ЗСН, ЗЖТ „по ал. 1 на НК „ЖИ““, the carried timing):
+scale run 50704046568. The наредба rule came after it and waits for the next batch.
+
 Already on `scale-engine-2` (merged before this round), not repeated here: ЗПУПС ПЗР § 28,
 т. 3 „относно ал. 8“ (`test_a_unit_named_after_a_section_that_amends_another_act`), ЗОНПИ чл.
 108, ал. 1 (`test_a_list_of_crimes_cites_the_criminal_code`), ЗЗВВХВС чл. 36, ал. 1 „т. 1 –

@@ -182,7 +182,9 @@ def build_groups(
     return list(groups.values())
 
 
-_WHOLE = ("art", "chapter", "part", "division", "section")
+#: whole units: a § of the act too ("§ 36. … се създават нови параграфи 8 … 15 … § 37.
+#: Параграф 8 … става § 16.", ДВ бр. 28/1992, ЗСПЗЗ)
+_WHOLE = ("art", "sec", "chapter", "part", "division", "section")
 
 
 def _headings_only(g: Group) -> bool:

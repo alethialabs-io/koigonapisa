@@ -150,3 +150,29 @@ def test_points_of_new_text_with_the_verbs_of_an_instruction() -> None:
         "2. в животновъдния обект няма животни, договорите се прекратяват.",
         "(5) Договорите не се смятат за правно основание.“",
     ]) == [("insert", ["chl-37m"])]  # fmt: skip
+
+
+def test_new_pars_while_later_pars_move_the_old_ones() -> None:
+    """ДВ бр. 28/1992: § 36 creates new ПЗР §§ 8 – 15, and §§ 37 – 39 move the old §§ 8, 9
+    and 10 to 16, 17 and 18: one cascade of whole §§ over §§ of one act."""
+    from murtvi.export.build import consolidate_sources
+    from tests.test_failed_steps import TITLE, ZID, src
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Текст.",
+            "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 3. Три.", "§ 8. Стар осми.",
+            "§ 9. Стар девети."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. В преходните и заключителните разпоредби се създават нови параграфи 8 и 9 със "
+           "следното съдържание:", "„§ 8. Нов осми.", "§ 9. Нов девети.“",
+           "§ 2. Параграф 8 от преходните и заключителните разпоредби става § 16.",
+           "§ 3. Параграф 9 от преходните и заключителните разпоредби става § 17.",
+           "Законът е приет от 36-о Народно събрание на 20 март 1992 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 17, "1991-03-01"), base),
+        amendments=[(src("zid-1992-28", 28, "1992-04-03", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    live = {s: x[-1].node.text for s, x in c.history.versions.items()}
+    assert (live["pzr/par-8"], live["pzr/par-16"]) == ("Нов осми.", "Стар осми.")
+    assert (live["pzr/par-9"], live["pzr/par-17"]) == ("Нов девети.", "Стар девети.")

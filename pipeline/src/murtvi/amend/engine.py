@@ -3802,6 +3802,11 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     area = re.sub(r"\b(кв|куб)\. (?=м\b)", r"\1.", needle)
     if area != needle:
         out.append((area, op.new, "the unit of area written together"))
+    # "думите „от 0,1 до 0,2 лв. на 1 куб.м“ се заличават" (ДВ бр. 119/2002, § 33 on ЗМДТ чл.
+    # 101, т. 1) in "… на 1 куб. м;" (ДВ бр. 117/1997): the unit written apart in the text
+    apart = re.sub(r"\b(кв|куб)\.(?=м\b)", r"\1. ", needle)
+    if apart != needle:
+        out.append((apart, op.new, "the unit of area written apart"))
     if needle.startswith(",") and needle[1:2].isalpha():
         if re.search(r"запетаята\s+след\s+(?:тях|него|нея)", op.raw):
             # "думите „,идентификационен номер … кодекс“ и запетаята след тях се заличават"

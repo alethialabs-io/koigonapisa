@@ -211,3 +211,21 @@ def test_an_article_of_an_annex_cites_the_annexs_own_article(registry) -> None: 
         exists=lambda p: path_slug(p) in have,
     )
     assert [path_slug(r.path) for r in got] == ["pril-2/chl-6/al-5"]
+
+
+def test_a_unit_of_volume_quoted_together_and_written_apart() -> None:
+    """ДВ бр. 119/2002, § 33 on ЗМДТ чл. 101, т. 1: „думите „от 0,1 до 0,2 лв. на 1 куб.м“ се
+    заличават“ in „… – от 0,1 до 0,2 лв. на 1 куб. м;“."""
+    base = ["ЗАКОН", "за примерните препратки",
+            "Чл. 101. Таксите са:", "1. за пясък – от 0,1 до 0,2 лв. на 1 куб. м;",
+            "2. за глина – от 0,2 до 0,6 лв. на тон."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 33. В чл. 101 т. 1 думите „от 0,1 до 0,2 лв. на 1 куб.м“ се заличават.",
+           "Законът е приет от 39-о Народно събрание на 12 декември 2002 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 117, "2001-12-10"), base),
+        amendments=[(src("zid-2002-119", 119, "2002-12-30", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    assert _live(c)["chl-101/t-1"].text == "за пясък –;"

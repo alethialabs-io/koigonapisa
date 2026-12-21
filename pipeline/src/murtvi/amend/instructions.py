@@ -182,9 +182,11 @@ def _next_item(line: str, stack: list[Instruction]) -> bool:
 #: 35. Създава се глава десета „а“: “ Г л а в а" / "десета" / "„а “" (бр. 28/2000, ЗАПСМП):
 #: the new heading, letter-spaced, its opening quote misread, on the instruction's line
 _NEW_HEAD_ON_LINE_RE = re.compile(
-    r"^(?P<head>.*?(?:[Сс]ъздава(?:т)?\s+се|се\s+създава(?:т)?)\s+(?:нов[аи]?\s+)?"
+    r"^(?P<head>.*?(?:(?:[Сс]ъздава(?:т)?\s+се|се\s+създава(?:т)?)\s+(?:нов[аи]?\s+)?"
     # "… се създава глава пета „а“ с чл. 37б – 37д: “ Г л а в а" (ДВ бр. 99/2002, § 23, ЗСПЗЗ)
-    r"(?:глава|раздел|част|дял)\b[^„“]*(?:„[^“„]*“[^„“]*)?)\s*[.:]\s+[„“\"]\s*"
+    r"(?:глава|раздел|част|дял)\b[^„“]*(?:„[^“„]*“[^„“]*)?"
+    # "§ 1. Глава първа се изменя така: “ Г л а в а п ъ р в а" (ДВ бр. 119/2002, ЗМДТ)
+    r"|(?:Глава|Раздел|Част|Дял)\s+[^„“:.]*?\s+се\s+изменя\s+така))\s*[.:]\s+[„“\"]\s*"
     r"(?P<spaced>(?:[А-Яа-я] ){4,}[А-Яа-я])(?P<rest>(?:\s*„\s*[а-я]\s*“)?)\s*$"
 )
 _LETTER_LINE_RE = re.compile(r"^„\s*([а-я])\s*“$")
@@ -267,6 +269,34 @@ def _sec_run_in(lines: list[str]) -> list[str]:
         else:
             res.append(x)
     return res
+
+
+def _under_letter(ins: Instruction) -> bool:
+    """A точка of a list under a буква (:func:`_sublist_parent`)."""
+    return len(ins.path) >= 2 and ins.path[-1].t == "item" and ins.path[-2].t == "letter"
+
+
+def _sublist_parent(stack: list[Instruction], n: int, s: int) -> Instruction | None:
+    """The буква a точка ``n`` goes under, when it is one of a list the буква opens: "6. В чл.
+    24 се правят следните изменения и допълнения: / а) в ал. 1: / 1. в т. 1 накрая … / … /
+    8. Създава се т. 17: „17. …“ / б) алинея 2 се изменя така: … / 7. В чл. 26 …" (ДВ бр.
+    153/1998, § 32 on ЗМДТ). The list opens at 1 after a буква that ends with a colon, and
+    runs on while its numbers do."""
+    if s or not stack:
+        return None
+    last = stack[-1]
+    if _under_letter(last) and n == last.path[-1].n + 1:
+        return stack[-2]
+    if (
+        n == 1
+        and last.path[-1].t == "letter"
+        and not last.sub
+        and not last.payload
+        and last.text.rstrip().endswith(":")
+        and any(x.path[-1].t == "item" for x in stack[:-1])
+    ):
+        return last
+    return None
 
 
 def split_instructions(lines: list[str]) -> list[Instruction]:
@@ -388,17 +418,28 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
                 stack = [*stack[: stack.index(parent) + 1], node]
         elif stack and (m := _LETTER_RE.match(line)):
             parent = next((x for x in reversed(stack) if x.path[-1].t in ("item", "sec")), None)
+            if (
+                parent is not None
+                and _under_letter(parent)
+                and letter_index(m.group(1)) == parent.path[-2].n + 1
+            ):
+                # "б) алинея 2 се изменя така:" after the points of "а) в ал. 1:": the next
+                # буква of the точка the list's буква is in
+                parent = next(x for x in stack if x.path == parent.path[:-2])
             if parent is not None:
                 seg = Segment(t="letter", n=letter_index(m.group(1)))
                 node = Instruction((*parent.path, seg), m.group(2), i, zone)
                 parent.children.append(node)
                 stack = [*stack[: stack.index(parent) + 1], node]
         elif stack and (m := _ITEM_RE.match(line)):
+            n, s = int(m.group(1)), _suffix(m.group(2))
             parent = stack[0]
-            seg = Segment(t="item", n=int(m.group(1)), s=_suffix(m.group(2)))
+            if (under := _sublist_parent(stack, n, s)) is not None:
+                parent = under
+            seg = Segment(t="item", n=n, s=s)
             node = Instruction((*parent.path, seg), m.group(3), i, zone)
             parent.children.append(node)
-            stack = [parent, node]
+            stack = [*stack[: stack.index(parent) + 1], node] if under else [parent, node]
         if node is None:
             if stack:
                 stack[-1].text += " " + line  # wrapped instruction text

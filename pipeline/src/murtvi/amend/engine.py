@@ -3775,6 +3775,22 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # "„от 5 до 12,50 лв.“" for the denominated "от 5 до 12,5 лв." (ДВ бр. 119/2002 on ЗМДТ
     # чл. 85, ал. 1, whose amounts of 1997 are read in new leva): стотинки with or without a
     # trailing zero
+    # "числото „50 000“ се заменя със „100 000“" (ДВ бр. 153/1998, § 32 on ЗМДТ чл. 56, ал.
+    # 3: "данък 50 000 лв.", read in new leva as "данък 50 лв."): a bare number of old leva
+    # in a text read as denominated is the amount in new leva, and so is the new number
+    num = r"[1-9]\d{0,2}(?: \d{3})+|[1-9]\d{3,}"
+    if (
+        op.kind == "replace-words"
+        and op.new
+        and re.fullmatch(num, needle)
+        and re.fullmatch(num, op.new)
+        and (old_n := int(needle.replace(" ", ""))) % 1000 == 0
+        and (new_n := int(op.new.replace(" ", ""))) % 1000 == 0
+    ):
+        d, nd = old_n // 1000, new_n // 1000
+        why = "an amount of old leva, denominated (ДВ бр. 20/1999)"
+        out.append((f" {d} лв.", f" {nd} лв.", why))
+        out.append((f"от {d} до ", f"от {nd} до ", why))
     cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)
     if cents != needle:
         out.append((cents, op.new, "стотинки written without the trailing zero"))

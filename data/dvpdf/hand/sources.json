@@ -233,5 +233,30 @@
   ],
   "title": "Законът за изменение на Закона за собствеността и ползуването на земеделските земи",
   "from": "read from the page image of the scan (its OCR glued „Вчл.“ and read „ал. 1“ as „ал. |“) and checked word by word against it; „ДВ.,“ as printed"
+ },
+ "2001-109-zid-zmdt.txt": {
+  "issue": "бр. 109/2001",
+  "idFileAtt": 142386,
+  "sha256": "f200ad037f173896c518ffe572eec5f2fae06cb9c08fba80945f413ed011af4f",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "title": "Законът за изменение и допълнение на Закона за местните данъци и такси",
+  "from": "read from the page images (the issue is a scan without a text layer; its OCR spoils the designators: „52.Вчл. 10“, „Вал. |“, „т. Па“) and checked word by word against them; ДВ's “к“ (§ 1, т. 2) set as „к“, „цифрата „3 ““ (§ 40) as „3“, „месторáстене“ without its accent; § 48, т. 1's new text lacks its closing quote, as printed; the tables of § 50 (new ал. 4 of чл. 19 of приложение № 2) and of приложение № 3 set row by row, their cells parted by „|“"
+ },
+ "1993-056-zapsmp.txt": {
+  "issue": "бр. 56/1993",
+  "idFileAtt": 232567,
+  "sha256": "b3d9cc7596b469180e606c64b32f70082154c548377ca90a54cf9e6fa5b365bc",
+  "pages": [
+   9
+  ],
+  "title": "Законът за авторското право и сродните му права",
+  "from": "the cut its OCR gave (dvpdf/auto/1993-056-4.txt, OCR not checked by a person), with чл. 57 read from the page image of p. 9: „т. 1, 2 и 3 от чл. 56“, which the OCR read „т. 1, 2 иЗ от чл. 50“ (AI review round 10: the misread digit sent the provision to чл. 50); every other line as the OCR read it"
  }
 }

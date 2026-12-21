@@ -383,7 +383,10 @@ RE_INSERT = _rx(
 )
 RE_RENUMBER = _rx(
     # "Досегашна ал. 3а става ал. 3б." (ДВ бр. 115/2025, § 34)
-    r"досегашн(?:ата|ият|ото|ите|ия|а)\s+(?P<from>.+?)\s+(?:става|стават)\s+(?:съответно\s+)?"
+    # "Досегашните ал. 4, 5 и 6 се отменят, а досегашната ал. 7 става чл. 19а, ал. 3." (ДВ
+    # бр. 33/2000, § 17, т. 5, ЗТТИ чл. 19): the units repealed are no part of the renumbering
+    r"досегашн(?:ата|ият|ото|ите|ия|а)\s+(?P<from>(?:(?!\s+се\s+отменя).)+?)\s+(?:става|стават)\s+"
+    r"(?:съответно\s+)?"
     r"(?:нова\s+|нов\s+|нови\s+)?"  # "Досегашната ал. 2 става нова ал. 3." (бр. 107/2020)
 )
 RE_REPEAL = _rx(r"(?P<subject>.*?)\s*се\s+отменя(?:т)?\b")
@@ -2002,6 +2005,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         ctx, rest = annex
         if (mi := regex.match(r"^(?:във|в)\s+", rest, regex.I)) is not None:
             ctx, rest = _read_context("В " + rest[mi.end() :], ctx)
+        elif regex.match(r"^(?:чл|ал|т)\.\s*\d", rest) and not ctx.path[1:]:
+            # "В приложение № 1, чл. 3, ал. 3, т. 2 се правят следните изменения:" (ДВ бр.
+            # 153/1998, § 32, т. 31 on ЗМДТ): the unit of the annex named after a comma
+            ctx, rest = _read_context("В " + rest, ctx)
         # "В приложение № 2 към чл. 3 точка 5 се отменя.": the point, not the whole annex
         rest = regex.sub(r"^[Тт]очк[аи]\s+(?=\d)", "т. ", rest)
     else:

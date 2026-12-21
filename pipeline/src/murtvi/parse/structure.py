@@ -187,6 +187,9 @@ _CLOSING_RE = re.compile(
     r"(?:приет|приета|прието|приети)\b|Председател на Народното събрание|Министър-председател\s*:)"
 )
 _ANNEX_RE = re.compile(r"^Приложение(?:\s*№\s*\d+[а-я]?)?(?:\s+(?:към|по)\s.*)?$")
+#: "Приложение № 1 Норми за данъчна оценка на недвижимите имоти" (ДВ бр. 117/1997, ЗМДТ, cut
+#: from the issue PDF): an annex's designator and its title on one line, after the chair's
+_ANNEX_TITLED_RE = re.compile(r"^Приложение\s*№\s*(\d+)[а-я]?\s+(?!към\s|по\s)[А-Я]")
 
 
 def _suffix(ch: str | None) -> int:
@@ -560,7 +563,10 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             spill, spilled = None, False
 
         if mode in ("closing", "annex"):
-            if _ANNEX_RE.match(line):
+            if _ANNEX_RE.match(line) or (
+                (mn := _ANNEX_TITLED_RE.match(line)) is not None
+                and int(mn.group(1)) == len(act.annexes) + 1
+            ):
                 act.annexes.append(Annex(title=line, line=i))
                 mode = "annex"
             elif mode == "annex" and act.annexes:
@@ -737,6 +743,68 @@ _PAREN_IN_ITEM_RE = re.compile(r"^(\d+)\.\s*\(([а-я])\)\s*(\S.*)$")
 _ANNEX_GUIDE_RE = re.compile(r"^указания\s+(?:за|по)\s+попълване\b", re.IGNORECASE)
 
 
+#: an annex made of articles: "Чл. 1." and "Чл. 2." among its lines (ЗМДТ, приложения № 1
+#: and 2, „Норми за данъчна оценка на недвижимите имоти“)
+_ANNEX_ARTS_RE = re.compile(r"(?s)(?=.*^Чл\.\s*1\.\s).*^Чл\.\s*2\.\s", re.M)
+#: "I." / "II. Общи положения": a раздел of an annex made of articles, numbered in Roman
+_ANNEX_ROMAN_HEAD_RE = re.compile(r"^([IVXІХ]{1,6})\.\s*(.*)$")
+
+
+def article_units(root: ParsedUnit, annex: Annex) -> list[ParsedUnit]:
+    """An annex written as a law is: раздели („I.“, its title on the next line), articles,
+    алинеи, точки and букви (ЗМДТ, ДВ бр. 117/1997, приложение № 2: „Чл. 10. (1) …“, which
+    ДВ бр. 153/1998, § 32 amends as „в приложение № 2 … в чл. 10, ал. 1 числото „10“ се
+    заменя с „5““). Each unit's path is under the annex's (``pril-2/chl-10/al-1``); the
+    articles go on numbering through the раздели, as a law's do."""
+    act = ParsedAct(type_word="", title="", kind="law")
+    b = _ActBuilder(act)
+    lines = annex.lines
+    k = 0
+    while k < len(lines):
+        line = lines[k]
+        line_no = annex.line + 1 + k
+        mr = _ANNEX_ROMAN_HEAD_RE.match(line)
+        if mr is not None and (h := parse_heading(f"Раздел {mr.group(1)}")) is not None:
+            title = mr.group(2).strip()
+            if not title and k + 1 < len(lines) and not _is_unit_start(lines[k + 1]):
+                title = lines[k + 1]
+                k += 1
+            b.heading(h[0], title, line_no)
+        elif (h := parse_heading(line)) is not None and h[0].t in ("part", "section"):
+            b.heading(h[0], h[1], line_no)
+        elif m := _ART_RE.match(line):
+            seg = Segment(t="art", n=int(m.group(1)), s=_suffix(m.group(2)), sup=_sup(m.group(3)))
+            b.top_unit(seg, m.group(4), line_no)
+        elif b.top is not None and (m := _PARA_RE.match(line)):
+            b.para_unit(m, line_no)
+        elif b.top is not None and (m := _ITEM_RE.match(line)):
+            b.item_unit(m, line_no)
+        elif b.top is not None and (m := _LETTER_RE.match(cyrillic_letter(line))):
+            b.letter_unit(m, line_no)
+        elif b.letter is not None and (m := SUBLETTER_RE.match(line)):
+            b.subletter_unit(m, line_no)
+        elif (target := b.deepest()) is not None:
+            target.text_lines.append(line)
+        else:
+            root.text_lines.append(line)
+        k += 1
+    head = root.path
+    out: list[ParsedUnit] = [root]
+    seen: dict[str, ParsedUnit] = {}
+    for u in act.units:
+        u.path = (*head, *u.path)
+        u.parent = f"{root.slug}/{u.parent}" if u.parent else root.slug
+        if (first := seen.get(u.slug)) is not None:
+            # "1. Първи етаж" in a table set out in lines (приложение № 2, таблица № 6): a
+            # number the annex has had already is the table's, words of the unit before
+            out[-1].text_lines.extend(u.text_lines)
+            first.quoted.extend(u.quoted)
+            continue
+        seen[u.slug] = u
+        out.append(u)
+    return out
+
+
 def annex_units(annex: Annex) -> list[ParsedUnit]:
     """An annex as units: the annex itself, then its части and раздели (headings, each
     with the lines under it as its text), точки "1." and букви "а)", nested by path
@@ -752,6 +820,8 @@ def annex_units(annex: Annex) -> list[ParsedUnit]:
     root.heading = annex.title[ma.end() :].strip() or None
     if TABLE_OPEN in annex.lines:
         return table_units(root, annex)
+    if _ANNEX_ARTS_RE.match("\n".join(annex.lines)) is not None:
+        return article_units(root, annex)
     units = [root]
     heads: list[ParsedUnit] = []  # open части / раздели, outermost first
     item: ParsedUnit | None = None

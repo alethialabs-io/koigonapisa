@@ -1839,8 +1839,8 @@ unsettled.**
 „За проверка“ 125 → 116: +7 ЗБЛД ПЗР § 22 → §§ 12 – 18 (new, hold), ЗТТСТИ ПЗР § 3 → чл. 18а,
 ал. 1, 2, 4, 5 (dated anew: repealed with глава шеста from 7.07.2012, ал. 4 and 5 gone from
 25.04.2000; hold), and ЗГВ чл. 16у, ЗОСОИ чл. 6, ал. 11, ЗРБ ПЗР § 15, т. 1, ЗСПЗЗ чл. 17, ал. 7
-lifted by their holds; gone: ЗКВНВП чл. 45а, т. 1 (чл. 45а repealed), ЗСПЗЗ ПЗР § 3, ал. 3 and
-ЗАПСМП чл. 57 ×3 (false, kept as rejected), ЗУЗСО чл. 15, ал. 1 („буква „д“ … индекс“). ЗЗТ: no
+lifted by their holds; gone: ЗКВНВП чл. 45а, т. 1 (чл. 45а repealed), ЗСПЗЗ ПЗР § 3, ал. 3 (false, kept
+as rejected; so ЗАПСМП чл. 57 ×3, new and false), ЗУЗСО чл. 15, ал. 1 („буква „д“ … индекс“). ЗЗТ: no
 new finding (the „т,“ rule fixed before this batch). Failed steps of the automatic acts 1525 →
 1437.
 

@@ -853,10 +853,11 @@
      "number": 17,
      "date": "1991-03-01",
      "idObj": 6599,
-     "text": "dvpdf/auto/1991-017-0.txt",
-     "textSha256": "f650f184f74a60023d0483e097d97edc56ac937e1c8e574563b4de673405c86d",
+     "text": "dvpdf/auto/1991-017-9.txt",
+     "textSha256": "178e04e4a2ee74d83333867814b828322f0cc301ba65347008abbd27e2002487",
      "denominate": true,
-     "ocr": true
+     "ocr": true,
+     "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
     }
    },
    "amendments": [
@@ -919,9 +920,10 @@
       "date": "1992-04-03",
       "idObj": 6719,
       "text": "dvpdf/auto/1992-028-0.txt",
-      "textSha256": "2f1c1f71a6ab60a5e9bf2f1d1735510004d5349e51d0bcd8131a539a60b64b6e",
+      "textSha256": "4e9418ceaf5fcb7e6fe848e9419ba8b2734579a3db56d8215d1ed884711322e4",
       "denominate": true,
-      "ocr": true
+      "ocr": true,
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
      }
     },
     {
@@ -935,9 +937,44 @@
       "date": "1992-06-04",
       "idObj": 6965,
       "text": "dvpdf/auto/1992-046-0.txt",
-      "textSha256": "ee41f98e366a1b511db0298f7c15b75cb563877b338e7dd40a3cfa671f1121a2",
+      "textSha256": "bdb8090c134700c9830c3010d8388bb99da8d2470af44a46d5a559fdada26f81",
       "denominate": true,
-      "ocr": true
+      "ocr": true,
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+     }
+    },
+    {
+     "short": "ЗИД на ЗСПЗЗ",
+     "act": "Закон за изменение на Закона за собствеността и ползуването на земеделските земи",
+     "pdf": {
+      "idFileAtt": 285677,
+      "sha256": "3890b73e6d1cf2f5cea6f709940d3b17134412b2db2b024bde4b03efff694228",
+      "year": 1992,
+      "number": 105,
+      "date": "1992-12-31",
+      "idObj": 7685,
+      "text": "dvpdf/auto/1992-105-2.txt",
+      "textSha256": "f8b76c2cd0dc44092d1af9c78c75196e3c15ec8308afa2eec12c1e435943b8aa",
+      "denominate": true,
+      "ocr": true,
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
+     }
+    },
+    {
+     "short": "ЗИД на ЗСПЗЗ",
+     "act": "Закон за изменение и допълнение на Закона за собствеността и ползването на земеделските земи",
+     "pdf": {
+      "idFileAtt": 228668,
+      "sha256": "ea0464471937597af936e03be02d02d9cf36ba395ee755aefac34f8c1e2599ad",
+      "year": 1993,
+      "number": 48,
+      "date": "1993-06-04",
+      "idObj": 5965,
+      "text": "dvpdf/auto/1993-048-0.txt",
+      "textSha256": "1cfcf7ed094c89df36d438c73defdea24c5ef7faa34f2b25727c9b423256b0cd",
+      "denominate": true,
+      "ocr": true,
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
      }
     },
     {
@@ -951,9 +988,10 @@
       "date": "1993-09-30",
       "idObj": 6271,
       "text": "dvpdf/auto/1993-083-0.txt",
-      "textSha256": "8ca65c007d1c141d14267e5c1cc6ef68002d081a87d67e4393c9cf40f05b98e7",
+      "textSha256": "be268e68546daa6907a80418424dd31ab73385ba5b61beb4703ec26b8b9b7940",
       "denominate": true,
-      "ocr": true
+      "ocr": true,
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
      }
     },
     {
@@ -1317,25 +1355,11 @@
    ],
    "unresolved": [
     [
-     105,
-     1992
-    ],
-    [
-     48,
-     1993
-    ],
-    [
      64,
      1993
     ]
    ],
    "problems": {
-    "1992-105/0": [
-     "no § and no article"
-    ],
-    "1993-48/0": [
-     "no § and no article"
-    ],
     "1993-64": [
      "no act amends it; acts: Законът за изменение и допълнение на Закона за народното здраве"
     ]
@@ -1962,9 +1986,10 @@
       "date": "1992-04-03",
       "idObj": 6719,
       "text": "dvpdf/auto/1992-028-0.txt",
-      "textSha256": "2f1c1f71a6ab60a5e9bf2f1d1735510004d5349e51d0bcd8131a539a60b64b6e",
+      "textSha256": "4e9418ceaf5fcb7e6fe848e9419ba8b2734579a3db56d8215d1ed884711322e4",
       "denominate": true,
-      "ocr": true
+      "ocr": true,
+      "checked": "OCR (tesseract, bul, 300 dpi), checked by hand against the page images"
      }
     },
     {
@@ -8944,10 +8969,9 @@
    "cyrillic": 0.0,
    "text_layer": false,
    "ocr": true,
-   "hand": false,
+   "hand": true,
    "error": null,
    "blocks": [
-    "Законът за собствеността и ползуването на земеделските земи",
     "Решението за промени в състава на Комисията по парламентарна етика, прието от Великото народно събрание на 15 февруари 1991 г",
     "Решението за промени в състава на Комисията по икономическата политика, прието от Великото народно събрание на 15 февруари 1991 г",
     "Решението за промени в състава на Комисията по аграрната политика и реформите в селското стопанство, прието от Великото народно събрание на 15 февруари 1991 г",
@@ -8955,7 +8979,8 @@
     "Решението за промени в състава на Комисията по човешките права и националния въпрос, прието от, „Великото народно събрание на 15 февруари г",
     "Решението за промени в състава на Комисията по труда, социалната защита и осигуряването на гражданите, прието от Великото народно събрание на 15 февруари 1991 г",
     "Решението за промени в състава на Комисията по опазване на околната среда, прието от Великото народно събрание на 15 февруари 1991 г",
-    "Решението за промени в състава на Комисията по културата и духовните ценности, прието от Великото народно събрание на 15 февруари 1991 г"
+    "Решението за промени в състава на Комисията по културата и духовните ценности, прието от Великото народно събрание на 15 февруари 1991 г",
+    "Законът за собствеността и ползуването на земеделските земи"
    ]
   },
   "1991-20": {
@@ -9021,7 +9046,7 @@
    "cyrillic": 0.0,
    "text_layer": false,
    "ocr": true,
-   "hand": false,
+   "hand": true,
    "error": null,
    "blocks": [
     "Законът за изменение и допълнение на Закона за собствеността и ползуването на земеделските земи"
@@ -9038,7 +9063,7 @@
    "cyrillic": 0.0,
    "text_layer": false,
    "ocr": true,
-   "hand": false,
+   "hand": true,
    "error": null,
    "blocks": [
     "Законът за изменение на Закона за собствеността и ползуването на земеделските земи"
@@ -9055,11 +9080,11 @@
    "cyrillic": 0.0,
    "text_layer": false,
    "ocr": true,
-   "hand": false,
+   "hand": true,
    "error": null,
    "blocks": [
-    "Законът за изменение ка Закона за собствеността и ползуването на земеделските земи",
-    "Законът за измененис и допълнение на Закона за данък върху оборота и акцизите"
+    "Законът за измененис и допълнение на Закона за данък върху оборота и акцизите",
+    "Законът за изменение на Закона за собствеността и ползуването на земеделските земи"
    ]
   },
   "1993-48": {
@@ -9073,7 +9098,7 @@
    "cyrillic": 0.0,
    "text_layer": false,
    "ocr": true,
-   "hand": false,
+   "hand": true,
    "error": null,
    "blocks": [
     "Законът за изменение и допълнение на Закона за собствеността и ползването на земеделските земи"
@@ -9107,7 +9132,7 @@
    "cyrillic": 0.0,
    "text_layer": false,
    "ocr": true,
-   "hand": false,
+   "hand": true,
    "error": null,
    "blocks": [
     "Законът за изменение на Закона за собствеността и ползването на земеделските земи"

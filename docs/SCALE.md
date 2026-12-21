@@ -1261,6 +1261,7 @@ the exact words), ЗГР ПЗР § 22 → § 16/§ 12: the ЗБДС's §§ that 
 (pre-2003 round 3's rule ended the quote at the first § that broke the numbering; engine round
 2 keeps it to the last § the instruction announced, `test_new_sections_set_out_in_quotes_stay_quoted`),
 and the spent amending §§ (ЗНЦАН ПЗР § 3, `test_references_in_a_spent_amending_paragraph_are_not_findings`).
+
 ## Engine round 3 (`scale-engine-3`)
 
 Held back on main (`export-2026-12-19-50675006119`): 24 — 19 over the 10 % bar of failed

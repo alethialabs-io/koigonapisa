@@ -1396,6 +1396,75 @@ changed: ЗЛС ПР § 1, ал. 1 → чл. 133а (repealed by бр. 120/2002) 
 range member). All are „За проверка“ (automatic acts); the three causes are for the next round.
 The sample's other findings are in acts this round left unchanged and were not read again.
 
+## Round 9 of precision (`scale-precision-9`)
+
+Round 8's open items, the three false findings of engine round 3's sample and a reading of
+every automatic „За проверка“ finding of `export-2026-12-19-50719329612` (403, as 276 distinct
+citations). Each rule is general and tested (`pipeline/tests/test_precision_round9.py`); the
+laws named are where it was found.
+
+Round 8's open items:
+
+- **ЗЗДН ДР § 1, т. 5** „„Контрол“ по смисъла на букви е) и ж) от т. 4 …“: letters written as
+  the list prints them, „е)“, and named before the point they belong to; т. 4's, not т. 5's.
+- **ЗВ чл. 201, ал. 11** „… по чл. 200, ал. 1, т. 13а, 18, 22 и 43 в случаите на … контрола
+  по чл. 190, ал. 4, и по т. 38 – 42 …“: points the citing unit lacks continue the latest
+  citation earlier in the sentence under which they exist (чл. 200, ал. 1), not only the last.
+- **ЗПК приложения № 2 и 3** „В част V, буква „а“, т. 1 кредиторът следва да посочи …“: a part
+  of the form the annex sets out („част“, „раздел“ with a Roman number before the citation);
+  its letters and points are no units of the act.
+- **ЗГВ чл. 19, ал. 6** „т. 21.Б.325 от Регламент (ЕС) № 748/2012“ and ЗПЗП ДР § 1, т. 54 „т.
+  60, раздел 2.4, глава втора от „Насоки …““: foreign numberings.
+- **ЗГ ПЗР § 9, ал. 2** „… по приложение № 2, т. 1 – 25 от Закона за лова и опазване на
+  дивеча“: points of that law's annex, not of the law (25 findings).
+- **ЗДД ПЗР § 6** „Разпоредбата на чл. 38, ал. 2 влиза в сила шест месеца след обнародването
+  …“ (ДВ бр. 93/2002; чл. 38, ал. 2 repealed by ДВ бр. 43/2016): the finding holds; it was
+  dated „born broken“ in 2002, the months the cited unit waited. A citation of a unit the same
+  ДВ issue wrote and put in force later waits for it (the rule `deferred-together` already
+  keeps one still waiting): the kernel checks it from the day the unit enters into force
+  (`Reference.waitsFrom`, schema and kernel span, as `carriedFrom`). So ЗВ ПЗР § 19 → чл. 193,
+  ал. 3 and ЗАДС ПЗР § 12, т. 1 → its § 1, ал. 3.
+
+Engine round 3's sample:
+
+- **ЗЛС чл. 165** „… и Закона за брака, с изключение на § 5-9 от особените разпоредби от
+  същия закон, които остават в сила“: „от особените (общите) разпоредби“ between a citation and
+  „от същия закон“; the §§ are that act's, not ЗЛС's ПР.
+- **ЗПГРРЛ ДЗР § 1, т. 1 – 3** „Точка 5 от Решението на Парламентарната комисия …“: a point of
+  a Решение (any „от Решението/Решение …“ after a citation) is no unit of the act.
+- **ЗИСС ПЗР § 6** „В82 от преходните и заключителните разпоредби на Закона за юридическите
+  лица с нестопанска цел (ДВ, бр. 81 от 2000 г.) се правят следните изменения …“ (a scan, „В §
+  2“): the sign read as a digit and run into the preposition; the § is a spent amending § and
+  its points („Досегашният текст става ал. 1.“) are not judged. So too „В чл. 9, ал. 2 от
+  Валутния закон (ДВ …) думите …“ (ЗЗКИ ПЗР § 15: an act named by an adjective) and „(о0н., ДВ,
+  …)“ (ЗРА ПЗР § 10, ЗСН ПЗР § 7).
+
+The export's „За проверка“, besides:
+
+- „Отмяната на членове 45 и 46 … важат и за браковете …“ (ЗЛС чл. 159, ал. 1): the text names
+  the repeal; `named-repealed`.
+- An EU article's paragraph after a comma, „по смисъла на чл. 81, (1) от Регламент (ЕС) №
+  528/2012“, „по чл. 56, (2) и (3) …“ (ЗЗВВХВС чл. 14, чл. 15, ал. 4, т. 1); „от Делегиран
+  Регламент (ЕС) № 492/2014“ with a capital (чл. 17ж); „от съответните регламенти по ал. 1“
+  (ЗПРПМ чл. 72к, ал. 5); „от наредбата“ in a law, „по ал. 1“ or „, издадена …“ after it, or
+  alone (ЗЧАВ чл. 9а, 10а, 34е): never the citing law's articles.
+- A longer title than the registry's: „от Закона за статистиката на вътресъюзната търговия със
+  стоки“ (ЗЗМФОЩПЗН ДР § 1, т. 6) is not the Закона за статистиката.
+- A designator run into its preposition, „посоченивчл. 100, ал. 2 и 3“ (ЗАПСМП чл. 102, ал. 1).
+- ЗАПСМП's scan prints the first алинея of its articles „(Г)“: read as „(1)“ (чл. 41, 78, 91
+  „по ал. 1“ were dangling).
+- A list with its comma left out or its „и“ run into the number: „по реда на чл. 149 149а
+  и149б от Закона за публичното предлагане …“ (ЗПСК чл. 32, ал. 1, т. 5), „по чл. 72, ал. 1,
+  т. 1 4 и 5 от Данъчно-осигурителния процесуален кодекс“ (ЗПСК ДР § 11в).
+- An article range with its dash lost: „чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024, 37 - 44 …“ (ЗПК
+  чл. 4, ал. 3, ДВ бр. 18/2010) is чл. 20 – 24 when the act has both ends and the members around
+  it lie below and above (`lost-dash` covered points only, and kept the finding).
+
+Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
+an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
+ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of
+ЗВ's own); OCR in ЗСН, ЗУКТС, ЗКС (1991), ЗЗ (2001) and ЗАПСМП чл. 57 („иЗ“).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

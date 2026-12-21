@@ -753,6 +753,23 @@ def _relative_bases(
     return []
 
 
+def _lost_dash_arts(quote: str, n: int, exists: Callable[[Path], bool]) -> list[Path] | None:
+    """The articles a – b of a list member „ab“ whose dash was lost, when the act has both,
+    and the members before and after it in the list lie below a and above b."""
+    m = re.search(rf"(\d+)[а-я]?\s*,\s*{n}\s*,\s*(\d+)", quote)
+    if m is None:
+        return None
+    digits = str(n)
+    for k in range(1, len(digits)):
+        a, b = int(digits[:k]), int(digits[k:])
+        if digits[k] == "0" or not int(m.group(1)) < a < b < int(m.group(2)) or b - a > 30:
+            continue
+        arts = [(Segment(t="art", n=x),) for x in range(a, b + 1)]
+        if exists(arts[0]) and exists(arts[-1]):
+            return [q for q in arts if exists(q)]
+    return None
+
+
 def _same_number(a: Segment, b: Segment) -> bool:
     """The same article, or the same § whatever part of its act it was placed in."""
     return (a.t, a.n, a.s, a.sup) == (b.t, b.n, b.s, b.sup) and (a.t == "sec" or a == b)
@@ -1680,6 +1697,24 @@ def extract_refs(
                     }
                     if len(alts) == 1:
                         path = alts.pop()
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and len(path) == 1
+                    and path[0].t == "art"
+                    and not path[0].s
+                    and not exists(path)
+                    and (lost := _lost_dash_arts(text[start:end], path[0].n, exists)) is not None
+                ):
+                    # "с изключение на разпоредбите на чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024,
+                    # 37 - 44, 46 …" (ЗПК чл. 4, ал. 3, ДВ бр. 18/2010): „20 – 24“ with its dash
+                    # lost, between 13 and 37; no article is numbered 2024
+                    for q in lost:
+                        out.append(
+                            RefMatch(start, end, text[start:end], kind, target_act, act_text, q)
+                        )
+                    continue
                 if same_act and in_annex(path) and len(src) == 1 and path != p:
                     # "… т. 6, 9 и 11" in the text of an annex read as one unit (ЗОП,
                     # приложение № 5, a table): points of it we do not have, not missing ones

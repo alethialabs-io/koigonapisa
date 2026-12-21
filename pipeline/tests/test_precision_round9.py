@@ -222,3 +222,13 @@ def test_a_list_with_a_comma_left_out(
     чл. 72, ал. 1, т. 1)."""
     refs = _refs(text, "chl-32/al-1/t-5", registry, act="zpsk")
     assert {r.act for r in refs} == {act} and [s for _, s in _cited(refs)] == cited
+
+
+def test_an_article_range_with_its_dash_lost(registry: Registry) -> None:
+    """ЗПК чл. 4, ал. 3 (ДВ бр. 18/2010): „чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024, 37 - 44 …“
+    is чл. 20 – 24; no article is numbered 2024 (the export's „За проверка“, false)."""
+    have = {f"chl-{n}" for n in range(1, 60)}
+    text = "с изключение на разпоредбите на чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024, 37 - 44, 46"
+    refs = _refs(text, "chl-4/al-3", registry, exists=lambda p: path_slug(p) in have)
+    got = [s for _, s in _cited(refs)]
+    assert "chl-2024" not in got and [f"chl-{n}" for n in range(20, 25)] == got[5:10]

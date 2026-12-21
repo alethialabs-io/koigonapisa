@@ -978,6 +978,29 @@ def defer_to_pending(groups: list[Group]) -> list[Group]:
         if not later:
             out.append(g)
             continue
+        # "В чл. 18: … Създава се нова ал. 4: … Досегашните ал. 4, 5, 6 и 7 стават съответно
+        # ал. 5, 6, 7 и 8." (ДВ бр. 14/2018, § 10, ЗБЛД), where ал. 6 and 7 wait for 1.01.2019
+        # (бр. 101/2016): a renumbering that waits takes the § 's other ops on that article
+        # with it, or the new ал. 4 goes in alone and the old ones move twice
+        moved = {
+            t[:1]: date
+            for date, ops in later.items()
+            for loc in ops
+            if loc.op.kind == "renumber"
+            for t in loc.op.targets
+            if t
+        }
+        if moved:
+            stay: list[Located] = []
+            for loc in keep:
+                arts = {t[:1] for t in loc.op.targets if t} & set(moved)
+                if arts and loc.op.kind in ("insert", "renumber", "repeal", "replace"):
+                    later.setdefault(max(moved[a] for a in arts), []).append(loc)
+                else:
+                    stay.append(loc)
+            keep = stay
+            for date in later:
+                later[date].sort(key=lambda x: next(i for i, y in enumerate(g.ops) if y is x))
         if keep:
             out.append(replace(g, ops=keep))
         for k, (date, ops) in enumerate(sorted(later.items())):
@@ -2333,6 +2356,36 @@ def build_references(
             return None
         return found[-1].act, found[-1].act_text
 
+    def writers_own_sec(m: Any, change: Any) -> Any:
+        """ "… чл. 192в и § 139 от преходните и заключителните разпоредби на Закона за водите"
+        (ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“), written by § 132 of the Закон за изменение и
+        допълнение на Закона за водите (ДВ бр. 65/2006): a § of the act it amends numbered
+        past the § that writes it is the amending law's own (its ПЗР runs on after its §§
+        on that act); not a unit of the act named."""
+        if (
+            change is None
+            or m.act in (c.slug, UNRESOLVED)
+            or len(m.path) != 1
+            or m.path[0].t != "sec"
+            or not change.by
+            or change.by[0].t != "sec"
+            or change.by[0].n < 50
+            or m.path[0].n <= change.by[0].n
+        ):
+            return m
+        src = c.history.sources.get(change.source)
+        if src is None or src.seed or src.ks:
+            return m
+        named = registry.get(m.act)
+        forms = {named.title, named.genitive, *named.forms}
+        if not any(
+            re.search(r"\bизменение(?:\s+и\s+допълнение)?\s+на\s+" + re.escape(f), src.title,
+                      re.IGNORECASE)
+            for f in forms if f
+        ):  # fmt: skip
+            return m
+        return replace(m, act=UNRESOLVED, act_text=src.title)
+
     for slug, recs in c.history.versions.items():
         if slug in spent:
             continue
@@ -2358,6 +2411,7 @@ def build_references(
                 basis_has=law_has(rec.start),
                 crimes_of=crimes_lead(rec.node.path, rec.start),
             ):
+                m = writers_own_sec(m, rec.node.change)
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])
                 meta.setdefault(key, (m, m.start))

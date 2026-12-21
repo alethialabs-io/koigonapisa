@@ -56,10 +56,13 @@ def _clean(tok: str) -> bool:
 #: „Държавен вестник“. Цена 10 лв.“ (бр. 20/1995, § 3)
 _PRICE_IN_RE = re.compile(r"(?<=[а-я,])\s+Цена\s+\d+(?:,\d\d)?\s+лв\.\s+(?=[а-я])")
 _PRICE_END_RE = re.compile(r"(?<=[.“”])\s+Цена\s+\d+(?:,\d\d)?\s+лв\.\s*$")
+#: "§ 5. Член 9 се изменя така: Цена 10 лв. „Чл. 9. (1) …" (ДВ бр. 65/1995, ЗМСМА): the price
+#: between an instruction and its new text
+_PRICE_COLON_RE = re.compile(r"(?<=:)\s+Цена\s+\d+(?:,\d\d)?\s+лв\.\s+(?=„)")
 
 
 def repair_line(line: str) -> str:
-    out = _PRICE_END_RE.sub("", _PRICE_IN_RE.sub(" ", line))
+    out = _PRICE_END_RE.sub("", _PRICE_IN_RE.sub(" ", _PRICE_COLON_RE.sub(" ", line)))
     out = _GLUED_RE.sub(r"\1 \2", out)
     out = _GLUED_NEXT_RE.sub("11, ", out)
     out = _SHI_RE.sub(r"\g<1>11 и", out)
@@ -69,7 +72,7 @@ def repair_line(line: str) -> str:
 #: a § sign OCR read as „5“, „6“ or „8“: „5 6. Член 16 се изменя така:“, „58. В
 #: преходните …“, „810. Поземлените комисии …“ (ДВ бр. 26/2001); taken as § N only when N is
 #: the number the act's own §§ have reached
-_SEC_SIGN_RE = re.compile(r"(?:(?<=^)|(?<=[.;:“”]\s))[568]\s?(\d{1,2})\.\s+(?=[А-Я„])")
+_SEC_SIGN_RE = re.compile(r"(?:(?<=^)|(?<=[.;:“”]\s))[568]\s?(\d{1,3})\.\s*(?=[А-Я„])")
 _SEC_RE = re.compile(r"^§\s*(\d+)\.")
 
 

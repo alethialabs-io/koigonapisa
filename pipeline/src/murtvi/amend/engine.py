@@ -1005,6 +1005,15 @@ class ActState:
             if a in out:
                 k = out.index(a) + 1
                 out[k:k] = [p for p in inner if p not in out]
+            if op.kind == "repeal":
+                # "Членове 45а – 45в се отменят." (ДВ бр. 22/2010, § 39, ЗКВНВП), where чл. 45в
+                # went in 2007: an end already repealed is no member, as one inside is not
+                ends = [e for e in (a, b) if (n := self.get(e)) is not None and n.status == "live"]
+                if ends or inner:
+                    out = [
+                        p for p in out
+                        if p not in (a, b) or p in ends
+                    ]  # fmt: skip
         return out
 
     def _resolve(self, t: Path, step: Step) -> Path:

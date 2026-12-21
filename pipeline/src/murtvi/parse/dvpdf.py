@@ -418,7 +418,36 @@ def ocr_glue(line: str) -> str:
         line,
     )
     line = re.sub(r"(\b(?:чл|ал|т)\.\s*\d+[а-я]?),(?=(?:ал|т)\.)", r"\1, ", line)
-    return re.sub(r"(\b(?:ал|т)\.\s*)Г(е)(?=\s)", r"\g<1>1 \2", line)
+    line = re.sub(r"(\b(?:ал|т)\.\s*)Г(е)(?=\s)", r"\g<1>1 \2", line)
+    return _ocr_lists(line)
+
+
+#: a list of a designator's numbers (ЗСН чл. 13, ал. 2 „т. 1,2и4“)
+_NUMS = r"(\b(?:ал|т|чл)\.\s*\d+(?:(?:,\s*|\s+и\s+)\d+)*)"
+
+
+def _ocr_lists(line: str) -> str:
+    """Lists of numbers the OCR ran together or misread (precision round 10): „ал, 2и Зи чл.
+    14“ (ЗУКТС чл. 16, т. 2, ДВ бр. 21/1990: „ал. 2 и 3 и чл. 14“), „т. 1,2и4“ (ЗСН чл. 13,
+    ал. 2, ДВ бр. 34/2001), „точки Ти 2 иал. 2“ (ЗКС чл. 12, ал. 1, т. 7, ДВ бр. 67/1991:
+    „точки 1 и 2 и ал. 2“), and a § read as 5, 6 or 8 in a citation, „по реда на 8 3, ал. 3“,
+    „чл. 3, ал. 2 и 8 4, подават“, „по 6 4, ал. 2“ (ЗСН ПЗР § 4, ЗЗ ПЗР § 3, ДВ бр. 42/2001)."""
+    line = re.sub(r"(\b(?:чл|ал|т)),(?=\s*\d)", r"\1.", line)
+    line = re.sub(r"(\b(?:точки|т\.))\s*[ТГ|]и\s*(?=\d)", r"\1 1 и ", line)
+    line = re.sub(r"(?<![А-Яа-я])и(?=(?:чл|ал|т)\.\s*\d)", "и ", line)
+    for _ in range(8):
+        was = line
+        line = re.sub(_NUMS + r",(?=\d)", r"\1, ", line)
+        line = re.sub(_NUMS + r"и\s*(?=\d|З(?:и|[\s,;.]|$))", r"\1 и ", line)
+        line = re.sub(_NUMS + r"(\s+и\s+)З(?=и|[\s,;.]|$)", r"\1\g<2>3", line)
+        line = re.sub(_NUMS + r"и\s*(?=(?:чл|ал|т)\.)", r"\1 и ", line)
+        if line == was:
+            break
+    return re.sub(
+        r"(\s(?:на|по|от|в|и))\s[568]\s(\d{1,2})(?=,\s*ал\.|[,.;]\s|\s+(?:и|от)\s)",
+        r"\1 § \2",
+        line,
+    )
 
 
 def sections_read_as_digits(lines: list[str]) -> list[str]:

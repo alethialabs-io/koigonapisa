@@ -127,6 +127,18 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     ):
         stack[-1].payload[-1] = line[:-1].rstrip()
         return 1
+    # "§ 10. Член 9 се изменя така: „Чл. 9. … 6. изготвя … за съответната година“; / 7.
+    # определя …" (ДВ бр. 98/2008, ЗС): a quote closed in the middle of a list of points, the
+    # point after it in lower case, numbered on
+    if (
+        depth <= 0
+        and stack
+        and line.endswith("“;")
+        and (pm := re.match(r"„?(\d+)\.\s+[а-я]", line)) is not None
+        and re.match(rf"{int(pm.group(1)) + 1}\.\s+[а-я]", nxt)
+    ):
+        stack[-1].payload[-1] = line[:-2].rstrip() + ";"
+        return 1
     # "§ 58. Създават се чл. 63а - 63г: „Чл. 63а. … Чл. 63в. … ал. 1.“ / Чл. 63г. (1) …"
     # (ДВ бр. 70/2008, ЗПБ): the quote closed one article early; the next article of the
     # new ones follows it
@@ -214,14 +226,30 @@ def _new_head_on_line(lines: list[str]) -> list[str]:
 _SEC_RUN_IN_RE = re.compile(r"(?<=[.;“])\s+(?=§\s*(\d+)\.\s+[А-Я„])")
 
 
+#: "4. Създават се ал. 5, 6, 7, 8, 9, 10, 11 и 12: „(5) Специализираната комисия …" (ДВ бр.
+#: 26/2003, § 34, ЗПУ чл. 59), „(6) …“ on the lines below: new алинеи opened on the line of
+#: the instruction that creates them
+_PARAS_ON_LINE_RE = re.compile(
+    r"^(?P<head>(?:§\s*\d+[а-я]?\.\s*|\d+\.\s*|[а-я]{1,2}\)\s*)?[^„“]*?"
+    r"(?:(?:[Сс]ъздава(?:т)?\s+се|се\s+създава(?:т)?)\s+(?:нови\s+|нова\s+)?ал\.\s*[^„“:]*"
+    # "§ 5. Член 9 се изменя така: „Чл. 9. (1) …" (ДВ бр. 65/1995, ЗМСМА), its ал. 2 – 4 below
+    r"|(?:Член|Чл\.)\s*\d+[а-я]?\s+се\s+изменя\s+така\s*):)"
+    r"\s+(?P<new>„(?:\(\d+[а-я]?\)|Чл\.\s*\d+[а-я]?\.\s+\(\d+\))\s.*)$"
+)
+
+
 def _sec_run_in(lines: list[str]) -> list[str]:
     """ "§ 34. В чл. 74 ал. 2 се отменя. § 35. Член 75 се изменя така:" (ДВ бр. 18/2003, ЗННД):
-    the act's next § run into the line of the one before, outside quotes."""
+    the act's next § run into the line of the one before, outside quotes; also into the last
+    line of new text („„7. … хората.“ § 11. В чл. 23 …“, ДВ бр. 26/2003, ЗПУ). New алинеи
+    opened on their instruction's line, continued below, get a line of their own."""
     out: list[str] = []
     last = 0
     for x in lines:
-        if m := _SEC_RE.match(x):
+        m = _SEC_RE.match(x)
+        if m:
             last = int(m[1])
+        if m or (last and x.startswith("„")):
             parts, pos = [], 0
             for r in _SEC_RUN_IN_RE.finditer(x):
                 if int(r[1]) == last + 1 and _quote_balance(x[: r.start()]) == 0:
@@ -229,9 +257,16 @@ def _sec_run_in(lines: list[str]) -> list[str]:
                     pos = r.end()
                     last += 1
             out += [*parts, x[pos:]]
-            continue
-        out.append(x)
-    return out
+        else:
+            out.append(x)
+    res: list[str] = []
+    for x in out:
+        p = _PARAS_ON_LINE_RE.match(x)
+        if p is not None and _quote_balance(p["new"]) > 0:
+            res += [p["head"], p["new"]]
+        else:
+            res.append(x)
+    return res
 
 
 def split_instructions(lines: list[str]) -> list[Instruction]:

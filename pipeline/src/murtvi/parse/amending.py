@@ -1268,6 +1268,46 @@ _HEADING_RENUMBER_WHOLE_RE = regex.compile(
 )
 
 
+#: "Досегашните глави шеста, седма, осма и девета стават съответно седма, осма, девета и
+#: десета." (ДВ бр. 110/1996, § 13, ЗТТИ): several headings of one kind at once
+_HEADINGS_RENUMBER_RE = regex.compile(
+    r"^[Дд]осегашните\s+(?P<k>глави|раздели|дялове)\s+(?P<a>[^„“:;]+?)\s+стават\s+"
+    r"(?:съответно\s+)?(?:(?:глави|раздели|дялове)\s+)?(?P<b>[^„“:;]+?)\s*\.?\s*$"
+)
+_HEADING_WORD = {"глави": "глава", "раздели": "раздел", "дялове": "дял"}
+
+
+def _ordinal_headings(word: str, text: str) -> list[Segment] | None:
+    """„шеста, седма, осма и девета“ → the chapters; „двадесет и трета“ stays one."""
+    out: list[Segment] = []
+    for chunk in (c.strip() for c in text.split(",")):
+        while chunk:
+            ph = parse_heading(f"{word} {chunk}")
+            if ph is None:
+                return None
+            out.append(ph[0])
+            rest = ph[1].strip()
+            if rest.startswith("и "):
+                chunk = rest[2:].strip()
+            elif rest:
+                return None
+            else:
+                chunk = ""
+    return out
+
+
+def _headings_renumber(text: str) -> tuple[list[Path], list[Path]] | None:
+    """Several chapters (раздели, дялове) renumbered at once, paired in order."""
+    m = _HEADINGS_RENUMBER_RE.match(text.strip())
+    if m is None:
+        return None
+    word = _HEADING_WORD[m["k"]]
+    a, b = _ordinal_headings(word, m["a"]), _ordinal_headings(word, m["b"])
+    if not a or not b or len(a) != len(b) or word != "глава":
+        return None  # a раздел or дял would need its outer heading
+    return [(x,) for x in a], [(x,) for x in b]
+
+
 def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
     """A heading that gets a new number: a дял of its част, a раздел of its глава, a глава."""
     m = _HEADING_RENUMBER_RE.match(text.strip())
@@ -1589,6 +1629,9 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
             return [AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
                             targets=[(ha[0],), *ends], to=[(hb[0],)], payload=payload,
                             note="whole heading")], ctx  # fmt: skip
+    if (hrs := _headings_renumber(text)) is not None:
+        return [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=hrs[0],
+                        to=hrs[1])], ctx  # fmt: skip
     if (hr := _heading_renumber(text, ctx)) is not None:
         src_h, dst_h = hr
         hops = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],

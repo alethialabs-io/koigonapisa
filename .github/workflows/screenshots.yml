@@ -31,7 +31,6 @@ jobs:
             ["act", "/akt/zsv"],
             ["ranking", "/aktove"],
             ["reader", "/akt/gpk/tekst"],
-            ["labyrinth", "/labirint"],
             ["decree-check", "/proveri/np"],
           ];
           const sizes = [["desktop", { width: 1440, height: 900 }, 2], ["phone", { width: 390, height: 844 }, 3]];

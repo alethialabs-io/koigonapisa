@@ -10,7 +10,6 @@
     "label": "Main navigation",
     "home": "Home",
     "acts": "Acts",
-    "graph": "Labyrinth",
     "method": "Methodology",
     "data": "Data",
     "ai": "For AI",
@@ -29,7 +28,9 @@
     "join": "Join",
     "contribute": "Contribute",
     "support": "Support",
-    "committees": "By committee"
+    "committees": "By committee",
+    "check": "Check",
+    "searchField": "Search the texts"
   },
   "demo": {
     "banner": "Demo data — fictional acts",
@@ -164,7 +165,11 @@
     "numbers": "At a glance",
     "chapterCount": "{provisions, plural, one {# provision} other {# provisions}}{problems, plural, =0 {} one { · # problem} other { · # problems}}",
     "automatic": "automatic",
-    "aiSteps": "{count, plural, one {# amendment applied with AI} other {# amendments applied with AI}}, checked by a deterministic gate; the findings they touch are at most “Signal”"
+    "aiSteps": "{count, plural, one {# amendment applied with AI} other {# amendments applied with AI}}, checked by a deterministic gate; the findings they touch are at most “Signal”",
+    "dayLabel": "As of",
+    "dayToday": "Today",
+    "dayIssue": "the text after {issue}",
+    "dayNow": "the text as of the data date"
   },
   "inspector": {
     "eyebrow": "Proof inspector",
@@ -207,50 +212,6 @@
     "noIssue": "entry into force",
     "open": "Change date",
     "close": "Hide"
-  },
-  "graph": {
-    "title": "Where does the law lead?",
-    "lede": "Pick a provision and follow its references step by step.",
-    "search": "Provision or act",
-    "searchPlaceholder": "e.g. чл. 84а, ал. 4 ЗДСл",
-    "noMatch": "No such provision.",
-    "loading": "Loading…",
-    "acts": "Acts with the most dead references",
-    "act": "Act",
-    "dead": "Dead references",
-    "check": "To check",
-    "from": "Provision",
-    "to": "Points to",
-    "state": "State",
-    "allActs": "All acts",
-    "ok": "Reference",
-    "defect": "Dead reference",
-    "probable": "Probable",
-    "proven": "Confirmed by a lawyer",
-    "signal": "To check",
-    "back": "What cites this?",
-    "view": "View",
-    "diagram": "Diagram",
-    "list": "List",
-    "canvas": "Diagram of the references from {label}",
-    "expand": "Show the references of {label}",
-    "collapse": "Hide the references of {label}",
-    "more": "{n} more",
-    "moreLabel": "Show {n} more references",
-    "open": "Open {label}",
-    "startHere": "Start from {label}",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fit": "Show the whole diagram",
-    "leads": "Leads to",
-    "citers": "Cited by",
-    "via": "from {label}",
-    "none": "On this day the provision refers nowhere.",
-    "noDead": "On this day the act has no dead references.",
-    "noCiters": "No provision cites this one.",
-    "notFound": "No such provision in the data.",
-    "finding": "See the problem",
-    "end": "The path ends here"
   },
   "finding": {
     "eyebrow": "Finding",
@@ -422,7 +383,6 @@
         "act": "An act",
         "ranking": "Ranking",
         "reader": "Text on a date",
-        "labyrinth": "Labyrinth",
         "decree-check": "Decree check"
       },
       "shotSize": {
@@ -785,7 +745,12 @@
     "failedOf": "{failed} of {steps}",
     "deliberateTitle": "Deliberate references to repealed text",
     "deliberateText": "References the rule judges defective that the legislator wrote or left on purpose: „по отменения чл. …“ (naming the repealed provision), a transitional provision enacted after the repeal, a repeal by the same act that amends the citing text, a provision re-created by the same act, words older than the cited act (naming its predecessor), and a text that ends before its target starts. We count and list them here, never in the findings count or the health. Each keeps its kernel verdict.",
-    "deliberateNone": "None."
+    "deliberateNone": "None.",
+    "view": {
+      "izvor": "Source of the text",
+      "znamenateli": "Denominators",
+      "umishleni": "Deliberate references"
+    }
   },
   "changes": {
     "eyebrow": "Amendments",
@@ -813,8 +778,8 @@
     "compare": "Compare"
   },
   "search": {
-    "title": "Search",
-    "lede": "Search every version of every provision. Words match in any form („договор“ also finds „договорите“). A citation such as „чл. 45 ЗЗД“ goes straight to the provision.",
+    "title": "Search the texts",
+    "lede": "Finds words in any form, in every version. A citation such as „чл. 45 ЗЗД“ opens the provision itself.",
     "placeholder": "срок за обжалване, глоба, чл. 78а ГПК",
     "submit": "Search",
     "jump": "Citation:",
@@ -825,7 +790,9 @@
     "prev": "← Previous",
     "next": "Next →",
     "page": "{page} of {pages}",
-    "partial": "No provision contains every word. Showing the closest matches."
+    "partial": "No provision contains every word. Showing the closest matches.",
+    "byName": "Looking for a law by name?",
+    "byNameLink": "See the acts"
   },
   "reader": {
     "eyebrow": "Text",
@@ -874,6 +841,46 @@
     "digest": "What changed (Markdown)",
     "none": "No broken references found.",
     "signals": "{count, plural, one {and # range with a signal (a provision inside a working range), apart from the count} other {and # ranges with a signal (provisions inside working ranges), apart from the count}}",
-    "footer": "Information, not legal advice. A „probable“ finding was found automatically and has not been checked by a lawyer; nothing becomes „Proven“ without legal review. What each tier means: /metodologia."
+    "footer": "Information, not legal advice. A „probable“ finding was found automatically and has not been checked by a lawyer; nothing becomes „Proven“ without legal review. What each tier means: /metodologia.",
+    "col": {
+      "reference": "Reference",
+      "act": "Act",
+      "kind": "Kind",
+      "tier": "Tier",
+      "since": "Broken since",
+      "dv": "SG",
+      "committee": "Committee"
+    }
+  },
+  "list": {
+    "sections": "Views of the acts",
+    "filters": "Filters",
+    "name": "Name",
+    "namePlaceholder": "Abbreviation or title",
+    "apply": "Show",
+    "clear": "Clear",
+    "all": "all",
+    "vid": "Kind",
+    "kurirani": "curated",
+    "avtomatichni": "automatic",
+    "problemi": "Problems",
+    "da": "any",
+    "yurist": "„Proven“",
+    "veroyatno": "„Probable“",
+    "za-proverka": "„To check“",
+    "ne": "none",
+    "komisia": "Committee",
+    "akt": "Act",
+    "godina": "Promulgated",
+    "godinaBroken": "Broken since",
+    "tier": "Tier",
+    "pages": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "page {page} of {pages}",
+    "range": "{from}–{to} of {total}",
+    "empty": "Nothing matches the filters.",
+    "searchText": "Search the texts of the laws for „{q}“",
+    "sortBy": "Sort by {col}"
   }
 }

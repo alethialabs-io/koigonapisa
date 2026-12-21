@@ -127,3 +127,11 @@ def test_a_new_zone_named_as_a_section() -> None:
                     "„Допълнителни разпоредби", "§ 1. А.", "§ 2. Б.“"])  # fmt: skip
     assert ok == [True]
     assert (t["dr/par-1"], t["dr/par-2"]) == ("А.", "Б.")
+
+
+def test_new_words_opened_with_a_closing_quote() -> None:
+    """ДВ бр. 45/1995, § 18: „… думите „е необходимо …“ се заменят с думите “ със заповед на
+    министъра …“.“"""
+    ok, t = _texts(["§ 1. В чл. 12, ал. 1 думите „Две.“ се заменят с думите “ Двадесет.“."])
+    assert ok == [True]
+    assert t["chl-12/al-1"] == "Едно. Двадесет. Три. Четири. Пет."

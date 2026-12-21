@@ -1427,6 +1427,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, note="annex")], ctx
     # "думите „…“ с заменят с „…“" (ДВ бр. 62/2019, § 5, т. 4, ЗКН): „се“ misprinted
     text = regex.sub(r"(?<=“)\s+с\s+(?=замен(?:я|ят)\s)", " се ", text)
+    # "… се заменят с думите “ със заповед на министъра …“." (ДВ бр. 45/1995, § 18, ЗСПЗЗ чл.
+    # 26): the new words opened with a closing quote
+    text = regex.sub(
+        r"(\bсе\s+заменя(?:т)?\s+(?:с|със)\s+(?:думите\s+|думата\s+)?)“\s*(?=[^„“]+“\W*$)",
+        r"\1„",
+        text,
+    )
     if payload and regex.search(r"\bсе\s+изменя(?:т)?\s+така\.$", text.rstrip()):
         # "Член 5 се изменя така." + its new text (ДВ бр. 102/2012, § 82, ЗЛПХМ)
         text = text.rstrip()[:-1] + ":"

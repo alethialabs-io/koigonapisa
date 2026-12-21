@@ -4,18 +4,7 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
-
-export interface NavItem {
-  href: string;
-  label: string;
-  /** Other paths that belong to the same section. */
-  also: string[];
-}
-
-/** Whether `pathname` is inside the section `item` stands for. Pure, for the tests. */
-export function inSection(pathname: string, item: Pick<NavItem, "href" | "also">): boolean {
-  return [item.href, ...item.also].some((p) => pathname === p || pathname.startsWith(`${p}/`));
-}
+import { inSection, type NavItem } from "@/lib/nav";
 
 /** The navigation links, the current section marked (primary colour, underline, aria-current). */
 export function NavLinks({ items, className = "" }: { items: NavItem[]; className?: string }) {

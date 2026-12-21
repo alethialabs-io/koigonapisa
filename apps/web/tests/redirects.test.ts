@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from "vitest";
-import { inSection } from "@/components/nav-links";
+import { inSection } from "@/lib/nav";
 import { removedPageRedirect } from "@/lib/redirects";
 
 const go = (path: string, q = "") => removedPageRedirect(path, new URLSearchParams(q));

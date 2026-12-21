@@ -1590,6 +1590,77 @@ by § 14's „Параграф 12 влиза в сила от 1 януари 201
 comes in elsewhere), ЗУКТС чл. 4а, ЗС чл. 9, т. 9, ЗМСМА чл. 9, ЗТТСТИ чл. 18а and ЗКВНВП чл. 45а –
 45в (this round's sample); OCR in ЗСН, ЗУКТС, ЗКС (1991), ЗЗ (2001) and ЗАПСМП чл. 57 („иЗ“).
 
+## ЗСПЗЗ (`scale-zspzz`)
+
+Held back on main (`export-2026-12-19-50719329612`, engine round 3) with 283 of 799 steps not
+applied (the diagnose, run 50738115292, lists 288, superseded ones among them): its base (ДВ бр.
+17/1991) and its amending laws of 1991 – 1993 are scans whose OCR lost the „§“ signs (read as
+„6“, „8“, „89“), and бр. 105/1992 and 48/1993 were not read at all. By issue: бр. 28/1992 53 of
+69, бр. 62/2010 31 of 58, бр. 98/1997 26 of 79, бр. 68/1999 25 of 43, бр. 45/1995 20 of 47 …;
+nearly every failure after 1992 was a later law's step on a unit the misread laws never made
+(чл. 10б, 10в, 37б – 37д, ПЗР § 4 – 4к).
+
+Hand-checked materials (`data/dvpdf/hand`, read from the page images on dv.parliament.bg and
+checked word by word against them, as engine round 3's; each `sources.json` entry names the
+issue, its PDF's sha256, the pages and what was set otherwise than printed):
+
+- the base, ДВ бр. 17/1991 (pp. 1 – 5): чл. 1 – 33, ДР § 1 – 2, ПЗР § 3 – 10;
+- the ЗИД of бр. 28/1992 (pp. 1 – 6: §§ 1 – 41, the new ПЗР § 3, 4, 4а – 4и, 7 – 15), бр.
+  46/1992, бр. 105/1992, бр. 48/1993 (pp. 1 – 2) and бр. 83/1993.
+
+Transcribed by subagents from 250 dpi tiles of the 150 ppi scans and spot-checked here against
+the page images. A material now also replaces the OCR's act whose title differs from its own by
+a letter or two (`pre2003._same_title`: бр. 105/1992, read „… изменение ка Закона …“). The
+pre2003 cut ran with `--only` on ЗСПЗЗ and ЗВСОНИ, which бр. 28/1992, § 40 amends too (scale
+run 50740808698, OCR, published to this branch).
+
+Engine rules, general, each tested (`pipeline/tests/test_zspzz.py`):
+
+- **„се добавя изречение второ:“** is „се създава изречение второ:“ (бр. 45/1995, § 27; бр.
+  98/1997, § 15); **„Накрая се създават нови изречения:“** go after the last (бр. 98/1997, §
+  13); **„В ал. 2 накрая се създава изречение: „…““** with no ordinal (бр. 106/2023, § 9, ЗКПО
+  чл. 209); **„последното изречение се заличава“** (бр. 98/1997, § 12).
+- **„след думите „Чужди държави“ се добавя съюзът „и“, а думите … се заличават“** (бр. 98/1997,
+  § 2).
+- **„В ал. 1 на § 4а …“**, „В ал. 2 на чл. 5 …“, „Точка 2 на ал. 1 …“: the unit of the unit
+  named after it, before the first quote only (бр. 105/1992, § 1).
+- **„Параграф 8 от преходните и заключителните разпоредби става § 16.“**, **„Член 10а става
+  чл. 10в и се изменя така:“** without „досегашният“ (бр. 28/1992, §§ 11, 37 – 39; бр. 48/1993,
+  § 6).
+- **a § of the act is a whole unit** in a cascade over §§ of one law („§ 36. … се създават нови
+  параграфи 8 … 15“, „§ 37. Параграф 8 … става § 16.“, бр. 28/1992): one group, the new §§ wait
+  for the old ones to move (`timeline._WHOLE`); only where the §§ meet (`_secs_meet`), so the new
+  ДР § 1 of бр. 33/2000, § 40 on ЗТТИ, beside its renamed zone's own § 1, joins no cascade.
+- **„… се създава глава пета „а“ с чл. 37б – 37д: “ Г л а в а“ / „пета“ / „„а ““** (бр.
+  99/2002, § 23): the chapter and its four articles, on which about 40 later steps depend.
+- **„Параграфи 4 – 4ж се изменят така:“** under „В преходните и заключителните разпоредби …“:
+  the range keeps its members though the targets took the zone (бр. 98/1997, § 29).
+- **„Създава се раздел „Допълнителни разпоредби“:“** with the zone's heading and §§ below (бр.
+  79/1996, § 20).
+- **„… се заменят с думите “ със заповед …“.“**: new words opened with a closing quote (бр.
+  45/1995, § 18).
+- **a lower-case point of new text after its lead-in** („(4) Когато … се установи, че:“ / „1. в
+  животновъдния обект … договорите се изменят …;“) is never an instruction (бр. 61/2015, § 10;
+  бр. 33/2024, § 5).
+
+Not modelled, documented: КС Решение № 12/1993 (ДВ бр. 64/1993) voids § 1 of the ЗИД of бр.
+48/1993 in the part that adds чл. 10, ал. 7, т. 2; КС Решения № 7 and 8/1995 (бр. 59/1995) void
+parts of §§ 4 and 20 of бр. 45/1995. Voiding part of an amending law's § is not modelled (as for
+ЗВСВОНИ); those texts stay as the laws enacted them.
+
+The 27 steps still not applied (of 829): бр. 68/1999 10 (fines in „лв.“ the text we hold does
+not have; two sentence numbers in чл. 14 and 17), бр. 99/2002 5 (чл. 19а, whose ал. 1 бр.
+98/1997, § 17 makes the article's text — „Алинея 1 става чл. 19а и се изменя така:“ is not read;
+бр. 48/1993's new § 18, whose clash with бр. 28/1992's § 18 is not resolved), бр. 98/1997 2, бр.
+62/2010 2, and one each in бр. 48/1993, 124/1997, 36/1998, 88/1998, 30/2006, 13/2007, 24/2007,
+70/2024. None is in a scan.
+
+Preview batches on this branch: 50741956161 (its publish ran before the cancel reached it:
+release export-2026-12-19-50741956161, superseded), 50751507532 (ЗСПЗЗ 3.3 %; without
+`_secs_meet` ЗТТСТИ lost 3 steps, and ЗКПО чл. 209, ал. 2 got a sentence insertion whose text
+was not found — both fixed, checked by diagnose of batch 50771624007: ЗТТСТИ 47 as on main, ЗКПО
+30 of 1081, one fewer), 50771624007 (cancelled when main moved to 33089523).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

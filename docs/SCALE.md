@@ -1805,6 +1805,10 @@ each read against ДВ; the laws named are where it was found.
   main, now are: 7 new findings, § 22 (entry into force) → §§ 12 – 18 (repealed by ДВ бр.
   113/1999, § 2), all hold.
 
+- **ЗУЗСО чл. 15, ал. 1** (engine round 4's sample): „… се означават с буква „д“ след буквения
+  индекс на устройствената зона“ — a letter written into an index or a code („след/пред/към …
+  индекс, код“) is no буква of a provision.
+
 First batch (scale run 50847389506, `export-2026-12-19-50847389506`, as of 19.12.2026, compared
 with main's `export-2026-12-19-50812159968`): 337 published, held back 4 (as main). Curated
 190 „Вероятно“ and 106 „За проверка“, as main. Automatic „Вероятно“ 355 → 354 (ЗКВНВП чл. 45а,

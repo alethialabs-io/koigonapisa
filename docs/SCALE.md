@@ -1812,6 +1812,22 @@ name and keeps its lines.
   words on the next line (ДВ бр. 107/1997, ЗОСОИ § 1 on ЗВСВОНИ; the latter step was read as
   nothing before).
 
+Final batch on main 87b54c31 merged (precision round 9, ЗСПЗЗ, seeds): scale run 50844560273,
+release `export-2026-12-19-50844560273` (as of 2026-12-19), compared with main's
+`export-2026-12-19-50812159968`: **339 published** (49 curated, 290 automatic; main 288),
+**held back 2** (main 4): ЗМДТ (158 of 799 steps, 19.8 %; see below) and ЗДЛ (no base on
+dv.parliament.bg). Newly published: **ЗУЗСО** (1 of 169 steps not applied, 0.6 %; 3 applied
+from gated AI proposals of `data/review/applier`: бр. 31/2018, §§ 2, 3, 18; the one left is т. 9,
+колона 6, ДВ's „на база“ for the print's „на базата на“) and **ЗВСВОНИ** (1 of 38, 2.6 %; 3 more
+not applied, superseded by the КС rulings that voided their laws whole). Curated acts: headline
+190 „Вероятно“ and 106 „За проверка“ as on main; no finding new, healed or changed, no provision
+with a new version. Automatic acts: 3 new findings, all „За проверка“ and all in the two new
+laws (ЗУЗСО ПЗР § 7, ал. 3 → ЗУТ чл. 121, ал. 1, repealed; ЗУЗСО чл. 15, ал. 1 → „б. „д““ of its
+own, dangling; ЗВСВОНИ ДР § 2, ал. 1 → ЗОбС ПЗР § 11, repealed); no other act changed. An
+earlier preview showed ЗДС чл. 3 voided wrongly (КС Решение № 11/2011 names „§ 52 от Закона
+за изменение …“, and the first § the ruling's text named elsewhere was taken); fixed before this
+batch: the § is the one the ruling's sentence names.
+
 **The denomination of 1999** (asked for ЗМДТ, optional): amounts under 1000 old leva in a text
 promulgated before 1999 are read in new leva too („от 50 до 150 лв. на 1 куб. м“ → „от 0,05 до
 0,15 лв.“, ЗМДТ чл. 101 of бр. 117/1997; the Закон за деноминация на лева, бр. 20/1999, from

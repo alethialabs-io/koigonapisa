@@ -22,7 +22,7 @@ and the Lean 4 kernel checks every finding.
 
 Data as of 19.12.2026. The 190 are „Вероятно“: kernel-checked, but not yet confirmed by a lawyer.
 Another 106 references are „За проверка“ and are not counted.
-These are the 49 acts we rebuild and check by hand. Another **288 laws in force** are built automatically from ДВ (88 176 references). Of their findings, 355 were checked against ДВ by AI and are „Вероятно“, and 122 stay „За проверка“ ([docs/SCALE.md](docs/SCALE.md)). Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
+These are the 49 acts we rebuild and check by hand. Another **290 laws in force** are built automatically from ДВ (88 311 references). Of their findings, 355 were checked against ДВ by AI and are „Вероятно“, and 125 stay „За проверка“ ([docs/SCALE.md](docs/SCALE.md)). Site: **[zakon.alethialabs.io](https://zakon.alethialabs.io)**.
 
 ## Why it matters
 

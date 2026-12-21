@@ -3223,12 +3223,34 @@ class ActState:
             self.nodes[moved.slug] = moved
             step.touched.append(moved.slug)
 
+    def _heading_of_named_articles(self, op: AmendOp) -> AmendOp:
+        """„Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.“ (ДВ бр. 50/2012, § 10, ЗТТСТИ)
+        where the rebuild numbers that chapter otherwise (its глава шеста, a step before it
+        missed): the chapter that holds the articles the instruction names, when the chapter
+        of that number holds none of them and one other chapter holds them all."""
+        heads = [t for t in op.targets if len(t) == 1 and RANK[t[0].t] < 0]
+        arts = [t for t in op.targets if len(t) == 1 and t[0].t == "art"]
+        if len(heads) != 1 or not arts or len(heads) + len(arts) != len(op.targets):
+            return op
+        h = self.get(heads[0])
+        nodes = [self.get(t) for t in arts]
+        if h is None or any(n is None for n in nodes):
+            return op
+        parents = {n.parent for n in nodes if n is not None}
+        if len(parents) != 1 or (parent := parents.pop()) is None or parent == h.slug:
+            return op
+        held = self.nodes.get(parent)
+        if held is None or len(held.path) != 1 or held.path[0].t != heads[0][0].t:
+            return op
+        return replace(op, targets=[held.path, *arts])
+
     def _repeal(self, op: AmendOp, change: Change, step: Step) -> None:
         if not op.targets and op.note == "zone heading":
             step.warnings.append("a zone's heading struck: a zone is no unit, nothing to apply")
             return
         if not op.targets:
             raise StepError("no target unit")
+        op = self._heading_of_named_articles(op)
         for t in op.targets:
             n = self.get(t)
             if n is None:

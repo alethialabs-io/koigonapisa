@@ -1807,8 +1807,15 @@ def _ks_amending(
         return replace(op, kind="revive", anchor=f"{int(mw['n'])}/{int(mw['y'])}")
     if op.kind != "unparsed" or op.note != "voids an amending provision":
         return op
-    m = _KS_AMENDING_RE.search(normalize_inline(" ".join(lines)))
+    ruling = normalize_inline(" ".join(lines))
+    m = _KS_AMENDING_RE.search(ruling)
     if m is None:
+        return op
+    # "§ 2 от Закона за изменение и допълнение на Закона за приватизация … (ДВ, бр. 20 от 2003
+    # г.) в частта, с която са създадени чл. 35г и чл. 35е …" (КС Решение № 5/2003, ЗПСК): only
+    # the units the ruling names, not every unit the § created (AI review round 9: чл. 35б)
+    in_part = re.match(r"\s*,?\s*в\s+частта", ruling[m.end() :]) is not None
+    if in_part and not op.targets:
         return op
     sec, item = int(m.group("sec")), m.group("item")
     point = [
@@ -1822,6 +1829,9 @@ def _ks_amending(
     if not point or any(loc.op.kind != "insert" or loc.op.sentence for loc in point):
         return op
     targets = [t for loc in point for t in loc.op.targets]
+    if in_part:
+        # the § only created units (checked above): the ones the ruling names are among them
+        targets = list(op.targets)
     raw = f"{m.group(0)}: {'; '.join(loc.op.raw for loc in point)}"
     return replace(op, kind="repeal", targets=targets, note="ks-voided", raw=raw)
 

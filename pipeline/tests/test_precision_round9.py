@@ -232,3 +232,55 @@ def test_an_article_range_with_its_dash_lost(registry: Registry) -> None:
     refs = _refs(text, "chl-4/al-3", registry, exists=lambda p: path_slug(p) in have)
     got = [s for _, s in _cited(refs)]
     assert "chl-2024" not in got and [f"chl-{n}" for n in range(20, 25)] == got[5:10]
+
+
+def test_a_chapter_repealed_with_its_articles_is_the_one_that_holds_them() -> None:
+    """ЗТТСТИ, ДВ бр. 50/2012, § 10: „Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.“,
+    where the rebuild numbers that chapter шеста: the chapter that holds чл. 19 and 19а goes,
+    not the глава седма that holds чл. 20 and 21 (AI review round 9: 7 false findings)."""
+    base = ["ЗАКОН", "за примерните препратки", "Глава шеста", "ФОНД", "Чл. 19. Едно.",
+            "Чл. 19а. Две.", "Глава седма", "ОБРАБОТКА", "Чл. 20. Три.", "Чл. 21. Четири.",
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    rep = [*ZID_HEAD, "§ 1. Глава седма „Фонд“ с чл. 19 и 19а се отменя.", *ZID_TAIL]
+    c = _consolidate(base, (50, "2012-07-03", rep))
+    assert c.failed == []
+    last = {k: v[-1].status for k, v in c.history.versions.items()}
+    assert (last["chl-19"], last["chl-19a"], last["glava-6"]) == ("repealed",) * 3
+    assert (last["chl-20"], last["chl-21"], last["glava-7"]) == ("live",) * 3
+
+
+def test_a_ruling_voids_only_the_units_of_a_paragraph_it_names() -> None:
+    """КС Решение № 5/2003 (ДВ бр. 39/2003): „§ 2 от Закона за изменение и допълнение на
+    Закона за приватизация … (ДВ, бр. 20 от 2003 г.) в частта, с която са създадени чл. 35г и
+    чл. 35е“: § 2 created чл. 35б – 35е; only 35г and 35е are void (ЗПСК чл. 32, ал. 1, т. 6 →
+    чл. 35б, AI review round 9, false)."""
+    from dataclasses import replace as dc_replace
+
+    from murtvi.export.build import consolidate_sources
+    from tests.test_sample_round5 import _src
+
+    title = "Закон за примерните препратки"
+    zid = "Закон за изменение и допълнение на Закона за примерните препратки"
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 35а. Едно.", "Заключителна разпоредба",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    created = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+               "§ 2. Създават се чл. 35б – 35е:", "„Чл. 35б. Б.", "Чл. 35в. В.", "Чл. 35г. Г.",
+               "Чл. 35д. Д.", "Чл. 35е. Е.“",
+               "Законът е приет от 39-о Народно събрание."]  # fmt: skip
+    ruling = ["Р Е Ш Е Н И Е № 5", "Конституционният съд РЕШИ:",
+              "Обявява за противоконституционен § 2 от Закона за изменение и допълнение на "
+              "Закона за примерните препратки (ДВ, бр. 20 от 2003 г.) в частта, с която са "
+              "създадени чл. 35г и чл. 35е от Закона за примерните препратки.",
+              "Председател: Румен Янков"]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=title, kind="zakon",
+        base=(_src("zpp", 15, "2002-02-21", title), base),
+        amendments=[(_src("zid20", 20, "2003-02-28", zid), created),
+                    (dc_replace(_src("ks39", 39, "2003-04-25", "Решение № 5 от 2003 г."),
+                                ks=True), ruling)],
+    )  # fmt: skip
+    v = c.history.versions
+    last = {k: v[k][-1].status for k in ("chl-35b", "chl-35v", "chl-35g", "chl-35d", "chl-35e")}
+    assert last == {"chl-35b": "live", "chl-35v": "live", "chl-35g": "voided",
+                    "chl-35d": "live", "chl-35e": "voided"}  # fmt: skip

@@ -1460,6 +1460,18 @@ The export's „За проверка“, besides:
   чл. 4, ал. 3, ДВ бр. 18/2010) is чл. 20 – 24 when the act has both ends and the members around
   it lie below and above (`lost-dash` covered points only, and kept the finding).
 
+Consolidation, from AI review round 9's false list:
+
+- **ЗТТСТИ** (ДВ бр. 50/2012, § 10): „Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.“, where
+  the rebuild numbers that chapter шеста (a step before it missed): the chapter repealed with
+  the articles it names is the one that holds them, when the chapter of that number holds none
+  of them and one other holds them all. Before, глава седма „Промишлена обработка“ went with
+  чл. 20 – 22 (7 false findings into чл. 21).
+- **ЗПСК** (КС Решение № 5/2003): „§ 2 от Закона за изменение и допълнение … (ДВ, бр. 20 от 2003
+  г.) в частта, с която са създадени чл. 35г и чл. 35е“ voids those two, not every article the §
+  created (чл. 35б was void; ЗПСК чл. 32, ал. 1, т. 6).
+- **ЗАПСМП** „(Г)“ for „(1)“ (above) also lets ДВ бр. 28/2000, § 36 rewrite чл. 91, ал. 1.
+
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
 ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of

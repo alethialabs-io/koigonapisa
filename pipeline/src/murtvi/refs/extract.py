@@ -277,6 +277,8 @@ _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+
 #: "предложение" or "изречение" the list of articles goes on without "чл."
 _BARE_ART_AFTER_RE = re.compile(r"(?:предложение|изречение)\s+\w+,\s*(\d+[а-я]?),\s*$")
 #: "по смисъла на т. 60, раздел 2.4, глава втора от „Насоки …“": a foreign numbering
+#: "с буква „д“ след буквения индекс" (ЗУЗСО чл. 15, ал. 1): a letter of an index or a code
+_INDEX_LETTER_RE = re.compile(r"\s+(?:след|пред|към|в)\s+(?:\w+\s+){0,2}(?:индекс|код|означени)")
 _FOREIGN_PART_RE = re.compile(r"\s*,\s*(?:раздел|глава|част)\s+\d+\.\d")
 #: "В част V, буква „а“, т. 1 кредиторът следва да посочи …" (ЗПК, приложения № 2 и 3): a
 #: part of a form the annex sets out; its points and letters are no units of the act
@@ -967,6 +969,11 @@ def extract_refs(
             # Регламент (ЕС) № 748/2012" (ЗГВ чл. 19, ал. 6) and "по смисъла на т. 60, раздел
             # 2.4, глава втора от „Насоки …“" (ЗПЗП ДР § 1, т. 54)
             pos = end + 2
+            continue
+        if cm.targets[-1].start[-1].t == "letter" and _INDEX_LETTER_RE.match(text, end):
+            # "… се означават с буква „д“ след буквения индекс на устройствената зона" (ЗУЗСО
+            # чл. 15, ал. 1): a letter written into a zone's index, not a буква of a provision
+            pos = end
             continue
         if md := _DOUBLE_LETTER_RE.match(text, end):
             end = md.end()

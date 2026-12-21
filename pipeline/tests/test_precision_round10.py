@@ -311,3 +311,17 @@ def test_two_annexes_replaced_whole_not_the_article_they_are_attached_to() -> No
         ("replace", "whole annex", [1], 2),
         ("replace", "whole annex", [2], 2),
     ]
+
+
+def test_a_letter_of_a_zones_index_is_no_citation(registry) -> None:  # type: ignore[no-untyped-def]
+    """ЗУЗСО чл. 15, ал. 1: „… се означават с буква „д“ след буквения индекс на
+    устройствената зона“ names a letter written into a zone's index, not a буква of a
+    provision (engine round 4's sample)."""
+    from murtvi.model import Segment
+    from murtvi.refs.extract import extract_refs
+
+    text = ("(1) Зоните се означават с буква „д“ след буквения индекс на устройствената зона, "
+            "а по буква „б“ се прилага ал. 2.")  # fmt: skip
+    src = (Segment(t="art", n=15), Segment(t="para", n=1))
+    got = [m.quote for m in extract_refs(text, act="zpp", src=src, registry=registry)]
+    assert not any("„д“" in q for q in got) and any("„б“" in q for q in got)

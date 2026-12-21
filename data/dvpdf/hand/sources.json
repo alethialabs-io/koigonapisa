@@ -21,6 +21,17 @@
   "title": "Законът за имуществото на Българската комунистическа партия, Българския земеделски народен съюз, Отечествения фронт, Димитровския комунистически младежки съюз, Съюза на активните борци против фашизма и капитализма и Българските професионални съюзи",
   "from": "read from the page images of the scan (its OCR loses чл. 4) and checked word by word against them; ДВ's straight quotes set as „“, its misprint „сз“ (чл. 4, ал. 2) kept"
  },
+ "1992-062-zid-zupgmzhsv.txt": {
+  "issue": "бр. 62/1992",
+  "idFileAtt": 269560,
+  "sha256": "c05d0deb3df84e334312a291cc81db933e994640359ca84bd5b2e1821ae33fbb",
+  "pages": [
+   1,
+   2
+  ],
+  "title": "Законът за изменение и допълнение на Закона за уреждане на жилищните въпроси на граждани с многогодишни жилищно-спестовни влогове",
+  "from": "read from the page images of the scan and checked word by word against them; its misprints kept; „Чл. 2 (1)“ printed without its dot set as „Чл. 2. (1)“"
+ },
  "1998-047-zdpnzrb.txt": {
   "issue": "бр. 47/1998",
   "idFileAtt": 189837,
@@ -89,6 +100,23 @@
   "title": "Законът за изменение и допълнение на Закона за статистиката",
   "from": "read from the page images (the issue's fonts carry no usable text layer) and checked word by word against them; the issue's other acts are read as before"
  },
+ "2001-096-zid-zrt.txt": {
+  "issue": "бр. 96/2001",
+  "idFileAtt": 138927,
+  "sha256": "6dae8a57c97a915f3635c883b28916d2f05e6c04eef220e8440758f70fd47929",
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "title": "Законът за изменение и допълнение на Закона за радиото и телевизията",
+  "from": "read from the page images (the issue's fonts carry no usable text layer) and checked word by word against them"
+ },
  "2001-099-zid-za.txt": {
   "issue": "бр. 99/2001",
   "idFileAtt": 139566,
@@ -121,5 +149,19 @@
   ],
   "title": "Законът за изменение и допълнение на Закона за чистотата на атмосферния въздух",
   "from": "read from the page images (the issue has no usable text layer; its OCR spoils the designators: „1Ва“, „180“, „306“, „55.“) and checked word by word against them"
+ },
+ "2001-110-zid-za.txt": {
+  "issue": "бр. 110/2001",
+  "idFileAtt": 142387,
+  "sha256": "b53c937a29ce6cd6837b807eee51dbdd52469594ada20f19bc82cb84aded6592",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "title": "Законът за изменение и допълнение на Закона за акцизите",
+  "from": "read from the page images (no usable text layer) and checked word by word against them; § 24's tariff rows set one a line"
  }
 }

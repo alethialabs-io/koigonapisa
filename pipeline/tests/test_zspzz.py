@@ -100,3 +100,30 @@ def test_a_par_renumbered_without_its_former_word() -> None:
     assert _targets(["§ 37. Параграф 8 от преходните и заключителните разпоредби става § 16.",
                      "§ 38. Параграф 18 става § 19."]) == [
         ("renumber", ["pzr/par-8"]), ("renumber", ["par-18"])]  # fmt: skip
+
+
+def test_a_range_of_pars_in_the_zone_named_above() -> None:
+    """ДВ бр. 98/1997, § 29, т. 1: „Параграфи 4 – 4ж се изменят така:“ under „В преходните и
+    заключителните разпоредби се правят …“: every § from 4 to 4ж."""
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+
+    tops = split_instructions([
+        "ЗАКОН", "за изменение на Закона за примерите",
+        "§ 1. В преходните и заключителните разпоредби се правят следните изменения:",
+        "1. Параграфи 4 – 4в се изменят така:", "„§ 4. А.", "§ 4а. Б.", "§ 4б. В.", "§ 4в. Г.“",
+        "Законът е приет от 38-о Народно събрание.",
+    ])  # fmt: skip
+    located, _ = ops_for_act(tops, own=True, target_title="Закон за примерите")
+    assert [len(x.op.ranges) for x in located] == [1]
+
+
+def test_a_new_zone_named_as_a_section() -> None:
+    """ДВ бр. 79/1996, § 20: „Създава се раздел „Допълнителни разпоредби“:“ and the zone's
+    heading and §§ 1, 2 and 2а below."""
+    assert _targets(["§ 20. Създава се раздел „Допълнителни разпоредби“:",
+                     "„Допълнителни разпоредби", "§ 1. А.", "§ 2. Б.", "§ 2а. В.“"]) == [
+        ("insert", ["par-1", "par-2", "par-2a"])]  # fmt: skip
+    ok, t = _texts(["§ 20. Създава се раздел „Допълнителни разпоредби“:",
+                    "„Допълнителни разпоредби", "§ 1. А.", "§ 2. Б.“"])  # fmt: skip
+    assert ok == [True]
+    assert (t["dr/par-1"], t["dr/par-2"]) == ("А.", "Б.")

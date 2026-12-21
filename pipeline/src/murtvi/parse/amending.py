@@ -709,6 +709,11 @@ def _sentence_deletes_last(ops: list[AmendOp], first: int) -> None:
 _LETTERED: list[tuple[Path, Path]] = []
 
 
+def _bare(p: Path) -> tuple[tuple[str, int, int, int], ...]:
+    """A path without the zones of its §§."""
+    return tuple((x.t, x.n, x.s, x.sup) for x in p)
+
+
 def _expand(targets: list[Target]) -> list[Path]:
     out: list[Path] = []
     for t in targets:
@@ -1508,6 +1513,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # разпоредби“ on the next line (ДВ бр. 87/1995, § 3, ЗВСВОНИ)
         text = f"Заглавието „{zp[1]}“ се изменя така: „{payload[0].strip(' „“.;')}“"
         payload = []
+    if (
+        payload
+        and (
+            zc := regex.match(
+                r"^(?:\d+\.\s*)?(?:[Сс]ъздава(?:т)?\s+се|[Сс]е\s+създава(?:т)?)"
+                r"\s+(?:нов\s+)?(?:раздел\s+)?„(?P<z>[^„“]*разпоредб[аи])“\s*:\s*$",
+                text.strip(),
+            )
+        )
+        and parse_zone(zc["z"]) is not None
+        and (
+            secs := [
+                m[1] for x in payload if (m := regex.match(r"^„?§\s*(\d+[а-я]?)\.", x.strip()))
+            ]
+        )
+    ):
+        # "Създава се раздел „Допълнителни разпоредби“:" + „Допълнителни разпоредби / § 1. …
+        # / § 2. … / § 2а. …“ (ДВ бр. 79/1996, § 20, ЗСПЗЗ): the zone with the §§ it sets out
+        named = secs[0] if len(secs) == 1 else ", ".join(secs[:-1]) + " и " + secs[-1]
+        text = f"Създават се „{zc['z']}“ с § {named}:"
     if (zm2 := _ZONE_RETITLED_RE.match(text.strip())) is not None:
         za, zb = parse_zone(zm2["a"] or zm2["a2"]), parse_zone(zm2["b"] or zm2["b2"])
         if za is not None and za == zb:
@@ -1595,8 +1620,10 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                 o.raw = said  # the words as ДВ prints them
     for o in ops:
         for a, b in _LETTERED:
-            ta = next((t for t in o.targets if t[len(t) - len(a) :] == a), None)
-            tb = next((t for t in o.targets if t[len(t) - len(b) :] == b), None)
+            # "1. Параграфи 4 – 4ж се изменят така:" under "В преходните и заключителните
+            # разпоредби …" (ДВ бр. 98/1997, § 29, ЗСПЗЗ): the targets took the zone since
+            ta = next((t for t in o.targets if _bare(t[len(t) - len(a) :]) == _bare(a)), None)
+            tb = next((t for t in o.targets if _bare(t[len(t) - len(b) :]) == _bare(b)), None)
             if ta is not None and tb is not None and ta[:-1] == tb[:-1]:
                 o.ranges.append((ta, tb))
     _LETTERED.clear()

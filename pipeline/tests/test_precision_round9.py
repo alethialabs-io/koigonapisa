@@ -305,3 +305,15 @@ def test_new_letters_in_one_pair_of_quotes_go_on_the_point_that_has_them() -> No
     v = c.history.versions
     assert {"chl-151/al-2/t-2/b-s", "chl-151/al-2/t-2/b-u/b-aa", "chl-151/al-2/t-2/b-ya"} <= set(v)
     assert not any(k.startswith("chl-151/al-2/b-") for k in v)
+
+
+def test_an_abbreviation_then_words_is_no_longer_title(registry: Registry) -> None:
+    """ППЗОП чл. 47, ал. 6: „В процедурите по чл. 18, ал. 1, т. 2 – 7 от ЗОП на етапа на
+    предварителен подбор се представят документите по чл. 39, ал. 2.“: the ЗОП, and чл. 39,
+    ал. 2 is the правилник's (the first batch of this round read the words after „ЗОП“ as a
+    title and „ал. 2“ alone: a new false „Вероятно“)."""
+    text = ("В процедурите по чл. 18, ал. 1, т. 2 – 7 от ЗОП на етапа на предварителен подбор се "
+            "представят документите по чл. 39, ал. 2.")  # fmt: skip
+    refs = _refs(text, "chl-47/al-6", registry, act="ppzop")
+    assert [s for _, s in _cited(refs)][-1] == "chl-39/al-2"
+    assert {a for a, _ in _cited(refs)[:-1]} == {"zop"}

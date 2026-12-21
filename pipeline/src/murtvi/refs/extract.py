@@ -464,7 +464,11 @@ def _act_tail(
     if (mc := _CURRENT_ACT_RE.match(text, at)) and (nm := registry.match_at(text, mc.end())):
         return nm.slug, nm.text, nm.end, False
     if nm := registry.match_at(text, at):
-        if (ml := _LONGER_TITLE_RE.match(text, nm.end)) is not None and ml["w"] not in _NOT_TITLE:
+        if (
+            re.match(r"(?:Закона?|Кодекса?)\s+(?:за|на)\s", nm.text)
+            and (ml := _LONGER_TITLE_RE.match(text, nm.end)) is not None
+            and ml["w"] not in _NOT_TITLE
+        ):
             # "по смисъла на чл. 1, ал. 4 от Закона за статистиката на вътресъюзната търговия
             # със стоки" (ЗЗМФОЩПЗН ДР § 1, т. 6): a longer title the registry does not hold,
             # not the Закона за статистиката
@@ -494,7 +498,9 @@ def _act_tail(
 
 #: a lower-case word after a registry title that goes on with the title ("… на вътресъюзната
 #: търговия със стоки"); the words that do not
-_LONGER_TITLE_RE = re.compile(r"\s+на\s+(?P<w>[а-я]{3,})(?:\s+(?:[а-я]+|„[^“]*“))*")
+_LONGER_TITLE_RE = re.compile(
+    r"\s+на\s+(?P<w>[а-я]{3,})(?:\s+(?!(?:се|са|е|и|или|както|по|при|от)\s)[а-я]+){0,4}(?=[\s,;.)]|$)"
+)
 _NOT_TITLE = frozenset({"територията", "основание", "срок", "сила", "лицата", "лице"})
 
 

@@ -1509,6 +1509,11 @@ The export's „За проверка“, besides:
 - A list with its comma left out or its „и“ run into the number: „по реда на чл. 149 149а
   и149б от Закона за публичното предлагане …“ (ЗПСК чл. 32, ал. 1, т. 5), „по чл. 72, ал. 1,
   т. 1 4 и 5 от Данъчно-осигурителния процесуален кодекс“ (ЗПСК ДР § 11в).
+- A longer title than the registry's is read only after a full title („Закона за …“), and
+  only lower-case words that do not run on into the sentence: the first batch of this round
+  read „по чл. 18, ал. 1, т. 2 – 7 от ЗОП на етапа на предварителен подбор се представят
+  документите по чл. 39, ал. 2“ (ППЗОП чл. 47, ал. 6) as a title and „ал. 2“ alone, a new
+  false „Вероятно“ in a curated act; fixed before the final batch.
 - An article range with its dash lost: „чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024, 37 - 44 …“ (ЗПК
   чл. 4, ал. 3, ДВ бр. 18/2010) is чл. 20 – 24 when the act has both ends and the members around
   it lie below and above (`lost-dash` covered points only, and kept the finding).

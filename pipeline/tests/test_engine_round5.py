@@ -159,3 +159,18 @@ def test_units_repealed_beside_a_renumbering() -> None:
         ("repeal", ["chl-19/al-4", "chl-19/al-5", "chl-19/al-6"], []),
         ("renumber", ["chl-19/al-7"], ["chl-19a/al-3"]),
     ]
+
+
+def test_the_full_stop_becomes_a_comma_without_naykraya() -> None:
+    """ДВ бр. 109/2001, § 2 on ЗМДТ: „В чл. 10, ал. 2 точката става запетая и се добавят думите
+    „с изключение на застроените земи – …“: the unit's final full stop, as „накрая точката
+    става запетая …“ (ДВ бр. 26/2001) reads."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "В чл. 10, ал. 2 точката става запетая и се добавят думите „с изключение на "
+        "застроените земи.“",
+        _Ctx(),
+        unit="par-2",
+    )
+    assert [(o.kind, o.new) for o in ops] == [("append-words", "с изключение на застроените земи.")]

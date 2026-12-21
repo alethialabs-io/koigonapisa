@@ -756,7 +756,7 @@ def article_units(root: ParsedUnit, annex: Annex) -> list[ParsedUnit]:
     ДВ бр. 153/1998, § 32 amends as „в приложение № 2 … в чл. 10, ал. 1 числото „10“ се
     заменя с „5““). Each unit's path is under the annex's (``pril-2/chl-10/al-1``); the
     articles go on numbering through the раздели, as a law's do."""
-    act = ParsedAct(type_word="", title="", kind="law")
+    act = ParsedAct(type_word="", title="", kind="other")
     b = _ActBuilder(act)
     lines = annex.lines
     k = 0

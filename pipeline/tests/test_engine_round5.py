@@ -89,7 +89,9 @@ def test_points_listed_under_a_letter_and_an_annexs_unit_after_a_comma() -> None
     ])  # fmt: skip
     assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
     live = _live(c)
-    assert live["chl-24/al-1/t-1"].text == "имотите на общините за имотите – публична общинска собственост;"
+    assert live["chl-24/al-1/t-1"].text == (
+        "имотите на общините за имотите – публична общинска собственост;"
+    )
     assert live["chl-24/al-1/t-2"].text.startswith("имотите на държавата за имотите – публична")
     assert live["chl-24/al-1/t-3"].status == "repealed"
     assert live["chl-24/al-2"].text == "Освобождаването по ал. 1, т. 1 и 2 е при условие."
@@ -116,7 +118,8 @@ def test_a_bare_number_of_old_leva_and_a_dash_typed_as_a_hyphen() -> None:
     assert live["chl-25/al-1"].text == "Наследник се наказва с глоба от 10 до 500 лв."
     assert live["chl-25/al-2"].text == "За джетове се заплаща данък 100 лв."
     assert live["chl-26/al-1"].text.startswith(
-        "Съветът се състои от представители на: Министерския съвет, министерствата, и")
+        "Съветът се състои от представители на: Министерския съвет, министерствата, и"
+    )
 
 
 def test_a_chapter_replaced_with_its_heading_on_the_instructions_line() -> None:

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DayScope } from "@/components/day";
+import { DayPicker } from "@/components/day-picker";
 import { Inspector } from "@/components/inspector";
 import { Container, JsonLd } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
@@ -62,12 +63,12 @@ export default async function ProvisionPage({ params }: { params: Params }) {
   const ts = await getTranslations("scrubber");
   const tr = await getTranslations("review");
   const tread = await getTranslations("reader");
-  const ta = await getTranslations("act");
   const references = refsUnder(act, units);
   const findings = findingsUnder(act, units);
   const cited = [...references, ...findings];
   const current = versionAt(unit, index.asOf);
   const parent = unit.parent ? act.units.find((u) => u.slug === unit.parent) : undefined;
+  const stops = stopsForActs(relatedActs(act));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -111,10 +112,10 @@ export default async function ProvisionPage({ params }: { params: Params }) {
         <p className="mt-1 text-text-secondary">{actTitle(act, lang)}</p>
         <p className="mt-4 flex flex-wrap gap-4 text-[13px] text-text-secondary">
           <Link className="mc-link" href={readerHrefOf(act, index.asOf, unit.slug)}>{tread("inText")}</Link>
-          <Link className="mc-link" href={`/labirint?from=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{ta("labyrinthLink")}</Link>
           <a className="mc-link" href={localePath(lang, `/akt/${slug}/${unitSlug}.md`)}>Markdown</a>
           <Link className="mc-link" href={`/pregled?target=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{tr("action")}</Link>
         </p>
+        <DayPicker stops={stops} lang={lang} />
         <div className="mt-10">
           <Inspector
             lang={lang}
@@ -127,7 +128,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
           />
         </div>
       </Container>
-      <Scrubber stops={stopsForActs(relatedActs(act))} lang={lang} labels={scrubberLabels(ts)} />
+      <Scrubber stops={stops} lang={lang} labels={scrubberLabels(ts)} />
     </DayScope>
   );
 }

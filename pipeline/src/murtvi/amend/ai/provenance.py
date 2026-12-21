@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, Any
 
@@ -71,8 +72,24 @@ def superseded(steps: Sequence[tuple[Group, Step]]) -> dict[int, dict[str, Any]]
         if s.ok and s.op.kind == "renumber"
     ]
     out: dict[int, dict[str, Any]] = {}
+    # a КС ruling that voided the whole amending law (a "revive" applied, its anchor the
+    # law's ДВ issue „87/1995“): the law's failed steps no longer matter from then on
+    revived = [
+        (j, g) for j, (g, s) in enumerate(steps)
+        if s.ok and s.op.kind == "revive" and re.fullmatch(r"\d+/\d+", s.op.anchor or "")
+    ]  # fmt: skip
+    for k, (gk, s) in enumerate(steps if revived else []):
+        if s.ok or gk.source.ks:
+            continue
+        issue = f"{gk.source.dv.number}/{gk.source.dv.year}"
+        hit = next(((j, g) for j, g in revived if j > k and steps[j][1].op.anchor == issue), None)
+        if hit is not None:
+            j, g = hit
+            out[k] = {"by": g.top_label or g.source.short, "source": g.source.id,
+                      "dv": f"бр. {g.source.dv.number}/{g.source.dv.year}",
+                      "inForce": g.in_force, "unit": "", "kind": "revive"}  # fmt: skip
     for k, (_, s) in enumerate(steps):
-        if s.ok:
+        if s.ok or k in out:
             continue
         targets = _slugs(s.op.targets)
         if not targets:

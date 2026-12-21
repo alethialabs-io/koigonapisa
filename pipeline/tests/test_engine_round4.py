@@ -10,7 +10,7 @@ from pathlib import Path as FsPath
 
 import pytest
 
-from murtvi.amend.engine import ActState, Change, _sentence_span, apply_group
+from murtvi.amend.engine import ActState, Change, Step, _sentence_span, apply_group
 from murtvi.certify.lean import lean_seg, seg_key
 from murtvi.export import build
 from murtvi.legal.paths import format_path, parse_slug, path_slug
@@ -76,7 +76,7 @@ def _state() -> ActState:
     return ActState.from_parsed(parse_structure(_act_lines())[0], "zuzso")
 
 
-def _apply(st: ActState, texts: list[tuple[str, list[str]]]) -> list:
+def _apply(st: ActState, texts: list[tuple[str, list[str]]]) -> list[Step]:
     """Each (instruction, its quoted lines) as a point of one § „В приложението към чл. 3,
     ал. 2 се правят следните изменения:“; a буква („а) …“) under the point before it."""
     _head, _ = classify_text("В приложението към чл. 3, ал. 2 се правят следните изменения:",
@@ -174,7 +174,9 @@ def _targets(text: str, ctx: _Ctx) -> list[tuple[str, list[str], str | None]]:
          [("repeal", ["pril/red-0/t-1", "pril/red-0/t-2"], None)]),
     ],
 )  # fmt: skip
-def test_table_instructions_are_read(text: str, want: list) -> None:
+def test_table_instructions_are_read(
+    text: str, want: list[tuple[str, list[str], str | None]]
+) -> None:
     ctx = _Ctx(path=(Segment(t="annex", n=0),))
     assert _targets(text, ctx) == want
 
@@ -374,3 +376,138 @@ def test_a_place_abbreviation_does_not_end_a_sentence() -> None:
     text = "Зоната е в гр. Банкя и ж.к. Младост. Второ изречение."
     assert _sentence_span(text, "второ") == (text.index("Второ"), len(text))
     assert NAMED_ROW.t == "row"
+
+
+# --------------------------------------------------------------------------- КС rulings
+
+
+def _ks_build(amendments: list[tuple[str, int, str, str, list[str], bool]], base: list[str]):
+    from dataclasses import replace as dc_replace
+
+    from tests.test_sample_round5 import _src
+
+    title = "Закон за примерните препратки"
+    return build.consolidate_sources(
+        slug="zpp", short="ЗПП", title=title, kind="zakon",
+        base=(_src("zpp", 15, "1992-02-21", title), base),
+        amendments=[(dc_replace(_src(i, n, d, t), ks=ks), ls) for i, n, d, t, ls, ks in amendments],
+    )  # fmt: skip
+
+
+ZID = "Закон за изменение и допълнение на Закона за примерните препратки"
+BASE = ["ЗАКОН", "за примерните препратки", "Чл. 1. Първият текст на закона.",
+        "Чл. 2. Вторият текст на закона.", "Чл. 3. Третият текст."]  # fmt: skip
+
+
+def test_a_ruling_voids_one_paragraph_of_an_amending_law() -> None:
+    """A КС ruling that voids one § of an amending law that changed words the act had: the
+    unit takes back its words from the ruling's day; the law's other §§ stay."""
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. В чл. 1 думите „Първият текст“ се заменят с „Новият текст“.",
+           "§ 2. В чл. 2 думата „Вторият“ се заменя с „Другият“.",
+           "Законът е приет от 37-о Народно събрание."]  # fmt: skip
+    ruling = ["Р Е Ш Е Н И Е № 11", "Конституционният съд РЕШИ:",
+              "Обявява за противоконституционен § 1 от Закона за изменение и допълнение на "
+              "Закона за примерните препратки (ДВ, бр. 51 от 1996 г.).",
+              "Председател: Асен Манов"]  # fmt: skip
+    c = _ks_build([("zid51", 51, "1996-06-14", ZID, zid, False),
+                   ("ks61", 61, "1996-07-19", "Решение № 11", ruling, True)], BASE)  # fmt: skip
+    assert c.failed == []
+    v = c.history.versions
+    assert [r.node.text for r in v["chl-1"]][-3:] == ["Първият текст на закона.",
+                                                  "Новият текст на закона.",
+                                                  "Първият текст на закона."]  # fmt: skip
+    assert v["chl-1"][-1].start == "1996-07-23"
+    assert v["chl-2"][-1].node.text == "Другият текст на закона."
+
+
+def test_a_voided_paragraph_a_later_law_built_on_is_not_undone() -> None:
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 1. В чл. 1 думите „Първият текст“ се заменят с „Новият текст“.",
+           "Законът е приет от 37-о Народно събрание."]  # fmt: skip
+    later = ["ЗАКОН", "за изменение на Закона за примерните препратки",
+             "§ 1. В чл. 1 думата „Новият“ се заменя с „Последният“.",
+             "Законът е приет от 37-о Народно събрание."]  # fmt: skip
+    ruling = ["Р Е Ш Е Н И Е № 11", "Конституционният съд РЕШИ:",
+              "Обявява за противоконституционен § 1 от Закона за изменение и допълнение на "
+              "Закона за примерните препратки (ДВ, бр. 51 от 1996 г.).",
+              "Председател: Асен Манов"]  # fmt: skip
+    c = _ks_build([("zid51", 51, "1996-06-14", ZID, zid, False),
+                   ("zid55", 55, "1996-06-28", ZID, later, False),
+                   ("ks61", 61, "1996-07-19", "Решение № 11", ruling, True)], BASE)  # fmt: skip
+    (bad,) = c.failed
+    assert "changed the same units after the voided §" in bad["reason"]
+
+
+def test_a_corrected_ruling_is_read_as_corrected() -> None:
+    """КС Решение № 16/1996 (ДВ бр. 87/1996) corrects № 11/1996 (бр. 61/1996): „§ 4
+    ЗИДЗВСОНИ (ДВ, бр. 51 от 1996 г.)“ is to be read as the act's own ДР § 4, created by § 2,
+    т. 2 of that law; the ruling voids that §, from its own day."""
+    corr = ["Р Е Ш Е Н И Е № 16", "Конституционният съд Р Е Ш И :",
+            "Допуска поправка на очевидна фактическа грешка в Решение № 11 от 9 юли 1996 г. по "
+            "к.д. № 10 от 1996 г. (ДВ, бр. 61 от 1996 г.), като изразът „§ 4 ЗИДЗВСОНИ (ДВ, бр. "
+            "51 от 1996 г.)“ навсякъде в решението да се чете „§ 4 от допълнителните разпоредби "
+            "на Закона за примерните препратки, създаден с § 2, т. 2 от Закона за изменение и "
+            "допълнение на Закона за примерните препратки (ДВ, бр. 51 от 1996 г.)“.",
+            "Председател: Асен Манов"]  # fmt: skip
+    got = build.ks_corrections([(None, corr)])  # type: ignore[list-item]
+    assert list(got) == [(61, 1996)]
+    (reading,) = got[(61, 1996)]
+    assert reading.startswith("§ 4 от допълнителните разпоредби на Закона за примерните")
+    base = [*BASE, "Допълнителни разпоредби", "§ 1. Текст.", "§ 4. Определение."]
+    ruling = ["Р Е Ш Е Н И Е № 11", "Конституционният съд РЕШИ:",
+              "Обявява за противоконституционен § 4 от Закона за изменение и допълнение на "
+              "Закона за примерните препратки (ДВ, бр. 51 от 1996 г.).",
+              "Председател: Асен Манов"]  # fmt: skip
+    c = _ks_build([("ks61", 61, "1996-07-19", "Решение № 11 от 1996 г.", ruling, True),
+                   ("ks87", 87, "1996-10-15", "Решение № 16", corr, True)], base)  # fmt: skip
+    assert c.failed == []
+    last = c.history.versions["dr/par-4"][-1]
+    assert last.node.status == "voided" and last.start == "1996-07-23"
+
+
+def test_a_ruling_on_words_another_act_added_to_ours() -> None:
+    """КС Решение № 4/1998 (ДВ бр. 30/1998) on the ЗОСОИ: of its provisions, the part of §
+    1, т. 1, б. „а“ that added words to ЗВСВОНИ чл. 2, ал. 1 is ours: those words go (quoted
+    loosely, the quote left open); the ЗОСОИ's own provisions are not ours."""
+    from murtvi.parse.ks import ks_ops
+
+    name = "Закона за възстановяване собствеността върху одържавени недвижими имоти"
+    lines = ["Р Е Ш И :",
+             "I. Обявява за противоконституционни следните разпоредби от Закона за обезщетяване "
+             "на собственици на одържавени имоти (ДВ, бр. 107 от 1997 г.):",
+             "1. Член 3, ал. 4, изр. 2.",
+             f"3. Параграф 1, т. 1, буква „а“ от преходните и заключителните разпоредби в частта, "
+             f"с която към чл. 2, ал. 1 от {name} се добавя „по Закона за конфискуване (обн., ДВ, "
+             "бр. 78 от 1946 г.) и по Наредба-закон за снабдяване и цените (обн., ДВ, бр. 213 от "
+             "1945 г.; изм., бр. 62 от 1988 г.).",
+             f"4. Параграф 2 в частта относно думите „по чл. 7 от {name}“.",
+             "II. Отхвърля искането в останалата част. Председател: Живко Сталев"]  # fmt: skip
+    (op,) = ks_ops(lines, [name])
+    assert (op.kind, op.note, [path_slug(t) for t in op.targets]) == (
+        "delete-words",
+        "ks-voided-words",
+        ["chl-2/al-1"],
+    )
+    assert op.old is not None and op.old.endswith("бр. 62 от 1988 г.)")
+    st = ActState.from_parsed(parse_structure([
+        "ЗАКОН", "за възстановяване", "Чл. 2. (1) Възстановява се собствеността по: Закона за "
+        "тютюна (обн., ДВ, бр. 96 от 1947 г.) и по Закона за конфискуване (обн., ДВ, бр. 78 от "
+        "1946 г.) и по Наредбата-закон за снабдяване и цените (обн., ДВ, бр. 213 от 1945 г.; "
+        "изм., бр. 62 от 1988 г.), както и по указите."])[0], "z")  # fmt: skip
+    (step,) = apply_group(st, [(op, Change("amended", "ks30"))])
+    assert step.ok, step.reason
+    assert st.nodes["chl-2/al-1"].text == (
+        "Възстановява се собствеността по: Закона за тютюна (обн., ДВ, бр. 96 от 1947 г.), "
+        "както и по указите."
+    )
+
+
+def test_a_ruling_on_two_laws_voids_each_by_its_own_issue() -> None:
+    lines = ["Р Е Ш И :",
+             "Обявява за противоконституционен Закона за изменение и допълнение на Закона за "
+             "примерните препратки (ДВ, бр.20 от 1995г.). Обявява за противоконституционен "
+             "Закона за изменение и допълнение на Закона за примерните препратки (ДВ, бр.40 от "
+             "1995 г.). Председател: Асен Манов"]  # fmt: skip
+    assert "бр.40" in build.ks_sentence(lines, "т. 2")
+    assert "бр.20" in build.ks_sentence(lines, "т. 1")

@@ -20,6 +20,7 @@ from __future__ import annotations
 import calendar
 import copy as _copy
 import datetime as dt
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
@@ -419,10 +420,18 @@ def _revive(
     изменение на Закона за Националния архивен фонд", КС, ДВ бр. 43/2010). A law that moved
     units (a renumbering) is not undone: the step fails."""
     step = Step(op, g.source.id, ok=False)
-    number, year = (int(x) for x in (op.anchor or "0/0").split("/"))
+    # "103/2009" (the whole law) or "51/1996 § 4" / "64/2025 § 45, т. 3" (one § or point)
+    ma = re.match(r"^(\d+)/(\d+)(?:\s+§\s*(\d+)(?:,\s*т\.\s*(\d+))?)?$", op.anchor or "")
+    if ma is None:
+        step.reason = f"the voided law not understood: {op.anchor}"
+        return step
+    number, year = int(ma[1]), int(ma[2])
+    sec, item = (int(ma[3]) if ma[3] else None), (int(ma[4]) if ma[4] else None)
     law = [h for h in ordered if not h.source.ks
            and (h.source.dv.number, h.source.dv.year) == (number, year)]  # fmt: skip
     steps = [s for h, s in hist.steps if h in law]
+    if sec is not None:
+        return _revive_point(st, op, g=g, law=law, hist=hist, snaps=snaps, sec=sec, item=item)
     if not law or not steps:
         step.reason = f"no steps of the amending law of ДВ бр. {number}/{year} to undo"
         return step
@@ -461,6 +470,77 @@ def _revive(
     under = {k for k in st.nodes if any(k == t or k.startswith(t + "/") for t in touched)}
     under |= {k for k in before if any(k == t or k.startswith(t + "/") for t in touched)}
     change = Change("amended", g.source.id, g.top, g.top_label, op.raw)
+    for slug in sorted(under, key=lambda k: k.count("/")):
+        if slug in before:
+            old = _copy.copy(before[slug].node)
+            old.change = change
+            st.nodes[slug] = old
+        elif (n := st.nodes.get(slug)) is not None and n.status != "voided":
+            n.status = "voided"
+            n.change = Change("ks-voided", g.source.id, g.top, g.top_label, op.raw)
+    step.ok = True
+    step.touched = sorted(under)
+    return step
+
+
+def _revive_point(
+    st: ActState,
+    op: AmendOp,
+    *,
+    g: Group,
+    law: list[Group],
+    hist: History,
+    snaps: list[tuple[str, dict[str, Snap]]],
+    sec: int,
+    item: int | None,
+) -> Step:
+    """A КС ruling voids one § (or one point of a §) of an amending law that changed text
+    the act had: every unit that § changed takes back the words it had the day before the
+    law entered into force, from the ruling's day; a unit the § created is voided. Not when
+    another § of the same law, or a later law, changed the same unit since (their words
+    build on the voided ones), nor when the § moved units."""
+    step = Step(op, g.source.id, ok=False)
+
+    def of_point(h: Group, s: Step) -> bool:
+        if not (h.top and h.top[0].t == "sec" and h.top[0].n == sec):
+            return False
+        if item is None:
+            return True
+        return bool(re.match(rf"^(?:§\s*\d+[а-я]?,\s*)?т\.\s*{item}\b", s.op.unit or "")) or (
+            f"/t-{item}" in (s.op.unit or "")
+        )
+
+    mine = [(h, s) for h, s in hist.steps if h in law and of_point(h, s)]
+    ids = {id(s) for _, s in mine}
+    if not mine:
+        step.reason = f"no steps of § {sec} of the law of ДВ бр. {op.anchor} to undo"
+        return step
+    if any(s.op.kind == "renumber" and s.ok for _, s in mine):
+        step.reason = "the voided § renumbered units: its changes cannot be undone"
+        return step
+    first = min(h.in_force for h, _ in mine)
+    before = next((snap for day, snap in reversed(snaps) if day < first), None)
+    if before is None:
+        step.reason = "no text before the voided law"
+        return step
+    touched = {t for _, s in mine if s.ok for t in s.touched}
+    if not touched:
+        step.reason = "the voided § changed nothing here"
+        return step
+    since = [
+        (h, s)
+        for h, s in hist.steps
+        if s.ok and id(s) not in ids and h.in_force >= first and set(s.touched) & touched
+    ]
+    if since:
+        h, _ = since[0]
+        step.reason = (
+            f"{h.source.short} ({h.top_label}) changed the same units after the voided §: "
+            "its words build on the voided ones"
+        )
+        return step
+    change = Change("amended", g.source.id, g.top, g.top_label, op.raw)
+    under = {k for k in st.nodes if any(k == t or k.startswith(t + "/") for t in touched)}
     for slug in sorted(under, key=lambda k: k.count("/")):
         if slug in before:
             old = _copy.copy(before[slug].node)

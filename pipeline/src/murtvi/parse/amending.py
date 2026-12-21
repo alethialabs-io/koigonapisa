@@ -1472,6 +1472,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         lambda m: m[1] + (" и в нея " if m[1].lower().startswith("досегашната") else " и в него "),
         text,
     )
+    # "Текстът на чл. 5 става ал. 1 и се създава ал. 2:" (ДВ бр. 107/1997, ЗОСОИ § 1, т. 3
+    # on ЗВСВОНИ): "В чл. 5 текстът става ал. 1 и …"
+    text = regex.sub(
+        r"^(?:[Дд]осегашният\s+)?[Тт]екстът\s+на\s+(чл\.\s*\d+[а-я]?)\s+става\s+ал\.\s*1\b",
+        r"В \1 текстът става ал. 1",
+        text,
+    )
     # "Алинея 1 на чл. 18 се изменя, както следва:" (ДВ бр. 27/1991, ЗУКТС): "се изменя така:"
     text = regex.sub(r"\bсе\s+изменя(т?),?\s+както\s+следва\s*:", r"се изменя\1 така:", text)
     # "дд) точка14 се отменя;" (ДВ бр. 67/2003, § 121, ЗКФН чл. 17, ал. 1): the word and the
@@ -1802,6 +1809,15 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         # "В чл. 83, ал. 5 думите „…“ се заменят с" + "„и/или чрез …“." on a line of its own
         # (ДВ бр. 42/2019, § 4): the new words are the next line
         text, payload = f"{text} {payload[0].strip()}", []
+    if (
+        len(payload) == 1
+        and payload[0].lstrip().startswith("„")
+        and regex.search(r"\bнакрая\s+се\s+добавя(?:т)?\s+текстът\s*:\s*$", text)
+    ):
+        # "а) в ал. 1 накрая се добавя текстът:" + „Закона за Държавния застрахователен
+        # институт (обн., …); …“ on a line of its own (ДВ бр. 107/1997, ЗОСОИ § 1, т. 1 on
+        # ЗВСВОНИ чл. 2, ал. 1): the words go on after the unit's
+        text, payload = f"{text.rstrip()[:-1].rstrip()} {payload[0].strip()}", []
     if (
         (mu := _POINT_OF_ANNEX_RE.search(text)) is not None
         and (ma := ANNEX_RE.match(text, mu.start("a"))) is not None

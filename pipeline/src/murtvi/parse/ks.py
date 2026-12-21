@@ -262,6 +262,41 @@ def _one_by_one(text: str) -> str:
     return _LISTED_RE.sub(each, text)
 
 
+#: "3. Параграф 1, т. 1, буква „а“ от преходните и заключителните разпоредби в частта, с
+#: която към чл. 2, ал. 1 от Закона за възстановяване собствеността … се добавя „по Закона за
+#: конфискуване … бр. 62 от 1988 г.)." (КС Решение № 4/1998, ДВ бр. 30/1998, on the ЗОСОИ):
+#: the words another act added to a unit of ours; the quote may close only with the point
+_ADDED_RE = re.compile(
+    r"в\s+частта,?\s+с\s+която\s+към\s+(?P<unit>(?:чл\.|§)[^„]*?)\s+от\s+(?P<act>[^„]+?)\s+"
+    r"се\s+(?:добавя|добавят|създава)\s+(?:думите\s+|текстът\s+)?„(?P<q>.*?)(?:“|(?=\.?\s+\d+\.\s)"
+    r"|(?=\.?\s*$))",
+    re.S,
+)
+
+
+def _added_to_ours(what: str, names: list[str], k: int) -> list[AmendOp]:
+    """The words a ruling voids where another act, in the part voided, added them to a unit
+    of ours (:data:`_ADDED_RE`): struck from it (``delete-words``, note
+    ``ks-voided-words``). Empty when the ruling's provisions are ours or no such part is
+    named."""
+    out: list[AmendOp] = []
+    for m in _ADDED_RE.finditer(what):
+        act = " ".join(m["act"].split())
+        if not any(act.startswith(n) for n in names):
+            continue
+        targets = _expand(_citations(m["unit"]))
+        words = m["q"].strip()
+        if words.endswith(".") and words.count("(") == words.count(")"):
+            words = words[:-1].rstrip()
+        if len(targets) != 1 or not words:
+            continue
+        out.append(AmendOp(kind="delete-words", unit=f"т. {k}", raw=f"Обявява за "
+                           f"противоконституционна частта, с която към {m['unit'].strip()} от "
+                           f"{act} се добавя „{words}“", targets=targets, old=words,
+                           note="ks-voided-words"))  # fmt: skip
+    return out
+
+
 def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
     """Ops (``repeal`` with note ``ks-voided``, or ``unparsed``) that the ruling in
     ``lines`` imposes on the act called by any of ``names`` (genitive forms)."""
@@ -271,6 +306,10 @@ def ks_ops(lines: list[str], names: list[str]) -> list[AmendOp]:
         return []
     ops: list[AmendOp] = []
     for k, v in enumerate(_VOIDS_RE.finditer(m.group("body")), start=1):
+        if added := _added_to_ours(v.group("what"), names, k):
+            # provisions of another act, one of which put words into ours: those words go
+            ops += added
+            continue
         what = _strip_parens(v.group("what"))
         if mw := re.search(r"\bв\s+(?:редакцията|редакция)\s+(?:след|преди|с|по)\b", what):
             # "чл. 84а, ал. 1, т. 1 … в редакция след промените, осъществени с § 14 …" (КС

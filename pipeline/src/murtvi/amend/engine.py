@@ -1450,6 +1450,13 @@ class ActState:
             if op.kind == "delete-words" and op.old and self._struck_from_list(op, change, step):
                 return
             if (
+                op.note == "ks-voided-words"
+                and op.kind == "delete-words"
+                and op.old
+                and self._voided_span(op, change, step)
+            ):
+                return
+            if (
                 op.kind == "replace-words"
                 and op.old
                 and op.new
@@ -1483,6 +1490,38 @@ class ActState:
             # the words in the unit and the units under it
             self._words_scoped(replace(op, sentence=None), change, step)
             step.warnings.append(f"изречение {op.sentence}: the words are under the unit")
+
+    def _voided_span(self, op: AmendOp, change: Change, step: Step) -> bool:
+        """Words a КС ruling voids, quoted loosely: „по Закона за конфискуване … по чл. 56 от
+        Наредба-закон за снабдяване … бр. 62 от 1988 г.)“ for the text's „… от
+        Наредбата-закон …“ (КС Решение № 4/1998 on the words ЗОСОИ added to ЗВСВОНИ чл. 2, ал.
+        1). The words from the quote's first five to its last four, once in the unit, about
+        as long as the quote; an „и“ left before a comma goes with them."""
+        assert op.old is not None
+        words = op.old.split()
+        if len(words) < 12:
+            return False
+        head, tail = " ".join(words[:5]), " ".join(words[-4:])
+        hits = []
+        for n in self._scope(op):
+            i = n.text.find(head)
+            while i >= 0:
+                j = n.text.find(tail, i)
+                if j >= 0:
+                    hits.append((n, i, j + len(tail)))
+                i = n.text.find(head, i + 1)
+        if len(hits) != 1:
+            return False
+        n, i, j = hits[0]
+        if not 0.8 <= (j - i) / len(op.old) <= 1.25:
+            return False
+        if n.text[:i].endswith(" и ") and n.text[j:].lstrip().startswith(","):
+            i -= 2
+        n.text = _tidy(n.text[:i] + n.text[j:])
+        self._touch(n, change, step)
+        step.warnings.append("the voided words quoted loosely: the span from their first words "
+                             "to their last")  # fmt: skip
+        return True
 
     def _struck_from_list(self, op: AmendOp, change: Change, step: Step) -> bool:
         """„думите „чл. 115, ал. 1, т. 2, чл. 116, ал. 2 и чл. 249, ал. 5, т. 3“ се заличават“

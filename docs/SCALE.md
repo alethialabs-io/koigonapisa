@@ -1828,6 +1828,14 @@ earlier preview showed ЗДС чл. 3 voided wrongly (КС Решение № 11
 за изменение …“, and the first § the ruling's text named elsewhere was taken); fixed before this
 batch: the § is the one the ruling's sentence names.
 
+Precision sample (seed 20261237, sample run 50879449120, 40 of the finer pool and 20 signals):
+no finding of the two new laws fell into it. Their three findings, read against ДВ: ЗУЗСО ПЗР §
+7, ал. 3 → ЗУТ чл. 121, ал. 1 (repealed by бр. 82/2012) and ЗВСВОНИ ДР § 2, ал. 1 → ЗОбС ПЗР
+§ 11 hold; ЗУЗСО чл. 15, ал. 1 → „б. „д““ is false — „се означават с буква „д“ след буквения
+индекс на устройствената зона“ names a letter of a zone's index, not a буква of a provision
+(for the next precision round). The sample's other findings are in acts this round left
+unchanged.
+
 **The denomination of 1999** (asked for ЗМДТ, optional): amounts under 1000 old leva in a text
 promulgated before 1999 are read in new leva too („от 50 до 150 лв. на 1 куб. м“ → „от 0,05 до
 0,15 лв.“, ЗМДТ чл. 101 of бр. 117/1997; the Закон за деноминация на лева, бр. 20/1999, from

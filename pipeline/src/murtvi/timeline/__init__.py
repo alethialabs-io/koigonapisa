@@ -231,6 +231,28 @@ def _moves_articles(g: Group, *, some: bool = False) -> bool:
     )
 
 
+def _secs(g: Group) -> set[tuple[int, int, str | None]]:
+    """The act's §§ a group creates or renumbers, by number and zone."""
+    return {
+        (t[0].n, t[0].s, t[0].zone)
+        for loc in g.ops
+        if loc.op.kind in ("insert", "renumber")
+        for t in [*loc.op.targets, *loc.op.to]
+        if len(t) == 1 and t[0].t == "sec"
+    }
+
+
+def _secs_meet(run_: list[Group], nx: Group) -> bool:
+    """A § of the act joins a cascade only where the §§ meet: the later § moves a § the
+    earlier ones create (ДВ бр. 28/1992, § 36 new ПЗР § 8, § 37 „Параграф 8 … става § 16“);
+    not a new ДР § 1 beside the renamed zone's own § 1 (бр. 33/2000, §§ 40 – 41, ЗТТИ)."""
+    later = _secs(nx)
+    earlier = set().union(*(_secs(g) for g in run_))
+    if not later and not earlier:
+        return True
+    return bool(later & earlier)
+
+
 def _moves_headings(g: Group) -> bool:
     """The § creates or renumbers a глава, раздел, дял or част."""
     return any(
@@ -321,6 +343,7 @@ def run(
                 and i + len(run_) < len(ordered)
                 and (nx := ordered[i + len(run_)]).in_force == date
                 and nx.source.id == run_[0].source.id
+                and _secs_meet(run_, nx)
                 and (
                     _moves_articles(nx)
                     or _moves_articles(nx, some=True)

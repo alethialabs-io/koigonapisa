@@ -176,3 +176,40 @@ def test_new_pars_while_later_pars_move_the_old_ones() -> None:
     live = {s: x[-1].node.text for s, x in c.history.versions.items()}
     assert (live["pzr/par-8"], live["pzr/par-16"]) == ("Нов осми.", "Стар осми.")
     assert (live["pzr/par-9"], live["pzr/par-17"]) == ("Нов девети.", "Стар девети.")
+
+
+def test_a_new_dr_par_beside_the_renamed_zones_own_is_no_cascade() -> None:
+    """ДВ бр. 33/2000 on ЗТТИ: „§ 40. Създава се нов § 1 като „Допълнителна разпоредба“:“,
+    „§ 41. Досегашните „Допълнителни и заключителни разпоредби“ стават „Преходни и
+    заключителни разпоредби“ …: 1. Досегашният § 1 става § 2. 2. Досегашният § 2 се
+    отменя.“, after § 39 moved an article: the §§ do not meet, and the § 40 joins no cascade."""
+    from murtvi.export.build import consolidate_sources
+    from tests.test_failed_steps import TITLE, ZID, src
+
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 1. Текст.",
+            "ДОПЪЛНИТЕЛНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ", "§ 1. Първи.", "§ 2. Втори."]  # fmt: skip
+    zid = ["ЗАКОН", "за изменение и допълнение на Закона за примерните препратки",
+           "§ 39. Досегашният чл. 1 става чл. 2.",
+           "§ 40. Създава се нов § 1 като „Допълнителна разпоредба“:",
+           "„ДОПЪЛНИТЕЛНА РАЗПОРЕДБА", "§ 1. По смисъла на закона нещо.“",
+           "§ 41. Досегашните „Допълнителни и заключителни разпоредби“ стават „Преходни и "
+           "заключителни разпоредби“ и в тях се правят следните изменения:",
+           "1. Досегашният § 1 става § 2.", "2. Досегашният § 2 се отменя.",
+           "Законът е приет от 38-о Народно събрание на 23 март 2000 г."]  # fmt: skip
+    c = consolidate_sources(
+        slug="zpp", short="ЗПП", title=TITLE, kind="zakon",
+        base=(src("zpp", 17, "1991-03-01"), base),
+        amendments=[(src("zid-2000-33", 33, "2000-04-14", ZID), zid)],
+    )  # fmt: skip
+    assert all(s.ok for _, s in c.history.steps), [s.reason for _, s in c.history.steps]
+    live = {s: x[-1].node.text for s, x in c.history.versions.items()}
+    assert live["dr/par-1"] == "По смисъла на закона нещо."
+    assert live["pzr/par-2"] == "Първи." and live["chl-2"] == "Текст."
+
+
+def test_a_sentence_created_at_the_end_with_no_ordinal() -> None:
+    """ДВ бр. 106/2023, § 9 (ЗКПО чл. 209, ал. 2): „В ал. 2 накрая се създава изречение:
+    „Обстоятелствата … се установяват служебно …““ on the instruction's own line."""
+    ok, t = _texts(["§ 1. В чл. 12, ал. 1 накрая се създава изречение: „Шест.“"])
+    assert ok == [True]
+    assert t["chl-12/al-1"] == "Едно. Две. Три. Четири. Пет. Шест."

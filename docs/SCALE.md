@@ -1734,6 +1734,65 @@ Precision sample (seed 20261238, sample run 50841399128, 40 of the finer pool's 
 signals): none is in a law this round changed, and all 60 already carry a verdict of AI review
 round 9 in `data/review/ai`: 40 hold, 20 hold. They were not read again.
 
+## Precision round 10 (`scale-precision-10`)
+
+Round 9's „Left for the next round“ and AI review round 9's rebuild causes: misses that left a
+wrong text on the site. Each rule is general and tested (`pipeline/tests/test_precision_round10.py`),
+each read against ДВ; the laws named are where it was found.
+
+- **ЗТТСТИ чл. 18а** (ДВ бр. 110/1996, §§ 12 – 13): „Досегашните глави шеста, седма, осма и девета
+  стават съответно седма, осма, девета и десета.“ was not read („cannot pair 0 old with 0 new
+  numbers“), so § 12's new глава шеста with чл. 18а found the slot taken and was dropped. Several
+  chapters renumbered in one list are read now (ordinals in words, „двадесет и трета“ kept
+  whole); the cascade puts § 12 after them. ДВ бр. 33/2000, § 16 („Член 18а се изменя така:“)
+  now applies too.
+- **ЗКВНВП чл. 45а – 45в** (ДВ бр. 22/2010, § 39: „Членове 45а – 45в се отменят.“): чл. 45в went
+  with ДВ бр. 55/2007, § 26, and the step failed on it („chl-45v is already repealed“), so 45а
+  and 45б stayed live. A range's end already repealed is no member, as one inside it is not.
+- **ЗПУ** (ДВ бр. 26/2003): „4. Създават се ал. 5, 6, 7, 8, 9, 10, 11 и 12: „(5) …“ opens the new
+  text on the instruction's line; ал. 6 – 12 below were glued into ал. 5 (§ 34, чл. 59). „„7.
+  спазват … хората.“ § 11. В чл. 23 се създават ал. 3, 4, 5 и 6: …“: the next § run into the
+  last line of new text was glued into чл. 20, ал. 1, т. 7 (§§ 10 – 11). Both are split now (the
+  first also for „Член 9 се изменя така: „Чл. 9. (1) …“).
+- **ЗМСМА чл. 9** (ДВ бр. 65/1995, § 5, a scan): „Член 9 се изменя така: Цена 10 лв. „Чл. 9. (1) …“:
+  the issue's price between the instruction and its new text, which ran ал. 1 – 3 together. The
+  price is dropped there too, and the line split as above; бр. 69/2003, § 6 („В ал. 3, т. 5 …“)
+  applies now.
+- **ЗС чл. 9** (ДВ бр. 98/2008, § 10): „Член 9 се изменя така: „Чл. 9. … 6. изготвя … за
+  съответната година“; / 7. определя … / 9. утвърждава … методики.““ — a stray closing quote
+  after т. 6; т. 7 – 9 were read as instructions and lost. A quote closed in a list of lower-case
+  points numbered on is stray.
+- **ЗС глава седма** (ДВ бр. 39/2005, § 9): „В глава седма раздели II и III се отменят.“ repealed
+  the whole глава with чл. 28, which бр. 81/2005 and 98/2008 amend (12 failed steps). Plural
+  раздели of the глава named are read.
+- **ЗБЛД** (ДВ бр. 14/2018, § 10, in force 17.02.2018): „1. Създава се нова ал. 4 … 2. Досегашните
+  ал. 4, 5, 6 и 7 стават съответно ал. 5, 6, 7 и 8“ in чл. 18, where ал. 6 and 7 are бр.
+  101/2016's, in force from 1.01.2019. The renumbering waited for them (`defer_to_pending`), the
+  new ал. 4 did not: in 2018 it pushed the old ал. 4 and 5 up, and in 2019 they moved again — the
+  text of чл. 18 has been wrong since. A renumbering that waits now takes the §'s other ops on
+  that article with it (the date comes from бр. 101/2016, not from § 14's „Параграф 12 влиза в
+  сила от 1 януари 2019 г.“).
+- **ЗУКТС чл. 4а** (ДВ бр. 25/2001, the ЗИД на КТ, a scan): „… трудов стаж“. 5 113. В Закона за
+  уреждане на колективните трудови спорове …“, and „594.“, „5 93.Вчл. 359“ before it: a § read as
+  5, 6 or 8 is now taken before three digits and with no space after its dot, so § 113 (чл. 4,
+  ал. 1; new чл. 4а; чл. 5, ал. 4; чл. 11, ал. 1; чл. 16, т. 2; чл. 17, ал. 5) is read.
+- **OCR in citations of the scans** (`dvpdf.ocr_glue`): „членове 3, 4, 11, ал, 2и Зи чл. 14“
+  (ЗУКТС чл. 16, т. 2: „ал. 2 и 3 и чл. 14“), „т. 1,2и4“ (ЗСН чл. 13, ал. 2), „точки Ти 2 иал. 2
+  от Конституцията“ (ЗКС (1991) чл. 12, ал. 1, т. 7), „по реда на 8 3, ал. 3“ (ЗСН ПЗР § 4: §
+  3), „чл. 3, ал. 2 и 8 4“, „по 6 4, ал. 2“ (ЗЗ (2001) ПЗР § 3: § 4), „т. 1, 2 иЗ от чл. 50“
+  (ЗАПСМП чл. 57: „и 3“).
+- **ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“** (written by ДВ бр. 65/2006, § 132, the ЗИД на ЗВ): „… чл.
+  192в и § 139 от преходните и заключителните разпоредби на Закона за водите“. The ЗВ's own ПЗР
+  never had a § 139; the amending law's, which runs on past its § 132, has. A § of the act an
+  amending law amends, numbered past the § that writes the words (from § 50 on), is the amending
+  law's own: an act outside the check, not a unit of the ЗВ.
+- **ЗГВ чл. 12** (AI review round 9: unsettled, „truncated“): not truncated. ДВ бр. 87/2025, § 9
+  prints „„Чл. 16у. … определени в Националната програма за сигурност на гражданското
+  въздухоплаване по чл. 12, ал. 3, …““ (idMat 237772); чл. 12 is „Разпоредбите на този закон се
+  прилагат към: а) … б) … в) …“, with no алинеи, as the caa.bg seed prints it, and the programme
+  is чл. 11, ал. 3. The finding holds (broken since ДВ бр. 87/2025 came into force; the export
+  dates it from the seed, 16.04.2026, the known limit).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

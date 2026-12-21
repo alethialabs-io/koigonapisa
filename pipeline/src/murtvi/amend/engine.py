@@ -29,6 +29,7 @@ from murtvi.legal.paths import (
     RANK,
     ZONES,
     in_annex,
+    parse_citation,
     parse_heading,
     parse_slug,
     parse_zone,
@@ -3262,13 +3263,19 @@ class ActState:
         missed): the chapter that holds the articles the instruction names, when the chapter
         of that number holds none of them and one other chapter holds them all."""
         heads = [t for t in op.targets if len(t) == 1 and RANK[t[0].t] < 0]
-        arts = [t for t in op.targets if len(t) == 1 and t[0].t == "art"]
-        if len(heads) != 1 or not arts or len(heads) + len(arts) != len(op.targets):
+        arts: list[Path] = [t for t in op.targets if len(t) == 1 and t[0].t == "art"]
+        if len(heads) != 1 or len(heads) + len(arts) != len(op.targets):
             return op
+        if not arts and (mc := re.search(r"\bс\s+(чл\.\s*\d[^:;„]*?)\s+се\s+отменя", op.raw)):
+            # the articles named in words the parse left out („… „Фонд „Тютюн“ с чл. 19 и 19а
+            # се отменя“: the quotes inside the heading)
+            cm = parse_citation(mc.group(1), 0)
+            arts = [p for t in cm.targets for p in t.expand()] if cm is not None else []
         h = self.get(heads[0])
-        nodes = [self.get(t) for t in arts]
-        if h is None or any(n is None for n in nodes):
+        nodes = [n for t in arts if (n := self.get(t)) is not None]
+        if h is None or not nodes:
             return op
+        arts = [n.path for n in nodes]
         parents = {n.parent for n in nodes if n is not None}
         if len(parents) != 1 or (parent := parents.pop()) is None or parent == h.slug:
             return op

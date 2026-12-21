@@ -234,19 +234,27 @@ def test_an_article_range_with_its_dash_lost(registry: Registry) -> None:
     assert "chl-2024" not in got and [f"chl-{n}" for n in range(20, 25)] == got[5:10]
 
 
-def test_a_chapter_repealed_with_its_articles_is_the_one_that_holds_them() -> None:
+@pytest.mark.parametrize(
+    ("words", "has_19a"),
+    [("Глава седма „Фонд“ с чл. 19 и 19а се отменя.", True),
+     ("Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.", False)],
+)  # fmt: skip
+def test_a_chapter_repealed_with_its_articles_is_the_one_that_holds_them(
+    words: str, has_19a: bool
+) -> None:
     """ЗТТСТИ, ДВ бр. 50/2012, § 10: „Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.“,
     where the rebuild numbers that chapter шеста: the chapter that holds чл. 19 and 19а goes,
     not the глава седма that holds чл. 20 and 21 (AI review round 9: 7 false findings)."""
     base = ["ЗАКОН", "за примерните препратки", "Глава шеста", "ФОНД", "Чл. 19. Едно.",
-            "Чл. 19а. Две.", "Глава седма", "ОБРАБОТКА", "Чл. 20. Три.", "Чл. 21. Четири.",
-            "Заключителни разпоредби",
+            *(["Чл. 19а. Две."] if has_19a else []), "Глава седма", "ОБРАБОТКА", "Чл. 20. Три.",
+            "Чл. 21. Четири.", "Заключителни разпоредби",
             "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
-    rep = [*ZID_HEAD, "§ 1. Глава седма „Фонд“ с чл. 19 и 19а се отменя.", *ZID_TAIL]
+    rep = [*ZID_HEAD, f"§ 1. {words}", *ZID_TAIL]
     c = _consolidate(base, (50, "2012-07-03", rep))
     assert c.failed == []
     last = {k: v[-1].status for k, v in c.history.versions.items()}
-    assert (last["chl-19"], last["chl-19a"], last["glava-6"]) == ("repealed",) * 3
+    assert (last["chl-19"], last["glava-6"]) == ("repealed",) * 2
+    assert not has_19a or last["chl-19a"] == "repealed"
     assert (last["chl-20"], last["chl-21"], last["glava-7"]) == ("live",) * 3
 
 

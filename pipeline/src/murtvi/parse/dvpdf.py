@@ -423,7 +423,7 @@ def ocr_glue(line: str) -> str:
 
 
 #: a list of a designator's numbers (ЗСН чл. 13, ал. 2 „т. 1,2и4“)
-_NUMS = r"(\b(?:ал|т|чл)\.\s*\d+(?:(?:,\s*|\s+и\s+)\d+)*)"
+_NUMS = r"(\b(?:(?:ал|т|чл)\.|точки|алинеи|членове)\s*\d+(?:(?:,\s*|\s+и\s+)\d+)*)"
 
 
 def _ocr_lists(line: str) -> str:
@@ -435,6 +435,10 @@ def _ocr_lists(line: str) -> str:
     line = re.sub(r"(\b(?:чл|ал|т)),(?=\s*\d)", r"\1.", line)
     line = re.sub(r"(\b(?:точки|т\.))\s*[ТГ|]и\s*(?=\d)", r"\1 1 и ", line)
     line = re.sub(r"(?<![А-Яа-я])и(?=(?:чл|ал|т)\.\s*\d)", "и ", line)
+    # „по т. 1, 2 иЗ от чл. 50“ (ЗАПСМП чл. 57, ДВ бр. 56/1993), „ал. 2 иЗи право“, „ал.
+    # 2иЗипо чл. 47“: a 3 read as „З“ with the „и“ before it, and after it, glued
+    line = re.sub(_NUMS + r"\s*иЗи(?=\s|по\b|(?:чл|ал|т)\.)\s*", r"\1 и 3 и ", line)
+    line = re.sub(_NUMS + r"\s*иЗ(?=[\s,;.]|$)", r"\1 и 3", line)
     for _ in range(8):
         was = line
         line = re.sub(_NUMS + r",(?=\d)", r"\1, ", line)

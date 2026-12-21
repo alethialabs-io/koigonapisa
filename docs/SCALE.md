@@ -1534,6 +1534,25 @@ Consolidation, from AI review round 9's false list:
   and no letters: they go on the one point whose letters end just before them (т. 2, „р“). Three
   dangling findings into чл. 151, ал. 2, т. 2, б. „т“ and „у“.
 
+First batch (scale run 50739626802, `export-2026-12-19-50739626802`, as of 19.12.2026, with main's
+AI review round 9 merged; compared here with main's `export-2026-12-19-50719329612`): 336
+published, held back 5 (as main). Curated: „Вероятно“ 188 → 194, „За проверка“ 108 → 106: two
+lifted by AI review round 9 (ГПК чл. 536, ал. 3 → ЗТРРЮЛНЦ чл. 19, ал. 6; ЗДвП чл. 91, ал. 4а →
+ЗНАП чл. 3, ал. 5) and four new, read against ДВ: ЗКФН чл. 16, ал. 1, т. 1 and чл. 17, ал. 1, т. 1
+„по чл. 13, ал. 1, т. 5 – 7, 11, 12 21, 31, 32, 37 и 44 – 48“ (the comma after 12 left out; the
+list was read only to „12“; т. 48 has been the old т. 47 since ДВ бр. 67/2025, § 13, „Досегашната т. 47 …
+става т. 48“: holds), ЗЗО чл. 72, ал. 10 „по ал. 2, 3, 4, 5, 6 7, 8 и 9“ (likewise; ал. 7 repealed
+from 1.01.2021: holds) and ППЗОП чл. 47, ал. 6 → ал. 2 (false, the longer-title rule; fixed
+above). Automatic: „Вероятно“ 234 → 360 (AI review round 9's holds), „За проверка“ 403 → 118:
+97 healed by this round's rules (ЗГ 25, ЗПК 15, ЗАПСМП 10, ЗВ 8, ЗЧАВ 7, ЗЛС 7, ЗЗВВХВС 4, ЗПГРРЛ
+3, ЗПСК 3, ЗСН 3, ЗИСС 2, ЗОСОИ 2, ЗРА 2 and 1 each in ЗГВ, ЗПРПМ, ЗПЗП, ЗЗДН, ЗЗКИ, ЗЗМФОЩПЗН),
+63 rejected by AI review round 9 and still read so, 1 new (ЗРБ ПЗР § 15, т. 1 → чл. 10, ал. 1, т.
+2, an entry-into-force point whose cited point a 2016 restatement left out: absent, holds as a
+spent entry-into-force provision). Three findings dated anew by `waitsFrom`: ЗДД ПЗР § 6 (2002 →
+2016), ЗФ ПЗР § 6 → чл. 14, ал. 1 (2006 → 2008), ЗВ ПЗР § 19 → чл. 193, ал. 3 (2000 → 2005). ЗТТСТИ's
+chapter fix did not reach it in this batch (the parse kept only the chapter; its articles are
+read from the words since).
+
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
 ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of

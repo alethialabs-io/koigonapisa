@@ -128,6 +128,9 @@ def test_ocr_lists_and_a_sec_sign_read_as_a_digit_in_a_citation() -> None:
     assert ocr_glue("съгласно чл. 2, ал. 2 иЗи право на") == "съгласно чл. 2, ал. 2 и 3 и право на"
     assert ocr_glue("по чл. 46, ал. 2иЗипо чл. 47") == "по чл. 46, ал. 2 и 3 и по чл. 47"
     # left alone: a lettered article, an amount, a title
+    # ЗЗТ ПЗР § 2, ал. 1 and приложение № 1 (ДВ бр. 28/2000): compartments, not points
+    for x in ("отдели 83г – т, 4 – 9", "отдели: 736 п – т, 9", "22 п, с, т, 5, 6"):
+        assert ocr_glue(x) == x
     for x in ("по чл. 2и Закона", "в размер на 5 000 лв.", "по чл. 12и, ал. 2"):
         assert ocr_glue(x) == x
 

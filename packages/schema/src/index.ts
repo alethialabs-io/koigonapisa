@@ -134,6 +134,9 @@ export const Reference = z
     intended: z.number().int().min(0).optional(),
     /** The citing words stood, under an earlier number of the citing unit, from this day. */
     carriedFrom: DateStr.optional(),
+    /** The cited unit, written with the citing words, enters into force on this day: the
+     *  citation waits for it, and the kernel checks the reference from then. */
+    waitsFrom: DateStr.optional(),
     kernel: RefKernel.optional(),
   })
   .strict();

@@ -2738,7 +2738,11 @@ def _words_enacted(c: Consolidated, r: Reference, src_unit: Unit | None) -> str 
 
 #: "по отменения чл. 91", "на отменената ал. 3 на чл. 127", "отменените т. 2 и 3": the
 #: text itself names the unit as repealed
-_REPEALED_ADJ_RE = re.compile(r"\bотменен(?:ия|ият|ата|ото|ите|а|о|и)?\s*$", re.IGNORECASE)
+#: "Отмяната на членове 45 и 46 … важат и за браковете …" (ЗЛС чл. 159, ал. 1): the repeal
+#: itself is what the text speaks of
+_REPEALED_ADJ_RE = re.compile(
+    r"\bотменен(?:ия|ият|ата|ото|ите|а|о|и)?\s*$|\bотмяната\s+на\s*$", re.IGNORECASE
+)
 
 
 def _named_as_repealed(r: Reference, src_unit: Unit) -> bool:
@@ -3925,12 +3929,43 @@ def carry_renumbered(units: list[Unit], refs: list[Reference]) -> list[Reference
     return out
 
 
+def wait_for_deferred(units: list[Unit], refs: list[Reference], as_of: str) -> list[Reference]:
+    """„Разпоредбата на чл. 38, ал. 2 влиза в сила шест месеца след обнародването на закона“
+    (ЗДД ПЗР § 6, ДВ бр. 93/2002; чл. 38, ал. 2 repealed by ДВ бр. 43/2016): a citation of a
+    unit the same ДВ issue wrote and put in force later waits for it (``deferred-together``);
+    the kernel checks it from the day the cited unit enters into force (``waitsFrom``), so a
+    later break is dated when it came, not from the citing words (precision round 8: „born
+    broken“ in 2002). Only a wait over by ``as_of``; a citation still waiting stays as it
+    was, kept as ``deferred-together``."""
+    by_slug = {u.slug: u for u in units}
+    out = list(refs)
+    for i, r in enumerate(out):
+        if r.tgt.act != r.src.act or r.carriedFrom is not None:
+            continue
+        su, tu = by_slug.get(r.src.slug), by_slug.get(r.tgt.slug)
+        cit = _version_at(su, r.live.from_)
+        pend = _version_at(tu, r.live.from_)
+        if (
+            cit is None
+            or pend is None
+            or pend.status != "pending"
+            or pend.span.to is None
+            or pend.span.to > as_of
+            or (r.live.to is not None and pend.span.to >= r.live.to)
+            or cit.cause.dv is None
+            or pend.cause.dv is None
+            or (cit.cause.dv.year, cit.cause.dv.number)
+            != (pend.cause.dv.year, pend.cause.dv.number)
+        ):
+            continue
+        out[i] = r.model_copy(update={"waitsFrom": pend.span.to})
+    return out
+
+
 def kernel_span(r: Reference) -> sem.Span:
     """The span the kernel checks a reference over: from the day its words stood in the
     citing unit, under an earlier number too (``carriedFrom``)."""
-    return sem.Span(
-        sem.day(r.carriedFrom or r.live.from_), None if r.live.to is None else sem.day(r.live.to)
-    )
+    return sem.Span(sem.day(r.checked_from), None if r.live.to is None else sem.day(r.live.to))
 
 
 def finish_act(
@@ -3940,7 +3975,7 @@ def finish_act(
     corpus: sem.Corpus | None = None,
     targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
 ) -> Act:
-    p.refs = carry_renumbered(p.units, p.refs)
+    p.refs = wait_for_deferred(p.units, carry_renumbered(p.units, p.refs), as_of)
     kept: list[Deliberate] = []
     findings = build_findings(
         p.c, units=p.units, refs=p.refs, origin=p.origin, summary=p.summary, as_of=as_of,

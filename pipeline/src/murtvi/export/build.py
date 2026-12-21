@@ -494,7 +494,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             ks_names=list(ract.forms),
             voided_before=voided,
             ai=ai,
-            whole_annexes=ract.curation == "automatic",
+            whole_annexes=recipe.annexes != "not-modelled",
         )
     if "unknown" in recipe.base:
         # the act's earliest text is not available: it starts from its first amendment we
@@ -523,7 +523,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             genitive=ract.genitive,
             ks_names=list(ract.forms),
             ai=ai,
-            whole_annexes=ract.curation == "automatic",
+            whole_annexes=recipe.annexes != "not-modelled",
         )
     base_src, base_lines = _load_lines(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
@@ -537,7 +537,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
         genitive=ract.genitive,
         ks_names=list(ract.forms),
         ai=ai,
-        whole_annexes=ract.curation == "automatic",
+        whole_annexes=recipe.annexes != "not-modelled",
     )
 
 
@@ -1599,8 +1599,8 @@ def consolidate_sources(
     if unknown is not None:
         state = assume_units(state, base_src, base_in_force, groups)
     state.ai = ai
-    # an annex (or a раздел of one) replaced whole: automatic acts; a curated act's annexes
-    # wait for a person to check the rule on them (engine round 3)
+    # an annex (or a раздел of one) replaced whole, unless the recipe says its annexes are
+    # not consolidated (ППЗДДС, #28: its forms' steps are logged, their units partial)
     state.whole_annexes = whole_annexes
     hist = run(state, base_src, base_in_force, groups, base_later)
     state.ai = None  # the state is pickled with the history; the applier stays behind

@@ -547,3 +547,33 @@ def test_a_new_chapter_takes_numbers_the_next_paragraphs_free() -> None:
     v = c.history.versions
     assert v["chl-36"][-1].node.text == "Нов 36." and v["chl-44"][-1].node.text == "Изм."
     assert v["chl-46"][-1].node.text == "Стар 39."
+
+
+def test_a_capitals_heading_cites_as_lower_case() -> None:
+    """ППЗОП, приложение № 3 (ДВ бр. 29/2020): „… ЗА ПОКУПКИ ПО ЧЛ. 96, АЛ. 2 И 3 ОТ ЗАКОНА ЗА
+    ОБЩЕСТВЕНИТЕ ПОРЪЧКИ“ cites the ЗОП, not the правилник's own repealed чл. 96."""
+    from murtvi.legal.paths import parse_path, path_slug
+    from murtvi.refs.extract import extract_refs
+    from murtvi.refs.registry import load_registry
+
+    t = ("ЧАСТ Ж ИНФОРМАЦИЯ, КОЯТО ПРЕДОСТАВЯТ ЦЕНТРАЛНИТЕ ОРГАНИ ЗА ПОКУПКИ ПО ЧЛ. 96, АЛ. 2 И "
+         "3 ОТ ЗАКОНА ЗА ОБЩЕСТВЕНИТЕ ПОРЪЧКИ 1. Мерки")  # fmt: skip
+    rs = extract_refs(t, act="ppzop", src=parse_path("приложение № 3"), registry=load_registry(),
+                      exists=lambda p: True)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in rs] == [
+        ("zop", "chl-96/al-2"),
+        ("zop", "chl-96/al-3"),
+    ]
+
+
+def test_two_articles_joined_by_a_comma_and() -> None:
+    """НК чл. 174а, ал. 2: „в нарушение на чл. 12, ал. 3, и 13, ал. 1 от Закона за
+    събранията, митингите и манифестациите“ — чл. 13, ал. 1, not an „ал. 1“ alone."""
+    from murtvi.legal.paths import parse_path, path_slug
+    from murtvi.refs.extract import extract_refs
+    from murtvi.refs.registry import load_registry
+
+    t = "в нарушение на чл. 12, ал. 3, и 13, ал. 1 от Закона за нещо проведе"
+    rs = extract_refs(t, act="nk", src=parse_path("чл. 174а, ал. 2"), registry=load_registry(),
+                      exists=lambda p: True)  # fmt: skip
+    assert [path_slug(r.path) for r in rs] == ["chl-12/al-3", "chl-13/al-1"]

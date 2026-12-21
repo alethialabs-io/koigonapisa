@@ -718,6 +718,16 @@ def _same_number(a: Segment, b: Segment) -> bool:
     return (a.t, a.n, a.s, a.sup) == (b.t, b.n, b.s, b.sup) and (a.t == "sec" or a == b)
 
 
+#: A run of words in capitals that cites an article ("… ПО ЧЛ. 96, АЛ. 2 И 3 ОТ ЗАКОНА ЗА …")
+_CAPS_CITING_RE = re.compile(
+    r"(?<![А-Яа-я])(?:[А-Я„“][А-Я„“\-]*[,.]?\s+|\d+[а-я]?[,.]?\s+)*"
+    r"ЧЛ\.\s*\d+(?:[,.]?\s+(?:[А-Я„“][А-Я„“\-]*|\d+[а-я]?)[,.;]?)*"
+)
+
+
+_COMMA_AND_ART_RE = re.compile(r"(\bал\.\s*\d+[а-я]?), и (\d+[а-я]?,\s*ал\.)")
+
+
 def extract_refs(
     text: str,
     *,
@@ -759,6 +769,13 @@ def extract_refs(
     an ал. 7 is the law's, when the law's чл. 99 has one that day.
     """
     original = text
+    # "ЧАСТ Ж ИНФОРМАЦИЯ, КОЯТО ПРЕДОСТАВЯТ ЦЕНТРАЛНИТЕ ОРГАНИ ЗА ПОКУПКИ ПО ЧЛ. 96, АЛ. 2 И 3 ОТ
+    # ЗАКОНА ЗА ОБЩЕСТВЕНИТЕ ПОРЪЧКИ" (ППЗОП, приложение № 3): a heading set in capitals cites
+    # as the same words in lower case would; the same length, so every offset stays
+    text = _CAPS_CITING_RE.sub(lambda m: m.group(0).lower(), text)
+    # "в нарушение на чл. 12, ал. 3, и 13, ал. 1 от Закона за събранията …" (НК чл. 174а, ал.
+    # 2): the comma before „и“ joins two articles as „и“ alone does
+    text = _COMMA_AND_ART_RE.sub(r"\1 и  \2", text)
     # "по чл. 90, ал 2, т. 4" (ЗЕС чл. 93, ал. 1): the dot of „ал.“ left out; the same
     # length, so every offset into the text stays
     text = _NO_DOT_CIT_RE.sub(r"\1.", text)

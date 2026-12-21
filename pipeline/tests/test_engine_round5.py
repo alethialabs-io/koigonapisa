@@ -174,3 +174,21 @@ def test_the_full_stop_becomes_a_comma_without_naykraya() -> None:
         unit="par-2",
     )
     assert [(o.kind, o.new) for o in ops] == [("append-words", "с изключение на застроените земи.")]
+
+
+def test_the_next_point_run_into_the_line_before() -> None:
+    """ДВ бр. 117/1997, ЗМДТ чл. 107 (cut from the issue PDF): „2. за издаване на скица … – от
+    5000 до 10 000 лв.; 3.за презаверяване на скици …“, then „4. …“: т. 3 on a line of its
+    own (ДВ бр. 109/2001, § 38, т. 3 and бр. 119/2002, § 34 amend it)."""
+    from murtvi.parse.structure import parse_structure
+
+    act = parse_structure([
+        "ЗАКОН", "за примерните препратки",
+        "Чл. 107. Таксите са:",
+        "1. за скица – от 2 до 5 лв.;",
+        "2. за скица с указан начин на застрояване – от 5 до 10 лв.; 3.за презаверяване на "
+        "скици – от 0,5 до 2 лв.;",
+        "4. за строителна линия – от 1 до 2 лв.",
+    ])[0]  # fmt: skip
+    assert act.unit("chl-107/t-2").text.endswith("от 5 до 10 лв.;")
+    assert act.unit("chl-107/t-3").text == "за презаверяване на скици – от 0,5 до 2 лв.;"

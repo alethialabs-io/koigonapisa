@@ -436,6 +436,9 @@ _STACKED_DOT_RE = re.compile(r"^(„?(?:Чл\.|Член)\s*\d+[а-я])\.(\d{1,2}
 _SPACED_LETTER_ART_RE = re.compile(r"^(„?(?:Чл\.|Член)\s*\d{1,3}) ([а-я])\.(?=\s)")
 
 
+_POINT_RUN_ON_RE = re.compile(r"^(?P<n>\d+)\.\s.*?;\s*(?P<m>\d+)\.\s?[а-я]")
+
+
 def _split_run_ins(lines: list[str]) -> list[str]:
     """Put an article heading and a first point that the HTML runs into the line before
     on lines of their own."""
@@ -463,6 +466,17 @@ def _split_run_ins(lines: list[str]) -> list[str]:
             out += [p["lead"], _SPACED_POINT_RE.sub(r"\1.", p["pt"])]
             continue
         line = _SPACED_POINT_RE.sub(r"\1.", line)
+        # "2. за издаване на скица … – от 5000 до 10 000 лв.; 3.за презаверяване на скици …" +
+        # "4. за определяне …" (ДВ бр. 117/1997, ЗМДТ чл. 107, cut from the issue PDF): the
+        # next point run into the line of the one before
+        if (
+            (pm := _POINT_RUN_ON_RE.match(line)) is not None
+            and "„" not in line
+            and int(pm["m"]) == int(pm["n"]) + 1
+            and re.match(rf"^{int(pm['m']) + 1}\.\s", nxt)
+        ):
+            out += [line[: pm.start("m")].rstrip(), line[pm.start("m") :]]
+            continue
         # "3. В чл. 13: а) в ал. 1:" + "аа) в т.4 …" (ДВ бр. 67/2003, § 121): the first
         # буква, and its first подбуква, typed on the line of the точка above them
         if "„" not in line.split(":", 1)[0] and re.match(r"^(?:аа|бб|б)\)\s*\S", nxt):

@@ -1344,7 +1344,57 @@ Pre-2003 cuts (`bulk.pre2003`, run with `--only`, which now keeps the manifest's
   (`apis_html_text(bare_articles=True)`), layout 1949 counts its алинеи, reads its „Изв.“ notes
   and leaves out its 1949 amendments of other acts.
 
-RESULTS_PLACEHOLDER
+Final batch on main 9e2652dd (precision round 8 and AI review round 8 in): scale run
+50719329612, release `export-2026-12-19-50719329612` (as of 2026-12-19), compared with main's
+`export-2026-12-19-50704046568`: **336 published** (49 curated, 287 automatic; main 318), **held
+back 5** (main 23). Newly published, all automatic: ЗЛС, ЗБАН, ЗУКТС, ЗПРПМ, ЗПЗП, ЗННД,
+ЗАПСМП, ЗБР, ЗПСК, ЗДПНЗРБ, ЗСММ, ЗИБКП…, ЗАЗ, ЗУПГМЖСВ, ЗС (статистиката), ЗРТ, ЗЧАВ, ЗТТСТИ
+(failed steps counted against the bar, from the preview batches: ЗБАН, ЗСММ, ЗДПНЗРБ 0 %; ЗПЗП,
+ЗЧАВ 1.1 %; ЗРТ 3.2 %; ЗННД 3.5 %; ЗПРПМ 3.7 %; ЗБР 4.3 %; ЗТТСТИ 5.9 %; ЗУПГМЖСВ 5.9 %; ЗАПСМП
+6.7 %; ЗАЗ 7.0 %; ЗПСК 7.5 %; ЗУКТС 7.7 %; ЗС 8.0 %). No AI step was needed: every law under the
+bar is under it by the engine alone.
+
+Curated acts: headline 188 „Вероятно“ and 108 „За проверка“ as on main; no finding new, healed
+or changed. Provisions with a new version in 10 curated acts, each from a rule above: the annexes
+replaced whole by later acts (КЗ приложение № 3, ЗМВР № 1, ЗООС № 5 – 6, ЗП № 1 – 2, ЗВПКИИП № 5,
+ЗОП № 21, ЗДДС № 3 – 4, ППЗОП № 1 and 3), ЗДДС чл. 6, ал. 3, т. 3 (its 2009 version now applied),
+ЗИКРСМП ПЗР § 3 (a § that amends the КТ, now read) and five ППЗДДС provisions outside its annexes.
+Automatic acts: 20 new findings, all „За проверка“ (12 cite the newly published laws: ЗЧАВ,
+ЗТТСТИ, ЗПРПМ, ЗПЗП, ЗС, ЗВ …), 4 healed, 5 changed — the five verdicts of AI review round 8
+(ЗА (1998) ДР § 1, т. 5; ЗАДС ПЗР § 12, т. 1; ЗОД ПЗР § 2 ×2; ЗЗП ПЗР § 34), published with this
+batch.
+
+Held back, with the reason (`index.heldBack`):
+
+- **ЗВСВОНИ** (12 of 37 steps): its base (ДВ бр. 15/1992) is an OCR'd scan; two rulings of
+  the Конституционен съд void parts of its amending laws by their §§ („§ 4 от Закона за
+  изменение и допълнение …“, бр. 61/1996) or rule on ЗОСОИ provisions that amend it (бр.
+  30/1998); voiding one § of an amending law is not modelled, and the law's later steps build on
+  those texts.
+- **ЗСПЗЗ** (283 of 799): its amending laws of 1991 – 1996 are scans whose OCR is not reliable
+  (бр. 28/1992: 52 of 69 steps; бр. 105/1992 and 48/1993 not read at all), and the later steps
+  build on those texts. Hand transcription of about six issues would be needed.
+- **ЗУЗСО** (67 of 171): its annex is a table of zones; ДВ бр. 31/2018, § 21 amends it cell by
+  cell (by column, row and sentence: 62 steps); a table's cell is not a unit (decision 18.12).
+- **ЗДЛ**: its base, ДВ бр. 20/1999, has no file on dv.parliament.bg (the issue's page lists no
+  material; the issue list's download gives no PDF), and no other official source holds it.
+- **ЗМДТ**: 9 of its 21 amending issues before 2003 print no act that names it (the history
+  note lists them; read again in this round, бр. 62/1999, 78/2000 and others do not mention it).
+
+Round 8's open items (ЗЗДН ДР § 1, т. 5; ЗВ чл. 201, ал. 11; ЗПК приложения № 2 – 3; ЗГВ чл.
+19, ал. 6; ЗГ ПЗР § 9, ал. 2; ЗДД ПЗР § 6) are not taken in this round.
+
+Precision sample (seed 20261234, sample run 50736657224, 40 of the finer pool and 20 signals;
+read against the ДВ lines of the dossiers). Of the findings in laws this round published or
+changed: ЗЛС ПР § 1, ал. 1 → чл. 133а (repealed by бр. 120/2002) holds; three are false — ЗЛС
+чл. 165 → „§ 5-9“ (the §§ of the Закон за брака it keeps in force, read as ЗЛС's own), ЗПГРРЛ ДЗР §
+1, т. 2 → „Точка 5“ (a point of a Решение of a parliamentary commission, read as the § 1's), ЗИСС
+ПЗР § 6, т. 1 → ЗЮЛНЦ „ал. 1“ (the words of an amending instruction, „Досегашният текст става ал.
+1.“, read as a citation; a spent § not recognised). Signals of the newly published laws hold:
+ЗБР чл. 82, ал. 2 → ал. 1, т. 4 (бр. 98/2018), ЗТТСТИ чл. 37, ал. 6, т. 1 → ал. 2 (renumbered by
+бр. 103/2017), ЗРТ ДР § 1, т. 23д and чл. 19д, ал. 7 → ЗЕТ чл. 14, 17 (бр. 99/2025; the first a
+range member). All are „За проверка“ (automatic acts); the three causes are for the next round.
+The sample's other findings are in acts this round left unchanged and were not read again.
 
 ## Decisions
 

@@ -505,6 +505,17 @@ or unsettled** — a spent entry-into-force provision whose articles were repeal
 89, 112, 195, 382, 401, 410, 343, ал. 5) or replaced with other text by ДВ бр. 23/2024 (чл. 289,
 330 – 339, 342). The other 190 findings of that pool were not read in this round.
 
+AI review round 8 (`scale-aireview-8`, dossiers run 50719241811, pool `unreviewed` of
+`export-2026-12-19-50704046568`): the five findings precision round 8 dated anew were read
+again against ДВ: **5 hold, none false or unsettled**, and each new broken-since date is right.
+ЗА (1998) ДР § 1, т. 5 → т. 3: 13.06.2008 (ЗЕУ § 7, a year after ДВ бр. 46 of 12.06.2007).
+ЗАДС ПЗР § 12, т. 1 → чл. 33, ал. 1, т. 6: 20.07.2010 (ДВ бр. 55/2010, § 10, in force on
+promulgation, § 44). ЗОД ПЗР § 2, ал. 1 and 3 → чл. 12, ал. 1: 1.01.2014 (ЗПФ § 123; § 21 is
+no exception). ЗЗП ПЗР § 34 → чл. 186, ал. 2, т. 9: repealed from 3.02.2026 (ДВ бр. 13/2026,
+§ 14, in force on promulgation) is right, but the words have pointed at another point since
+5.03.2011 (ДВ бр. 18/2011, § 39: „Досегашната т. 9 става т. 10“), the start date left in
+precision round 7. The other 199 findings of that pool were not read in this round.
+
 Signal pool of sample run 50651470595 (20 „За проверка“ under the finer rule; a note only,
 tiers unchanged): **15 hold, 4 false, 1 unsettled.**
 - False: ЗЗВВХВС чл. 36, ал. 1 → чл. 43 („чл. 35, ал. 1, т. 1 – 38, 40, 41, 43 – 47“: т. 43 of

@@ -1844,6 +1844,14 @@ as rejected; so ЗАПСМП чл. 57 ×3, new and false), ЗУЗСО чл. 15, 
 new finding (the „т,“ rule fixed before this batch). Failed steps of the automatic acts 1525 →
 1437.
 
+The final batch's `unreviewed` dossiers (run 50908305645): 2 findings, both engine round 4's
+laws, read against ДВ: ЗУЗСО ПЗР § 7, ал. 3 → ЗУТ чл. 121, ал. 1 (repealed by ДВ бр. 82/2012) and
+ЗВСВОНИ ДР § 2, ал. 1 → ЗОбС ПЗР § 11 (repealed by ДВ бр. 101/2004, § 73): **2 hold**, committed;
+they lift with the next batch. Precision sample (seed 20261239, sample run 50908319176, 40 of the
+finer pool's 111, 20 of the 382 signals): **40 of 40 and 20 of 20 carry a current „holds“ verdict**
+(rounds 5 – 10); in acts this round changed, ЗС ПЗР § 3, ал. 1 ×2 and § 7 ×2, ЗКВНВП чл. 36д,
+ал. 1 and ЗБЛД ПЗР § 22 → § 18 — none read again.
+
 Left: ЗАПСМП чл. 57 reads „чл. 50“ where ДВ бр. 56/1993 prints „чл. 56“ (a misread digit in the
 scan; the finding is rejected, the text on the site keeps the digit); ЗМДТ's three items of
 engine round 4 (бр. 153/1998, § 32; бр. 100/2005; the new глава първа of бр. 119/2002) were not

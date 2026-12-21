@@ -599,6 +599,8 @@ class ActState:
     #: The act starts from a consolidated text (a seed), not its promulgated one: a unit's
     #: number there is no evidence that the act was promulgated with it.
     seeded: bool = False
+    #: An annex, or a раздел of one, replaced or created whole (off for curated acts)
+    whole_annexes: bool = True
     #: Zones retitled to another kind (ДЗР → ПЗР): a § named in the old zone is in the new one
     zone_alias: dict[str, str] = field(default_factory=dict)
     created: set[str] = field(default_factory=set)
@@ -2188,6 +2190,8 @@ class ActState:
         from murtvi.legal.paths import ANNEX_RE  # noqa: PLC0415
         from murtvi.parse.structure import Annex, annex_units  # noqa: PLC0415
 
+        if not self.whole_annexes:
+            raise StepError("annex replaced whole: not applied to a curated act")
         t = op.targets[0]
         old = self.live(t)
         if op.kind == "replace" and old is None:
@@ -2242,6 +2246,8 @@ class ActState:
         want = (*t[:-1], *op.to[0][-1:]) if len(op.to) == 1 else t
         if want != t and (occ := self.live(want)) is not None:
             raise StepError(f"{occ.slug} is occupied")
+        if t[0].t == "annex" and not self.whole_annexes:
+            raise StepError("an annex's раздел replaced whole: not applied to a curated act")
         if t[0].t == "annex":
             pnodes = self._annex_part(t[0], payload, want[-1] if len(want) == 2 else None)
         else:

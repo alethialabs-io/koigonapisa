@@ -494,6 +494,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             ks_names=list(ract.forms),
             voided_before=voided,
             ai=ai,
+            whole_annexes=ract.curation == "automatic",
         )
     if "unknown" in recipe.base:
         # the act's earliest text is not available: it starts from its first amendment we
@@ -522,6 +523,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
             genitive=ract.genitive,
             ks_names=list(ract.forms),
             ai=ai,
+            whole_annexes=ract.curation == "automatic",
         )
     base_src, base_lines = _load_lines(fetcher, recipe.base, ract.short, slug)
     return consolidate_sources(
@@ -535,6 +537,7 @@ def consolidate(slug: str, fetcher: Fetcher, registry: Registry, recipe: Recipe)
         genitive=ract.genitive,
         ks_names=list(ract.forms),
         ai=ai,
+        whole_annexes=ract.curation == "automatic",
     )
 
 
@@ -1438,6 +1441,7 @@ def consolidate_sources(
     ks_names: list[str] | None = None,
     voided_before: dict[str, tuple[Source, Path]] | None = None,
     ai: StepRescuer | None = None,
+    whole_annexes: bool = True,
 ) -> Consolidated:
     """Pure core of :func:`consolidate`: material lines in, history out. ``ai``: asked about
     every step the engine fails (the AI step applier, docs/AI-STEPS.md)."""
@@ -1595,6 +1599,9 @@ def consolidate_sources(
     if unknown is not None:
         state = assume_units(state, base_src, base_in_force, groups)
     state.ai = ai
+    # an annex (or a раздел of one) replaced whole: automatic acts; a curated act's annexes
+    # wait for a person to check the rule on them (engine round 3)
+    state.whole_annexes = whole_annexes
     hist = run(state, base_src, base_in_force, groups, base_later)
     state.ai = None  # the state is pickled with the history; the applier stays behind
     return Consolidated(

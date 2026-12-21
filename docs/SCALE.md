@@ -1261,6 +1261,83 @@ the exact words), ЗГР ПЗР § 22 → § 16/§ 12: the ЗБДС's §§ that 
 (pre-2003 round 3's rule ended the quote at the first § that broke the numbering; engine round
 2 keeps it to the last § the instruction announced, `test_new_sections_set_out_in_quotes_stay_quoted`),
 and the spent amending §§ (ЗНЦАН ПЗР § 3, `test_references_in_a_spent_amending_paragraph_are_not_findings`).
+## Engine round 3 (`scale-engine-3`)
+
+Held back on main (`export-2026-12-19-50675006119`): 24 — 19 over the 10 % bar of failed
+steps, 1 build error (ЗЗРН, left to precision round 8), 4 without an HTML base. Every one now
+ends published or held with its reason below. Each rule is general and tested
+(`pipeline/tests/test_engine_round3.py`); laws named are where the rule was found.
+
+Engine and parser:
+
+- **„се изменя, както следва:“** is „се изменя така:“ (ЗУКТС, ДВ бр. 27/1991).
+- **A new алинея or точка where the act's own stands** („се създава нова ал. 3“, ЗБАН, ДВ
+  бр. 123/1997, § 50; ал. 3 there since 1991, nothing renumbered): the new unit goes in and the
+  act's units from there move down one, as бр. 103/2018 then numbers them. Only for a unit of the
+  promulgated text: a unit a law put there is still a numbering clash (ЗКФН), and a seed's units
+  never move.
+- **„Алинея 7 на § 2 от преходните …“** is ПЗР § 2, ал. 7 (ЗПРПМ, бр. 66/2002).
+- **A new chapter's heading on the instruction's line**, letter-spaced, its opening quote
+  misread („Създава се глава шеста „а“. „Г л а в а ш е с т а „а ““, ЗПРПМ бр. 66/2002; „… “ Г л
+  а в а“ / „десета“ / „„а ““, ЗАПСМП бр. 28/2000 and 77/2002).
+- **„Досегашната глава пета с чл. 49а – 53 става глава седма с чл. 85 – 87 и се изменя
+  така:“** (ЗПЗП, бр. 102/2022, § 29): the chapter and the articles it names give way to the new
+  text under the new number; units the same law kept aside in a numbering clash (its § 28 new
+  глава пета) take their numbers once the law moves the occupants.
+- **„Досегашната глава шеста става глава седма и в нея се правят следните изменения“** (ЗЧАВ,
+  бр. 27/2000); **new articles named in a chapter** („В глава седма се създават чл. 33а – 33г“,
+  бр. 6/2009) go in it, not in the chapter before by number.
+- **The act's title as „Заглавието на закона“**, **„се добавя текстът „…““**, **„накрая на
+  изречението“**, **the next § run into a line** („… се отменя. § 35. Член 75 …“) (ЗННД, бр.
+  123/1997 and 18/2003); **„се добавя следният текст:“** puts whole sentences after the unit's
+  last; **an image of an annex to redraw** („Графичното изображение … да се приведе в
+  съответствие“) changes no words (ЗДПНЗРБ, бр. 33/1999).
+- **An annex replaced or created whole** („Приложение № 2 … се изменя така:“, „Създава се
+  приложение № 2а …“, ЗБР бр. 94/2007), its units read as a base act's annexes are; the steps of
+  earlier laws on the old annex are then superseded.
+- **An annex listed by ministry** (ЗПСК, бр. 28/2002): its раздели named by their quoted
+  headings („в „IХ. Министерство на икономиката“ …“, „Във „II. …“ …“, „В р. V …“, „„VIII. …“ се
+  изменя така:“, the раздел replaced whole); „Заглавието „Приложение към чл. 3, ал. 1“ се заменя
+  с „Приложение № 1 към …““ renumbers the annex; „Х.“ after „IХ.“ is раздел X, not раздел „Х“.
+- **A zone retitled to another kind** („Досегашните „Допълнителни и заключителни разпоредби“
+  стават „Преходни и заключителни разпоредби“ …“, ЗТТИ бр. 33/2000; „Заглавието „Заключителна
+  разпоредба“ се изменя така: „Преходни и заключителни разпоредби““, ЗВСВОНИ бр. 87/1995): its §§
+  are the new zone's, and a § the same law names in the old zone is found there; **a new § in
+  the zone the instruction names** („Създава се нов § 1 като „Допълнителна разпоредба““); **a
+  zone named by its heading in quotes** („В раздел „Допълнителна разпоредба“ …“); a heading
+  retitled within its kind changes nothing.
+- **A new chapter waits for the articles its new text numbers** (ЗТТИ бр. 33/2000, § 27 with
+  new чл. 36 – 43 while §§ 28 – 39 move the old ones), and **a § repealing articles inside a
+  renumbering cascade** stays in it.
+- **A ruling voiding a law that renumbered** (КС Решение № 20/1995 on the ЗИД of бр. 87/1995):
+  when no other law changed the act since, the text of the day before that law, whole.
+- **A chapter named in lower case after the act** („… (обн., …) глава осма се отменя“, ЗС бр.
+  74/2002); **„… става § 4, като ал. 4 се отменя“**; **„накрая точката се заличава и се добавя
+  текстът „… .““**.
+- **A pre-2003 amending law named a word apart** (OCR's „Закон са изменение …“, „… на
+  собствеността …“, ЗВСВОНИ бр. 20/1995): the cut's own reading of the name decides; **the
+  issue's price** („Цена 10 лв.“) run into a provision is dropped; **„Допълнителна разпоредба“ /
+  „81.“** read as § 1.
+- **Census fact**: the Закон за нотариусите (ДВ бр. 104/1996) is the ЗННД, renamed by бр.
+  123/1997, § 1; its ЗИД of that issue was read as nobody's.
+
+Pre-2003 cuts (`bulk.pre2003`, run with `--only`, which now keeps the manifest's other laws):
+
+- **A quote set on lines of its own that closes** holds the §§ it sets out (a new zone's, ЗАЗ
+  бр. 35/1999; new §§, ЗВСВОНИ бр. 51/1996 and 87/1995); new articles whose quote OCR spoiled
+  still end at the act's next § (ЗСПЗЗ бр. 45/1995); **a compound word closed up**
+  („жилищноспестовни“, the repeal list of бр. 33/1998 on ЗУПГМЖСВ).
+- **Hand-checked materials** (`data/dvpdf/hand`, read from the page images and checked word
+  by word): ЗДПНЗРБ (бр. 47/1998, its text layer in reading order, its annexes after the chair's
+  line), ЗСММ (бр. 10/1990), ЗИБКП… (бр. 105/1991), the ЗИД на ЗЧАВ (бр. 102/2001), the ЗИД на
+  ЗС (бр. 42/2001), the ЗИД на ЗРТ (бр. 96/2001), the ЗИД на ЗА (бр. 110/2001, § 27 on ЗТТИ), the
+  ЗИД of бр. 62/1992 on ЗУПГМЖСВ.
+- **ЗЛС** (ДВ бр. 182/1949) from the Ministry of Justice's text (mjs.bg, a labelled seed as ЗН
+  and ЗОДОВ, approved 20.12.2026): its articles printed „1.“, „2.“ get „Чл.“ in conversion
+  (`apis_html_text(bare_articles=True)`), layout 1949 counts its алинеи, reads its „Изв.“ notes
+  and leaves out its 1949 amendments of other acts.
+
+RESULTS_PLACEHOLDER
 
 ## Decisions
 

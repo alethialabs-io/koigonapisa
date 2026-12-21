@@ -258,3 +258,22 @@ def test_a_sec_of_the_amending_law_named_by_the_act_it_amends(registry) -> None:
     zv = registry.resolve("Закона за данък върху добавената стойност")
     assert (zv, "chl-102") in got and (zv, "pzr/par-5") in got
     assert (zv, "pzr/par-139") not in got and (UNRESOLVED, "pzr/par-139") in got
+
+
+def test_two_sections_of_a_chapter_repealed() -> None:
+    """ДВ бр. 39/2005, § 9 on ЗС: „В глава седма раздели II и III се отменят.“ — those раздели
+    and their articles; before, the whole глава седма went, with чл. 28, which бр. 81/2005
+    and 98/2008 then amend."""
+    from tests.test_heldback_round1 import _live, _ok, _run
+
+    st, steps = _run(
+        ["Глава седма", "РЕГИСТРИ", "Раздел I", "Общи", "Чл. 28. Регистри.",
+         "Раздел II", "Единни", "Чл. 29. Единен.", "Раздел III", "Други", "Чл. 30. Друг.",
+         "Глава осма", "НАКАЗАНИЯ", "Чл. 31. Глоба."],
+        ["§ 9. В глава седма раздели II и III се отменят."],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["chl-28"] == "Регистри." and "glava-7" in live and live["chl-31"] == "Глоба."
+    assert "chl-29" not in live and "chl-30" not in live
+    assert "glava-7/razdel-2" not in live and "glava-7/razdel-1" in live

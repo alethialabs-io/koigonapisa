@@ -2323,6 +2323,19 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # "В глава деветнадесета раздел ІІ с чл. 254, 255, 256 и 257 се отменя" (ДВ бр.
             # 63/2017, § 46)
             kw_rep["targets"] = [(*ctx.path, h[0]), *kw_rep.get("targets", [])]
+        elif (
+            in_chapter
+            and (mr := regex.match(r"\s*[Рр]аздели\s+(?P<l>[^\s,]+(?:(?:,\s*|\s+и\s+)[^\s,]+)+)\s*$",
+                                   subject)) is not None
+            and all(
+                (hs := [parse_heading(f"Раздел {x}") for x in regex.split(r",\s*|\s+и\s+", mr["l"])])
+            )
+            and all(not x[1] for x in hs if x is not None)
+        ):
+            # "В глава седма раздели II и III се отменят." (ДВ бр. 39/2005, § 9, ЗС): those
+            # раздели, not the глава (раздел I with чл. 28 stays)
+            kw_rep["targets"] = [*((*ctx.path, x[0]) for x in hs if x is not None),
+                                 *kw_rep.get("targets", [])]  # fmt: skip
         if sms := regex.search(
             r"\bизречени(?:е|я)\s+(?P<a>\w+)(?:\s+и\s+(?P<b>\w+))?\s*$", subject.strip(), regex.I
         ):

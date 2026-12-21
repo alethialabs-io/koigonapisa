@@ -2655,21 +2655,26 @@ def _moved_within_range(r: Reference, tunits: list[Unit], as_of: str) -> bool:
     return False
 
 
-def _deferred_together(r: Reference, src_unit: Unit | None, tgt_unit: Unit | None) -> bool:
+def _deferred_together(
+    r: Reference, src_unit: Unit | None, tgt_unit: Unit | None, holder: Unit | None = None
+) -> bool:
     """A citation of a unit not yet in force, both written by the same ДВ issue: the law
     put the cited unit in force later on purpose ("чл. 12 – 23 … влизат в сила 9 месеца след
-    обнародването", ЗППИ ПЗР § 8); the citation waits for it."""
+    обнародването", ЗППИ ПЗР § 8); the citation waits for it. So too when a later law changed
+    the cited unit before it came into force (ЗППИ чл. 19, ал. 3, amended by ДВ бр. 55/2026
+    while it waited): its article (``holder``) still waits under the issue that wrote both."""
     if src_unit is None or tgt_unit is None:
         return False
-    pend = next((v for v in tgt_unit.versions if v.status == "pending"), None)
     cit = _version_at(src_unit, r.live.from_)
-    return (
-        pend is not None
-        and cit is not None
-        and pend.cause.dv is not None
-        and cit.cause.dv is not None
-        and (pend.cause.dv.number, pend.cause.dv.year) == (cit.cause.dv.number, cit.cause.dv.year)
-    )
+    if cit is None or cit.cause.dv is None:
+        return False
+    issue = (cit.cause.dv.number, cit.cause.dv.year)
+    return any(
+        v.status == "pending" and v.cause.dv is not None
+        and (v.cause.dv.number, v.cause.dv.year) == issue
+        for u in (tgt_unit, holder) if u is not None
+        for v in u.versions
+    )  # fmt: skip
 
 
 def _version_at(u: Unit | None, date: str) -> Version | None:
@@ -3044,7 +3049,10 @@ def build_findings(
         if kind == "misdirected" and _moved_within_range(r, tunits, as_of):
             kept.append(_deliberate(r, kind, "moved-within-range", broken))
             continue
-        if kind == "pending" and _deferred_together(r, by_slug.get(r.src.slug), tgt_unit):
+        if kind == "pending" and _deferred_together(
+            r, by_slug.get(r.src.slug), tgt_unit,
+            target_slugs[r.tgt.act].get(r.tgt.slug.split("/")[0]),
+        ):  # fmt: skip
             kept.append(_deliberate(r, kind, "deferred-together", broken))
             continue
         tgt_v = _version_at(tgt_unit, broken) if broken else None

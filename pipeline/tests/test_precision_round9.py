@@ -325,3 +325,27 @@ def test_an_abbreviation_then_words_is_no_longer_title(registry: Registry) -> No
     refs = _refs(text, "chl-47/al-6", registry, act="ppzop")
     assert [s for _, s in _cited(refs)][-1] == "chl-39/al-2"
     assert {a for a, _ in _cited(refs)[:-1]} == {"zop"}
+
+
+def test_a_citation_waits_for_a_unit_amended_while_it_waits() -> None:
+    """ЗППИ ПЗР § 4 „… от издаване на наредбата по чл. 19, ал. 3 …“ (ДВ бр. 30/2026; § 8: чл.
+    12 – 23 in force 9 months on), чл. 19, ал. 3 amended by ДВ бр. 55/2026 while it waited:
+    still `deferred-together`, through its article (sample of this round, false „pending“)."""
+    from murtvi.export.build import _deferred_together
+    from murtvi.model import Unit
+
+    def unit(slug: str, *vs: tuple[str, str | None, str, int]) -> Unit:
+        return Unit.model_validate({
+            "slug": slug, "path": [], "label": slug,
+            "versions": [{"span": {"from": a, **({"to": b} if b else {})}, "status": st,
+                          "cause": {"type": "enacted", "dv": {"year": 2026, "number": n,
+                                                              "date": "2026-03-27"}}}
+                         for a, b, st, n in vs],
+        })  # fmt: skip
+
+    src = unit("pzr/par-4", ("2026-03-31", None, "live", 30))
+    tgt = unit("chl-19/al-3", ("2026-06-16", "2026-12-28", "pending", 55))
+    art = unit("chl-19", ("2026-03-27", "2026-12-28", "pending", 30))
+    r = type("R", (), {"live": type("L", (), {"from_": "2026-03-31"})()})()
+    assert not _deferred_together(r, src, tgt)  # type: ignore[arg-type]
+    assert _deferred_together(r, src, tgt, art)  # type: ignore[arg-type]

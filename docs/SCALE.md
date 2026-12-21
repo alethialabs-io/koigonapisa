@@ -1449,6 +1449,91 @@ changed: ЗЛС ПР § 1, ал. 1 → чл. 133а (repealed by бр. 120/2002) 
 range member). All are „За проверка“ (automatic acts); the three causes are for the next round.
 The sample's other findings are in acts this round left unchanged and were not read again.
 
+## Engine round 4 (`scale-engine-4`)
+
+Decision of 21.12.2026: annex tables are modelled down to the cell, so that ЗУЗСО can be
+published; second, a КС ruling that voids one § of an amending law (ЗВСВОНИ). Each rule is
+general and tested (`pipeline/tests/test_engine_round4.py`).
+
+**Annex tables.** An annex that is a table has units down to the cell (schema, Lean `Seg`,
+web paths): its columns `pril/kol-6` (`{t: "col"}`, the printed column number; text: the
+column's name, heading: a heading over several columns, „Устройствени параметри“), its rows —
+a row the table numbers is a точка, as ДВ names it („В т. 5, колона 6 …“: `pril/t-5`), a row
+without a number `pril/red-2` (`{t: "row"}`, numbered by its place among such rows, its
+heading the words of its first cell; its label in the export is „Приложение, ред „Група
+жилищни устройствени зони““) — and each cell under its row, `pril/t-5/kol-6`, whose words keep
+their lines (paragraphs, the values of the upper and lower sub-rows). A row's parent is its
+group (the „ГРУПА …“ row before it; a group's, the category over it), which keeps the table's
+order when rows are put in or renumbered; a row across the table without cells keeps its own
+words, its points under it (the notes after т. 68). The reader labels a cell by its column's
+name and keeps its lines.
+
+- **Where the table comes from.** ДВ's HTML of ЗУЗСО (бр. 106/2006) ends „(Забележка на
+  редакцията: виж приложението в PDF-а на броя)“: the annex is only in the issue PDF. It is
+  written out in `data/dvpdf/annex/zuzso-2006-106.txt` (a table markup, `⟦таблица⟧`,
+  `⟦ред 5⟧`, `⟦клетка 6⟧ …`) from the PDF's text layer and page images (pages 8 – 19), checked
+  word by word and then page by page against the images, and listed with the PDF's and the
+  text's sha256 in `data/dvpdf/annexes.yaml`; the build puts it in where the HTML says so
+  (`with_pdf_annexes`). Any other act whose HTML leaves an annex to the PDF can be added the
+  same way. The print has 67 numbered rows (no т. 52; бр. 31/2018, т. 28 renumbers 53 – 60 to
+  52 – 59), 19 rows without a number and the 9 notes after т. 68. As printed: „кв.м“, Latin
+  „PG“; the em dash written as ДВ's HTML writes it („ – “).
+- **Reading cell instructions** (ДВ бр. 31/2018, § 21; бр. 41/2007, 82/2012, 17/2018): „в
+  наименованието на колона 6“, „в колона 6 на ред „…““ / „на графа „…““, „в текста на ред „…“
+  в колона 6“, „в колона 6 на т. 1“, „в т. 7, колона 6“, „на ред 28, колона първа“, „в т. 5:“ +
+  „в колона 2 …“, „Досегашната т. 61 става т. 60 и в нея в колона 6 думите …“, „Създава се нов
+  ред т. 11а: „…“, като в нея в колона 6 се вписва текстът „…“, в колона 7 …“ (a row and its
+  cells, in its group after т. 11), „В колона 6 на ред „…“ се създава нов текст:“ + its lines
+  (a cell's words as written, points and all: a cell holds no units), „т. 44, колона 6 текстът
+  се изменя така“, „Точки 1 – 9 след досегашната т. 68 се отменят“ (the points of the row after
+  the row that was т. 68 when the law began). A row named by its words is found in the table
+  case and dashes aside; „в приложението по чл. 3, ал. 2“ is „към“.
+- **Backwards compatibility.** An instruction naming a column of an annex the act does not
+  have as a table (ЗДДС, бр. 14/2022, § 47: „наименованието на колона 2“; ЗПК, бр. 91/2012:
+  „т. 4 колона втора“) is read as before: an edit not read, on the row, never on the whole
+  annex.
+- **Sentences** (general): „досегашните изречения трето, четвърто и пето се заличават“ after
+  „след изречение второ се създава ново изречение трето“ in the same law are the sentences as
+  numbered before the law (one down each); a place's abbreviation does not end a sentence („гр.
+  Банкя“, „ж.к. Младост“, „бул.“, „ул.“); „изречение второ и думите „…“ се заличават“ is the
+  words, then the sentence; „кв. м“ quoted is the text's „кв.м“.
+
+**КС rulings on amending laws** (ЗВСВОНИ):
+
+- **One § of an amending law voided** („Обявява за противоконституционен § 1 от Закона за
+  изменение и допълнение … (ДВ, бр. 51 от 1996 г.)“): a § that only created units voids them (as
+  before); a § that changed words the act had is undone from the ruling's day — every unit it
+  touched takes back the words it had the day before the law entered into force, a unit it
+  created is voided. Not when another § of the same law or a later law changed the same units
+  since (their words build on the voided ones: the step fails and says so), nor when the §
+  renumbered (`timeline._revive_point`).
+- **A corrected ruling** („Допуска поправка на очевидна фактическа грешка в Решение № 11 … (ДВ,
+  бр. 61 от 1996 г.), като изразът „§ 4 ЗИДЗВСОНИ (ДВ, бр. 51 от 1996 г.)“ навсякъде в
+  решението да се чете „§ 4 от допълнителните разпоредби на Закона за …, създаден с § 2, т. 2 …““,
+  КС Решение № 16/1996): the corrected ruling is read in the corrected words, from its own day
+  — ЗВСВОНИ ДР § 4 is voided from 23.07.1996.
+- **Words another act added to ours** („Параграф 1, т. 1, буква „а“ от преходните и
+  заключителните разпоредби [of the ЗОСОИ] в частта, с която към чл. 2, ал. 1 от [ЗВСВОНИ] се
+  добавя „по Закона за конфискуване …““, КС Решение № 4/1998): those words are struck from our
+  unit; the court quotes them loosely and leaves the quote open, so the words from the quote's
+  first five to its last four are struck when they are found once and about as long; the
+  ЗОСОИ's own provisions are not ours.
+- **A ruling on two laws** („Обявява за противоконституционен Закона … (ДВ, бр. 20 от 1995
+  г.). Обявява за противоконституционен Закона … (ДВ, бр. 40 от 1995 г.).“, КС Решение №
+  9/1995): each sentence voids the law it names (the second was read as the first's).
+- **A law voided whole**: its failed steps are superseded by the ruling, as a unit replaced
+  whole supersedes them (they no longer matter from the ruling's day).
+- „Текстът на чл. 5 става ал. 1 и се създава ал. 2:“ and „накрая се добавя текстът:“ with the
+  words on the next line (ДВ бр. 107/1997, ЗОСОИ § 1 on ЗВСВОНИ; the latter step was read as
+  nothing before).
+
+Local rebuilds from the prepare pickles of scale run 50719329612: ЗУЗСО 4 of 169 steps not
+applied (2.4 %; was 67 of 171): three outside the annex (бр. 31/2018, §§ 2, 3, 18: words the
+text does not have) and т. 9, колона 6, whose words ДВ quotes as „изготвени на база
+обемноустройствени проучвания“ where the print has „на базата на“. ЗВСВОНИ 1 of 38 (2.6 %; was
+12 of 37): бр. 51/1996, § 3 „Досегашният § 2 става § 5“, the § standing in the closing zone
+the voided law of бр. 87/1995 had retitled.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes
@@ -1473,6 +1558,12 @@ The sample's other findings are in acts this round left unchanged and were not r
   by Claude Code from step dossiers and committed to `data/review/applier`, keyed by the
   dossier's content hash; builds read them and call no API. AI-written units are marked
   `consolidation: "ai"` and findings on them stay „За проверка“ (docs/AI-STEPS.md).
+- **Annex tables** (21.12.2026). An annex that is a table is units down to the cell: columns
+  (`kol-N`), rows (a numbered row is a точка, as ДВ names it; one without a number `red-N`),
+  cells (`…/t-5/kol-6`); amendments address a cell („в колона 6 на т. 5“, „в колона 6 на ред
+  „…““) and the export and the reader show each cell's versions (Engine round 4). An annex
+  ДВ's HTML leaves to the issue's PDF is written out by hand from the PDF and listed with its
+  sha256 in `data/dvpdf/annexes.yaml`.
 - **Spent amending §§** (coordinator, 20.12.2026). A § of an act's ДР, ПР, ЗР, ПЗР, ПДР or ДЗР
   that only amends another act and is in force has done its work: its references are kept in
   the export but judged by nothing — no finding, no kernel verdict (`kernel.scope: "spent"`),

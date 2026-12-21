@@ -1590,6 +1590,150 @@ by § 14's „Параграф 12 влиза в сила от 1 януари 201
 comes in elsewhere), ЗУКТС чл. 4а, ЗС чл. 9, т. 9, ЗМСМА чл. 9, ЗТТСТИ чл. 18а and ЗКВНВП чл. 45а –
 45в (this round's sample); OCR in ЗСН, ЗУКТС, ЗКС (1991), ЗЗ (2001) and ЗАПСМП чл. 57 („иЗ“).
 
+## ЗСПЗЗ (`scale-zspzz`)
+
+Held back on main (`export-2026-12-19-50719329612`, engine round 3) with 283 of 799 steps not
+applied (the diagnose, run 50738115292, lists 288, superseded ones among them): its base (ДВ бр.
+17/1991) and its amending laws of 1991 – 1993 are scans whose OCR lost the „§“ signs (read as
+„6“, „8“, „89“), and бр. 105/1992 and 48/1993 were not read at all. By issue: бр. 28/1992 53 of
+69, бр. 62/2010 31 of 58, бр. 98/1997 26 of 79, бр. 68/1999 25 of 43, бр. 45/1995 20 of 47 …;
+nearly every failure after 1992 was a later law's step on a unit the misread laws never made
+(чл. 10б, 10в, 37б – 37д, ПЗР § 4 – 4к).
+
+Hand-checked materials (`data/dvpdf/hand`, read from the page images on dv.parliament.bg and
+checked word by word against them, as engine round 3's; each `sources.json` entry names the
+issue, its PDF's sha256, the pages and what was set otherwise than printed):
+
+- the base, ДВ бр. 17/1991 (pp. 1 – 5): чл. 1 – 33, ДР § 1 – 2, ПЗР § 3 – 10;
+- the ЗИД of бр. 28/1992 (pp. 1 – 6: §§ 1 – 41, the new ПЗР § 3, 4, 4а – 4и, 7 – 15), бр.
+  46/1992, бр. 105/1992, бр. 48/1993 (pp. 1 – 2) and бр. 83/1993.
+
+Transcribed by subagents from 250 dpi tiles of the 150 ppi scans and spot-checked here against
+the page images. A material now also replaces the OCR's act whose title differs from its own by
+a letter or two (`pre2003._same_title`: бр. 105/1992, read „… изменение ка Закона …“). The
+pre2003 cut ran with `--only` on ЗСПЗЗ and ЗВСОНИ, which бр. 28/1992, § 40 amends too (scale
+run 50740808698, OCR, published to this branch).
+
+Engine rules, general, each tested (`pipeline/tests/test_zspzz.py`):
+
+- **„се добавя изречение второ:“** is „се създава изречение второ:“ (бр. 45/1995, § 27; бр.
+  98/1997, § 15); **„Накрая се създават нови изречения:“** go after the last (бр. 98/1997, §
+  13); **„В ал. 2 накрая се създава изречение: „…““** with no ordinal (бр. 106/2023, § 9, ЗКПО
+  чл. 209); **„последното изречение се заличава“** (бр. 98/1997, § 12).
+- **„след думите „Чужди държави“ се добавя съюзът „и“, а думите … се заличават“** (бр. 98/1997,
+  § 2).
+- **„В ал. 1 на § 4а …“**, „В ал. 2 на чл. 5 …“, „Точка 2 на ал. 1 …“: the unit of the unit
+  named after it, before the first quote only (бр. 105/1992, § 1).
+- **„Параграф 8 от преходните и заключителните разпоредби става § 16.“**, **„Член 10а става
+  чл. 10в и се изменя така:“** without „досегашният“ (бр. 28/1992, §§ 11, 37 – 39; бр. 48/1993,
+  § 6).
+- **a § of the act is a whole unit** in a cascade over §§ of one law („§ 36. … се създават нови
+  параграфи 8 … 15“, „§ 37. Параграф 8 … става § 16.“, бр. 28/1992): one group, the new §§ wait
+  for the old ones to move (`timeline._WHOLE`); only where the §§ meet (`_secs_meet`), so the new
+  ДР § 1 of бр. 33/2000, § 40 on ЗТТИ, beside its renamed zone's own § 1, joins no cascade.
+- **„… се създава глава пета „а“ с чл. 37б – 37д: “ Г л а в а“ / „пета“ / „„а ““** (бр.
+  99/2002, § 23): the chapter and its four articles, on which about 40 later steps depend.
+- **„Параграфи 4 – 4ж се изменят така:“** under „В преходните и заключителните разпоредби …“:
+  the range keeps its members though the targets took the zone (бр. 98/1997, § 29).
+- **„Създава се раздел „Допълнителни разпоредби“:“** with the zone's heading and §§ below (бр.
+  79/1996, § 20).
+- **„… се заменят с думите “ със заповед …“.“**: new words opened with a closing quote (бр.
+  45/1995, § 18).
+- **a lower-case point of new text after its lead-in** („(4) Когато … се установи, че:“ / „1. в
+  животновъдния обект … договорите се изменят …;“) is never an instruction (бр. 61/2015, § 10;
+  бр. 33/2024, § 5).
+
+Not modelled, documented: КС Решение № 12/1993 (ДВ бр. 64/1993) voids § 1 of the ЗИД of бр.
+48/1993 in the part that adds чл. 10, ал. 7, т. 2; КС Решения № 7 and 8/1995 (бр. 59/1995) void
+parts of §§ 4 and 20 of бр. 45/1995. Voiding part of an amending law's § is not modelled (as for
+ЗВСВОНИ); those texts stay as the laws enacted them.
+
+The 27 steps still not applied (of 829): бр. 68/1999 10 (fines in „лв.“ the text we hold does
+not have; two sentence numbers in чл. 14 and 17), бр. 99/2002 5 (чл. 19а, whose ал. 1 бр.
+98/1997, § 17 makes the article's text — „Алинея 1 става чл. 19а и се изменя така:“ is not read;
+бр. 48/1993's new § 18, whose clash with бр. 28/1992's § 18 is not resolved), бр. 98/1997 2, бр.
+62/2010 2, and one each in бр. 48/1993, 124/1997, 36/1998, 88/1998, 30/2006, 13/2007, 24/2007,
+70/2024. None is in a scan.
+
+Preview batches on this branch: 50741956161 (its publish ran before the cancel reached it:
+release export-2026-12-19-50741956161, superseded), 50751507532 (ЗСПЗЗ 3.3 %; without
+`_secs_meet` ЗТТСТИ lost 3 steps, and ЗКПО чл. 209, ал. 2 got a sentence insertion whose text
+was not found — both fixed, checked by diagnose of batch 50771624007: ЗТТСТИ 47 as on main, ЗКПО
+30 of 1081, one fewer), 50771624007 (cancelled when main moved to 33089523).
+
+Final batch 50779186127 on main 33089523 (precision round 9 merged), as of 2026-12-19,
+published as `export-2026-12-19-50779186127`. **ЗСПЗЗ published: 27 of 829 steps not applied
+(3.3 %)**, 876 units, 969 references, two findings, both „За проверка“ and both holding against
+ДВ: ПЗР § 3, ал. 3 → чл. 15, ал. 2 (бр. 98/1997, § 14 put a new ал. 2 before it: misdirected)
+and чл. 17, ал. 7 → ал. 2 (repealed by бр. 99/2002, § 8). Held back now 4 (main 5): ЗУЗСО,
+ЗВСВОНИ (failed steps), ЗМДТ, ЗДЛ (no HTML base). Curated acts: headline 190 „Вероятно“ and 106
+„За проверка“ as on main; failed steps 974 (main 977); one provision with a new version, ЗКПО чл.
+209, ал. 2 (бр. 106/2023's sentence now added). Automatic acts against main (compare run
+50801993710): one new finding, ЗОСОИ чл. 6, ал. 11 → ал. 8 (repealed, signal); provisions with a
+new version in ЗМСМА (3), ЗОСОИ, ЗПРПМ, ЗРТ (1 each) and ЗУПГМЖСВ (7: „Точка 2 на ал. 1 …“,
+„В ал. 2 на чл. 5 …“ of бр. 62/1992 now read; 7 of 51 steps not applied, main 9); none
+healed or changed.
+
+Precision sample (seed 20261236, sample run 50802006520: 40 of the finer pool's 100, 20 of the
+385 signals): none of its findings is in ЗСПЗЗ or in an act whose findings this branch changed;
+the one in an act it touched (ЗРТ чл. 19д, ал. 1 → ЗЕТ чл. 16, a range member) is as on main and
+holds, as round 3 read it. The rest are left to the precision lane.
+
+## Seeds: ЗДЛ, ЗМДТ (`scale-seeds`)
+
+The user decided on 21.12.2026 to publish the two laws held back for want of ДВ text from a
+temporary, labelled seed of an approved ministry source (mjs.bg, caa.bg), as ЗЛС, ЗН and ЗОДОВ
+were, once the ЗМДТ's missing issues had been read again. Neither law needed one in the end, and
+neither ministry publishes either of them.
+
+**ЗМДТ: the missing issues were another law's.** The 9 issues (бр. 1, 44, 62, 64 и 111/1999,
+63, 78 и 109/2000, 117/2002) came from one history note: the Данъчно-осигурителен процесуален
+кодекс (ДВ бр. 105/2005, idMat 1225), ПЗР § 13, prints „В Закона за местните данъци и такси
+(обн., ДВ, бр. 153 от 1998 г.; попр., бр. 1 от 1999 г.; изм., бр. 44, 62, 64, 103 и 111 от 1999
+г., бр. 63, 78 и 102 от 2000 г. …)“, the history of the Закон за данък върху добавената стойност
+of 1998, word for word as its § 12 prints it the line before. The census took „бр. 153/1998“ for
+a misprint of the ЗМДТ's promulgation (бр. 117/1997) and merged that note's issues into the ЗМДТ.
+Read in the issue PDFs on dv.parliament.bg, each prints the ЗДДС's amendment and nothing on the
+ЗМДТ (бр. 1/1999 its correction; 44/1999 the ЗИД на ЗБЧК, § 3; 62/1999 the Закон за лечебните
+заведения, § 11; 64/1999 the ЗЕЕЕ, § 11; 63/2000 the ЗИД на Закона за митниците, § 60; 78/2000
+the Закон за лова и опазване на дивеча, § 8; 117/2002 the ЗИД на ЗДДС). Every other note of the
+ЗМДТ lists бр. 71, 83, 105 и 153/1998, 103/1999, 34 и 102/2000, 109/2001, 28, 45, 56 и 119/2002.
+No older name: the law has had one title since 1997.
+
+- **Census fact** (`data/bulk/census-facts.yaml`, `misprints` with `noteOf`): a note printed
+  with another law's history after this law's name; the misprinted act is still merged into
+  the law, its issues are not (`census.apply_facts`, `tests/test_census_facts.py`).
+- **pre2003** (scale run 50765034919, `--only` the ЗМДТ): base бр. 117/1997 and the 11 amending
+  acts of 1998 – 2002 cut from ДВ; бр. 109/2000 (a misprint of 109/2001 in one note, ДВ бр.
+  95/2009) and бр. 109/2001 stay unresolved, 2 of 13 — status `ok`.
+- **Still held back, now by the engine:** 159 of 796 amendment steps not applied (20.0 %; 37
+  more superseded). Diagnose run 50790679401: бр. 119/2002 47 of 102 (amounts the base prints in
+  old leva, deleted by the ЗИД in new: „0,7 лв.“, „от 0,1 до 0,2 лв. на 1 куб.м“ — the
+  denomination of 1999 is not applied to the base), бр. 100/2005 27 of 52, бр. 153/1998 18 of 60
+  (the § 32 points of an article the cut does not place), бр. 112/2003 8 of 28, бр. 98/2018 7 of
+  47. These are for the engine lane; no seed is needed or available.
+
+**ЗДЛ: no source.** ДВ бр. 20 of 5.03.1999 has no file on dv.parliament.bg (unchanged). mjs.bg
+„Нормативни актове → Закони“ lists 20 laws, „Кодекси“ 6; neither the ЗДЛ nor the ЗМДТ is among
+them. caa.bg's search finds nothing for „деноминация“. No other approved source holds it, so the
+ЗДЛ stays held back with its reason („base issue бр. 20/1999: the issue list gives no PDF for
+it“). A letter asks the ДВ editorial office for the issue and whether it can go online:
+`docs/letters/dv-br-20-1999.md` (a draft for the user to send). No seed import changed, so the
+export has no seed to label.
+
+Final batch on scale-seeds (main 3042f6f3, ЗСПЗЗ, merged): scale run 50812159968, release
+`export-2026-12-19-50812159968` (as of 2026-12-19), compared with main's
+`export-2026-12-19-50779186127`: **337 published, held back 4** (ЗУЗСО, ЗВСВОНИ, ЗМДТ, ЗДЛ), as
+on main. Curated headline 190 „Вероятно“ and 106 „За проверка“, automatic 355 / 122, as on main;
+no finding new, healed or changed in any act. 25 act files differ from main's: their citations of
+the ЗМДТ („Закона за местните данъци и такси“, „по чл. 5а от …“) now resolve to the act, held
+back, instead of to an unknown act; both are outside the check (`kernel.scope: "outside"`), so
+`references` +23 curated and +11 automatic, `outside` +35 and +20, no verdict.
+
+Precision sample (seed 20261238, sample run 50841399128, 40 of the finer pool's 100 and 20
+signals): none is in a law this round changed, and all 60 already carry a verdict of AI review
+round 9 in `data/review/ai`: 40 hold, 20 hold. They were not read again.
+
 ## Engine round 4 (`scale-engine-4`)
 
 Decision of 21.12.2026: annex tables are modelled down to the cell, so that ЗУЗСО can be

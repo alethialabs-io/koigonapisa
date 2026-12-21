@@ -1344,6 +1344,16 @@ def hand_texts(root: Path) -> dict[str, list[HandText]]:
     return out
 
 
+def _same_title(ocr: str, hand: str) -> bool:
+    """A title OCR read with a letter or two wrong is the material's: „Законът за изменение
+    ка Закона за собствеността и ползуването …“ (ДВ бр. 105/1992, „ка“ for „на“)."""
+    if ocr == hand:
+        return True
+    if abs(len(ocr) - len(hand)) > 3 or len(hand) < 40:
+        return False
+    return SequenceMatcher(None, ocr, hand, autojunk=False).ratio() >= 0.97
+
+
 def hand_variant(
     hand: list[HandText], base: tuple[list[str], set[str], list[Block]] | None = None
 ) -> tuple[list[str], set[str], list[Block]]:
@@ -1355,9 +1365,9 @@ def hand_variant(
     raw: list[str] = []
     bs: list[Block] = []
     if base is not None:
-        mine = {nominative(h.title) for h in hand}
+        mine = [nominative(h.title) for h in hand]
         raw = [*base[0], ""]
-        bs = [b for b in base[2] if nominative(b.title) not in mine]
+        bs = [b for b in base[2] if not any(_same_title(nominative(b.title), t) for t in mine)]
     n = max((b.index for b in bs), default=-1) + 1
     for h in hand:
         lines = [x.strip() for x in h.text.splitlines() if x.strip()]

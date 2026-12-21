@@ -174,6 +174,40 @@ def test_misprint_repeal_promulgation_and_not_a_law() -> None:
     )
 
 
+def test_a_note_printed_with_another_laws_history_lists_none_of_its_issues() -> None:
+    """ДОПК (ДВ бр. 105/2005), ПЗР § 13 prints the ЗДДС's history after the ЗМДТ's name: with
+    the fact's `noteOf`, the act of the misprinted promulgation is merged into the ЗМДТ, but
+    the ЗДДС's issues are not the ЗМДТ's amendments."""
+    zmdt = "Закона за местните данъци и такси"
+    recs = [
+        _rec(10, "2004-01-23", 6, "zid", title=f"Закон за изменение на {zmdt}",
+             lines=["ЗАКОН", f"за изменение на {zmdt}",
+                    "(обн., ДВ, бр. 117 от 1997 г.; изм., бр. 71, 83, 105 и 153 от 1998 г., "
+                    "бр. 103 от 1999 г.)",
+                    "§ 1. В чл. 5 думата „и“ се заличава."]),
+        _rec(20, "2005-12-29", 105, "base", title="Данъчно-осигурителен процесуален кодекс",
+             lines=[f"§ 13. В {zmdt} (обн., ДВ, бр. 153 от 1998 г.; попр., бр. 1 от 1999 г.; "
+                    "изм., бр. 44, 62, 64, 103 и 111 от 1999 г., бр. 63 и 78 от 2000 г.) се "
+                    "правят следните изменения:",
+                    "1. В чл. 4 думата „и“ се заличава."]),
+    ]  # fmt: skip
+    fact = {"title": "Закон за местните данъци и такси",
+            "printed": {"number": 153, "year": 1998},
+            "promulgated": {"number": 117, "year": 1997}}  # fmt: skip
+    for extra, issues in (
+        ({}, {(1, 1999), (44, 1999), (62, 1999), (111, 1999), (78, 2000)}),
+        ({"noteOf": "Закон за данък върху добавената стойност"}, set()),
+    ):
+        acts = census.build(recs, facts={"misprints": [{**fact, **extra}]})
+        a = next(x for x in acts if x.id == "1997-117:закон за местните данъци и такси")
+        assert {(71, 1998), (153, 1998), (103, 1999)} <= a.note_issues
+        assert issues <= a.note_issues
+        if not issues:
+            assert not a.note_issues & {(1, 1999), (44, 1999), (62, 1999), (78, 2000)}
+        left = next(x for x in acts if x.id == "1998-153:закон за местните данъци и такси")
+        assert left.misprint_of == a.id
+
+
 def test_the_committed_facts_carry_their_evidence() -> None:
     facts = census.load_facts()
     renames = facts["renames"]

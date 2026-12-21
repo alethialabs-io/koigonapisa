@@ -163,5 +163,75 @@
   ],
   "title": "Законът за изменение и допълнение на Закона за акцизите",
   "from": "read from the page images (no usable text layer) and checked word by word against them; § 24's tariff rows set one a line"
+ },
+ "1992-105-zid-zspzz.txt": {
+  "issue": "бр. 105/1992",
+  "idFileAtt": 285677,
+  "sha256": "3890b73e6d1cf2f5cea6f709940d3b17134412b2db2b024bde4b03efff694228",
+  "pages": [
+   1
+  ],
+  "title": "Законът за изменение на Закона за собствеността и ползуването на земеделските земи",
+  "from": "read from the page images of the scan (its OCR lost the „§“ signs, so the law was not read) and checked word by word against them"
+ },
+ "1993-048-zid-zspzz.txt": {
+  "issue": "бр. 48/1993",
+  "idFileAtt": 228668,
+  "sha256": "ea0464471937597af936e03be02d02d9cf36ba395ee755aefac34f8c1e2599ad",
+  "pages": [
+   1,
+   2
+  ],
+  "title": "Законът за изменение и допълнение на Закона за собствеността и ползването на земеделските земи",
+  "from": "read from the page images of the scan (its OCR lost the „§“ signs, so the law was not read) and checked word by word against them; the title and its note, one printed paragraph, set on two lines"
+ },
+ "1993-083-zid-zspzz.txt": {
+  "issue": "бр. 83/1993",
+  "idFileAtt": 241406,
+  "sha256": "5d7d5a3ba046904396ba083612639208cba122f1f3283d769a9261a0dce04109",
+  "pages": [
+   1
+  ],
+  "title": "Законът за изменение на Закона за собствеността и ползването на земеделските земи",
+  "from": "read from the page images of the scan (its OCR read „§“ as „6“, „5“ and „8“) and checked word by word against them; „В §4а“ printed without a space, kept"
+ },
+ "1992-028-zid-zspzz.txt": {
+  "issue": "бр. 28/1992",
+  "idFileAtt": 254971,
+  "sha256": "c5344b7fed298d6febe16ee4b4380a98f4073e6e528bc0fee55347d724c147d4",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "title": "Законът за изменение и допълнение на Закона за собствеността и ползуването на земеделските земи",
+  "from": "read from the page images of the scan (its OCR read most „§“ signs as „6“, „8“ or „89“ and „1“ as „|“) and checked word by word against them; its misprints kept (§ 36, new § 12: „Прекратява …“ without „се“), but § 20's „сгопанства“, a „т“ whose bar did not print, set as „стопанства“; the accented „й“ set as „ѝ“; „СОБСТВЕ-/НОСТ“ joined"
+ },
+ "1991-017-zspzz.txt": {
+  "issue": "бр. 17/1991",
+  "idFileAtt": 253112,
+  "sha256": "8c5cfa5992bd785388a3de7d0761c57599925cc81562adc38cca8915fd4a526d",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "title": "Законът за собствеността и ползуването на земеделските земи",
+  "from": "read from the page images of the scan (its OCR lost the „§“ signs of the transitional provisions and ran §§ 4 – 10 together) and checked word by word against them; its misprints kept (the commas closing чл. 24, ал. 1 and чл. 28, ал. 1 and 3); in чл. 12, ал. 3 the colon after „с“ printed only in part; letter-spaced chapter headings closed up"
+ },
+ "1992-046-zid-zspzz.txt": {
+  "issue": "бр. 46/1992",
+  "idFileAtt": 261739,
+  "sha256": "765d948c32c410a1d3bf49cb95e84dac5fe7ce64457511dfe4d639d47648d6c1",
+  "pages": [
+   1
+  ],
+  "title": "Законът за изменение на Закона за собствеността и ползуването на земеделските земи",
+  "from": "read from the page image of the scan (its OCR glued „Вчл.“ and read „ал. 1“ as „ал. |“) and checked word by word against it; „ДВ.,“ as printed"
  }
 }

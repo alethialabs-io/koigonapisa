@@ -1295,7 +1295,12 @@ Engine and parser:
   съответствие“) changes no words (ЗДПНЗРБ, бр. 33/1999).
 - **An annex replaced or created whole** („Приложение № 2 … се изменя така:“, „Създава се
   приложение № 2а …“, ЗБР бр. 94/2007), its units read as a base act's annexes are; the steps of
-  earlier laws on the old annex are then superseded.
+  earlier laws on the old annex are then superseded. The rule holds for curated acts too, except
+  where the recipe says the act's annexes are not consolidated (`annexes: not-modelled`:
+  ППЗДДС, #28, whose forms stay partial by a person's decision). It brought the annex of
+  ППЗОП into the corpus, whose capitals heading „… ПО ЧЛ. 96, АЛ. 2 И 3 ОТ ЗАКОНА ЗА
+  ОБЩЕСТВЕНИТЕ ПОРЪЧКИ“ is now read as the ЗОП's (a capitals run that cites is read in lower
+  case), not the правилник's repealed чл. 96.
 - **An annex listed by ministry** (ЗПСК, бр. 28/2002): its раздели named by their quoted
   headings („в „IХ. Министерство на икономиката“ …“, „Във „II. …“ …“, „В р. V …“, „„VIII. …“ се
   изменя така:“, the раздел replaced whole); „Заглавието „Приложение към чл. 3, ал. 1“ се заменя
@@ -1314,7 +1319,8 @@ Engine and parser:
   when no other law changed the act since, the text of the day before that law, whole.
 - **A chapter named in lower case after the act** („… (обн., …) глава осма се отменя“, ЗС бр.
   74/2002); **„… става § 4, като ал. 4 се отменя“**; **„накрая точката се заличава и се добавя
-  текстът „… .““**.
+  текстът „… .““**; **„чл. 12, ал. 3, и 13, ал. 1 от …“** is чл. 13, ал. 1 (НК чл. 174а, ал. 2
+  into ЗСММ).
 - **A pre-2003 amending law named a word apart** (OCR's „Закон са изменение …“, „… на
   собствеността …“, ЗВСВОНИ бр. 20/1995): the cut's own reading of the name decides; **the
   issue's price** („Цена 10 лв.“) run into a provision is dropped; **„Допълнителна разпоредба“ /

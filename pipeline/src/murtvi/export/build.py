@@ -207,7 +207,8 @@ def load_pdf_lines(spec: dict[str, Any]) -> list[str]:
     # ЗЗЛД): read as a § here too, the committed cut staying as it was made
     lines: list[str] = sections_read_as_digits([ocr_glue(x) for x in text.splitlines()])
     if spec.get("denominate"):
-        lines = [denominate_leva(x) for x in lines]
+        small = int(spec.get("year") or 9999) < 1999
+        lines = [denominate_leva(x, small=small) for x in lines]
     return lines
 
 

@@ -541,3 +541,23 @@ def test_a_ruling_voids_the_paragraph_it_names() -> None:
     c = _ks_build([("zid69", 69, "2011-09-02", ZID, zid, False),
                    ("ks95", 95, "2011-12-02", "Решение № 11", ruling, True)], BASE)  # fmt: skip
     assert c.history.versions["chl-1"][-1].node.text == "Изменен текст."
+
+
+def test_amounts_under_a_thousand_old_leva_are_denominated_before_1999() -> None:
+    """ЗМДТ чл. 101 (ДВ бр. 117/1997) „от 50 до 150 лв. на 1 куб. м“ is „от 0,05 до 0,15 лв.“
+    from 5.07.1999 (Закон за деноминация на лева, бр. 20/1999); a text of 1999 may already
+    state new leva, so only texts promulgated before 1999 have their small amounts read so."""
+    from murtvi.parse.dvpdf import denominate_leva
+
+    assert denominate_leva("от 50 до 150 лв. на 1 куб. м", small=True) == (
+        "от 0,05 до 0,15 лв. на 1 куб. м"
+    )
+    assert denominate_leva("от 5000 до 12 500 лв.", small=True) == "от 5 до 12,5 лв."
+    assert denominate_leva("от 50 до 150 лв.") == "от 50 до 150 лв."
+    st = ActState.from_parsed(
+        parse_structure(["ЗАКОН", "за таксите", "Чл. 85. Такса от 5 до 12,5 лв. на ден."])[0], "z"
+    )
+    ops, _ = classify_text("В чл. 85 думите „от 5 до 12,50 лв.“ се заменят с „определен“.", _Ctx(),
+                           unit="par-25")  # fmt: skip
+    (step,) = apply_group(st, [(o, Change("amended", "x")) for o in ops])
+    assert step.ok and st.nodes["chl-85"].text == "Такса определен на ден."

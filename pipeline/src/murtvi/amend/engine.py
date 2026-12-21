@@ -3763,6 +3763,12 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
         out.append((alt, op.new, "the text's own spacing"))
     # "„… площ на УПИ е 500 кв. м и …“" for "500 кв.м" (ДВ бр. 31/2018, § 21 on the annex of
     # ЗУЗСО, typeset 2006): a unit of area written without its space
+    # "„от 5 до 12,50 лв.“" for the denominated "от 5 до 12,5 лв." (ДВ бр. 119/2002 on ЗМДТ
+    # чл. 85, ал. 1, whose amounts of 1997 are read in new leva): стотинки with or without a
+    # trailing zero
+    cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)
+    if cents != needle:
+        out.append((cents, op.new, "стотинки written without the trailing zero"))
     area = re.sub(r"\b(кв|куб)\. (?=м\b)", r"\1.", needle)
     if area != needle:
         out.append((area, op.new, "the unit of area written together"))

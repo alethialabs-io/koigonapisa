@@ -1812,6 +1812,17 @@ name and keeps its lines.
   words on the next line (ДВ бр. 107/1997, ЗОСОИ § 1 on ЗВСВОНИ; the latter step was read as
   nothing before).
 
+**The denomination of 1999** (asked for ЗМДТ, optional): amounts under 1000 old leva in a text
+promulgated before 1999 are read in new leva too („от 50 до 150 лв. на 1 куб. м“ → „от 0,05 до
+0,15 лв.“, ЗМДТ чл. 101 of бр. 117/1997; the Закон за деноминация на лева, бр. 20/1999, from
+5.07.1999, every amount fixed in leva), as the larger amounts already were; not in a text of
+1999, which may already state new leva. A quote „12,50 лв.“ finds „12,5 лв.“. A local rebuild of
+ЗМДТ from the prepare pickles of batch 50812159968: бр. 119/2002 fails 24 of its steps (was 47),
+the act 158 of 799 (19.8 %): the rest are words and amounts the failed steps of бр. 153/1998
+(its § 32's points not placed) and бр. 100/2005 should have written, and the whole new глава
+първа of бр. 119/2002 („Глава първа се изменя така: “ Г л а в а …“, no new text read). ЗМДТ stays
+held back; those three are its next items.
+
 Local rebuilds from the prepare pickles of scale run 50719329612: ЗУЗСО 4 of 169 steps not
 applied (2.4 %; was 67 of 171): three outside the annex (бр. 31/2018, §§ 2, 3, 18: words the
 text does not have) and т. 9, колона 6, whose words ДВ quotes as „изготвени на база

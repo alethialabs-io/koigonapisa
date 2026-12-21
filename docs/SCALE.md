@@ -516,6 +516,59 @@ no exception). ЗЗП ПЗР § 34 → чл. 186, ал. 2, т. 9: repealed from 
 5.03.2011 (ДВ бр. 18/2011, § 39: „Досегашната т. 9 става т. 10“), the start date left in
 precision round 7. The other 199 findings of that pool were not read in this round.
 
+AI review round 9 (`scale-aireview-9`, dossiers run 50738120081, pool `unreviewed` of
+`export-2026-12-19-50719329612`, 320 findings in 26 files, the whole pool): each finding read
+against the ДВ lines of its dossier and, where a repeal or renumbering was not in it, the
+dv.parliament.bg page (the reason names that §; quotes stay within the dossier). **157 hold,
+160 false, 3 unsettled.** Holds lift to „Вероятно“ with the next batch (range members stay
+„За проверка“). As in rounds 5 – 8, a spent transitional or entry-into-force § whose target was
+repealed or renumbered holds; a spent amending § is false (not a citation). Of engine round 3's
+laws: ЗРТ 14 hold / 3 false, ЗС 11 / 1, ЗЛС 6 / 7, ЗПСК 6 / 6, ЗТТСТИ 3 / 12 (2 unsettled),
+ЗУПГМЖСВ 3 / 0, ЗБР 3 / 0, ЗАПСМП 2 / 14, ЗЧАВ 0 / 7, ЗУКТС 0 / 2, ЗПРПМ 0 / 1, ЗПЗП 0 / 1.
+
+False, for the precision lane (by cause):
+- **Rebuild missed a step** (the unit is there): ЗАПСМП чл. 26б, ал. 1, т. 6 and ал. 4, т. 5, чл.
+  91, ал. 3 and 4 (ДВ бр. 28/2000, § 36, new чл. 91, ал. 1 not applied); чл. 41, ал. 3 and чл. 78,
+  ал. 3 (OCR „(Г)“ for „(1)“ in the 1993 text); чл. 77, ал. 1 (ДР § 5); чл. 95б, ал. 2 (т. 4 run
+  into т. 5). ЗРТ чл. 30, ал. 4 and чл. 38, ал. 2 ×2 (ДВ бр. 96/2001, § 11 rewrites only the
+  lead-in of чл. 30, ал. 2; its points dropped). ЗС чл. 10, ал. 1 (ДВ бр. 98/2008, § 10, чл. 9's
+  т. 9 dropped). ЗТТСТИ чл. 27, ал. 1, чл. 36, ал. 1, чл. 37, ал. 1, 5, 7, чл. 38, ал. 1, чл. 40
+  (ДВ бр. 50/2012, § 10 repeals глава седма „с чл. 19 и 19а“ only; the rebuild repeals чл. 21 too).
+  ЗУКТС чл. 14, ал. 3 (чл. 4а of ДВ бр. 25/2001, § 113 missing). ЗПСК чл. 32, ал. 1, т. 6 (КС
+  Решение № 5/2003 voids чл. 35г and 35е, not чл. 35б). ЗВ чл. 146г, ал. 2, чл. 155, ал. 1, т. 12,
+  чл. 155а, ал. 1, т. 5 (ДВ бр. 65/2006, § 70, letters „с – я“ of чл. 151, ал. 2, т. 2). ЗПУ чл.
+  20, ал. 1 (ДВ бр. 26/2003, § 11 is on чл. 23), чл. 59, ал. 5 ×6 (ал. 5 – 12 of 2003 run together;
+  ДВ бр. 87/2009, § 67 replaced them). ЗМСМА чл. 9, ал. 4 (ал. 1 – 3 merged). ЗЕС чл. 261а, ал. 4,
+  т. 1 (ДВ бр. 51/2020, § 30, т. 6 word change). ЗЕДЕУУ чл. 27, ал. 3, т. 5 (moved by ДВ бр.
+  85/2017, repealed with its target). ЗБЛД чл. 18, ал. 5 and чл. 61а, ал. 4 (ДВ бр. 14/2018, § 10
+  dated by its § 12). ЗРАСРБ чл. 31, ал. 1 (ДВ бр. 30/2018, § 31, т. 6 „Досегашната ал. 5 става ал.
+  12“). ЗЗВВХВС чл. 35, ал. 1, т. 31 (new чл. 11 of ДВ бр. 63/2010). ЗТТСТИ ДР § 1, т. 46а (rewritten
+  by the same ДВ бр. 54/2025). ЗПСК чл. 26, ал. 1 (чл. 5, ал. 2 back since ДВ бр. 96/2017).
+- **Another act**: ЗЧАВ чл. 9а ×4, 10а, 34е ×2 („от наредбата“); ЗПРПМ чл. 72к, ал. 5, ЗГВ чл. 19,
+  ал. 6, ЗЗВВХВС чл. 14, 15, ал. 4, 17ж ×2, ЗПЗП ДР § 1, т. 54 (EU acts); ЗПСК чл. 32, ал. 1, т. 5
+  (ЗППЦК), ДР § 11в (ДОПК), ПЗР § 17, ал. 4 (repealed ЗППДОП); ЗКС (1991) чл. 12 (Constitution);
+  ЗПК приложение № 3, т. 23 and № 2, т. 27 (the form's „част“); ЗЗМФОШТПЗН ДР § 1, т. 6 (ЗСВТС); ЗПУ
+  ДР § 1, т. 39 ×3 (ЗПУ's own, not ЗМИП); ЗСН ПЗР § 4, ал. 1 (OCR „8 3“ for „§ 3“); ЗРВКУ чл. 13
+  (§ 139 of the amending law's ПЗР); ЗПГРРЛ ДЗР § 1, т. 1 – 3 (a Решение's „Точка 5“).
+- **Unit under another provision or annex**: ЗГ ПЗР § 9, ал. 2 ×25 (приложение № 2 to ЗЛОД, т. 1 –
+  25); ЗЛС чл. 165 ×5 (§§ of the Закон за брака); ЗАПСМП чл. 26б, ал. 4, т. 4, чл. 57 ×2, чл. 94у1,
+  ал. 4 ×2, чл. 102, ал. 1; ЗПК приложения № 2 – 3 ×12; ЗВ чл. 194, ал. 7 ×2 („Таксата по ал. 5:“),
+  чл. 201, ал. 11 ×5 (чл. 200, ал. 1, т. 38 – 42), ПЗР § 5, ал. 1 (приложение № 2); ЗОСОИ чл. 4, ал.
+  3 ×2; ЗЗДН ДР § 1, т. 5; ЗГВ чл. 148 ×4 (чл. 143, ал. 1); ЗПУ чл. 54 (чл. 77, ал. 2).
+- **Words of an amending instruction / spent amending §**: ЗИСС ПЗР § 6 ×2, ЗСН ПЗР § 7 ×3, ЗПУ чл. 20,
+  ал. 1, т. 9 ×4, ЗРА ПЗР § 10 ×2, ЗЗКИ ПЗР § 15.
+- **Written with the renumbering or after the repeal**: ЗВ чл. 140, ал. 2 and чл. 201, ал. 1 (ДВ бр.
+  58/2015), ЗГВ чл. 64б, ал. 2, т. 7 (range after т. 4's repeal), ЗЛС чл. 159, ал. 1 ×2 (on the
+  repeal itself), ЗТТСТИ чл. 19а ×3 (citing article repealed by ДВ бр. 50/2012).
+- **OCR and other readings**: ЗПК чл. 4, ал. 3 („2024“ for „20 – 24“); ЗСН чл. 13, ал. 2; ЗУКТС чл.
+  16; ЗЗ (2001) ПЗР § 3, ал. 2; ЗТТСТИ чл. 44, ал. 1 („и 15“ is чл. 15); ЗПСК ДР § 4 (§ 10 is in the
+  ДР; §§ run on across zones); ЗУСЕФСУ чл. 70, ал. 2 (the new т. 9 is meant; a reading of the law).
+Unsettled: ЗТТСТИ ПЗР § 3 → чл. 18а, ал. 1 and 2 (чл. 18а, created by ДВ бр. 110/1996, § 12 and
+rewritten by ДВ бр. 33/2000, § 16, is not in the rebuild at all; its later fate not settled — ал. 4
+and 5 hold, gone since 25.04.2000); ЗГВ чл. 16у → чл. 12, ал. 3 (rebuilt чл. 12 truncated).
+Hold with a wrong start date: ЗЗР чл. 115 → ЗЗВВХВС чл. 7е, ал. 9 (there from ДВ бр. 82/2007, § 8
+until ДВ бр. 53/2018, § 15; the rebuild lacks чл. 7е, dates it 29.07.2014).
+
 Signal pool of sample run 50651470595 (20 „За проверка“ under the finer rule; a note only,
 tiers unchanged): **15 hold, 4 false, 1 unsettled.**
 - False: ЗЗВВХВС чл. 36, ал. 1 → чл. 43 („чл. 35, ал. 1, т. 1 – 38, 40, 41, 43 – 47“: т. 43 of

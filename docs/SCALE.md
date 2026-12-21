@@ -1566,6 +1566,21 @@ hold; false, both rebuild steps: ЗТТСТИ ПЗР § 3 → чл. 18а (ДВ �
 not in the rebuild) and ЗКВНВП чл. 45а, т. 1 (ДВ бр. 22/2010, § 39 repeals чл. 45а – 45в; the rebuild
 keeps them). ЗКН чл. 195, ал. 7 → КТ чл. 188, ал. 3 holds, dated from the КТ seed (2026), not 2009.
 
+**Final batch** with the sample's fix, ЗТТСТИ's chapter read from its words and the ППЗОП fix:
+scale run 50758577838, `export-2026-12-19-50758577838`, as of 19.12.2026, AI review round 9's
+verdicts in; compared with main's `export-2026-12-19-50719329612`: **336 published, held back 5**
+(ЗУЗСО, ЗСПЗЗ, ЗВСВОНИ, ЗМДТ, ЗДЛ, as main). Curated: „Вероятно“ **188 → 190**, „За проверка“
+108 → 106. Each change against ДВ: +2 lifted by AI review round 9 (ГПК чл. 536, ал. 3; ЗДвП чл.
+91, ал. 4а); +3 new where a list with a comma left out is now read to its end (ЗКФН чл. 16, ал. 1,
+т. 1 and чл. 17, ал. 1, т. 1 → чл. 13, ал. 1, т. 48, misdirected since ДВ бр. 67/2025, § 13; ЗЗО
+чл. 72, ал. 10 → ал. 7, repealed from 1.01.2021); −3 now `deferred-together`: ЗКИ чл. 103, ал. 1,
+т. 21 and 22 and ал. 8 → чл. 73, ал. 7, whose words ДВ бр. 67/2026 wrote together with the new ал.
+7 it puts in force on 11.01.2027 (the rule looked only at the unit's first pending record, of
+2018). ЗДД ПЗР § 6, ЗФ ПЗР § 6 and ЗВ ПЗР § 19 dated anew (`waitsFrom`). Automatic: „Вероятно“ 234
+→ 355 (AI review round 9's holds, less ЗППИ ПЗР § 4 ×3, now `deferred-together`), „За проверка“
+403 → 119: 161 gone (this round's rules, and AI review round 9's false ones, kept as rejected), 1
+new (ЗРБ ПЗР § 15, т. 1). ЗТТСТИ's 13 and ЗПСК's 6 are healed by the rebuild.
+
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
 ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of

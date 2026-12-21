@@ -284,3 +284,24 @@ def test_a_ruling_voids_only_the_units_of_a_paragraph_it_names() -> None:
     last = {k: v[k][-1].status for k in ("chl-35b", "chl-35v", "chl-35g", "chl-35d", "chl-35e")}
     assert last == {"chl-35b": "live", "chl-35v": "live", "chl-35g": "voided",
                     "chl-35d": "live", "chl-35e": "voided"}  # fmt: skip
+
+
+def test_new_letters_in_one_pair_of_quotes_go_on_the_point_that_has_them() -> None:
+    """ЗВ, ДВ бр. 65/2006, § 70: „1. В ал. 2: … б) в т. 2: … в) създават се букви “с - я”:“ — a
+    range in one pair of quotes, named under ал. 2, whose т. 2 ends with буква „р“ (AI review
+    round 9: чл. 146г, ал. 2, чл. 155, ал. 1, т. 12, чл. 155а, ал. 1, т. 5 dangling)."""
+    base = ["ЗАКОН", "за примерните препратки", "Чл. 151. (1) Едно.", "(2) Министърът:",
+            "1. първо;", "2. второ:", *(f"{c}) буква {c};" for c in "абвгдежзиклмнопр"),
+            "Заключителни разпоредби",
+            "§ 1. Законът влиза в сила от деня на обнародването му."]  # fmt: skip
+    zid = [*ZID_HEAD, "§ 70. В чл. 151 се правят следните изменения и допълнения:", "1. В ал. 2:",
+           "а) в т. 2:", "аа) буква „р“ се изменя така:", "„р) утвърждава ресурси;“",
+           "б) създават се букви „с - я“:", "„с) съгласува;", "т) определя районите;",
+           "у) определя зони:", "аа) на съоръжения;", "бб) в границите;", "ф) определя;",
+           "х) определя;", "ц) определя;", "ч) утвърждава;", "ш) създава;", "щ) координира;",
+           "ю) води регистъра;", "я) определя ограниченията.“", *ZID_TAIL]  # fmt: skip
+    c = _consolidate(base, (65, "2006-08-11", zid))
+    assert c.failed == []
+    v = c.history.versions
+    assert {"chl-151/al-2/t-2/b-s", "chl-151/al-2/t-2/b-u/b-aa", "chl-151/al-2/t-2/b-ya"} <= set(v)
+    assert not any(k.startswith("chl-151/al-2/b-") for k in v)

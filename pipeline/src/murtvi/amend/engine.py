@@ -2565,6 +2565,38 @@ class ActState:
         self._reenact_if_cites(n, replace(op, new=new))
         self._touch(n, change, step)
 
+    def _letters_into_the_point_that_has_them(self, op: AmendOp) -> AmendOp:
+        """„1. В ал. 2: … б) в т. 2: … зз) буква „р“ се изменя така: … в) създават се букви
+        „с – я“:“ (ДВ бр. 65/2006, § 70, ЗВ чл. 151): new letters named under an алинея that
+        has points and no letters go on the one point whose letters end just before them."""
+        ts = op.targets
+        if not ts or any(not t or t[-1].t != "letter" or len(t) < 2 for t in ts):
+            return op
+        parent = ts[0][:-1]
+        if any(t[:-1] != parent for t in ts) or self.get(parent) is None:
+            return op
+        live = [n for n in self.nodes.values() if n.status == "live"]
+        if any(n.path[:-1] == parent and n.path[-1].t == "letter" for n in live):
+            return op
+        first = min(t[-1].n for t in ts)
+        hosts = {
+            n.path[:-1]
+            for n in live
+            if len(n.path) == len(parent) + 2
+            and n.path[: len(parent)] == parent
+            and n.path[-2].t == "item"
+            and n.path[-1].t == "letter"
+            and not n.path[-1].s
+        }
+        fits = [
+            h for h in hosts
+            if max(n.path[-1].n for n in live if n.path[:-1] == h and n.path[-1].t == "letter")
+            == first - 1 - (1 if first - 1 in (10, 27, 28) else 0)
+        ]  # fmt: skip
+        if len(fits) != 1:
+            return op
+        return replace(op, targets=[(*fits[0], t[-1]) for t in ts])
+
     def _insert(self, op: AmendOp, change: Change, step: Step) -> None:
         if op.note == "whole annex":
             payload = self._payload(op)
@@ -2575,6 +2607,7 @@ class ActState:
         if op.sentence and op.targets:
             self._insert_sentence(op, change, step)
             return
+        op = self._letters_into_the_point_that_has_them(op)
         payload = self._payload(op)
         if (
             not op.targets

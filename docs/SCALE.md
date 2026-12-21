@@ -1524,6 +1524,10 @@ Consolidation, from AI review round 9's false list:
   г.) в частта, с която са създадени чл. 35г и чл. 35е“ voids those two, not every article the §
   created (чл. 35б was void; ЗПСК чл. 32, ал. 1, т. 6).
 - **ЗАПСМП** „(Г)“ for „(1)“ (above) also lets ДВ бр. 28/2000, § 36 rewrite чл. 91, ал. 1.
+- **ЗВ** (ДВ бр. 65/2006, § 70): „1. В ал. 2: … б) в т. 2: … в) създават се букви “с - я”:“ — a
+  range of letters in one pair of quotes (not read before), named under ал. 2, which has points
+  and no letters: they go on the one point whose letters end just before them (т. 2, „р“). Three
+  dangling findings into чл. 151, ал. 2, т. 2, б. „т“ and „у“.
 
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;

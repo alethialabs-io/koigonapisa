@@ -1283,6 +1283,9 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "думите “и на органите …” се заличават" (ДВ бр. 55/2007, § 37, ЗКВНВП чл. 63): the
         # words in curly quotes, as if in „…“ (AI review round 4)
         text = regex.sub(r"(?<=\s)“([^“”„]+)[”“]", r"„\1“", text)
+    # "в) създават се букви “с - я”:" (ДВ бр. 65/2006, § 70, т. 1, б. „в“, ЗВ чл. 151, ал. 2,
+    # т. 2): a range of letters in one pair of quotes
+    text = regex.sub(r"\b([Бб]укви)\s+„([а-я])\s*[-–—]\s*([а-я])“", r"\1 „\2“ – „\3“", text)
     # "в § 2, изречение второ от преходните разпоредби пред думите …" (ДВ бр. 104/2020, § 51
     # on ЗДТ): the zone of the §, named after its sentence
     text = regex.sub(

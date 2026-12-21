@@ -1661,6 +1661,24 @@ release export-2026-12-19-50741956161, superseded), 50751507532 (ЗСПЗЗ 3.3 
 was not found — both fixed, checked by diagnose of batch 50771624007: ЗТТСТИ 47 as on main, ЗКПО
 30 of 1081, one fewer), 50771624007 (cancelled when main moved to 33089523).
 
+Final batch 50779186127 on main 33089523 (precision round 9 merged), as of 2026-12-19,
+published as `export-2026-12-19-50779186127`. **ЗСПЗЗ published: 27 of 829 steps not applied
+(3.3 %)**, 876 units, 969 references, two findings, both „За проверка“ and both holding against
+ДВ: ПЗР § 3, ал. 3 → чл. 15, ал. 2 (бр. 98/1997, § 14 put a new ал. 2 before it: misdirected)
+and чл. 17, ал. 7 → ал. 2 (repealed by бр. 99/2002, § 8). Held back now 4 (main 5): ЗУЗСО,
+ЗВСВОНИ (failed steps), ЗМДТ, ЗДЛ (no HTML base). Curated acts: headline 190 „Вероятно“ and 106
+„За проверка“ as on main; failed steps 974 (main 977); one provision with a new version, ЗКПО чл.
+209, ал. 2 (бр. 106/2023's sentence now added). Automatic acts against main (compare run
+50801993710): one new finding, ЗОСОИ чл. 6, ал. 11 → ал. 8 (repealed, signal); provisions with a
+new version in ЗМСМА (3), ЗОСОИ, ЗПРПМ, ЗРТ (1 each) and ЗУПГМЖСВ (7: „Точка 2 на ал. 1 …“,
+„В ал. 2 на чл. 5 …“ of бр. 62/1992 now read; 7 of 51 steps not applied, main 9); none
+healed or changed.
+
+Precision sample (seed 20261236, sample run 50802006520: 40 of the finer pool's 100, 20 of the
+385 signals): none of its findings is in ЗСПЗЗ or in an act whose findings this branch changed;
+the one in an act it touched (ЗРТ чл. 19д, ал. 1 → ЗЕТ чл. 16, a range member) is as on main and
+holds, as round 3 read it. The rest are left to the precision lane.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

@@ -1569,7 +1569,11 @@ keeps them). ЗКН чл. 195, ал. 7 → КТ чл. 188, ал. 3 holds, dated 
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
 ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of
-ЗВ's own); OCR in ЗСН, ЗУКТС, ЗКС (1991), ЗЗ (2001) and ЗАПСМП чл. 57 („иЗ“).
+ЗВ's own); for the next round, of AI review round 9's rebuild causes: ЗРТ чл. 30, ал. 2 (ДВ бр.
+96/2001, § 11 rewrites its lead-in only; a scan, not read here), ЗБЛД ДВ бр. 14/2018, § 10 dated
+by § 14's „Параграф 12 влиза в сила от 1 януари 2019 г.“ (the material parses right; the date
+comes in elsewhere), ЗУКТС чл. 4а, ЗС чл. 9, т. 9, ЗМСМА чл. 9, ЗТТСТИ чл. 18а and ЗКВНВП чл. 45а –
+45в (this round's sample); OCR in ЗСН, ЗУКТС, ЗКС (1991), ЗЗ (2001) and ЗАПСМП чл. 57 („иЗ“).
 
 ## Decisions
 

@@ -106,6 +106,14 @@ Contact (libplovdiv.com „Контакти“): 4000 Пловдив, ул. „�
 901; nbiv@libplovdiv.com (general), digitization@libplovdiv.com (digitization), sprav@libplovdiv.com
 (reference).
 
+**Reply of 21.12.2026** (Дигитален център of the library, to letter 1):
+- no registration is needed, but the digital library is meant for people reading on site: there is no PDF download button, and it is protected against bots and scrapers. Larger volumes are handed over only after an agreement with the library's director;
+- it checked every issue we listed. No pages are missing, except: бр. 41/1949 was filed together with бр. 42 (the file is now split), and Изв. бр. 12/1958 may lack pages after page 8 (every page of the paper copy was scanned);
+- terms of use: digital.libplovdiv.com/bg/v/terms-of-use;
+- it plans to digitize more of „Държавен вестник“.
+
+**Decision (21.12.2026):** we thank the library and offer Alethia Labs' help with the digitization. We do not download from the digital library automatically. The pre-1989 laws go ahead as partial acts, with ministry seed texts where these are approved, and no longer wait for the 1949–1988 issues. If an agreement with the director follows, the issues are added then.
+
 ### On request: Национална библиотека „Св. св. Кирил и Методий“ (НБКМ)
 
 The legal-deposit library, so it holds every ДВ and Известия. It is not online for these years:

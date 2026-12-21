@@ -99,3 +99,29 @@ def test_the_zdpnzrb_with_its_annexes_after_the_chairs_line() -> None:
     heads = [x for x in c.lines if x.startswith("Приложение")]
     assert heads == ["Приложение № 1 към чл. 3, ал. 2", "Приложение № 2 към чл. 15, ал. 4"]
     assert any("Комитета по стандартизация и метрология" in x for x in c.lines)
+
+
+def test_a_hand_material_replaces_the_act_ocr_named_a_letter_off() -> None:
+    """ДВ бр. 105/1992: OCR names the ЗИД на ЗСПЗЗ „… изменение ка Закона …“; the hand-read
+    material replaces it, and the issue's other act (the ЗИД на ЗДОА) stays. A title that
+    differs in words is another act."""
+    from murtvi.parse.dvpdf import raw_lines, vocabulary
+
+    zid = "на Закона за собствеността и ползуването на земеделските земи"
+    text = "\n".join(["УКАЗ № 304", f"Да се обнародва в „Държавен вестник“ Законът за изменение "
+                      f"{zid.replace('на З', 'ка З', 1)}, приет", "§ 1. А.",
+                      "Председател на Народното събрание: X", "",
+                      "УКАЗ № 305", "Да се обнародва в „Държавен вестник“ Законът за изменение "
+                      "и допълнение на Закона за данък върху оборота и акцизите, приет",
+                      "§ 1. Б.", "Председател на Народното събрание: X"])  # fmt: skip
+    raw = raw_lines(text)
+    base = (raw, vocabulary(raw), pre.blocks(raw))
+    assert len(base[2]) == 2
+    h = pre.HandText("z.txt", f"Законът за изменение {zid}", "УКАЗ № 304\n§ 1. А.\n")
+    _, _, bs = pre.hand_variant([h], base)
+    assert [(b.title, b.hand) for b in bs] == [
+        ("Законът за изменение и допълнение на Закона за данък върху оборота и акцизите", False),
+        (f"Законът за изменение {zid}", True)]  # fmt: skip
+    other = pre.HandText("o.txt", f"Законът за изменение и допълнение {zid}", "§ 1. В.\n")
+    _, _, bs = pre.hand_variant([other], base)
+    assert len(bs) == 3

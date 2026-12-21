@@ -164,7 +164,8 @@ def _next_item(line: str, stack: list[Instruction]) -> bool:
 #: the new heading, letter-spaced, its opening quote misread, on the instruction's line
 _NEW_HEAD_ON_LINE_RE = re.compile(
     r"^(?P<head>.*?(?:[Сс]ъздава(?:т)?\s+се|се\s+създава(?:т)?)\s+(?:нов[аи]?\s+)?"
-    r"(?:глава|раздел|част|дял)\b[^„“]*(?:„[^“„]*“)?)\s*[.:]\s+[„“\"]\s*"
+    # "… се създава глава пета „а“ с чл. 37б – 37д: “ Г л а в а" (ДВ бр. 99/2002, § 23, ЗСПЗЗ)
+    r"(?:глава|раздел|част|дял)\b[^„“]*(?:„[^“„]*“[^„“]*)?)\s*[.:]\s+[„“\"]\s*"
     r"(?P<spaced>(?:[А-Яа-я] ){4,}[А-Яа-я])(?P<rest>(?:\s*„\s*[а-я]\s*“)?)\s*$"
 )
 _LETTER_LINE_RE = re.compile(r"^„\s*([а-я])\s*“$")

@@ -1,0 +1,102 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""ЗСПЗЗ (`scale-zspzz`): the wordings of its 1995 – 1999 amending laws the engine did not
+read, each with the ДВ issue that has it."""
+
+from __future__ import annotations
+
+from tests.test_engine_round3 import _apply, _state
+
+BASE = [
+    "Чл. 3. (1) Първо. (2) Второ.",
+    "(3) Чужди държави и юридически лица с чуждестранно участие не могат. Второ. Последно.",
+    "Чл. 12. (1) Едно. Две. Три. Четири. Пет.",
+    "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",
+    "§ 16. Изречение първо.",
+]
+
+
+def _texts(zid: list[str]) -> tuple[list[bool], dict[str, str]]:
+    st = _state(BASE)
+    steps = _apply(st, zid)
+    return [s.ok for s in steps], {n.slug: n.text for n in st.ordered() if n.status == "live"}
+
+
+def test_a_sentence_added_is_a_sentence_created() -> None:
+    """ДВ бр. 45/1995, § 27: „В §16 от преходните и заключителните разпоредби се добавя
+    изречение второ: „…““; бр. 98/1997, § 15: „накрая се добавя изречение шесто:“."""
+    ok, t = _texts(["§ 1. В §16 от преходните и заключителните разпоредби се добавя изречение "
+                    "второ:", "„Изречение второ.“",
+                    "§ 2. В чл. 12, ал. 1 накрая се добавя изречение шесто:",
+                    "„Шест.“"])  # fmt: skip
+    assert ok == [True, True]
+    assert t["pzr/par-16"] == "Изречение първо. Изречение второ."
+    assert t["chl-12/al-1"] == "Едно. Две. Три. Четири. Пет. Шест."
+
+
+def test_new_sentences_at_the_end() -> None:
+    """ДВ бр. 98/1997, § 13, т. … „Накрая се създават нови изречения: „…““: after the last."""
+    ok, t = _texts(["§ 1. В чл. 12, ал. 1 накрая се създават нови изречения:", "„Шест. Седем.“"])
+    assert ok == [True]
+    assert t["chl-12/al-1"] == "Едно. Две. Три. Четири. Пет. Шест. Седем."
+
+
+def test_the_last_sentence_deleted() -> None:
+    """ДВ бр. 98/1997, § 12, т. 1: „В ал. 2 последното изречение се заличава.“"""
+    ok, t = _texts(["§ 1. В чл. 3, ал. 3 последното изречение се заличава."])
+    assert ok == [True]
+    lead = "Чужди държави и юридически лица с чуждестранно участие"
+    assert t["chl-3/al-3"] == f"{lead} не могат. Второ."
+
+
+def test_a_conjunction_added_after_words() -> None:
+    """ДВ бр. 98/1997, § 2: „след думите „Чужди държави“ се добавя съюзът „и“, а думите „и
+    юридически лица с чуждестранно участие“ се заличават“."""
+    ok, t = _texts(["§ 1. В чл. 3, ал. 3 след думите „Чужди държави“ се добавя съюзът „и“, а "
+                    "думите „и юридически лица с чуждестранно участие“ се заличават."])  # fmt: skip
+    assert ok == [True, True]
+    assert t["chl-3/al-3"].startswith("Чужди държави и не могат.")
+
+
+def test_a_new_chapter_heading_after_its_articles_named() -> None:
+    """ДВ бр. 99/2002, § 23: „След чл. 37а се създава глава пета „а“ с чл. 37б – 37д: “ Г л а
+    в а“ / „пета“ / „„а ““, its heading and articles on the lines below."""
+    from murtvi.amend.instructions import _new_head_on_line
+
+    out = _new_head_on_line([
+        "§ 23. След чл. 37а се създава глава пета „а“ с чл. 37б – 37д: “ Г л а в а", "пета",
+        "„а “", "ПОЛЗВАНЕ НА ЗЕМЕДЕЛСКИТЕ ЗЕМИ", "Чл. 37б. Всеки собственик подава декларация.",
+    ])  # fmt: skip
+    assert out[:3] == ["§ 23. След чл. 37а се създава глава пета „а“ с чл. 37б – 37д:",
+                       "„Глава пета „а“", "ПОЛЗВАНЕ НА ЗЕМЕДЕЛСКИТЕ ЗЕМИ"]  # fmt: skip
+
+
+def _targets(zid: list[str]) -> list[tuple[str, list[str]]]:
+    from murtvi.amend.instructions import ops_for_act, split_instructions
+    from murtvi.legal.paths import path_slug
+
+    tops = split_instructions(["ЗАКОН", "за изменение на Закона за примерите", *zid,
+                               "Законът е приет от 36-о Народно събрание."])  # fmt: skip
+    located, _ = ops_for_act(tops, own=True, target_title="Закон за примерите")
+    return [(x.op.kind, [path_slug(t) for t in x.op.targets]) for x in located]
+
+
+def test_the_unit_of_the_unit_named_after_it() -> None:
+    """ДВ бр. 105/1992, § 1: „В ал. 1 на § 4а думите „…“ се заменят с „…““ is § 4а, ал. 1;
+    words in quotes stay as they are."""
+    assert _targets(["§ 1. В преходните и заключителните разпоредби се правят следните "
+                     "изменения:", "1. В ал. 1 на § 4а думите „до 31 декември 1992 г.“ се "
+                     "заменят с „до 30 септември 1993 г.“."]) == [
+        ("replace-words", ["pzr/par-4a/al-1"])]  # fmt: skip
+    assert _targets(["§ 1. В т. 1 на ал. 1 на чл. 6 накрая се добавя „х“."]) == [
+        ("append-words", ["chl-6/al-1/t-1"])]  # fmt: skip
+    assert _targets(["§ 1. В чл. 3 думите „ал. 1 на чл. 4“ се заменят с „б“."]) == [
+        ("replace-words", ["chl-3"])]  # fmt: skip
+
+
+def test_a_par_renumbered_without_its_former_word() -> None:
+    """ДВ бр. 28/1992, § 37: „Параграф 8 от преходните и заключителните разпоредби става §
+    16.“; бр. 48/1993, § 6: „Параграф 18 става § 19.“"""
+    assert _targets(["§ 37. Параграф 8 от преходните и заключителните разпоредби става § 16.",
+                     "§ 38. Параграф 18 става § 19."]) == [
+        ("renumber", ["pzr/par-8"]), ("renumber", ["par-18"])]  # fmt: skip

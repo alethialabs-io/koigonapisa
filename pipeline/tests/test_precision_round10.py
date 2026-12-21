@@ -290,3 +290,21 @@ def test_two_sections_of_a_chapter_repealed() -> None:
     assert live["chl-28"] == "Регистри." and "glava-7" in live and live["chl-31"] == "Глоба."
     assert "chl-29" not in live and "chl-30" not in live
     assert "glava-7/razdel-2" not in live and "glava-7/razdel-1" in live
+
+
+def test_two_annexes_replaced_whole_not_the_article_they_are_attached_to() -> None:
+    """ДВ бр. 28/2000, § 14 on ЗЗТ (a scan): „Приложения № 1 и 2 към чл. 8, ал. 1 се изменят,
+    както следва: „Приложение № 1 към чл. 8, ал. 1 … Приложение № 2 към чл. 8, ал. 1 …““:
+    each annex whole, its new text from its own title on. Before, the annexes' text replaced
+    чл. 8, ал. 1, and its tables' „т. 5,6“ were read as citations of that алинея."""
+    from murtvi.parse.amending import _Ctx, classify_text
+
+    ops, _ = classify_text(
+        "Приложения № 1 и 2 към чл. 8, ал. 1 се изменят, както следва:", _Ctx(),
+        payload=["„Приложение № 1 към чл. 8, ал. 1", "1. Пирин", "Приложение № 2 към чл. 8, ал. 1",
+                 "1. Силкосия“"],
+    )  # fmt: skip
+    assert [(o.kind, o.note, [t[0].n for t in o.targets], len(o.payload)) for o in ops] == [
+        ("replace", "whole annex", [1], 2),
+        ("replace", "whole annex", [2], 2),
+    ]

@@ -1241,6 +1241,11 @@ _ZONE_RETITLED_RE = regex.compile(
 _GRAPHIC_RE = regex.compile(
     r"^Графичното\s+изображение\b[^„“]*\bда\s+се\s+приведе\s+в\s+съответствие\b[^„“]*\.?$"
 )
+#: "Приложения № 1 и 2 към чл. 8, ал. 1 се изменят, както следва:" (ДВ бр. 28/2000, § 14, ЗЗТ)
+_WHOLE_ANNEXES_RE = regex.compile(
+    r"^[Пп]риложения\s*(?:№\s*)?(?P<l>\d+(?:\s*(?:,|и)\s*(?:№\s*)?\d+)+)(?:\s+към\s+[^„:]*?)?"
+    r"\s+се\s+изменят(?:\s+така|,?\s+както\s+следва)\s*:?\s*$"
+)
 _WHOLE_ANNEX_RE = regex.compile(
     r"^(?:(?P<rep>[Пп]риложение(?:то)?(?:\s*№\s*(?P<n>\d+)(?P<s>[а-яa])?)?)(?:\s+към\s+[^„:]*?)?"
     r"\s+се\s+изменя\s+така"
@@ -1610,6 +1615,26 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # to be redrawn; no words of the act change
         return [AmendOp(kind="provision", unit=unit, raw=text, act=ctx.act,
                         note="graphic image")], ctx  # fmt: skip
+    if payload and (mw2 := _WHOLE_ANNEXES_RE.match(text.strip())) is not None:
+        # "Приложения № 1 и 2 към чл. 8, ал. 1 се изменят, както следва: „Приложение № 1 … /
+        # Приложение № 2 …“" (ДВ бр. 28/2000, § 14, ЗЗТ): each annex whole, its new text from
+        # its own title on; never чл. 8, ал. 1, whose text it would replace
+        nums = [int(x) for x in regex.findall(r"\d+", mw2["l"])]
+        heads: list[int] = [i for i in (
+            next((i for i, x in enumerate(payload)
+                  if regex.match(rf"^„?\s*Приложение\s*№\s*{n}(?!\d)", x.strip())), None)
+            for n in nums
+        ) if i is not None]  # fmt: skip
+        if len(heads) == len(nums) and heads == sorted(heads) and heads[0] == 0:
+            stops = [*heads[1:], len(payload)]
+            return [
+                AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
+                        targets=[(Segment(t="annex", n=n),)], payload=payload[a:b],
+                        note="whole annex")
+                for n, a, b in zip(nums, heads, stops, strict=True)
+            ], ctx  # fmt: skip
+        return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act,
+                        note="annexes replaced whole, their new texts not found")], ctx  # fmt: skip
     if payload and (aw := _whole_annex(text)) is not None:
         # "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така:", "Създава се приложение
         # № 2а към чл. 35а:" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex whole, with its units

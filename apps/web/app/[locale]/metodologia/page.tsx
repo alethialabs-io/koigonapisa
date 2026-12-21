@@ -61,7 +61,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         <h2 id="deliberate">{t("s7")}</h2>
         <p>
           {t("p7")}{" "}
-          <Link href="/pokritie#deliberate">{t("deliberateLink")}</Link>
+          <Link href="/pokritie?izgled=umishleni">{t("deliberateLink")}</Link>
           {deliberate !== undefined ? ` (${deliberate}).` : "."}
         </p>
         <h2>{t("more")}</h2>

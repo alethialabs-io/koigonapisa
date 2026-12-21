@@ -1275,12 +1275,16 @@ _HEADINGS_RENUMBER_RE = regex.compile(
     r"(?:съответно\s+)?(?:(?:глави|раздели|дялове)\s+)?(?P<b>[^„“:;]+?)\s*\.?\s*$"
 )
 _HEADING_WORD = {"глави": "глава", "раздели": "раздел", "дялове": "дял"}
+#: "раздели II и III" (ДВ бр. 39/2005, § 9, ЗС), a subject of „се отменят“
+_SECTIONS_RE = regex.compile(r"\s*[Рр]аздели\s+(?P<l>[^\s,]+(?:(?:,\s*|\s+и\s+)[^\s,]+)+)\s*$")
+_LIST_SPLIT = regex.compile(r",\s*|\s+и\s+")
 
 
 def _ordinal_headings(word: str, text: str) -> list[Segment] | None:
     """„шеста, седма, осма и девета“ → the chapters; „двадесет и трета“ stays one."""
     out: list[Segment] = []
-    for chunk in (c.strip() for c in text.split(",")):
+    for c in text.split(","):
+        chunk = c.strip()
         while chunk:
             ph = parse_heading(f"{word} {chunk}")
             if ph is None:
@@ -2325,11 +2329,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             kw_rep["targets"] = [(*ctx.path, h[0]), *kw_rep.get("targets", [])]
         elif (
             in_chapter
-            and (mr := regex.match(r"\s*[Рр]аздели\s+(?P<l>[^\s,]+(?:(?:,\s*|\s+и\s+)[^\s,]+)+)\s*$",
-                                   subject)) is not None
-            and all(
-                (hs := [parse_heading(f"Раздел {x}") for x in regex.split(r",\s*|\s+и\s+", mr["l"])])
-            )
+            and (mr := _SECTIONS_RE.match(subject)) is not None
+            and all(hs := [parse_heading(f"Раздел {x}") for x in _LIST_SPLIT.split(mr["l"])])
             and all(not x[1] for x in hs if x is not None)
         ):
             # "В глава седма раздели II и III се отменят." (ДВ бр. 39/2005, § 9, ЗС): those

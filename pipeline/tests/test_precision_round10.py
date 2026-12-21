@@ -6,7 +6,6 @@ text on the site, each with the ДВ wording that called for it."""
 from __future__ import annotations
 
 
-
 def test_several_chapters_renumbered_at_once() -> None:
     """ДВ бр. 110/1996 on ЗТТИ: „§ 12. Създава се нова глава шеста: “ Г л а в а шеста ПРЕМИРАНЕ
     … Чл. 18а. …“ and „§ 13. Досегашните глави шеста, седма, осма и девета стават съответно
@@ -119,9 +118,9 @@ def test_ocr_lists_and_a_sec_sign_read_as_a_digit_in_a_citation() -> None:
     )
     # ЗСН ПЗР § 4, ал. 1; ЗЗ (2001) ПЗР § 3, ал. 2 (ДВ бр. 42/2001)
     assert ocr_glue("по реда на 8 3, ал. 3 язовирите") == "по реда на § 3, ал. 3 язовирите"
-    assert ocr_glue("на чл. 3, ал. 2 и 8 4, подават документи и доказателства по 6 4, ал. 2 за") == (
-        "на чл. 3, ал. 2 и § 4, подават документи и доказателства по § 4, ал. 2 за"
-    )
+    assert ocr_glue(
+        "на чл. 3, ал. 2 и 8 4, подават документи и доказателства по 6 4, ал. 2 за"
+    ) == ("на чл. 3, ал. 2 и § 4, подават документи и доказателства по § 4, ал. 2 за")
     # left alone: a lettered article, an amount, a title
     for x in ("по чл. 2и Закона", "в размер на 5 000 лв.", "по чл. 12и, ал. 2"):
         assert ocr_glue(x) == x
@@ -220,7 +219,14 @@ def test_a_renumbering_that_waits_takes_the_new_unit_with_it() -> None:
     live = {s: x[-1].node.text for s, x in c.history.versions.items()
             if x[-1].node.status == "live"}  # fmt: skip
     assert [live[f"chl-18/al-{k}"] for k in range(1, 9)] == [
-        "Първа.", "Две.", "Три.", "Карти.", "Чужденци.", "Свидетелства.", "Шеста.", "Седма."
+        "Първа.",
+        "Две.",
+        "Три.",
+        "Карти.",
+        "Чужденци.",
+        "Свидетелства.",
+        "Шеста.",
+        "Седма.",
     ]
 
 
@@ -235,7 +241,8 @@ def test_a_sec_of_the_amending_law_named_by_the_act_it_amends(registry) -> None:
     from tests.test_failed_steps import TITLE, src
 
     base = ["ЗАКОН", "за примерните препратки",
-            "Чл. 13. Таксите се определят по чл. 192 от Закона за данък върху добавената стойност."]  # fmt: skip
+            "Чл. 13. Таксите се определят по чл. 192 от Закона за данък върху добавената "
+            "стойност."]  # fmt: skip
     zid = ["ЗАКОН", "за изменение и допълнение на Закона за данък върху добавената стойност",
            "§ 1. В чл. 1 думата „а“ се заличава.",
            "ПРЕХОДНИ И ЗАКЛЮЧИТЕЛНИ РАЗПОРЕДБИ",

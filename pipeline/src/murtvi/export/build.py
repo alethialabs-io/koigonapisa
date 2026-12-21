@@ -999,8 +999,8 @@ def defer_to_pending(groups: list[Group]) -> list[Group]:
                 else:
                     stay.append(loc)
             keep = stay
-            for date in later:
-                later[date].sort(key=lambda x: next(i for i, y in enumerate(g.ops) if y is x))
+            for ops_ in later.values():
+                ops_.sort(key=lambda x: next(i for i, y in enumerate(g.ops) if y is x))
         if keep:
             out.append(replace(g, ops=keep))
         for k, (date, ops) in enumerate(sorted(later.items())):
@@ -2394,7 +2394,7 @@ def build_references(
         for rec in recs:
             if rec.status != "live" or not rec.node.text:
                 continue
-            for m in extract_refs(
+            for m0 in extract_refs(
                 rec.node.text,
                 act=c.slug,
                 src=rec.node.path,
@@ -2411,7 +2411,7 @@ def build_references(
                 basis_has=law_has(rec.start),
                 crimes_of=crimes_lead(rec.node.path, rec.start),
             ):
-                m = writers_own_sec(m, rec.node.change)
+                m = writers_own_sec(m0, rec.node.change)
                 key = (m.act, path_slug(m.path), m.kind, m.quote)
                 spans = keyed.setdefault(key, [])
                 meta.setdefault(key, (m, m.start))

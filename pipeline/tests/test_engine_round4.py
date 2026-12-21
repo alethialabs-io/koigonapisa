@@ -332,6 +332,16 @@ def test_a_cell_of_an_annex_that_is_no_table_stays_unread() -> None:
         (step,) = apply_group(st, [(o, Change("amended", "x")) for o in ops])
         assert not step.ok and step.reason == "op kind 'unparsed' cannot be applied"
     assert st.nodes["pril-1/t-2"].text == "Услуги."
+    # words in a column of such an annex are words of its row, as before (ДВ бр. 61/2014 on
+    # ЗПК: „част IV, т. 4, колона първа думите „…“ се заличават“); a line of a form named
+    # „ред „…““ with no column is no table's (ДВ бр. 58/2018 on ППЗДДС)
+    ops, _ = classify_text("В приложение № 1 към чл. 32, ал. 1, т. 2, колона първа думата "
+                           "„Услуги“ се заменя с „Работи“.", _Ctx(), unit="par-1")  # fmt: skip
+    (step,) = apply_group(st, [(o, Change("amended", "x")) for o in ops])
+    assert step.ok and st.nodes["pril-1/t-2"].text == "Работи."
+    ops, _ = classify_text("Ред „Дата: …“ се изменя така: „Дата“.",
+                           _Ctx(path=(Segment(t="annex", n=20),)), unit="par-1")  # fmt: skip
+    assert [path_slug(x) for o in ops for x in o.targets] == ["pril-20"]
 
 
 # --------------------------------------------------------------------------- loading

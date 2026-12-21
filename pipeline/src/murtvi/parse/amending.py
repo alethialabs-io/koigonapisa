@@ -869,12 +869,12 @@ _TABLE_RE = _rx(
     + r"|"
     + _ROW_NUM
     + r")"
-    # "ред „…“ в колона 6" / "ред „…“"
+    # "ред „…“ в колона 6" (a row named alone, „Ред „Дата: …“ се изменя така“, ДВ бр.
+    # 58/2018 on ППЗДДС, is a line of a form, no table's)
     + r"|"
     + _ROW_NAME
-    + r"(?:\s*,?\s+(?:(?:във|в)\s+)?"
+    + r"\s*,?\s+(?:(?:във|в)\s+)?"
     + _COLUMN.replace("<c>", "<c2>")
-    + r")?"
     # "ред 28, колона първа" / "т. 7, колона 6"
     + r"|"
     + _ROW_NUM
@@ -909,6 +909,9 @@ def _read_table(rest: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
     if m is None:
         return None
     annex = ctx.path[:1]
+    # rows are named within the part of the annex the context names („в приложение № 2,
+    # част IV, т. 4, колона първа“, ДВ бр. 61/2014 on ЗПК)
+    base = ctx.path if ctx.path[-1].t in ("annex", "part", "section") else annex
     col = _column_number(m["c"] or m["c2"] or m["c3"] or m["c4"])
     if (m["c"] or m["c2"] or m["c3"] or m["c4"]) and col is None:
         return None
@@ -918,7 +921,7 @@ def _read_table(rest: str, ctx: _Ctx) -> tuple[_Ctx, str] | None:
         name = _unquote(m["q"])
         row = (*annex, NAMED_ROW)
     elif m["r"]:
-        row = (*annex, Segment(t="item", n=int(m["r"]), s=letter_index(m["rs"]) if m["rs"] else 0))
+        row = (*base, Segment(t="item", n=int(m["r"]), s=letter_index(m["rs"]) if m["rs"] else 0))
     elif m["name"]:
         row = annex  # the column's own unit holds its name
     elif m["c4"]:

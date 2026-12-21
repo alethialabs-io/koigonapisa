@@ -784,8 +784,14 @@ class ActState:
                 raise StepError(f"{path_slug(annex)} has no table with a row named so")
             cut = [x[: next(i for i, s in enumerate(x) if s.t == "col")]
                    if any(s.t == "col" for s in x) else x for x in op.targets]  # fmt: skip
-            return replace(op, kind="unparsed", targets=[x for x in cut if len(x) > 1],
-                           note="annex column")  # fmt: skip
+            if op.kind == "unparsed":
+                return replace(op, targets=cut)
+            cut = [x for x in cut if len(x) > 1]
+            if op.kind in ("replace", "insert", "repeal") or not cut:
+                return replace(op, kind="unparsed", targets=cut, note="annex column")
+            # "част IV, т. 4, колона първа думите „…“ се заличават" (ДВ бр. 61/2014 on ЗПК):
+            # words, in the row's text
+            return replace(op, targets=cut)
         if not named:
             return op
         row = self._named_row(annex, op, change)
@@ -911,8 +917,10 @@ class ActState:
             # ДВ бр. 33/1999, § 2 (ЗДПНЗРБ): an annex's image to be redrawn, no words changed
             step.warnings.append("an image of an annex to be redrawn: no words change")
             return step
+        tabled = op
         try:
-            zoned = self._former_sentence(self._tabled(op, change), change, step)
+            tabled = self._tabled(op, change)
+            zoned = self._former_sentence(tabled, change, step)
             handler = _HANDLERS.get(zoned.kind)
             if handler is None:
                 raise StepError(f"op kind '{zoned.kind}' cannot be applied")
@@ -937,7 +945,9 @@ class ActState:
             ):
                 step.ok = False
                 step.reason = str(e)
-                self.mark_partial(op, change, step)
+                # the op as its table resolved it (an annex's column read as before tables
+                # were modelled is marked as then)
+                self.mark_partial(tabled, change, step)
         if self.unknown_base:
             self.created.update(
                 s for s in step.touched

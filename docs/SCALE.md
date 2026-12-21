@@ -1553,6 +1553,19 @@ spent entry-into-force provision). Three findings dated anew by `waitsFrom`: З�
 chapter fix did not reach it in this batch (the parse kept only the chapter; its articles are
 read from the words since).
 
+Sample of the first batch (seed 20261235, sample run 50758203927; three AI readers against the
+dossiers' ДВ lines, seven ДВ pages fetched besides): **„Вероятно“ under the finer rule, 38 of
+40 hold, 1 false, 1 unsettled.** False: ЗППИ ПЗР § 4 → чл. 19, ал. 3 (pending: both written by ДВ
+бр. 30/2026, whose § 8 defers чл. 12 – 23; ДВ бр. 55/2026 amended ал. 3 while it waited, so its
+pending record named that issue and `deferred-together` missed it; fixed, through the article,
+`test_a_citation_waits_for_a_unit_amended_while_it_waits`). Unsettled: ЗЛС чл. 161 → чл. 52 (the
+seed's note only; broken in 1968, dated from the seed). Two hold as born broken: ЗЕЕ чл. 97, ал.
+1 („чл. 14, чл. 4“, rewritten by ДВ бр. 21/2021 after чл. 4 was repealed) and ЗВ (2002) чл. 28,
+ал. 8. ЗЛС, ЗН: broken in 1968/1992, dated from the seed (known limit). „За проверка“: 18 of 20
+hold; false, both rebuild steps: ЗТТСТИ ПЗР § 3 → чл. 18а (ДВ бр. 110/1996, § 12 creates чл. 18а,
+not in the rebuild) and ЗКВНВП чл. 45а, т. 1 (ДВ бр. 22/2010, § 39 repeals чл. 45а – 45в; the rebuild
+keeps them). ЗКН чл. 195, ал. 7 → КТ чл. 188, ал. 3 holds, dated from the КТ seed (2026), not 2009.
+
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
 ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of

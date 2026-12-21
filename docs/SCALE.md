@@ -1679,6 +1679,61 @@ Precision sample (seed 20261236, sample run 50802006520: 40 of the finer pool's 
 the one in an act it touched (ЗРТ чл. 19д, ал. 1 → ЗЕТ чл. 16, a range member) is as on main and
 holds, as round 3 read it. The rest are left to the precision lane.
 
+## Seeds: ЗДЛ, ЗМДТ (`scale-seeds`)
+
+The user decided on 21.12.2026 to publish the two laws held back for want of ДВ text from a
+temporary, labelled seed of an approved ministry source (mjs.bg, caa.bg), as ЗЛС, ЗН and ЗОДОВ
+were, once the ЗМДТ's missing issues had been read again. Neither law needed one in the end, and
+neither ministry publishes either of them.
+
+**ЗМДТ: the missing issues were another law's.** The 9 issues (бр. 1, 44, 62, 64 и 111/1999,
+63, 78 и 109/2000, 117/2002) came from one history note: the Данъчно-осигурителен процесуален
+кодекс (ДВ бр. 105/2005, idMat 1225), ПЗР § 13, prints „В Закона за местните данъци и такси
+(обн., ДВ, бр. 153 от 1998 г.; попр., бр. 1 от 1999 г.; изм., бр. 44, 62, 64, 103 и 111 от 1999
+г., бр. 63, 78 и 102 от 2000 г. …)“, the history of the Закон за данък върху добавената стойност
+of 1998, word for word as its § 12 prints it the line before. The census took „бр. 153/1998“ for
+a misprint of the ЗМДТ's promulgation (бр. 117/1997) and merged that note's issues into the ЗМДТ.
+Read in the issue PDFs on dv.parliament.bg, each prints the ЗДДС's amendment and nothing on the
+ЗМДТ (бр. 1/1999 its correction; 44/1999 the ЗИД на ЗБЧК, § 3; 62/1999 the Закон за лечебните
+заведения, § 11; 64/1999 the ЗЕЕЕ, § 11; 63/2000 the ЗИД на Закона за митниците, § 60; 78/2000
+the Закон за лова и опазване на дивеча, § 8; 117/2002 the ЗИД на ЗДДС). Every other note of the
+ЗМДТ lists бр. 71, 83, 105 и 153/1998, 103/1999, 34 и 102/2000, 109/2001, 28, 45, 56 и 119/2002.
+No older name: the law has had one title since 1997.
+
+- **Census fact** (`data/bulk/census-facts.yaml`, `misprints` with `noteOf`): a note printed
+  with another law's history after this law's name; the misprinted act is still merged into
+  the law, its issues are not (`census.apply_facts`, `tests/test_census_facts.py`).
+- **pre2003** (scale run 50765034919, `--only` the ЗМДТ): base бр. 117/1997 and the 11 amending
+  acts of 1998 – 2002 cut from ДВ; бр. 109/2000 (a misprint of 109/2001 in one note, ДВ бр.
+  95/2009) and бр. 109/2001 stay unresolved, 2 of 13 — status `ok`.
+- **Still held back, now by the engine:** 159 of 796 amendment steps not applied (20.0 %; 37
+  more superseded). Diagnose run 50790679401: бр. 119/2002 47 of 102 (amounts the base prints in
+  old leva, deleted by the ЗИД in new: „0,7 лв.“, „от 0,1 до 0,2 лв. на 1 куб.м“ — the
+  denomination of 1999 is not applied to the base), бр. 100/2005 27 of 52, бр. 153/1998 18 of 60
+  (the § 32 points of an article the cut does not place), бр. 112/2003 8 of 28, бр. 98/2018 7 of
+  47. These are for the engine lane; no seed is needed or available.
+
+**ЗДЛ: no source.** ДВ бр. 20 of 5.03.1999 has no file on dv.parliament.bg (unchanged). mjs.bg
+„Нормативни актове → Закони“ lists 20 laws, „Кодекси“ 6; neither the ЗДЛ nor the ЗМДТ is among
+them. caa.bg's search finds nothing for „деноминация“. No other approved source holds it, so the
+ЗДЛ stays held back with its reason („base issue бр. 20/1999: the issue list gives no PDF for
+it“). A letter asks the ДВ editorial office for the issue and whether it can go online:
+`docs/letters/dv-br-20-1999.md` (a draft for the user to send). No seed import changed, so the
+export has no seed to label.
+
+Final batch on scale-seeds (main 3042f6f3, ЗСПЗЗ, merged): scale run 50812159968, release
+`export-2026-12-19-50812159968` (as of 2026-12-19), compared with main's
+`export-2026-12-19-50779186127`: **337 published, held back 4** (ЗУЗСО, ЗВСВОНИ, ЗМДТ, ЗДЛ), as
+on main. Curated headline 190 „Вероятно“ and 106 „За проверка“, automatic 355 / 122, as on main;
+no finding new, healed or changed in any act. 25 act files differ from main's: their citations of
+the ЗМДТ („Закона за местните данъци и такси“, „по чл. 5а от …“) now resolve to the act, held
+back, instead of to an unknown act; both are outside the check (`kernel.scope: "outside"`), so
+`references` +23 curated and +11 automatic, `outside` +35 and +20, no verdict.
+
+Precision sample (seed 20261238, sample run 50841399128, 40 of the finer pool's 100 and 20
+signals): none is in a law this round changed, and all 60 already carry a verdict of AI review
+round 9 in `data/review/ai`: 40 hold, 20 hold. They were not read again.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

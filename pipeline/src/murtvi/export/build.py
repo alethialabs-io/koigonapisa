@@ -3181,10 +3181,9 @@ def text_enacted(c: Consolidated, r: Reference, src_unit: Unit | None, as_of: st
         ):
             k -= 1
         if (
-            k == 0
-            and r.carriedFrom is not None
-            and vs[0].cause.type == "renumbered"
-            and vs[0].span.from_ <= r.live.from_
+            r.carriedFrom is not None
+            and vs[k].cause.type == "renumbered"
+            and vs[k].span.from_ <= r.live.from_
         ):
             # moved here with its words by a renumbering (ЗТРРЮЛНЦ чл. 15, ал. 5): they stood
             # under the old number from then

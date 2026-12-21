@@ -1830,6 +1830,26 @@ unsettled.**
 - False: ЗЗТ ×13 (the „т,“ rule, fixed before the final batch); ЗАПСМП чл. 57 ×3 („т. 1, 2 и 3
   от чл. 56“ in ДВ бр. 56/1993, p. 9; the scan reads „50“: a misread digit, left); ЗСПЗЗ ПЗР § 3,
   ал. 3 → чл. 15, ал. 2 (the new ал. 2 of ДВ бр. 98/1997 is the rule on reduced land the § means).
+**Final batch** on main 34fae098 (engine round 4 merged; ЗУЗСО and ЗВСВОНИ published), with the
+„т,“ and annex fixes, the ЗУЗСО rule and AI review round 10's verdicts: scale run 50881489132,
+`export-2026-12-19-50881489132`, as of 19.12.2026, compared with main's
+`export-2026-12-19-50844560273`: **339 published, held back 2** (ЗМДТ, ЗДЛ), as main. Curated
+**190 „Вероятно“ and 106 „За проверка“, as main** (ЗКФН чл. 16 and 17 → чл. 13, ал. 1, т. 48 and
+ЗЗО чл. 72, ал. 10 carry an AI `review` now; no tier moves). Automatic „Вероятно“ 355 → 369,
+„За проверка“ 125 → 116: +7 ЗБЛД ПЗР § 22 → §§ 12 – 18 (new, hold), ЗТТСТИ ПЗР § 3 → чл. 18а,
+ал. 1, 2, 4, 5 (dated anew: repealed with глава шеста from 7.07.2012, ал. 4 and 5 gone from
+25.04.2000; hold), and ЗГВ чл. 16у, ЗОСОИ чл. 6, ал. 11, ЗРБ ПЗР § 15, т. 1, ЗСПЗЗ чл. 17, ал. 7
+lifted by their holds; gone: ЗКВНВП чл. 45а, т. 1 (чл. 45а repealed), ЗСПЗЗ ПЗР § 3, ал. 3 and
+ЗАПСМП чл. 57 ×3 (false, kept as rejected), ЗУЗСО чл. 15, ал. 1 („буква „д“ … индекс“). ЗЗТ: no
+new finding (the „т,“ rule fixed before this batch). Failed steps of the automatic acts 1525 →
+1437.
+
+Left: ЗАПСМП чл. 57 reads „чл. 50“ where ДВ бр. 56/1993 prints „чл. 56“ (a misread digit in the
+scan; the finding is rejected, the text on the site keeps the digit); ЗМДТ's three items of
+engine round 4 (бр. 153/1998, § 32; бр. 100/2005; the new глава първа of бр. 119/2002) were not
+reached in this round; ЗТТСТИ бр. 33/2000, § 17 (чл. 19 – 19а, 5 steps) and ЗС's remaining 2
+failed steps.
+
 ## Engine round 4 (`scale-engine-4`)
 
 Decision of 21.12.2026: annex tables are modelled down to the cell, so that ЗУЗСО can be

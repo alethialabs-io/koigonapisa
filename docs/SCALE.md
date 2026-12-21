@@ -1793,6 +1793,40 @@ each read against ДВ; the laws named are where it was found.
   is чл. 11, ал. 3. The finding holds (broken since ДВ бр. 87/2025 came into force; the export
   dates it from the seed, 16.04.2026, the known limit).
 
+- **ЗЗТ приложения № 1 и 2** (ДВ бр. 28/2000, § 14, a scan): „Приложения № 1 и 2 към чл. 8, ал. 1
+  се изменят, както следва:“ was read as a replacement of чл. 8, ал. 1, whose text has been the
+  annexes' tables since (on main too). Several annexes replaced whole are read as such, each
+  with its new text from its own title on (the ЗЗТ recipe does not consolidate annexes: the
+  step fails, and чл. 8, ал. 1 keeps its text). Found by AI review round 10: the first batch's
+  OCR rule „ал, 2“ → „ал. 2“ also took „т,“, and read the forest compartments „736 п – т, 9“,
+  „83г – т, 4 – 9“ (приложение № 1, ПЗР § 2, ал. 1) as points: 13 false findings. Only „ал,“ and
+  „чл,“ are read so now.
+- **ЗБЛД ПЗР §§ 12 – 22** (ДВ бр. 67/1999, § 5: „Създават се § 12, 13, … и 22:“), not applied on
+  main, now are: 7 new findings, § 22 (entry into force) → §§ 12 – 18 (repealed by ДВ бр.
+  113/1999, § 2), all hold.
+
+First batch (scale run 50847389506, `export-2026-12-19-50847389506`, as of 19.12.2026, compared
+with main's `export-2026-12-19-50812159968`): 337 published, held back 4 (as main). Curated
+190 „Вероятно“ and 106 „За проверка“, as main. Automatic „Вероятно“ 355 → 354 (ЗКВНВП чл. 45а,
+т. 1 → чл. 37, ал. 5: чл. 45а is repealed from 2010 now, and its words no longer cite), „За
+проверка“ 122 → 146 (ЗЗТ 13, ЗБЛД 7, ЗАПСМП 3, ЗТТСТИ 1). Failed steps of automatic acts 1520 →
+1432 (ЗПУ 56 → 35, ЗБЛД 44 → 12, ЗС 20 → 2, ЗТТСТИ 44 → 39, ЗМСМА, ЗКВНВП). Gone from the
+rejected lists, the false findings round 9 read in ЗПУ (9), ЗУКТС (2), ЗСН (2), ЗС, ЗМСМА, ЗБЛД,
+ЗРВКУ, ЗКС (1991) and ЗЗ (2001): their citations now read right.
+
+AI review round 10 (dossiers run 50875524130, pool `unreviewed` of the first batch: 34 findings in
+2 files, the whole pool; two reviewer agents against the dossiers' ДВ lines and the dv.parliament.bg
+pages; and ЗГВ чл. 16у from the `automatic` pool, run 50876310768): **18 hold, 17 false, none
+unsettled.**
+- Hold: ЗБЛД ПЗР § 22 → §§ 12 – 18 ×7; ЗТТСТИ ПЗР § 3 → чл. 18а, ал. 1, 2, 4, 5 (spent, реколта
+  1996; ДВ бр. 50/2012, § 9 repealed глава шеста with чл. 18а; бр. 19/2016's new чл. 18а has one
+  алинея); ЗКФН чл. 16, ал. 1, т. 1 and чл. 17, ал. 1, т. 1 → чл. 13, ал. 1, т. 48 (curated:
+  `review` added, tier unchanged); ЗОСОИ чл. 6, ал. 11 → ал. 8; ЗРБ ПЗР § 15, т. 1; ЗЗО чл. 72,
+  ал. 10 → ал. 7; ЗСПЗЗ чл. 17, ал. 7 → ал. 2; ЗГВ чл. 16у → чл. 12, ал. 3 (above).
+- False: ЗЗТ ×13 (the „т,“ rule, fixed before the final batch); ЗАПСМП чл. 57 ×3 („т. 1, 2 и 3
+  от чл. 56“ in ДВ бр. 56/1993, p. 9; the scan reads „50“: a misread digit, left); ЗСПЗЗ ПЗР § 3,
+  ал. 3 → чл. 15, ал. 2 (the new ал. 2 of ДВ бр. 98/1997 is the rule on reduced land the § means).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

@@ -112,7 +112,7 @@ Contact (libplovdiv.com „Контакти“): 4000 Пловдив, ул. „�
 - terms of use: digital.libplovdiv.com/bg/v/terms-of-use;
 - it plans to digitize more of „Държавен вестник“.
 
-**Decision (21.12.2026):** we thank the library and offer Alethia Labs' help with the digitization. We do not download from the digital library automatically. The pre-1989 laws go ahead as partial acts, with ministry seed texts where these are approved, and no longer wait for the 1949–1988 issues. If an agreement with the director follows, the issues are added then.
+**Next steps (21.12.2026):** we thanked the library and offered Alethia Labs' help with the digitization. We still want the 1949–1963 issues. The ways to get them are an agreement with the director (the library offered one; we need 8 issues), saving them by hand as a reader, or a scan from НБКМ. We do not download them with an automated client that works around the library's bot protection. Until the issues arrive, the pre-1989 laws stay published as partial acts or approved ministry seeds.
 
 ### On request: Национална библиотека „Св. св. Кирил и Методий“ (НБКМ)
 

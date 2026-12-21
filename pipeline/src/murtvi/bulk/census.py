@@ -286,7 +286,10 @@ def apply_facts(acts: list[Act], facts: dict[str, Any]) -> list[Act]:
             if main is not None and a.base == wrong and _matches(a, {key}, wrong):
                 main.names |= a.names
                 main.seen += a.seen
-                main.note_issues |= a.note_issues
+                if not f.get("noteOf"):
+                    # a note printed with another law's history (`noteOf`: ДОПК, ДВ бр.
+                    # 105/2005, § 13 gives the ЗМДТ the ЗДДС's) lists none of this law's issues
+                    main.note_issues |= a.note_issues
                 a.seen = []
                 a.misprint_of = main.id
     for f in facts.get("promulgations") or []:

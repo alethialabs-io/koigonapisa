@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActFindings, ActTree, TimelineStrip } from "@/components/act-client";
 import { DayLink, DayScope } from "@/components/day";
+import { DayPicker } from "@/components/day-picker";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
@@ -108,8 +109,8 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
           <DayLink href={`/akt/${slug}/tekst`} className="mc-link font-medium">{tread("read")}</DayLink>
           <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{tread("changes")}</Link>
-          <Link href={`/labirint?from=${slug}`} className="mc-link">{t("labyrinthLink")}</Link>
         </p>
+        <DayPicker stops={stops} lang={lang} />
         {s.partial ? (
           <p role="note" className="mt-5 max-w-3xl border-l-2 border-border-strong pl-3 text-[13px] text-text-secondary">
             {t("partialAct")}

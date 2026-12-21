@@ -26,7 +26,6 @@ export async function SiteFooter() {
         </div>
         <nav aria-label={nav("label")} className="grid grid-cols-2 gap-x-8 gap-y-2 text-[13px] text-text-secondary">
           <Link href="/aktove" className="hover:text-text-primary">{nav("acts")}</Link>
-          <Link href="/labirint" className="hover:text-text-primary">{nav("graph")}</Link>
           <Link href="/metodologia" className="hover:text-text-primary">{nav("method")}</Link>
           <Link href="/danni" className="hover:text-text-primary">{nav("data")}</Link>
           <Link href="/pokritie" className="hover:text-text-primary">{nav("coverage")}</Link>

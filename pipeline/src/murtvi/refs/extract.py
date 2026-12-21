@@ -47,7 +47,10 @@ _KW_START = re.compile(
     r"|подбукви|§|параграф)"
     # "по смисъла на§ 1,ал. 1, т. 2 от допълнителните разпоредби на Закона за пазарите на
     # финансови инструменти" (ЗДКИСДПКИ § 1, т. 47 ДР): a space left out before the sign
-    r"|(?<=[а-я])§(?=\s*\d)",
+    r"|(?<=[а-я])§(?=\s*\d)"
+    # "извън тези, посоченивчл. 100, ал. 2 и 3 и чл. 101" (ЗАПСМП чл. 102, ал. 1, a scan): the
+    # preposition run into the designator
+    r"|(?<=[а-я]в)чл\.(?=\s*\d)",
     re.IGNORECASE,
 )
 _SELF_RE = re.compile(
@@ -73,14 +76,21 @@ _DEFINITION_RE = re.compile(r"по\s+смисъла\s+на\s+$", re.IGNORECASE)
 #: Act-like names outside the registry: capture up to punctuation.
 _UNKNOWN_ACT_RE = re.compile(
     # "по чл. 11 от Делегиран регламент (ЕС) 2017/565" (ЗППЦК, § 1, т. 27 от ДР)
-    r"(?:(?:Делегиран(?:ия)?\s+регламент|Делегирана(?:та)?\s+директива|"
+    # "документите по чл. 2 от Делегиран Регламент (ЕС) № 492/2014" (ЗЗВВХВС чл. 17ж)
+    r"(?:(?:Делегиран(?:ия)?\s+[Рр]егламент|Делегирана(?:та)?\s+[Дд]иректива|"
+    # "на основание чл. 15, ал. 1, буква „в“ от съответните регламенти по ал. 1" (ЗПРПМ чл.
+    # 72к, ал. 5): the EU acts the article named before
+    r"съответни(?:те|я|ата)\s+(?:регламент|директив)\w*|"
+    # "Точка 5 от Решението на Парламентарната комисия …" (ЗПГРРЛ ДЗР § 1, т. 2): a decision,
+    # not a unit of the citing act
+    r"Решението|Решение|"
     # "по смисъла на член 1, буква „в“ от посочения регламент" (ЗЗО ДР § 1б, т. 2, б. „а“): the
     # act named before, never the citing one
     r"посочени(?:я|ят)\s+(?:регламент|закон|кодекс)|посочената\s+(?:директива|конвенция)|"
     r"Закона|Кодекса|Правилника|Наредбата|Наредба|Регламент|Регламента|Директива|"
     # "декларацията по чл. 62а, ал. 2, т. 2 от наредбата по чл. 31" (ЗТРРЮЛНЦ чл. 13, ал.
     # 10): a наредба named by the article it is issued under, never the citing act
-    r"наредбата(?=\s+по\s+(?:чл\.|член))|"
+    r"наредбата(?=\s+по\s+(?:чл\.|член|ал\.|алинея)|\s*,\s*(?:издадена|приета|утвърдена))|"
     r"Директивата|Договора|Конвенцията|Устава|Постановление|Указа|Указ|"
     # "по смисъла на чл. 1, ал. 3 от Конвенция FUND’92" (ЗЗМФОЩПЗН, § 1, т. 1 ДР)
     r"Конвенция|Договор|Споразумение|Протокол|"
@@ -123,7 +133,10 @@ _ACT_NAMED_BEFORE_RE = re.compile(
 )
 #: "от същия закон" names the act cited just before.
 _SAME_SECTION_RE = re.compile(r"\s*,?\s*(?:от|на)\s+същия\s+раздел\b")
-_SAME_ACT_RE = re.compile(r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
+_SAME_ACT_RE = re.compile(r"(?:\s+(?:от|на)\s+(?:особените|общите)\s+разпоредби)?"
+                          # "Закона за брака, с изключение на § 5-9 от особените разпоредби
+                          # от същия закон" (ЗЛС чл. 165): a part of that act, then the act
+                          r"\s*,?\s*(?:от|на)\s+(?:същия|същата|същото)\s+(?:закон|кодекс|наредба|"
                           r"правилник|акт|регламент|директива)\b", re.IGNORECASE)  # fmt: skip
 #: "… изискванията, определени в глави IV и V, чл. 50 и глава VII от същия регламент" (ЗКИ
 #: чл. 152в, ал. 1, after "Регламент (ЕС) 2019/1238"): a list that goes on with parts other
@@ -201,7 +214,7 @@ _ANNEX_BEFORE_RE = re.compile(
 #: with, named after "относно"
 _ABOUT_SEC_RE = re.compile(r"(?:§|[Пп]араграф)\s*\d+[а-я]?\b[^;]{0,160}?\s+относно\s+$")
 #: "чл. 4 (1), (2) и (3)": the paragraphs of an EU article, numbered in brackets
-_EU_PAREN_RE = re.compile(r"\s*\(\d{1,3}\)(?:\s*(?:,|и|или)\s*\(\d{1,3}\))*")
+_EU_PAREN_RE = re.compile(r"\s*,?\s*\(\d{1,3}\)(?:\s*(?:,|и|или)\s*\(\d{1,3}\))*")
 _RESPECTIVELY_RE = re.compile(r"(?<=[\dа-я],)\s*съответно(?=\s+(?:ал\.|т\.)\s*\d)")
 _AND_OR_RE = re.compile(r"(?<=[\dа-я“])\s*\bи/или\b(?=\s+(?:\d|чл\.|ал\.|т\.))")
 #: "по т. 3 – 70 на сто за сметка на бюджета" (ЗОВСРБ чл. 226д, ал. 2, т. 1), "а по ал. 1, т. 2
@@ -263,6 +276,16 @@ _BARE_ART_RE = re.compile(r"(?:(?<=съгласно )|(?<=по )|(?<=на ))(\d+
 #: "по чл. 387, ал. 3, предложение първо, 388, ал. 1 и 391" (НК чл. 396): after a
 #: "предложение" or "изречение" the list of articles goes on without "чл."
 _BARE_ART_AFTER_RE = re.compile(r"(?:предложение|изречение)\s+\w+,\s*(\d+[а-я]?),\s*$")
+#: "по смисъла на т. 60, раздел 2.4, глава втора от „Насоки …“": a foreign numbering
+_FOREIGN_PART_RE = re.compile(r"\s*,\s*(?:раздел|глава|част)\s+\d+\.\d")
+#: "В част V, буква „а“, т. 1 кредиторът следва да посочи …" (ЗПК, приложения № 2 и 3): a
+#: part of a form the annex sets out; its points and letters are no units of the act
+_FORM_PART_BEFORE_RE = re.compile(r"(?<![\w])(?:[Чч]аст|[Рр]аздел)\s+[IVXLCІ]+[А-Я]?\s*,\s*$")
+#: "букви е) и ж) от т. 4" (ЗЗДН ДР § 1, т. 5): letters of a point named after them
+_LETTERS_OF_POINT_RE = re.compile(
+    r"\s+(?:от|на)\s+(?:т\.|точка)\s*(?P<n>\d+)(?P<s>[а-я]?)(?![\dа-я])"
+    r"(?!\s*,?\s*(?:ал\.|алинея|т\.|б\.|буква|§|чл\.))(?!\s+(?:от|на)\s)"
+)
 #: A double letter ("буква „гг“") after a citation that names no буква: no подбуква of a
 #: unit we know ("чл. 1, ал. 1, буква „гг“ на FATCA споразумението"). The citation is
 #: kept, as unresolved, not misread.
@@ -441,6 +464,15 @@ def _act_tail(
     if (mc := _CURRENT_ACT_RE.match(text, at)) and (nm := registry.match_at(text, mc.end())):
         return nm.slug, nm.text, nm.end, False
     if nm := registry.match_at(text, at):
+        if (
+            re.match(r"(?:Закона?|Кодекса?)\s+(?:за|на)\s", nm.text)
+            and (ml := _LONGER_TITLE_RE.match(text, nm.end)) is not None
+            and ml["w"] not in _NOT_TITLE
+        ):
+            # "по смисъла на чл. 1, ал. 4 от Закона за статистиката на вътресъюзната търговия
+            # със стоки" (ЗЗМФОЩПЗН ДР § 1, т. 6): a longer title the registry does not hold,
+            # not the Закона за статистиката
+            return UNRESOLVED, nm.text + ml.group(0), ml.end(), False
         if (my := _ACT_YEAR_RE.match(text, nm.end)) is not None:
             p = registry.get(nm.slug).promulgated
             if p is not None and int(my.group(1)) != p.year:
@@ -455,7 +487,21 @@ def _act_tail(
         return on[1] or UNRESOLVED, on[0], at + len(on[0]), False
     if mu := _UNKNOWN_ACT_RE.match(text, at):
         return UNRESOLVED, mu.group(0).strip(), at + len(mu.group(0).rstrip()), False
+    if (mn := re.match(r"наредбата(?![\w-])", text[at:])) is not None and next(
+        (a.kind for a in registry.acts if a.slug == self_slug), "zakon"
+    ) not in ("naredba",):
+        # "чл. 28а, 28б и 28в от наредбата – с глоба …" (ЗЧАВ чл. 34е, т. 6): in a law, „от
+        # наредбата“ names a наредба the text spoke of, never the law
+        return UNRESOLVED, "наредбата", at + mn.end(), False
     return None
+
+
+#: a lower-case word after a registry title that goes on with the title ("… на вътресъюзната
+#: търговия със стоки"); the words that do not
+_LONGER_TITLE_RE = re.compile(
+    r"\s+на\s+(?P<w>[а-я]{3,})(?:\s+(?!(?:се|са|е|и|или|както|по|при|от)\s)[а-я]+){0,4}(?=[\s,;.)]|$)"
+)
+_NOT_TITLE = frozenset({"територията", "основание", "срок", "сила", "лицата", "лице"})
 
 
 _ACT_YEAR_RE = re.compile(r"\s+от\s+(\d{4})\s+г\.")
@@ -713,6 +759,23 @@ def _relative_bases(
     return []
 
 
+def _lost_dash_arts(quote: str, n: int, exists: Callable[[Path], bool]) -> list[Path] | None:
+    """The articles a – b of a list member „ab“ whose dash was lost, when the act has both,
+    and the members before and after it in the list lie below a and above b."""
+    m = re.search(rf"(\d+)[а-я]?\s*,\s*{n}\s*,\s*(\d+)", quote)
+    if m is None:
+        return None
+    digits = str(n)
+    for k in range(1, len(digits)):
+        a, b = int(digits[:k]), int(digits[k:])
+        if digits[k] == "0" or not int(m.group(1)) < a < b < int(m.group(2)) or b - a > 30:
+            continue
+        arts = [(Segment(t="art", n=x),) for x in range(a, b + 1)]
+        if exists(arts[0]) and exists(arts[-1]):
+            return [q for q in arts if exists(q)]
+    return None
+
+
 def _same_number(a: Segment, b: Segment) -> bool:
     """The same article, or the same § whatever part of its act it was placed in."""
     return (a.t, a.n, a.s, a.sup) == (b.t, b.n, b.s, b.sup) and (a.t == "sec" or a == b)
@@ -819,6 +882,7 @@ def extract_refs(
     art_runs: set[int] = set()
     prev_same: Path | None = None
     prev_same_at = 0
+    same_hist: list[tuple[Path, int]] = []  # this act's units cited so far, with their start
     last_art: Segment | None = None  # the article of the last citation, of any act
     last_cited_act: str | None = None
     last_path: Path | None = None  # the last unit the previous citation named
@@ -896,8 +960,13 @@ def extract_refs(
                     for t in cm.targets
                 ))  # fmt: skip
         end = cm.end
-        if re.match(r"\.\d", text[end : end + 2]):
-            pos = end + 2  # "приложение I, част А, точки 5.2": a foreign numbering
+        if re.match(r"\.(?:\d|[A-ZА-Я]\.\d)", text[end : end + 4]) or _FOREIGN_PART_RE.match(
+            text, end
+        ):
+            # "приложение I, част А, точки 5.2": a foreign numbering; so "т. 21.Б.325 от
+            # Регламент (ЕС) № 748/2012" (ЗГВ чл. 19, ал. 6) and "по смисъла на т. 60, раздел
+            # 2.4, глава втора от „Насоки …“" (ЗПЗП ДР § 1, т. 54)
+            pos = end + 2
             continue
         if md := _DOUBLE_LETTER_RE.match(text, end):
             end = md.end()
@@ -955,8 +1024,26 @@ def extract_refs(
             # named (AI sample of seed 20261223, 7 false)
             target_act, act_text = prev.act, prev.act_text
             tail = (target_act, act_text, end, False)
-        if tail is None and (mab := _ANNEX_BEFORE_RE.search(text, 0, k.start())) is not None:
+        mab = _ANNEX_BEFORE_RE.search(text, 0, k.start())
+        if (
+            mab is not None
+            and tail is not None
+            and not tail[3]
+            and cm.targets[0].start[0].t in ("item", "letter")
+        ):
+            # "… държавни ловни стопанства по приложение № 2, т. 1 – 25 от Закона за лова и
+            # опазване на дивеча" (ЗГ ПЗР § 9, ал. 2): points of that act's annex, not its own
+            target_act, act_text = UNRESOLVED, mab.group(0).strip(" ,") + " " + (tail[1] or "")
+            tail = (target_act, act_text, tail[2], False)
+        if tail is None and mab is not None:
             target_act, act_text = UNRESOLVED, mab.group(0).strip(" ,")
+            tail = (target_act, act_text, end, False)
+        elif (
+            tail is None
+            and cm.targets[0].start[0].t in ("item", "letter")
+            and (mfp := _FORM_PART_BEFORE_RE.search(text, 0, k.start())) is not None
+        ):
+            target_act, act_text = UNRESOLVED, mfp.group(0).strip(" ,")
             tail = (target_act, act_text, end, False)
         elif tail is None and (mx := _OF_ANNEX_RE.match(text, end)) is not None:
             target_act, act_text = UNRESOLVED, mx.group(0).strip(" ,")
@@ -1261,6 +1348,18 @@ def extract_refs(
         elif (
             same_act
             and tail is None
+            and src
+            and all(t.start and t.start[0].t == "letter" for t in cm.targets)
+            and (mlp := _LETTERS_OF_POINT_RE.match(text, end)) is not None
+        ):
+            # "„Контрол“ по смисъла на букви е) и ж) от т. 4 е налице, когато …" (ЗЗДН ДР § 1,
+            # т. 5): the letters of the point named after them, beside the citing one
+            pt = Segment(t="item", n=int(mlp["n"]), s=letter_index(mlp["s"]) if mlp["s"] else 0)
+            rel = [_complete(src, (pt,))]
+            end = mlp.end()
+        elif (
+            same_act
+            and tail is None
             and all(t.start and t.start[0].t == "item" for t in cm.targets)
             and (ml := _POINTS_LIST_OF_RE.match(text, end)) is not None
         ):
@@ -1474,6 +1573,25 @@ def extract_refs(
                 if (
                     exists is not None
                     and same_act
+                    and tail is None
+                    and path != p
+                    and p[0].t in ("item", "letter")
+                    and not exists(path)
+                ):
+                    # "Актовете за нарушенията по чл. 200, ал. 1, т. 13а, 18, 22 и 43 в случаите
+                    # на … контрола по чл. 190, ал. 4, и по т. 38 – 42 …" (ЗВ чл. 201, ал. 11):
+                    # points the citing unit lacks continue a citation earlier in the sentence,
+                    # the latest one under which they exist
+                    since = _sentence_start(text, k.start())
+                    for q, at in reversed(same_hist):
+                        if at < since:
+                            break
+                        if exists(alt := _complete(q, p)):
+                            path = alt
+                            break
+                if (
+                    exists is not None
+                    and same_act
                     and not exists(path)
                     and len(path) >= 2
                     and path[0].t == "art"
@@ -1585,6 +1703,24 @@ def extract_refs(
                     }
                     if len(alts) == 1:
                         path = alts.pop()
+                if (
+                    exists is not None
+                    and same_act
+                    and tail is None
+                    and len(path) == 1
+                    and path[0].t == "art"
+                    and not path[0].s
+                    and not exists(path)
+                    and (lost := _lost_dash_arts(text[start:end], path[0].n, exists)) is not None
+                ):
+                    # "с изключение на разпоредбите на чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024,
+                    # 37 - 44, 46 …" (ЗПК чл. 4, ал. 3, ДВ бр. 18/2010): „20 – 24“ with its dash
+                    # lost, between 13 and 37; no article is numbered 2024
+                    for q in lost:
+                        out.append(
+                            RefMatch(start, end, text[start:end], kind, target_act, act_text, q)
+                        )
+                    continue
                 if same_act and in_annex(path) and len(src) == 1 and path != p:
                     # "… т. 6, 9 и 11" in the text of an annex read as one unit (ЗОП,
                     # приложение № 5, a table): points of it we do not have, not missing ones
@@ -1592,6 +1728,7 @@ def extract_refs(
                 out.append(RefMatch(start, end, text[start:end], kind, target_act, act_text, path))
                 if same_act:
                     prev_same, prev_same_at = path, start
+                    same_hist.append((path, start))
         covered.append((start, end))
         mine = [r.path for r in out if r.start == start and r.end == end]
         last_path = mine[-1] if mine else None

@@ -48,8 +48,8 @@ export function committeeMarkdown(list: CommitteeList, lang: Lang, asOf: string,
     `# ${list.name}`,
     "",
     L
-      ? `Неработещи препратки в актовете, по които комисията е водеща, към ${formatDate(asOf, lang)}. Източник: ${SITE_URL}${localePath(lang, "/komisii")}#k-${list.id}`
-      : `Broken references in the acts this committee leads, as of ${formatDate(asOf, lang)}. Source: ${SITE_URL}${localePath(lang, "/komisii")}#k-${list.id}`,
+      ? `Неработещи препратки в актовете, по които комисията е водеща, към ${formatDate(asOf, lang)}. Източник: ${SITE_URL}${localePath(lang, "/komisii")}?komisia=${list.id}`
+      : `Broken references in the acts this committee leads, as of ${formatDate(asOf, lang)}. Source: ${SITE_URL}${localePath(lang, "/komisii")}?komisia=${list.id}`,
   ];
   for (const a of list.acts) {
     if (!a.breaks.length) continue;
@@ -61,4 +61,37 @@ export function committeeMarkdown(list: CommitteeList, lang: Lang, asOf: string,
   }
   out.push("", L ? "Информация, не правен съвет. „Вероятно“ значи, че още не е проверено от юрист." : "Information, not legal advice. A „probable“ finding has not been checked by a lawyer.");
   return out.join("\n");
+}
+
+/** One row of /komisii: a problem with the committee and act it belongs to. */
+export interface CommitteeRow {
+  committee: string;
+  committeeName: string;
+  act: string;
+  short: string;
+  finding: Finding;
+}
+
+/** Every problem in every list, oldest first, as rows to filter and page (docs/DESIGN.md). */
+export function committeeRows(lists: CommitteeList[]): CommitteeRow[] {
+  return lists
+    .flatMap((l) => l.acts.flatMap((a) => a.breaks.map((f) => ({ committee: l.id, committeeName: l.name, act: a.slug, short: a.short, finding: f }))))
+    .sort((x, y) => byBroken(x.finding, y.finding));
+}
+
+export interface CommitteeRowFilter {
+  komisia?: string;
+  akt?: string;
+  tier?: Finding["tier"];
+  godina?: number;
+}
+
+export function filterCommitteeRows(rows: CommitteeRow[], f: CommitteeRowFilter): CommitteeRow[] {
+  return rows.filter(
+    (r) =>
+      (!f.komisia || r.committee === f.komisia) &&
+      (!f.akt || r.act === f.akt) &&
+      (!f.tier || r.finding.tier === f.tier) &&
+      (!f.godina || r.finding.brokenSince?.date.startsWith(`${f.godina}-`) === true),
+  );
 }

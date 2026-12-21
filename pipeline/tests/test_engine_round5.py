@@ -192,3 +192,22 @@ def test_the_next_point_run_into_the_line_before() -> None:
     ])[0]  # fmt: skip
     assert act.unit("chl-107/t-2").text.endswith("от 5 до 10 лв.;")
     assert act.unit("chl-107/t-3").text == "за презаверяване на скици – от 0,5 до 2 лв.;"
+
+
+def test_an_article_of_an_annex_cites_the_annexs_own_article(registry) -> None:  # type: ignore[no-untyped-def]
+    """ЗМДТ, приложение № 2, чл. 14, ал. 5 (ДВ бр. 105/2005): „… с изключение на населените
+    места, посочени в чл. 6, ал. 5.“ — чл. 6, ал. 5 of the annex, which lists them, not of the
+    law (two false „dangling“ findings of the first batch)."""
+    from murtvi.legal.paths import parse_slug, path_slug
+    from murtvi.refs.extract import extract_refs
+
+    have = {"pril-2", "pril-2/chl-6", "pril-2/chl-6/al-5", "pril-2/chl-14", "chl-6"}
+    got = extract_refs(
+        "Стойността се увеличава с 20 на сто с изключение на населените места, посочени в чл. "
+        "6, ал. 5.",
+        act="zmdt",
+        src=parse_slug("pril-2/chl-14/al-5"),
+        registry=registry,
+        exists=lambda p: path_slug(p) in have,
+    )
+    assert [path_slug(r.path) for r in got] == ["pril-2/chl-6/al-5"]

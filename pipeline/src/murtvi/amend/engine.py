@@ -3791,6 +3791,11 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
         why = "an amount of old leva, denominated (ДВ бр. 20/1999)"
         out.append((f" {d} лв.", f" {nd} лв.", why))
         out.append((f"от {d} до ", f"от {nd} до ", why))
+    # "думите „16 членове - представители на: …“ се заменят с …" (ДВ бр. 81/2005, § 11, ЗС чл.
+    # 14, ал. 2) in "16 членове – представители на: …" (ДВ бр. 57/1999): a dash the quote
+    # types as a hyphen
+    if " - " in needle:
+        out.append((needle.replace(" - ", " – "), op.new, "a dash typed as a hyphen"))
     cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)
     if cents != needle:
         out.append((cents, op.new, "стотинки written without the trailing zero"))

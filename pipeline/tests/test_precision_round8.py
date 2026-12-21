@@ -214,6 +214,8 @@ def test_ocr_six_read_as_be_in_a_citation() -> None:
 
     assert ocr_glue("изискванията на чл. б,ал. 2.") == "изискванията на чл. 6, ал. 2."
     assert ocr_glue("изискванията на чл. 6, ал. 1 и 0б.") == "изискванията на чл. 6, ал. 1 и 6."
+    # as the cut has it, the 1 read as „|“ and the „и“ glued on both sides
+    assert ocr_glue("на изискванията на чл. 6, ал. |и0б.") == "на изискванията на чл. 6, ал. 1 и 6."
     for kept in ("т. б) и в)", "съгласно б. „а“", "по т. 2, б. „б“"):
         assert ocr_glue(kept) == kept
 
@@ -229,7 +231,8 @@ def test_an_abbreviation_before_a_quoted_name_is_not_the_act(registry: Registry)
     from murtvi.refs.extract import extract_refs
 
     for text in ("се осъществява от Националната компания „Железопътна инфраструктура“ "
-                 "(НК „ЖИ“) или от търговци", "издава Правилника на НК „ЖИ“;"):  # fmt: skip
+                 "(НК „ЖИ“) или от търговци", "издава Правилника на НК „ЖИ“;",
+                 "Концесионерът предоставя информацията по ал. 1 на НК „ЖИ“."):  # fmt: skip
         got = extract_refs(text, act="zzht", src=parse_path("чл. 3"), registry=registry)
         assert [r.act for r in got if r.act == "nk"] == []
     got = extract_refs("по реда на НК се наказва", act="zzht", src=parse_path("чл. 3"),

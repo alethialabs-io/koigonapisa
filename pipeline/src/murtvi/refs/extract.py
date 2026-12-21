@@ -787,6 +787,12 @@ def extract_refs(
     # "по чл. 6, ал, 2, т. 3" (ЗПФИ чл. 9, ал. 2, ДВ бр. 99/2025): a comma typed for the
     # abbreviation's full stop between two designators; read as "ал. 2", offsets kept
     text = _COMMA_ABBR_RE.sub(r"\1.", text)
+    # „Националната компания „Железопътна инфраструктура“ (НК „ЖИ“)“, „по ал. 1 на НК „ЖИ““
+    # (ЗЖТ): an abbreviation followed by a quoted name is a company's, not an act's (НК);
+    # masked, offsets kept
+    for nm in registry.find_all(text):
+        if nm.text.isupper() and re.match(r"\s*„", text[nm.end :]):
+            text = text[: nm.start] + "#" * (nm.end - nm.start) + text[nm.end :]
     out: list[RefMatch] = []
     #: citations whose list went on with articles after an алинея („по чл. 15г, ал. 2, 15б,
     #: 15в и 16“): the start of each
@@ -1581,10 +1587,6 @@ def extract_refs(
             out.append(RefMatch(ms.start(), ms.end(), ms.group(0), "self", act, ms.group(0), ()))
             covered.append(ms.span())
     for nm in registry.find_all(text):
-        if nm.text.isupper() and re.match(r"\s*„", text[nm.end :]):
-            # „Националната компания „Железопътна инфраструктура“ (НК „ЖИ“)“ (ЗЖТ чл. 3): an
-            # abbreviation followed by a quoted name is a company's, not the act's (НК)
-            continue
         if free(nm.start, nm.end) and nm.slug != act:
             out.append(RefMatch(nm.start, nm.end, nm.text, "explicit", nm.slug, nm.text, ()))
             covered.append((nm.start, nm.end))

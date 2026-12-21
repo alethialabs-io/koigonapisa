@@ -6,6 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { CDN_CACHE, cdnCacheable } from "./lib/cdn-cache";
 import { isLocaleImage } from "./lib/locale-image";
 import { englishRedirect } from "./lib/single-locale";
+import { removedPageRedirect } from "./lib/redirects";
 import { markdownRewrite } from "./lib/md-route";
 import { routing } from "./i18n/routing";
 
@@ -30,6 +31,8 @@ function route(request: NextRequest): NextResponse {
     url.pathname = bg;
     return NextResponse.redirect(url, 308);
   }
+  const moved = removedPageRedirect(request.nextUrl.pathname, request.nextUrl.searchParams);
+  if (moved !== null) return NextResponse.redirect(new URL(moved, request.nextUrl), 308);
   const target = markdownRewrite(request.nextUrl.pathname);
   if (target) {
     const url = request.nextUrl.clone();

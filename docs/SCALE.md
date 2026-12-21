@@ -1579,7 +1579,7 @@ verdicts in; compared with main's `export-2026-12-19-50719329612`: **336 publish
 2018). ЗДД ПЗР § 6, ЗФ ПЗР § 6 and ЗВ ПЗР § 19 dated anew (`waitsFrom`). Automatic: „Вероятно“ 234
 → 355 (AI review round 9's holds, less ЗППИ ПЗР § 4 ×3, now `deferred-together`), „За проверка“
 403 → 119: 161 gone (this round's rules, and AI review round 9's false ones, kept as rejected), 1
-new (ЗРБ ПЗР § 15, т. 1). ЗТТСТИ's 13 and ЗПСК's 6 are healed by the rebuild.
+new (ЗРБ ПЗР § 15, т. 1). Among the gone, ЗТТСТИ's 13 (the chapter rule).
 
 Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
 an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;

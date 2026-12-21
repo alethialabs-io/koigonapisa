@@ -1230,8 +1230,17 @@ not 2016): left. „За проверка“: 13 of 20 hold; false: ЗЗДН Д�
 Регламент (ЕС) № 748/2012), ЗГ ПЗР § 9, ал. 2 ×2 (ЗЛОД приложение № 2 points, the annex
 dropped): resolver causes for the next round.
 
-A second batch with the sample's fixes (ЗСН, ЗЖТ „по ал. 1 на НК „ЖИ““, the carried timing):
-scale run 50704046568. The наредба rule came after it and waits for the next batch.
+**Final batch** with the sample's fixes (ЗСН, ЗЖТ „по ал. 1 на НК „ЖИ““, the carried timing):
+scale run 50704046568, `export-2026-12-19-50704046568`, as of 19.12.2026; compare run 50716806584
+against main's `export-2026-12-19-50675006119`. 318 published (49 curated, 269 automatic), held
+back 23. As the first batch, and besides: ЗСН чл. 8, ал. 3 and ЗЖТ чл. 10, ал. 7, чл. 23, ал. 2
+(„НК“) healed. Curated: headline 188 „Вероятно“ unchanged; ЗООС → ЗВ ×2 healed; one new „За
+проверка“, ЗППЦК чл. 221, ал. 13 → чл. 221, ал. 3 („ал. 1 – 8“, a range member repealed by ДВ бр.
+103/2012): its words were written in 2002 and moved to ал. 13 by ДВ бр. 67/2025, so the gap came
+after the range, no longer „range-gap“ (dated from the renumbering before). Likewise ЗОБВВПИ чл.
+135, ал. 1, т. 8 → чл. 58, ал. 1, т. 6 and 7 (new, automatic). Curated „За проверка“ 109 → 108,
+deliberate 122 → 121; automatic „Вероятно“ 235 → 230 (stale AI verdicts, above), „За проверка“
+329 → 287. The наредба rule came after this batch and waits for the next one.
 
 Already on `scale-engine-2` (merged before this round), not repeated here: ЗПУПС ПЗР § 28,
 т. 3 „относно ал. 8“ (`test_a_unit_named_after_a_section_that_amends_another_act`), ЗОНПИ чл.

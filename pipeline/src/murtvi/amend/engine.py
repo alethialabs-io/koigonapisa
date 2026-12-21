@@ -599,6 +599,8 @@ class ActState:
     #: The act starts from a consolidated text (a seed), not its promulgated one: a unit's
     #: number there is no evidence that the act was promulgated with it.
     seeded: bool = False
+    #: Zones retitled to another kind (ДЗР → ПЗР): a § named in the old zone is in the new one
+    zone_alias: dict[str, str] = field(default_factory=dict)
     created: set[str] = field(default_factory=set)
     #: Words a replacement without „навсякъде“ changed at the first of several occurrences
     #: in a unit (slug -> [(old, new)]), for a later „навсякъде“ that reads them as changed
@@ -823,6 +825,17 @@ class ActState:
                 zone = zones.pop()
             return (p[0].model_copy(update={"zone": zone}), *p[1:])
 
+        if self.zone_alias:
+            # "В раздела „Заключителна разпоредба“ … 1. Заглавието … „Преходни и заключителни
+            # разпоредби“ … 3. Досегашният § 1 става § 4" (ДВ бр. 87/1995): the zone retitled
+            def alias(p: Path) -> Path:
+                if (p and p[0].t == "sec" and p[0].zone in self.zone_alias
+                        and not any(n.path[0].zone == p[0].zone for n in self.nodes.values()
+                                    if n.path and n.path[0].t == "sec")):  # fmt: skip
+                    return (p[0].model_copy(update={"zone": self.zone_alias[p[0].zone]}), *p[1:])
+                return p
+
+            op = replace(op, targets=[alias(t) for t in op.targets], to=[alias(t) for t in op.to])
         made: str | None = None
         if op.kind == "insert" and (
             zr := re.search(
@@ -2873,6 +2886,8 @@ class ActState:
             moved = replace(n, path=new_path, parent=parent)
             self.nodes[moved.slug] = moved
             step.touched.append(moved.slug)
+        if za is not None and zb is not None:
+            self.zone_alias[za] = zb
         step.warnings.append(f"zone {za} became zone {zb}: {len(tops)} §§")
 
     def _renumber(self, op: AmendOp, change: Change, step: Step) -> None:

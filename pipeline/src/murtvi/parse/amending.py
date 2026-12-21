@@ -1186,11 +1186,12 @@ _ANNEX_RETITLED_RE = regex.compile(
     r"^[Зз]аглавието\s+„Приложение\s+(?:№\s*(?P<a>\d+)\s+)?към\s[^„“]*“\s+се\s+заменя\s+с\s+"
     r"„Приложение\s+№\s*(?P<b>\d+)\s+към\s[^„“]*“(?:\s+и\s+(?P<rest>.*))?$"
 )
+_ZONE_NAMED_RE = regex.compile(r"^\s*[Вв]\s+раздел(?:а)?\s+„(?P<z>[^„“]*разпоредб[аи])“\s+(?=\S)")
 _ZONE_RETITLED_RE = regex.compile(
     r"^(?:\d+\.\s*)?(?:[Дд]осегашн(?:ите|ата|ият)\s+„(?P<a>[^„“]*разпоредб[аи])“\s+(?:разпоредби\s+)?"
     r"става(?:т)?\s+„(?P<b>[^„“]*разпоредб[аи])“"
-    r"|(?:[Зз]аглавието|[Нн]аименованието)\s+„(?P<a2>[^„“]*разпоредб[аи])“\s+се\s+изменя\s+така\s*:"
-    r"\s*„(?P<b2>[^„“]*разпоредб[аи])“)"
+    r"|(?:[Зз]аглавието|[Нн]аименованието)\s+„(?P<a2>[^„“]*разпоредб[аи])“\s+"
+    r"(?:се\s+изменя\s+така\s*:|става)\s*„(?P<b2>[^„“]*разпоредб[аи])“)"
     r"(?:\s+и\s+в\s+(?:тях|нея|него)\s+се\s+правят\s+следните\s+\S+(?:\s+и\s+\S+)?\s*:)?\s*[.;]?$"
 )
 _GRAPHIC_RE = regex.compile(
@@ -1297,6 +1298,14 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
     text = regex.sub(
         r"накрая\s+точката\s+става\s+запетая\s+и\s+се\s+добав",
         "накрая се поставя запетая и се добав",
+        text,
+    )
+    # "В ал. 1 накрая точката се заличава и се добавя текстът „или други правоприемници. …“"
+    # (ДВ бр. 107/1997, § 1, ЗВСВОНИ): the words go on after the unit's words, its full stop
+    # dropped (the new words end with their own)
+    text = regex.sub(
+        r"накрая\s+точката\s+се\s+заличава\s+и\s+се\s+добав(?=я(?:т)?\s+(?:текстът\s+|думите\s+)?„[^„“]*[.;]“)",
+        "накрая се добав",
         text,
     )
     # "Досегашният § 2 става § 4, като ал. 4 се отменя." (ДВ бр. 87/1995, § 3, т. 3, ЗВСВОНИ):
@@ -1434,8 +1443,19 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
                                        unit=unit, payload=payload)  # fmt: skip
             return ops0 + more, ctx
         return ops0, ctx
+    if (zr2 := _ZONE_NAMED_RE.match(text)) is not None and (zq := parse_zone(zr2["z"])) is not None:
+        # "В раздела „Заключителна разпоредба“ се правят следните изменения:" (ДВ бр. 87/1995,
+        # § 3), "В раздел „Допълнителна разпоредба“ …" (бр. 51/1996, ЗВСВОНИ): that zone
+        ctx = replace(ctx, path=(), zone=zq)
+        rest_z = text[zr2.end() :]
+        text = "В него " + rest_z if not rest_z[:1].isupper() else rest_z
     if (zm2 := _ZONE_RETITLED_RE.match(text.strip())) is not None:
         za, zb = parse_zone(zm2["a"] or zm2["a2"]), parse_zone(zm2["b"] or zm2["b2"])
+        if za is not None and za == zb:
+            # "Заглавието „Допълнителна разпоредба“ става „Допълнителни разпоредби“" (ДВ бр.
+            # 51/1996, § 2, ЗВСВОНИ): a zone's heading within its kind, nothing to apply
+            return [AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act, heading=True,
+                            note="zone heading")], replace(ctx, path=(), zone=za)  # fmt: skip
         if za is not None and zb is not None and za != zb:
             # "Досегашните „Допълнителни и заключителни разпоредби“ стават „Преходни и
             # заключителни разпоредби“ и в тях се правят следните изменения:" (ДВ бр. 33/2000, §

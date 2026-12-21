@@ -409,13 +409,36 @@ def _revive(
     if not law or not steps:
         step.reason = f"no steps of the amending law of ДВ бр. {number}/{year} to undo"
         return step
-    if any(s.op.kind == "renumber" and s.ok for s in steps):
-        step.reason = "the voided law renumbered units: its changes cannot be undone"
-        return step
     first = min(h.in_force for h in law)
     before = next((snap for day, snap in reversed(snaps) if day < first), None)
     if before is None:
         step.reason = "no text before the voided law"
+        return step
+    if any(s.op.kind == "renumber" and s.ok for s in steps):
+        later = [h for h, s in hist.steps if h not in law and h.in_force >= first and s.ok]
+        if later:
+            step.reason = "the voided law renumbered units: its changes cannot be undone"
+            return step
+        # "Обявява за противоконституционен Закона за изменение и допълнение на Закона за
+        # възстановяване собствеността …" (КС, ДВ бр. 94/1995, on the ЗИД of бр. 87/1995, which
+        # renumbered §§ and retitled a zone), and no other law changed the act since: the
+        # act's text of the day before that law, whole; what the law alone created is voided
+        change = Change("amended", g.source.id, g.top, g.top_label, op.raw)
+        gone = [k for k in st.nodes if k not in before]
+        for slug, snap in before.items():
+            cur = st.nodes.get(slug)
+            if cur is None or Snap(cur).key() != snap.key():
+                old = _copy.copy(snap.node)
+                old.change = change
+                st.nodes[slug] = old
+        for slug in gone:
+            nd = st.nodes[slug]
+            if nd.status != "voided":
+                nd.status = "voided"
+                nd.change = Change("ks-voided", g.source.id, g.top, g.top_label, op.raw)
+        step.ok = True
+        step.touched = sorted({*before, *gone})
+        step.warnings.append("the voided law renumbered units: the text before it, whole")
         return step
     touched = {t for s in steps if s.ok for t in s.touched}
     under = {k for k in st.nodes if any(k == t or k.startswith(t + "/") for t in touched)}

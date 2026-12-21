@@ -1449,6 +1449,22 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         ctx = replace(ctx, path=(), zone=zq)
         rest_z = text[zr2.end() :]
         text = "В него " + rest_z if not rest_z[:1].isupper() else rest_z
+    if (
+        payload
+        and len(payload) == 1
+        and (
+            zp := regex.match(
+                r"^(?:\d+\.\s*)?(?:[Зз]аглавието|[Нн]аименованието)\s+„([^„“]*разпоредб[аи])“"
+                r"\s+се\s+изменя\s+така\s*:\s*$",
+                text.strip(),
+            )
+        )
+        and parse_zone(payload[0].strip(" „“.;")) is not None
+    ):
+        # "Заглавието „Заключителна разпоредба“ се изменя така:" + „Преходни и заключителни
+        # разпоредби“ on the next line (ДВ бр. 87/1995, § 3, ЗВСВОНИ)
+        text = f"Заглавието „{zp[1]}“ се изменя така: „{payload[0].strip(' „“.;')}“"
+        payload = []
     if (zm2 := _ZONE_RETITLED_RE.match(text.strip())) is not None:
         za, zb = parse_zone(zm2["a"] or zm2["a2"]), parse_zone(zm2["b"] or zm2["b2"])
         if za is not None and za == zb:

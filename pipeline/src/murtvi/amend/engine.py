@@ -3542,9 +3542,10 @@ def _written_by(n: Node, change: Change | None) -> bool:
 
 def _blocked(state: ActState, op: AmendOp) -> bool:
     """The op's destination is still taken by a unit that the same § moves away later."""
-    if state.unknown_base:
+    if state.unknown_base or state.zone_alias:
         with contextlib.suppress(StepError):
-            op = state._zoned(op)  # "§ 1" is the ДР's: the § it names is there
+            # "§ 1" is the ДР's: the § it names is there; a § of a zone just retitled
+            op = state._zoned(op)
     if op.kind == "insert" and not op.sentence:
         if any(t and RANK[t[-1].t] < 0 for t in op.targets) and op.payload:
             # "Създава се глава единадесета:" with new чл. 36 – 43 (ДВ бр. 33/2000, § 27, ЗТТИ)

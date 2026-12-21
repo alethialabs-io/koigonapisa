@@ -290,3 +290,17 @@ def test_a_cascade_of_sections_spread_over_paragraphs() -> None:
     assert final.nodes["chl-156a"].parent == "glava-10/razdel-3"
     assert final.nodes["chl-169"].parent == "glava-10/razdel-6"
     assert "министъра на околната среда" in final.nodes["chl-187"].text
+
+
+def test_units_of_a_naredba_named_by_its_basis(registry: Registry) -> None:
+    """ЗТРРЮЛНЦ чл. 13, ал. 10 (ДВ бр. 67/2025): „декларацията по чл. 62а, ал. 2, т. 2 от
+    наредбата по чл. 31“: чл. 62а is the наредба's; чл. 31 the law's (sample 13, false)."""
+    from murtvi.legal.paths import parse_path, path_slug
+    from murtvi.refs.extract import extract_refs
+
+    got = extract_refs("се подписват декларацията по чл. 62а, ал. 2, т. 2 от наредбата по чл. "
+                       "31 и", act="ztrryulnts", src=parse_path("чл. 13, ал. 10"),
+                       registry=registry)  # fmt: skip
+    assert [(r.act, path_slug(r.path)) for r in got] == [
+        ("unresolved", "chl-62a/al-2/t-2"), ("ztrryulnts", "chl-31")
+    ]  # fmt: skip

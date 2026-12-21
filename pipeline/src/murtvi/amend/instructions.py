@@ -96,6 +96,13 @@ def _next_sec(line: str, prev: str, stack: list[Instruction]) -> bool:
     )
 
 
+def _point_of_new_text(line: str, prev: str) -> bool:
+    """ "(4) Когато при извършването на проверките се установи, че:" / "1. в животновъдния
+    обект … договорите се изменят, като …;" (ДВ бр. 61/2015, § 10, ЗСПЗЗ чл. 37м): a point of
+    the new text in lower case after its lead-in or the point before, never an instruction."""
+    return bool(re.match(r"^\d+[а-я]?\.\s+[а-я]", line)) and prev.rstrip().endswith((":", ";"))
+
+
 def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int) -> int:
     """ "Алинеи 3 – 6 се изменят така: „(3) … (4) … класирани.“ (5) … (6) … 6. мотивите за
     предложенията по т. 4 и 5.“" (ДВ бр. 29/2020, § 46): a stray closing quote. An алинея
@@ -293,7 +300,7 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
         if depth > 0:
             if (
                 _CLOSING_RE.match(line)
-                or _INSTRUCTION_RE.match(line)
+                or (_INSTRUCTION_RE.match(line) and not _point_of_new_text(line, lines[i - 1]))
                 or _SEC_PLURAL_RE.match(line)
                 # "„55. „Застраховки „Живот“ са тези … лица.“ / Допълнителна разпоредба"
                 # (ДВ бр. 106/2008, § 15): the amending act's own heading, unquoted

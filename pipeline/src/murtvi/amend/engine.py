@@ -29,6 +29,7 @@ from murtvi.legal.paths import (
     RANK,
     ZONES,
     in_annex,
+    parse_citation,
     parse_heading,
     parse_slug,
     parse_zone,
@@ -2782,6 +2783,38 @@ class ActState:
         self._reenact_if_cites(n, replace(op, new=new))
         self._touch(n, change, step)
 
+    def _letters_into_the_point_that_has_them(self, op: AmendOp) -> AmendOp:
+        """„1. В ал. 2: … б) в т. 2: … зз) буква „р“ се изменя така: … в) създават се букви
+        „с – я“:“ (ДВ бр. 65/2006, § 70, ЗВ чл. 151): new letters named under an алинея that
+        has points and no letters go on the one point whose letters end just before them."""
+        ts = op.targets
+        if not ts or any(not t or t[-1].t != "letter" or len(t) < 2 for t in ts):
+            return op
+        parent = ts[0][:-1]
+        if any(t[:-1] != parent for t in ts) or self.get(parent) is None:
+            return op
+        live = [n for n in self.nodes.values() if n.status == "live"]
+        if any(n.path[:-1] == parent and n.path[-1].t == "letter" for n in live):
+            return op
+        first = min(t[-1].n for t in ts)
+        hosts = {
+            n.path[:-1]
+            for n in live
+            if len(n.path) == len(parent) + 2
+            and n.path[: len(parent)] == parent
+            and n.path[-2].t == "item"
+            and n.path[-1].t == "letter"
+            and not n.path[-1].s
+        }
+        fits = [
+            h for h in hosts
+            if max(n.path[-1].n for n in live if n.path[:-1] == h and n.path[-1].t == "letter")
+            == first - 1 - (1 if first - 1 in (10, 27, 28) else 0)
+        ]  # fmt: skip
+        if len(fits) != 1:
+            return op
+        return replace(op, targets=[(*fits[0], t[-1]) for t in ts])
+
     def _insert(self, op: AmendOp, change: Change, step: Step) -> None:
         if op.note == "whole annex":
             payload = self._payload(op)
@@ -2792,6 +2825,7 @@ class ActState:
         if op.sentence and op.targets:
             self._insert_sentence(op, change, step)
             return
+        op = self._letters_into_the_point_that_has_them(op)
         payload = self._payload(op)
         if (
             not op.targets
@@ -3440,12 +3474,40 @@ class ActState:
             self.nodes[moved.slug] = moved
             step.touched.append(moved.slug)
 
+    def _heading_of_named_articles(self, op: AmendOp) -> AmendOp:
+        """„Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.“ (ДВ бр. 50/2012, § 10, ЗТТСТИ)
+        where the rebuild numbers that chapter otherwise (its глава шеста, a step before it
+        missed): the chapter that holds the articles the instruction names, when the chapter
+        of that number holds none of them and one other chapter holds them all."""
+        heads = [t for t in op.targets if len(t) == 1 and RANK[t[0].t] < 0]
+        arts: list[Path] = [t for t in op.targets if len(t) == 1 and t[0].t == "art"]
+        if len(heads) != 1 or len(heads) + len(arts) != len(op.targets):
+            return op
+        if not arts and (mc := re.search(r"\bс\s+(чл\.\s*\d[^:;„]*?)\s+се\s+отменя", op.raw)):
+            # the articles named in words the parse left out („… „Фонд „Тютюн“ с чл. 19 и 19а
+            # се отменя“: the quotes inside the heading)
+            cm = parse_citation(mc.group(1), 0)
+            arts = [p for t in cm.targets for p in t.expand()] if cm is not None else []
+        h = self.get(heads[0])
+        nodes = [n for t in arts if (n := self.get(t)) is not None]
+        if h is None or not nodes:
+            return op
+        arts = [n.path for n in nodes]
+        parents = {n.parent for n in nodes if n is not None}
+        if len(parents) != 1 or (parent := parents.pop()) is None or parent == h.slug:
+            return op
+        held = self.nodes.get(parent)
+        if held is None or len(held.path) != 1 or held.path[0].t != heads[0][0].t:
+            return op
+        return replace(op, targets=[held.path, *arts])
+
     def _repeal(self, op: AmendOp, change: Change, step: Step) -> None:
         if not op.targets and op.note == "zone heading":
             step.warnings.append("a zone's heading struck: a zone is no unit, nothing to apply")
             return
         if not op.targets:
             raise StepError("no target unit")
+        op = self._heading_of_named_articles(op)
         for t in op.targets:
             n = self.get(t)
             if n is None:

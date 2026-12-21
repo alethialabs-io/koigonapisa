@@ -382,7 +382,13 @@ _LETTER_RE = re.compile(r"[„\"“]?([а-я])[“\"”]?(?![а-яА-Я])(?!\.\s
 #: A подбуква is a doubled letter, always quoted: "подбуква „гг“", "букви „аа“ и „бб“".
 _SUBLETTER_RE = re.compile(r"[„\"“]([а-я])\1[“\"”]")
 _BARE_LETTER_END_RE = re.compile(r"\s*(?:[,;.:)\]–—-]|$|(?:и|или)\s+[„\"]?[а-я][“\"]?(?![а-я]))")
-_ENUM_SEP_RE = re.compile(r"\s*,\s*|\s+(?:и|или)\s+")
+_ENUM_SEP_RE = re.compile(
+    r"\s*,\s*|\s+(?:и|или)\s+"
+    # "по реда на чл. 149 149а и149б от Закона за публично предлагане …" (ЗПСК чл. 32, ал. 1, т.
+    # 5), "по чл. 72, ал. 1, т. 1 4 и 5 от Данъчно-осигурителния процесуален кодекс" (ЗПСК ДР §
+    # 11в): a comma left out, or a conjunction run into the number, inside a list that goes on
+    r"|\s+(?:и|или)(?=\d)|\s(?=\d+[а-я]?\s*(?:,\s*|\s(?:и|или)\s*)\d)"
+)
 _RANGE_SEP_RE = re.compile(r"\s*[–—‒-]\s*")
 _WS_RE = re.compile(r"\s+")
 _ZONE_TAIL_RE = re.compile(r"\s+(?:от|на)\s+" + ZONE_PHRASE, re.IGNORECASE)
@@ -407,6 +413,10 @@ def _match_designator(t: Level, text: str, pos: int) -> tuple[Segment, int] | No
         if not m:
             return None
         quoted = text[pos] in '„"“'
+        if not quoted and text[m.end() : m.end() + 1] == ")":
+            # "по смисъла на букви е) и ж) от т. 4" (ЗЗДН ДР § 1, т. 5): letters written as
+            # the list prints them, their bracket closing each
+            return Segment(t="letter", n=letter_index(m.group(1))), m.end() + 1
         if not quoted and m.group(1) in "иавсоуке" and not _BARE_LETTER_END_RE.match(text, m.end()):
             # "буква „е“, и предоставящата …": a bare "и" (or "а", "в", "с") followed by
             # a word is the conjunction or preposition, not a буква; "съгласно буква „в“ и е

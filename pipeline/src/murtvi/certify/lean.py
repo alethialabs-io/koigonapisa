@@ -404,7 +404,7 @@ def emit(acts: list[Act], as_of: str, out: Path, lib: str = "Corpus") -> Emitted
                 sem.checkable(
                     corpus,
                     r.tgt.act,
-                    sem.Span(sem.day(r.carriedFrom or r.live.from_), _opt(r.live.to)),
+                    sem.Span(sem.day(r.checked_from), _opt(r.live.to)),
                     unit_key(r.tgt.act, r.tgt.path),
                 ),
                 r.intended,
@@ -536,7 +536,7 @@ def emit_refs(
                 sem.checkable(
                     corpus,
                     r.tgt.act,
-                    sem.Span(sem.day(r.carriedFrom or r.live.from_), _opt(r.live.to)),
+                    sem.Span(sem.day(r.checked_from), _opt(r.live.to)),
                     unit_key(r.tgt.act, r.tgt.path),
                 ),
                 r.intended,

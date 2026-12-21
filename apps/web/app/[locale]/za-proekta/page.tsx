@@ -10,7 +10,7 @@ import { Container } from "@/components/marks";
 import { REPO_URL } from "@/lib/format";
 
 /** Screenshots of the live site, taken by .github/workflows/screenshots.yml (#72). */
-const SHOTS = ["home", "act", "ranking", "reader", "labyrinth", "decree-check"] as const;
+const SHOTS = ["home", "act", "ranking", "reader", "decree-check"] as const;
 const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

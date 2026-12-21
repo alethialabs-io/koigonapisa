@@ -412,6 +412,10 @@
           "$ref": "#/$defs/Date",
           "description": "The citing words stood, under an earlier number of the citing unit, from this day: the unit was renumbered with them. The kernel checks the reference from then."
         },
+        "waitsFrom": {
+          "$ref": "#/$defs/Date",
+          "description": "The cited unit, written by the same DV issue as the citing words, enters into force on this day: the citation waits for it, and the kernel checks the reference from then."
+        },
         "kernel": {
           "$ref": "#/$defs/RefKernel"
         }

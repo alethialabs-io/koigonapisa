@@ -1449,6 +1449,147 @@ changed: ЗЛС ПР § 1, ал. 1 → чл. 133а (repealed by бр. 120/2002) 
 range member). All are „За проверка“ (automatic acts); the three causes are for the next round.
 The sample's other findings are in acts this round left unchanged and were not read again.
 
+## Round 9 of precision (`scale-precision-9`)
+
+Round 8's open items, the three false findings of engine round 3's sample and a reading of
+every automatic „За проверка“ finding of `export-2026-12-19-50719329612` (403, as 276 distinct
+citations). Each rule is general and tested (`pipeline/tests/test_precision_round9.py`); the
+laws named are where it was found.
+
+Round 8's open items:
+
+- **ЗЗДН ДР § 1, т. 5** „„Контрол“ по смисъла на букви е) и ж) от т. 4 …“: letters written as
+  the list prints them, „е)“, and named before the point they belong to; т. 4's, not т. 5's.
+- **ЗВ чл. 201, ал. 11** „… по чл. 200, ал. 1, т. 13а, 18, 22 и 43 в случаите на … контрола
+  по чл. 190, ал. 4, и по т. 38 – 42 …“: points the citing unit lacks continue the latest
+  citation earlier in the sentence under which they exist (чл. 200, ал. 1), not only the last.
+- **ЗПК приложения № 2 и 3** „В част V, буква „а“, т. 1 кредиторът следва да посочи …“: a part
+  of the form the annex sets out („част“, „раздел“ with a Roman number before the citation);
+  its letters and points are no units of the act.
+- **ЗГВ чл. 19, ал. 6** „т. 21.Б.325 от Регламент (ЕС) № 748/2012“ and ЗПЗП ДР § 1, т. 54 „т.
+  60, раздел 2.4, глава втора от „Насоки …““: foreign numberings.
+- **ЗГ ПЗР § 9, ал. 2** „… по приложение № 2, т. 1 – 25 от Закона за лова и опазване на
+  дивеча“: points of that law's annex, not of the law (25 findings).
+- **ЗДД ПЗР § 6** „Разпоредбата на чл. 38, ал. 2 влиза в сила шест месеца след обнародването
+  …“ (ДВ бр. 93/2002; чл. 38, ал. 2 repealed by ДВ бр. 43/2016): the finding holds; it was
+  dated „born broken“ in 2002, the months the cited unit waited. A citation of a unit the same
+  ДВ issue wrote and put in force later waits for it (the rule `deferred-together` already
+  keeps one still waiting): the kernel checks it from the day the unit enters into force
+  (`Reference.waitsFrom`, schema and kernel span, as `carriedFrom`). So ЗВ ПЗР § 19 → чл. 193,
+  ал. 3 and ЗАДС ПЗР § 12, т. 1 → its § 1, ал. 3.
+
+Engine round 3's sample:
+
+- **ЗЛС чл. 165** „… и Закона за брака, с изключение на § 5-9 от особените разпоредби от
+  същия закон, които остават в сила“: „от особените (общите) разпоредби“ between a citation and
+  „от същия закон“; the §§ are that act's, not ЗЛС's ПР.
+- **ЗПГРРЛ ДЗР § 1, т. 1 – 3** „Точка 5 от Решението на Парламентарната комисия …“: a point of
+  a Решение (any „от Решението/Решение …“ after a citation) is no unit of the act.
+- **ЗИСС ПЗР § 6** „В82 от преходните и заключителните разпоредби на Закона за юридическите
+  лица с нестопанска цел (ДВ, бр. 81 от 2000 г.) се правят следните изменения …“ (a scan, „В §
+  2“): the sign read as a digit and run into the preposition; the § is a spent amending § and
+  its points („Досегашният текст става ал. 1.“) are not judged. So too „В чл. 9, ал. 2 от
+  Валутния закон (ДВ …) думите …“ (ЗЗКИ ПЗР § 15: an act named by an adjective) and „(о0н., ДВ,
+  …)“ (ЗРА ПЗР § 10, ЗСН ПЗР § 7).
+
+The export's „За проверка“, besides:
+
+- „Отмяната на членове 45 и 46 … важат и за браковете …“ (ЗЛС чл. 159, ал. 1): the text names
+  the repeal; `named-repealed`.
+- An EU article's paragraph after a comma, „по смисъла на чл. 81, (1) от Регламент (ЕС) №
+  528/2012“, „по чл. 56, (2) и (3) …“ (ЗЗВВХВС чл. 14, чл. 15, ал. 4, т. 1); „от Делегиран
+  Регламент (ЕС) № 492/2014“ with a capital (чл. 17ж); „от съответните регламенти по ал. 1“
+  (ЗПРПМ чл. 72к, ал. 5); „от наредбата“ in a law, „по ал. 1“ or „, издадена …“ after it, or
+  alone (ЗЧАВ чл. 9а, 10а, 34е): never the citing law's articles.
+- A longer title than the registry's: „от Закона за статистиката на вътресъюзната търговия със
+  стоки“ (ЗЗМФОЩПЗН ДР § 1, т. 6) is not the Закона за статистиката.
+- A designator run into its preposition, „посоченивчл. 100, ал. 2 и 3“ (ЗАПСМП чл. 102, ал. 1).
+- ЗАПСМП's scan prints the first алинея of its articles „(Г)“: read as „(1)“ (чл. 41, 78, 91
+  „по ал. 1“ were dangling).
+- A list with its comma left out or its „и“ run into the number: „по реда на чл. 149 149а
+  и149б от Закона за публичното предлагане …“ (ЗПСК чл. 32, ал. 1, т. 5), „по чл. 72, ал. 1,
+  т. 1 4 и 5 от Данъчно-осигурителния процесуален кодекс“ (ЗПСК ДР § 11в).
+- A longer title than the registry's is read only after a full title („Закона за …“), and
+  only lower-case words that do not run on into the sentence: the first batch of this round
+  read „по чл. 18, ал. 1, т. 2 – 7 от ЗОП на етапа на предварителен подбор се представят
+  документите по чл. 39, ал. 2“ (ППЗОП чл. 47, ал. 6) as a title and „ал. 2“ alone, a new
+  false „Вероятно“ in a curated act; fixed before the final batch.
+- An article range with its dash lost: „чл. 1, 2, чл. 3, ал. 2, чл. 9, 13, 2024, 37 - 44 …“ (ЗПК
+  чл. 4, ал. 3, ДВ бр. 18/2010) is чл. 20 – 24 when the act has both ends and the members around
+  it lie below and above (`lost-dash` covered points only, and kept the finding).
+
+Consolidation, from AI review round 9's false list:
+
+- **ЗТТСТИ** (ДВ бр. 50/2012, § 10): „Глава седма „Фонд „Тютюн“ с чл. 19 и 19а се отменя.“, where
+  the rebuild numbers that chapter шеста (a step before it missed): the chapter repealed with
+  the articles it names is the one that holds them, when the chapter of that number holds none
+  of them and one other holds them all. Before, глава седма „Промишлена обработка“ went with
+  чл. 20 – 22 (7 false findings into чл. 21).
+- **ЗПСК** (КС Решение № 5/2003): „§ 2 от Закона за изменение и допълнение … (ДВ, бр. 20 от 2003
+  г.) в частта, с която са създадени чл. 35г и чл. 35е“ voids those two, not every article the §
+  created (чл. 35б was void; ЗПСК чл. 32, ал. 1, т. 6).
+- **ЗАПСМП** „(Г)“ for „(1)“ (above) also lets ДВ бр. 28/2000, § 36 rewrite чл. 91, ал. 1.
+- **ЗВ** (ДВ бр. 65/2006, § 70): „1. В ал. 2: … б) в т. 2: … в) създават се букви “с - я”:“ — a
+  range of letters in one pair of quotes (not read before), named under ал. 2, which has points
+  and no letters: they go on the one point whose letters end just before them (т. 2, „р“). Three
+  dangling findings into чл. 151, ал. 2, т. 2, б. „т“ and „у“.
+
+First batch (scale run 50739626802, `export-2026-12-19-50739626802`, as of 19.12.2026, with main's
+AI review round 9 merged; compared here with main's `export-2026-12-19-50719329612`): 336
+published, held back 5 (as main). Curated: „Вероятно“ 188 → 194, „За проверка“ 108 → 106: two
+lifted by AI review round 9 (ГПК чл. 536, ал. 3 → ЗТРРЮЛНЦ чл. 19, ал. 6; ЗДвП чл. 91, ал. 4а →
+ЗНАП чл. 3, ал. 5) and four new, read against ДВ: ЗКФН чл. 16, ал. 1, т. 1 and чл. 17, ал. 1, т. 1
+„по чл. 13, ал. 1, т. 5 – 7, 11, 12 21, 31, 32, 37 и 44 – 48“ (the comma after 12 left out; the
+list was read only to „12“; т. 48 has been the old т. 47 since ДВ бр. 67/2025, § 13, „Досегашната т. 47 …
+става т. 48“: holds), ЗЗО чл. 72, ал. 10 „по ал. 2, 3, 4, 5, 6 7, 8 и 9“ (likewise; ал. 7 repealed
+from 1.01.2021: holds) and ППЗОП чл. 47, ал. 6 → ал. 2 (false, the longer-title rule; fixed
+above). Automatic: „Вероятно“ 234 → 360 (AI review round 9's holds), „За проверка“ 403 → 118:
+97 healed by this round's rules (ЗГ 25, ЗПК 15, ЗАПСМП 10, ЗВ 8, ЗЧАВ 7, ЗЛС 7, ЗЗВВХВС 4, ЗПГРРЛ
+3, ЗПСК 3, ЗСН 3, ЗИСС 2, ЗОСОИ 2, ЗРА 2 and 1 each in ЗГВ, ЗПРПМ, ЗПЗП, ЗЗДН, ЗЗКИ, ЗЗМФОЩПЗН),
+63 rejected by AI review round 9 and still read so, 1 new (ЗРБ ПЗР § 15, т. 1 → чл. 10, ал. 1, т.
+2, an entry-into-force point whose cited point a 2016 restatement left out: absent, holds as a
+spent entry-into-force provision). Three findings dated anew by `waitsFrom`: ЗДД ПЗР § 6 (2002 →
+2016), ЗФ ПЗР § 6 → чл. 14, ал. 1 (2006 → 2008), ЗВ ПЗР § 19 → чл. 193, ал. 3 (2000 → 2005). ЗТТСТИ's
+chapter fix did not reach it in this batch (the parse kept only the chapter; its articles are
+read from the words since).
+
+Sample of the first batch (seed 20261235, sample run 50758203927; three AI readers against the
+dossiers' ДВ lines, seven ДВ pages fetched besides): **„Вероятно“ under the finer rule, 38 of
+40 hold, 1 false, 1 unsettled.** False: ЗППИ ПЗР § 4 → чл. 19, ал. 3 (pending: both written by ДВ
+бр. 30/2026, whose § 8 defers чл. 12 – 23; ДВ бр. 55/2026 amended ал. 3 while it waited, so its
+pending record named that issue and `deferred-together` missed it; fixed, through the article,
+`test_a_citation_waits_for_a_unit_amended_while_it_waits`). Unsettled: ЗЛС чл. 161 → чл. 52 (the
+seed's note only; broken in 1968, dated from the seed). Two hold as born broken: ЗЕЕ чл. 97, ал.
+1 („чл. 14, чл. 4“, rewritten by ДВ бр. 21/2021 after чл. 4 was repealed) and ЗВ (2002) чл. 28,
+ал. 8. ЗЛС, ЗН: broken in 1968/1992, dated from the seed (known limit). „За проверка“: 18 of 20
+hold; false, both rebuild steps: ЗТТСТИ ПЗР § 3 → чл. 18а (ДВ бр. 110/1996, § 12 creates чл. 18а,
+not in the rebuild) and ЗКВНВП чл. 45а, т. 1 (ДВ бр. 22/2010, § 39 repeals чл. 45а – 45в; the rebuild
+keeps them). ЗКН чл. 195, ал. 7 → КТ чл. 188, ал. 3 holds, dated from the КТ seed (2026), not 2009.
+
+**Final batch** with the sample's fix, ЗТТСТИ's chapter read from its words and the ППЗОП fix:
+scale run 50758577838, `export-2026-12-19-50758577838`, as of 19.12.2026, AI review round 9's
+verdicts in; compared with main's `export-2026-12-19-50719329612`: **336 published, held back 5**
+(ЗУЗСО, ЗСПЗЗ, ЗВСВОНИ, ЗМДТ, ЗДЛ, as main). Curated: „Вероятно“ **188 → 190**, „За проверка“
+108 → 106. Each change against ДВ: +2 lifted by AI review round 9 (ГПК чл. 536, ал. 3; ЗДвП чл.
+91, ал. 4а); +3 new where a list with a comma left out is now read to its end (ЗКФН чл. 16, ал. 1,
+т. 1 and чл. 17, ал. 1, т. 1 → чл. 13, ал. 1, т. 48, misdirected since ДВ бр. 67/2025, § 13; ЗЗО
+чл. 72, ал. 10 → ал. 7, repealed from 1.01.2021); −3 now `deferred-together`: ЗКИ чл. 103, ал. 1,
+т. 21 and 22 and ал. 8 → чл. 73, ал. 7, whose words ДВ бр. 67/2026 wrote together with the new ал.
+7 it puts in force on 11.01.2027 (the rule looked only at the unit's first pending record, of
+2018). ЗДД ПЗР § 6, ЗФ ПЗР § 6 and ЗВ ПЗР § 19 dated anew (`waitsFrom`). Automatic: „Вероятно“ 234
+→ 355 (AI review round 9's holds, less ЗППИ ПЗР § 4 ×3, now `deferred-together`), „За проверка“
+403 → 119: 161 gone (this round's rules, and AI review round 9's false ones, kept as rejected), 1
+new (ЗРБ ПЗР § 15, т. 1). Among the gone, ЗТТСТИ's 13 (the chapter rule).
+
+Read and left: ЗПУ (19 findings) holds units its rebuild glued together („(6) …“ inside ал. 5,
+an amending law's § 11 inside чл. 20, ал. 1, т. 9): a consolidation error, for an engine round;
+ЗРВКУ чл. 13, ал. 1, т. 2, б. „в“ → ЗВ ПЗР § 139 (a § of an amending law's ПЗР, beyond the 30 of
+ЗВ's own); for the next round, of AI review round 9's rebuild causes: ЗРТ чл. 30, ал. 2 (ДВ бр.
+96/2001, § 11 rewrites its lead-in only; a scan, not read here), ЗБЛД ДВ бр. 14/2018, § 10 dated
+by § 14's „Параграф 12 влиза в сила от 1 януари 2019 г.“ (the material parses right; the date
+comes in elsewhere), ЗУКТС чл. 4а, ЗС чл. 9, т. 9, ЗМСМА чл. 9, ЗТТСТИ чл. 18а and ЗКВНВП чл. 45а –
+45в (this round's sample); OCR in ЗСН, ЗУКТС, ЗКС (1991), ЗЗ (2001) and ЗАПСМП чл. 57 („иЗ“).
+
 ## Engine round 4 (`scale-engine-4`)
 
 Decision of 21.12.2026: annex tables are modelled down to the cell, so that ЗУЗСО can be

@@ -1893,8 +1893,15 @@ def _ks_amending(
         return replace(op, kind="revive", anchor=f"{int(mw['n'])}/{int(mw['y'])}")
     if op.kind != "unparsed" or op.note != "voids an amending provision":
         return op
-    m = _KS_AMENDING_RE.search(normalize_inline(" ".join(lines)))
+    ruling = normalize_inline(" ".join(lines))
+    m = _KS_AMENDING_RE.search(ruling)
     if m is None:
+        return op
+    # "§ 2 от Закона за изменение и допълнение на Закона за приватизация … (ДВ, бр. 20 от 2003
+    # г.) в частта, с която са създадени чл. 35г и чл. 35е …" (КС Решение № 5/2003, ЗПСК): only
+    # the units the ruling names, not every unit the § created (AI review round 9: чл. 35б)
+    in_part = re.match(r"\s*,?\s*в\s+частта", ruling[m.end() :]) is not None
+    if in_part and not op.targets:
         return op
     sec, item = int(m.group("sec")), m.group("item")
     point = [
@@ -1915,6 +1922,9 @@ def _ks_amending(
         )
         return replace(op, kind="revive", anchor=where)
     targets = [t for loc in point for t in loc.op.targets]
+    if in_part:
+        # the § only created units (checked above): the ones the ruling names are among them
+        targets = list(op.targets)
     raw = f"{m.group(0)}: {'; '.join(loc.op.raw for loc in point)}"
     return replace(op, kind="repeal", targets=targets, note="ks-voided", raw=raw)
 
@@ -2756,21 +2766,26 @@ def _moved_within_range(r: Reference, tunits: list[Unit], as_of: str) -> bool:
     return False
 
 
-def _deferred_together(r: Reference, src_unit: Unit | None, tgt_unit: Unit | None) -> bool:
+def _deferred_together(
+    r: Reference, src_unit: Unit | None, tgt_unit: Unit | None, holder: Unit | None = None
+) -> bool:
     """A citation of a unit not yet in force, both written by the same ДВ issue: the law
     put the cited unit in force later on purpose ("чл. 12 – 23 … влизат в сила 9 месеца след
-    обнародването", ЗППИ ПЗР § 8); the citation waits for it."""
+    обнародването", ЗППИ ПЗР § 8); the citation waits for it. So too when a later law changed
+    the cited unit before it came into force (ЗППИ чл. 19, ал. 3, amended by ДВ бр. 55/2026
+    while it waited): its article (``holder``) still waits under the issue that wrote both."""
     if src_unit is None or tgt_unit is None:
         return False
-    pend = next((v for v in tgt_unit.versions if v.status == "pending"), None)
     cit = _version_at(src_unit, r.live.from_)
-    return (
-        pend is not None
-        and cit is not None
-        and pend.cause.dv is not None
-        and cit.cause.dv is not None
-        and (pend.cause.dv.number, pend.cause.dv.year) == (cit.cause.dv.number, cit.cause.dv.year)
-    )
+    if cit is None or cit.cause.dv is None:
+        return False
+    issue = (cit.cause.dv.number, cit.cause.dv.year)
+    return any(
+        v.status == "pending" and v.cause.dv is not None
+        and (v.cause.dv.number, v.cause.dv.year) == issue
+        for u in (tgt_unit, holder) if u is not None
+        for v in u.versions
+    )  # fmt: skip
 
 
 def _version_at(u: Unit | None, date: str) -> Version | None:
@@ -2849,7 +2864,11 @@ def _words_enacted(c: Consolidated, r: Reference, src_unit: Unit | None) -> str 
 
 #: "по отменения чл. 91", "на отменената ал. 3 на чл. 127", "отменените т. 2 и 3": the
 #: text itself names the unit as repealed
-_REPEALED_ADJ_RE = re.compile(r"\bотменен(?:ия|ият|ата|ото|ите|а|о|и)?\s*$", re.IGNORECASE)
+#: "Отмяната на членове 45 и 46 … важат и за браковете …" (ЗЛС чл. 159, ал. 1): the repeal
+#: itself is what the text speaks of
+_REPEALED_ADJ_RE = re.compile(
+    r"\bотменен(?:ия|ият|ата|ото|ите|а|о|и)?\s*$|\bотмяната\s+на\s*$", re.IGNORECASE
+)
 
 
 def _named_as_repealed(r: Reference, src_unit: Unit) -> bool:
@@ -3141,7 +3160,10 @@ def build_findings(
         if kind == "misdirected" and _moved_within_range(r, tunits, as_of):
             kept.append(_deliberate(r, kind, "moved-within-range", broken))
             continue
-        if kind == "pending" and _deferred_together(r, by_slug.get(r.src.slug), tgt_unit):
+        if kind == "pending" and _deferred_together(
+            r, by_slug.get(r.src.slug), tgt_unit,
+            target_slugs[r.tgt.act].get(r.tgt.slug.split("/")[0]),
+        ):  # fmt: skip
             kept.append(_deliberate(r, kind, "deferred-together", broken))
             continue
         tgt_v = _version_at(tgt_unit, broken) if broken else None
@@ -4036,12 +4058,43 @@ def carry_renumbered(units: list[Unit], refs: list[Reference]) -> list[Reference
     return out
 
 
+def wait_for_deferred(units: list[Unit], refs: list[Reference], as_of: str) -> list[Reference]:
+    """„Разпоредбата на чл. 38, ал. 2 влиза в сила шест месеца след обнародването на закона“
+    (ЗДД ПЗР § 6, ДВ бр. 93/2002; чл. 38, ал. 2 repealed by ДВ бр. 43/2016): a citation of a
+    unit the same ДВ issue wrote and put in force later waits for it (``deferred-together``);
+    the kernel checks it from the day the cited unit enters into force (``waitsFrom``), so a
+    later break is dated when it came, not from the citing words (precision round 8: „born
+    broken“ in 2002). Only a wait over by ``as_of``; a citation still waiting stays as it
+    was, kept as ``deferred-together``."""
+    by_slug = {u.slug: u for u in units}
+    out = list(refs)
+    for i, r in enumerate(out):
+        if r.tgt.act != r.src.act or r.carriedFrom is not None:
+            continue
+        su, tu = by_slug.get(r.src.slug), by_slug.get(r.tgt.slug)
+        cit = _version_at(su, r.live.from_)
+        pend = _version_at(tu, r.live.from_)
+        if (
+            cit is None
+            or pend is None
+            or pend.status != "pending"
+            or pend.span.to is None
+            or pend.span.to > as_of
+            or (r.live.to is not None and pend.span.to >= r.live.to)
+            or cit.cause.dv is None
+            or pend.cause.dv is None
+            or (cit.cause.dv.year, cit.cause.dv.number)
+            != (pend.cause.dv.year, pend.cause.dv.number)
+        ):
+            continue
+        out[i] = r.model_copy(update={"waitsFrom": pend.span.to})
+    return out
+
+
 def kernel_span(r: Reference) -> sem.Span:
     """The span the kernel checks a reference over: from the day its words stood in the
     citing unit, under an earlier number too (``carriedFrom``)."""
-    return sem.Span(
-        sem.day(r.carriedFrom or r.live.from_), None if r.live.to is None else sem.day(r.live.to)
-    )
+    return sem.Span(sem.day(r.checked_from), None if r.live.to is None else sem.day(r.live.to))
 
 
 def finish_act(
@@ -4051,7 +4104,7 @@ def finish_act(
     corpus: sem.Corpus | None = None,
     targets: dict[str, tuple[Consolidated, list[Unit]]] | None = None,
 ) -> Act:
-    p.refs = carry_renumbered(p.units, p.refs)
+    p.refs = wait_for_deferred(p.units, carry_renumbered(p.units, p.refs), as_of)
     kept: list[Deliberate] = []
     findings = build_findings(
         p.c, units=p.units, refs=p.refs, origin=p.origin, summary=p.summary, as_of=as_of,

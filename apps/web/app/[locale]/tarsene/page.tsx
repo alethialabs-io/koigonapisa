@@ -34,10 +34,10 @@ export default async function SearchPage({ params, searchParams }: { params: Par
   const pages = r ? Math.ceil(r.total / PAGE) : 0;
   const pageHref = (n: number) => `/tarsene?${new URLSearchParams({ q, ...(n > 1 ? { str: String(n) } : {}) })}`;
   return (
-    <Container className="py-14">
-      <h1 id="search-h" className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
-      <form action={localePath(lang, "/tarsene")} method="get" role="search" aria-labelledby="search-h" className="mt-8 flex max-w-3xl gap-3">
+    <Container className="py-8">
+      <h1 id="search-h" className="text-[22px] font-medium tracking-[-0.01em]">{t("title")}</h1>
+      <p className="mt-1 max-w-2xl text-[13.5px] text-text-secondary">{t("lede")}</p>
+      <form action={localePath(lang, "/tarsene")} method="get" role="search" aria-labelledby="search-h" className="mt-5 flex max-w-3xl gap-3">
         <input
           name="q"
           type="search"
@@ -51,8 +51,12 @@ export default async function SearchPage({ params, searchParams }: { params: Par
           {t("submit")}
         </button>
       </form>
+      <p className="mt-3 text-[13px] text-text-secondary">
+        {t("byName")}{" "}
+        <Link href={q ? `/aktove?${new URLSearchParams({ q })}` : "/aktove"} className="mc-link">{t("byNameLink")}</Link>
+      </p>
       {r ? (
-        <div className="mt-8 max-w-4xl">
+        <div className="mt-6 max-w-4xl">
           {r.jump ? (
             <p className="mc-panel mb-6 p-4 text-[14px]">
               {t("jump")} <Link href={`/akt/${r.jump.act}/${r.jump.slug}`} className="mc-link font-medium">{r.jump.label}</Link>

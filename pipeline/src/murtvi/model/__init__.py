@@ -196,7 +196,17 @@ class Reference(_Model):
     #: the unit was renumbered with them (:func:`murtvi.export.build.carry_renumbered`). The
     #: kernel checks the reference from then, so a break before the renumbering is dated.
     carriedFrom: Date | None = None  # noqa: N815
+    #: The cited unit, written by the same ДВ issue as the citing words, enters into force on
+    #: this day, later ("Разпоредбата на чл. 38, ал. 2 влиза в сила шест месеца след
+    #: обнародването …", ЗДД ПЗР § 6): the citation waits for it, and the kernel checks the
+    #: reference from then (:func:`murtvi.export.build.wait_for_deferred`).
+    waitsFrom: Date | None = None  # noqa: N815
     kernel: RefKernel | None = None
+
+    @property
+    def checked_from(self) -> str:
+        """The first day the kernel checks the reference over."""
+        return self.waitsFrom or self.carriedFrom or self.live.from_
 
 
 class Proof(_Model):

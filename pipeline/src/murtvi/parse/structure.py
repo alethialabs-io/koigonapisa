@@ -358,6 +358,10 @@ class _ActBuilder:
             u.heading = self.pending_heading
         self.pending_heading = None
         self.top, self.para, self.item, self.letter, self.subletter = u, None, None, None, None
+        if seg.t == "art" and rest.startswith("(Г) "):
+            # "Чл. 41. (Г) Авторското право върху произведение …" (ЗАПСМП, ДВ бр. 56/1993, a
+            # scan): the „1“ of the first алинея read as „Г“
+            rest = "(1)" + rest[3:]
         m = _PARA_RE.match(rest)
         if m:
             self.para_unit(m, line)

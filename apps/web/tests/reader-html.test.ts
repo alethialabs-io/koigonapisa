@@ -29,7 +29,7 @@ describe("reader html", () => {
       const ids = [...html.matchAll(/<(?:p|h2) id='([^']+)'/g)].map((m) => m[1]);
       expect(ids).toEqual(shown.map((u) => u.slug));
       // no raw markup characters leak out of text
-      expect(html.replace(/<\/?(?:p|h2|span|a|b)(?: [^>]*)?>/g, "")).not.toMatch(/[<>]/);
+      expect(html.replace(/<\/?(?:p|h2|span|a|b)(?: [^>]*)?>|<br>/g, "")).not.toMatch(/[<>]/);
       // tags balance
       for (const tag of ["p", "h2", "a", "span", "b"]) {
         const open = html.match(new RegExp(`<${tag}[ >]`, "g"))?.length ?? 0;
@@ -38,6 +38,36 @@ describe("reader html", () => {
       if (act.references.length) expect(html).toMatch(/class='mc-ref mc-ref--[a-z-]+' title='[^']+ — S:/);
     });
   }
+
+  it("labels a table's cell by its column's name and keeps its lines", () => {
+    const ver = (text: string) => [{ span: { from: "2007-01-28" }, status: "live", cause: { type: "enacted" }, text }];
+    const unit = (slug: string, path: { t: string; n: number }[], label: string, text: string, parent?: string) => ({
+      slug,
+      path,
+      label,
+      versions: ver(text),
+      ...(parent ? { parent } : {}),
+    });
+    const act = {
+      summary: { slug: "zuzso" },
+      references: [],
+      findings: [],
+      units: [
+        unit("pril", [{ t: "annex", n: 0 }], "Приложение", ""),
+        unit("pril/kol-6", [{ t: "annex", n: 0 }, { t: "col", n: 6 }], "Приложение, колона 6", "Предназначение", "pril"),
+        unit("pril/t-5", [{ t: "annex", n: 0 }, { t: "item", n: 5 }], "Приложение, т. 5", "", "pril"),
+        unit(
+          "pril/t-5/kol-6",
+          [{ t: "annex", n: 0 }, { t: "item", n: 5 }, { t: "col", n: 6 }],
+          "Приложение, т. 5, колона 6",
+          "Горен ред.\nДолен ред.",
+          "pril/t-5",
+        ),
+      ],
+    } as unknown as Parameters<typeof readerHtml>[0];
+    const html = readerHtml(act, { day: "2026-12-19", prefix: "", slug: "zuzso", labels }, "2026-12-19");
+    expect(html).toContain(`<a href='/akt/zuzso/pril/t-5/kol-6' title='Предназначение'>колона 6</a> Горен ред.<br>Долен ред.`);
+  });
 
   it("keeps ?den= on links for a past day, and drops it on the data day", () => {
     const act = getAct("gpk")!;

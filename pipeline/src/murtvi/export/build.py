@@ -240,7 +240,39 @@ def _load_lines(
     if "pdf" in spec:
         return _load_pdf(fetcher, spec, short, slug)
     src, mat = _load(fetcher, spec, short, slug)
-    return src, apply_reads(mat.lines, spec)
+    return src, with_pdf_annexes(int(spec["idMat"]), apply_reads(mat.lines, spec))
+
+
+#: "(Забележка на редакцията: виж приложението в PDF-а на броя)" (ДВ бр. 106/2006, ЗУЗСО):
+#: the HTML page leaves the material's annex to the issue's PDF
+_SEE_PDF_RE = re.compile(r"^\(?Забележка на редакцията:\s*виж\s+приложени\w*\s+в\s+PDF", re.I)
+
+
+def pdf_annexes(path: FsPath | None = None) -> dict[int, dict[str, Any]]:
+    """``data/dvpdf/annexes.yaml``: annexes ДВ's HTML leaves to the issue's PDF, written out
+    by hand from the page images (a table in the markup of
+    :data:`murtvi.parse.structure.TABLE_OPEN`), by the material's idMat."""
+    p = path or config.data_dir() / "dvpdf" / "annexes.yaml"
+    if not p.exists():
+        return {}
+    raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {int(a["idMat"]): a for a in raw.get("annexes") or []}
+
+
+def with_pdf_annexes(id_mat: int, lines: list[str]) -> list[str]:
+    """A material's lines with the annex its HTML leaves to the issue's PDF put in where
+    the page says so (:func:`pdf_annexes`); the text is checked against its sha256."""
+    spec = pdf_annexes().get(id_mat)
+    if spec is None:
+        return lines
+    path = config.data_dir() / str(spec["text"])
+    text = path.read_text(encoding="utf-8")
+    if (got := sha256_text(text)) != spec["textSha256"]:
+        raise ValueError(f"annex text {path}: sha256 {got} != recorded {spec['textSha256']}")
+    hits = [i for i, x in enumerate(lines) if _SEE_PDF_RE.match(x.strip())]
+    if len(hits) != 1:
+        raise ValueError(f"idMat={id_mat}: the note on the PDF's annex found {len(hits)}×")
+    return [*lines[: hits[0]], *(x for x in text.splitlines() if x.strip()), *lines[hits[0] + 1 :]]
 
 
 def apply_reads(lines: list[str], spec: dict[str, Any]) -> list[str]:
@@ -1937,6 +1969,24 @@ def is_annex_op(op: Any, heads: list[str] | None = None) -> bool:
     return any(_ANNEX_LEAD_RE.match(h or "") for h in heads or [])
 
 
+def table_label(path: Path, versions: dict[str, list[Any]]) -> str:
+    """A unit's label; a row of an annex's table without a number is named by its words, as
+    ДВ names it: „Приложение, ред „Група жилищни устройствени зони“, колона 6“ (the row's
+    number among such rows is only its place)."""
+    label = format_path(path)
+    k = next((i for i, s in enumerate(path) if s.t == "row"), None)
+    if k is None:
+        return label
+    recs = versions.get(path_slug(path[: k + 1])) or []
+    name = recs[-1].node.heading if recs else None
+    if not name:
+        return label
+    name = " ".join(name.split())
+    head = format_path(path[:k])
+    tail = format_path(path[k + 1 :]) if len(path) > k + 1 else ""
+    return ", ".join(x for x in (head, f"ред „{name}“", tail) if x)
+
+
 def build_units(c: Consolidated) -> list[Unit]:
     st = c.history.final
     assert st is not None
@@ -1956,7 +2006,7 @@ def build_units(c: Consolidated) -> list[Unit]:
             Unit(
                 slug=slug,
                 path=list(last.path),
-                label=format_path(last.path),
+                label=table_label(last.path, c.history.versions),
                 heading=last.heading,
                 # a parent changes without a new version ("наименованието „Раздел І …“ се
                 # заличава", ДВ бр. 63/2017, § 37 on НПК): the final state's

@@ -35,7 +35,7 @@ from murtvi.legal.paths import (
     path_slug,
 )
 from murtvi.model import DvIssue, Path, Segment, Zone
-from murtvi.parse.amending import EXCEPTED_NOTE, AmendOp
+from murtvi.parse.amending import EXCEPTED_NOTE, NAMED_ROW, AmendOp
 from murtvi.parse.structure import (
     _SUBSECTION_RE,
     SUBLETTER_RE,
@@ -482,7 +482,12 @@ _EDITED_WORDS_RE = re.compile(
 _COMMALESS_RE = re.compile(r"(\b(?:чл|ал|т)\.\s*\d+[а-я]?)\s+(?=(?:ал|т|б)\.\s*[\dа-я„])")
 
 _SENTENCE_ORD = {"първо": 1, "второ": 2, "трето": 3, "четвърто": 4, "пето": 5, "шесто": 6}
-_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[А-Я„(])")
+#: Where a sentence ends: a full stop before a capital, not the stop of a place's
+#: abbreviation („… и гр. Банкя, за които …“, ЗУЗСО, приложение, т. 6, колона 6; „ж.к.
+#: Младост“, „бул. Цар Борис III“)
+_SPLIT_RE = re.compile(
+    r"(?<![\s(]гр\.)(?<![\s(]ж\.к\.)(?<![\s(]бул\.)(?<![\s(]ул\.)(?<=[.!?])\s+(?=[А-Я„(])"
+)
 
 
 def _sentence_span(text: str, which: str) -> tuple[int, int] | None:
@@ -615,6 +620,9 @@ class ActState:
     #: A renumbering into a number its § leaves taken is a numbering clash in ДВ: the unit
     #: moved is kept aside there (set by :func:`apply_group` for that one op)
     aside: bool = False
+    #: Sentences a law put in: (unit, the law's source id, the sentence's number), so that
+    #: „досегашните изречения трето, четвърто и пето“ of the same law are the ones after it
+    new_sentences: list[tuple[str, str, int]] = field(default_factory=list)
 
     # -- construction ---------------------------------------------------------------
 
@@ -624,7 +632,9 @@ class ActState:
         for u in act.units:
             st.nodes[u.slug] = Node(
                 path=u.path,
-                text=" ".join(u.text_lines),
+                # a cell of an annex's table keeps its lines (paragraphs, the values of its
+                # sub-rows) apart
+                text=("\n" if u.path and u.path[-1].t == "col" else " ").join(u.text_lines),
                 heading=u.heading,
                 lineage=st._fresh(),
                 change=Change("enacted", source),
@@ -716,7 +726,158 @@ class ActState:
                         placed.add(h.slug)
             out.append(a)
         out += [h for h in heads if h.slug not in placed]
-        return out
+        return _table_order(out)
+
+    # -- annex tables -------------------------------------------------------------------
+
+    def _former_sentence(self, op: AmendOp, change: Change, step: Step) -> AmendOp:
+        """ "а) след изречение второ се създава ново изречение трето: „…“; б) досегашните
+        изречения трето, четвърто и пето се заличават." (ДВ бр. 31/2018, § 21, т. 3 on
+        ЗУЗСО): „досегашните“ are numbered as before the law; a sentence the same law put in
+        before them moves them down one. (A sentence named by the number it takes, „…
+        става изречение пето и в него …“, is not moved.)"""
+        if (
+            op.sentence not in _SENTENCE_ORD
+            or len(op.targets) != 1
+            or not re.search(r"\bдосегашн\w+\s+изречени", op.raw, re.I)
+            or re.search(r"\bстава\s+изречение", op.raw)
+        ):
+            return op
+        slug = path_slug(op.targets[0])
+        k = _SENTENCE_ORD[op.sentence or ""]
+        for i in sorted(
+            i for s, src, i in self.new_sentences if s == slug and src == change.source
+        ):
+            if i <= k:
+                k += 1
+        word = next((w for w, n in _SENTENCE_ORD.items() if n == k), None)
+        if word is None or word == op.sentence:
+            return op
+        step.warnings.append(f"изречение {op.sentence} before this law is изречение {word} now")
+        return replace(op, sentence=word)
+
+    def _has_table(self, annex: Path) -> bool:
+        return any(
+            n.path[: len(annex)] == annex and any(s.t == "col" for s in n.path)
+            for n in self.nodes.values()
+        )
+
+    def table_rows(self, annex: Path) -> list[Node]:
+        """The rows of an annex's table in its order (numbered rows and rows without a
+        number, as :meth:`ordered` places them)."""
+        k = len(annex) + 1
+        return [n for n in self.ordered() if len(n.path) == k and n.path[: len(annex)] == annex
+                and n.path[-1].t in ("item", "row")]  # fmt: skip
+
+    def _tabled(self, op: AmendOp, change: Change) -> AmendOp:
+        """An op on an annex's table (ДВ бр. 31/2018, § 21 on ЗУЗСО): the row named by its
+        words („на ред „Група …““) or by the row before it („Точки 1 – 9 след досегашната т.
+        68“) put in its place. On an annex the act does not have as a table, a cell named is
+        read as before tables were modelled: an edit not read (``unparsed``), on the row."""
+        cols = any(s.t == "col" for x in op.targets for s in x)
+        named = any(NAMED_ROW in x for x in op.targets)
+        if not cols and not named:
+            return op
+        annex = op.targets[0][:1]
+        if not self._has_table(annex):
+            if named:
+                raise StepError(f"{path_slug(annex)} has no table with a row named so")
+            cut = [x[: next(i for i, s in enumerate(x) if s.t == "col")]
+                   if any(s.t == "col" for s in x) else x for x in op.targets]  # fmt: skip
+            return replace(op, kind="unparsed", targets=[x for x in cut if len(x) > 1],
+                           note="annex column")  # fmt: skip
+        if not named:
+            return op
+        row = self._named_row(annex, op, change)
+        return replace(
+            op,
+            targets=[tuple(row if s == NAMED_ROW else s for s in x) for x in op.targets],
+        )
+
+    def _named_row(self, annex: Path, op: AmendOp, change: Change) -> Segment:
+        rows = self.table_rows(annex)
+        if op.row_after is not None:
+            at = self.get(op.row_after)
+            # "след досегашната т. 68": the row under the number it had when the law began
+            moved = [n for n in rows if n.change is not None and n.change.prev == op.row_after
+                     and n.change.source == change.source]  # fmt: skip
+            anchor = moved[0] if moved else at
+            if anchor is None or anchor not in rows:
+                raise StepError(f"{path_slug(op.row_after)} does not exist")
+            after = rows[rows.index(anchor) + 1 :]
+            nxt = next((n for n in after if n.path[-1].t == "row"), None)
+            if nxt is None:
+                raise StepError(f"no row without a number after {path_slug(op.row_after)}")
+            return nxt.path[-1]
+        want = _row_key(op.row or "")
+        if not want:
+            raise StepError(f"a row of {path_slug(annex)} named, its name not read")
+        hits = [n for n in rows if _row_key(self._row_name(n)) == want]
+        if len(hits) != 1:
+            raise StepError(f"row „{op.row}“ found {len(hits)}× in {path_slug(annex)}")
+        return hits[0].path[-1]
+
+    def _row_name(self, row: Node) -> str:
+        first = self.get((*row.path, Segment(t="col", n=1)))
+        return row.heading or (first.text if first is not None else "")
+
+    def _table_row(self, op: AmendOp, change: Change, step: Step) -> None:
+        """ "Създава се нов ред т. 11а: „…“, като в нея в колона 6 се вписва текстът „…“, …"
+        (ДВ бр. 31/2018, § 21, т. 15 on ЗУЗСО): the row and its cells; in its group, after
+        the row before it."""
+        (path,) = op.targets
+        if (n := self.get(path)) is not None and n.status == "live":
+            raise StepError(f"{n.slug} already exists")
+        annex = path[:-1]
+        before = [r for r in self.table_rows(annex)
+                  if r.path[-1].t == "item" and order_key(r.path) < order_key(path)]  # fmt: skip
+        parent = before[-1].parent if before else path_slug(annex)
+        enact = self._enact()
+
+        def put(p: Path, text: str, parent: str | None) -> None:
+            node = Node(path=p, text=text, lineage=self._fresh(), consolidation="derived",
+                        change=replace(change, type="inserted"), parent=parent,
+                        enactment=enact, since=self.today)  # fmt: skip
+            self.nodes[node.slug] = node
+            step.touched.append(node.slug)
+
+        put(path, "", parent)
+        for line in op.payload:
+            m = re.match(r"^⟦клетка\s+(\d+)⟧\s*(.*)$", line)
+            if m is None:
+                raise StepError(f"a row's cell not understood: {line[:60]}")
+            put((*path, Segment(t="col", n=int(m[1]))), m[2].strip(), path_slug(path))
+
+    def _cell_text(self, op: AmendOp, change: Change, step: Step) -> None:
+        """A cell's words, new or replaced whole: „В колона 6 на ред „Урбанизирани
+        територии“ се създава нов текст: „1. …““, „В т. 44, колона 6 текстът се изменя така:
+        „…““ (ДВ бр. 31/2018, § 21 on ЗУЗСО). A cell's words are its lines as written, points
+        and all: a cell holds no units."""
+        (path,) = op.targets
+        lines = strip_outer_quotes(self._payload(op))
+        if not lines and op.new is not None:
+            lines = [op.new]
+        if not lines:
+            raise StepError("no new text")
+        row = self.live(path[:-1])
+        if row is None:
+            raise StepError(f"parent {path_slug(path[:-1])} does not exist")
+        text = "\n".join(lines)
+        n = self.get(path)
+        if n is None or n.status != "live":
+            if op.kind == "replace" and n is None:
+                raise StepError(f"{path_slug(path)} does not exist")
+            node = Node(path=path, text=text, lineage=self._fresh(), consolidation="derived",
+                        change=replace(change, type="inserted"), parent=row.slug,
+                        enactment=self._enact(), since=self.today)  # fmt: skip
+            self.nodes[node.slug] = node
+            step.touched.append(node.slug)
+            return
+        if op.kind == "insert" and n.text.strip():
+            raise StepError(f"{n.slug} has words already")
+        n.text = text
+        n.enactment = self._enact()
+        self._touch(n, change, step)
 
     def nearest(self, path: Path) -> Node | None:
         for k in range(len(path), 0, -1):
@@ -751,10 +912,15 @@ class ActState:
             step.warnings.append("an image of an annex to be redrawn: no words change")
             return step
         try:
-            handler = _HANDLERS.get(op.kind)
+            zoned = self._former_sentence(self._tabled(op, change), change, step)
+            handler = _HANDLERS.get(zoned.kind)
             if handler is None:
-                raise StepError(f"op kind '{op.kind}' cannot be applied")
-            zoned = self._zoned(op, change)
+                raise StepError(f"op kind '{zoned.kind}' cannot be applied")
+            if _is_cell_text(zoned):
+                handler = ActState._cell_text
+            elif zoned.kind == "insert" and zoned.note == "table row":
+                handler = ActState._table_row
+            zoned = self._zoned(zoned, change)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -2562,6 +2728,8 @@ class ActState:
             n.text = _tidy(n.text[:i] + new + " " + n.text[i:])
         else:
             raise StepError(f"{n.slug} has {len(starts)} sentences; cannot create sentence {k}")
+        if k:
+            self.new_sentences.append((n.slug, change.source, k))
         self._reenact_if_cites(n, replace(op, new=new))
         self._touch(n, change, step)
 
@@ -3343,6 +3511,80 @@ def _inside_put(n: Node, i: int, needle: str, put: list[tuple[str, int, str]]) -
     return False
 
 
+def _is_cell_text(op: AmendOp) -> bool:
+    """A cell's words new or replaced whole (not a sentence of them)."""
+    return (
+        len(op.targets) == 1
+        and bool(op.targets[0])
+        and op.targets[0][-1].t == "col"
+        and not op.sentence
+        and ((op.kind == "insert" and op.note == "cell text") or op.kind == "replace")
+    )
+
+
+def _row_key(name: str) -> str:
+    """A row's name as compared: case, spaces and dashes aside („ГРУПА ЦЕНТРАЛНИ
+    УСТРОЙСТВЕНИ ЗОНИ“ is the row „Група централни устройствени зони“)."""
+    return " ".join(_fold(name).lower().replace("ё", "е").split()).strip(" .:")
+
+
+def _table_order(nodes: list[Node]) -> list[Node]:
+    """Units in document order with every annex that is a table in the table's order: the
+    annex, its columns, then its rows, each followed by its cells and points. Numbered rows
+    go by number; a row without a number goes right before the first row under it (its
+    group, ``parent``: „ГРУПА …“ before т. 1, the category before its group); one with no
+    row under it (the notes after the last row) goes last."""
+    tables = {
+        n.path[:1]
+        for n in nodes
+        if n.path and n.path[0].t == "annex" and any(s.t == "col" for s in n.path)
+    }
+    if not tables:
+        return nodes
+    out: list[Node] = []
+    i = 0
+    while i < len(nodes):
+        n = nodes[i]
+        key = n.path[:1]
+        if key not in tables:
+            out.append(n)
+            i += 1
+            continue
+        j = i
+        while j < len(nodes) and nodes[j].path[:1] == key:
+            j += 1
+        block = nodes[i:j]
+        i = j
+        by_slug = {b.slug: b for b in block}
+        heads = [b for b in block if len(b.path) == 1]
+        cols = [b for b in block if len(b.path) == 2 and b.path[1].t == "col"]
+        rows = [b for b in block if len(b.path) == 2 and b.path[1].t in ("item", "row")]
+        bare = sorted((r for r in rows if r.path[1].t == "row"), key=lambda r: r.path[1].n)
+        seq: list[Node] = []
+        placed: set[str] = set()
+        for r in sorted(
+            (r for r in rows if r.path[1].t == "item"), key=lambda r: order_key(r.path)
+        ):
+            chain: list[Node] = []
+            p = r.parent
+            while p in by_slug and by_slug[p].path[-1].t == "row" and p not in placed:
+                chain.append(by_slug[p])
+                placed.add(p)
+                p = by_slug[p].parent
+            seq += reversed(chain)
+            seq.append(r)
+        seq += [r for r in bare if r.slug not in placed]
+        done = {b.slug for b in heads} | {b.slug for b in cols}
+        out += heads + cols
+        for r in seq:
+            under = sorted((b for b in block if len(b.path) > 2 and b.path[:2] == r.path),
+                           key=lambda b: order_key(b.path))  # fmt: skip
+            out += [r, *under]
+            done |= {r.slug} | {b.slug for b in under}
+        out += [b for b in block if b.slug not in done]
+    return out
+
+
 def _is_heading(n: Node) -> bool:
     """A heading of the act's body (част … раздел), placed before its first article. An
     annex and the части and раздели inside it nest by path and sort as units."""
@@ -3406,6 +3648,11 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
         alts |= {s, s.replace(" – ", " - ")}
     for alt in sorted(alts - {needle}):
         out.append((alt, op.new, "the text's own spacing"))
+    # "„… площ на УПИ е 500 кв. м и …“" for "500 кв.м" (ДВ бр. 31/2018, § 21 on the annex of
+    # ЗУЗСО, typeset 2006): a unit of area written without its space
+    area = re.sub(r"\b(кв|куб)\. (?=м\b)", r"\1.", needle)
+    if area != needle:
+        out.append((area, op.new, "the unit of area written together"))
     if needle.startswith(",") and needle[1:2].isalpha():
         if re.search(r"запетаята\s+след\s+(?:тях|него|нея)", op.raw):
             # "думите „,идентификационен номер … кодекс“ и запетаята след тях се заличават"

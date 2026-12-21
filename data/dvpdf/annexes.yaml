@@ -1,0 +1,15 @@
+# Annexes ДВ's HTML leaves to the issue's PDF: the material's page ends "(Забележка на
+# редакцията: виж приложението в PDF-а на броя)". Each is written out by hand from the issue
+# PDF's page images and text layer (checked word by word, a second pass page by page), a table
+# in the markup of murtvi.parse.structure.TABLE_OPEN, and put in where the page says so
+# (murtvi.export.build.with_pdf_annexes). The text is the print's: dashes are ДВ's HTML
+# spaced en dash, quotes „…“; spelling, abbreviations ("кв.м") and Latin look-alikes ("PG")
+# as printed. pdf: the issue PDF on dv.parliament.bg (fileUploadShowing.jsp?idFileAtt=…).
+annexes:
+  - idMat: 3040
+    act: Закон за устройството и застрояването на Столичната община
+    annex: Приложение към чл. 3, ал. 2 (Общ устройствен план на Столична община. Правила и нормативи за устройство и застрояване)
+    pdf: {idFileAtt: 77132, sha256: 88dcdbd647bb360cb50a93af3ff1cabc8d504f9053db13fb3786feeac367cba8, year: 2006, number: 106, date: "2006-12-27", idObj: 355, pages: "8 – 19"}
+    text: dvpdf/annex/zuzso-2006-106.txt
+    textSha256: e6da7b2219f26a73c716182138b6a9e6874afb91ad1802623f0522777dc49a2c
+    checked: "21.12.2026: 67 numbered rows (no т. 52 in the print), 19 rows without a number, the 9 notes after т. 68 as a row across the table; read against бр. 31/2018, § 21 and the other laws that quote it"

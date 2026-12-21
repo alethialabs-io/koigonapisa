@@ -1893,8 +1893,18 @@ def _ks_amending(
         return replace(op, kind="revive", anchor=f"{int(mw['n'])}/{int(mw['y'])}")
     if op.kind != "unparsed" or op.note != "voids an amending provision":
         return op
-    ruling = normalize_inline(" ".join(lines))
-    m = _KS_AMENDING_RE.search(ruling)
+    # in the ruling's sentence the op comes from, the § the op names („… чл. 33, ал. 2 и § 52
+    # от Закона за изменение и допълнение …“, КС Решение № 11/2011 on ЗДС: not a § named
+    # elsewhere in the ruling)
+    ruling = ks_sentence(lines, op.unit)
+    m = next(
+        (
+            x
+            for x in _KS_AMENDING_RE.finditer(ruling)
+            if re.search(rf"§\s*{x.group('sec')}(?!\d)", op.raw)
+        ),
+        None,
+    )
     if m is None:
         return op
     # "§ 2 от Закона за изменение и допълнение на Закона за приватизация … (ДВ, бр. 20 от 2003
@@ -1915,6 +1925,8 @@ def _ks_amending(
     if not point:
         return op
     if any(loc.op.kind != "insert" or loc.op.sentence for loc in point):
+        if in_part:
+            return op  # a part of a point that changed text: not undone
         # the point changed text the act had: the units it touched take back their words
         # from the ruling's day (:func:`murtvi.timeline._revive`, by § and point)
         where = f"{int(m.group('n'))}/{int(m.group('y'))} § {sec}" + (

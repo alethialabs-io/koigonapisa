@@ -2224,8 +2224,9 @@ dossiers are the published batch's 221, unchanged.
 **On 22.12.2026** (certified): census 340 in force (327 laws, 12 codes, the Constitution),
 49 curated, 291 automatic, held back ЗДЛ only (no ДВ HTML base), as on main. Curated: 190
 „Вероятно“, 106 „За проверка“, as on main (references 62,522 → 62,530); automatic 371 / 114,
-as on main (steps 63,807 → 63,817). **No finding new, healed or changed**: the budget laws'
-steps are in force from 1.1.2027, after the day.
+as on main (steps 63,807 → 63,817). **No finding new, healed or changed** (compare run
+51037538688: 340 acts, 13 provisions with a new version in the 7 acts above): the budget
+laws' steps are in force from 1.1.2027, after the day.
 
 **Preview on 5.1.2027** (uncertified, the same index; what the real move will show before
 its own new issues): curated 190 → **203** „Вероятно“, 106 → 105 „За проверка“, deliberate

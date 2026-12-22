@@ -2027,9 +2027,14 @@ Rules:
 - **A bare number of old leva** (бр. 153/1998, § 32, т. 13 and 29): „числото „50 000“ се заменя
   със „100 000““ in „данък 50 000 лв.“, read in new leva as „данък 50 лв.“: the old and the new
   number in thousands, as amounts („ 50 лв.“, „от 50 до “).
-- **A dash typed as a hyphen** (ЗС, ДВ бр. 81/2005, § 11): „думите „16 членове - представители
-  на: …“ се заменят …“ in „16 членове – представители на: …“ (ДВ бр. 57/1999); бр. 88/2005, §
-  64 follows it. ЗС: 0 of 221 steps fail.
+- **ЗС's two failed steps** (ДВ бр. 81/2005, § 11 and бр. 88/2005, § 64 on чл. 14, ал. 2,
+  superseded since бр. 98/2008 rewrote the алинея; so the text of 2005 – 2008 was wrong): бр.
+  81/2005 quotes „16 членове - представители на: …, Министерството на транспорта и
+  съобщенията,“. Two causes. ДВ бр. 42/2001, § 6, т. 1 („думите „…аграрната реформа“ се
+  заменят с „…“, „Министерството на транспорта“ – с „Министерството на транспорта и
+  съобщенията“, а думите …“) lost its middle pair, which has neither „а“ nor „думите“ before
+  it: such a pair is read now. And the quote types the text's dash as a hyphen: a quote's
+  „ - “ is also looked for as „ – “.
 - **„точката става запетая и се добавят думите …“** without „накрая“ (бр. 109/2001, § 2): the
   unit's final full stop, as „накрая точката става запетая …“ reads.
 - **A point run into the line before** (ЗМДТ чл. 107, ДВ бр. 117/1997, cut from the PDF): „2.

@@ -33,6 +33,7 @@ import { indexTimeline, type KernelIndex, type KernelTimelineFile } from "./lega
 import { Lru } from "./lru";
 import type { SearchIndex } from "./search";
 import { openSearchIndex, SearchIndexWriter } from "./search-disk";
+import { pickLatest } from "./latest";
 import {
   Act as ActSchema,
   Graph as GraphSchema,
@@ -442,12 +443,9 @@ export function curatedFindings(): Finding[] {
   return getAllFindings().filter((f) => !auto.has(f.act));
 }
 
-/** Findings sorted newest break first — "latest breaks" (curated acts). */
+/** The latest breaks in curated acts, „Вероятно“ first, at most two per act (lib/latest.ts). */
 export function latestBreaks(limit = 5): Finding[] {
-  return curatedFindings()
-    .filter((f) => f.brokenSince)
-    .sort((a, b) => (a.brokenSince!.date < b.brokenSince!.date ? 1 : -1))
-    .slice(0, limit);
+  return pickLatest(curatedFindings(), limit, 2);
 }
 
 export function actShort(slug: string): string {

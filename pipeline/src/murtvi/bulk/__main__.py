@@ -565,6 +565,15 @@ def regs_scan(
     wave1: Annotated[
         bool, typer.Option(help="Also read the amendments of правилници за прилагане.")
     ] = True,
+    index: Annotated[
+        bool,
+        typer.Option(
+            "--index",
+            help="The regs index (wave 0b): every amendment, budget decree, correction and ВАС "
+            "ruling too, the Council of Ministers first; a text read before without its "
+            "mentions is read again from the stored bytes.",
+        ),
+    ] = False,
 ) -> None:
     """Read the texts of the base, repeal and omnibus materials (and, with ``--wave1``, the
     amendments of the правилници за прилагане), newest first."""
@@ -573,11 +582,14 @@ def regs_scan(
     fx = _fetcher(data, interval)
     rows = [json.loads(x) for x in contents.read_text(encoding="utf-8").splitlines() if x]
     rows.sort(key=lambda r: r["date"], reverse=True)
+    if index:
+        rows.sort(key=regs.read_priority)
     also = {
         r["id_mat"] for r in rows if r["op"] == "amend" and r["kind"] == "правилник за прилагане"
     }
     t0 = time.monotonic()
     stats = regs.scan(fx, rows, out, also=also if wave1 else None, budget_s=budget_min * 60,
+                      ops=regs.INDEX_OPS if index else regs.READ_OPS,
                       log=typer.echo)  # fmt: skip
     typer.echo(f"{stats}; {fx.client.requests_sent} requests in {time.monotonic() - t0:.0f}s")
 

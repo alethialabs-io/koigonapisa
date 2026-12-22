@@ -154,10 +154,17 @@ class RegTitle:
 def classify(issuer: str, title: str) -> RegTitle | None:
     """What a material of the contents is, by its issuer and title; ``None``: not a
     подзаконов акт (a law, a decree of the President, a court decision, a treaty …)."""
+    t = normalize_inline(title)
+    if issuer.startswith("Върховен административен съд"):
+        # its final rulings on a regulation (АПК чл. 194), read for what they annul
+        return RegTitle("vas", None, "ВАС", None) if re.match(r"Решение\s+№", t) else None
     if issuer.startswith(_NOT_REGS):
         return None
-    t = normalize_inline(title)
     g = issuer_group(issuer)
+    if re.match(r"Поправк[аи]\b", t):
+        # „Поправка в Постановление № 30 на Министерския съвет от 2019 г. … (ДВ, бр. 17 от
+        # 2019 г.)“: read with the materials of that issue
+        return RegTitle("correction", None, g, None, subject(t))
     if m := _PMS_TITLE.match(t):
         n, y, rest = m.groups()
         own = ("pms", n, y)
@@ -257,10 +264,14 @@ class Read:
     repealed: list[tuple[str, int | None, int | None]] = field(default_factory=list)
     #: (provision, law) the act is issued on
     basis: list[tuple[str, str]] = field(default_factory=list)
+    #: every подзаконов акт named with a history note (:func:`reg_mentions`)
+    mentions: list[dict[str, Any]] = field(default_factory=list)
+    #: a ВАС ruling's annulling sentences (:func:`ruling_ops`)
+    ruling: list[str] = field(default_factory=list)
 
 
 def read_material(lines: list[str]) -> Read:
-    out = Read()
+    out = Read(mentions=reg_mentions(lines), ruling=ruling_ops(lines))
     repeal_list = False
     for ln in lines:
         for m in _ADOPT.finditer(ln):
@@ -295,8 +306,103 @@ def read_material(lines: list[str]) -> Read:
     return out
 
 
-#: what :func:`scan` reads the text of
+#: what :func:`scan` reads the text of (the census needs the first four; the regs index,
+#: wave 0b, every amendment, budget decree, correction and ВАС ruling too)
 READ_OPS = ("base", "repeal", "omnibus", "other")
+INDEX_OPS = (*READ_OPS, "amend", "budget", "correction", "vas")
+
+
+def read_priority(r: dict[str, Any]) -> tuple[int, str]:
+    """The order the regs index reads in: the Council of Ministers' materials first (they
+    amend its правилници, also in other decrees' closing provisions), then the ВАС rulings,
+    then the rest; newest first within each."""
+    rank = 0 if r["group"] == "Министерски съвет" else (1 if r["op"] == "vas" else 2)
+    return rank, "".join(chr(0x10FFFF - ord(c)) for c in r["date"])
+
+
+# --------------------------------------------------------------------------- mentions
+
+#: the words a подзаконов акт's name starts with, in any form
+_REG_STARTER = re.compile(
+    r"(?<![\w-])(?:Устройствени?(?:я|ят)?\s+правилник|Правилник(?:а|ът)?|Наредб(?:а|ата)|"
+    r"Тарифа(?:та)?|Инструкци(?:я|ята)|Постановление(?:то)?|Методика(?:та)?|Правила(?:та)?)"
+    r"(?![\w-])"
+)
+_REG_NOTE = re.compile(r"\(\s*(?:обн|ДВ)[^()]*(?:\([^()]*\)[^()]*)*\)")
+#: a sentence, not a name (a full stop not after „г“ or „№“, a verb)
+_REG_BAD = re.compile(
+    r"[;:()\n]|(?<![гГ№])\.\s|\s—\s|(?<![\w-])(?:се|е|са|отменя|отменят|влиза|влизат|изменя|"
+    r"допълва|прилага|прилагат)(?![\w-])"
+)
+_REG_GLUED = re.compile(r"(?<=[\s.])В(?=(?:Правилника|Наредба|Тарифата|Инструкция|Постановление))")
+_AMEND_LEAD = re.compile(
+    r"^\s*(?:§\s*\d+[а-я]*\.|Параграф\s+единствен\.|Член\s+единствен\.|Чл\.\s*\d+[а-я]*\.|"
+    r"\d+\.\s|В\s|Във\s)"
+)
+
+
+def _reg_name_before(text: str, end: int) -> tuple[int, str] | None:
+    lo = max(0, end - 500)
+    window = text[lo:end]
+    for m in _REG_STARTER.finditer(window):
+        span = window[m.start() :].rstrip(" ,")
+        if span and not _REG_BAD.search(span):
+            return lo + m.start(), span
+    return None
+
+
+def reg_mentions(lines: list[str]) -> list[dict[str, Any]]:
+    """Every подзаконов акт named with a history note in a material's lines, with its role:
+    ``amend`` („§ 3. В Правилника за прилагане на Закона за X, приет с …, (обн., ДВ, …) чл. 5
+    се изменя“), ``repeal``, ``heading`` (the act's own amending title) or ``ref``."""
+    from murtvi.bulk.scan import Note, _join_notes  # noqa: PLC0415
+
+    out: list[dict[str, Any]] = []
+    for i, ln in enumerate(_REG_GLUED.sub("В ", x) for x in _join_notes(lines)):
+        for nm in _REG_NOTE.finditer(ln):
+            got = _reg_name_before(ln, nm.start())
+            if got is None:
+                continue
+            start, name = got
+            prefix, after = ln[:start], ln[nm.end() : nm.end() + 80]
+            role = "ref"
+            if re.match(r"^\s*за\s+(?:изменение|допълнение|изменения|отмяна|отменяне)\b", prefix):
+                role = "repeal" if "отм" in prefix else "heading"
+            elif re.search(r"[Оо]тменя", prefix) or re.match(r"^\s*се\s+отменя", after):
+                role = "repeal"
+            elif re.search(r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\s(?:от|на)\s)?$", prefix) and (
+                _AMEND_LEAD.match(ln)
+            ):
+                role = "amend"
+            elif re.match(r"^\s*(?:се\s+(?:изменя|допълва|правят)|[,:]?\s*(?:чл\.|§|ал\.|т\.))", after):
+                role = "amend"
+            note = Note(nm.group(0))
+            out.append({"name": normalize_inline(name), "role": role, "note": nm.group(0)[:600],
+                        "issues": note.issues(), "line": i,
+                        "text": ln[max(0, start - 40) : nm.end() + 120]})  # fmt: skip
+    return out
+
+
+_RULING_RE = re.compile(r"\bР\s?Е\s?Ш\s?И\s*:")
+
+
+def ruling_ops(lines: list[str]) -> list[str]:
+    """The operative sentences of a ВАС ruling that annul something („Отменя чл. 5 от
+    Правилника …“, „Обявява нищожността …“); none for a ruling that rejects."""
+    text = " ".join(lines)
+    m = _RULING_RE.search(text)
+    if not m:
+        return []
+    body = text[m.end() : m.end() + 6000]
+    return [
+        normalize_inline(x.group(0))[:1200]
+        for x in re.finditer(
+            r"(?:Отменя|ОТМЕНЯ|Обявява\s+(?:за\s+)?нищож)\w*\s.*?(?=(?:Отменя|ОТМЕНЯ|Отхвърля|"
+            r"ОТХВЪРЛЯ|Оставя|ОСТАВЯ|Прекратява|ПРЕКРАТЯВА|Решението|РЕШЕНИЕТО|Председател)|$)",
+            body,
+            re.S,
+        )
+    ]
 
 
 def scan(
@@ -305,19 +411,24 @@ def scan(
     out: Path,
     *,
     also: set[int] | None = None,
+    ops: tuple[str, ...] = READ_OPS,
     budget_s: float | None = None,
     log: Any = print,
 ) -> dict[str, int]:
     """Append each material's :class:`Read` to ``out`` (JSON Lines), skipping those already
-    there; ``also``: more idMats to read (the amendments of wave 1)."""
+    there; ``also``: more idMats to read (the amendments of wave 1); ``ops``: the kinds of
+    material read (:data:`INDEX_OPS` for the regs index)."""
     t0 = time.monotonic()
     done: set[int] = set()
     if out.exists():
-        done = {json.loads(x)["id_mat"] for x in out.read_text(encoding="utf-8").splitlines() if x}
+        recs = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines() if x]
+        # the regs index needs each text's mentions: one read before without them is read
+        # again (from the stored bytes; the later line wins)
+        done = {d["id_mat"] for d in recs if set(ops) <= set(READ_OPS) or "mentions" in d}
     stats = {"read": 0, "skipped": 0, "errors": 0}
     with out.open("a", encoding="utf-8") as fh:
         for r in rows:
-            if r["op"] not in READ_OPS and r["id_mat"] not in (also or set()):
+            if r["op"] not in ops and r["id_mat"] not in (also or set()):
                 continue
             if r["id_mat"] in done:
                 stats["skipped"] += 1
@@ -449,6 +560,8 @@ def census(rows: list[dict[str, Any]], reads: dict[int, dict[str, Any]]) -> list
     # repeals written in a text: matched by the repealed act's base issue, then its kind and
     # subject or number
     for r in rows:
+        if r["op"] in ("vas", "correction"):  # a court annuls provisions; a correction none
+            continue
         for name, n, y in reads.get(r["id_mat"], {}).get("repealed", []):
             rk = kind_of(name)
             cands: list[RegAct] = []

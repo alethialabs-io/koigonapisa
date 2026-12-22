@@ -306,3 +306,14 @@ def test_a_sentence_after_a_semicolon() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["chl-1/t-2"] == "влагането във фуражите."
+
+
+def test_thousands_in_words_or_in_figures() -> None:
+    """ДВ бр. 108/2023, § 18 on ЗХ: „В ал. 4 думите „100 000 лв.“ се заменят с „400 000 лв.““
+    where чл. 30, ал. 4 reads „… 100 хил. лв.“."""
+    st, steps = _run(
+        ["Чл. 30. Таксата е 100 хил. лв. годишно."],
+        ["§ 1. В чл. 30 думите „100 000 лв.“ се заменят с „400 000 лв.“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-30"] == "Таксата е 400 000 лв. годишно."

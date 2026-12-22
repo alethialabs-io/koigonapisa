@@ -3945,6 +3945,15 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # types as a hyphen
     if " - " in needle:
         out.append((needle.replace(" - ", " – "), op.new, "a dash typed as a hyphen"))
+    # "думите „100 000 лв.“ се заменят с „400 000 лв.“" (ДВ бр. 108/2023, § 18 on ЗХ чл. 30,
+    # ал. 4) in "… 100 хил. лв.": thousands written as „хил.“ in the text, or the other way
+    # (precision round 11)
+    for rx, repl in ((r"(?<![\d ])(\d{1,3}) 000 000(?= (?:лв|евро)\b)", r"\1 млн."),
+                     (r"(?<![\d ])(\d{1,3}) 000(?= (?:лв|евро)\b)", r"\1 хил."),
+                     (r"(?<![\d ])(\d{1,3}) млн\.(?= (?:лв|евро)\b)", r"\1 000 000"),
+                     (r"(?<![\d ])(\d{1,3}) хил\.(?= (?:лв|евро)\b)", r"\1 000")):
+        if (alt := re.sub(rx, repl, needle)) != needle:
+            out.append((alt, op.new, "thousands written in words or in figures"))
     cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)
     if cents != needle:
         out.append((cents, op.new, "стотинки written without the trailing zero"))

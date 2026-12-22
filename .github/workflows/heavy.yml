@@ -222,11 +222,11 @@ jobs:
           mkdir -p lighthouse
           # Warm up: compile caches and the first-run Chrome cost would otherwise land on the
           # first page measured.
-          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /za-ai; do curl -s -o /dev/null "http://localhost:3020$p"; done
+          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /akt/zsv /danni; do curl -s -o /dev/null "http://localhost:3020$p"; done
           npx -y lighthouse http://localhost:3020/ --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/warmup.json || true
           echo "| page | performance | accessibility | best practices | SEO |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /za-ai; do
+          for p in / /aktove /komisii /proveri/np /akt/zdvp /akt/gpk/tekst /pokritie /podkrepa /prinos /pregled /akt/zsv /danni; do
             f="lighthouse/$(echo "$p" | tr '/' '_' | sed 's/^_//;s/^$/home/').json"
             npx -y lighthouse "http://localhost:3020$p" --quiet --chrome-flags="--headless=new --no-sandbox" \
               --output=json --output-path="$f" || continue

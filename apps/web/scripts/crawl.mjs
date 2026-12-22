@@ -39,7 +39,7 @@ function normal(href, base) {
     return undefined;
   }
   if (u.origin !== new URL(site).origin) return undefined;
-  if (/^\/(_next|api\/support)\//.test(u.pathname)) return undefined;
+  if (/^\/(_next|api\/support)\//.test(u.pathname) || u.pathname === "/mcp") return undefined; // /mcp answers POST only
   u.hash = "";
   return u.pathname + u.search;
 }

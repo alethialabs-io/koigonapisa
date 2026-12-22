@@ -65,6 +65,9 @@ FINDING = m.Finding(
     timing=m.Timing(case="ended-after-source", enacted="2007-07-21"), basis="proved",
     lexifinaKind="refToInactive",
     review=m.Review(by="ai", date="2026-12-16", verdict="holds", reason="Чл. 388т е отменен."),
+    lawyers=m.LawyerReview(status="confirmed", confirm=2, dispute=0, unclear=0,
+                           reviewers=["L-aaaa", "L-bbbb"], names=["Иван Петров"],
+                           date="2026-12-23"),
 )  # fmt: skip
 DELIBERATE = m.Deliberate(
     reference="chl-388ts/al-1--r2", src=SRC, tgt=TGT, quote="по отменения чл. 388т",
@@ -126,6 +129,7 @@ SAMPLES: dict[str, Any] = {
     "Proof": FINDING.proof,
     "Finding": FINDING,
     "Review": FINDING.review,
+    "LawyerReview": FINDING.lawyers,
     "Timing": FINDING.timing,
     "Deliberate": DELIBERATE,
     "Coverage": SUMMARY.coverage,

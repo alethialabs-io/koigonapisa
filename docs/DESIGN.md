@@ -127,6 +127,7 @@ no fill, sentence case.
 
 - **Top bar**, 48 px, sticky, translucent with a hairline under it. Left: the name. Then the
   primary places, in this order: **Актове, Комисии, Покритие, Проверка, Методология, Данни**.
+  The bar's places: Актове, Комисии, Покритие, Проверка, За юристи, Методология, Данни.
   Right: the search button, „Търсене“ with its `⌘K` hint, which opens the command palette.
   The current place is primary text with an underline and `aria-current="page"`.
 - On a phone: the name, the search button (icon) and „Меню“, a disclosure that lists the same
@@ -137,9 +138,7 @@ no fill, sentence case.
   closes and returns focus. Without JavaScript the button is a link to /tarsene.
 - **Footer**: one row of secondary links (За проекта, Поправки, Преглед, Включете се, Подкрепа,
   API, изходен код) and the Alethia Labs lockup. No columns.
-- **Slot for the lawyer-verification flow**: `lib/nav.ts` keeps an entry `verify` (hidden until
-  its route exists). The lane adds its route and flips `enabled`; it then shows after
-  „Проверка“ in the bar and in the palette.
+- **„За юристи“** (the lawyer-verification flow) follows „Проверка“ in the bar.
 
 ## Patterns
 
@@ -316,13 +315,16 @@ carried along.
   the data, never the site's tagline.
 - Sitemap: an index of parts (web-launch lane, `app/sitemap.xml`).
 
-## Slots for the lawyer-verification lane
+## The lawyer-verification flow
 
-- **Nav**: `verify` in `lib/nav.ts` (see Navigation).
-- **Finding page**: `components/finding-verification.tsx` renders nothing yet; it sits between
-  the cite box and the community opinions, receives the finding and the day, and is the one
-  place the verification flow mounts. „Потвърдено от юрист“ stays the only tier a lawyer can
-  set; the AI check never sets it.
+Landed from its lane (`/za-yuristi`, `components/lawyer/`, `lib/lawyer*.ts`) and restyled here
+without touching its logic or server actions.
+
+- **Nav**: „За юристи“ after „Проверка“ in the bar, the phone menu and the palette
+  (`lib/nav.ts`).
+- **Finding page**: „Проверете като юрист“ sits in the finding's toolbar, a secondary button
+  beside the primary „Оспорете или потвърдете“; the lawyers' line follows it once there is one.
+  „Потвърдено от юрист“ stays the only tier a lawyer can set; the AI check never sets it.
 
 ## Decisions
 

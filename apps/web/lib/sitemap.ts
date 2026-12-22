@@ -11,7 +11,7 @@ import { getActsLight, getAllFindings, getSkeleton } from "./data";
 /** URLs per part: under the protocol's 50 000, and a part stays a few MB. */
 export const SITEMAP_PART = 40_000;
 
-const STATIC = ["/", "/aktove", "/metodologia", "/danni", "/pokritie", "/popravki", "/komisii", "/proveri/np", "/za-proekta", "/pregled", "/vklyuchete-se", "/podkrepa", "/proveri"];
+const STATIC = ["/", "/aktove", "/metodologia", "/danni", "/pokritie", "/popravki", "/komisii", "/proveri", "/proveri/np", "/za-proekta", "/pregled", "/za-yuristi", "/vklyuchete-se", "/podkrepa"];
 
 /** Every page path, in a stable order: the static pages, then act by act, then the findings. */
 export function sitemapPaths(): string[] {

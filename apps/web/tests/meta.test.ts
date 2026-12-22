@@ -15,9 +15,8 @@ describe("every page shares its own card (docs/DESIGN.md „Shareability“)", (
 });
 
 describe("navigation", () => {
-  it("keeps the lawyer-verification slot hidden until its lane enables it", () => {
-    expect(PLACES.some((p) => p.key === "verify")).toBe(true);
-    expect(places().some((p) => p.key === "verify")).toBe(false);
-    expect(places((p) => Boolean(p.primary)).map((p) => p.href)).toEqual(["/aktove", "/komisii", "/pokritie", "/proveri", "/metodologia", "/danni"]);
+  it("puts „За юристи“ in the bar after „Проверка“", () => {
+    expect(PLACES.every((p) => p.enabled !== false)).toBe(true);
+    expect(places((p) => Boolean(p.primary)).map((p) => p.href)).toEqual(["/aktove", "/komisii", "/pokritie", "/proveri", "/za-yuristi", "/metodologia", "/danni"]);
   });
 });

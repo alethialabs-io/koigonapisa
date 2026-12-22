@@ -176,6 +176,19 @@ export const Review = z
   })
   .strict();
 
+/** Lawyers' verdicts on the finding (docs/REVIEW-LAWYERS.md): "confirmed" on a kernel-checked finding is „Потвърдено от юрист“. */
+export const LawyerReview = z
+  .object({
+    status: z.enum(["open", "confirmed", "contested", "disputed"]),
+    confirm: z.number().int().min(0),
+    dispute: z.number().int().min(0),
+    unclear: z.number().int().min(0),
+    reviewers: z.array(z.string()),
+    names: z.array(z.string()).optional(),
+    date: DateStr.optional(),
+  })
+  .strict();
+
 export const Finding = z
   .object({
     id: z.string(),
@@ -196,6 +209,7 @@ export const Finding = z
     /** A member inside a range (a Сигнал): the range's key, shared by its members. */
     range: z.string().optional(),
     review: Review.optional(),
+    lawyers: LawyerReview.optional(),
   })
   .strict();
 
@@ -479,6 +493,7 @@ export type Timing = z.infer<typeof Timing>;
 export type DeliberateRule = z.infer<typeof DeliberateRule>;
 export type Deliberate = z.infer<typeof Deliberate>;
 export type Review = z.infer<typeof Review>;
+export type LawyerReview = z.infer<typeof LawyerReview>;
 export type Coverage = z.infer<typeof Coverage>;
 export type Health = z.infer<typeof Health>;
 export type ActKernel = z.infer<typeof ActKernel>;

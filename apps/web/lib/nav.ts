@@ -19,7 +19,7 @@ export interface Place {
   also?: string[];
   /** In the top bar; otherwise in the footer only. */
   primary?: boolean;
-  /** A place that exists only once its lane ships it. */
+  /** Set false to hide a place without removing it. */
   enabled?: boolean;
 }
 
@@ -28,9 +28,8 @@ export const PLACES: Place[] = [
   { key: "committees", href: "/komisii", primary: true },
   { key: "coverage", href: "/pokritie", primary: true },
   { key: "check", href: "/proveri", primary: true },
-  // Slot for the lawyer-verification lane: give it its route and set `enabled: true`; it then shows
-  // after „Проверка“ in the bar, in the phone menu and in the palette.
-  { key: "verify", href: "/proverka-ot-yurist", primary: true, enabled: false },
+  // The lawyer-verification flow (lib/lawyer.ts): after „Проверка“ in the bar, the menu and the palette.
+  { key: "lawyers", href: "/za-yuristi", primary: true },
   { key: "method", href: "/metodologia", also: ["/popravki"], primary: true },
   { key: "data", href: "/danni", primary: true },
   { key: "about", href: "/za-proekta" },

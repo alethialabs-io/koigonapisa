@@ -6,11 +6,11 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CiteBox } from "@/components/cite-box";
 import { CopyButton } from "@/components/copy-button";
-import { FindingVerification } from "@/components/finding-verification";
 import { DayLink, DayScope } from "@/components/day";
 import { FindingDayNote } from "@/components/finding-day";
 import { FindingOpinionsSection } from "@/components/finding-opinions";
 import { FindingPanel } from "@/components/inspector";
+import { FindingLawyers } from "@/components/lawyer/finding-lawyers";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
@@ -145,6 +145,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Link href={reviewHref} className="ui-btn ui-btn--primary">{tr("action")}</Link>
           <a href="#cite" className="ui-btn">{t("citeTitle")}</a>
+          <FindingLawyers f={f} />
           <DayLink className="ui-btn ui-btn--ghost" href={`/akt/${f.src.act}/${f.src.slug}`}>{t("openInspector")}</DayLink>
         </div>
 
@@ -213,9 +214,6 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
         <div className="mt-10 max-w-3xl">
           <CiteBox lines={citeLines} text={citation} />
         </div>
-
-        {/* The lawyer-verification lane mounts here (docs/DESIGN.md „Slots“). */}
-        <FindingVerification finding={f} />
 
         <FindingOpinionsSection
           data={opinions}

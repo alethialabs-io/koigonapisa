@@ -182,3 +182,13 @@ def test_new_text_opened_with_a_closing_quote() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["chl-1/al-1/t-2"] == "товари до 3,5 тона."
+
+
+def test_a_point_run_into_its_paragraph_number() -> None:
+    """ДВ бр. 24/2018, § 53 on ЗНЗ: „в чл. 18, ал. 3т. 2 и 3 се изменят така:“."""
+    st, steps = _run(
+        ["Чл. 18. (1) Едно.", "(2) Две.", "(3) Видове:", "1. а;", "2. б;", "3. в."],
+        ["§ 1. В чл. 18, ал. 3т. 2 и 3 се изменят така:", "„2. бб;", "3. вв.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-18/al-3/t-3"] == "вв."

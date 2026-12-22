@@ -200,10 +200,10 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
           <TimelineStrip act={slim} effective={effectiveDays(act)} lang={lang} />
         </div>
         <p className="mt-10 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 t-meta text-text-secondary">
-          <a className="hover:text-text-primary" href={`/api/v1/acts/${slug}.json`}>JSON</a>
-          <a className="hover:text-text-primary" href={localePath(lang, `/akt/${slug}.md`)}>Markdown</a>
-          <a className="hover:text-text-primary" href={`/akt/${slug}/opengraph-image`}>{t("card")}</a>
-          <Link className="hover:text-text-primary" href={`/pregled?target=${slug}`}>{tr("action")}</Link>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/api/v1/acts/${slug}.json`}>JSON</a>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={localePath(lang, `/akt/${slug}.md`)}>Markdown</a>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/akt/${slug}/opengraph-image`}>{t("card")}</a>
+          <Link className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/pregled?target=${slug}`}>{tr("action")}</Link>
           <span className="ml-auto font-mono text-text-tertiary">{SITE_URL.replace(/^https?:\/\//, "")}/akt/{slug}</span>
         </p>
       </Container>

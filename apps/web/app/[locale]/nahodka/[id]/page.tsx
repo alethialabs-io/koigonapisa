@@ -234,9 +234,9 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
         />
         <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border pt-3 t-meta text-text-secondary">
           <CopyButton text={md} label={t("copyAi")} done={t("copied")} failed={t("copyFailed")} />
-          <a className="hover:text-text-primary" href={`/api/v1/findings/${f.id}.json`}>JSON</a>
-          <a className="hover:text-text-primary" href={localePath(lang, `/nahodka/${f.id}.md`)}>Markdown</a>
-          <a className="hover:text-text-primary" href={`/nahodka/${f.id}/opengraph-image`} download={`koigonapisa-${f.id}.png`}>{t("downloadCard")}</a>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/api/v1/findings/${f.id}.json`}>JSON</a>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={localePath(lang, `/nahodka/${f.id}.md`)}>Markdown</a>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/nahodka/${f.id}/opengraph-image`} download={`koigonapisa-${f.id}.png`}>{t("downloadCard")}</a>
           <span className="ml-auto font-mono text-text-tertiary">{f.id}</span>
         </p>
       </Container>

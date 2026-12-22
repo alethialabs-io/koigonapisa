@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Renders `children` once the place they go nears the screen. The act page's structure tree is
+ * Renders `children` once the place they go reaches the screen. The act page's structure tree is
  * thousands of rows; drawing it on load cost most of the page's blocking time (docs/DESIGN.md
  * „Performance budget“). Until then a box of `minHeight` holds the place.
  */
@@ -27,7 +27,7 @@ export function WhenVisible({ children, minHeight = 400, fallback }: { children:
           io.disconnect();
         }
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: "0px" },
     );
     io.observe(el);
     return () => io.disconnect();

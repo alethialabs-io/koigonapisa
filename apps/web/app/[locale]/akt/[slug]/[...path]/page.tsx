@@ -147,8 +147,8 @@ export default async function ProvisionPage({ params }: { params: Params }) {
           />
         </div>
         <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 t-meta text-text-secondary">
-          <a className="hover:text-text-primary" href={localePath(lang, `/akt/${slug}/${unitSlug}.md`)}>Markdown</a>
-          <Link className="hover:text-text-primary" href={`/pregled?target=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{tr("action")}</Link>
+          <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={localePath(lang, `/akt/${slug}/${unitSlug}.md`)}>Markdown</a>
+          <Link className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/pregled?target=${encodeURIComponent(`${slug}/${unitSlug}`)}`}>{tr("action")}</Link>
         </p>
       </Container>
       <Scrubber stops={stops} lang={lang} labels={scrubberLabels(ts)} />

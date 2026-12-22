@@ -1234,7 +1234,8 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
     # every „и“ of the unit went (precision round 12)
     (
         regex.compile(
-            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+(?:поставя|добавя)\s+запетая\s+и\s+"
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+(?:поставя|добавя)\s+запетая\s*(?:,|\s+и)\s+"
+            # "…, съюзът „и“ се заличава, а …" (ДВ бр. 64/2025 on ЗДвП чл. 143, ал. 16)
             r"(?:съюзът|съюза|предлогът)\s+„(?P<c>[^„“]+)“\s+се\s+заличава"
         ),
         r"думите „\g<x> \g<c>“ се заменят с „\g<x>,“",
@@ -2052,6 +2053,13 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         # "Приложение № 2 към чл. 6, ал. 1, т. 2 и 3 се изменя така:", "Създава се приложение
         # № 2а към чл. 35а:" (ДВ бр. 94/2007, §§ 61 – 65, ЗБР): the annex whole, with its units
         kind, seg = aw
+        body = [x for x in payload[1:] if x.strip(" „“")]
+        if body and all(regex.match(r"^„?\(?Забележка\s+на\s+редакцията", x) for x in body):
+            # "„Приложение към чл. 99а, ал. 1 / Забележка на редакцията: виж приложението в
+            # PDF-а на броя“" (ДВ бр. 60/2012 on ЗДвП): the annex is in the issue's PDF only;
+            # the editor's note is no text of the law (precision round 12)
+            return [AmendOp(kind="unparsed", unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
+                            note="annex in the issue PDF only")], ctx  # fmt: skip
         return [AmendOp(kind=kind, unit=unit, raw=text, act=ctx.act, targets=[(seg,)],
                         payload=payload, note="whole annex")], ctx  # fmt: skip
     if (mw := _HEADING_RENUMBER_WHOLE_RE.match(text.strip())) is not None and payload:

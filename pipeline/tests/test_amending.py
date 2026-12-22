@@ -370,3 +370,18 @@ def test_otpada_repeals_or_deletes():
         "В Параграф 3 от Преходните и заключителни разпоредби думите „с изключение на“ – отпадат."
     )
     assert (o.kind, o.old) == ("delete-words", "с изключение на")
+
+
+def test_renumber_then_an_instruction_on_the_whole_article() -> None:
+    # „Досегашният текст става ал. 1 и в него втората скоба се премества …“ (ДВ бр. 20/2014,
+    # ППЗИНЗПС): the instruction after the renumbering names only the article; no crash
+    from murtvi.model import Segment
+
+    ops, _ = classify_text(
+        "Досегашният текст става ал. 1 и в него втората скоба се премества след думите "
+        "„лишаване от свобода“.",
+        _Ctx(path=(Segment(t="art", n=9),)),
+        unit="x",
+    )
+    assert ops[0].kind == "renumber"
+    assert labels(ops[1].targets) == ["чл. 9"]

@@ -3031,8 +3031,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         ):
             al = prev_op.to[0]
             next_op.targets = [
-                (*al, *t[len(al) - 1 :]) if t[: len(al) - 1] == al[:-1] and t[len(al) - 1].t
-                in ("item", "letter") else t
+                (*al, *t[len(al) - 1 :]) if len(t) >= len(al) and t[: len(al) - 1] == al[:-1]
+                and t[len(al) - 1].t in ("item", "letter") else t
                 for t in next_op.targets
             ]  # fmt: skip
     # "думата „Общността“ се заменя с „Европейския съюз“, а думите „в рамките на Общността

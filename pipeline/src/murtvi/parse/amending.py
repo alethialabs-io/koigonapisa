@@ -2936,6 +2936,17 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         for o in ops:
             if o.kind == "replace":
                 o.note = "; ".join(x for x in (o.note, "main text") if x)
+    elif (mt := regex.match(r"\s*(?:\d+\.\s*)?Текстът\s+се\s+изменя\s+така\s*:?\s*", text)) is not None:
+        # "§ 3. В чл. 2 се правят следните изменения: 1. Текстът се изменя така: „Опасни химични
+        # вещества и препарати са … категории:“ 2. В т. 4 …" (ДВ бр. 114/2003 on ЗЗВВХВС): a new
+        # lead-in that ends in a colon and brings no points of its own keeps the unit's points
+        new = " ".join([text[mt.end() :], *payload]).strip()
+        if regex.search(r":[“\s.]*$", new) and not any(
+            regex.match(r"\s*„?\s*(?:\d+[а-я]?\.|[а-я]\))\s", x) for x in payload[1:]
+        ):
+            for o in ops:
+                if o.kind == "replace" and not o.sentence:
+                    o.note = "; ".join(x for x in (o.note, "main text") if x)
     if not ops:
         is_context_only = text.rstrip().endswith(":") and (
             rest != text or regex.search(r"се\s+правят\s+следните", text) is not None

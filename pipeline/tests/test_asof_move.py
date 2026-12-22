@@ -210,12 +210,16 @@ def test_a_decree_that_names_a_curated_act_is_no_amendment(tmp_path: Path, monke
                        248599, 1),
         dv.TocMaterial("Конституционен съд", "Решение № 21 … на чл. 5 от Закона за "
                        "счетоводството", 248600, 2),
+        dv.TocMaterial("Министерство на финансите", "Постановление № 3 за изменение и допълнение "
+                       "на Правилника за прилагане на Закона за счетоводството", 248601, 3),
     ])  # fmt: skip
     monkeypatch.setattr(dv, "fetch_issue_all", lambda fx, id_obj: ([], toc))
     fx, sent = _fetcher(tmp_path, [_TEXT])
     zsch = watch.Tracked("zsch", "ЗСч", "Закона за счетоводството")
     rep = watch.scan_issue(fx, 12765, "2026-12-22", [zsch])
-    assert [h.id_mat for h in rep.hits] == [248600] and not sent
+    # the КС decision, and the правилник's amendment (its title names the act too: a person
+    # reads it), never the decree
+    assert [h.id_mat for h in rep.hits] == [248600, 248601] and not sent
 
 
 def test_a_run_that_names_no_day_keeps_the_published_one(tmp_path: Path, monkeypatch) -> None:

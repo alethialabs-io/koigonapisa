@@ -70,6 +70,7 @@ _LAW = re.compile(r"^(?:Закон|Кодекс)\b")
 #: the issuers whose materials can change a law: the Народно събрание and the Constitutional
 #: Court
 _AMENDS = ("Народно събрание", "Конституционен съд")
+_AMENDING_TITLE = re.compile(r"\b(?:изменени[ея]|допълнени[ея]|отмяна|отменяне)\b", re.I)
 _TREATY = re.compile(r"^Закон\s+за\s+(?:ратифициране|денонсиране)")
 
 
@@ -113,9 +114,11 @@ def scan_issue(
     rep = IssueReport(id_obj, pub_date, len(toc.materials))
     read = 0
     for m in toc.materials:
-        # only a law or a КС act changes a law: a decree „… съгласно изискванията на Закона за
+        # a law, a КС act, or an act whose title amends (a правилник's is amended by the body
+        # that issued it): a decree „за приемане на Наредба … съгласно изискванията на Закона за
         # счетоводството“ (ПМС № 355/2026, ДВ бр. 115/2026) names the act and amends nothing
-        named = title_hits(m.title, acts) if m.issuer.startswith(_AMENDS) else []
+        amends = m.issuer.startswith(_AMENDS) or _AMENDING_TITLE.search(m.title)
+        named = title_hits(m.title, acts) if amends else []
         for a in named:
             rep.hits.append(Hit(a.slug, id_obj, m.id_mat, m.issuer, m.title, "title"))
         is_law = (

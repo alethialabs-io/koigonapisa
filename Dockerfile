@@ -23,7 +23,9 @@ RUN pnpm --filter web build
 FROM mirror.gcr.io/library/node:24-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 MURTVI_CACHE_DIR=/app/.store-cache
 # Bounded heap: the data layer keeps only a catalog in memory and loads acts on demand (docs/RENDERING.md).
-ENV NODE_OPTIONS=--max-old-space-size=384
+# The container has 2 GiB: a 1 GiB heap and 128 MB of act JSON in the LRU keep the large codes
+# (ЗСВ, ЗДвП, ГПК …) parsed between requests instead of reading them again each time.
+ENV NODE_OPTIONS=--max-old-space-size=1024 MURTVI_ACT_CACHE_MB=128
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
 COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static

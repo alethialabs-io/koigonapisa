@@ -33,7 +33,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
     <Container className="pt-4 pb-16 md:pt-6">
       <h1 className="max-w-3xl t-title">{t("title")}</h1>
 
-      <div className="mt-12 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
+      <div className="mt-6 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
         <section aria-labelledby="people-h">
           <h2 id="people-h" className="t-heading mb-5">{t("peopleTitle")}</h2>
           <SupportForm

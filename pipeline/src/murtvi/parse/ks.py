@@ -89,12 +89,14 @@ def _strip_parens(text: str) -> str:
 #: A designator voided only in part: "ал. 3 в частта „…“", "чл. 280, ал. 1 в частта
 #: относно думата „съществен“", "чл. 5, изречение второ".
 _PARTIAL_RE = re.compile(
-    r"(?:,\s*)?(?P<d>(?:чл\.|ал\.|т\.|§)\s*\d+[а-я]?(?:\s+и\s+\d+[а-я]?)?)"
+    # "чл. 251г1, ал. 1, изречение второ" (КС Решение № 15/2020, ДВ бр. 101/2020, ЗЕС): an
+    # article suffixed by a letter and a figure (precision round 12)
+    r"(?:,\s*)?(?P<d>(?:чл\.|ал\.|т\.|§)\s*\d+(?:[а-я]\d*)?(?:\s+и\s+\d+[а-я]?)?)"
     r"(?P<p>(?:,?\s+(?:изр\.|изречение)\s+\w+)?\s+(?:в\s+частта\s*(?:относно\s+\S+\s*)?"
     r"|относно\s+(?:думата|думите)\s*)„[^“]*“"
     r"|,?\s+(?:изр\.|изречение)\s+\w+)"
 )
-_ART_RE = re.compile(r"(?:чл\.|§)\s*\d+[а-я]?")
+_ART_RE = re.compile(r"(?:чл\.|§)\s*\d+(?:[а-я]\d*)?")
 
 
 def _rank(designator: str) -> int:
@@ -105,7 +107,7 @@ def _rank(designator: str) -> int:
 
 #: The designators right before a partial one ("чл. 178, ал. 3, " before "т. 5").
 _LEAD_RE = re.compile(
-    r"(?P<chain>(?:чл\.|§)\s*\d+[а-я]?(?:\s*,\s*(?:ал\.|т\.)\s*\d+[а-я]?)*?)\s*,\s*$"
+    r"(?P<chain>(?:чл\.|§)\s*\d+(?:[а-я]\d*)?(?:\s*,\s*(?:ал\.|т\.)\s*\d+[а-я]?)*?)\s*,\s*$"
 )
 #: The qualifier after the act's name: "… от Наказателния кодекс в частта „и когато …“",
 #: "… относно думите „…“"; group ``q`` is the quoted phrase, if quoted.

@@ -308,3 +308,19 @@ def test_a_conjunction_gives_way_to_a_comma_and_words() -> None:
     _ok(steps)
     assert _live(st)["chl-6/t-9"] == ("„Обновяване“ е преустройство, основен ремонт и основно "
                                        "обновяване и други.")
+
+
+def test_a_ks_ruling_on_an_article_suffixed_by_a_figure() -> None:
+    """КС Решение № 15/2020 (ДВ бр. 101/2020) on ЗЕС: „… и чл. 251г1, ал. 1, изречение второ,
+    ал. 3 и 4 относно думите „…““ — read as „чл. 251г“ and a whole „чл. 251г1“ voided, it
+    repealed чл. 251г1 once ДВ бр. 103/2016's article was read (and flagged every reference to
+    it)."""
+    from murtvi.parse.ks import ks_ops
+
+    text = ("Р Е Ш И : Обявява за противоконституционни чл. 251г, ал. 5 относно думите „и в "
+            "случаите по чл. 251б“ и чл. 251г1, ал. 1, изречение второ, ал. 3 и 4 относно думите "
+            "„и чл. 251в, ал. 2“ от Закона за електронните съобщения (обн., ДВ, бр. 41 от 2007 г.).")
+    ops = ks_ops([text], ["Закона за електронните съобщения"])
+    assert all(o.kind == "delete-words" for o in ops)
+    arts = {(o.targets[0][0].s, o.targets[0][0].sup, o.targets[0][1].n) for o in ops}
+    assert arts == {(4, 0, 5), (4, 1, 1), (4, 1, 3), (4, 1, 4)}

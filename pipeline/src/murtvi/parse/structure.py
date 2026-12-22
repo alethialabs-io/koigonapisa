@@ -448,7 +448,8 @@ _PARA_RUN_ON_RE = re.compile(
 
 def _split_paras_run_on(lines: list[str]) -> list[str]:
     out: list[str] = []
-    for line in lines:
+    for raw in lines:
+        line = raw
         while (
             "„" not in line
             and "“" not in line

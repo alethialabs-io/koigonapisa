@@ -25,7 +25,7 @@ def test_words_spaced_otherwise_in_the_text() -> None:
 
 
 def test_words_spaced_otherwise_not_inside_a_word() -> None:
-    st, steps = _run(
+    _, steps = _run(
         ["Чл. 1. Плащат се надвзнос и такса."],
         ["§ 1. В чл. 1 думите „двзнос и такса“ се заменят с „вноска“."],
     )  # fmt: skip
@@ -394,7 +394,8 @@ def test_old_leva_quoted_in_a_denominated_text() -> None:
     st, steps = _run(
         ["Чл. 39. (1) Наказва се с глоба от 150 до 500 лв.",
          "(2) Наказва се с глоба от 250 до 500 лв."],
-        ["§ 1. В чл. 39, ал. 1 думите „от 150 000 до 500 000 лв.“ се заменят с „от 500 до 2000 лв.“.",
+        ["§ 1. В чл. 39, ал. 1 думите „от 150 000 до 500 000 лв.“ се заменят с „от 500 до "
+         "2000 лв.“.",
          "§ 2. В чл. 39, ал. 2 думите „глоба от 250 000 до 500 000 лв.“ се заменят с „глоба от "
          "250 до 500 лв.“."],
     )  # fmt: skip
@@ -414,7 +415,9 @@ def test_a_conjunction_gives_way_to_a_comma_and_words() -> None:
          "запетая и се добавя „данни за оръжията и“."],
     )  # fmt: skip
     _ok(steps)
-    assert _live(st)["chl-95a/al-2"] == "Записват се данните по т. 1 и 3, данни за оръжията и други."
+    assert (
+        _live(st)["chl-95a/al-2"] == "Записват се данните по т. 1 и 3, данни за оръжията и други."
+    )
 
 
 def test_new_alineyi_run_on_in_one_line_of_new_text() -> None:

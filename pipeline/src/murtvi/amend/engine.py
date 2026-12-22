@@ -37,6 +37,7 @@ from murtvi.legal.paths import (
 )
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import EXCEPTED_NOTE, NAMED_ROW, AmendOp
+from murtvi.parse.dvpdf import denominate_leva
 from murtvi.parse.structure import (
     _SUBSECTION_RE,
     SUBLETTER_RE,
@@ -1031,12 +1032,10 @@ class ActState:
             return op
         pre = cands.pop()
 
-        def put(ts: list[Path] | None) -> list[Path] | None:
-            if ts is None:
-                return None
+        def put(ts: list[Path]) -> list[Path]:
             return [(*pre, *t) if len(t) == 1 and t[0].t == "section" else t for t in ts]
 
-        return replace(op, targets=put(list(op.targets)), to=put(list(op.to)) if op.to else op.to)
+        return replace(op, targets=put(list(op.targets)), to=put(list(op.to)))
 
     def _parted(self, op: AmendOp) -> AmendOp:
         """An act whose parts each number their chapters from „Глава първа“ (ЗПБ): a chapter
@@ -4007,18 +4006,20 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # 68/1999, § 15 on ЗСПЗЗ чл. 38, a law of July 1999 that quotes the old leva of 1991) in a
     # text read as denominated ("глоба от 250 до 500 лв."): the quoted amounts in new leva;
     # the new words are the law's own (precision round 11)
-    if re.search(r"\d(?:\s?\d{3})+\s+(?:лв\.|лева)", needle):
-        from murtvi.parse.dvpdf import denominate_leva
-
-        if (den := denominate_leva(needle)) != needle:
-            out.append((den, op.new, "an amount of old leva, denominated (ДВ бр. 20/1999)"))
+    if (
+        re.search(r"\d(?:\s?\d{3})+\s+(?:лв\.|лева)", needle)
+        and (den := denominate_leva(needle)) != needle
+    ):
+        out.append((den, op.new, "an amount of old leva, denominated (ДВ бр. 20/1999)"))
     # "думите „100 000 лв.“ се заменят с „400 000 лв.“" (ДВ бр. 108/2023, § 18 on ЗХ чл. 30,
     # ал. 4) in "… 100 хил. лв.": thousands written as „хил.“ in the text, or the other way
     # (precision round 11)
-    for rx, repl in ((r"(?<![\d ])(\d{1,3}) 000 000(?= (?:лв|евро)\b)", r"\1 млн."),
-                     (r"(?<![\d ])(\d{1,3}) 000(?= (?:лв|евро)\b)", r"\1 хил."),
-                     (r"(?<![\d ])(\d{1,3}) млн\.(?= (?:лв|евро)\b)", r"\1 000 000"),
-                     (r"(?<![\d ])(\d{1,3}) хил\.(?= (?:лв|евро)\b)", r"\1 000")):
+    for rx, repl in (
+        (r"(?<![\d ])(\d{1,3}) 000 000(?= (?:лв|евро)\b)", r"\1 млн."),
+        (r"(?<![\d ])(\d{1,3}) 000(?= (?:лв|евро)\b)", r"\1 хил."),
+        (r"(?<![\d ])(\d{1,3}) млн\.(?= (?:лв|евро)\b)", r"\1 000 000"),
+        (r"(?<![\d ])(\d{1,3}) хил\.(?= (?:лв|евро)\b)", r"\1 000"),
+    ):
         if (alt := re.sub(rx, repl, needle)) != needle:
             out.append((alt, op.new, "thousands written in words or in figures"))
     cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)

@@ -17,7 +17,7 @@ describe("site cards", () => {
   it("every act has a card in both languages; unknown acts have none", () => {
     for (const a of getIndex().acts) {
       const c = actCardContent(a.slug, "bg")!;
-      expect(c.eyebrow).toBe(a.short);
+      expect(c.eyebrow).toBe(a.curation === "automatic" ? `${a.short} · автоматично` : a.short);
       expect(c.text).not.toContain("здраве");
       expect(c.text).toContain("препратки");
       expect(actCardContent(a.slug, "en")!.path).toBe(`/akt/${a.slug}`);

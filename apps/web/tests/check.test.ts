@@ -220,7 +220,7 @@ describe("share card content", async () => {
       expect(c.kind).toBeTruthy();
       expect(c.permalink).toMatch(new RegExp(`/nahodka/${f.id}$`));
       expect(c.demo).toBe(true);
-      if (f.brokenSince?.cause?.dv) expect(c.blame).toMatch(/^Счупено от ДВ, бр\. \d+ от \d{4} г\.$/);
+      if (f.brokenSince?.cause?.dv) expect(c.blame).toMatch(/^Не работи от ДВ, бр\. \d+ от \d{4} г\.$/);
     }
     expect(cardContent(findings[0]!, false).demo).toBe(false);
   });

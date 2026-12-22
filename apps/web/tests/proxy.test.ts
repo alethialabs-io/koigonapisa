@@ -29,6 +29,10 @@ describe("cdnCacheable", () => {
     expect(cdnCacheable("/akt/gpk")).toBe(false);
     expect(cdnCacheable("/")).toBe(false);
   });
+  it("covers the list pages, whose every filtered view changes only with a deploy", () => {
+    for (const p of ["/aktove", "/komisii", "/pokritie"]) expect(cdnCacheable(p), p).toBe(true);
+    expect(cdnCacheable("/vklyuchete-se")).toBe(false);
+  });
 });
 
 describe("English URLs redirect to Bulgarian (#100)", () => {

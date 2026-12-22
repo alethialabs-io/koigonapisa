@@ -99,7 +99,7 @@ export function CheckBox({ lang, demo, initialQuery = "", initialDate = "", init
               autoComplete="off"
               spellCheck={false}
               maxLength={300}
-              className="vx-clamp mt-1.5 block h-11 w-full border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-text-primary"
+              className="mt-1.5 ui-input ui-input--lg block w-full text-[15px]"
             />
           </label>
           <label className="sm:w-44">
@@ -110,10 +110,10 @@ export function CheckBox({ lang, demo, initialQuery = "", initialDate = "", init
               value={date}
               onChange={(e) => setDate(e.target.value)}
               aria-describedby="check-date-hint"
-              className="vx-clamp mt-1.5 block h-11 w-full border border-input bg-background px-3 font-mono text-[13px] tabular outline-none focus-visible:border-text-primary"
+              className="mt-1.5 ui-input ui-input--lg block w-full font-mono text-[13px] tabular"
             />
           </label>
-          <button type="submit" className="vx-clamp inline-flex h-11 items-center justify-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+          <button type="submit" className="ui-btn ui-btn--primary ui-btn--lg">
             {t("submit")}
           </button>
         </div>

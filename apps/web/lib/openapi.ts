@@ -14,13 +14,55 @@ export function openApi(siteUrl: string, demo: boolean) {
       summary: "Cross-references in Bulgarian legislation, checked with Lean 4 proofs.",
       description:
         (demo ? "DEMO DEPLOYMENT: every act is fictional. " : "") +
-        "Read-only static JSON. Every finding carries a tier (proven, probable, signal). Lean proves that, given the recorded facts, the rule returns the verdict; it does not prove that the facts were read correctly. Quote the tier and this boundary with any finding. An MCP server is available at /mcp. Rate limits per client and minute: check 60, check-decree 20, search 120, /mcp 60; responses carry RateLimit-* headers and a refusal is 429 with Retry-After. The static JSON files and the dataset releases are not limited: use them for bulk access.",
+        "Read-only static JSON. Every finding carries a tier (proven, probable, signal). Lean proves that, given the recorded facts, the rule returns the verdict; it does not prove that the facts were read correctly. Quote the tier and this boundary with any finding. An MCP server is available at /mcp. Rate limits per client and minute: check 60, check-decree 20, search 120, acts and findings lists 120, /mcp 60; responses carry RateLimit-* headers and a refusal is 429 with Retry-After. The static JSON files and the dataset releases are not limited: use them for bulk access.",
       license: { name: "CC0-1.0 (data)", identifier: "CC0-1.0" },
       contact: { name: "Alethia Labs", url: "https://alethialabs.io" },
     },
     servers: [{ url: siteUrl }],
     paths: {
       "/api/v1/index.json": { get: { operationId: "getIndex", summary: "Act index and totals", responses: { "200": json(schema("Index"), "Index") } } },
+      "/api/v1/acts": {
+        get: {
+          operationId: "listActs",
+          summary: "Acts, filtered and sorted as on /aktove",
+          description: "The site's act filters. Each filter takes several values, comma-separated or repeated; values of one filter are ORed, filters are ANDed. Figures that stand for the corpus are over curated acts only (`vid=kurirani`).",
+          parameters: [
+            { name: "q", in: "query", schema: { type: "string", maxLength: 200 }, description: "Abbreviation or title" },
+            { name: "vid", in: "query", schema: { type: "string" }, description: "Curation: kurirani, avtomatichni" },
+            { name: "problemi", in: "query", schema: { type: "string" }, description: "da (any), yurist, veroyatno, za-proverka, ne" },
+            { name: "defekt", in: "query", schema: { type: "string" }, description: "Kind of problem: dangling, absent, repealed, act-repealed, pending, ks-voided, ks-partial, misdirected, ambiguous, orphan-delegation, expired-deadline, cycle" },
+            { name: "komisia", in: "query", schema: { type: "string" }, description: "Committee id of the National Assembly (parliament.bg)" },
+            { name: "tip", in: "query", schema: { type: "string" }, description: "Kind of act: konstitutsiya, kodeks, zakon, zid, pravilnik, naredba, postanovlenie, reshenie-ks, other" },
+            { name: "izvor", in: "query", schema: { type: "string" }, description: "Base text: dv, seed, unknown" },
+            { name: "ot", in: "query", schema: { type: "integer" }, description: "Promulgated in or after this year" },
+            { name: "do", in: "query", schema: { type: "integer" }, description: "Promulgated in or before this year" },
+            { name: "podredba", in: "query", schema: { enum: ["act", "references", "proven", "probable", "signal", "lastDv", "consolidation"] } },
+            { name: "red", in: "query", schema: { enum: ["asc", "desc"] } },
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 500, default: 100 } },
+            { name: "offset", in: "query", schema: { type: "integer", minimum: 0 } },
+          ],
+          responses: { "200": json({ type: "object", required: ["total", "acts"], properties: { asOf: { type: "string" }, total: { type: "integer" }, limit: { type: "integer" }, offset: { type: "integer" }, filter: { type: "object" }, acts: { type: "array", items: schema("ActSummary") } } }, "Acts") },
+        },
+      },
+      "/api/v1/findings": {
+        get: {
+          operationId: "listFindings",
+          summary: "Findings, filtered, oldest break first",
+          description: "Every finding with its tier, kind, the day it broke, the ДВ issue and the Lean theorem it rests on. Quote the tier with any finding: „probable“ is not confirmed by a lawyer.",
+          parameters: [
+            { name: "akt", in: "query", schema: { type: "string" }, description: "Act slugs, e.g. zzd,gpk" },
+            { name: "komisia", in: "query", schema: { type: "string" }, description: "Committee ids" },
+            { name: "vid", in: "query", schema: { type: "string" }, description: "kurirani, avtomatichni" },
+            { name: "problemi", in: "query", schema: { type: "string" }, description: "Tier: yurist, veroyatno, za-proverka" },
+            { name: "defekt", in: "query", schema: { type: "string" }, description: "Kind of problem" },
+            { name: "ot", in: "query", schema: { type: "integer" }, description: "Broke in or after this year" },
+            { name: "do", in: "query", schema: { type: "integer" }, description: "Broke in or before this year" },
+            { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 500, default: 100 } },
+            { name: "offset", in: "query", schema: { type: "integer", minimum: 0 } },
+          ],
+          responses: { "200": json({ type: "object", required: ["total", "findings"], properties: { asOf: { type: "string" }, total: { type: "integer" }, findings: { type: "array", items: { type: "object", properties: { id: { type: "string" }, act: { type: "string" }, src: { type: "string" }, tgt: { type: "string" }, kind: { type: "string" }, tier: { enum: ["proven", "probable", "signal"] }, brokenSince: { type: ["object", "null"] }, theorem: { type: ["string", "null"] }, dv: { type: ["string", "null"] }, url: { type: "string" }, json: { type: "string" } } } } } }, "Findings") },
+        },
+      },
       "/api/v1/acts/{slug}.json": {
         get: {
           operationId: "getAct",

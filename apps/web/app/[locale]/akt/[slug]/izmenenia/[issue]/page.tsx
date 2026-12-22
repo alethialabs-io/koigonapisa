@@ -52,13 +52,13 @@ export default async function IssueChanges({ params }: { params: Params }) {
   const t = await getTranslations("changes");
   const url = dvIssueUrl(changes.dv);
   return (
-    <Container className="py-14">
-      <p className="vx-eyebrow">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
-        <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>
-      </p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("issueTitle", { dv: formatDv(changes.dv, lang), act: act.summary.short })}</h1>
-      {changes.change ? <p className="mt-3 max-w-2xl text-text-secondary">{changes.change}</p> : null}
+    <Container className="pt-4 pb-16 md:pt-6">
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href={`/akt/${slug}/izmenenia`} className="hover:text-text-primary">{t("eyebrow")}</Link>
+      </nav>
+      <h1 className="mt-1 t-title">{t("issueTitle", { dv: formatDv(changes.dv, lang), act: act.summary.short })}</h1>
+      {changes.change ? <p className="mt-1 max-w-3xl t-label text-text-secondary">{changes.change}</p> : null}
       <p className="mt-2 text-[13px] text-text-secondary">
         {formatDate(changes.dv.date, lang)} ·{" "}
         {url ? <a href={url} className="mc-link" rel="noopener nofollow">{t("source")}</a> : t("source")} · {t("count", { count: changes.changes.length })}
@@ -69,7 +69,7 @@ export default async function IssueChanges({ params }: { params: Params }) {
           <li key={c.unit.slug} className="py-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <Link href={`/akt/${slug}/${c.unit.slug}?den=${c.from}`} className="mc-link font-medium">{c.unit.label}</Link>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t(`kind.${c.kind}`)}</span>
+              <span className="t-meta text-text-tertiary">{t(`kind.${c.kind}`)}</span>
               <span className="font-mono text-[11.5px] tabular text-text-tertiary">{t("from", { date: formatDate(c.from, lang) })}</span>
             </div>
             {c.by ? <p className="mt-1 text-[12.5px] text-text-secondary">{c.by}</p> : null}

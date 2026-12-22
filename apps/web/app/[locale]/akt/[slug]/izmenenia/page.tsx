@@ -7,11 +7,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getAct } from "@/lib/data";
-import { formatDate, formatDv, localePath } from "@/lib/format";
+import { formatDate, formatDv } from "@/lib/format";
 import { issueCounts, issueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
-import { actTitle } from "@/lib/view";
 import { RangeForm } from "./range-form";
+import { pageMeta } from "@/lib/meta";
 
 export function generateStaticParams() {
   return [];
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "changes" });
-  return { title: t("listTitle", { act: act.summary.short }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/izmenenia`) } };
+  return pageMeta({ title: t("listTitle", { act: act.summary.short }), description: `${act.summary.title}: всяко изменение в Държавен вестник.`, path: `/akt/${slug}/izmenenia` });
 }
 
 /** Every ДВ issue that changed the act, newest first, each linking to its word-level diff. */
@@ -39,15 +39,14 @@ export default async function ChangesList({ params }: { params: Params }) {
   const t = await getTranslations("changes");
   const rows = issueCounts(act);
   return (
-    <Container className="py-14">
-      <p className="vx-eyebrow">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
-      </p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("listTitle", { act: act.summary.short })}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary">{t("listLede", { title: actTitle(act, lang) })}</p>
-      <h2 className="mt-8 text-[15px] font-medium">{t("betweenHeading")}</h2>
+    <Container className="pt-4 pb-16 md:pt-6">
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span> {t("eyebrow")}
+      </nav>
+      <h1 className="mt-1 t-title">{t("listTitle", { act: act.summary.short })}</h1>
+      <h2 className="mt-6 t-heading">{t("betweenHeading")}</h2>
       <RangeForm lang={lang} slug={slug} />
-      <ol className="mt-10 max-w-4xl divide-y divide-border border-y border-border">
+      <ol className="mt-8 max-w-4xl divide-y divide-border-faint border-y border-border">
         {rows.map((r) => (
           <li key={issueKey(r.dv)} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-4">
             <span>

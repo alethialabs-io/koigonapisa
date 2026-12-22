@@ -103,7 +103,7 @@ export function SupportForm({ labels, open }: { labels: SupportLabels; open: boo
       <button
         type="submit"
         disabled={busy || !open}
-        className="vx-clamp mt-6 inline-flex h-11 items-center bg-[var(--ink)] px-5 text-[14px] font-medium text-background disabled:opacity-50"
+        className="mt-6 ui-btn ui-btn--primary ui-btn--lg disabled:opacity-50"
       >
         {busy ? labels.busy : (plan === "monthly" ? labels.giveMonthly : labels.give).replace("{amount}", valid ? `${value} €` : "…")}
       </button>

@@ -30,8 +30,8 @@ export default async function ConfirmPage({
   const token = typeof sp.t === "string" ? sp.t.slice(0, 12000) : "";
   const peek = token ? peekEmailToken(token) : undefined;
   return (
-    <Container className="py-14">
-      <h1 className="text-[length:var(--text-display-sm)] tracking-tight">{t("confirmTitle")}</h1>
+    <Container className="pt-4 pb-16 md:pt-6">
+      <h1 className="t-title tracking-tight">{t("confirmTitle")}</h1>
       {peek ? (
         <>
           <p className="mt-3 max-w-2xl text-text-secondary">{t("confirmLede", { name: peek.name })}</p>

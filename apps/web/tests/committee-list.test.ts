@@ -11,7 +11,10 @@ describe("committee cleanup lists (#70)", () => {
   const lists = committeeLists(acts);
 
   it("covers every committee, and every act exactly once", () => {
-    expect(lists.map((l) => l.id)).toEqual(Object.keys(COMMITTEES.committees));
+    expect(lists.map((l) => l.id).sort()).toEqual(Object.keys(COMMITTEES.committees).sort());
+    // the current assembly's committees first, then any past one (#192)
+    const firstPast = lists.findIndex((l) => !l.current);
+    if (firstPast >= 0) expect(lists.slice(firstPast).every((l) => !l.current)).toBe(true);
     const listed = lists.flatMap((l) => l.acts.map((a) => a.slug)).sort();
     expect(listed).toEqual(acts.map((a) => a.summary.slug).filter((s) => s in COMMITTEES.acts).sort());
   });

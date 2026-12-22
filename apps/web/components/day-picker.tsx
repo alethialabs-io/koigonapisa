@@ -21,14 +21,14 @@ export function DayPicker({ stops, lang }: { stops: Stop[]; lang: Lang }) {
   const { day, asOf, setDay } = useDay();
   const current = stops.length ? stops[stopIndexAt(stops, day)] : undefined;
   const first = stops[0]?.day;
-  const btn = "flex size-9 flex-none items-center justify-center rounded-md border border-border hover:bg-surface-muted disabled:opacity-40";
+  const btn = "ui-btn w-8 px-0 disabled:opacity-40";
   const pick = (v: string) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
     setDay(v > asOf ? asOf : first && v < first ? first : v);
   };
   return (
-    <div role="group" aria-label={ts("label")} className="mt-5 flex flex-wrap items-center gap-2 text-[13px] print:hidden">
-      <label className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface pl-3 pr-2 focus-within:border-text-secondary">
+    <div role="group" aria-label={ts("label")} className="flex flex-wrap items-center gap-2 text-[13px] print:hidden">
+      <label className="ui-btn gap-2 pr-1.5 font-normal focus-within:border-text-secondary">
         <span className="text-text-secondary">{t("dayLabel")}</span>
         <input
           type="date"
@@ -50,12 +50,12 @@ export function DayPicker({ stops, lang }: { stops: Stop[]; lang: Lang }) {
         </>
       ) : null}
       {day !== asOf ? (
-        <button type="button" onClick={() => setDay(asOf)} className="flex h-9 flex-none items-center gap-1.5 rounded-md border border-border px-3 hover:bg-surface-muted">
+        <button type="button" onClick={() => setDay(asOf)} className="ui-btn">
           <RotateCcw className="size-3.5" aria-hidden="true" />
           {t("dayToday")}
         </button>
       ) : null}
-      <span className="text-text-tertiary" aria-live="polite">
+      <span className="t-meta text-text-tertiary" aria-live="polite">
         {day === asOf ? t("dayNow") : current?.dv ? t("dayIssue", { issue: formatDv(current.dv, lang) }) : ""}
       </span>
     </div>

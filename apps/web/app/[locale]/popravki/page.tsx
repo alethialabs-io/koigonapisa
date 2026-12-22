@@ -7,15 +7,16 @@ import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { commitUrl, CORRECTIONS, testUrl } from "@/lib/corrections";
 import { getIndex } from "@/lib/data";
-import { formatDate, localePath } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
+import { pageMeta } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "corrections" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/popravki") } };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/popravki" });
 }
 
 /** „Поправки“: every confirmed reading error, how it was fixed, and the test that keeps it fixed. */
@@ -26,9 +27,8 @@ export default async function CorrectionsPage({ params }: { params: Params }) {
   const t = await getTranslations("corrections");
   const acts = new Map(getIndex().acts.map((a) => [a.slug, a.short]));
   return (
-    <Container className="py-14">
-      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
+    <Container className="pt-4 pb-16 md:pt-6">
+      <h1 className="t-title">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-[13px] text-text-tertiary">{t("report")}</p>
       <ol className="mt-10 max-w-4xl divide-y divide-border border-y border-border">
         {CORRECTIONS.map((c) => (

@@ -46,7 +46,7 @@ export function FindingOpinionsSection({
   const total = data.opinions.length;
   return (
     <section aria-labelledby="opinions" className="mt-12">
-      <h2 id="opinions" className="text-xl tracking-tight">{labels.title}</h2>
+      <h2 id="opinions" className="t-heading">{labels.title}</h2>
       {total === 0 ? (
         <p className="mt-2 text-[14px] text-text-secondary">
           {labels.none} <Link href={reviewHref} className="mc-link">{labels.give}</Link>

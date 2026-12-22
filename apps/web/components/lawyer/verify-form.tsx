@@ -18,7 +18,7 @@ const hint = "mt-1 text-[12.5px] text-text-tertiary";
 const choice =
   "flex cursor-pointer items-center gap-2 rounded-sm border border-input px-4 py-2.5 text-[15px] has-[:checked]:border-text-primary has-[:checked]:bg-surface-muted";
 const BUTTON =
-  "vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50";
+  "ui-btn ui-btn--primary ui-btn--lg disabled:opacity-50";
 
 /**
  * „Вярно / Невярно / Не мога да преценя“ with an optional note and legal reading. Without a

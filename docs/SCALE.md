@@ -2200,6 +2200,25 @@ The engine:
 - **A sentence after a semicolon**, as ДВ counts it: „В чл. 55е, т. 6 изречение второ се
   заличава.“ in „… на животните; в случаите, когато …“ (ЗФ; ЗОИК чл. 5, т. 5; ЗМСМА).
 
+**Final batch** on main 0fa41a04 (scale run 51041086629, `RELEASE`, as of 19.12.2026,
+compared with main's `export-2026-12-19-50956072191`): **340 published, held back 1** (ЗДЛ), as
+main. **Failed steps of the automatic acts 1474 → 1292** (−182, −12.3 %; not superseded 1268 →
+1130), in 56 acts, none worse: ЗЗВВХВС 48 → 17, ЗЕ 29 → 16, ЗСПЗЗ 27 → 18, ЗПУ 35 → 27, ЗПБ 44 →
+38, ЗМСМА 20 → 14, ЗМ (1998) 13 → 7, ЗТМТМ 8 → 3, ЗЧАВ 14 → 9, ЗЗХТ 4 → 0, ЗНИ 8 → 4, ЗАДС 16 →
+12 …; of the curated acts 974 → 952. The largest left: КТК 94 (29.1 %, 78 of them on text not
+held), ЗБР 57, ЗБСППМН 50, ЗОСИ 45, ЗМДТ 42, ЗМПВВППРБ 41, ЗПБ 38, ЗТТСТИ 35, ЗЕС 35, ЗАПСМП 35.
+Curated: **190 „Вероятно“ and 106 „За проверка“, as main**; no curated finding new, gone or
+moved (every one of the 106 „За проверка“ carried a current `holds` verdict before this round: 104
+range members, „За проверка“ by design, and КСО чл. 122а, ал. 1, т. 7 and чл. 192б, ал. 8, both
+dangling). Automatic: „Вероятно“ 371 → 368, „За проверка“ 114 → 117. Each change against ДВ:
+ЗЕ чл. 35, ал. 1, т. 2 → чл. 4, ал. 2, т. 8 gone (the point is чл. 35, ал. 2, т. 2 now, repealed by
+ДВ бр. 39/2024, § 4, which applies); ЗПУ чл. 74 → чл. 73 and ЗЗП ПЗР § 34 → чл. 186, ал. 2, т. 9
+and ЗЗР чл. 115 → ЗЗВВХВС чл. 7е, ал. 9 back to „За проверка“, their verdicts stale (the citing
+or the cited text changed: ДВ бр. 31/2022, § 12 on ЗПУ чл. 74 applies now; ЗЗВВХВС чл. 7е is
+rebuilt); ЗСПЗЗ ПЗР § 3, ал. 3 → чл. 15, ал. 2 back as „misdirected“ (AI review round 10 read it
+false); ЗВ чл. 48, ал. 1, т. 12 → ЗООС чл. 125, ал. 1, т. 5 up to „Вероятно“ (its `holds`, now
+under the finer rule).
+
 Read and left: ЗПБ ДР § 1, т. 35 – 53 (бр. 70/2008, § 83: „Създават се т. 35 - 53:“, its new
 text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 – 86“ fails on a т. 2 read inside the new
 text; the annex's points 1.1 – 4.12), ЗБР's and ЗЛОД's annex lists of species, the annexes no automatic

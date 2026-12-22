@@ -12,11 +12,12 @@ import { nextInQueue, queueActs, reviewQueue } from "@/lib/review-queue";
 import { formatDate } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { submitReview } from "./actions";
+import { withSocial } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "review" });
-  return { title: t("title"), description: t("lede") };
+  return withSocial({ title: t("title"), description: t("lede") }, "/pregled");
 }
 
 /** What the reviewer is judging, so they need not leave the page: citing text, target, kind, day. */

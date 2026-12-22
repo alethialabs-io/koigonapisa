@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: `${t("title")} · ${t("tagline")}`, template: `%s · ${t("title")}` },
     description: t("description"),
     applicationName: t("title"),
-    openGraph: { title: t("title"), description: t("description"), siteName: t("title"), type: "website", locale },
+    openGraph: { title: t("title"), description: t("description"), siteName: t("title"), type: "website", locale: "bg_BG" },
     alternates: { types: { "text/plain": "/llms.txt", "application/atom+xml": "/feed.xml" } },
   };
 }

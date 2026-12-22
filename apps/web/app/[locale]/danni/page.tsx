@@ -7,11 +7,12 @@ import { Container, JsonLd } from "@/components/marks";
 import { getIndex } from "@/lib/data";
 import { REPO_URL, SITE_URL, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
+import { withSocial } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.data" });
-  return { title: t("title"), description: t("lede") };
+  return withSocial({ title: t("title"), description: t("lede") }, "/danni");
 }
 
 export default async function DataPage({ params }: { params: Promise<{ locale: string }> }) {

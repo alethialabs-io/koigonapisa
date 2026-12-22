@@ -15,13 +15,14 @@ import { getActsLight, getIndex } from "@/lib/data";
 import { formatDate, formatDv, localePath } from "@/lib/format";
 import { hrefWith, isFiltered, one, pageParam, paginate, yearParam, type RawQuery } from "@/lib/list-query";
 import type { Lang } from "@/lib/trust";
+import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "committees" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/komisii") } };
+  return withSocial({ title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/komisii") } });
 }
 
 /**

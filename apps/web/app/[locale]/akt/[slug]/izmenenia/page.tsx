@@ -12,6 +12,7 @@ import { issueCounts, issueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
 import { actTitle } from "@/lib/view";
 import { RangeForm } from "./range-form";
+import { withSocial } from "@/lib/meta";
 
 export function generateStaticParams() {
   return [];
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "changes" });
-  return { title: t("listTitle", { act: act.summary.short }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/izmenenia`) } };
+  return withSocial({ title: t("listTitle", { act: act.summary.short }), description: t("listLede", { title: act.summary.title }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/izmenenia`) } });
 }
 
 /** Every ДВ issue that changed the act, newest first, each linking to its word-level diff. */

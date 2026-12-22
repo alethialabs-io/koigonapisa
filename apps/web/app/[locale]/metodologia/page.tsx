@@ -8,11 +8,12 @@ import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getIndex } from "@/lib/data";
 import { TIER_DEFINITION, trustBoundary, type Lang } from "@/lib/trust";
+import { withSocial } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.method" });
-  return { title: t("title"), description: t("lede") };
+  return withSocial({ title: t("title"), description: t("lede") }, "/metodologia");
 }
 
 export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {

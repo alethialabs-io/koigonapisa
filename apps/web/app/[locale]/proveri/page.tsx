@@ -11,6 +11,7 @@ import { localePath } from "@/lib/format";
 import { checkCitation, todayInSofia } from "@/lib/legal/check";
 import type { Lang } from "@/lib/trust";
 import { checkExample } from "@/lib/view";
+import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 type Search = Promise<{ q?: string | string[]; den?: string | string[] }>;
@@ -20,7 +21,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "check" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/proveri") }, robots: { index: false } };
+  return withSocial({ title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/proveri") }, robots: { index: false } });
 }
 
 /** The no-JavaScript answer page for the homepage form; with JS the same box answers inline. */

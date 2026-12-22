@@ -14,6 +14,7 @@ import { resolveDay } from "@/lib/legal/timeline";
 import { readerHtml, readerPages, shownUnits, type ReaderPage } from "@/lib/reader-html";
 import type { Lang } from "@/lib/trust";
 import { actTitle } from "@/lib/view";
+import { withSocial } from "@/lib/meta";
 
 /** Rendered per request: the day comes from `?den=`. */
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "reader" });
-  return { title: t("title", { act: act.summary.short }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/tekst`) } };
+  return withSocial({ title: t("title", { act: act.summary.short }), description: t("printedData", { asOf: formatDate(getIndex().asOf, locale as Lang) }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/tekst`) } });
 }
 
 /**

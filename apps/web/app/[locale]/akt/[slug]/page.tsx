@@ -16,6 +16,7 @@ import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { effectiveDays, slimAct } from "@/lib/slim";
 import { actTitle, relatedActs, scrubberLabels, stopsForActs, targetsFor } from "@/lib/view";
+import { withSocial } from "@/lib/meta";
 
 export function generateStaticParams() {
   return actSlugs().map((slug) => ({ slug }));
@@ -28,13 +29,26 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const act = getAct(slug);
   if (!act) return {};
   const lang = locale as Lang;
-  return {
+  const t = await getTranslations({ locale, namespace: "act" });
+  const tkind = await getTranslations({ locale, namespace: "actKind" });
+  const s = act.summary;
+  // The meta line under the title: kind, status, promulgation, last amendment.
+  const description = [
+    tkind(s.kind),
+    s.status === "repealed" ? t("repealed") : s.status === "pending" ? t("pendingAct") : t("inForce"),
+    s.promulgated ? `${t("promulgated").toLowerCase()} ${formatDv(s.promulgated, lang)}` : null,
+    `${t("lastAmended").toLowerCase()} ${formatDv(s.lastAmended, lang)}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return withSocial({
     title: `${actTitle(act, lang)} (${act.summary.short})`,
+    description,
     alternates: {
       canonical: localePath(lang, `/akt/${slug}`),
       types: { "text/markdown": localePath(lang, `/akt/${slug}.md`), "application/json": `/api/v1/acts/${slug}.json` },
     },
-  };
+  });
 }
 
 export default async function ActPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

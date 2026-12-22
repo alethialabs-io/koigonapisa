@@ -21,6 +21,7 @@ import { opinionsFor } from "@/lib/opinions";
 import { plainFinding } from "@/lib/plain";
 import { TIER_LABEL, kernelVerdictWord, type Lang } from "@/lib/trust";
 import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
+import { withSocial } from "@/lib/meta";
 
 export function generateStaticParams() {
   return prerenderedFindings(getAllFindings()).map((f) => ({ id: f.id }));
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const plain = plainFinding(f, lang);
   const title = `${f.src.label} → ${f.tgt.label}`;
   const description = `${getIndex().demo ? (lang === "bg" ? "ДЕМО (измислени данни). " : "DEMO (fictional data). ") : ""}${plain.what} ${plain.why}`;
-  return {
+  return withSocial({
     title,
     description,
     openGraph: { title: plain.what, description: plain.why, type: "article", url: localePath(lang, `/nahodka/${id}`) },
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       canonical: localePath(lang, `/nahodka/${id}`),
       types: { "text/markdown": localePath(lang, `/nahodka/${id}.md`), "application/json": `/api/v1/findings/${id}.json` },
     },
-  };
+  });
 }
 
 export default async function FindingPage({ params }: { params: Promise<{ locale: string; id: string }> }) {

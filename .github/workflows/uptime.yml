@@ -42,7 +42,7 @@ jobs:
             fi
           done <<'URLS'
           /|koigonapisa
-          /aktove|ГПК
+          /aktove?q=%D0%93%D0%9F%D0%9A|ГПК
           /akt/gpk/tekst|чл. 1
           /akt/zdvp/chl-166_1|166
           /api/v1/index.json|"asOf"

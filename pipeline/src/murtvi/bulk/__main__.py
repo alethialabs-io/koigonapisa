@@ -36,9 +36,11 @@ def _fetcher(data: Path, interval: float) -> Fetcher:
 
 
 def _index(
-    path: Path,
+    path: Path, as_of: str | None = None
 ) -> tuple[list[dict[str, Any]], dict[int, dict[str, Any]], list[dict[str, Any]]]:
-    recs = list(scan_mod.load(path))
+    """The law index; with ``as_of``, as it stood that day: a material of a later issue
+    (a law promulgated, amended or repealed after it) is left out."""
+    recs = [r for r in scan_mod.load(path) if not as_of or (r.get("date") or "") <= as_of]
     by = {r["id_mat"]: r for r in recs}
     ks = [r for r in recs if r["kind"] == "ks"]
     return recs, by, ks
@@ -56,20 +58,33 @@ def issues(
     max_pages: Annotated[int | None, typer.Option()] = None,
     interval: Annotated[float, typer.Option(help="Seconds between requests.")] = 2.0,
 ) -> None:
-    """Every ДВ issue (number, date, idObj) from broeveList.faces, always read afresh."""
+    """Every ДВ issue (number, date, idObj) from broeveList.faces, always read afresh. When
+    ``out`` already lists issues (a crawl that continues an earlier one), the list is read
+    from its newest page until a page holds only known issues, and the new ones are added."""
     fx = _fetcher(data, interval)
+    known = issues_mod.load(out) if out.exists() and out.stat().st_size else []
     got: list[issues_mod.Issue] = []
+    new: list[issues_mod.Issue] = []
     try:
-        for i in issues_mod.crawl(fx, max_pages=max_pages):
-            got.append(i)
+        if known:
+            got, new = issues_mod.update(fx, known, max_pages=max_pages)
+        else:
+            for i in issues_mod.crawl(fx, max_pages=max_pages):
+                got.append(i)
     except Exception as exc:  # the issues read so far are still worth keeping
-        typer.echo(f"issue list stopped after {len(got)} issues: {exc}")
+        typer.echo(f"issue list stopped after {len(got) or len(new)} issues: {exc}")
+        got = got or [*known, *new]
     if not got:
         raise typer.Exit(1)
     issues_mod.write(got, out)
+    got.sort(key=lambda i: i.date)
     typer.echo(
-        f"{len(got)} issues, {got[-1].date} … {got[0].date}; {fx.client.requests_sent} requests"
-    )
+        f"{len(got)} issues, {got[0].date} … {got[-1].date}"
+        + (f"; new since the earlier list: {len(new)}"
+           + "".join(f"\n  бр. {i.number}/{i.year} ({i.date}) idObj={i.id_obj}" for i in new)
+           if known else "")
+        + f"; {fx.client.requests_sent} requests"
+    )  # fmt: skip
 
 
 @app.command()
@@ -139,9 +154,15 @@ def census(
     out: Annotated[Path, typer.Option()],
     excluded: Annotated[Path, typer.Option()],
     md: Annotated[Path | None, typer.Option()] = None,
+    as_of: Annotated[
+        str | None,
+        typer.Option(
+            "--as-of", help="The index as it stood that day (ISO): later issues left out."
+        ),
+    ] = None,
 ) -> None:
-    """The laws in force, from the law index."""
-    recs, _, _ = _index(index)
+    """The laws in force on ``as_of`` (default: the index's last issue), from the law index."""
+    recs, _, _ = _index(index, as_of)
     html_from, _ = _html_from(recs)
     acts = census_mod.build(recs)
     keep, left = census_mod.in_force(acts, html_from=html_from)
@@ -316,13 +337,19 @@ def batch(
     order: Annotated[Path, typer.Option(help="The act list, curated first, one per line.")] = Path(
         "order.txt"
     ),
+    as_of: Annotated[
+        str | None,
+        typer.Option(
+            "--as-of", help="The index as it stood that day (ISO): later issues left out."
+        ),
+    ] = None,
 ) -> None:
     """Every law in force with a ДВ HTML base that is not curated: a registry entry
     (``curation: automatic``) and a generated recipe each, in a work copy of data/; the act
     list in corpus order (the curated acts in the order of the committed export first)."""
     from murtvi.bulk import dryrun as dr  # noqa: PLC0415
 
-    recs, by, ks = _index(index)
+    recs, by, ks = _index(index, as_of)
     acts = census_mod.build(recs)
     acts_by_id = {a.id: a for a in acts}
     keep = [

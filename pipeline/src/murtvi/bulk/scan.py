@@ -379,8 +379,14 @@ class Record:
 
 
 def read_material(fetcher: Fetcher, issue: Issue, toc: dv.TocMaterial, kind: str) -> Record:
+    """One material's record. A law whose text ДВ has not published yet raises
+    :class:`murtvi.sources.dv.TextNotPublishedError`: the issue is not marked done, and the next
+    crawl reads the page again."""
     issuer, title, id_mat = toc.issuer, toc.title, toc.id_mat
-    f, mat = dv.fetch_material(fetcher, id_mat)
+    if kind == "ks":
+        f, mat = dv.fetch_material(fetcher, id_mat)
+    else:
+        f, mat = dv.fetch_law_text(fetcher, id_mat)
     rec = Record(
         id_mat=id_mat,
         id_obj=issue.id_obj,

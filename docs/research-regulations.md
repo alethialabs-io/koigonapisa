@@ -1,0 +1,322 @@
+# Regulations: the подзаконови нормативни актове, counted and planned
+
+Research for the regulations scope, 22.12.2026. The question: how many подзаконови нормативни
+актове are in force, who issues them, how they reach ДВ, what of the automatic-law pipeline
+carries over, and what can be published by 10.1.2027, end of January and end of February?
+
+Comparable projects on the Lean Law Map cover more than laws: Canada federal covers Acts and
+regulations (269,084 sections, 186,888 references); the Italian projects cover every state act
+since 1861 (245,190 acts) or the 97,951 in force (892,637 references). Our corpus today is
+the 341 laws in force (340 published), with two правилници curated (ППЗДДС, ППЗОП): about
+280,000 units and 235,000 references in the export of 19.12.2026.
+
+Sources, all official: the issue contents of dv.parliament.bg (`materiali.faces`, every issue
+since 2003, the bytes the bulk crawl stored in run 51014638294); the texts of 6,702 ДВ
+materials read for this census (bulk run 51027686962, one request every 2.5 s, the project's
+User-Agent); dv.parliament.bg's own search (`searchDV.faces`) to check the counts; the
+Council of Ministers' legal information system on strategy.bg (ПРИС, `/bg/pris`); ministry
+sites (mh.government.bg). Nothing from lex.bg, Ciela, APIS or the Web Archive.
+
+## Summary
+
+- **3,067 подзаконови нормативни актове are in force by this census**: 2,562 наредби, 185
+  инструкции, 109 тарифи, 58 правилници за прилагане, 50 other правилници, 103 правила,
+  методики and lists. Next to them stand **374 устройствени правилници** (the organisation of a
+  ministry or agency) and **922 decrees of the Council of Ministers** that adopt no named act
+  and are not budget transfers. Some of those are normative („за определяне на условията и
+  реда …“), many are individual (opening a school, creating a council). In all, **4,363 acts.**
+- **Who issues them:** 252 issuers. The Council of Ministers has 868 (with its устройствени
+  правилници; bare decrees aside). The ministries have about 2,000 (without them); the largest are МОН (430, among them the state requirements for
+  each profession), МЗ (237) and the agriculture ministry under its four names (367). Other
+  bodies have about 340: КФН 88, БНБ 50, ВСС 33, КРС 25, КЕВР 18 and others.
+- **2,720 were promulgated since 2003** (ДВ HTML). **347 are older** and seen only because an
+  amendment or a repeal since 2003 names them. That is a lower bound: an act of 1990–2002 that
+  nothing has touched since is invisible to the census, as for laws.
+- **Wave 1, the правилници за прилагане of our laws: 43**, 34 with a ДВ HTML base and 9
+  older. They are in `data/bulk/regs-wave1.jsonl`, with their bases, adopting decrees and 278
+  amending materials.
+- **About 70 % of the law pipeline carries over:** the ДВ client, the raw store, the engine's
+  amendment reader, the sharded export and certification, the registry's `kind: pravilnik` with
+  `basis`, the cap and the precision samples. New work: the regs index (amendments printed in
+  other decrees' ПЗР), the omnibus decrees, cutting decrees out of the pre-2003 PDFs, ВАС
+  annulments, and references into наредби.
+- **Plan:** wave 1 (43 ППЗ) published by **10.1.2027**, except the 9 pre-2003 ones. Wave 2
+  (about 250 наредби tied to the delegations our laws cite most) by **31.1.2027**. Wave 3
+  (the rest with an HTML base, about 1,000 of 2,500 by **28.2.2027**) continues into March.
+  Effort: about 5, 10 and 30 lane-days, plus 5 for scale.
+
+## 1. The census
+
+### How it was made
+
+1. **Titles.** The issue contents list every material of the official section with its issuer
+   and title: 35,661 materials in 2,597 issues since бр. 1/2003. `murtvi.bulk.regs.classify`
+   keeps the 17,869 of the Council of Ministers, the ministries and other bodies. Each one is
+   classified as:
+   - a base: „Постановление № 306 от 9 ноември 2020 г. за приемане на Правилник за …“,
+     „Наредба № 5 от 12 май 2005 г. за …“ (4,594);
+   - an amendment: „… за изменение и допълнение на Наредба № 5 от 2005 г. …“, „… на Правилника
+     за …, приет с Постановление № 73 на Министерския съвет от 2016 г.“ (8,268);
+   - a repeal (235);
+   - an omnibus decree: „за приемане / изменение на нормативни актове“ (576);
+   - another decree (911);
+   - a budget or money decree (3,285, not normative).
+
+   An act is keyed by its adopting decree (`pms`), its number and year (`num`), or its subject
+   (`subj`). An amendment names its act the same way.
+2. **Texts.** Each base, repeal, omnibus and other decree was read, as were the amendments of
+   the правилници за прилагане: 6,702 materials in 4 h 40 min, with no errors. From each the
+   census took three things:
+   - the acts it adopts („Приема Правилник за …“; ППЗОП is adopted by ПМС № 73/2016 „за
+     приемане на нормативни актове“);
+   - every act it repeals, with its ДВ note („Отменя се Наредба № 3 от 2004 г. … (обн., ДВ,
+     бр. 18 от 2004 г. …)“);
+   - its legal basis („Тази наредба се издава на основание чл. 45, ал. 3 от Закона за
+     здравното осигуряване“).
+3. **In force.** An act is in force when no repeal names it, by title (233) or in a text
+   (1,384), and no later act of the same issuer, kind and subject replaced it (191).
+
+**The texts matter.** By title alone, 5,283 acts look in force. Reading the texts takes off
+about 920: most repeals are a § of the act that replaces the old one, not a material of their
+own.
+
+### Counts
+
+In force as of ДВ бр. 112/15.12.2026. „Before 2003“ means seen through a later amendment.
+„Repealed“ and „replaced“ count every act the census saw.
+
+| Kind | Issuer | In force, base 2003+ | In force, before 2003 | In force | Repealed | Replaced |
+|---|---|---:|---:|---:|---:|---:|
+| правилник за прилагане | Council of Ministers | 32 | 20 | 52 | 23 | 1 |
+| правилник за прилагане | ministries | 5 | 1 | 6 | 3 | 0 |
+| наредба | Council of Ministers | 442 | 54 | 496 | 237 | 22 |
+| наредба | ministries | 1,640 | 196 | 1,836 | 754 | 103 |
+| наредба | other bodies | 208 | 22 | 230 | 55 | 10 |
+| тарифа | Council of Ministers | 94 | 15 | 109 | 52 | 5 |
+| инструкция | ministries | 125 | 19 | 144 | 90 | 11 |
+| инструкция | other bodies | 38 | 3 | 41 | 21 | 11 |
+| правилник (other) | all | 38 | 12 | 50 | 35 | 1 |
+| правила, методики, lists | all | 98 | 5 | 103 | 14 | 19 |
+| **normative, core** | | **2,720** | **347** | **3,067** | | |
+| устройствен правилник | all | 297 | 77 | 374 | 245 | 8 |
+| other decree of the Council of Ministers | | 739 | 183 | 922 | 88 | 0 |
+| **all** | | | | **4,363** | | |
+
+**Checks against other official counts:**
+
+- **ДВ search.** dv.parliament.bg's search finds 9,086 „Постановления на МС“ since 2003; the
+  contents give 9,080. Its „Вид“ filter for Правилници, Наредби and Инструкции returns 0 in
+  every section: ДВ does not tag those kinds, so the contents are the only list. By name, the
+  search finds 7,178 materials of ministries and other bodies with „Наредба“ in the title; the
+  contents have 7,059 materials whose title begins so.
+- **ПРИС** (strategy.bg) lists 16,942 decrees of the Council of Ministers since 1990. A search of
+  the decrees' subject finds 126 „за приемане на правилник за прилагане“ and 116 „за приемане
+  на тарифа“ since 1990.
+- **Ministries.** Their sites publish feeds, not registers of the acts in force. МЗ's
+  „Наредби“ page lists amendments and new acts by date, with an archive. No ministry list can
+  replace ДВ for the count.
+
+### Size
+
+The base texts of the core acts in force since 2003 run to about 1.23 million ДВ lines. The
+наредби alone have 1.08 million (median 199 lines a наредба, 90th percentile 1,110). A line is
+roughly a unit (an article, alinea or point), so the core is about four times the 280,000 units
+of the 341 laws. 1,495 of the 3,067 were amended since 2003, by 4,782 amending materials.
+
+## 2. How they reach ДВ
+
+**Council of Ministers** (Конституция чл. 114). Its наредби, правилници, тарифи and
+instructions are adopted by a decree. One ДВ material holds the decree (often with its own
+ПЗР) and the act after it. ППЗОП is one: ПМС № 73/2016 adopts the Правилник and a Тарифа, and
+its § 1 repeals the ППЗОП of 2006. The decree's ПЗР often amends other acts. 2 of ППЗОП's 6
+amendments came that way: ПМС № 251/2017 and № 30/2019 each adopt a Наредба and amend the
+Правилник in their ЗР. 576 omnibus decrees amend or repeal several acts at once. Amendments
+carry ДВ's history note in their heading, as for laws: „(обн., ДВ, бр. 28 от 2016 г.; изм. и
+доп., бр. 91 от 2017 г. …)“. Section „Министерски съвет“.
+
+**Ministers and other bodies** (Конституция чл. 115). Section „Министерства и други ведомства“.
+Each act is a material of its own: the issuer's name, then „НАРЕДБА № 26 от 17 декември 2002
+г. за …“. Numbering restarts each year and some numbers carry codes (№ Н-3, № 8121з-344, № І-3).
+Some acts are issued jointly by two or three ministries (13 by МТСП and МЗ). Ministries have been
+renamed many times: the agriculture ministry has had four names since 2003. An amendment names
+its act by number and year („Наредба № 4 от 2009 г.“), which is unique only together with its
+subject.
+
+**HTML or scans.** Every material since бр. 1/2003 is HTML, amendments included. Before 2003
+only the PDF of the whole issue exists. For 1990–1993 that is a scan without a text layer, as
+for laws (docs/SCALE.md, phase 3). So:
+
+- the 2,720 acts with a base since 2003 can be rebuilt from HTML alone;
+- the 347 older acts need their base and their pre-2003 amendments cut from issue PDFs;
+- for an act of 1990–1993 that means a scan, which OCR read for laws but could not cut
+  reliably.
+
+**ВАС.** The Supreme Administrative Court annuls наредби, in whole or in part. Its final
+decisions are promulgated in ДВ (479 ВАС materials since 2003). For regulations they play the
+role the Constitutional Court's decisions play for laws.
+
+## 3. What the pipeline already supports
+
+| Piece | Laws | Regulations |
+|---|---|---|
+| ДВ client, raw store, polite rate, contents crawl | yes | **as is** (this census used it) |
+| Act kinds in the registry | `zakon`, `kodeks` | `kind: pravilnik` with `basis` exists (ППЗДДС, ППЗОП); add `naredba`, `tarifa`, `instruktsiya` |
+| Census | `bulk.census` from the law index | **new, done:** `bulk.regs` (this branch) |
+| Recipe generator | `bulk.recipes` from history notes and „В Закона за … (обн. …)“ mentions | **adapt:** the mention reader knows only „Закона/Кодекса“; it must read „В Правилника за …“, „В Наредба № 5 от 2005 г. …“ and „… приет с Постановление № …“ in every decree and ministry material (full regs index) |
+| Base from a material | the material is the law | **adapt:** cut the act from its decree (ППЗОП's curated recipe already takes „the base by its title“) |
+| Engine (amendment steps) | yes | **as is:** decrees and ministries amend in the same wording („§ 1. В чл. 5, ал. 2 думите … се заменят …“); omnibus decrees need §§ routed to the act they open on, as the law pipeline does for a ЗИД's ПЗР |
+| Pre-2003 PDFs | УКАЗ blocks of the Народно събрание | **new:** blocks open on „ПОСТАНОВЛЕНИЕ №“ / „НАРЕДБА №“ and end on the signatures |
+| Constitutional Court | operative lines of КС decisions | **new:** operative lines of ВАС decisions („Отменя чл. 5 от Наредба …“) |
+| References out of a regulation | resolver | **as is:** „чл. 5 от закона“ resolves to its basis; a правилник's own missing article falls back to its law (commits a2c1fc55, 6adfd33e) |
+| References into a regulation | — | **new:** our laws cite наредби almost only by delegation, „наредбата по чл. 13, ал. 1“ (2,441 such mentions of 763 distinct articles in 181 laws), and by number in only 35 places; those must resolve to the act whose legal basis is that article |
+| Short names | `bulk shorts` | **adapt:** ППЗ + the law's short; numbered наредби by issuer, number and year |
+| Export, sharded certify, cap, precision samples, AI applier | yes | **as is**, sized for about 10× the acts (below) |
+
+**Estimate: about 70 % carries over unchanged.** The new code is the full regs index, decree
+and PDF cutting, ВАС, and references into наредби. The rest is configuration and scale.
+
+## 4. Phased plan
+
+Effort reference (docs/SCALE.md and the PRs of 15–22.12.2026):
+
+- Once the generator and sharded export existed, the first 165 automatic laws took **one
+  lane-day** (15.12).
+- The remaining 175, through 340 published on 22.12, took **about 25 lane PRs over 7 days**:
+  pre-2003 cuts, held-back rounds, census rounds, engine rounds 2–5 and precision rounds 2–11.
+  That is about **20–25 lane-days**, roughly 0.13 lane-days per hard law.
+
+The waves below price the same split: a cheap first batch, then a long tail.
+
+### Wave 0b: the full regs index (23.12–29.12, 2 lane-days)
+
+- Read the remaining 8,268 amending and 576 omnibus materials: about 6 h on Actions, two `bulk.yml
+  job=regs` runs with `regs_run`. Read every history note and every „В <act> (обн. …)“
+  mention, generalising `scan.mentions` to the names of подзаконови актове.
+- Add census facts for regs: renamed ministries as one issuer, and joint acts.
+- Read the operative lines of the 479 ВАС materials.
+- Output: the recipes' amendment lists, and the in-force count with notes („отм.“) that confirm
+  or correct the text repeals.
+
+### Wave 1: правилници за прилагане of our laws (28.12–8.1, about 5 lane-days)
+
+- **43 acts** (`data/bulk/regs-wave1.jsonl`): 34 with an HTML base, 9 promulgated before
+  2003 (ППЗВВ, ППЗЗКИ, ППЗЛОД, ППЗОЗЗ, ППЗП, ППЗСП, ППЗСПД, ППЗСПЗЗ, ППЗТТСТИ). ППЗДДС and
+  ППЗОП stay curated.
+- Work:
+  - the recipe generator for regs;
+  - the decree cut;
+  - registry entries `kind: pravilnik, basis: <law>`;
+  - short names;
+  - a batch;
+  - a precision sample (40 findings).
+- The 9 pre-2003 ones need the ПОСТАНОВЛЕНИЕ cutter: 2 more lane-days, with about half of them
+  coming through, as for laws.
+- **By 10.1.2027: about 30 published**, automatic and capped („За проверка“); the rest held
+  back over the 10 % bar or pre-2003.
+
+### Wave 2: the наредби our laws cite most (11.1–31.1, about 10 lane-days)
+
+- Our laws delegate by „наредбата по чл. N“ 2,441 times, to 763 distinct articles. 122
+  articles are cited 5 times or more.
+- The legal basis read from the texts ties **254 acts in force** to a delegation our laws cite
+  (134 cited 3+ times, 90 cited 5+ times). Examples:
+  - ЗУО чл. 13, ал. 1, cited 60 times: the five Council of Ministers наредби on packaging,
+    tyres, batteries, oils and electrical equipment;
+  - ЗВ чл. 135, ал. 1, 55 times;
+  - ЗТИП чл. 7, 43 times: 12 наредби for the essential requirements;
+  - ЗППМ чл. 29, ал. 6, 33 times.
+- For the other 585 delegations, the legal basis was not read (775 acts state it in a form the
+  reader does not catch yet) or the act predates 2003.
+- Work:
+  - widen the basis reader;
+  - a resolver rule from „наредбата по чл. N [от закона]“ to the act;
+  - numbered names and joint issuers;
+  - annex forms and tables (наредби are annex-heavy, and some forms exist in ДВ only in the
+    PDF);
+  - two precision rounds.
+- **By 31.1.2027: about 200–250 published.**
+
+### Wave 3: the rest (1.2–March, about 30 lane-days plus 5 for scale)
+
+- **About 2,500 more** with an HTML base, then the 347 pre-2003 ones. Then the устройствени
+  правилници and the 922 bare decrees, after a decision on whether to include them (below).
+- Scale work:
+  - about 10× the acts and 4× the units;
+  - export judging (11 min for 230 acts) and Lean certification (4,762 modules for 199 acts)
+    grow with them: more shards, layer-1 caches by act group;
+  - the web's bounded loading (`web-scale`) becomes required.
+- **By 28.2.2027: about 1,000 more published** (Council of Ministers наредби and тарифи, and the
+  ministries with clean bases first). Wave 3 finishes in March.
+
+### Dates
+
+| Date | Published regulations (cumulative) | What |
+|---|---:|---|
+| 10.1.2027 | about 30 (+2 curated) | wave 1, HTML bases |
+| 31.1.2027 | about 250 | wave 1 pre-2003 tail, wave 2 |
+| 28.2.2027 | about 1,250 | wave 3, first half |
+| March 2027 | about 3,000 | wave 3, rest; pre-2003; decision on устройствени правилници and decrees |
+
+## 5. Risks
+
+1. **What is in force.**
+   - Repeals written in an act that is not about the same thing are caught only when the
+     reader finds them.
+   - A правилник or наредба often lapses with the law it applied, with no ДВ line saying so.
+     Wave 1 drops ППЗ older than their law, such as the ППЗМВР of 1998 and the ППЗГ and ППЗК of
+     the 1990s: 15 of the 58 ППЗ the census counts as in force are such leftovers or belong to no law of the census.
+   - The full regs index (wave 0b) reads the history notes. A sample read against ДВ, as for
+     laws, should come before any count is published.
+2. **Amendments outside the act's own amending decrees** (other decrees' ПЗР, omnibus decrees,
+   laws that amend a decree). Title linking misses them: 2 of ППЗОП's 6. Wave 0b exists for
+   this.
+3. **Before 2003.** 347 core acts and 9 of wave 1 need PDF cuts. Laws got through only about
+   half; 1990–1993 issues are scans.
+4. **Identity.**
+   - Numbered наредби repeat across issuers.
+   - Ministries were renamed (one act appears under four issuer names).
+   - Some acts are joint.
+   - Codes in numbers (Н-3, 8121з-344).
+   - A wrong key merges two acts or splits one. Census facts, kept as data with evidence, as
+     for laws.
+5. **Annexes.** Forms, templates and technical tables are a large share of наредби. Some exist
+   in ДВ only as the issue PDF; the hand-written annexes of `data/dvpdf/annexes.yaml` do not
+   scale to thousands.
+6. **Scale.** About 3,000 acts and 1.2 million lines. The 16-shard free-runner pipeline took 1 h
+   for 230 laws. Ten times more needs more shards, longer runs, or the Azure worker within
+   budget.
+7. **Precision.** Automatic findings stay „За проверка“ (the cap). Wave 2's delegation resolver
+   is new and will have its own false findings („наредбата по чл. 7“ when one article
+   delegates twelve наредби: those are `ambiguous`, not misdirected).
+8. **Court annulments.** A ВАС decision that annuls a provision is like a КС decision, but there
+   are more of them and they are less regular in form. Until they are read, an annulled
+   provision looks alive.
+9. **The search cannot help.** ДВ's „Вид“ filter does not tag наредби, правилници or
+   инструкции. The issue contents are the only full list, so a change in their HTML breaks the
+   census.
+
+## 6. Recommendation
+
+- **Start wave 0b and wave 1 now, in parallel with the core.** They are cheap (about 7
+  lane-days) and touch no law. The ППЗ are where findings come from: a правилник cites its law
+  article by article, and ППЗДДС alone has 21 findings in 2,067 units.
+- **Put the effort of wave 2 into the delegation resolver.** It also turns about 2,400
+  references of our laws, now left outside, into references to acts in the corpus.
+- **Keep wave 3's scope narrow until a decision:**
+  - the устройствени правилници (374) organise one body each and are rarely cited;
+  - most of the 922 decrees that adopt no named act are individual.
+  - Suggestion: the core 3,067 first; those two groups only if the Lean Law Map comparison needs
+    the count.
+- **Promise only what the waves price:** by 10.1.2027 about 30 правилници; by end of January
+  about 250 regulations; by end of February about 1,250.
+
+## Reproduce
+
+```sh
+# on Actions (the crawl's stored contents; reads the texts at 2.5 s a request)
+gh workflow run bulk.yml --ref regs-census -f ref=regs-census -f job=regs -f from_run=51014638294
+# from its artifact bulk-regs (contents.jsonl, reads.jsonl):
+cd pipeline
+uv run python -m murtvi.bulk regs-census --contents contents.jsonl --reads reads.jsonl --out census.jsonl
+uv run python -m murtvi.bulk regs-wave1 --contents contents.jsonl --reads reads.jsonl
+```

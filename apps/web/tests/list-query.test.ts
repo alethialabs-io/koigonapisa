@@ -7,16 +7,45 @@ import { actHeadline } from "@/lib/buckets";
 import { committeeLists, committeeRows, filterCommitteeRows } from "@/lib/committee-list";
 import { COMMITTEES } from "@/lib/committees";
 import { getActsLight, getIndex } from "@/lib/data";
-import { committeeOf, filterActsBy, hrefWith, pageParam, paginate, parseActFilter, promulgationYears } from "@/lib/list-query";
+import { committeeOf, facetCounts, filterActsBy, hrefWith, hrefWithout, many, pageParam, paginate, parseActFilter, promulgationYears, queryString } from "@/lib/list-query";
 
 const acts = getIndex().acts;
 
 describe("list query", () => {
   it("keeps only values it knows", () => {
-    expect(parseActFilter({ vid: "toString", problemi: "x", komisia: "constructor", godina: "19x" })).toEqual({ q: "", vid: undefined, problemi: undefined, komisia: undefined, godina: undefined });
-    expect(parseActFilter({ vid: "kurirani", problemi: ["veroyatno", "ne"], godina: "2006", q: "  гпк " })).toMatchObject({ vid: "kurirani", problemi: "veroyatno", godina: 2006, q: "гпк" });
+    expect(parseActFilter({ vid: "toString", problemi: "x", komisia: "constructor", godina: "19x" })).toEqual({ q: "", vid: [], problemi: [], komisia: [], tip: [], izvor: [], defekt: [] });
+    expect(parseActFilter({ vid: "kurirani", problemi: ["veroyatno", "ne"], godina: "2006", q: "  гпк " })).toMatchObject({ vid: ["kurirani"], problemi: ["veroyatno", "ne"], ot: 2006, do: 2006, q: "гпк" });
     expect(pageParam({ str: "3" })).toBe(3);
     for (const s of ["0", "-1", "1.5", "x", undefined]) expect(pageParam({ str: s })).toBe(1);
+  });
+
+  it("reads several values, repeated or comma-separated, and old single values", () => {
+    expect(many("veroyatno,ne", ["da", "veroyatno", "ne"] as const)).toEqual(["veroyatno", "ne"]);
+    expect(many(["ne", "veroyatno", "ne"], ["da", "veroyatno", "ne"] as const)).toEqual(["veroyatno", "ne"]);
+    expect(many("veroyatno, x ,", ["veroyatno"] as const)).toEqual(["veroyatno"]);
+    expect(many(undefined, ["a"] as const)).toEqual([]);
+    expect(parseActFilter({ ot: "2010", do: "2001" })).toMatchObject({ ot: 2001, do: 2010 });
+    expect(parseActFilter({ ot: "2010", godina: "1999" })).toMatchObject({ ot: 2010 });
+    expect(parseActFilter({ ot: "2010" }).do).toBeUndefined();
+  });
+
+  it("writes lists comma-separated and takes one value out for a chip", () => {
+    expect(queryString({ problemi: ["veroyatno", "ne"], vid: [], q: "" })).toBe("problemi=veroyatno,ne");
+    expect(hrefWithout("/aktove", { problemi: ["veroyatno", "ne"], str: 2 }, "problemi", "ne")).toBe("/aktove?problemi=veroyatno");
+    expect(hrefWithout("/aktove", { problemi: ["ne"] }, "problemi", "ne")).toBe("/aktove");
+  });
+
+  it("ORs within a filter and ANDs across, and counts each option given the others", () => {
+    const both = filterActsBy(acts, parseActFilter({ vid: "kurirani,avtomatichni" }));
+    expect(both.length).toBe(acts.length);
+    const f = parseActFilter({ problemi: "veroyatno" });
+    const n = facetCounts(acts, f, "vid", ["kurirani", "avtomatichni"] as const);
+    expect(n.kurirani + n.avtomatichni).toBe(filterActsBy(acts, f).length);
+    const years = promulgationYears(acts);
+    if (years.length > 1) {
+      const [hi, lo] = [years[0]!, years[years.length - 1]!];
+      expect(filterActsBy(acts, parseActFilter({ ot: String(lo), do: String(hi) })).length).toBe(acts.filter((a) => a.promulgated).length);
+    }
   });
 
   it("filters acts by curation, problems, committee and year", () => {
@@ -68,11 +97,11 @@ describe("/komisii rows", () => {
   it("filter by committee, act and year", () => {
     const l = lists.find((x) => x.total > 0);
     if (!l) return;
-    expect(filterCommitteeRows(rows, { komisia: l.id }).length).toBe(l.total);
+    expect(filterCommitteeRows(rows, { komisia: [l.id] }).length).toBe(l.total);
     const r = rows.find((x) => x.committee === l.id)!;
-    expect(filterCommitteeRows(rows, { akt: r.act }).every((x) => x.act === r.act)).toBe(true);
+    expect(filterCommitteeRows(rows, { akt: [r.act] }).every((x) => x.act === r.act)).toBe(true);
     const y = r.finding.brokenSince?.date.slice(0, 4);
-    if (y) expect(filterCommitteeRows(rows, { godina: Number(y) }).every((x) => x.finding.brokenSince?.date.startsWith(y))).toBe(true);
+    if (y) expect(filterCommitteeRows(rows, { ot: Number(y), do: Number(y) }).every((x) => x.finding.brokenSince?.date.startsWith(y))).toBe(true);
   });
 });
 

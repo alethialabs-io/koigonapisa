@@ -2205,6 +2205,198 @@ text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 �
 text; the annex's points 1.1 – 4.12), ЗБР's and ЗЛОД's annex lists of species, the annexes no automatic
 act models, КС rulings „в частта …“ on words, and the acts whose earliest text is not held.
 
+## as_of move (runbook)
+
+Every export judges on one day, `asOf` (scale.yml `as_of`, `murtvi export --as-of`). It is
+moved **once**, around 5.1.2027, and then frozen for the launch on 10.1.2027. A run that names
+no day keeps the published export's (`data/export.json` `asOf`, `config.default_as_of`), so
+after the move nothing moves it by accident; before 22.12.2026 the default was today.
+
+Below, `D` is the new day (e.g. `2027-01-05`), `OLD` the published one (`jq -r .asOf
+data/export.json`), `R=alethialabs-io/koigonapisa`, `B=scale-asof` (a branch from main).
+
+### 1. Curated acts: every amendment up to D in their recipes (D − 2 days; 10 min of Actions)
+
+The curated recipes come from people, helped by the ДВ watcher; the batch does not touch them.
+
+```
+gh workflow run watch-dv.yml -R $R -f days=20   # today − OLD + 3 (5.1.2027 − 19.12.2026 = 17)
+```
+
+`days` reaches back past `OLD`: the watcher reads every issue of the ДВ issue list since then
+that no recipe uses (the RSS alone shows the latest issue). Review the run's summary:
+
+- each **hit** (`**slug**: … idMat=…`): its ingest pull request (`ДВ watcher: …`) adds the
+  material to the recipe; a person reads the law against ДВ, adds the steps' `overrides` if
+  any, moves the recipe's `complete.through` and evidence to D, and merges. A hit that amends
+  nothing (a § that amends another amending law's ПЗР, ЗСч бр. 113/2026 § 35) is noted in the
+  recipe's evidence and the pull request closed;
+- each **not read** line: a law whose text ДВ has not published yet (the ЗИД на ЗХазарта of
+  бр. 115/2026 was listed on 22.12.2026 with an empty page). Run the watcher again the next
+  day; never move the day while one is left;
+- the open `dv-watch` issue: close it when every hit is in or dismissed.
+
+Check: no open `dv-watch` issue, no open `ДВ watcher:` pull request, and every curated
+recipe's `complete.through` ≥ the last issue dated ≤ D.
+
+### 2. The law index through D (D or later; 2–5 min)
+
+```
+gh workflow run bulk.yml -R $R --ref main -f ref=main -f job=crawl -f from_run=<last crawl>
+```
+
+The last crawl is the `from_run` of the published batch (51014638294 on 22.12.2026; before it
+49656831806). The issue list is read again from its newest page until a page of known issues
+(the step summary prints „new since the earlier list: N“ and each new issue), then every new
+issue's laws and КС decisions. Check in the „Read every law“ log:
+
+- the last new issue is the last one dated ≤ D;
+- `'errors': 0`. „ДВ has not published the text yet“ leaves its issue open; run the crawl
+  again later with `from_run` = this run, until it reads it. A batch from an index with an
+  open issue misses that law;
+- the artifacts last 30 days: the batch of the freeze, and any rebuild until the launch,
+  must use a crawl younger than that.
+
+### 3. Dry batch on D, not published (2 h 20 min)
+
+```
+gh workflow run scale.yml -R $R --ref $B -f ref=$B -f job=batch -f from_run=<crawl> \
+  -f as_of=D -f compare=main -f publish=false
+gh workflow run scale.yml -R $R --ref $B -f ref=$B -f job=compare -f from_run=<batch> -f compare=main
+```
+
+Stages (16 runners each, scale run 50881489132): plan and prefetch 2 min, prepare 6, judge
+20, certify plan 60, layer 1 30, Facts 4, layer 3 10, join 2. The census and the recipes are
+of D (`bulk census|batch --as-of`): a law the index has from an issue after D is left out.
+The export plan's summary prints `as_of D` and the census („in force: N … budget law …“).
+
+### 4. Review (1–3 h of reading)
+
+From the batch's „Per act“ and „Against main“ summaries and the compare run's finding diff:
+
+1. **Census.** Laws in force, built, held back against the published batch. A new law in
+   force since OLD gets a recipe automatically; a repeal removes one (read the repealing §:
+   a repeal promulgated before D but in force after it still removes the law, a known limit);
+   a new budget law is left out by design.
+2. **Held back.** Each law whose failed-step share passed 10 %: `job=diagnose -f
+   from_run=<batch> -f acts="<slugs>"` lists its failed steps. A new amending law's failed
+   steps have no AI proposal yet: `job=step-dossiers -f from_run=<batch>`, proposals
+   per docs/AI-STEPS.md, committed to `data/review/applier`, batch again.
+3. **Findings.** Every new, healed and changed finding of the finding diff. Expected kinds:
+   a target repealed or renumbered by an amendment in force between OLD and D (new); a
+   citing unit rewritten (healed or changed). Amendments in force on 1.1.2027 (the budget
+   laws of бр. 115/2026 and the tax laws) land only when D ≥ 2027-01-01.
+4. **AI verdicts.** A verdict is current only while its fingerprint matches (the citing text
+   on the day, the target's versions; docs/REVIEW-AI.md). A finding whose fingerprint the move
+   changed is unreviewed again: automatic ones fall back to „За проверка“, and a curated one a
+   `false` verdict had moved out of the counts comes back into them. Run `job=dossiers -f
+   pool=unreviewed -f from_run=<batch>` on the published export and review them before the
+   freeze.
+
+### 5. Publish (2 h 20 min)
+
+The same batch with `-f publish=true` on a branch the coordinator merges (it pushes
+`data/export.json` to the ref; never on main directly): release `export-D-<run>`.
+
+### 6. The curated headline, verified again (30 min)
+
+The headline (README's stats table, the home page) counts curated acts only (`index.totals`).
+On the published export (extract only `export/index.json`):
+
+```
+jq '.asOf, .totals, .totalsAutomatic' export/index.json
+```
+
+- `totals.probable` (the „Вероятно“ count), the acts that hold them, the median time broken
+  and the count over 10 years against README's table: the median and the over-10-years count
+  move with D by themselves (each finding is two weeks older; one may cross 10 years);
+- every curated finding new, healed or changed in the finding diff read against ДВ, as in a
+  precision round; none is published on the move without it;
+- README: the stats table, „Data as of D“, the automatic sentence (laws, Вероятно / За
+  проверка), from the published export (commit `README: figures from export-D-<run>`);
+- the launch drafts (`docs/launch/`) and any figure quoted outside the repo.
+
+### 7. Freeze
+
+After the publish, D is `data/export.json` `asOf`, and every run that names no day uses it:
+`murtvi export`, the shard plan, scale.yml, the watcher's ingest. Until the launch, give no
+`as_of` (or give D), and run a rebuild only from a crawl that reaches D. The nightly watcher
+keeps reporting issues after D; their amendments wait for the next move.
+
+### Dry run of 22.12.2026 (`scale-asof-dry`)
+
+Crawl 51014638294 (from 49656831806 of 15.12): the issue list read again from page 1 (3
+requests) found бр. 113, 114 and 115/2026, which the earlier crawl could not see (it kept its
+old list; fixed); 5 materials read, 1 left open (below). Batch on 22.12.2026: scale run
+51015419723 (`as_of 2026-12-22`, not published); a preview on 5.1.2027 from the same index:
+scale run 51015441214 (judged, certification cancelled: the findings were what we needed).
+Both on main e3984e32 (engine round 5) with this branch's fixes, against main's
+`export-2026-12-19-50956072191`.
+
+**What the new issues bring.** бр. 113 (16.12): the ЗИД на ЗСч (curated, in its recipe since
+18.12). бр. 114 (18.12): КС Решение № 21/2026 on ЗЗ чл. 113а (in the recipe). бр. 115 (22.12):
+the three budget laws for 2027, in force 1.1.2027 (left out of the census as budget laws by
+design), whose ПЗР amend ЗЗО, ЗЗ, ЗЛПХМ, ЗМИ, ЗХУ (НЗОК budget), КСО (ДОО budget), ЗСУ, ЗКН,
+СК and its ЗИД of 2023, ЗРТ, ЗВероизп (state budget); and the ЗИД на ЗХазарта, whose page had
+no text on 22.12 (the crawl leaves бр. 115 open, the watcher lists it as not read). No new
+law in force, no repeal, no law past 10 % failed steps: the 7 automatic acts the budget laws
+amend (ЗХУ, ЗКН, ЗЛПХМ, ЗМИ, ЗРТ, ЗСУ, ЗВероизп) gain 10 steps, all applied; the step
+dossiers are the published batch's 221, unchanged.
+
+**On 22.12.2026** (certified): census 340 in force (327 laws, 12 codes, the Constitution),
+49 curated, 291 automatic, held back ЗДЛ only (no ДВ HTML base), as on main. Curated: 190
+„Вероятно“, 106 „За проверка“, as on main (references 62,522 → 62,530); automatic 371 / 114,
+as on main (steps 63,807 → 63,817). **No finding new, healed or changed** (compare run
+51037538688: 340 acts, 13 provisions with a new version in the 7 acts above): the budget
+laws' steps are in force from 1.1.2027, after the day.
+
+**Preview on 5.1.2027** (uncertified, the same index; what the real move will show before
+its own new issues): curated 190 → **203** „Вероятно“, 106 → 105 „За проверка“, deliberate
+123 → 117; automatic 371 → 370 / 114 → 116, deliberate 183 → 161 (references to text not yet
+in force on 19.12 that is in force on 5.1 are no longer deliberate). 20 new, 7 gone, 1
+changed, every one dated 1.1.2027 except the last:
+
+| finding | what | to review |
+|---|---|---|
+| ППЗДДС чл. 49, ал. 1 (×2); чл. 60, ал. 4, т. 4; чл. 68, ал. 2, т. 1 and ал. 3; чл. 70, ал. 1 and 2; чл. 81, ал. 1, т. 2 → ЗДДС чл. 164, ал. 2; 167, ал. 3; 57, ал. 1; 92, ал. 4 | new, repealed: ЗИД на ЗДДС, ДВ бр. 110/2026, § 5, 21, 56, from 1.1.2027 | real unless the Министерство на финансите amends the ППЗДДС by D: the watcher reports it (amending title) |
+| ЗДДС чл. 93, ал. 1 → чл. 92, ал. 4 | new, repealed (same §) | read § 21 against ДВ |
+| ЗКПО чл. 260о1, ал. 5 → чл. 5, ал. 8 | new, absent: ЗИД на ЗМДТ, бр. 110/2026, ЗР § 21, rewrites ЗКПО чл. 5 from 1.1.2027 | read |
+| ЗПФ ПЗР § 18, т. 1 → чл. 23, ал. 3 | new, repealed: ЗИД на ЗПФ, бр. 112/2026, § 4 | read |
+| КСО чл. 123ч, ал. 2, т. 3 → чл. 123р (×4); чл. 339б, ал. 1 → чл. 324, ал. 2, т. 1; чл. 351, ал. 1, т. 2 → чл. 123³; чл. 213в, ал. 1, т. 1 → чл. 251в, ал. 2 (ambiguous) | new | the ДОО budget law of бр. 115 amends КСО from 1.1.2027 and is not yet in its recipe: take the watcher's hit first, then judge |
+| ЗЛПХМ чл. 266б, ал. 7 → ЗЗО чл. 45, ал. 1б and 1в | new, dangling („За проверка“) | false: the НЗОК budget law writes both, and ЗЗО's recipe lacks it yet |
+| КСО чл. 122а, 192б, 193, 193а, 249; ЗЕВИ чл. 68; ЗПФ чл. 37 | gone (healed on 1.1.2027) | confirm the citing text changed |
+| ЗАДС ПЗР § 12, т. 1 → чл. 18 | changed: repealed → misdirected | a new чл. 18 from 1.1.2027 |
+
+Every new curated finding has no AI verdict yet (`unreviewed`); the 7 gone ones held „holds“
+verdicts. The rows of КСО and ЗЛПХМ show why step 1 comes first: an amendment in force by D
+that a curated recipe lacks makes false findings in every act that cites the new text.
+
+**Fixed for the move** (`scale-asof-dry`, tests `pipeline/tests/test_asof_move.py`):
+
+- `bulk.yml` crawl: a crawl continued from an earlier one kept that crawl's issue list and
+  read no issue published since. The list is now read again from its newest page until a
+  page of known issues (`bulk issues`, `issues.update`).
+- A law's page read before ДВ published its text (бр. 113/2026 on 16.12; бр. 115/2026's ЗИД
+  на ЗХазарта on 22.12) was stored and indexed empty, and its issue marked done for good. Now
+  such a page (`dv.text_missing`: no article, no §) is fetched again on the next read
+  (`dv.fetch_law_text`, `Fetcher.fetch(fresh=True)`); while it is still empty the crawl
+  leaves the issue open and the watcher alerts.
+- `bulk census|batch --as-of`: the census and the recipes are of the batch's day; an issue
+  of the index after it is left out (a crawl newer than the day no longer adds a law
+  promulgated, or drops one repealed, after it).
+- The watcher read the RSS only, which shows the latest issue: an issue between two runs was
+  lost (бр. 113/2026 was off it by 18.12). It now also reads the issue list's last `days`
+  days (default 14; `watch-dv.yml -f days=N`), reads up to 40 laws an issue (was 8), and
+  alerts on a law not read. A decree that names an act in its title („… съгласно изискванията
+  на Закона за счетоводството“, ПМС № 355/2026) is no longer a hit; a title that amends is,
+  from any issuer.
+- A run that named no day judged on today: the watcher's ingest (`murtvi export`), heavy, a
+  batch without `as_of`. The default is now the published export's day
+  (`config.default_as_of`), so after the move the day stays frozen.
+
+Not fixed (known limits): a repeal promulgated before D but in force after it removes the law
+from the census on D; the bulk artifacts last 30 days (crawl 51014638294 until 21.1.2027).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

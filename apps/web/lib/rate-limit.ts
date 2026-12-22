@@ -16,11 +16,12 @@ export interface Limit {
   perMinute: number;
 }
 
-/** Budgets per endpoint; documented in the OpenAPI description and on /za-ai. */
+/** Budgets per endpoint; documented in the OpenAPI description and on /danni#api. */
 export const LIMITS = {
   check: { name: "check", perMinute: 60 },
   checkDecree: { name: "check-decree", perMinute: 20 },
   search: { name: "search", perMinute: 120 },
+  list: { name: "list", perMinute: 120 },
   mcp: { name: "mcp", perMinute: 60 },
   checkout: { name: "checkout", perMinute: 10 },
 } as const satisfies Record<string, Limit>;

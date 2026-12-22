@@ -14,6 +14,7 @@ import { resolveDay } from "@/lib/legal/timeline";
 import { readerHtml, readerPages, shownUnits, type ReaderPage } from "@/lib/reader-html";
 import type { Lang } from "@/lib/trust";
 import { actTitle } from "@/lib/view";
+import { pageMeta } from "@/lib/meta";
 
 /** Rendered per request: the day comes from `?den=`. */
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "reader" });
-  return { title: t("title", { act: act.summary.short }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/tekst`) } };
+  return pageMeta({ title: t("title", { act: act.summary.short }), description: `${act.summary.title}: консолидиран текст с всяка редакция, към коя да е дата.`, path: `/akt/${slug}/tekst` });
 }
 
 /**
@@ -86,12 +87,12 @@ export default async function Reader({ params, searchParams }: { params: Params;
   const base = `${prefix}/akt/${slug}`;
 
   return (
-    <Container className="py-14 print:py-0">
-      <p className="vx-eyebrow print:hidden">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
-      </p>
-      <h1 className="mt-2 max-w-4xl text-[length:var(--text-display-sm)]">{actTitle(act, lang)}</h1>
-      <p className="mt-3 text-[14px] text-text-secondary">
+    <Container className="pt-4 pb-16 md:pt-6 print:py-0">
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary print:hidden">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span> {t("eyebrow")}
+      </nav>
+      <h1 className="mt-1 max-w-4xl t-title">{actTitle(act, lang)}</h1>
+      <p className="mt-1 t-label text-text-secondary">
         {t("onDay", { date: formatDate(day, lang) })}
         {last ? (
           <>
@@ -101,22 +102,22 @@ export default async function Reader({ params, searchParams }: { params: Params;
           </>
         ) : null}
       </p>
-      <form method="get" action={localePath(lang, `/akt/${slug}/tekst`)} className="mt-4 flex flex-wrap items-end gap-3 print:hidden">
+      <form method="get" action={localePath(lang, `/akt/${slug}/tekst`)} className="mt-3 flex flex-wrap items-end gap-2 print:hidden">
         <label>
           <span className="vx-eyebrow">{t("dateLabel")}</span>
           <input
             type="date"
             name="den"
             defaultValue={day}
-            className="vx-clamp mt-1 block h-10 border border-input bg-background px-3 font-mono text-[13px] tabular outline-none focus-visible:border-text-primary"
+            className="ui-input mt-1 block font-mono text-[13px] tabular"
           />
         </label>
-        <button type="submit" className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted">
+        <button type="submit" className="ui-btn">
           {t("show")}
         </button>
         {page ? <input type="hidden" name="chast" value={pageNo} /> : null}
         <PrintButton label={t("print")} />
-        <Link href={`/akt/${slug}/izmenenia`} className="mc-link ml-auto text-[13px]">{t("changes")}</Link>
+        <Link href={`/akt/${slug}/izmenenia`} className="ui-btn ui-btn--ghost">{t("changes")}</Link>
       </form>
       <p className="mt-4 max-w-3xl text-[12.5px] text-text-tertiary">{t("note", { asOf: formatDate(index.asOf, lang) })}</p>
 

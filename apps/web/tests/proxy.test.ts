@@ -20,14 +20,18 @@ describe("share-image paths pass the locale proxy as they are", () => {
 });
 
 describe("cdnCacheable", () => {
-  it("covers unit pages and markdown twins, not act subpages", () => {
+  it("covers act and unit pages and markdown twins, not act subpages", () => {
     expect(cdnCacheable("/akt/zdvp/chl-189z")).toBe(true);
     expect(cdnCacheable("/en/akt/gpk/chl-47/al-7")).toBe(true);
     expect(cdnCacheable("/akt/zpp.md")).toBe(true);
     expect(cdnCacheable("/akt/gpk/tekst")).toBe(false);
     expect(cdnCacheable("/akt/gpk/izmenenia/12225")).toBe(false);
-    expect(cdnCacheable("/akt/gpk")).toBe(false);
+    expect(cdnCacheable("/akt/gpk")).toBe(true);
     expect(cdnCacheable("/")).toBe(false);
+  });
+  it("covers the list pages, whose every filtered view changes only with a deploy", () => {
+    for (const p of ["/aktove", "/komisii", "/pokritie"]) expect(cdnCacheable(p), p).toBe(true);
+    expect(cdnCacheable("/vklyuchete-se")).toBe(false);
   });
 });
 

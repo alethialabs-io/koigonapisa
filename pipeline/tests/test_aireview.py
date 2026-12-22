@@ -280,3 +280,12 @@ def test_the_dossiers_script_cuts_files_by_count_and_size(
         if x
     ]
     assert sorted(r["id"] for r in rows) == sorted(fid for fid, _ in fps.values())
+
+
+def test_the_cap_sentence_is_found_in_the_wording_build_writes_and_in_the_old_one() -> None:
+    new = build._AUTOMATIC_BG
+    assert "проблемът е най-много" in new and "находка" not in new
+    old = new.replace("проблемът", "находката")
+    for text in (f"Нещо. {new}", f"Нещо. {old}"):
+        assert aireview._CAP_RE["bg"].search(text)
+        assert "най-много" not in aireview._swap(text, "bg")

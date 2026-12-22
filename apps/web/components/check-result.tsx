@@ -43,7 +43,7 @@ export function CheckResultView({ result, lang, demo }: { result: CheckResult; l
   const tt = useTranslations("tier");
   const td = useTranslations("decree");
   if (result.type === "empty") return null;
-  const demoNote = demo ? <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t("demo")}</p> : null;
+  const demoNote = demo ? <p className="mt-3 t-meta text-text-tertiary">{t("demo")}</p> : null;
 
   if (result.type === "unparsed") {
     return (

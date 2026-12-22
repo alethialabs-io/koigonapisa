@@ -45,12 +45,12 @@ export default async function ChangesBetween({ params, searchParams }: { params:
   const [from, to] = rangeOf(one(q.ot), one(q.do), getIndex().asOf);
   const changes = changesBetween(act, from, to);
   return (
-    <Container className="py-14">
-      <p className="vx-eyebrow">
-        <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
-        <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>
-      </p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">
+    <Container className="pt-4 pb-16 md:pt-6">
+      <nav aria-label={t("eyebrow")} className="t-label text-text-secondary">
+        <Link href={`/akt/${slug}`} className="hover:text-text-primary">{act.summary.short}</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href={`/akt/${slug}/izmenenia`} className="hover:text-text-primary">{t("eyebrow")}</Link>
+      </nav>
+      <h1 className="mt-1 t-title">
         {t("betweenTitle", { act: act.summary.short, from: formatDate(from, lang), to: formatDate(to, lang) })}
       </h1>
       <RangeForm lang={lang} slug={slug} from={from} to={to} />
@@ -61,7 +61,7 @@ export default async function ChangesBetween({ params, searchParams }: { params:
           <li key={c.unit.slug} className="py-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <Link href={`/akt/${slug}/${c.unit.slug}?den=${to}`} className="mc-link font-medium">{c.unit.label}</Link>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t(`kind.${c.kind}`)}</span>
+              <span className="t-meta text-text-tertiary">{t(`kind.${c.kind}`)}</span>
             </div>
             {c.by.length > 0 ? (
               <p className="mt-1 text-[12.5px] text-text-secondary">

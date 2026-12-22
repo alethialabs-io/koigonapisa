@@ -149,7 +149,7 @@ export function FindingPanel({ f, lang }: { f: Finding; lang: Lang }) {
                 <a href={a.url} className="mc-link" rel="noopener nofollow">
                   {a.fact ?? a.url}
                 </a>
-                <span className="ml-2 font-mono text-[10.5px] uppercase text-text-tertiary">{a.source}</span>
+                <span className="ui-badge ml-2">{a.source}</span>
                 {a.quote ? <blockquote className="mt-1 border-l border-border pl-3 text-text-secondary">„{a.quote}“</blockquote> : null}
               </li>
             ))}
@@ -160,12 +160,25 @@ export function FindingPanel({ f, lang }: { f: Finding; lang: Lang }) {
       <section className="mt-5 rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-4" aria-label={t("trust")}>
         <p className="vx-eyebrow">{t("trust")}</p>
         <p className="mt-2 text-[13.5px]">
-          <strong className="font-medium">{tb.proves.split(":")[0]}:</strong>
-          {tb.proves.slice(tb.proves.indexOf(":") + 1)}
+          {tb.proves.includes(":") ? (
+            <>
+              <strong className="font-medium">{tb.proves.split(":")[0]}:</strong>
+              {tb.proves.slice(tb.proves.indexOf(":") + 1)}
+            </>
+          ) : (
+            tb.proves
+          )}
         </p>
         <p className="mt-1 text-[13.5px]">
-          <strong className="font-medium">{tb.doesNotProve.split(":")[0]}:</strong>
-          {tb.doesNotProve.slice(tb.doesNotProve.indexOf(":") + 1)}
+          {/* A colon marks a lead-in („Lean does not prove: …“); the Bulgarian sentences have none. */}
+          {tb.doesNotProve.includes(":") ? (
+            <>
+              <strong className="font-medium">{tb.doesNotProve.split(":")[0]}:</strong>
+              {tb.doesNotProve.slice(tb.doesNotProve.indexOf(":") + 1)}
+            </>
+          ) : (
+            tb.doesNotProve
+          )}
         </p>
       </section>
 

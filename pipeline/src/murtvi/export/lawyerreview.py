@@ -30,6 +30,10 @@ CONFIRMED_EN = "Two lawyers checked this finding against the State Gazette and c
 
 #: the cap's sentence on a probable finding (export.build); a confirmed finding drops it
 UNREVIEWED_BG = (
+    "Непрегледано от юрист: до първия кръг човешки преглед проблемът е най-много „Вероятно“."
+)
+#: the same sentence as exports before 12.2026 wrote it („находката“), still swapped if met
+UNREVIEWED_BG_BEFORE = (
     "Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“."
 )
 UNREVIEWED_EN = (
@@ -98,7 +102,8 @@ def apply(a: Act, store: Store, units_of: Callable[[str], Mapping[str, Any] | No
         )
         if d.status == "confirmed" and f.tier != "proven" and liftable(f):
             f.tier = "proven"
-            f.explanation.bg = _swap(f.explanation.bg, UNREVIEWED_BG, CONFIRMED_BG)
+            bg = f.explanation.bg.replace(UNREVIEWED_BG_BEFORE, UNREVIEWED_BG)
+            f.explanation.bg = _swap(bg, UNREVIEWED_BG, CONFIRMED_BG)
             f.explanation.en = _swap(f.explanation.en, UNREVIEWED_EN, CONFIRMED_EN)
             lifted += 1
     return lifted

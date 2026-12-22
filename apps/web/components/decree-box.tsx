@@ -98,7 +98,7 @@ export function DecreeBox({ lang, demo, acts, seeds = {} }: { lang: Lang; demo: 
             maxLength={40000}
             spellCheck={false}
             autoComplete="off"
-            className="vx-clamp mt-1.5 block w-full resize-y border border-input bg-background p-3 text-[14px] leading-relaxed outline-none focus-visible:border-text-primary"
+            className="ui-input mt-1.5 block h-auto w-full resize-y p-3 text-[14px] leading-relaxed"
           />
         </label>
         <p className="mt-1.5 text-[12px] text-text-tertiary">{t("privacy")}</p>
@@ -111,13 +111,13 @@ export function DecreeBox({ lang, demo, acts, seeds = {} }: { lang: Lang; demo: 
               value={date}
               onChange={(e) => setDate(e.target.value)}
               aria-describedby="decree-date-hint"
-              className="vx-clamp mt-1.5 block h-11 w-full border border-input bg-background px-3 font-mono text-[13px] tabular outline-none focus-visible:border-text-primary"
+              className="mt-1.5 ui-input ui-input--lg block w-full font-mono text-[13px] tabular"
             />
           </label>
           <button
             type="submit"
             disabled={!text.trim() || pending}
-            className="vx-clamp inline-flex h-11 items-center justify-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+            className="ui-btn ui-btn--primary ui-btn--lg disabled:opacity-50"
           >
             {pending ? t("checking") : t("submit")}
           </button>
@@ -349,7 +349,7 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds 
             {r.dates.map((d, i) => (
               <li key={`${d.iso}-${i}`} className="flex flex-wrap items-baseline gap-x-3">
                 <span className="font-mono tabular">{formatDate(d.iso, lang)}</span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t(`dateKind.${d.kind}`)}</span>
+                <span className="t-meta text-text-tertiary">{t(`dateKind.${d.kind}`)}</span>
                 <span className="text-text-tertiary">…{d.context}…</span>
                 {d.iso !== r.date ? (
                   <button type="button" className="mc-link" onClick={() => onDate(d.iso)}>{t("useDate")}</button>
@@ -383,7 +383,7 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds 
           onChange={(e) => setDecreeNo(e.target.value.slice(0, 80))}
           autoComplete="off"
           spellCheck={false}
-          className="vx-clamp mt-1 block h-9 w-full border border-input bg-transparent px-3 font-mono text-[13px]"
+          className="ui-input mt-1 block w-full font-mono text-[13px]"
         />
         <span className="mt-1 block text-[12px] text-text-tertiary">{t("decreeNoHint")}</span>
       </label>
@@ -393,13 +393,13 @@ export function DecreeResultView({ result, lang, demo, onDate, acts = [], seeds 
         <button
           type="button"
           onClick={() => window.print()}
-          className="vx-clamp inline-flex h-9 items-center gap-2 border border-input px-3.5 text-[13px] font-medium hover:bg-surface-muted"
+          className="ui-btn"
         >
           <Printer className="size-4" aria-hidden="true" />
           {t("print")}
         </button>
       </div>
-      {demo ? <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{tc("demo")}</p> : null}
+      {demo ? <p className="mt-3 t-meta text-text-tertiary">{tc("demo")}</p> : null}
     </article>
   );
 }

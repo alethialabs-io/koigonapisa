@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createContext, Suspense, useCallback, useContext, type ComponentProps, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { resolveDay } from "@/lib/legal/timeline";
@@ -11,15 +11,17 @@ import { resolveDay } from "@/lib/legal/timeline";
 interface DayState {
   day: string;
   asOf: string;
+  /** The page is drawn on the server for its day: a new day is a navigation, not a URL edit. */
+  server?: boolean;
 }
 
 const DayContext = createContext<DayState>({ day: "", asOf: "" });
 
-function DayFromUrl({ asOf, children }: { asOf: string; children: ReactNode }) {
+function DayFromUrl({ asOf, server, children }: { asOf: string; server?: boolean; children: ReactNode }) {
   const params = useSearchParams();
   // `?day=` is accepted too, for links written in English (/labirint?from=…&day=…).
   const day = resolveDay(params.get("den") ?? params.get("day"), asOf);
-  return <DayContext.Provider value={{ day, asOf }}>{children}</DayContext.Provider>;
+  return <DayContext.Provider value={{ day, asOf, server }}>{children}</DayContext.Provider>;
 }
 
 /**
@@ -27,26 +29,30 @@ function DayFromUrl({ asOf, children }: { asOf: string; children: ReactNode }) {
  * HTML is the fallback, rendered at the dataset's evaluation date; in the browser the day is
  * read from the URL.
  */
-export function DayScope({ asOf, children }: { asOf: string; children: ReactNode }) {
+export function DayScope({ asOf, day, children }: { asOf: string; /** Set when the server drew the page for this day. */ day?: string; children: ReactNode }) {
+  const server = day !== undefined;
   return (
-    <Suspense fallback={<DayContext.Provider value={{ day: asOf, asOf }}>{children}</DayContext.Provider>}>
-      <DayFromUrl asOf={asOf}>{children}</DayFromUrl>
+    <Suspense fallback={<DayContext.Provider value={{ day: day ?? asOf, asOf, server }}>{children}</DayContext.Provider>}>
+      <DayFromUrl asOf={asOf} server={server}>{children}</DayFromUrl>
     </Suspense>
   );
 }
 
 export function useDay(): DayState & { setDay: (day: string) => void } {
   const state = useContext(DayContext);
+  const router = useRouter();
   const setDay = useCallback(
     (day: string) => {
       const url = new URL(window.location.href);
       url.searchParams.delete("day");
       if (day === state.asOf) url.searchParams.delete("den");
       else url.searchParams.set("den", day);
-      // Native history calls sync with the App Router's useSearchParams, with no server round trip.
-      window.history.replaceState(null, "", url);
+      // A page drawn on the server for its day asks the server again; elsewhere native history
+      // calls sync with the App Router's useSearchParams, with no server round trip.
+      if (state.server) router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
+      else window.history.replaceState(null, "", url);
     },
-    [state.asOf],
+    [state.asOf, state.server, router],
   );
   return { ...state, setDay };
 }

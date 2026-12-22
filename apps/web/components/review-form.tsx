@@ -63,7 +63,7 @@ export function ReviewForm({
         <p>{t("success", { number: state.number })}</p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           {nextHref ? (
-            <Link href={nextHref} className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+            <Link href={nextHref} className="ui-btn ui-btn--primary ui-btn--lg">
               {t("next")}
             </Link>
           ) : null}
@@ -173,7 +173,7 @@ export function ReviewForm({
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <button type="submit" disabled={pending} className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50">
+      <button type="submit" disabled={pending} className="ui-btn ui-btn--primary ui-btn--lg disabled:opacity-50">
         {pending ? t("submitting") : t("submit")}
       </button>
     </form>

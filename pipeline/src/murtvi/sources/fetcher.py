@@ -92,16 +92,19 @@ class Fetcher:
         body: bytes | None = None,
         content_type: str | None = None,
         session: httpx.Cookies | None = None,
+        fresh: bool = False,
     ) -> Fetched:
         """Cache-first fetch. With a ``session`` the request is always sent (a session
-        cannot be replayed from the store) and its response is stored and pinned as usual."""
+        cannot be replayed from the store) and its response is stored and pinned as usual.
+        ``fresh``: send it even when stored (the page has changed since); the new response
+        is pinned in place of the old."""
         ensure_allowed_host(url)
         if urlsplit(url).scheme not in ("http", "https"):
             raise ValueError(f"unsupported URL scheme: {url!r}")
         method = method.upper()
         body_sha = sha256_hex(body) if body is not None else None
         manifest = self.manifest_for(url)
-        if not self.refresh and session is None:
+        if not self.refresh and not fresh and session is None:
             hit = manifest.lookup(method, url, body_sha)
             if hit is not None and not self.store.has(hit.sha256):
                 if not self.refetch_missing:
@@ -142,8 +145,8 @@ class Fetcher:
             return None
         return Fetched(hit, self.store.get(hit.sha256), cached=True)
 
-    def get(self, url: str) -> Fetched:
-        return self.fetch("GET", url)
+    def get(self, url: str, *, fresh: bool = False) -> Fetched:
+        return self.fetch("GET", url, fresh=fresh)
 
     def post_json(self, url: str, payload: dict[str, Any]) -> Fetched:
         return self.fetch("POST", url, body=json_body(payload), content_type="application/json")

@@ -43,7 +43,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
   const others = third ? d.counted : [];
   const lines = verdictsFor(f.id);
   return (
-    <Container className="py-12">
+    <Container className="pt-4 pb-16 md:pt-6">
       <p className="text-[13px] text-text-secondary">
         <Link href="/za-yuristi" className="mc-link">{t("back")}</Link>
         {pos >= 0 ? <span className="ml-2 font-mono tabular">{t("position", { n: pos + 1, total: q.length })}</span> : null}

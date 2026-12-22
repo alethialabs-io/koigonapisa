@@ -6,7 +6,7 @@ import { localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 
 const input =
-  "vx-clamp mt-1 block h-10 border border-input bg-background px-3 font-mono text-[13px] tabular outline-none focus-visible:border-text-primary";
+  "ui-input mt-1 block font-mono text-[13px] tabular";
 
 /** Two dates to compare; a plain GET form, so it works without JavaScript. */
 export async function RangeForm({ lang, slug, from, to }: { lang: Lang; slug: string; from?: string; to?: string }) {
@@ -21,7 +21,7 @@ export async function RangeForm({ lang, slug, from, to }: { lang: Lang; slug: st
         <span className="vx-eyebrow">{t("toLabel")}</span>
         <input type="date" name="do" defaultValue={to} required className={input} />
       </label>
-      <button type="submit" className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted">
+      <button type="submit" className="ui-btn">
         {t("compare")}
       </button>
     </form>

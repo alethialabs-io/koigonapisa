@@ -60,7 +60,7 @@ export function TokenButton({
         type="submit"
         disabled={pending}
         data-kind={kind}
-        className="vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+        className="ui-btn ui-btn--primary ui-btn--lg disabled:opacity-50"
       >
         {pending ? t("submitting") : label}
       </button>

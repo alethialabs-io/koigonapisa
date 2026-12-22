@@ -374,6 +374,34 @@ def fetch_material(fetcher: Fetcher, id_mat: int) -> tuple[Fetched, Material]:
     return f, parse_material(decode_html(f.content, f.content_type))
 
 
+_PROVISION_RE = re.compile(r"^(?:Чл\.|Член|§)\s*\d")
+
+
+def text_missing(mat: Material) -> bool:
+    """A law's page whose text ДВ has not published yet. ДВ lists a new issue's materials
+    before every text is up: the ЗИД на ЗСч of бр. 113/2026 (16.12.2026) had an empty page
+    until 18.12.2026 (#145). A law has an article or a §; a page with neither, and next to no
+    lines, is not its text."""
+    return len(mat.lines) < 20 and not any(_PROVISION_RE.match(x) for x in mat.lines)
+
+
+def fetch_law_text(fetcher: Fetcher, id_mat: int) -> tuple[Fetched, Material]:
+    """A law's material page, fetched again when the stored copy has no text yet
+    (:func:`text_missing`): a crawl or the watcher that read it too early gets the text once
+    ДВ has published it. Raises :class:`TextNotPublishedError` while it is still missing."""
+    f, mat = fetch_material(fetcher, id_mat)
+    if text_missing(mat) and f.cached:
+        f = fetcher.get(material_url(id_mat), fresh=True)
+        mat = parse_material(decode_html(f.content, f.content_type))
+    if text_missing(mat):
+        raise TextNotPublishedError(f"idMat={id_mat}: ДВ has not published the text yet")
+    return f, mat
+
+
+class TextNotPublishedError(ValueError):
+    """A law's page on dv.parliament.bg without its text (:func:`text_missing`)."""
+
+
 ISSUE_SEARCH_URL = f"{BASE}/broeveList.faces"
 _ISSUE_ROW_RE = re.compile(
     r"\[\['broi_','(\d+)'\],\['idObj','(\d+)'\],\['date_izd_','(\d{4}-\d{2}-\d{2})'\]"

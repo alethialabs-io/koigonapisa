@@ -8,7 +8,9 @@ pages. Each row carries the issue number, the date and the ``idObj`` of its cont
 pages after the first are JSF postbacks (``broi_form:chP``) in the session of the GET that
 served page 1, like the pages of an issue's contents (:func:`murtvi.sources.dv.fetch_issue_all`).
 
-The list changes with every new issue, so it is always read afresh, in one session.
+The list changes with every new issue, so it is always read afresh, in one session. A crawl
+that continues an earlier one reads it again from page 1 until a page holds only issues it
+already knows (:func:`update`): the issues published since are added, the rest kept.
 """
 
 from __future__ import annotations
@@ -112,6 +114,37 @@ def crawl(fetcher: Fetcher, *, max_pages: int | None = None) -> Iterator[Issue]:
         yield from found
 
 
+def update(
+    fetcher: Fetcher, known: list[Issue], *, max_pages: int | None = None
+) -> tuple[list[Issue], list[Issue]]:
+    """(every issue, the ones not in ``known``): the list read from its newest page until a
+    page whose issues are all known. With nothing known, the whole list."""
+    before = {i.id_obj for i in known}
+    ids = set(before)
+    new: list[Issue] = []
+    page: list[Issue] = []
+    for i in crawl(fetcher, max_pages=max_pages):
+        page.append(i)
+        if i.id_obj not in ids:
+            new.append(i)
+            ids.add(i.id_obj)
+        if len(page) == PAGE_SIZE:
+            if before and all(x.id_obj in before for x in page):
+                break
+            page = []
+    return [*known, *new], new
+
+
+def recent(fetcher: Fetcher, since: str) -> list[Issue]:
+    """The issues dated ``since`` (ISO) or later, newest first: the list's first pages."""
+    out: list[Issue] = []
+    for i in crawl(fetcher):
+        if i.date < since:
+            break
+        out.append(i)
+    return out
+
+
 def write(issues: list[Issue], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     seen: set[int] = set()
@@ -127,4 +160,14 @@ def load(path: Path) -> list[Issue]:
     return [Issue(**json.loads(x)) for x in path.read_text(encoding="utf-8").splitlines() if x]
 
 
-__all__ = ["LIST_URL", "Issue", "crawl", "load", "page_body", "parse_list", "write"]
+__all__ = [
+    "LIST_URL",
+    "Issue",
+    "crawl",
+    "load",
+    "page_body",
+    "parse_list",
+    "recent",
+    "update",
+    "write",
+]

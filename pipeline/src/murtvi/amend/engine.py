@@ -930,6 +930,7 @@ class ActState:
             elif zoned.kind == "insert" and zoned.note == "table row":
                 handler = ActState._table_row
             zoned = self._zoned(zoned, change)
+            zoned = self._parted(zoned)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -956,6 +957,44 @@ class ActState:
                 and n.change.type in ("inserted", "renumbered")
             )  # fmt: skip
         return step
+
+    def _parted(self, op: AmendOp) -> AmendOp:
+        """An act whose parts each number their chapters from „Глава първа“ (ЗПБ): a chapter
+        or a раздел named without its part („Наименованието на раздел II от глава втора на
+        Част втора“, ДВ бр. 70/2008, § 37; „В част втора, глава първа наименованието на раздел
+        II“, бр. 100/2010, § 33) is read in the part and chapter the instruction names
+        (precision round 11)."""
+        if not op.targets or not any(
+            len(n.path) > 1 and n.path[0].t == "part" and n.path[1].t == "chapter"
+            for n in self.nodes.values()
+        ):
+            return op
+        part = chap = None
+        if (mp := _PART_NAMED_RE.search(op.raw)) is not None:
+            part = parse_heading(f"част {mp.group(1)}")
+        for mc in _CHAPTER_NAMED_RE.finditer(op.raw):
+            chap = parse_heading(f"глава {mc.group(1)}")
+            break
+        out: list[Path] = []
+        for t in op.targets:
+            if not t or t[0].t not in ("part", "chapter", "section") or self.get(t) is not None:
+                out.append(t)
+                continue
+            segs = [x for x in t if x.t not in ("part", "chapter", "section")]
+            heads = [x for x in t if x.t in ("part", "chapter", "section")]
+            p_ = next((x for x in heads if x.t == "part"), part[0] if part else None)
+            c_ = next((x for x in heads if x.t == "chapter"), None)
+            r_ = next((x for x in heads if x.t == "section"), None)
+            if c_ is None and r_ is not None and chap is not None:
+                c_ = chap[0]
+            if p_ is None or c_ is None:
+                out.append(t)
+                continue
+            cand = (p_, c_, *((r_,) if r_ is not None else ()), *segs)
+            parent_ok = self.get(cand[:-1]) is not None if op.kind == "insert" else True
+            out.append(cand if (self.get(cand) is not None or (op.kind == "insert" and
+                                                                parent_ok)) else t)  # fmt: skip
+        return replace(op, targets=out) if out != list(op.targets) else op
 
     def _zoned(self, op: AmendOp, change: Change | None = None) -> AmendOp:
         """ "В § 1 се правят …" in an amending правилник (ДВ бр. 3/2007, § 11, ППЗДДС): a §
@@ -3605,6 +3644,12 @@ _IN_ACT_TITLE_RE = re.compile(
 
 #: A designator that opens an item of a list ("глава осма", "раздел III", "чл. 220").
 _DESIG_RE = re.compile(r"(?:глава|глави|раздел|раздели|чл\.|ал\.|т\.|§)\s")
+
+
+_ORD_WORD = r"([а-я]+(?:\s+и\s+[а-я]+)?(?:\s+„[а-я]“)?|[IVXLІ]+[а-я]?)"
+#: "от част първа", "на Част втора", "в част трета": the part an instruction names
+_PART_NAMED_RE = re.compile(r"\b[Чч]аст\s+" + _ORD_WORD)
+_CHAPTER_NAMED_RE = re.compile(r"\b[Гг]лава\s+" + _ORD_WORD)
 
 
 def _spaced_otherwise(scope: list[Node], needle: str, op: AmendOp) -> str | None:

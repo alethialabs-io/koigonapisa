@@ -511,6 +511,39 @@ def _split_run_ins(lines: list[str]) -> list[str]:
     return out
 
 
+def _nest_restarted_chapters(act: ParsedAct) -> None:
+    """ЗПБ (ДВ бр. 23/1999): „ЧАСТ ПЪРВА … Глава първа … Глава седма“, „ЧАСТ ВТОРА … Глава
+    първа …“ — numbered parts that each number their chapters from „Глава първа“. Read flat,
+    the chapters of later parts took the slugs of the earlier ones (their headings and the
+    articles' places were wrong); such an act's chapters, and the sections in them, are the
+    chapters of their part, as НК's are of its named parts (precision round 11)."""
+    seen: set[tuple[int, int]] = set()
+    part: ParsedUnit | None = None
+    restart = False
+    for u in act.units:
+        if len(u.path) == 1 and u.path[0].t == "part":
+            part = u
+        elif len(u.path) == 1 and u.path[0].t == "chapter" and part is not None:
+            key = (u.path[0].n, u.path[0].s)
+            if key in seen:
+                restart = True
+                break
+            seen.add(key)
+    if not restart:
+        return
+    part = None
+    latest: dict[str, str] = {}
+    for u in act.units:
+        old = u.slug
+        if u.parent is not None and u.parent in latest:
+            u.parent = latest[u.parent]
+        if len(u.path) == 1 and u.path[0].t == "part":
+            part = u
+        elif u.path and u.path[0].t == "chapter" and part is not None:
+            u.path = (*part.path, *u.path)
+        latest[old] = u.slug
+
+
 def parse_structure(lines: list[str]) -> list[ParsedAct]:
     """Split a material's lines into acts and units."""
     lines = _split_run_ins(lines)
@@ -754,6 +787,7 @@ def parse_structure(lines: list[str]) -> list[ParsedAct]:
             act.closing.append(last.pop())
         if act.amending:
             continue  # an amending act's annexes are not units of the act it amends
+        _nest_restarted_chapters(act)
         taken = {u.slug for u in act.units}
         for x in act.annexes:
             units = annex_units(x)

@@ -52,7 +52,7 @@ export default async function IssueChanges({ params }: { params: Params }) {
   const t = await getTranslations("changes");
   const url = dvIssueUrl(changes.dv);
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <p className="vx-eyebrow">
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
         <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>

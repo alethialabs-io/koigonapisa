@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { SupportForm } from "@/components/support-form";
 import { loadSupporters, stripeReady, TIERS } from "@/lib/support";
+import { pageMeta } from "@/lib/meta";
 
 /** Rendered per request so "payments open" follows the key; Stripe reads are still cached hourly. */
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.support" });
-  return { title: t("title"), description: t("lede") };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/podkrepa" });
 }
 
 const TIER_KEYS = ["supporter", "sponsor", "principal"] as const;
@@ -29,9 +30,8 @@ export default async function Support({ params }: { params: Promise<{ locale: st
   const eur = (n: number) => `${n.toLocaleString("bg-BG")} €`;
 
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <h1 className="max-w-3xl t-title">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
 
       <div className="mt-12 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
         <section aria-labelledby="people-h">

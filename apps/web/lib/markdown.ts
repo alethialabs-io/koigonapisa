@@ -171,7 +171,7 @@ export function llmsTxt(index: Index, acts: Pick<Act, "summary" | "findings">[],
     out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — ${actHeadline(s).defects} findings, ${actHeadline(s).signals} signals`);
   }
   out.push("", "## Docs", "");
-  out.push(`- [Methodology](${SITE_URL}/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/za-ai)`, `- [Downloads](${SITE_URL}/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);
+  out.push(`- [Methodology](${SITE_URL}/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/danni#ai)`, `- [Downloads](${SITE_URL}/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);
   if (opts.full) {
     out.push("", "## All findings", "");
     for (const a of acts) for (const f of a.findings) out.push(findingMarkdown(f, "en", { heading: 3 }), "", findingMarkdown(f, "bg", { heading: 3 }), "");

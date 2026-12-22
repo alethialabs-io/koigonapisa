@@ -45,7 +45,7 @@ export default async function ChangesBetween({ params, searchParams }: { params:
   const [from, to] = rangeOf(one(q.ot), one(q.do), getIndex().asOf);
   const changes = changesBetween(act, from, to);
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <p className="vx-eyebrow">
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
         <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>

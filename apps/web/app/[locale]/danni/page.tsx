@@ -7,11 +7,12 @@ import { Container, JsonLd } from "@/components/marks";
 import { getIndex } from "@/lib/data";
 import { REPO_URL, SITE_URL, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
+import { pageMeta } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.data" });
-  return { title: t("title"), description: t("lede") };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/danni" });
 }
 
 export default async function DataPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -56,7 +57,7 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
     distribution: files.map((f) => ({ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}${f.href}`, name: f.label })),
   };
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <JsonLd data={dataset} />
       <h1 className="t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>

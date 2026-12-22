@@ -4,23 +4,25 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckBox } from "@/components/check-box";
-import { Link } from "@/i18n/navigation";
+import { CheckTabs } from "@/components/check-tabs";
 import { Container } from "@/components/marks";
 import { getDataset, getIndex } from "@/lib/data";
-import { localePath } from "@/lib/format";
 import { checkCitation, todayInSofia } from "@/lib/legal/check";
 import type { Lang } from "@/lib/trust";
 import { checkExample } from "@/lib/view";
+import { pageMeta } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 type Search = Promise<{ q?: string | string[]; den?: string | string[] }>;
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "check" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/proveri") }, robots: { index: false } };
+  // The tool is a page to find; an answer to one query is not.
+  const answer = Boolean(one((await searchParams).q));
+  return { ...pageMeta({ title: t("title"), description: t("lede"), path: "/proveri" }), ...(answer ? { robots: { index: false } } : {}) };
 }
 
 /** The no-JavaScript answer page for the homepage form; with JS the same box answers inline. */
@@ -32,18 +34,15 @@ export default async function CheckPage({ params, searchParams }: { params: Para
   const q = one(sp.q).slice(0, 300);
   const den = one(sp.den);
   const t = await getTranslations("check");
-  const td = await getTranslations("decree");
   const index = getIndex();
   const result = checkCitation(getDataset(), q, den, todayInSofia());
   return (
-    <Container className="py-14">
-      <h1 id="check-h" className="t-title">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
-      <div className="mt-8 max-w-3xl">
+    <Container className="pt-4 pb-16 md:pt-6">
+      <h1 id="check-h" className="t-title">{t("pageTitle")}</h1>
+      <CheckTabs current="/proveri" />
+      <p className="mt-4 max-w-3xl t-label text-text-secondary">{t("lede")}</p>
+      <div className="mt-3 max-w-3xl">
         <CheckBox lang={lang} demo={index.demo} initialQuery={q} initialDate={den} initialResult={result} headingId="check-h" example={checkExample()} />
-        <p className="mt-6 text-[14px]">
-          <Link href="/proveri/np" className="mc-link font-medium">{td("cta")}</Link>
-        </p>
       </div>
     </Container>
   );

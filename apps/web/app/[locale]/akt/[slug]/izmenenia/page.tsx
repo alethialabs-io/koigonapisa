@@ -7,11 +7,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getAct } from "@/lib/data";
-import { formatDate, formatDv, localePath } from "@/lib/format";
+import { formatDate, formatDv } from "@/lib/format";
 import { issueCounts, issueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
 import { actTitle } from "@/lib/view";
 import { RangeForm } from "./range-form";
+import { pageMeta } from "@/lib/meta";
 
 export function generateStaticParams() {
   return [];
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "changes" });
-  return { title: t("listTitle", { act: act.summary.short }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/izmenenia`) } };
+  return pageMeta({ title: t("listTitle", { act: act.summary.short }), description: `${act.summary.title}: всяко изменение в Държавен вестник.`, path: `/akt/${slug}/izmenenia` });
 }
 
 /** Every ДВ issue that changed the act, newest first, each linking to its word-level diff. */
@@ -39,7 +40,7 @@ export default async function ChangesList({ params }: { params: Params }) {
   const t = await getTranslations("changes");
   const rows = issueCounts(act);
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <p className="vx-eyebrow">
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
       </p>

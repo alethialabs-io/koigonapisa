@@ -14,6 +14,7 @@ import { resolveDay } from "@/lib/legal/timeline";
 import { readerHtml, readerPages, shownUnits, type ReaderPage } from "@/lib/reader-html";
 import type { Lang } from "@/lib/trust";
 import { actTitle } from "@/lib/view";
+import { pageMeta } from "@/lib/meta";
 
 /** Rendered per request: the day comes from `?den=`. */
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "reader" });
-  return { title: t("title", { act: act.summary.short }), alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/tekst`) } };
+  return pageMeta({ title: t("title", { act: act.summary.short }), description: `${act.summary.title}: консолидиран текст с всяка редакция, към коя да е дата.`, path: `/akt/${slug}/tekst` });
 }
 
 /**
@@ -86,7 +87,7 @@ export default async function Reader({ params, searchParams }: { params: Params;
   const base = `${prefix}/akt/${slug}`;
 
   return (
-    <Container className="py-14 print:py-0">
+    <Container className="pt-4 pb-16 md:pt-6 print:py-0">
       <p className="vx-eyebrow print:hidden">
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
       </p>

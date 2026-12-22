@@ -23,6 +23,11 @@ describe("/labirint is gone (#146): every old link lands on the page that answer
     expect(go("/labirint", "from=<script>")).toBe("/aktove");
     expect(go("/labirint", "from=//evil.example")).toBe("/aktove");
   });
+  it("sends pages merged in the redo to the page that took them in", () => {
+    expect(go("/prinos")).toBe("/vklyuchete-se#zadachi");
+    expect(go("/prinos/")).toBe("/vklyuchete-se#zadachi");
+    expect(go("/za-ai")).toBe("/danni#ai");
+  });
   it("leaves other paths alone", () => {
     expect(go("/aktove")).toBeNull();
     expect(go("/labirinth")).toBeNull();

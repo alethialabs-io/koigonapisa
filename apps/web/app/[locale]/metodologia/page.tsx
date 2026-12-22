@@ -8,11 +8,12 @@ import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { getIndex } from "@/lib/data";
 import { TIER_DEFINITION, trustBoundary, type Lang } from "@/lib/trust";
+import { pageMeta } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.method" });
-  return { title: t("title"), description: t("lede") };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/metodologia" });
 }
 
 export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,9 +25,8 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const tb = trustBoundary("repealed", "proven", lang);
   const deliberate = getIndex().totals.deliberate;
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <h1 className="t-title">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
       <div className="vx-prose mt-12 max-w-3xl">
         <h2>{t("s1")}</h2>
         <p>{t("p1")}</p>

@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyButton } from "@/components/copy-button";
 import { Container } from "@/components/marks";
 import { REPO_URL } from "@/lib/format";
+import { pageMeta } from "@/lib/meta";
 
 /** Screenshots of the live site, taken by .github/workflows/screenshots.yml (#72). */
 const SHOTS = ["home", "act", "ranking", "reader", "decree-check"] as const;
@@ -16,7 +17,7 @@ const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as cons
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.about" });
-  return { title: t("title"), description: t("p1") };
+  return pageMeta({ title: t("title"), description: t("p1"), path: "/za-proekta" });
 }
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,7 +25,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
   setRequestLocale(locale);
   const t = await getTranslations("pages.about");
   return (
-    <Container className="py-14">
+    <Container className="pt-4 pb-16 md:pt-6">
       <h1 className="t-title">{t("title")}</h1>
       <div className="vx-prose mt-8 max-w-3xl">
         <p>{t("p1")}</p>

@@ -317,3 +317,18 @@ def test_thousands_in_words_or_in_figures() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["chl-30"] == "Таксата е 400 000 лв. годишно."
+
+
+def test_new_articles_opened_on_the_instructions_line() -> None:
+    """ДВ бр. 114/2003, § 11 on ЗЗВВХВС: „Създават се чл. 7а, 7б, 7в, 7г, 7д и 7е: „Чл. 7а.
+    При договори …“ on one line, чл. 7б – 7е below. Before, only чл. 7а was made, the step
+    passed, and the later steps on чл. 7б – 7е failed (17 of them)."""
+    st, steps = _run(
+        ["Чл. 7. Седем.", "Чл. 8. Осем."],
+        ["§ 1. Създават се чл. 7а, 7б и 7в: „Чл. 7а. При договори.", "Чл. 7б. (1) Втори.",
+         "(2) Още.", "Чл. 7в. Трети.“", "§ 2. Член 8 се изменя така:", "„Чл. 8. Нов.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["chl-7a"] == "При договори." and live["chl-7b/al-2"] == "Още."
+    assert live["chl-7v"] == "Трети." and live["chl-8"] == "Нов."

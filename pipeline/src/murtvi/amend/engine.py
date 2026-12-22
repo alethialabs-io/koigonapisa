@@ -2946,7 +2946,7 @@ class ActState:
         if (
             not op.targets[0][:-1]
             and RANK[op.targets[0][0].t] > 0
-            and (zm := re.search(r"\b[Вв]\s+(\w+\s+разпоредба)\s+се\s+създава", op.raw))
+            and (zm := re.search(r"\b[Вв]\s+(\w+\s+разпоредб[аи])\s+се\s+създава", op.raw))
         ):
             # "В допълнителната разпоредба се създава т. 13" (ДВ бр. 108/2023, § 10): the
             # one § of that zone
@@ -2954,6 +2954,15 @@ class ActState:
             secs = [n.path for n in self.nodes.values()
                     if len(n.path) == 1 and n.path[0].t == "sec" and n.path[0].zone == z
                     and n.status == "live"]  # fmt: skip
+            if z is not None and len(secs) > 1 and op.targets[0][0].t == "item":
+                # "В допълнителните разпоредби се създава т. 28:" (ДВ бр. 54/2012, § 203, ЗЕВИ;
+                # бр. 22/2009, § 9, ЗЗХТ): the § whose points end just before it (precision
+                # round 11)
+                first = op.targets[0][0]
+                secs = [x for x in secs
+                        if self.live((*x, first.model_copy(update={"n": first.n - 1, "s": 0})))
+                        is not None
+                        and self.live((*x, first)) is None]  # fmt: skip
             if z is not None and len(secs) == 1:
                 op = replace(op, targets=[(*secs[0], *t) for t in op.targets])
         if (

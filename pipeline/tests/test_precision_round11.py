@@ -239,3 +239,26 @@ def test_parts_that_number_their_chapters_anew() -> None:
     assert h["chast-2/glava-1"] == "ОБЩИ ПРАВИЛА"
     assert h["chast-1/glava-3"] == "ОТПАДЪЦИ"
     assert st.nodes["chl-2a"].parent == "chast-1/glava-3"
+
+
+def test_a_point_created_in_the_supplementary_provisions() -> None:
+    """ДВ бр. 54/2012, § 203 on ЗЕВИ: „В допълнителните разпоредби се създава т. 28:“ — the ДР
+    has several §§; the point goes on the § whose points end at т. 27."""
+    st, steps = _run(
+        ["Чл. 1. Едно.", "Допълнителни разпоредби",
+         "§ 1. По смисъла на закона:", "1. „Едно“ е едно.", "2. „Две“ е две.",
+         "§ 2. Законът въвежда директива."],
+        ["§ 1. В допълнителните разпоредби се създава т. 3:", "„3. „Три“ е три.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["dr/par-1/t-3"] == "„Три“ е три."
+
+
+def test_a_latin_letter_for_a_cyrillic_one() -> None:
+    """ДВ бр. 102/2015, § 1 on ЗЗВВХВС: „Буква „e“ се изменя така:“ with a Latin „e“."""
+    st, steps = _run(
+        ["Чл. 1. Видове:", "а) едно;", "б) две;", "в) три;", "г) четири;", "д) пет;", "е) шест."],
+        ["§ 1. В чл. 1 буква „e“ се изменя така:", "„е) нова.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1/b-e"] == "нова."

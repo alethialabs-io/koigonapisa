@@ -2068,6 +2068,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
     text = _UNITS_STRUCK_RE.sub(r"\g<u> се отменя\g<t>", text)
+    # "В чл. 190г, т. 1 се създава буква „o“:" (ДВ бр. 23/2021 on ЗЗП), "Буква „e“ се изменя
+    # така:" (бр. 102/2015 on ЗЗВВХВС): a Latin look-alike for the Cyrillic letter
+    text = regex.sub(r"(?<=\b[Бб]укв[аи]\s+„)[aeopcxyk](?=“)",
+                     lambda m: "аеорсхук"["aeopcxyk".index(m[0])], text)
     # "Създава се нова ал. 3: ,,(3) В срока по ал. 1 …“" (ДВ бр. 24/2018 on ЗБЛД, бр. 97/2017
     # on ЗТМТМ): two commas typed for the opening quote
     text = _COMMAS_QUOTE_RE.sub("„", text)

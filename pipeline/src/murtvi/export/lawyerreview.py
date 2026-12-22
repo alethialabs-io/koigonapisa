@@ -88,7 +88,7 @@ def apply(a: Act, store: Store, units_of: Callable[[str], Mapping[str, Any] | No
         d = lawyers.decide(now)
         names = lawyers.public_names(d.confirm, store.registry)
         f.lawyers = LawyerReview(
-            status=d.status,  # type: ignore[arg-type]
+            status=d.status,
             confirm=len(d.confirm),
             dispute=len(d.dispute),
             unclear=len(d.unclear),

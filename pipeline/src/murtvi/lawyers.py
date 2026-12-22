@@ -181,7 +181,9 @@ def public_names(reviewers: Sequence[str], registry: Mapping[str, Any]) -> list[
 # --------------------------------------------------------------------------- the report
 
 
-def answers(per_finding: Mapping[str, Sequence[Verdict]]) -> tuple[list[review.Item], list[review.Answer]]:
+def answers(
+    per_finding: Mapping[str, Sequence[Verdict]],
+) -> tuple[list[review.Item], list[review.Answer]]:
     """The verdicts as a review round (murtvi.review): the first two lawyers on a finding are
     ``first`` and ``second``, an adjudication is ``adjudicator``; later ones are left out of κ
     (and of the final verdict, unless they adjudicate)."""

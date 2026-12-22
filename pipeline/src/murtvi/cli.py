@@ -20,7 +20,7 @@ from typing import Annotated, Any
 
 import typer
 
-from murtvi import blast, config, review, watch
+from murtvi import blast, config, lawyers, review, watch
 from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
@@ -536,8 +536,6 @@ def review_lawyers(
     ] = Path("data/reviews"),
 ) -> None:
     """κ, per-kind precision and statuses from the lawyers' verdicts (docs/REVIEW-LAWYERS.md)."""
-    from murtvi import lawyers
-
     registry = lawyers.load_registry(reviews / "lawyers.json")
     _emit(lawyers.report(lawyers.load_verdicts(reviews / "lawyer-verdicts.json"), registry))
 

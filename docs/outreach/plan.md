@@ -9,6 +9,33 @@ Files:
 - [`templates/`](templates/README.md) – the messages, the two hooks and the figures.
 - `docs/launch/top10-DRAFT.md` – the „Топ 10“ report draft (#66).
 
+## Contacts
+
+`contacts.csv`: 217 rows, compiled 22.12.2026 from each organisation's own site. Columns:
+`segment, institution, unit, person, contact, source_url, priority, status, notes`.
+
+| Segment | Rows | Of which A |
+|---|---:|---:|
+| faculty (9 universities with an accredited Право programme) | 35 | 22 |
+| media-national | 58 | 49 |
+| media-regional | 23 | 0 |
+| parliament (13 committees, НС units, МП, КС, strategy.bg) | 24 | 5 |
+| bar (ВАдвС, 27 колегии, other professional bodies) | 34 | 5 |
+| ngo | 17 | 7 |
+| civic-tech | 6 | 0 |
+| legal-tech | 2 | 0 |
+| international (Lean, Lexifina, Lean Law Map, rules-as-code) | 14 | 3 |
+| archives (the pre-1989 and ДВ бр. 20/1999 letters) | 4 | 3 |
+
+- `person` holds a public professional role only (78 rows), always with the newsroom's or
+  institution's published address, or the person's author page.
+- 26 rows say „not verified“ in `notes`: the site blocked reading or published no address. Their
+  `contact` is the contact page. Check them by hand before sending; the Plovdiv bar (A) is one.
+- Many колегии publish an abv.bg or gmail box as their official address on vas.bg; those are kept
+  and marked.
+- Committee 3621 belongs to the 51st НС; `/komisii` still lists it (#70).
+- Priority C: likely defunct or superseded (Legal World, Code for Bulgaria).
+
 ## Rules
 
 1. **The owner sends every message.** Nothing is sent, posted or submitted by an agent. An agent

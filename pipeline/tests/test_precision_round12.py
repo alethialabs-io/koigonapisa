@@ -166,3 +166,19 @@ def test_new_points_go_on_after_a_term_left_unopened() -> None:
     live = _live(st)
     assert live["dr/par-1/t-2"] == "Две“ е второто."
     assert live["dr/par-1/t-3"] == "„Три“ е третото."
+
+
+def test_new_text_opened_with_a_closing_quote() -> None:
+    """ДВ бр. 102/2005, § 2, т. 2 on ЗАП чл. 12б, ал. 1: „се създава изречение второ:“ and
+    the new text on the next line opened with „“ “: the sentence and its points were lost,
+    and the steps on those points since."""
+    st, steps = _run(
+        ["Чл. 1. (1) Превозът се извършва по наредба.", "(2) Друго."],
+        ["§ 1. В чл. 1, ал. 1 се създава изречение второ:",
+         "“ Наредбата не се прилага за превоз на:",
+         "1. пътници за собствена сметка;",
+         "2. товари до 1,5 тона.“",
+         "§ 2. В чл. 1, ал. 1, т. 2 числото „1,5“ се заменя с „3,5“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1/al-1/t-2"] == "товари до 3,5 тона."

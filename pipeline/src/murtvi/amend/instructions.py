@@ -472,6 +472,17 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
             stack = []
             zone = None
             continue
+        if (
+            depth <= 0
+            and stack
+            and not stack[-1].payload
+            and stack[-1].text.rstrip().endswith(":")
+            and re.match(r"^[“”]\s*[А-Я]", line)
+        ):
+            # "2. В чл. 12б, ал. 1 се създава изречение второ:" / "“ Наредбата не се прилага за
+            # превоз на:" / "1. пътници …" (ДВ бр. 102/2005, § 2 on ЗАП): the new text's opening
+            # quote typed the wrong way round
+            line = "„" + line[1:].lstrip()
         if line.startswith("„") and stack:
             stack[-1].payload.append(line)
             depth = _stray_close(lines, i, stack, _quote_balance(line))

@@ -45,9 +45,9 @@ export default async function SearchPage({ params, searchParams }: { params: Par
           placeholder={t("placeholder")}
           autoComplete="off"
           maxLength={200}
-          className="vx-clamp block h-11 flex-1 border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-text-primary"
+          className="ui-input ui-input--lg block flex-1 text-[15px]"
         />
-        <button type="submit" className="vx-clamp inline-flex h-11 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+        <button type="submit" className="ui-btn ui-btn--primary ui-btn--lg">
           {t("submit")}
         </button>
       </form>
@@ -72,7 +72,7 @@ export default async function SearchPage({ params, searchParams }: { params: Par
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <Link href={`/akt/${h.act}/${h.slug}`} className="mc-link font-medium">{`${h.label} ${lang === "bg" ? "от" : "of"} ${h.short}`}</Link>
                   {h.heading ? <span className="text-[13px] text-text-secondary">{h.heading}</span> : null}
-                  {h.historic ? <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t("historic")}</span> : null}
+                  {h.historic ? <span className="t-meta text-text-tertiary">{t("historic")}</span> : null}
                 </div>
                 <p className="mc-text mt-1.5 text-[13.5px] text-text-secondary">{h.snippet}</p>
               </li>

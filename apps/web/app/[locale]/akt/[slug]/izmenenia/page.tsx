@@ -43,7 +43,7 @@ export default async function ChangesList({ params }: { params: Params }) {
       <p className="vx-eyebrow">
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
       </p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("listTitle", { act: act.summary.short })}</h1>
+      <h1 className="mt-2 t-title">{t("listTitle", { act: act.summary.short })}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("listLede", { title: actTitle(act, lang) })}</p>
       <h2 className="mt-8 text-[15px] font-medium">{t("betweenHeading")}</h2>
       <RangeForm lang={lang} slug={slug} />

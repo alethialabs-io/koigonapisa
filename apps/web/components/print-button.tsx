@@ -11,7 +11,7 @@ export function PrintButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.print()}
-      className="vx-clamp inline-flex h-10 items-center gap-2 border border-input px-4 text-[13px] font-medium hover:bg-surface-muted print:hidden"
+      className="ui-btn print:hidden"
     >
       <Printer className="size-4" aria-hidden="true" />
       {label}

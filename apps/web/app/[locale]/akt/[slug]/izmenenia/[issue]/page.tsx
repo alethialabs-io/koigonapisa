@@ -57,7 +57,7 @@ export default async function IssueChanges({ params }: { params: Params }) {
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
         <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>
       </p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("issueTitle", { dv: formatDv(changes.dv, lang), act: act.summary.short })}</h1>
+      <h1 className="mt-2 t-title">{t("issueTitle", { dv: formatDv(changes.dv, lang), act: act.summary.short })}</h1>
       {changes.change ? <p className="mt-3 max-w-2xl text-text-secondary">{changes.change}</p> : null}
       <p className="mt-2 text-[13px] text-text-secondary">
         {formatDate(changes.dv.date, lang)} ·{" "}
@@ -69,7 +69,7 @@ export default async function IssueChanges({ params }: { params: Params }) {
           <li key={c.unit.slug} className="py-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <Link href={`/akt/${slug}/${c.unit.slug}?den=${c.from}`} className="mc-link font-medium">{c.unit.label}</Link>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t(`kind.${c.kind}`)}</span>
+              <span className="t-meta text-text-tertiary">{t(`kind.${c.kind}`)}</span>
               <span className="font-mono text-[11.5px] tabular text-text-tertiary">{t("from", { date: formatDate(c.from, lang) })}</span>
             </div>
             {c.by ? <p className="mt-1 text-[12.5px] text-text-secondary">{c.by}</p> : null}

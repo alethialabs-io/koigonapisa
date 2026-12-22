@@ -27,7 +27,7 @@ export default async function CorrectionsPage({ params }: { params: Params }) {
   const acts = new Map(getIndex().acts.map((a) => [a.slug, a.short]));
   return (
     <Container className="py-14">
-      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
       <p className="mt-2 max-w-2xl text-[13px] text-text-tertiary">{t("report")}</p>
       <ol className="mt-10 max-w-4xl divide-y divide-border border-y border-border">

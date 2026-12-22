@@ -59,7 +59,7 @@ async function FindingSummary({ id, lang }: { id: string; lang: Lang }) {
 }
 
 const BUTTON =
-  "vx-clamp inline-flex h-10 items-center bg-primary px-5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90";
+  "ui-btn ui-btn--primary ui-btn--lg";
 const SHOWN = 30;
 
 const href = (id: string, act: string) => `/pregled?target=${encodeURIComponent(id)}${act ? `&akt=${act}` : ""}`;
@@ -137,7 +137,7 @@ export default async function ReviewPage({
   if (!target) {
     return (
       <Container className="py-14">
-        <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+        <h1 className="t-title">{t("title")}</h1>
         <p className="mt-3 max-w-2xl text-text-secondary">{t("queueLede")}</p>
         <Queue act={act} />
       </Container>
@@ -154,7 +154,7 @@ export default async function ReviewPage({
         </Link>
         {pos >= 0 ? <span className="ml-2 tabular">{t("position", { n: pos + 1, total: queue.length })}</span> : null}
       </p>
-      <h1 className="mt-3 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="mt-3 t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
       {known ? <FindingSummary id={target} lang={locale as Lang} /> : null}
       <div className="mt-10 max-w-2xl">

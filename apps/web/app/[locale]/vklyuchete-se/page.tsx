@@ -32,7 +32,7 @@ export default async function Join({ params }: { params: Promise<{ locale: strin
   ];
   return (
     <Container className="py-14">
-      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
 
       <section className="mt-10 max-w-3xl rounded-[var(--radius-md)] border border-border-strong bg-surface-sunken p-6">
@@ -44,7 +44,7 @@ export default async function Join({ params }: { params: Promise<{ locale: strin
       </section>
 
       <section className="mt-14 max-w-3xl" aria-labelledby="work-h">
-        <h2 id="work-h" className="text-xl tracking-tight">{t("workTitle")}</h2>
+        <h2 id="work-h" className="t-heading">{t("workTitle")}</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {WORK.map((w) => (
             <li key={w.key} className="mc-panel p-5">
@@ -61,7 +61,7 @@ export default async function Join({ params }: { params: Promise<{ locale: strin
       </section>
 
       <section className="mt-14 max-w-3xl" aria-labelledby="steps-h">
-        <h2 id="steps-h" className="text-xl tracking-tight">{t("stepsTitle")}</h2>
+        <h2 id="steps-h" className="t-heading">{t("stepsTitle")}</h2>
         <ol className="mt-5 space-y-4">
           {steps.map((s, i) => (
             <li key={s} className="grid grid-cols-[2rem_1fr] gap-3">
@@ -76,7 +76,7 @@ export default async function Join({ params }: { params: Promise<{ locale: strin
       </section>
 
       <section className="mt-14 max-w-3xl" aria-labelledby="after-h">
-        <h2 id="after-h" className="text-xl tracking-tight">{t("afterTitle")}</h2>
+        <h2 id="after-h" className="t-heading">{t("afterTitle")}</h2>
         <ul className="mt-5 space-y-2 text-[14px] text-text-secondary">
           {after.map((a) => (
             <li key={a} className="flex gap-3">

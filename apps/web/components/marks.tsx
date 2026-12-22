@@ -36,7 +36,7 @@ export function SectionTitle({ eyebrow, title, id }: { eyebrow?: ReactNode; titl
   return (
     <div className="mb-4">
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className="mt-1 text-xl tracking-tight">
+      <h2 id={id} className="mt-1 t-heading">
         {title}
       </h2>
     </div>

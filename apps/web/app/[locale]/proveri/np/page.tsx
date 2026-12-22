@@ -35,7 +35,7 @@ export default async function DecreePage({ params }: { params: Params }) {
     <Container className="py-14 print:py-0">
       <h1
         id="decree-h"
-        className="text-[length:var(--text-display-sm)] print:hidden"
+        className="t-title print:hidden"
       >
         {t("title")}
       </h1>

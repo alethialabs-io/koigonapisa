@@ -10,7 +10,7 @@ export default async function NotFound() {
   return (
     <div className="vx-wrap py-24">
       <p className="vx-eyebrow">404</p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="mt-2 t-title">{t("title")}</h1>
       <p className="mt-3 max-w-prose text-text-secondary">{t("text")}</p>
       <p className="mt-6">
         <Link href="/" className="mc-link">{nav("home")}</Link>

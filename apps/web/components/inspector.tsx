@@ -149,7 +149,7 @@ export function FindingPanel({ f, lang }: { f: Finding; lang: Lang }) {
                 <a href={a.url} className="mc-link" rel="noopener nofollow">
                   {a.fact ?? a.url}
                 </a>
-                <span className="ml-2 font-mono text-[10.5px] uppercase text-text-tertiary">{a.source}</span>
+                <span className="ui-badge ml-2">{a.source}</span>
                 {a.quote ? <blockquote className="mt-1 border-l border-border pl-3 text-text-secondary">„{a.quote}“</blockquote> : null}
               </li>
             ))}

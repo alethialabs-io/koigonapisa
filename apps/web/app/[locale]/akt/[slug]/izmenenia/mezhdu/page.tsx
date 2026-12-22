@@ -50,7 +50,7 @@ export default async function ChangesBetween({ params, searchParams }: { params:
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> ·{" "}
         <Link href={`/akt/${slug}/izmenenia`} className="mc-link">{t("eyebrow")}</Link>
       </p>
-      <h1 className="mt-2 text-[length:var(--text-display-sm)]">
+      <h1 className="mt-2 t-title">
         {t("betweenTitle", { act: act.summary.short, from: formatDate(from, lang), to: formatDate(to, lang) })}
       </h1>
       <RangeForm lang={lang} slug={slug} from={from} to={to} />
@@ -61,7 +61,7 @@ export default async function ChangesBetween({ params, searchParams }: { params:
           <li key={c.unit.slug} className="py-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <Link href={`/akt/${slug}/${c.unit.slug}?den=${to}`} className="mc-link font-medium">{c.unit.label}</Link>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">{t(`kind.${c.kind}`)}</span>
+              <span className="t-meta text-text-tertiary">{t(`kind.${c.kind}`)}</span>
             </div>
             {c.by.length > 0 ? (
               <p className="mt-1 text-[12.5px] text-text-secondary">

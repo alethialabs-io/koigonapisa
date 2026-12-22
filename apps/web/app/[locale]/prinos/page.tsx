@@ -39,7 +39,7 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
 
   return (
     <Container className="py-14">
-      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
       <p className="mt-4 text-[14px]">
         <Link href="/vklyuchete-se" className="mc-link">{t("howTo")}</Link>
@@ -57,7 +57,7 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
             if (rows.length === 0) return null;
             return (
               <section key={k} className="mt-10 max-w-5xl" aria-labelledby={`k-${k}`}>
-                <h2 id={`k-${k}`} className="text-xl tracking-tight">{t(`kind_${k}`)}</h2>
+                <h2 id={`k-${k}`} className="t-heading">{t(`kind_${k}`)}</h2>
                 <p className="mt-1 text-[13px] text-text-secondary">{t(`kind_${k}Text`)}</p>
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[720px] text-[14px]">
@@ -97,7 +97,7 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
           })}
 
           <section className="mt-16 max-w-5xl" aria-labelledby="people-h">
-            <h2 id="people-h" className="text-xl tracking-tight">{t("people")}</h2>
+            <h2 id="people-h" className="t-heading">{t("people")}</h2>
             <p className="mt-1 text-[13px] text-text-secondary">{t("peopleText")}</p>
             <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 md:grid-cols-3">
               {data.people.map((p) => (
@@ -113,7 +113,7 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
           </section>
 
           <section className="mt-12 max-w-5xl" aria-labelledby="lawyers-h">
-            <h2 id="lawyers-h" className="text-xl tracking-tight">{t("lawyers")}</h2>
+            <h2 id="lawyers-h" className="t-heading">{t("lawyers")}</h2>
             <p className="mt-1 text-[13px] text-text-secondary">{t("lawyersText")}</p>
             {data.reviewers.named.length === 0 && data.reviewers.anonymous === 0 ? (
               <p className="mt-4 text-[14px]">

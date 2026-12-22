@@ -30,12 +30,12 @@ export default async function Support({ params }: { params: Promise<{ locale: st
 
   return (
     <Container className="py-14">
-      <h1 className="max-w-3xl text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="max-w-3xl t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
 
       <div className="mt-12 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
         <section aria-labelledby="people-h">
-          <h2 id="people-h" className="text-xl tracking-tight mb-5">{t("peopleTitle")}</h2>
+          <h2 id="people-h" className="t-heading mb-5">{t("peopleTitle")}</h2>
           <SupportForm
             open={open}
             labels={{
@@ -77,7 +77,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
       </div>
 
       <section className="mt-20 max-w-5xl" aria-labelledby="org-h">
-        <h2 id="org-h" className="text-xl tracking-tight">{t("orgTitle")}</h2>
+        <h2 id="org-h" className="t-heading">{t("orgTitle")}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {TIER_KEYS.map((k) => (
             <article key={k} className={`mc-panel flex flex-col p-6 ${k === "principal" ? "border-[var(--ink)]" : ""}`}>
@@ -97,7 +97,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
               <div className="mt-6">
                 <a
                   href={`https://github.com/alethialabs-io/koigonapisa/issues/new?title=${encodeURIComponent(`Организация: ${t(`${k}Name`)}`)}`}
-                  className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted"
+                  className="ui-btn"
                   rel="noopener"
                 >
                   {t("tierPay")}

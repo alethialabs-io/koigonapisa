@@ -37,7 +37,7 @@ export default async function CheckPage({ params, searchParams }: { params: Para
   const result = checkCitation(getDataset(), q, den, todayInSofia());
   return (
     <Container className="py-14">
-      <h1 id="check-h" className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 id="check-h" className="t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
       <div className="mt-8 max-w-3xl">
         <CheckBox lang={lang} demo={index.demo} initialQuery={q} initialDate={den} initialResult={result} headingId="check-h" example={checkExample()} />

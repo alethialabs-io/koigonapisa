@@ -58,16 +58,16 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
   return (
     <Container className="py-14">
       <JsonLd data={dataset} />
-      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="t-title">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-text-secondary">{t("lede")}</p>
 
-      <h2 className="mt-12 text-xl tracking-tight">{t("releases")}</h2>
+      <h2 className="mt-12 t-heading">{t("releases")}</h2>
       <p className="mt-2 max-w-2xl text-text-secondary">
         {t("releasesNote")}{" "}
         <a href={`${REPO_URL}/releases`} className="mc-link">GitHub Releases</a>
       </p>
 
-      <h2 className="mt-12 text-xl tracking-tight">{t("files")}</h2>
+      <h2 className="mt-12 t-heading">{t("files")}</h2>
       <ul className="mt-4 max-w-3xl divide-y divide-border border-y border-border">
         {files.map((f) => (
           <li key={f.href} className="flex flex-wrap items-center justify-between gap-2 py-3 text-[14px]">
@@ -77,7 +77,7 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
         ))}
       </ul>
 
-      <h2 id="ai" className="mt-14 scroll-mt-20 text-xl tracking-tight">{ta("title")}</h2>
+      <h2 id="ai" className="mt-14 scroll-mt-20 t-heading">{ta("title")}</h2>
       <p className="mt-2 max-w-2xl text-text-secondary">{ta("lede")}</p>
       <div className="mt-6 grid max-w-5xl gap-6 md:grid-cols-2">
         {blocks.map((b) => (

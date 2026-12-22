@@ -49,7 +49,7 @@ export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" 
       <li>
         {isContainer ? (
           <p className="mt-4 text-[13px] font-medium text-text-primary">
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-tertiary">{u.label}</span> {u.heading}
+            <span className="t-meta text-text-tertiary">{u.label}</span> {u.heading}
           </p>
         ) : (
           <div className="flex items-center justify-between gap-3 border-b border-border-faint py-1.5" style={{ paddingLeft: depth * 16 }}>
@@ -93,7 +93,7 @@ export function ActTree({ act, targets }: { act: Pick<Act, "units" | "findings" 
             <details open={problems > 0}>
               <summary className="flex cursor-pointer items-baseline justify-between gap-3 py-2.5 text-[13.5px]">
                 <span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-tertiary">{u.label}</span>{" "}
+                  <span className="t-meta text-text-tertiary">{u.label}</span>{" "}
                   <span className="font-medium">{u.heading}</span>
                 </span>
                 <span className="shrink-0 text-[12.5px] tabular text-text-secondary">
@@ -123,7 +123,7 @@ export function ActFindings({ act, targets, lang }: { act: Pick<Act, "findings" 
   const active = activeFindings(act.findings, act.references, targets, day).sort((a, b) => (TIER_RANK[a.tier] ?? 3) - (TIER_RANK[b.tier] ?? 3));
   return (
     <section id="findings" aria-labelledby="findings-h" className="scroll-mt-20">
-      <h2 id="findings-h" className="text-xl tracking-tight">
+      <h2 id="findings-h" className="t-heading">
         {t("findingsOnDay", { date: formatDate(day, lang) })}
       </h2>
       {active.length === 0 ? (
@@ -163,7 +163,7 @@ export function TimelineStrip({ act, effective: eff0, lang }: { act: Pick<Act, "
   return (
     <section aria-labelledby="timeline-h">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="timeline-h" className="text-xl tracking-tight">
+        <h2 id="timeline-h" className="t-heading">
           {t("timeline")}
         </h2>
         <Link href={`/akt/${slug}/izmenenia`} className="mc-link text-[13px]">{tc("all")}</Link>

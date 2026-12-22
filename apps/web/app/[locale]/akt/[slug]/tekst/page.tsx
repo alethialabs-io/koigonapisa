@@ -90,7 +90,7 @@ export default async function Reader({ params, searchParams }: { params: Params;
       <p className="vx-eyebrow print:hidden">
         <Link href={`/akt/${slug}`} className="mc-link">{act.summary.short}</Link> · {t("eyebrow")}
       </p>
-      <h1 className="mt-2 max-w-4xl text-[length:var(--text-display-sm)]">{actTitle(act, lang)}</h1>
+      <h1 className="mt-2 max-w-4xl t-title">{actTitle(act, lang)}</h1>
       <p className="mt-3 text-[14px] text-text-secondary">
         {t("onDay", { date: formatDate(day, lang) })}
         {last ? (
@@ -108,10 +108,10 @@ export default async function Reader({ params, searchParams }: { params: Params;
             type="date"
             name="den"
             defaultValue={day}
-            className="vx-clamp mt-1 block h-10 border border-input bg-background px-3 font-mono text-[13px] tabular outline-none focus-visible:border-text-primary"
+            className="ui-input mt-1 block font-mono text-[13px] tabular"
           />
         </label>
-        <button type="submit" className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted">
+        <button type="submit" className="ui-btn">
           {t("show")}
         </button>
         {page ? <input type="hidden" name="chast" value={pageNo} /> : null}

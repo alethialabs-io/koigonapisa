@@ -25,14 +25,14 @@ export default async function About({ params }: { params: Promise<{ locale: stri
   const t = await getTranslations("pages.about");
   return (
     <Container className="py-14">
-      <h1 className="text-[length:var(--text-display-sm)]">{t("title")}</h1>
+      <h1 className="t-title">{t("title")}</h1>
       <div className="vx-prose mt-8 max-w-3xl">
         <p>{t("p1")}</p>
         <p>{t("p2")}</p>
         <p>{t("p3")}</p>
       </div>
       <section id="pomognete" aria-labelledby="help-h" className="mt-12 max-w-5xl scroll-mt-20">
-        <h2 id="help-h" className="text-xl tracking-tight">{t("helpTitle")}</h2>
+        <h2 id="help-h" className="t-heading">{t("helpTitle")}</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {([
             ["/pregled", "helpLawyer"],

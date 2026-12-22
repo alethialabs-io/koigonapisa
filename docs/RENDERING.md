@@ -12,9 +12,11 @@ SPDX-License-Identifier: CC0-1.0
 | Route | Prerendered | Otherwise |
 |---|---|---|
 | Shell pages (home, lists, about, API docs, feeds, sitemap) | all | – |
-| Act front page, change list, Markdown twin, JSON download | every act | – |
+| Change list, Markdown twin, JSON download | every act | – |
+| Act front page, per day (`?den=`) | none | first request, then [the page cache](#the-page-cache) |
 | Finding page, Open Graph and Twitter images, Markdown twin | the first `PRERENDER_FINDINGS` (150): proven, then probable, then signal, newest break first | rendered on first request, then cached |
-| Unit (provision) pages and their Markdown twins | none | first request |
+| Unit (provision) pages, per day (`?den=`) | none | first request, then [the page cache](#the-page-cache) |
+| Markdown twins of units | none | first request |
 | Text of an act on a day, ДВ issue diffs, two-date diffs | none | first request (two-date diff: per request, not indexed) |
 
 The rules live in `apps/web/lib/render-budget.ts`. `tests/render-budget.test.ts` fails
@@ -52,6 +54,31 @@ first 150 render on demand.
 1. Lower `PRERENDER_FINDINGS`: finding routes are the only part that is not tied to acts.
 2. Stop prerendering the Markdown twins of acts (`app/md`): agents ask for few of them.
 3. Prerender act front pages only for acts with findings; the rest render on first request.
+
+## The page cache
+
+The act page and the provision pages are drawn on the server for their day (docs/DESIGN.md
+„Performance budget“). Drawing ЗСВ's page takes about 70 ms on a 4-core runner and up to 2 s on
+the site's one vCPU, so they are not drawn per request: each is rendered on its first request and
+then served from Next's page cache (ISR with `dynamicParams`, no revalidation: the export changes
+only with a deploy, which starts a new container).
+
+- **A day is a path.** Next caches pages by path, not query, so `proxy.ts` rewrites
+  `/akt/{slug}[/{unit…}]?den={day}` to the route `/akt/{slug}/den/{day}[/{unit…}]`
+  (`lib/act-day.ts`); the address bar keeps `?den=`, and the route asked for directly redirects
+  to it. Without `?den=` the page is the export's day. Each exact day is its own entry: the page
+  shows the day chosen, so days are not merged into the version that applies.
+- **Memory only, bounded.** `cacheMaxMemorySize` is `MURTVI_PAGE_CACHE_MB` (default 160 MB,
+  counted as HTML characters plus RSC bytes, so up to about twice that in RSS) and
+  `experimental.isrFlushToDisk` is off: nothing is written to the container's disk, where
+  every day of every act and unit would pile up. The least recently used page goes first. With
+  the act LRU (`MURTVI_ACT_CACHE_MB`, 128 MB of JSON) this stays well inside the 1 GiB heap.
+  ЗСВ's page is about 2.5 MB in the cache, a provision page 0.2–0.5 MB.
+- **Per replica.** Each container has its own cache, so the first request for a page on a
+  replica renders it (as before); every later one is a cache hit.
+- **Headers.** Act and provision pages carry `Cache-Control: public, max-age=0, s-maxage=86400`
+  (browsers keep them and revalidate with the ETag; a CDN may keep them a day) and
+  `CDN-Cache-Control` as before (`lib/cdn-cache.ts`).
 
 ## Memory: the data layer (#137)
 

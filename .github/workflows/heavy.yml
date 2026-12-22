@@ -212,6 +212,12 @@ jobs:
             set -- $first
             echo "| \`$p\` | $1 | $2 | $warm | $3 |" | tee -a "$GITHUB_STEP_SUMMARY"
           done
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          for p in /akt/zsv "/akt/zsv?den=2015-01-01" /akt/zsv/chl-201; do
+            echo "$p" | tee -a "$GITHUB_STEP_SUMMARY"
+            curl -s -o /dev/null -D - "http://localhost:3020$p" | grep -iE '^(cache-control|cdn-cache-control|x-nextjs-cache|etag):' | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Link check (internal links, provisions sampled)
         continue-on-error: true
         run: |

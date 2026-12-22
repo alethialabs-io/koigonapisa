@@ -9,14 +9,13 @@ import { commitUrl, CORRECTIONS, testUrl } from "@/lib/corrections";
 import { getIndex } from "@/lib/data";
 import { formatDate, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
-import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "corrections" });
-  return withSocial({ title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/popravki") } });
+  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/popravki") } };
 }
 
 /** „Поправки“: every confirmed reading error, how it was fixed, and the test that keeps it fixed. */

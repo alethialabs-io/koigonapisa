@@ -17,7 +17,6 @@ import { versionAt } from "@/lib/legal/timeline";
 import { slugAlias } from "@/lib/slug-alias";
 import type { Lang } from "@/lib/trust";
 import { actTitle, findingsUnder, refsUnder, scrubberLabels, stopsForAct, targetHrefs, targetsFor, unitsUnder } from "@/lib/view";
-import { withSocial } from "@/lib/meta";
 
 /**
  * Unit pages render per request and are cached by the CDN (proxy.ts sets CDN-Cache-Control),
@@ -36,14 +35,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const unit = act?.units.find((u) => u.slug === unitSlug);
   if (!act || !unit) return {};
   const lang = locale as Lang;
-  return withSocial({
+  return {
     title: `${unit.label} ${lang === "bg" ? "от" : "of"} ${act.summary.short}`,
     description: versionAt(unit, getIndex().asOf)?.text?.slice(0, 180),
     alternates: {
       canonical: localePath(lang, `/akt/${slug}/${unitSlug}`),
       types: { "text/markdown": localePath(lang, `/akt/${slug}/${unitSlug}.md`) },
     },
-  });
+  };
 }
 
 export default async function ProvisionPage({ params }: { params: Params }) {

@@ -9,7 +9,6 @@ import { getSearchIndex } from "@/lib/data";
 import { localePath } from "@/lib/format";
 import { search } from "@/lib/search";
 import type { Lang } from "@/lib/trust";
-import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 type Search = Promise<{ q?: string | string[]; str?: string | string[] }>;
@@ -19,7 +18,7 @@ const PAGE = 20;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "search" });
-  return withSocial({ title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/tarsene") }, robots: { index: false } });
+  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/tarsene") }, robots: { index: false } };
 }
 
 /** Full-text search: a plain GET form, server-rendered; a citation jumps to the provision. */

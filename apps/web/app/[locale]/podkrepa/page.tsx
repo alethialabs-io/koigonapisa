@@ -6,7 +6,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { SupportForm } from "@/components/support-form";
 import { loadSupporters, stripeReady, TIERS } from "@/lib/support";
-import { withSocial } from "@/lib/meta";
 
 /** Rendered per request so "payments open" follows the key; Stripe reads are still cached hourly. */
 export const dynamic = "force-dynamic";
@@ -14,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.support" });
-  return withSocial({ title: t("title"), description: t("lede") }, "/podkrepa");
+  return { title: t("title"), description: t("lede") };
 }
 
 const TIER_KEYS = ["supporter", "sponsor", "principal"] as const;

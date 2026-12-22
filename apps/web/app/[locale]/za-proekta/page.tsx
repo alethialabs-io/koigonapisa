@@ -8,7 +8,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyButton } from "@/components/copy-button";
 import { Container } from "@/components/marks";
 import { REPO_URL } from "@/lib/format";
-import { withSocial } from "@/lib/meta";
 
 /** Screenshots of the live site, taken by .github/workflows/screenshots.yml (#72). */
 const SHOTS = ["home", "act", "ranking", "reader", "decree-check"] as const;
@@ -17,7 +16,7 @@ const LOGOS = ["lockup-dark", "lockup-light", "mark-dark", "mark-light"] as cons
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.about" });
-  return withSocial({ title: t("title"), description: t("p1") }, "/za-proekta");
+  return { title: t("title"), description: t("p1") };
 }
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {

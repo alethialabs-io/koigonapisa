@@ -9,7 +9,6 @@ import { Link } from "@/i18n/navigation";
 import { loadContribute, type WorkItem, type WorkKind } from "@/lib/contribute";
 import { SITE_URL } from "@/lib/format";
 import { REPO } from "@/lib/join";
-import { withSocial } from "@/lib/meta";
 
 /** GitHub is read at most once an hour. */
 export const revalidate = 3600;
@@ -17,7 +16,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.contribute" });
-  return withSocial({ title: t("title"), description: t("lede") }, "/prinos");
+  return { title: t("title"), description: t("lede") };
 }
 
 const KINDS: WorkKind[] = ["act", "review", "pipeline", "first"];

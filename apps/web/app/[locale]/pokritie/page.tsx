@@ -28,7 +28,6 @@ import {
   type RawQuery,
 } from "@/lib/list-query";
 import type { Lang } from "@/lib/trust";
-import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 
@@ -41,7 +40,7 @@ const stepsOf = (slug: string) => getConsolidation(slug)?.steps ?? 0;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "coverage" });
-  return withSocial({ title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/pokritie") } });
+  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/pokritie") } };
 }
 
 /**

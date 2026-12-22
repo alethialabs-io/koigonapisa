@@ -8,12 +8,11 @@ import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { SITE_URL } from "@/lib/format";
 import { REPO, WORK, workUrl } from "@/lib/join";
-import { withSocial } from "@/lib/meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.join" });
-  return withSocial({ title: t("title"), description: t("lede") }, "/vklyuchete-se");
+  return { title: t("title"), description: t("lede") };
 }
 
 export default async function Join({ params }: { params: Promise<{ locale: string }> }) {

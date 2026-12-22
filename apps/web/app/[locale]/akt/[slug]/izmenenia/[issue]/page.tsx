@@ -12,7 +12,6 @@ import { formatDate, formatDv, localePath } from "@/lib/format";
 import { dvIssueUrl } from "@/lib/legal/check";
 import { changesInIssue, parseIssueKey } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
-import { withSocial } from "@/lib/meta";
 
 export function generateStaticParams() {
   return [];
@@ -36,10 +35,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!hit) return {};
   const lang = locale as Lang;
   const t = await getTranslations({ locale, namespace: "changes" });
-  return withSocial({
+  return {
     title: t("issueTitle", { dv: formatDv(hit.changes.dv, lang), act: hit.act.summary.short }),
     alternates: { canonical: localePath(lang, `/akt/${slug}/izmenenia/${issue}`) },
-  });
+  };
 }
 
 /** What one ДВ issue changed in one act: provision by provision, word by word, with the source. */

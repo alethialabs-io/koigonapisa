@@ -12,7 +12,6 @@ import { formatDate, formatDv, localePath } from "@/lib/format";
 import { changesBetween, issueKey, rangeOf } from "@/lib/legal/changes";
 import type { Lang } from "@/lib/trust";
 import { RangeForm } from "../range-form";
-import { withSocial } from "@/lib/meta";
 
 /** Rendered per request: the two days come from `?ot=` and `?do=`. */
 export const dynamic = "force-dynamic";
@@ -27,11 +26,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const act = getAct(slug);
   if (!act) return {};
   const t = await getTranslations({ locale, namespace: "changes" });
-  return withSocial({
+  return {
     title: t("betweenMetaTitle", { act: act.summary.short }),
     alternates: { canonical: localePath(locale as Lang, `/akt/${slug}/izmenenia/mezhdu`) },
     robots: { index: false },
-  });
+  };
 }
 
 /** What changed in an act between any two days: provision by provision, word by word. */

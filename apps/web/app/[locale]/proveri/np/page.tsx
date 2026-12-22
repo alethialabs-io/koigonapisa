@@ -9,7 +9,6 @@ import { getActsLight, getIndex, knownFrom } from "@/lib/data";
 import { actNames } from "@/lib/legal/check";
 import { localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
-import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 
@@ -20,11 +19,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "decree" });
-  return withSocial({
+  return {
     title: t("title"),
     description: t("lede"),
     alternates: { canonical: localePath(locale as Lang, "/proveri/np") },
-  });
+  };
 }
 
 /** „Провери наказателно постановление“: paste a decree, check every provision it cites. */

@@ -26,14 +26,13 @@ import {
   type RawQuery,
 } from "@/lib/list-query";
 import type { Lang } from "@/lib/trust";
-import { withSocial } from "@/lib/meta";
 
 type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "acts" });
-  return withSocial({ title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/aktove") } });
+  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/aktove") } };
 }
 
 /** Every act, filtered, sorted and paged by the query (docs/DESIGN.md). */

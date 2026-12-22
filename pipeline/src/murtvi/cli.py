@@ -529,5 +529,18 @@ def review_score(
     _emit(review.score(items, ans))
 
 
+@review_app.command("lawyers")
+def review_lawyers(
+    reviews: Annotated[
+        Path, typer.Argument(help="data/reviews: lawyers.json and lawyer-verdicts.json.")
+    ] = Path("data/reviews"),
+) -> None:
+    """κ, per-kind precision and statuses from the lawyers' verdicts (docs/REVIEW-LAWYERS.md)."""
+    from murtvi import lawyers
+
+    registry = lawyers.load_registry(reviews / "lawyers.json")
+    _emit(lawyers.report(lawyers.load_verdicts(reviews / "lawyer-verdicts.json"), registry))
+
+
 if __name__ == "__main__":  # pragma: no cover
     app()

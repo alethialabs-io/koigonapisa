@@ -490,7 +490,11 @@ _ZONE_OF_ACT_RE = regex.compile(
     regex.IGNORECASE,
 )
 _SENT_MENTION_RE = regex.compile(
-    r"изречени[ея]\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)", regex.IGNORECASE
+    r"изречени[ея]\s+(?P<w>първо|второ|трето|четвърто|пето|шесто|последно)"
+    # "в изречение първо и второ думите „6 месеца“ се заменят с „18 месеца“" (ДВ бр.
+    # 115/2026, § 17, т. 5, б. „з“, ЗЗО чл. 45, ал. 29д): the words in both sentences
+    r"(?:\s+и\s+(?P<w2>второ|трето|четвърто|пето|шесто|последно))?",
+    regex.IGNORECASE,
 )
 _KW_START = regex.compile(
     r"(?<![\w.])(?:чл\.|член|ал\.|алинея|алинеи|т\.|точка|точки|б\.|буква|букви|подб\.|подбуква"
@@ -2881,9 +2885,12 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 kw["targets"] = [_merge(prev_targets[-1], p) for p in _expand(cits)]
         elif kind == "insert" and "targets" not in kw:
             kw["targets"] = []
+        also: str | None = None  # a second sentence named with the first
         if kind != "insert" and "sentence" not in kw:
             if sm is not None:
                 kw["sentence"] = sm.group("w").lower()
+                if sm.group("w2") and kind in ("replace-words", "delete-words", "insert-words"):
+                    also = sm.group("w2").lower()
             elif not cits and prev_targets is not None:
                 kw["sentence"] = prev_sentence
         if kind == "insert" and kw.get("sentence"):
@@ -2907,6 +2914,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                 # that глава
                 kw["targets"] = [_merge(ctx.path, hp)]
         o = op(kind, **kw)
+        if also is not None:
+            # the same words in the other sentence: words changed in one sentence leave the
+            # sentences' numbering as it was
+            op(kind, **{**kw, "sentence": also})
         prev_targets = list(o.to) if kind == "renumber" else list(o.targets)
         prev_sentence = o.sentence
         prev_heading = o.heading

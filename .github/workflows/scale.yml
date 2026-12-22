@@ -8,7 +8,7 @@
 # export  — export <acts> (in corpus order) sharded by act, then certify it, sharded
 # compare — the certified export of scale run <from_run> against <compare>'s export
 # sample  — a precision sample of the automatic acts' „Вероятно“ findings in the certified export
-#           of scale run <from_run> (seed, n; pool=finer: those „Вероятно“ under the finer rule
+#           of scale run <from_run> (acts: only those involving these automatic acts, or kind:pravilnik; seed, n; pool=finer: those „Вероятно“ under the finer rule
 #           even with the cap on, and n_signal of the others), with the ДВ lines on each target;
 #           <data_run> is the scale run whose scale-data (recipes, raw store) built that export
 # dossiers — one dossier per finding of export release <release> (default: data/export.json's), for
@@ -209,7 +209,7 @@ jobs:
           mkdir -p "$W/sample"
           uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
             --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n }}" \
-            --pool "${{ needs.params.outputs.pool }}" \
+            --pool "${{ needs.params.outputs.pool }}" --acts "${{ needs.params.outputs.acts }}" \
             --out "$W/sample/sample.md" --ids "$W/sample/sample.json"
           cat "$W/sample/sample.json"
           echo "=== sample.md"; cat "$W/sample/sample.md"
@@ -217,7 +217,8 @@ jobs:
           if [ "${{ needs.params.outputs.n_signal }}" != 0 ]; then
             uv run python ../scripts/precision-sample.py --export "$W/export" --data "$W/data" \
               --seed "${{ needs.params.outputs.seed }}" --n "${{ needs.params.outputs.n_signal }}" \
-              --pool signal --out "$W/sample/signal.md" --ids "$W/sample/signal.json"
+              --pool signal --acts "${{ needs.params.outputs.acts }}" \
+              --out "$W/sample/signal.md" --ids "$W/sample/signal.json"
             cat "$W/sample/signal.json"
             echo "=== signal.md"; cat "$W/sample/signal.md"
           fi

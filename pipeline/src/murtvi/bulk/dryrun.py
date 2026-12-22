@@ -24,6 +24,7 @@ import yaml
 from murtvi.bulk.census import Act, InForce
 from murtvi.bulk.pre2003 import FIRST_YEAR
 from murtvi.bulk.recipes import Generated, generate
+from murtvi.bulk.regs import material_short
 from murtvi.bulk.scan import name_key
 from murtvi.legal.alphabet import transliterate
 from murtvi.sources import dv
@@ -361,7 +362,8 @@ def add_regs(
             "base": {"idMat": b["idMat"], "idObj": b["idObj"], "parliament": None},
             "amendments": [
                 {"idMat": a["idMat"], "idObj": a["idObj"], "parliament": None,
-                 "short": a["short"], "act": a["title"], **({"ks": True} if a.get("ks") else {})}
+                 "short": a.get("short") or material_short(a["title"]), "act": a["title"],
+                 **({"ks": True} if a.get("ks") else {})}
                 for a in ams
             ],
             "complete": {

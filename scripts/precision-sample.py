@@ -172,10 +172,17 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--ids", type=Path, required=True)
     ap.add_argument("--pool", choices=["probable", "finer", "signal"], default="probable")
+    ap.add_argument("--acts", default="", help="only findings that involve these automatic acts "
+                    "(slugs, space-separated; „kind:pravilnik“: every automatic act of that kind)")
     a = ap.parse_args()
 
     index = json.loads((a.export / "index.json").read_text("utf-8"))
     auto = [s["slug"] for s in index["acts"] if s.get("curation") == "automatic"]
+    if a.acts.strip():
+        want = set(a.acts.split())
+        kinds = {w.split(":", 1)[1] for w in want if w.startswith("kind:")}
+        auto = [s["slug"] for s in index["acts"] if s.get("curation") == "automatic"
+                and (s["slug"] in want or s.get("kind") in kinds)]
     cache: dict[str, Any] = {}
     if a.pool == "probable":
         cands = sorted((f for s in auto for f in (load_act(a.export, s, cache) or {}).get("findings", [])

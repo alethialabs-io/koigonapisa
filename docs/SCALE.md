@@ -2083,6 +2083,128 @@ Left: ЗМДТ's 30 (бр. 103/1999, § 10, a list of units under one replacemen
 § 23, „текстът до края се заменя с“; бр. 56/2002, § 6, a раздел of a глава replaced; бр.
 94/2005 and later, words of the 2003 – 2005 tourism rules); ЗДЛ.
 
+## Precision round 11 (`scale-precision-11`)
+
+The automatic laws' failed amendment steps: 1437 in `export-2026-12-19-50881489132` (290
+automatic acts), 1474 on main's `export-2026-12-19-50956072191` (291, with ЗМДТ published by
+engine round 5). Ranked by count and share with the diagnose job (`job=diagnose acts=automatic`,
+`scripts/failed-steps.py --automatic`: every automatic act with a failed step, a table of
+failed, superseded, steps and share). The largest: КТК 95 (29.4 %), ЗБСППМН 51, ЗОСИ 45, ЗПБ
+44, ЗМПВВППРБ 43, ЗТТСТИ 39, ЗЗВВХВС 48, ЗЕС 38, ЗАПСМП 38, ЗПУ 35, ЗДТ 30, ЗЕ 29. By cause:
+„text not found“ 355, „op kind 'unparsed'“ 264, a target that does not exist 240 (mostly a
+cascade of one miss), „the words … before the earliest text held are unknown“ 207 (КТК 78,
+ЗОСИ 44, ЗБСППМН 39, ЗДТ 29, ЗА (1988) 19: acts whose earliest text is not held; nothing to
+apply them to). Each rule below is general and tested (`pipeline/tests/test_precision_round11.py`),
+each read against ДВ; the laws named are where it was found. ЗМДТ, ЗАПСМП чл. 57, ЗТТСТИ бр.
+33/2000, § 17 and ЗС were left to engine round 5.
+
+Base texts:
+
+- **ЗЕ чл. 35** (ДВ бр. 107/2003): „(1) … енергийната ефективност. (2) За разходи по ал. 1 се
+  приемат: 1. …“ on one line: ал. 2 was lost and its points went under ал. 1; the 13 steps on
+  чл. 35, ал. 2 since 2007 failed. An алинея run into the line of the one before is split
+  (when it is numbered on, outside quotes).
+- **ЗПБ** (ДВ бр. 23/1999): „ЧАСТ ПЪРВА … Глава първа … Глава седма“, „ЧАСТ ВТОРА … Глава
+  първа …“ — numbered parts that each number their chapters anew. Read flat, the chapters of
+  later parts took the slugs of the earlier ones (chapter headings of част трета stood over
+  част първа's articles). The chapters, and their раздели, nest in their part now; an
+  instruction is read in the part and chapter it names („Заглавието на глава шеста от част
+  първа“, „Наименованието на раздел II от глава втора на Част втора“, „В част втора, глава
+  първа наименованието на раздел II“, „В част първа се създава глава осма с чл. 22а – 22к“).
+
+Wordings of the amending laws:
+
+- **The text to the end** in more wordings: „се поставя точка, а текстът до края се
+  заличава“, „запетаята се заменя с точка и текстът докрая се заличава“, „запетаята след
+  думата „средства“ се заменя с точка и текстът до края …“ (ЗОбС чл. 67), „запетаята се
+  заличава и текстът до края …“, „запетаята и текстът докрая се заличават“, „изразът до края“,
+  „след цифрата „2“ текстът докрая …“; „думите до края на изречението“ end that sentence only
+  (ЗАДС т. 45).
+- **Units struck out** are repealed: „В чл. 8, ал. 2 т. 1 и 3 се заличават.“, „Буква „б“ се
+  заличава.“; **an ordinal sentence**: „първото изречение се заличава“ (ЗМСМА чл. 40).
+- **Words after words struck out**: „след думите „т. 1, 2, 3“ числото „4“ се заличава“
+  (ЗМСМА), „след думата „други“ се заличава думата „финансови““ (ЗМСФТРОМУ); not when more is
+  done there („предлогът „на“ се заличава, поставя се запетая и се добавя …“, ЗБР чл. 100).
+- **A conjunction that gives way to a comma and words**: „след думите „т. 1 и 3“ съюзът „и“
+  се заличава, поставя се запетая и се добавя „данни за …““ (ЗОБВВПИ чл. 95а, ал. 2). Main
+  deleted the conjunction and silently left the comma and the words out.
+- **The word after the anchor gives way**: „след думите „допитване до населението“ се заличава
+  думата „от“ и се добавя „чрез референдум или подписка на населението в““ (ДВ бр. 154/1998 on
+  ЗАТУРБ чл. 17, ал. 1, т. 2). Main deleted the anchor words themselves.
+- **Both commas**: „думите „които не са български граждани“ и запетаята пред и след тях се
+  заличават“ (ДВ бр. 34/2019 on ЗДПУ чл. 20, т. 8; ЗМИП ДР § 1, т. 12, б. „в“; ЗВ (2002) чл.
+  29, ал. 3; ЗБЛД ПЗР § 9г): main left one comma („Европейския съюз, и членовете“).
+- **A conjunction after a new comma**: „точката и запетаята се заменят със запетая и се добавя
+  съюзът „и““ (ЗМ (1998) чл. 127), „след думите „по МКСУ“ точката се заменя със запетая и се
+  добавя съюзът „и““ (ЗМГО); with words other than a conjunction the sentence keeps its full
+  stop (ЗАПСМП чл. 38, ал. 4).
+- **Lists**: „думите „Българската народна банка“ и думата „банката“ се заменят с „БНБ““ (ВЗ),
+  „думите „…“, както и думите „…“ се заличават“ (ЗЕ), „думите „…“, думите „…“ и думите „…“ се
+  заличават“ (ЗОСОИ); never across two edits („думите „А“ се заменят с „Б“, думите „В“ …“)
+  nor for „запетаята пред думата „левове“ и думата „левове““ (ЗМ (1998) чл. 243).
+- **Words with the commas before and after them**: „думите „наричано по-нататък „Решение за
+  приемане на еврото“ и запетаята пред и след тях се заличават“ (ЗВЕРБ чл. 3).
+- **A conjunction added at the end**: „В т. 3 накрая се поставя запетая и се добавя съюзът
+  „или““ (ЗКПО чл. 182, ал. 1, т. 3) drops the point's full stop: „…, или“.
+- **A раздел named alone among several глави**: „Наименованието на раздел V се изменя така:
+  „Държавен надзор върху дейността по доброволно здравно осигуряване““ (ДВ бр. 8/2003, § 12
+  on ЗЗО) is the раздел V бр. 107/2002, § 77 created in глава трета. Main renamed глава
+  втора's раздел V „Здравноосигурителни вноски“ instead; a раздел renumbered with its new name
+  on the next line („… става раздел III и наименованието му се изменя така:“) is read too.
+- **A раздел created by its name alone**: „След чл. 107з се създава раздел II с наименование
+  „Административни наказания“.“ (ЗАДС), „след чл. 112 се създава нов раздел IV „…“.“
+  (ЗМПВВППРБ): the name is the heading, the раздел is of its article's глава. **A раздел
+  renumbered by its name**: „Досегашният раздел IV „Пристанищна администрация“ с чл. 113 - 115
+  става раздел V.“, „Досегашният раздел V „…“ става раздел VII „…“.“ (ЗМПВВППРБ), in the one
+  глава that has it, the new name with it.
+- **A heading created for an article**: „В чл. 49д се създава заглавие: „…““ (ЗПОО),
+  „Създава се заглавие: „Правомощия на кметовете на общини“.“ (ЗАПСМП чл. 94р).
+- **A new lead-in keeps the points**: „§ 3. В чл. 2: 1. Текстът се изменя така: „… в една от
+  следните категории:“ 2. В т. 4 …“ (ДВ бр. 114/2003 on ЗЗВВХВС): the whole article was
+  replaced, its points lost, and the 14 steps on them failed.
+- **New articles opened on the instruction's line**: „Създават се чл. 7а, 7б, 7в, 7г, 7д и 7е:
+  „Чл. 7а. При договори …“ (ДВ бр. 114/2003 on ЗЗВВХВС): only чл. 7а was made and the step
+  passed; чл. 7б – 7е and the 17 steps on them since were lost.
+- **New алинеи run on in one line of new text**: „се създава § 4в: ,,§ 4в. (1) … (2) … (3) …
+  (4) …“ (ДВ бр. 55/2018 on ЗВ).
+- **A point created in the ДР**: „В допълнителните разпоредби се създава т. 28:“ (ЗЕВИ, ЗЗХТ,
+  ЗППМ, ЗПООПЗПЕС): on the § whose points end just before it.
+- Slips: „,,(3) …“ for „„(3) …“ (ЗБЛД, ЗТМТМ, ЗУЕС), „са заличава“, „думите„чл.“,
+  „се добавя и „и 2““ (ЗЕС, ЗТИП, ЗХ), „означението „кг““ (ЗЧАВ), „предлогът „за““ in front
+  (ЗВ), „се добавят думите „…““ with no place (ЗМСМА), „се поставя тире, добавя се „…“ и се
+  поставя запетая“ (ЗЕС, ЗЗХТ), „запетайка“ (ЗЗТ), „Точка 4 изменя така“ (ЗЗП), a quote
+  typed the wrong way round („думите “ 300 до 1000““, „„чл. 37, ал. 1 „се заменят“, ЗТИП,
+  ЗВД), the opening quote left out („се заменят с § 1, т. 12““), a Latin look-alike letter
+  („буква „o““, ЗЗП; „Буква „e““, ЗЗВВХВС), „В чл. 67 текстът става ал. 1.“ (ЗРТ).
+
+Read against the text, not only the counts: every curated unit whose text differed from main's
+in the round's third batch (scale run 51025386101; 21 curated acts) and every automatic unit
+that lost words. Fixed before the final batch: „след думите „97а“ се добавя „97б“ и се поставя
+запетая“ (ДВ бр. 105/2014 on ЗДДС чл. 101, ал. 8) puts the comma before the added words, as the
+engine always did; a rule of this round that put it after them took commas out of ЗКИ, ЗДвП,
+КСО, ЗПФИ, ЗП, ЗППЦК, ЗОП, ЗООС, ЗОВСРБ and АПК, and is gone. „думите „за целите на чл. 24, ал.
+2, т. 1, буква „в“ се заличават“ (ЗДДФЛ ДР § 1, т. 24) are words, not буква „в“ struck out;
+„последното изречение“ stays the engine's (ЗМИП чл. 108, ал. 6); КЗ's chapters, which run on
+through its parts, stay flat.
+
+The engine:
+
+- **Words spaced otherwise in the text**, once in the unit: „в занаятчийско предприятие“ in a
+  scan's „взанаятчийско предприятие“ (ЗЗ (2001) чл. 45), „Резолюция A.974(24)“ for the text's
+  „A.974 (24)“ (КТК), „125/255“ for „125/ 255“ (ЗПУ).
+- **Thousands in words or in figures**: „100 000 лв.“ for the text's „100 хил. лв.“ (ЗХ чл.
+  30, ал. 4).
+- **Old leva quoted against a denominated text**: „думите „от 150 000 до 500 000 лв.“ се
+  заменят с „от 500 до 2000 лв.““ (ДВ бр. 68/1999 on ЗСПЗЗ чл. 38 – 40) where the text of 1991
+  reads in new leva.
+- **A sentence after a semicolon**, as ДВ counts it: „В чл. 55е, т. 6 изречение второ се
+  заличава.“ in „… на животните; в случаите, когато …“ (ЗФ; ЗОИК чл. 5, т. 5; ЗМСМА).
+
+Read and left: ЗПБ ДР § 1, т. 35 – 53 (бр. 70/2008, § 83: „Създават се т. 35 - 53:“, its new
+text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 – 86“ fails on a т. 2 read inside the new
+text; the annex's points 1.1 – 4.12), ЗБР's and ЗЛОД's annex lists of species, the annexes no automatic
+act models, КС rulings „в частта …“ on words, and the acts whose earliest text is not held.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

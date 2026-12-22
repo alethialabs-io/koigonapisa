@@ -13,7 +13,7 @@ import type { ActSummary, DefectKind } from "@murtvi/schema";
 
 type ActKind = ActSummary["kind"];
 import { actHeadline } from "./buckets";
-import { COMMITTEES } from "./committees";
+import { COMMITTEES, committeeLabel } from "./committees";
 
 export type RawQuery = Record<string, string | string[] | undefined>;
 /** A query as the site writes it: a list is joined with commas, an empty value is left out. */
@@ -204,7 +204,7 @@ export function committeeOptions(slugs: Iterable<string>): { id: string; name: s
   const have = new Set([...slugs].map(committeeOf).filter(Boolean));
   return Object.entries(COMMITTEES.committees)
     .filter(([id]) => have.has(id))
-    .map(([id, c]) => ({ id, name: c.name }));
+    .map(([id, c]) => ({ id, name: committeeLabel(c) }));
 }
 
 export interface Paged<T> {

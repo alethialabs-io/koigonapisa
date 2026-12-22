@@ -111,6 +111,7 @@ export default async function CommitteesPage({ params, searchParams }: { params:
       {chosen ? (
         <div className="mt-3 flex flex-wrap items-center gap-2 t-label text-text-secondary">
           <span className="mr-2">{t("summary", { breaks: chosen.total, acts: chosen.acts.length })}</span>
+          {chosen.current ? null : <span className="ui-badge mr-2">{t("past", { assembly: COMMITTEES.committees[chosen.id]!.assembly })}</span>}
           <CopyButton text={committeeMarkdown(chosen, lang, asOf, (k) => tk(k))} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
           <a href={`/api/v1/digest?committee=${chosen.id}&lang=${lang}`} className="ui-btn">{t("digest")}</a>
           <a href={chosen.url} className="ui-btn ui-btn--ghost" rel="noopener">parliament.bg</a>

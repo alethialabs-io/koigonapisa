@@ -8,7 +8,7 @@
 
 import type { Act, Finding } from "@murtvi/schema";
 import { signalRanges } from "./buckets";
-import { COMMITTEES, actsOfCommittee } from "./committees";
+import { COMMITTEES, actsOfCommittee, committeeLabel } from "./committees";
 import { SITE_URL, formatDate, formatDv, localePath } from "./format";
 import { TIER_LABEL, type Lang } from "./trust";
 
@@ -16,6 +16,8 @@ export interface CommitteeList {
   id: string;
   name: string;
   url: string;
+  /** A committee of the current National Assembly (#192); past ones are marked in `name` and listed last. */
+  current: boolean;
   acts: { slug: string; short: string; title: string; breaks: Finding[]; signals: number }[];
   total: number;
 }
@@ -25,7 +27,7 @@ const byBroken = (a: Finding, b: Finding) =>
 
 /** One list per committee, in the registry's order; signals are counted (each range once), not listed. */
 export function committeeLists(acts: Pick<Act, "summary" | "findings">[]): CommitteeList[] {
-  return Object.entries(COMMITTEES.committees).map(([id, c]) => {
+  const lists = Object.entries(COMMITTEES.committees).map(([id, c]) => {
     const mine = actsOfCommittee(id);
     const rows = acts
       .filter((a) => mine.has(a.summary.slug))
@@ -37,8 +39,9 @@ export function committeeLists(acts: Pick<Act, "summary" | "findings">[]): Commi
         signals: signalRanges(a.findings), // each range once
       }))
       .sort((x, y) => y.breaks.length - x.breaks.length || x.short.localeCompare(y.short, "bg"));
-    return { id, name: c.name, url: c.url, acts: rows, total: rows.reduce((n, r) => n + r.breaks.length, 0) };
+    return { id, name: committeeLabel(c), url: c.url, current: c.current, acts: rows, total: rows.reduce((n, r) => n + r.breaks.length, 0) };
   });
+  return [...lists.filter((l) => l.current), ...lists.filter((l) => !l.current)];
 }
 
 /** The list as Markdown, ready to paste into a letter or a note to a committee. */

@@ -137,3 +137,14 @@ def test_a_superscript_suffix_after_the_article_dot() -> None:
             '<p>„Чл. 251г.<sup>1</sup> (1) Текст.</p><p>(2) Друг.“</p></div></body></html>')
     lines = parse_material(page).lines
     assert lines[1] == "„Чл. 251г1. (1) Текст."
+
+
+def test_a_latin_letter_in_a_new_designator() -> None:
+    """ДВ бр. 22/2024 on ЗОБВВПИ: „Създава се ал. 1а:“ and the new text „(1a) Разрешение …“
+    with a Latin „a“: „new text has no designator“."""
+    st, steps = _run(
+        ["Чл. 1. (1) Едно.", "(2) Две."],
+        ["§ 1. В чл. 1 се създава ал. 1а:", "„(1a) Едно и половина.“"],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-1/al-1a"] == "Едно и половина."

@@ -39,6 +39,7 @@ _LATIN_LETTER_RE = re.compile(r"^([aceopxy]{1,2})(?=\s?\)\s)")
 _LATIN_B_RE = re.compile(
     r"^((?:§\s*\d+[а-я]?\.\s*|\d+[а-я]?\.\s*|[а-я]{1,2}\)\s*)?)B(?=\s+(?:§|[а-яА-Я]))"
 )
+_LATIN_SUFFIX_RE = re.compile(r"^(„?(?:\(\d+|\d+|Чл\.\s*\d+))([aceopxy])(\)\s|\.\s)")
 _LETTER_RE = re.compile(r"^([а-я])\s?\)\s*(\S.*)$")
 _SUBLETTER_RE = re.compile(r"^([а-я])\1\)\s*(\S.*)$")
 _ART_RE = re.compile(r"^(?:Чл\.|Член)\s*\d+(?:[а-я]\d*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\.")
@@ -355,6 +356,10 @@ def split_instructions(lines: list[str]) -> list[Instruction]:
     # "§ 24. B § 1 от допълнителните разпоредби …" (ДВ бр. 54/2025 on ЗТТСТИ), "B чл. 47, ал. 1
     # се създава т. 12:" (ДВ бр. 100/2019 on ЗАДС): a Latin „B“ for the preposition „В“
     lines = [_LATIN_B_RE.sub(r"\1В", x) for x in lines]
+    # „(1a) Разрешение …“ after "Създава се ал. 1а:" (ДВ бр. 22/2024, ЗОБВВПИ чл. 54): a
+    # designator's Latin look-alike letter is the Cyrillic one
+    lines = [_LATIN_SUFFIX_RE.sub(lambda m: m[1] + m[2].translate(_LATIN_TO_CYR) + m[3], x)
+             for x in lines]
     tops: list[Instruction] = []
     stack: list[Instruction] = []  # sec, item, letter, subletter
     zone: Zone | None = None

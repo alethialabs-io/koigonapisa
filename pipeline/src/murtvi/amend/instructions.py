@@ -148,6 +148,19 @@ def _stray_close(lines: list[str], i: int, stack: list[Instruction], depth: int)
     ):
         stack[-1].payload[-1] = line[:-2].rstrip() + ";"
         return 1
+    # "3. Създават се т. 8 – 11: „8. Данни за проверка на подписа“ са … 9. „Устройство …“ е …
+    # 11. … сам на себе си.“" (ДВ бр. 100/2010, § 39 on ЗЕДЕУУ ДР § 1): the term's opening
+    # quote left out, so the first point seemed to close the new text; the points named go on
+    if (
+        depth <= 0
+        and stack
+        and (np := _NEW_POINTS_RE.search(stack[-1].text)) is not None
+        and np[2]
+        and (bm := _BARE_POINT_RE.match(nxt)) is not None
+    ):
+        nums = [int(x[1]) for p in stack[-1].payload if (x := re.match(r"„?(\d+)\.\s", p))]
+        if nums and int(bm[1]) == nums[-1] + 1 <= int(np[2]):
+            return 1
     # "§ 58. Създават се чл. 63а - 63г: „Чл. 63а. … Чл. 63в. … ал. 1.“ / Чл. 63г. (1) …"
     # (ДВ бр. 70/2008, ЗПБ): the quote closed one article early; the next article of the
     # new ones follows it

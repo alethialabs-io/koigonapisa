@@ -148,3 +148,21 @@ def test_a_latin_letter_in_a_new_designator() -> None:
     )  # fmt: skip
     _ok(steps)
     assert _live(st)["chl-1/al-1a"] == "Едно и половина."
+
+
+def test_new_points_go_on_after_a_term_left_unopened() -> None:
+    """ДВ бр. 100/2010, § 39 on ЗЕДЕУУ ДР § 1: „3. Създават се т. 8 – 11: „8. Данни за
+    проверка на подписа“ са … / 9. „Устройство …“ е … / … 11. … сам на себе си.““ — the
+    term's opening quote is not there, and т. 9 – 11 were read as instructions."""
+    st, steps = _run(
+        ["Чл. 1. Текст.", "Допълнителна разпоредба",
+         "§ 1. По смисъла на този закон:", "1. „Едно“ е първото."],
+        ["§ 1. В § 1 на допълнителната разпоредба се правят следните допълнения:",
+         "1. Създават се т. 2 – 3:",
+         "„2. Две“ е второто.",
+         "3. „Три“ е третото.“"],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["dr/par-1/t-2"] == "Две“ е второто."
+    assert live["dr/par-1/t-3"] == "„Три“ е третото."

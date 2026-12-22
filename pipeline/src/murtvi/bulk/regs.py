@@ -459,6 +459,14 @@ def census(rows: list[dict[str, Any]], reads: dict[int, dict[str, Any]]) -> list
                     cands = [a for a in cands if a.subject == s] or cands[:0]
             if not cands and rk:
                 cands = [x for x in [find(act_key(r["group"], rk, name), rk, subject(name))] if x]
+                # a repealed act whose note names another base issue is another act: the new
+                # act of the same title repeals the old one (ППЗДДС of 2006 repeals that of 1999)
+                cands = [
+                    a
+                    for a in cands
+                    if not (a.base and n and y and (a.base["number"], a.base["year"]) != (n, y))
+                ]
+            cands = [a for a in cands if not (a.base and a.base["id_mat"] == r["id_mat"])]
             if len(cands) == 1 and cands[0].repealed_by is None:
                 cands[0].repealed_by = {**_coord(r), "how": "text"}
 
@@ -542,7 +550,9 @@ def wave1(
         title = "Правилник за прилагане на " + normalize_inline(
             written.group(1) if written else law["title"]
         ).strip(" ,.")
-        ams = sorted(a.amendments, key=lambda x: x["date"])
+        # (an amendment older than the base amended the act of the same title before it)
+        since = a.base["date"] if a.base else ""
+        ams = sorted((x for x in a.amendments if x["date"] >= since), key=lambda x: x["date"])
         if a.base:
             b = a.base
             base = {"year": b["year"], "number": b["number"], "idMat": b["id_mat"],
@@ -587,8 +597,30 @@ def wave1(
                 + f"; {len(ams)} amending materials by title; no repeal found by title or text",
             }
         )
-    out.sort(key=lambda e: e["title"])
-    return out
+    # one правилник a law: an act seen only through an amendment title that names no decree
+    # („… на Правилника за прилагане на Закона за X“) is the law's правилник with a base;
+    # a правилник older than its law applied the law that law replaced
+    law_year = {law["id"]: (law.get("base") or {}).get("year") or 0 for law in laws}
+    merged: dict[str, dict[str, Any]] = {}
+
+    def rank(e: dict[str, Any]) -> tuple[int, bool]:
+        return (e["base"]["year"] or 0, e["adoptedBy"] is not None or e["base"]["html"])
+
+    for e in sorted(out, key=rank, reverse=True):
+        if (e["base"]["year"] or 9999) < law_year.get(e["basis"], 0):
+            continue
+        keep = merged.get(e["basis"])
+        if keep is None:
+            merged[e["basis"]] = e
+        elif e["base"]["number"] is None or (e["adoptedBy"] is None and not e["base"]["html"]):
+            seen = {a["idMat"] for a in keep["amendments"]}
+            since = keep["base"]["date"] or ""
+            keep["amendments"] += [
+                a for a in e["amendments"] if a["idMat"] not in seen and a["date"] >= since
+            ]
+            keep["amendments"].sort(key=lambda a: a["date"])
+        # else: two правилници of one law with their own bases, the older kept out
+    return sorted(merged.values(), key=lambda e: e["title"])
 
 
 __all__ = [

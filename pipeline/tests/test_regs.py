@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from murtvi.bulk import regs
 
@@ -83,7 +84,7 @@ def test_read_material() -> None:
                         "Закона за обществените поръчки")]  # fmt: skip
 
 
-def _row(id_mat: int, number: int, year: int, issuer: str, title: str) -> dict:
+def _row(id_mat: int, number: int, year: int, issuer: str, title: str) -> dict[str, Any]:
     c = regs.classify(issuer, title)
     assert c is not None
     return {"id_mat": id_mat, "id_obj": id_mat, "number": number, "year": year,

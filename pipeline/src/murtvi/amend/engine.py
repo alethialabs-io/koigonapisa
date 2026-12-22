@@ -3775,12 +3775,38 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # "„от 5 до 12,50 лв.“" for the denominated "от 5 до 12,5 лв." (ДВ бр. 119/2002 on ЗМДТ
     # чл. 85, ал. 1, whose amounts of 1997 are read in new leva): стотинки with or without a
     # trailing zero
+    # "числото „50 000“ се заменя със „100 000“" (ДВ бр. 153/1998, § 32 on ЗМДТ чл. 56, ал.
+    # 3: "данък 50 000 лв.", read in new leva as "данък 50 лв."): a bare number of old leva
+    # in a text read as denominated is the amount in new leva, and so is the new number
+    num = r"[1-9]\d{0,2}(?: \d{3})+|[1-9]\d{3,}"
+    if (
+        op.kind == "replace-words"
+        and op.new
+        and re.fullmatch(num, needle)
+        and re.fullmatch(num, op.new)
+        and (old_n := int(needle.replace(" ", ""))) % 1000 == 0
+        and (new_n := int(op.new.replace(" ", ""))) % 1000 == 0
+    ):
+        d, nd = old_n // 1000, new_n // 1000
+        why = "an amount of old leva, denominated (ДВ бр. 20/1999)"
+        out.append((f" {d} лв.", f" {nd} лв.", why))
+        out.append((f"от {d} до ", f"от {nd} до ", why))
+    # "думите „16 членове - представители на: …“ се заменят с …" (ДВ бр. 81/2005, § 11, ЗС чл.
+    # 14, ал. 2) in "16 членове – представители на: …" (ДВ бр. 57/1999): a dash the quote
+    # types as a hyphen
+    if " - " in needle:
+        out.append((needle.replace(" - ", " – "), op.new, "a dash typed as a hyphen"))
     cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)
     if cents != needle:
         out.append((cents, op.new, "стотинки written without the trailing zero"))
     area = re.sub(r"\b(кв|куб)\. (?=м\b)", r"\1.", needle)
     if area != needle:
         out.append((area, op.new, "the unit of area written together"))
+    # "думите „от 0,1 до 0,2 лв. на 1 куб.м“ се заличават" (ДВ бр. 119/2002, § 33 on ЗМДТ чл.
+    # 101, т. 1) in "… на 1 куб. м;" (ДВ бр. 117/1997): the unit written apart in the text
+    apart = re.sub(r"\b(кв|куб)\.(?=м\b)", r"\1. ", needle)
+    if apart != needle:
+        out.append((apart, op.new, "the unit of area written apart"))
     if needle.startswith(",") and needle[1:2].isalpha():
         if re.search(r"запетаята\s+след\s+(?:тях|него|нея)", op.raw):
             # "думите „,идентификационен номер … кодекс“ и запетаята след тях се заличават"

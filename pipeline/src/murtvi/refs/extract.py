@@ -1442,6 +1442,20 @@ def extract_refs(
                 # names the act, the алинея is still of the citing article
                 path = _complete(src, p) if same_act and (tail is None or is_self) else p
                 if (
+                    same_act
+                    and tail is None
+                    and exists is not None
+                    and in_annex(src)
+                    and p
+                    and p[0].t == "art"
+                    and (at := next((i for i, s in enumerate(src) if s.t == "art"), None))
+                    and exists(own := (*src[:at], *p))
+                ):
+                    # "… с изключение на населените места, посочени в чл. 6, ал. 5." in
+                    # приложение № 2, чл. 14, ал. 5 of the ЗМДТ (ДВ бр. 105/2005): an article of
+                    # an annex made of articles cites the annex's own article
+                    path = own
+                if (
                     not (same_act and tail is None)
                     and p
                     and p[0].t == "para"

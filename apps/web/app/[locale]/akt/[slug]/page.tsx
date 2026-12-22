@@ -9,6 +9,7 @@ import { DayLink, DayScope } from "@/components/day";
 import { DayPicker } from "@/components/day-picker";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
+import { WhenVisible } from "@/components/when-visible";
 import { Link } from "@/i18n/navigation";
 import { DELIBERATE_RULE, actHeadline } from "@/lib/buckets";
 import { actSlugs, getAct, getConsolidation, getIndex } from "@/lib/data";
@@ -162,7 +163,9 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         <section aria-labelledby="structure-h" className="mt-12 max-w-4xl">
           <h2 id="structure-h" className="t-heading">{t("structure")}</h2>
           <div className="mt-3">
-            <ActTree act={slim} targets={targets} />
+            <WhenVisible minHeight={Math.min(1200, 40 * slim.units.filter((u) => !u.parent).length)} fallback={<DayLink href={`/akt/${slug}/tekst`} className="mc-link t-label">{tread("read")}</DayLink>}>
+              <ActTree act={slim} targets={targets} />
+            </WhenVisible>
           </div>
         </section>
 

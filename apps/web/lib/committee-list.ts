@@ -80,18 +80,29 @@ export function committeeRows(lists: CommitteeList[]): CommitteeRow[] {
 }
 
 export interface CommitteeRowFilter {
-  komisia?: string;
-  akt?: string;
-  tier?: Finding["tier"];
-  godina?: number;
+  komisia?: readonly string[];
+  akt?: readonly string[];
+  tier?: readonly Finding["tier"][];
+  defekt?: readonly Finding["kind"][];
+  /** The year the reference stopped working, inclusive range. */
+  ot?: number;
+  do?: number;
 }
 
-export function filterCommitteeRows(rows: CommitteeRow[], f: CommitteeRowFilter): CommitteeRow[] {
+export type CommitteeFacet = "komisia" | "akt" | "tier" | "defekt" | "godini";
+
+/** OR within a filter, AND across; `except` leaves one out (for its option counts). */
+export function filterCommitteeRows(rows: CommitteeRow[], f: CommitteeRowFilter, except?: CommitteeFacet): CommitteeRow[] {
+  const year = (r: CommitteeRow) => {
+    const y = r.finding.brokenSince?.date.slice(0, 4);
+    return y ? Number(y) : undefined;
+  };
   return rows.filter(
     (r) =>
-      (!f.komisia || r.committee === f.komisia) &&
-      (!f.akt || r.act === f.akt) &&
-      (!f.tier || r.finding.tier === f.tier) &&
-      (!f.godina || r.finding.brokenSince?.date.startsWith(`${f.godina}-`) === true),
+      (except === "komisia" || !f.komisia?.length || f.komisia.includes(r.committee)) &&
+      (except === "akt" || !f.akt?.length || f.akt.includes(r.act)) &&
+      (except === "tier" || !f.tier?.length || f.tier.includes(r.finding.tier)) &&
+      (except === "defekt" || !f.defekt?.length || f.defekt.includes(r.finding.kind)) &&
+      (except === "godini" || ((f.ot === undefined || (year(r) ?? -1) >= f.ot) && (f.do === undefined || (year(r) ?? 99999) <= f.do))),
   );
 }

@@ -143,6 +143,13 @@ def test_extractor_foreign_instruments_same_act_and_bare_article() -> None:
     )
     assert [a for a, _ in got] == [UNRESOLVED, UNRESOLVED]
     assert refs("съгласно 143я10, ал. 9") == [("dopk", "chl-143ya10/al-9")]
+    # the bare article holds its own алинея only, not the articles named after it (КСО чл.
+    # 123ч, ал. 2, т. 3, ДВ бр. 27/2026)
+    assert refs("по 143я10, ал. 9, чл. 143я11, ал. 2 и чл. 170, ал. 9, т. 1") == [
+        ("dopk", "chl-143ya10/al-9"),
+        ("dopk", "chl-143ya11/al-2"),
+        ("dopk", "chl-170/al-9/t-1"),
+    ]
 
 
 def test_in_force_most_specific_clause_wins() -> None:

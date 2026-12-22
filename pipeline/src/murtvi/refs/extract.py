@@ -957,8 +957,11 @@ def extract_refs(
             if art is not None and art.targets[0].start[0].t == "art":
                 k = mb
                 aseg = art.targets[0].start
+                # only the units under an article: "по 123р, ал. 17, чл. 123с, ал. 8, чл. 170,
+                # ал. 9 …" (КСО чл. 123ч, ал. 2, т. 3, ДВ бр. 27/2026) names other articles too
                 cm = replace(cm, targets=tuple(
                     Target((*aseg, *t.start), (*aseg, *t.end) if t.end else None)
+                    if t.start and seg_rank(t.start[0]) > seg_rank(aseg[-1]) else t
                     for t in cm.targets
                 ))  # fmt: skip
         end = cm.end

@@ -353,3 +353,13 @@ def test_add_regs(tmp_path: Path) -> None:
     assert reg[-1]["forms"] == ["Правилника за прилагане на Закона за X"]
     rec = yaml.safe_load((tmp_path / "registry" / "consolidation.yaml").read_text("utf-8"))
     assert [a["idMat"] for a in rec["acts"]["ppzx"]["amendments"]] == [500]
+
+
+def test_names_entry_where_the_name_runs_on() -> None:
+    e = {**_entry(), "title": "Правилник за прилагане на Закона за X в Република България"}
+    assert regs.names_entry(
+        "Отменя части от Правилника за прилагане на Закона за X в Република България – "
+        "приложението към чл. 1а, ал. 1 от него в частта: област 4",
+        e,
+    )
+    assert not regs.names_entry("Правилника за прилагане на Закона за X в Република Ботсвана", e)

@@ -311,7 +311,7 @@ def read_material(lines: list[str]) -> Read:
 READ_OPS = ("base", "repeal", "omnibus", "other")
 INDEX_OPS = (*READ_OPS, "amend", "budget", "correction", "vas")
 #: the reader's version: a text read by an older one is read again from the stored bytes
-READER_VERSION = 2
+READER_VERSION = 3
 
 
 def read_priority(r: dict[str, Any]) -> tuple[int, str]:
@@ -348,6 +348,22 @@ _REG_GLUED = re.compile(r"(?<=[\s.])В(?=(?:Правилника|Наредба|
 _AMEND_LEAD = re.compile(
     r"^\s*(?:§\s*\d+[а-я]*\.|Параграф\s+единствен\.|Член\s+единствен\.|Чл\.\s*\d+[а-я]*\.|"
     r"\d+\.\s|В\s|Във\s)"
+)
+
+
+#: „§ 3. В Правилника …“, „§ 3. (1) В чл. 5, ал. 2 от Правилника …“, „2. В приложение № 1 към
+#: Правилника …“: the line opens on the act (or a unit of it) it amends; not „… при условията на
+#: чл. 71 от Правилника …“, a citation
+_AMEND_PREFIX = re.compile(
+    r"^\s*(?:(?:§\s*\d+[а-я]*\.|Параграф\s+единствен\.|Член\s+(?:\d+[а-я]*|единствен)\.|"
+    r"Чл\.\s*\d+[а-я]*\.|\d+\.)\s*)?(?:\(\d+\)\s*)?(?:В|Във)\s+"
+    r"(?:(?:чл\.|ал\.|т\.|§|приложени|раздел|глава|наименованието|заглавието|преходните|"
+    r"заключителните|допълнителната)[^„“;]{0,160}?\s(?:от|на|към)\s)?$"
+)
+#: „Правилникът за … (обн., …) се изменя …“, „… (обн., …), чл. 5 се отменя“
+_AMEND_AFTER = re.compile(
+    r"^\s*(?:,?\s*се\s+(?:изменя|допълва|правят|отменя)|,?\s*(?:в\s+)?(?:чл\.|§|ал\.|т\.)"
+    r"[^.;]{0,120}?\s+се\s+(?:изменя|допълва|отменя|заменя|заличава|създава))"
 )
 
 
@@ -391,12 +407,7 @@ def reg_mentions(lines: list[str]) -> list[dict[str, Any]]:
                 role = "repeal" if "отм" in prefix else "heading"
             elif re.search(r"[Оо]тменя", prefix) or re.match(r"^\s*се\s+отменя", after):
                 role = "repeal"
-            elif (
-                re.search(r"(?:^|[\s.])(?:В|Във|в|във)\s+(?:[^„“]*?\s(?:от|на)\s)?$", prefix)
-                and (_AMEND_LEAD.match(ln))
-            ) or re.match(
-                r"^\s*(?:се\s+(?:изменя|допълва|правят)|[,:]?\s*(?:чл\.|§|ал\.|т\.))", after
-            ):
+            elif _AMEND_PREFIX.match(prefix) or _AMEND_AFTER.match(after):
                 role = "amend"
             note = Note(nm.group(0))
             out.append({"name": normalize_inline(name), "role": role, "note": nm.group(0)[:600],
@@ -785,7 +796,16 @@ def names_entry(name: str, e: dict[str, Any]) -> bool:
     """Does an act's name, as a text writes it, name wave-1 entry ``e``: its law, and its
     adopting decree when the name gives one (an older правилник of the same law was adopted
     by another)?"""
-    if ppz_law(name) != ppz_law(e["title"]):
+    got, want = ppz_law(name) or "", ppz_law(e["title"]) or ""
+    # „… на Закона за X – приложението към чл. 1а …“, „… на Закона за X в частта …“: the name
+    # ends where the text goes on
+    if not want or not (
+        got == want
+        or (
+            re.match(r"\s*[–—;]|\s+(?:в\s+частта|от\s+него)\b", got[len(want) :])
+            and got.startswith(want)
+        )
+    ):
         return False
     m = _ADOPTED_IN.search(name)
     if m and e.get("adoptedBy"):

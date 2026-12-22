@@ -155,11 +155,15 @@ export function llmsTxt(index: Index, acts: Pick<Act, "summary" | "findings">[],
   out.push(`Data as of ${index.asOf}. ${index.totals.acts} acts, ${index.totals.references} references, ${index.totals.proven} proven, ${index.totals.probable} probable findings, ${indexHeadline(index).signals} ranges with a signal (each range once), ${indexHeadline(index).deliberate} deliberate references to repealed text (listed apart, never counted).`, "");
   out.push("## Trust boundary", "");
   out.push("Lean proves: given these facts, the rule returns the verdict. Lean does not prove: that the facts were read correctly. That is checked against the sources (link to ДВ) and by human review. Always quote the tier and this boundary with a finding.", "");
+  out.push("## How to cite a finding", "");
+  out.push(`Give the tier, the kind, the ДВ issue the reference stopped working with, and the permanent URL ${SITE_URL}/nahodka/<id>. Each finding page has a „Цитирайте“ box with exactly that, plus the Lean theorem it rests on. Headline totals count curated acts only; automatic acts are labelled.`, "");
   out.push("## Tiers", "");
   for (const t of TIERS) out.push(`- ${TIER_LABEL[t].en} / ${TIER_LABEL[t].bg}: ${TIER_DEFINITION[t].en}`);
   out.push("", "## Machine interfaces", "");
   out.push(`- [MCP server (Streamable HTTP)](${SITE_URL}/mcp): tools search, get_act, get_provision, resolve_citation, check_decree, validate_citations, list_findings, get_finding`);
   out.push(`- [JSON index](${SITE_URL}/api/v1/index.json)`, `- [Citation graph](${SITE_URL}/api/v1/graph.json)`, `- [OpenAPI 3.1](${SITE_URL}/api/openapi.json)`);
+  out.push(`- [Acts, filtered](${SITE_URL}/api/v1/acts?vid=kurirani&problemi=veroyatno): the filters of /aktove (vid, problemi, defekt, komisia, tip, izvor, ot, do), several values comma-separated`);
+  out.push(`- [Findings, filtered](${SITE_URL}/api/v1/findings?problemi=veroyatno&defekt=repealed): by act, committee, tier, kind and the year the reference stopped working`);
   out.push(`- [Search](${SITE_URL}/api/v1/search?q=срок+за+обжалване): stemmed full text over every version of every provision`);
   out.push(`- [Check a citation](${SITE_URL}/api/v1/check?q=чл.+78а+от+ГПК&date=2025-01-15) and POST ${SITE_URL}/api/v1/check-decree {"text": "…"} for a whole penalty decree`);
   out.push(`- Full text of an act on a date: ${SITE_URL}/akt/<act>/tekst?den=YYYY-MM-DD; what one ДВ issue changed: ${SITE_URL}/akt/<act>/izmenenia/<year>-<number>`);
@@ -171,7 +175,7 @@ export function llmsTxt(index: Index, acts: Pick<Act, "summary" | "findings">[],
     out.push(`- [${s.title} (${s.short})](${SITE_URL}/akt/${s.slug}.md): ${s.titleEn ?? ""} — ${actHeadline(s).defects} findings, ${actHeadline(s).signals} signals`);
   }
   out.push("", "## Docs", "");
-  out.push(`- [Methodology](${SITE_URL}/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/za-ai)`, `- [Downloads](${SITE_URL}/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);
+  out.push(`- [Methodology](${SITE_URL}/metodologia)`, `- [Using the data from AI assistants](${SITE_URL}/danni#ai)`, `- [Downloads](${SITE_URL}/danni)`, `- [Source code](https://github.com/alethialabs-io/koigonapisa)`);
   if (opts.full) {
     out.push("", "## All findings", "");
     for (const a of acts) for (const f of a.findings) out.push(findingMarkdown(f, "en", { heading: 3 }), "", findingMarkdown(f, "bg", { heading: 3 }), "");

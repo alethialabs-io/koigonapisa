@@ -2083,6 +2083,355 @@ Left: ЗМДТ's 30 (бр. 103/1999, § 10, a list of units under one replacemen
 § 23, „текстът до края се заменя с“; бр. 56/2002, § 6, a раздел of a глава replaced; бр.
 94/2005 and later, words of the 2003 – 2005 tourism rules); ЗДЛ.
 
+## Precision round 11 (`scale-precision-11`)
+
+The automatic laws' failed amendment steps: 1437 in `export-2026-12-19-50881489132` (290
+automatic acts), 1474 on main's `export-2026-12-19-50956072191` (291, with ЗМДТ published by
+engine round 5). Ranked by count and share with the diagnose job (`job=diagnose acts=automatic`,
+`scripts/failed-steps.py --automatic`: every automatic act with a failed step, a table of
+failed, superseded, steps and share). The largest: КТК 95 (29.4 %), ЗБСППМН 51, ЗОСИ 45, ЗПБ
+44, ЗМПВВППРБ 43, ЗТТСТИ 39, ЗЗВВХВС 48, ЗЕС 38, ЗАПСМП 38, ЗПУ 35, ЗДТ 30, ЗЕ 29. By cause:
+„text not found“ 355, „op kind 'unparsed'“ 264, a target that does not exist 240 (mostly a
+cascade of one miss), „the words … before the earliest text held are unknown“ 207 (КТК 78,
+ЗОСИ 44, ЗБСППМН 39, ЗДТ 29, ЗА (1988) 19: acts whose earliest text is not held; nothing to
+apply them to). Each rule below is general and tested (`pipeline/tests/test_precision_round11.py`),
+each read against ДВ; the laws named are where it was found. ЗМДТ, ЗАПСМП чл. 57, ЗТТСТИ бр.
+33/2000, § 17 and ЗС were left to engine round 5.
+
+Base texts:
+
+- **ЗЕ чл. 35** (ДВ бр. 107/2003): „(1) … енергийната ефективност. (2) За разходи по ал. 1 се
+  приемат: 1. …“ on one line: ал. 2 was lost and its points went under ал. 1; the 13 steps on
+  чл. 35, ал. 2 since 2007 failed. An алинея run into the line of the one before is split
+  (when it is numbered on, outside quotes).
+- **ЗПБ** (ДВ бр. 23/1999): „ЧАСТ ПЪРВА … Глава първа … Глава седма“, „ЧАСТ ВТОРА … Глава
+  първа …“ — numbered parts that each number their chapters anew. Read flat, the chapters of
+  later parts took the slugs of the earlier ones (chapter headings of част трета stood over
+  част първа's articles). The chapters, and their раздели, nest in their part now; an
+  instruction is read in the part and chapter it names („Заглавието на глава шеста от част
+  първа“, „Наименованието на раздел II от глава втора на Част втора“, „В част втора, глава
+  първа наименованието на раздел II“, „В част първа се създава глава осма с чл. 22а – 22к“).
+
+Wordings of the amending laws:
+
+- **The text to the end** in more wordings: „се поставя точка, а текстът до края се
+  заличава“, „запетаята се заменя с точка и текстът докрая се заличава“, „запетаята след
+  думата „средства“ се заменя с точка и текстът до края …“ (ЗОбС чл. 67), „запетаята се
+  заличава и текстът до края …“, „запетаята и текстът докрая се заличават“, „изразът до края“,
+  „след цифрата „2“ текстът докрая …“; „думите до края на изречението“ end that sentence only
+  (ЗАДС т. 45).
+- **Units struck out** are repealed: „В чл. 8, ал. 2 т. 1 и 3 се заличават.“, „Буква „б“ се
+  заличава.“; **an ordinal sentence**: „първото изречение се заличава“ (ЗМСМА чл. 40).
+- **Words after words struck out**: „след думите „т. 1, 2, 3“ числото „4“ се заличава“
+  (ЗМСМА), „след думата „други“ се заличава думата „финансови““ (ЗМСФТРОМУ); not when more is
+  done there („предлогът „на“ се заличава, поставя се запетая и се добавя …“, ЗБР чл. 100).
+- **A conjunction that gives way to a comma and words**: „след думите „т. 1 и 3“ съюзът „и“
+  се заличава, поставя се запетая и се добавя „данни за …““ (ЗОБВВПИ чл. 95а, ал. 2). Main
+  deleted the conjunction and silently left the comma and the words out.
+- **The word after the anchor gives way**: „след думите „допитване до населението“ се заличава
+  думата „от“ и се добавя „чрез референдум или подписка на населението в““ (ДВ бр. 154/1998 on
+  ЗАТУРБ чл. 17, ал. 1, т. 2). Main deleted the anchor words themselves.
+- **Both commas**: „думите „които не са български граждани“ и запетаята пред и след тях се
+  заличават“ (ДВ бр. 34/2019 on ЗДПУ чл. 20, т. 8; ЗМИП ДР § 1, т. 12, б. „в“; ЗВ (2002) чл.
+  29, ал. 3; ЗБЛД ПЗР § 9г): main left one comma („Европейския съюз, и членовете“).
+- **A conjunction after a new comma**: „точката и запетаята се заменят със запетая и се добавя
+  съюзът „и““ (ЗМ (1998) чл. 127), „след думите „по МКСУ“ точката се заменя със запетая и се
+  добавя съюзът „и““ (ЗМГО); with words other than a conjunction the sentence keeps its full
+  stop (ЗАПСМП чл. 38, ал. 4).
+- **Lists**: „думите „Българската народна банка“ и думата „банката“ се заменят с „БНБ““ (ВЗ),
+  „думите „…“, както и думите „…“ се заличават“ (ЗЕ), „думите „…“, думите „…“ и думите „…“ се
+  заличават“ (ЗОСОИ); never across two edits („думите „А“ се заменят с „Б“, думите „В“ …“)
+  nor for „запетаята пред думата „левове“ и думата „левове““ (ЗМ (1998) чл. 243).
+- **Words with the commas before and after them**: „думите „наричано по-нататък „Решение за
+  приемане на еврото“ и запетаята пред и след тях се заличават“ (ЗВЕРБ чл. 3).
+- **A conjunction added at the end**: „В т. 3 накрая се поставя запетая и се добавя съюзът
+  „или““ (ЗКПО чл. 182, ал. 1, т. 3) drops the point's full stop: „…, или“.
+- **A раздел named alone among several глави**: „Наименованието на раздел V се изменя така:
+  „Държавен надзор върху дейността по доброволно здравно осигуряване““ (ДВ бр. 8/2003, § 12
+  on ЗЗО) is the раздел V бр. 107/2002, § 77 created in глава трета. Main renamed глава
+  втора's раздел V „Здравноосигурителни вноски“ instead; a раздел renumbered with its new name
+  on the next line („… става раздел III и наименованието му се изменя така:“) is read too.
+- **A раздел created by its name alone**: „След чл. 107з се създава раздел II с наименование
+  „Административни наказания“.“ (ЗАДС), „след чл. 112 се създава нов раздел IV „…“.“
+  (ЗМПВВППРБ): the name is the heading, the раздел is of its article's глава. **A раздел
+  renumbered by its name**: „Досегашният раздел IV „Пристанищна администрация“ с чл. 113 - 115
+  става раздел V.“, „Досегашният раздел V „…“ става раздел VII „…“.“ (ЗМПВВППРБ), in the one
+  глава that has it, the new name with it.
+- **A heading created for an article**: „В чл. 49д се създава заглавие: „…““ (ЗПОО),
+  „Създава се заглавие: „Правомощия на кметовете на общини“.“ (ЗАПСМП чл. 94р).
+- **A new lead-in keeps the points**: „§ 3. В чл. 2: 1. Текстът се изменя така: „… в една от
+  следните категории:“ 2. В т. 4 …“ (ДВ бр. 114/2003 on ЗЗВВХВС): the whole article was
+  replaced, its points lost, and the 14 steps on them failed.
+- **New articles opened on the instruction's line**: „Създават се чл. 7а, 7б, 7в, 7г, 7д и 7е:
+  „Чл. 7а. При договори …“ (ДВ бр. 114/2003 on ЗЗВВХВС): only чл. 7а was made and the step
+  passed; чл. 7б – 7е and the 17 steps on them since were lost.
+- **New алинеи run on in one line of new text**: „се създава § 4в: ,,§ 4в. (1) … (2) … (3) …
+  (4) …“ (ДВ бр. 55/2018 on ЗВ).
+- **A point created in the ДР**: „В допълнителните разпоредби се създава т. 28:“ (ЗЕВИ, ЗЗХТ,
+  ЗППМ, ЗПООПЗПЕС): on the § whose points end just before it.
+- Slips: „,,(3) …“ for „„(3) …“ (ЗБЛД, ЗТМТМ, ЗУЕС), „са заличава“, „думите„чл.“,
+  „се добавя и „и 2““ (ЗЕС, ЗТИП, ЗХ), „означението „кг““ (ЗЧАВ), „предлогът „за““ in front
+  (ЗВ), „се добавят думите „…““ with no place (ЗМСМА), „се поставя тире, добавя се „…“ и се
+  поставя запетая“ (ЗЕС, ЗЗХТ), „запетайка“ (ЗЗТ), „Точка 4 изменя така“ (ЗЗП), a quote
+  typed the wrong way round („думите “ 300 до 1000““, „„чл. 37, ал. 1 „се заменят“, ЗТИП,
+  ЗВД), the opening quote left out („се заменят с § 1, т. 12““), a Latin look-alike letter
+  („буква „o““, ЗЗП; „Буква „e““, ЗЗВВХВС), „В чл. 67 текстът става ал. 1.“ (ЗРТ).
+
+Read against the text, not only the counts: every curated unit whose text differed from main's
+in the round's third batch (scale run 51025386101; 21 curated acts) and every automatic unit
+that lost words. Fixed before the final batch: „след думите „97а“ се добавя „97б“ и се поставя
+запетая“ (ДВ бр. 105/2014 on ЗДДС чл. 101, ал. 8) puts the comma before the added words, as the
+engine always did; a rule of this round that put it after them took commas out of ЗКИ, ЗДвП,
+КСО, ЗПФИ, ЗП, ЗППЦК, ЗОП, ЗООС, ЗОВСРБ and АПК, and is gone. „думите „за целите на чл. 24, ал.
+2, т. 1, буква „в“ се заличават“ (ЗДДФЛ ДР § 1, т. 24) are words, not буква „в“ struck out;
+„последното изречение“ stays the engine's (ЗМИП чл. 108, ал. 6); КЗ's chapters, which run on
+through its parts, stay flat.
+
+The engine:
+
+- **Words spaced otherwise in the text**, once in the unit: „в занаятчийско предприятие“ in a
+  scan's „взанаятчийско предприятие“ (ЗЗ (2001) чл. 45), „Резолюция A.974(24)“ for the text's
+  „A.974 (24)“ (КТК), „125/255“ for „125/ 255“ (ЗПУ).
+- **Thousands in words or in figures**: „100 000 лв.“ for the text's „100 хил. лв.“ (ЗХ чл.
+  30, ал. 4).
+- **Old leva quoted against a denominated text**: „думите „от 150 000 до 500 000 лв.“ се
+  заменят с „от 500 до 2000 лв.““ (ДВ бр. 68/1999 on ЗСПЗЗ чл. 38 – 40) where the text of 1991
+  reads in new leva.
+- **A sentence after a semicolon**, as ДВ counts it: „В чл. 55е, т. 6 изречение второ се
+  заличава.“ in „… на животните; в случаите, когато …“ (ЗФ; ЗОИК чл. 5, т. 5; ЗМСМА).
+
+**Final batch** on main 0fa41a04 (scale run 51041086629, `export-2026-12-19-51041086629`, as of 19.12.2026,
+compared with main's `export-2026-12-19-50956072191`): **340 published, held back 1** (ЗДЛ), as
+main. **Failed steps of the automatic acts 1474 → 1292** (−182, −12.3 %; not superseded 1268 →
+1130), in 56 acts, none worse: ЗЗВВХВС 48 → 17, ЗЕ 29 → 16, ЗСПЗЗ 27 → 18, ЗПУ 35 → 27, ЗПБ 44 →
+38, ЗМСМА 20 → 14, ЗМ (1998) 13 → 7, ЗТМТМ 8 → 3, ЗЧАВ 14 → 9, ЗЗХТ 4 → 0, ЗНИ 8 → 4, ЗАДС 16 →
+12 …; of the curated acts 974 → 952. The largest left: КТК 94 (29.1 %, 78 of them on text not
+held), ЗБР 57, ЗБСППМН 50, ЗОСИ 45, ЗМДТ 42, ЗМПВВППРБ 41, ЗПБ 38, ЗТТСТИ 35, ЗЕС 35, ЗАПСМП 35.
+Curated: **190 „Вероятно“ and 106 „За проверка“, as main**; no curated finding new, gone or
+moved (every one of the 106 „За проверка“ carried a current `holds` verdict before this round: 104
+range members, „За проверка“ by design, and КСО чл. 122а, ал. 1, т. 7 and чл. 192б, ал. 8, both
+dangling). Automatic: „Вероятно“ 371 → 368, „За проверка“ 114 → 117. Each change against ДВ:
+ЗЕ чл. 35, ал. 1, т. 2 → чл. 4, ал. 2, т. 8 gone (the point is чл. 35, ал. 2, т. 2 now, repealed by
+ДВ бр. 39/2024, § 4, which applies); ЗПУ чл. 74 → чл. 73 and ЗЗП ПЗР § 34 → чл. 186, ал. 2, т. 9
+and ЗЗР чл. 115 → ЗЗВВХВС чл. 7е, ал. 9 back to „За проверка“, their verdicts stale (the citing
+or the cited text changed: ДВ бр. 31/2022, § 12 on ЗПУ чл. 74 applies now; ЗЗВВХВС чл. 7е is
+rebuilt); ЗСПЗЗ ПЗР § 3, ал. 3 → чл. 15, ал. 2 back as „misdirected“ (AI review round 10 read it
+false); ЗВ чл. 48, ал. 1, т. 12 → ЗООС чл. 125, ал. 1, т. 5 up to „Вероятно“ (its `holds`, now
+under the finer rule).
+
+The final batch's `unreviewed` dossiers (run 51067773247): 4 findings, read against ДВ: **3
+hold, 1 false**, committed; they lift with the next batch. Hold: ЗПУ чл. 74 → чл. 73 (repealed by
+ДВ бр. 102/2010, § 50; чл. 74 in its 2023 wording still names it); ЗЗП ПЗР § 34 → чл. 186, ал. 2,
+т. 9 (a spent entry-into-force §; ДВ бр. 13/2026 gives чл. 186 a new text whose ал. 2 has no
+points); ЗЗР чл. 115 → ЗЗВВХВС чл. 7е, ал. 9 (gone with ДВ бр. 53/2018's new чл. 7е, now dated
+26.06.2018 since чл. 7е is rebuilt). False: ЗСПЗЗ ПЗР § 3, ал. 3 → чл. 15, ал. 2 (the reduction of
+land it means is today's ал. 2). Left `unsettled` from earlier rounds: ЗЧРБ чл. 33к, ал. 23 (the
+coordinator's call), ЗЕС чл. 251г, ал. 3 → НК чл. 320, ал. 2 (ДВ бр. 84/2023's ЗИД на НК was not
+found on dv.parliament.bg) and ЗВЕРБ чл. 43 → ЗКПО ДР § 1, т. 36 — read now: ДВ бр. 26/2025, §
+27, т. 50, б. „в“ („точка 36 се отменя“, idMat 233694) repeals the point ЗВЕРБ чл. 43 still cites
+(„ваучери за храна по § 1, т. 36 …“); it holds, for the next round's dossiers. The 106 curated
+„За проверка“ all carried a current `holds` verdict already (rounds 5 – 10), and still do.
+
+Precision sample (seed 20261241, sample run 51067835024, 40 of the finer pool's 111, 20 of the
+382 signals): **40 of 40 and 20 of 20 carry a current „holds“ verdict.**
+
+Read and left: ЗПБ ДР § 1, т. 35 – 53 (бр. 70/2008, § 83: „Създават се т. 35 - 53:“, its new
+text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 – 86“ fails on a т. 2 read inside the new
+text; the annex's points 1.1 – 4.12), ЗБР's and ЗЛОД's annex lists of species, the annexes no automatic
+act models, КС rulings „в частта …“ on words, and the acts whose earliest text is not held.
+
+## as_of move (runbook)
+
+Every export judges on one day, `asOf` (scale.yml `as_of`, `murtvi export --as-of`). It is
+moved **once**, around 5.1.2027, and then frozen for the launch on 10.1.2027. A run that names
+no day keeps the published export's (`data/export.json` `asOf`, `config.default_as_of`), so
+after the move nothing moves it by accident; before 22.12.2026 the default was today.
+
+Below, `D` is the new day (e.g. `2027-01-05`), `OLD` the published one (`jq -r .asOf
+data/export.json`), `R=alethialabs-io/koigonapisa`, `B=scale-asof` (a branch from main).
+
+### 1. Curated acts: every amendment up to D in their recipes (D − 2 days; 10 min of Actions)
+
+The curated recipes come from people, helped by the ДВ watcher; the batch does not touch them.
+
+```
+gh workflow run watch-dv.yml -R $R -f days=20   # today − OLD + 3 (5.1.2027 − 19.12.2026 = 17)
+```
+
+`days` reaches back past `OLD`: the watcher reads every issue of the ДВ issue list since then
+that no recipe uses (the RSS alone shows the latest issue). Review the run's summary:
+
+- each **hit** (`**slug**: … idMat=…`): its ingest pull request (`ДВ watcher: …`) adds the
+  material to the recipe; a person reads the law against ДВ, adds the steps' `overrides` if
+  any, moves the recipe's `complete.through` and evidence to D, and merges. A hit that amends
+  nothing (a § that amends another amending law's ПЗР, ЗСч бр. 113/2026 § 35) is noted in the
+  recipe's evidence and the pull request closed;
+- each **not read** line: a law whose text ДВ has not published yet (the ЗИД на ЗХазарта of
+  бр. 115/2026 was listed on 22.12.2026 with an empty page). Run the watcher again the next
+  day; never move the day while one is left;
+- the open `dv-watch` issue: close it when every hit is in or dismissed.
+
+Check: no open `dv-watch` issue, no open `ДВ watcher:` pull request, and every curated
+recipe's `complete.through` ≥ the last issue dated ≤ D.
+
+### 2. The law index through D (D or later; 2–5 min)
+
+```
+gh workflow run bulk.yml -R $R --ref main -f ref=main -f job=crawl -f from_run=<last crawl>
+```
+
+The last crawl is the `from_run` of the published batch (51014638294 on 22.12.2026; before it
+49656831806). The issue list is read again from its newest page until a page of known issues
+(the step summary prints „new since the earlier list: N“ and each new issue), then every new
+issue's laws and КС decisions. Check in the „Read every law“ log:
+
+- the last new issue is the last one dated ≤ D;
+- `'errors': 0`. „ДВ has not published the text yet“ leaves its issue open; run the crawl
+  again later with `from_run` = this run, until it reads it. A batch from an index with an
+  open issue misses that law;
+- the artifacts last 30 days: the batch of the freeze, and any rebuild until the launch,
+  must use a crawl younger than that.
+
+### 3. Dry batch on D, not published (2 h 20 min)
+
+```
+gh workflow run scale.yml -R $R --ref $B -f ref=$B -f job=batch -f from_run=<crawl> \
+  -f as_of=D -f compare=main -f publish=false
+gh workflow run scale.yml -R $R --ref $B -f ref=$B -f job=compare -f from_run=<batch> -f compare=main
+```
+
+Stages (16 runners each, scale run 50881489132): plan and prefetch 2 min, prepare 6, judge
+20, certify plan 60, layer 1 30, Facts 4, layer 3 10, join 2. The census and the recipes are
+of D (`bulk census|batch --as-of`): a law the index has from an issue after D is left out.
+The export plan's summary prints `as_of D` and the census („in force: N … budget law …“).
+
+### 4. Review (1–3 h of reading)
+
+From the batch's „Per act“ and „Against main“ summaries and the compare run's finding diff:
+
+1. **Census.** Laws in force, built, held back against the published batch. A new law in
+   force since OLD gets a recipe automatically; a repeal removes one (read the repealing §:
+   a repeal promulgated before D but in force after it still removes the law, a known limit);
+   a new budget law is left out by design.
+2. **Held back.** Each law whose failed-step share passed 10 %: `job=diagnose -f
+   from_run=<batch> -f acts="<slugs>"` lists its failed steps. A new amending law's failed
+   steps have no AI proposal yet: `job=step-dossiers -f from_run=<batch>`, proposals
+   per docs/AI-STEPS.md, committed to `data/review/applier`, batch again.
+3. **Findings.** Every new, healed and changed finding of the finding diff. Expected kinds:
+   a target repealed or renumbered by an amendment in force between OLD and D (new); a
+   citing unit rewritten (healed or changed). Amendments in force on 1.1.2027 (the budget
+   laws of бр. 115/2026 and the tax laws) land only when D ≥ 2027-01-01.
+4. **AI verdicts.** A verdict is current only while its fingerprint matches (the citing text
+   on the day, the target's versions; docs/REVIEW-AI.md). A finding whose fingerprint the move
+   changed is unreviewed again: automatic ones fall back to „За проверка“, and a curated one a
+   `false` verdict had moved out of the counts comes back into them. Run `job=dossiers -f
+   pool=unreviewed -f from_run=<batch>` on the published export and review them before the
+   freeze.
+
+### 5. Publish (2 h 20 min)
+
+The same batch with `-f publish=true` on a branch the coordinator merges (it pushes
+`data/export.json` to the ref; never on main directly): release `export-D-<run>`.
+
+### 6. The curated headline, verified again (30 min)
+
+The headline (README's stats table, the home page) counts curated acts only (`index.totals`).
+On the published export (extract only `export/index.json`):
+
+```
+jq '.asOf, .totals, .totalsAutomatic' export/index.json
+```
+
+- `totals.probable` (the „Вероятно“ count), the acts that hold them, the median time broken
+  and the count over 10 years against README's table: the median and the over-10-years count
+  move with D by themselves (each finding is two weeks older; one may cross 10 years);
+- every curated finding new, healed or changed in the finding diff read against ДВ, as in a
+  precision round; none is published on the move without it;
+- README: the stats table, „Data as of D“, the automatic sentence (laws, Вероятно / За
+  проверка), from the published export (commit `README: figures from export-D-<run>`);
+- the launch drafts (`docs/launch/`) and any figure quoted outside the repo.
+
+### 7. Freeze
+
+After the publish, D is `data/export.json` `asOf`, and every run that names no day uses it:
+`murtvi export`, the shard plan, scale.yml, the watcher's ingest. Until the launch, give no
+`as_of` (or give D), and run a rebuild only from a crawl that reaches D. The nightly watcher
+keeps reporting issues after D; their amendments wait for the next move.
+
+### Dry run of 22.12.2026 (`scale-asof-dry`)
+
+Crawl 51014638294 (from 49656831806 of 15.12): the issue list read again from page 1 (3
+requests) found бр. 113, 114 and 115/2026, which the earlier crawl could not see (it kept its
+old list; fixed); 5 materials read, 1 left open (below). Batch on 22.12.2026: scale run
+51015419723 (`as_of 2026-12-22`, not published); a preview on 5.1.2027 from the same index:
+scale run 51015441214 (judged, certification cancelled: the findings were what we needed).
+Both on main e3984e32 (engine round 5) with this branch's fixes, against main's
+`export-2026-12-19-50956072191`.
+
+**What the new issues bring.** бр. 113 (16.12): the ЗИД на ЗСч (curated, in its recipe since
+18.12). бр. 114 (18.12): КС Решение № 21/2026 on ЗЗ чл. 113а (in the recipe). бр. 115 (22.12):
+the three budget laws for 2027, in force 1.1.2027 (left out of the census as budget laws by
+design), whose ПЗР amend ЗЗО, ЗЗ, ЗЛПХМ, ЗМИ, ЗХУ (НЗОК budget), КСО (ДОО budget), ЗСУ, ЗКН,
+СК and its ЗИД of 2023, ЗРТ, ЗВероизп (state budget); and the ЗИД на ЗХазарта, whose page had
+no text on 22.12 (the crawl leaves бр. 115 open, the watcher lists it as not read). No new
+law in force, no repeal, no law past 10 % failed steps: the 7 automatic acts the budget laws
+amend (ЗХУ, ЗКН, ЗЛПХМ, ЗМИ, ЗРТ, ЗСУ, ЗВероизп) gain 10 steps, all applied; the step
+dossiers are the published batch's 221, unchanged.
+
+**On 22.12.2026** (certified): census 340 in force (327 laws, 12 codes, the Constitution),
+49 curated, 291 automatic, held back ЗДЛ only (no ДВ HTML base), as on main. Curated: 190
+„Вероятно“, 106 „За проверка“, as on main (references 62,522 → 62,530); automatic 371 / 114,
+as on main (steps 63,807 → 63,817). **No finding new, healed or changed** (compare run
+51037538688: 340 acts, 13 provisions with a new version in the 7 acts above): the budget
+laws' steps are in force from 1.1.2027, after the day.
+
+**Preview on 5.1.2027** (uncertified, the same index; what the real move will show before
+its own new issues): curated 190 → **203** „Вероятно“, 106 → 105 „За проверка“, deliberate
+123 → 117; automatic 371 → 370 / 114 → 116, deliberate 183 → 161 (references to text not yet
+in force on 19.12 that is in force on 5.1 are no longer deliberate). 20 new, 7 gone, 1
+changed, every one dated 1.1.2027 except the last:
+
+| finding | what | to review |
+|---|---|---|
+| ППЗДДС чл. 49, ал. 1 (×2); чл. 60, ал. 4, т. 4; чл. 68, ал. 2, т. 1 and ал. 3; чл. 70, ал. 1 and 2; чл. 81, ал. 1, т. 2 → ЗДДС чл. 164, ал. 2; 167, ал. 3; 57, ал. 1; 92, ал. 4 | new, repealed: ЗИД на ЗДДС, ДВ бр. 110/2026, § 5, 21, 56, from 1.1.2027 | real unless the Министерство на финансите amends the ППЗДДС by D: the watcher reports it (amending title) |
+| ЗДДС чл. 93, ал. 1 → чл. 92, ал. 4 | new, repealed (same §) | read § 21 against ДВ |
+| ЗКПО чл. 260о1, ал. 5 → чл. 5, ал. 8 | new, absent: ЗИД на ЗМДТ, бр. 110/2026, ЗР § 21, rewrites ЗКПО чл. 5 from 1.1.2027 | read |
+| ЗПФ ПЗР § 18, т. 1 → чл. 23, ал. 3 | new, repealed: ЗИД на ЗПФ, бр. 112/2026, § 4 | read |
+| КСО чл. 123ч, ал. 2, т. 3 → чл. 123р (×4); чл. 339б, ал. 1 → чл. 324, ал. 2, т. 1; чл. 351, ал. 1, т. 2 → чл. 123³; чл. 213в, ал. 1, т. 1 → чл. 251в, ал. 2 (ambiguous) | new | the ДОО budget law of бр. 115 amends КСО from 1.1.2027 and is not yet in its recipe: take the watcher's hit first, then judge |
+| ЗЛПХМ чл. 266б, ал. 7 → ЗЗО чл. 45, ал. 1б and 1в | new, dangling („За проверка“) | false: the НЗОК budget law writes both, and ЗЗО's recipe lacks it yet |
+| КСО чл. 122а, 192б, 193, 193а, 249; ЗЕВИ чл. 68; ЗПФ чл. 37 | gone (healed on 1.1.2027) | confirm the citing text changed |
+| ЗАДС ПЗР § 12, т. 1 → чл. 18 | changed: repealed → misdirected | a new чл. 18 from 1.1.2027 |
+
+Every new curated finding has no AI verdict yet (`unreviewed`); the 7 gone ones held „holds“
+verdicts. The rows of КСО and ЗЛПХМ show why step 1 comes first: an amendment in force by D
+that a curated recipe lacks makes false findings in every act that cites the new text.
+
+**Fixed for the move** (`scale-asof-dry`, tests `pipeline/tests/test_asof_move.py`):
+
+- `bulk.yml` crawl: a crawl continued from an earlier one kept that crawl's issue list and
+  read no issue published since. The list is now read again from its newest page until a
+  page of known issues (`bulk issues`, `issues.update`).
+- A law's page read before ДВ published its text (бр. 113/2026 on 16.12; бр. 115/2026's ЗИД
+  на ЗХазарта on 22.12) was stored and indexed empty, and its issue marked done for good. Now
+  such a page (`dv.text_missing`: no article, no §) is fetched again on the next read
+  (`dv.fetch_law_text`, `Fetcher.fetch(fresh=True)`); while it is still empty the crawl
+  leaves the issue open and the watcher alerts.
+- `bulk census|batch --as-of`: the census and the recipes are of the batch's day; an issue
+  of the index after it is left out (a crawl newer than the day no longer adds a law
+  promulgated, or drops one repealed, after it).
+- The watcher read the RSS only, which shows the latest issue: an issue between two runs was
+  lost (бр. 113/2026 was off it by 18.12). It now also reads the issue list's last `days`
+  days (default 14; `watch-dv.yml -f days=N`), reads up to 40 laws an issue (was 8), and
+  alerts on a law not read. A decree that names an act in its title („… съгласно изискванията
+  на Закона за счетоводството“, ПМС № 355/2026) is no longer a hit; a title that amends is,
+  from any issuer.
+- A run that named no day judged on today: the watcher's ingest (`murtvi export`), heavy, a
+  batch without `as_of`. The default is now the published export's day
+  (`config.default_as_of`), so after the move the day stays frozen.
+
+Not fixed (known limits): a repeal promulgated before D but in force after it removes the law
+from the census on D; the bulk artifacts last 30 days (crawl 51014638294 until 21.1.2027).
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes
@@ -2094,8 +2443,10 @@ Left: ЗМДТ's 30 (бр. 103/1999, § 10, a list of units under one replacemen
   amendment step failed for the citing or the cited unit or a parent of either, no fact of
   the finding is partial, and the automatic act's history has no unresolved issue (an issue
   its ДВ history note names that the generator could not match to an amending law); a failed
-  step that names no unit counts against every unit of its act. Never „Потвърдено от
-  юрист“; AI review never promotes.
+  step that names no unit counts against every unit of its act. A `holds` verdict of the AI
+  review against ДВ lifts such a finding to „Вероятно“ (`export/aireview.py`), unless it is a
+  range member (a signal by design) or rests on an AI-applied step; a `false` verdict moves it
+  to the act's `rejected` list. Nothing reaches „Потвърдено от юрист“ without a lawyer.
 - **Held back.** An automatic act with more than 10 % of its amendment steps not applied, or
   that fails to build, is not published and not judged against (no published act's
   reference is judged against it). It is listed in `index.heldBack` with the reason, with the

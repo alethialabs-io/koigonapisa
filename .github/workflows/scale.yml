@@ -60,7 +60,7 @@ on:
         required: false
         default: ""
       as_of:
-        description: "export/batch: the day references are judged on (default today)"
+        description: "export/batch: the day references are judged on (default: the published export's, data/export.json asOf; docs/SCALE.md „as_of move (runbook)“)"
         required: false
         default: ""
       compare:
@@ -131,7 +131,7 @@ jobs:
         run: |
           if [ -f .github/scale-request.json ]; then src=.github/scale-request.json; else echo "$INPUTS" > /tmp/in.json; src=/tmp/in.json; fi
           jq -r --arg ref "$REF" '
-            {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: ((.as_of // "") | if . == "" then (now | strftime("%Y-%m-%d")) else . end),
+            {ref: (.ref // $ref), job: .job, acts: (.acts // ""), as_of: (.as_of // ""),
              compare: (.compare // ""), from_run: (.from_run // ""), shards: (.shards // "16"),
              exclude: (.exclude // "Закон за собствеността,Закон за публичното предлагане на ценни книжа"), limit: (.limit // "0"), publish: ((.publish // false) | tostring),
              data_run: (.data_run // ""), seed: (.seed // "20261215" | tostring), n: (.n // "40" | tostring),
@@ -273,6 +273,8 @@ jobs:
         run: |
           mkdir -p "$W/diag"
           sel=(--held); [ -n "$ACTS" ] && sel=(--slugs "$(echo "$ACTS" | tr ' ' ',')")
+          # acts=automatic: every automatic act with a failed step, ranked (precision round 11)
+          [ "$ACTS" = "automatic" ] && sel=(--automatic)
           [ -n "${{ needs.params.outputs.unit }}" ] && sel+=(--unit "${{ needs.params.outputs.unit }}")
           uv run python ../scripts/failed-steps.py --prep "$W/prep" "${sel[@]}" --raw > "$W/diag/failed-steps.md"
           cat "$W/diag/failed-steps.md"
@@ -549,6 +551,7 @@ jobs:
             data/dvpdf
             data/demo
             data/bulk
+            data/export.json
       - uses: astral-sh/setup-uv@v5
       - name: Restore the raw store of the curated acts (restored only; the cache is shared)
         uses: actions/cache/restore@v4
@@ -590,13 +593,19 @@ jobs:
           rm -rf "$W/bulkdata"
           # mentions read again from the stored bytes with today's reading (bulk remention)
           uv run python -m murtvi.bulk remention --index "$W/index/laws.jsonl" --data "$W/data"
-          uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl"
+          # the census and the recipes of as_of (default the published export's day): an issue
+          # of the index after it is left out
+          AS_OF="${{ needs.params.outputs.as_of }}"
+          [ -n "$AS_OF" ] || AS_OF=$(jq -r .asOf ../data/export.json)
+          echo "as_of $AS_OF" | tee -a "$GITHUB_STEP_SUMMARY"
+          uv run python -m murtvi.bulk census --index "$W/index/laws.jsonl" --out "$W/in-force.jsonl" --excluded "$W/left-out.jsonl" \
+            --as-of "$AS_OF"
           uv run python -m murtvi.bulk shorts --census "$W/in-force.jsonl" --data "$W/data" \
             --out "$W/shorts.json" | tee "$W/shorts.log"
           uv run python -m murtvi.bulk batch --index "$W/index/laws.jsonl" --census "$W/in-force.jsonl" \
             --work "$W/data" --repo-data ../data --exclude "${{ needs.params.outputs.exclude }}" \
             --shorts "$W/shorts.json" --limit "${{ needs.params.outputs.limit }}" \
-            --out "$W/batch.json" --order "$W/order.txt" | tee -a "$W/shorts.log"
+            --out "$W/batch.json" --order "$W/order.txt" --as-of "$AS_OF" | tee -a "$W/shorts.log"
           cp "$W/batch.json" "$W/shorts.json" "$W/in-force.jsonl" "$W/data/"
           { echo '```'; cat "$W/shorts.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Act list

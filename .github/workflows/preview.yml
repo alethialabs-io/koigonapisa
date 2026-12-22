@@ -41,6 +41,10 @@ jobs:
           pnpm --filter web build
           echo "Build: $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Start
+        env:
+          # the lawyers' flow runs dry (docs/REVIEW-LAWYERS.md): mails and issues become files
+          LAWYER_SECRET: preview-only-not-a-secret-${{ github.run_id }}-0000000000
+          LAWYER_DRY_RUN: ${{ github.workspace }}/dry
         run: |
           (cd apps/web && nohup pnpm start > ../../server.log 2>&1 &)
           for i in $(seq 60); do curl -sf http://localhost:3020/ >/dev/null && break; sleep 2; done
@@ -83,6 +87,20 @@ jobs:
             ["19-join", "/vklyuchete-se"],
             ["20-support", "/podkrepa"],
             ["21-act-automatic", `/akt/${process.env.AUTO}`],
+            ["22-acts-multi", "/aktove?problemi=veroyatno,za-proverka&vid=kurirani&ot=1990&do=2010"],
+            ["23-committees-multi", "/komisii?problemi=veroyatno&ot=2015"],
+            ["24-coverage-denominators", "/pokritie?izgled=znamenateli"],
+            ["25-acts-empty", "/aktove?q=%D0%BD%D1%8F%D0%BC%D0%B0%D1%82%D0%B0%D0%BA%D1%8A%D0%B2"],
+            ["26-provision", `/akt/zzd/chl-45`],
+            ["27-check", "/proveri"],
+            ["28-og-act", "/akt/zsv/opengraph-image"],
+            ["29-og-finding", `/nahodka/${f}/opengraph-image`],
+            ["30-og-home", "/opengraph-image"],
+            ["31-data", "/danni"],
+            ["32-join", "/vklyuchete-se"],
+            ["33-palette-api", "/api/v1/findings?problemi=veroyatno&limit=3"],
+            ["34-for-lawyers", "/za-yuristi"],
+            ["35-lawyer-verify", `/za-yuristi/proverka/${f}`],
           ];
           const sizes = [["desktop", { width: 1440, height: 900 }, 1], ["phone", { width: 390, height: 844 }, 2]];
           const browser = await chromium.launch();
@@ -101,6 +119,69 @@ jobs:
               if (status >= 400) failed++;
               console.log(status, name, size, errors.splice(0).join(" | "));
             }
+            // The interactive parts: a multi-select open, the command palette open.
+            try {
+              await page.goto(site + "/aktove", { waitUntil: "networkidle" });
+              if (size === "phone") { await page.locator("main form label.ui-btn").first().click({ timeout: 5000 }); await page.waitForTimeout(200); }
+              await page.locator("main details.ui-ms summary").nth(1).click({ timeout: 5000 });
+              await page.waitForTimeout(300);
+              await page.screenshot({ path: `90-multiselect-${size}-top.png` });
+              await page.keyboard.press("Escape");
+              await page.keyboard.press("Control+k");
+              await page.waitForTimeout(1500);
+              await page.keyboard.type("зз");
+              await page.waitForTimeout(600);
+              await page.screenshot({ path: `91-palette-${size}-top.png` });
+              console.log("interactive", size, errors.splice(0).join(" | "));
+            } catch (e) {
+              console.log("interactive failed", size, e.message.split("\n")[0]);
+              failed++;
+            }
+            await ctx.close();
+          }
+          // The lawyer's path, step by step, at desktop size (dry run: nothing is sent)
+          {
+            const fs = await import("node:fs");
+            const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: process.env.THEME, locale: "bg-BG" });
+            const page = await ctx.newPage();
+            const shot = async (name) => { await page.waitForTimeout(800); await page.screenshot({ path: `${name}-desktop.png`, fullPage: true }); console.log("lawyer flow", name); };
+            await page.goto(`${site}/nahodka/${f}`, { waitUntil: "networkidle" });
+            await page.getByRole("link", { name: "Проверете като юрист" }).first().click();
+            await page.waitForURL(/za-yuristi\/proverka/);
+            await page.getByLabel("Невярно").check();
+            await page.selectOption("#classification", "implicit-amendment");
+            await page.fill("#note", "Чл. 9 е отменен, но мълчаливо заменен (примерна бележка от прегледа).");
+            await page.fill("#name", "Анна Иванова");
+            await page.selectOption("#route", "advocate");
+            await page.fill("#number", "1100012345");
+            await page.fill("#email", "anna@example.invalid");
+            await page.check("input[name=publicName]");
+            await page.check("input[name=consent]");
+            await shot("24-lawyer-filled");
+            await page.getByRole("button", { name: "Изпратете" }).click();
+            await page.getByRole("status").waitFor();
+            await shot("25-lawyer-check-email");
+            const dir = `${process.env.GITHUB_WORKSPACE}/dry`;
+            const mail = fs.readdirSync(dir).filter((x) => x.endsWith("-mail.json")).sort().map((x) => JSON.parse(fs.readFileSync(`${dir}/${x}`, "utf8"))).pop();
+            const link = mail.text.match(/https?:\/\/\S+\/za-yuristi\/potvardi\?t=\S+/)[0].replace(/^https?:\/\/[^/]+/, site);
+            await page.goto(link, { waitUntil: "networkidle" });
+            await shot("26-lawyer-confirm");
+            await page.getByRole("button", { name: "Потвърдете" }).click();
+            await page.getByRole("status").waitFor();
+            await shot("27-lawyer-confirmed");
+            await page.goto(`${site}/za-yuristi/proverka/${f}`, { waitUntil: "networkidle" });
+            await shot("28-lawyer-signed-in");
+            await page.getByLabel("Вярно", { exact: true }).check();
+            await page.getByRole("button", { name: "Изпратете" }).click();
+            await page.getByRole("status").waitFor();
+            await shot("29-lawyer-filed");
+            const team = fs.readdirSync(dir).filter((x) => x.endsWith("-mail.json")).sort().map((x) => JSON.parse(fs.readFileSync(`${dir}/${x}`, "utf8"))).find((m) => m.subject.startsWith("Юрист за проверка"));
+            const approve = team.text.match(/https?:\/\/\S+\/za-yuristi\/odobri\?t=\S+/)[0].replace(/^https?:\/\/[^/]+/, site);
+            await page.goto(approve, { waitUntil: "networkidle" });
+            await shot("30-maintainer-approve");
+            await page.getByRole("button", { name: "Да, вписан е" }).click();
+            await page.getByRole("status").waitFor();
+            await shot("31-maintainer-approved");
             await ctx.close();
           }
           await browser.close();
@@ -114,3 +195,4 @@ jobs:
           path: |
             shots/*.png
             server.log
+            dry/*.json

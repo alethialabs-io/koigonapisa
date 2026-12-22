@@ -233,7 +233,9 @@ def apply(
 
 _CAP_RE = {
     "bg": re.compile(
-        r"Препратката засяга автоматично сглобен акт, затова находката е най-много „За проверка“\."
+        # „проблемът“ as build.py writes it; „находката“ as exports before 12.2026 did
+        r"Препратката засяга автоматично сглобен акт, затова (?:проблемът|находката) "
+        r"е най-много „За проверка“\."
     ),
     "en": re.compile(
         r"The reference involves an automatically assembled act, so this is at most a signal\."

@@ -47,8 +47,8 @@ Use these and nothing else for the same idea. If a new term is needed, add it he
 |---|---|---|
 | a citation of another provision | препратка | референция, линк (in legal sense) |
 | provision | разпоредба (член, алинея, точка when specific) | норма (unless a lawyer quotes it), единица, юнит |
-| a reference that leads to nothing valid | мъртва препратка | счупена връзка, счупване |
-| a reported problem with one reference | проблем (or мъртва препратка) | находка |
+| a reference that leads to nothing valid | неработеща препратка | мъртва препратка, счупена връзка, счупване |
+| a reported problem with one reference | проблем (or неработеща препратка) | находка |
 | kind: target never existed | няма такава разпоредба | несъществуваща цел |
 | kind: target repealed | сочи към отменена разпоредба | отменена цел |
 | kind: target renumbered, now another text | сочи към друга разпоредба след преномериране | пренасочена |
@@ -67,7 +67,7 @@ Use these and nothing else for the same idea. If a new term is needed, add it he
 
 | Before | After |
 |---|---|
-| Последни счупвания | Последни мъртви препратки |
+| Последни счупвания | Последни неработещи препратки |
 | Към класацията | Всички актове |
 | {deliberate} умишлени препратки, извън броя | (drop from the hero; explain on /metodologia) |
 | Проверени от ядрото на Lean 4 · … | Машинно проверени. Данни към {date}. |

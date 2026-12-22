@@ -44,7 +44,7 @@ export function totalsHeadline(t: Index["totals"]): { defects: number; signals: 
 
 const TIMING: Record<TimingCase, { bg: string; en: string }> = {
   "ended-after-source": {
-    bg: "Препратката е умряла след приемането на текста{since}: когато думите са написани, разпоредбата, към която водят, е действала.",
+    bg: "Препратката е спряла да работи след приемането на текста{since}: когато думите са написани, разпоредбата, към която водят, е действала.",
     en: "Broke after the citing text was enacted{since}: when the words were written, the target was in force.",
   },
   "born-broken": {
@@ -56,7 +56,7 @@ const TIMING: Record<TimingCase, { bg: string; en: string }> = {
     en: "The target ended before the history of it that we rebuild begins (the official consolidated text already shows it gone), so we cannot tell whether it was broken when the citing text was enacted{since}.",
   },
   undetermined: {
-    bg: "От данните не можем да кажем дали препратката е умряла преди или след приемането на текста.",
+    bg: "От данните не можем да кажем дали препратката е спряла да работи преди или след приемането на текста.",
     en: "Whether the reference broke before or after the citing text was enacted cannot be told from the data.",
   },
 };

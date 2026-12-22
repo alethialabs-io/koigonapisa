@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/marks";
 import { SupportForm } from "@/components/support-form";
 import { loadSupporters, stripeReady, TIERS } from "@/lib/support";
+import { pageMeta } from "@/lib/meta";
 
 /** Rendered per request so "payments open" follows the key; Stripe reads are still cached hourly. */
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.support" });
-  return { title: t("title"), description: t("lede") };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/podkrepa" });
 }
 
 const TIER_KEYS = ["supporter", "sponsor", "principal"] as const;
@@ -29,13 +30,12 @@ export default async function Support({ params }: { params: Promise<{ locale: st
   const eur = (n: number) => `${n.toLocaleString("bg-BG")} €`;
 
   return (
-    <Container className="py-14">
-      <h1 className="max-w-3xl text-[length:var(--text-display-sm)]">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-[17px] text-text-secondary">{t("lede")}</p>
+    <Container className="pt-4 pb-16 md:pt-6">
+      <h1 className="max-w-3xl t-title">{t("title")}</h1>
 
-      <div className="mt-12 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
+      <div className="mt-6 grid max-w-5xl gap-10 md:grid-cols-[1.1fr_1fr]">
         <section aria-labelledby="people-h">
-          <h2 id="people-h" className="text-xl tracking-tight mb-5">{t("peopleTitle")}</h2>
+          <h2 id="people-h" className="t-heading mb-5">{t("peopleTitle")}</h2>
           <SupportForm
             open={open}
             labels={{
@@ -77,7 +77,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
       </div>
 
       <section className="mt-20 max-w-5xl" aria-labelledby="org-h">
-        <h2 id="org-h" className="text-xl tracking-tight">{t("orgTitle")}</h2>
+        <h2 id="org-h" className="t-heading">{t("orgTitle")}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {TIER_KEYS.map((k) => (
             <article key={k} className={`mc-panel flex flex-col p-6 ${k === "principal" ? "border-[var(--ink)]" : ""}`}>
@@ -97,7 +97,7 @@ export default async function Support({ params }: { params: Promise<{ locale: st
               <div className="mt-6">
                 <a
                   href={`https://github.com/alethialabs-io/koigonapisa/issues/new?title=${encodeURIComponent(`Организация: ${t(`${k}Name`)}`)}`}
-                  className="vx-clamp inline-flex h-10 items-center border border-input px-4 text-[13px] font-medium hover:bg-surface-muted"
+                  className="ui-btn"
                   rel="noopener"
                 >
                   {t("tierPay")}

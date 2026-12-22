@@ -28,11 +28,12 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, s
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { lightOf, skeletonOf, skeletonUnit, type ActCore, type ActLight, type Skeleton } from "./catalog";
-import type { ConsolidationFile } from "./coverage";
+import { summarizeConsolidation, type ConsolidationFile, type ConsolidationSummary } from "./coverage";
 import { indexTimeline, type KernelIndex, type KernelTimelineFile } from "./legal/kernel-timeline";
 import { Lru } from "./lru";
 import type { SearchIndex } from "./search";
 import { openSearchIndex, SearchIndexWriter } from "./search-disk";
+import { pickLatest } from "./latest";
 import {
   Act as ActSchema,
   Graph as GraphSchema,
@@ -71,13 +72,15 @@ function readJson(file: string): unknown {
 }
 
 /** Bump when the layout of the cache directory changes. */
-const CACHE_FORMAT = 1;
+const CACHE_FORMAT = 2;
 
 interface CatalogFile {
   format: number;
   acts: ActLight[];
   /** Span and status of every unit a finding cites, keyed `act/slug` (lib/view.ts targetsFor). */
   targets: Record<string, Pick<Unit, "versions">>;
+  /** Per act, how it was rebuilt (`consolidation/<act>.json` without the step log). */
+  consolidation: Record<string, ConsolidationSummary>;
 }
 
 export interface StoreOptions {
@@ -104,6 +107,7 @@ export interface Store {
   refs: Map<string, Reference>;
   search(): SearchIndex;
   timelines(act: string): KernelIndex | undefined;
+  consolidation(act: string): ConsolidationSummary | undefined;
   /** Diagnostics: how often a full act was parsed, and which acts are cached now. */
   stats(): { actLoads: number; cached: string[]; cachedBytes: number };
 }
@@ -114,12 +118,17 @@ function readAct(file: string): Act {
   return ActSchema.parse(readJson(file));
 }
 
+/**
+ * The export's identity: index.json (its generation time changes with every export) and the size
+ * of every act file. Neither the export's path nor file times enter it, so a cache built next to
+ * one copy of the export serves another: the container image ships the cache its build wrote
+ * (Dockerfile), and a new container starts warm instead of reading every act first.
+ */
 function fingerprint(dir: string, indexRaw: string, index: Index): string {
-  const h = createHash("sha256").update(`${CACHE_FORMAT}\n${dir}\n`).update(indexRaw);
+  const h = createHash("sha256").update(`${CACHE_FORMAT}\n`).update(indexRaw);
   for (const s of index.acts) {
-    const file = actFile(dir, s.slug);
-    const st = existsSync(file) ? statSync(file) : undefined;
-    h.update(`\n${s.slug}:${st ? `${st.size}:${st.mtimeMs}` : "-"}`);
+    const st = statSync(actFile(dir, s.slug), { throwIfNoEntry: false });
+    h.update(`\n${s.slug}:${st ? st.size : "-"}`);
   }
   return h.digest("hex");
 }
@@ -159,7 +168,12 @@ function buildCache(dir: string, index: Index, out: string): void {
       if (u) targets[`${act}/${slug}`] = { versions: u.versions as Unit["versions"] };
     }
   }
-  const catalog: CatalogFile = { format: CACHE_FORMAT, acts, targets };
+  const consolidation: CatalogFile["consolidation"] = {};
+  for (const a of acts) {
+    const file = path.join(/* turbopackIgnore: true */ dir, "consolidation", `${a.summary.slug}.json`);
+    if (existsSync(file)) consolidation[a.summary.slug] = summarizeConsolidation(readJson(file) as ConsolidationFile);
+  }
+  const catalog: CatalogFile = { format: CACHE_FORMAT, acts, targets, consolidation };
   writeFileSync(path.join(/* turbopackIgnore: true */ out, "catalog.json"), JSON.stringify(catalog));
 }
 
@@ -258,7 +272,9 @@ export function createStore(opts: StoreOptions): Store {
       const hit = acts.get(slug);
       if (hit) return hit;
       const file = actFile(dir, slug);
-      const act = readAct(file);
+      // Validated against the schema when the cache was built from this very export (the
+      // fingerprint), and the schema neither strips nor transforms: plain JSON.parse suffices.
+      const act = readJson(file) as Act;
       actLoads++;
       acts.set(slug, act, statSync(file).size);
       return act;
@@ -285,6 +301,7 @@ export function createStore(opts: StoreOptions): Store {
       }
       return timelines.get(act);
     },
+    consolidation: (act) => catalog.consolidation[act],
     stats: () => ({ actLoads, cached: acts.keys(), cachedBytes: acts.weight }),
   };
   return store;
@@ -304,10 +321,9 @@ export function getTimelines(act: string): KernelIndex | undefined {
   return load().timelines(act);
 }
 
-/** How an act was rebuilt (`consolidation/<act>.json`): base or seed, completeness, steps. */
-export function getConsolidation(act: string): ConsolidationFile | undefined {
-  const file = path.join(load().dir, "consolidation", `${act}.json`);
-  return existsSync(file) ? (readJson(file) as ConsolidationFile) : undefined;
+/** How an act was rebuilt (`consolidation/<act>.json`): base or seed, completeness, number of steps. */
+export function getConsolidation(act: string): ConsolidationSummary | undefined {
+  return load().consolidation(act);
 }
 
 /**
@@ -427,12 +443,9 @@ export function curatedFindings(): Finding[] {
   return getAllFindings().filter((f) => !auto.has(f.act));
 }
 
-/** Findings sorted newest break first — "latest breaks" (curated acts). */
+/** The latest breaks in curated acts, „Вероятно“ first, at most two per act (lib/latest.ts). */
 export function latestBreaks(limit = 5): Finding[] {
-  return curatedFindings()
-    .filter((f) => f.brokenSince)
-    .sort((a, b) => (a.brokenSince!.date < b.brokenSince!.date ? 1 : -1))
-    .slice(0, limit);
+  return pickLatest(curatedFindings(), limit, 2);
 }
 
 export function actShort(slug: string): string {

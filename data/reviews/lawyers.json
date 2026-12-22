@@ -1,0 +1,4 @@
+{
+  "about": "Lawyers checked against a public register (docs/REVIEW-LAWYERS.md), by pseudonymous id. A name is shown only when the lawyer opted in. Written by scripts/collect-reviews.py.",
+  "lawyers": {}
+}

@@ -145,9 +145,10 @@ jobs:
         working-directory: pipeline
         run: |
           mkdir -p "$W/index" "$W/data"
-          if [ ! -s "$W/index/issues.jsonl" ]; then
-            uv run python -m murtvi.bulk issues --out "$W/index/issues.jsonl" --data "$W/data" --interval "${{ needs.params.outputs.interval }}"
-          fi
+          # always read afresh: a continued crawl reads the list from its newest page until a
+          # page of known issues, so the issues published since the earlier crawl are added
+          uv run python -m murtvi.bulk issues --out "$W/index/issues.jsonl" --data "$W/data" \
+            --interval "${{ needs.params.outputs.interval }}" | tee -a "$GITHUB_STEP_SUMMARY"
           wc -l "$W/index/issues.jsonl"
       - name: Read every law
         working-directory: pipeline

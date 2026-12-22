@@ -18,6 +18,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from murtvi.bulk.issues import Issue
 from murtvi.parse.normalize import normalize_inline
 from murtvi.sources import dv
 from murtvi.sources.discover import acronym, names_act
@@ -50,7 +51,8 @@ class IssueReport:
     pub_date: str | None
     materials: int
     hits: list[Hit] = field(default_factory=list)
-    #: Laws whose text was not read (over the per-issue budget): may still amend an act.
+    #: Laws whose text was not read (over the per-issue budget, or not yet published by ДВ):
+    #: may still amend an act, so they alert like a hit.
     unread: list[str] = field(default_factory=list)
 
 
@@ -65,6 +67,10 @@ def title_hits(title: str, acts: list[Tracked]) -> list[Tracked]:
 
 
 _LAW = re.compile(r"^(?:Закон|Кодекс)\b")
+#: the issuers whose materials can change a law: the Народно събрание and the Constitutional
+#: Court
+_AMENDS = ("Народно събрание", "Конституционен съд")
+_AMENDING_TITLE = re.compile(r"\b(?:изменени[ея]|допълнени[ея]|отмяна|отменяне)\b", re.I)
 _TREATY = re.compile(r"^Закон\s+за\s+(?:ратифициране|денонсиране)")
 
 
@@ -75,6 +81,25 @@ def new_issues(items: list[dv.RssItem], known: set[int]) -> dict[int, list[dv.Rs
         if it.id_obj is not None and it.id_obj not in known:
             by.setdefault(it.id_obj, []).append(it)
     return by
+
+
+def to_scan(
+    items: list[dv.RssItem], listed: list[Issue], known: set[int]
+) -> list[tuple[int, str | None]]:
+    """(idObj, date) of every issue to read, oldest first: the issues of the ДВ issue list
+    since the window's first day and the RSS's, less those a recipe already uses. The RSS
+    shows the latest issue only, so a day without a run (or two issues in one day) would
+    lose one; the list does not (бр. 113/2026 of 16.12.2026 was off the RSS by 18.12.2026)."""
+    out: dict[int, str | None] = {i.id_obj: i.date for i in listed if i.id_obj not in known}
+    for id_obj, its in new_issues(items, known).items():
+        out.setdefault(id_obj, its[0].pub_date)
+    return sorted(out.items(), key=lambda x: (x[1] or "", x[0]))
+
+
+def alerts(reports: list[IssueReport]) -> bool:
+    """Whether a person must look: an amendment of a curated act, or a law not read (its
+    text not yet published, or over the per-issue budget) that may be one."""
+    return any(r.hits or r.unread for r in reports)
 
 
 def scan_issue(
@@ -89,7 +114,11 @@ def scan_issue(
     rep = IssueReport(id_obj, pub_date, len(toc.materials))
     read = 0
     for m in toc.materials:
-        named = title_hits(m.title, acts)
+        # a law, a КС act, or an act whose title amends (a правилник's is amended by the body
+        # that issued it): a decree „за приемане на Наредба … съгласно изискванията на Закона за
+        # счетоводството“ (ПМС № 355/2026, ДВ бр. 115/2026) names the act and amends nothing
+        amends = m.issuer.startswith(_AMENDS) or _AMENDING_TITLE.search(m.title)
+        named = title_hits(m.title, acts) if amends else []
         for a in named:
             rep.hits.append(Hit(a.slug, id_obj, m.id_mat, m.issuer, m.title, "title"))
         is_law = (
@@ -103,7 +132,12 @@ def scan_issue(
             rep.unread.append(m.title)
             continue
         read += 1
-        _, mat = dv.fetch_material(fetcher, m.id_mat)
+        try:
+            _, mat = dv.fetch_law_text(fetcher, m.id_mat)
+        except dv.TextNotPublishedError:
+            # read again on the next run (fetch_law_text refetches an empty stored page)
+            rep.unread.append(f"{m.title} (idMat={m.id_mat}: text not yet published)")
+            continue
         body = "\n".join(mat.lines)
         for a in acts:
             if a not in named and names_act(body, a.genitive):
@@ -153,7 +187,7 @@ def report_markdown(reports: list[IssueReport]) -> str:
             )
             out.append(f"- **{h.slug}**: {h.title} ({how}); idMat={h.id_mat}")
         for t in r.unread:
-            out.append(f"- not read (over budget): {t}")
+            out.append(f"- not read: {t}")
         out.append("")
     return "\n".join(out)
 

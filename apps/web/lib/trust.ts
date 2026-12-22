@@ -35,8 +35,8 @@ export const TIER_LABEL: Record<Tier, Record<Lang, string>> = {
 
 export const TIER_DEFINITION: Record<Tier, Record<Lang, string>> = {
   proven: {
-    bg: "Машинно проверено. Всеки факт идва от официален текст в ДВ или решение на КС. Юристи са потвърдили поне 98% от проблемите от този вид.",
-    en: "Kernel-checked in Lean; every input fact is anchored to an official ДВ or Constitutional Court text; the finding's class has measured precision ≥ 98% in independent human review.",
+    bg: "Машинно проверено. Двама юристи, проверени в публичен регистър, са сверили проблема с Държавен вестник и го потвърждават. Никой юрист не го оспорва.",
+    en: "Kernel-checked in Lean, and two independent lawyers, each checked against a public register, confirmed this finding against the State Gazette, with no dissent left unsettled.",
   },
   probable: {
     bg: "Машинно проверено, но поне един факт идва от нашия консолидиран текст, а не дословно от ДВ, или юристите още не са потвърдили достатъчно проблеми от този вид.",

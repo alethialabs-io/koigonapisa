@@ -153,7 +153,7 @@ def _rx(pattern: str) -> regex.Pattern[str]:
 
 
 #: "В т. 1 индексът „(Ж)“ се заличава" (ДВ бр. 31/2018, ЗУЗСО, the zones' indices)
-_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|частицата|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|индексът|индекса|индексите|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
+_WORDS = r"(?:думите|думата|числото|числата|цифрата|цифрите|съюзът|съюза|предлогът|предлога|частицата|текстът|текста|изразът|абревиатурата|съкращението|местоимението|наименованието|буквите|буквата|знакът|годината|индексът|индекса|индексите|означението|означенията(?:\s+на\s+единиците\s+за\s+измерване)?)"  # noqa: E501
 _PUNCT = r"(?:се\s+поставя\s+(?:запетая|точка\s+и\s+запетая|точка|тире|двоеточие)\s+и\s+)?"
 #: "след думите „X“ съюзът „и“ се заменя със запетая" = replace "X и" with "X,".
 RE_CONJ_COMMA = _rx(
@@ -163,9 +163,18 @@ RE_CONJ_COMMA = _rx(
 #: "след думите „X“ съюзът „или“ се заличава" (ДВ бр. 14/2020, § 13, ЗДДФЛ): delete the
 #: conjunction that follows X, not every "или" of the unit.
 RE_CONJ_DELETE = _rx(
-    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:съюзът|съюза)\s+(?P<old>" + _Q
-    + r")\s+се\s+заличава(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
+    # (precision round 11: any words, "след думите „т. 1, 2, 3“ числото „4“ се заличава", ДВ
+    # бр. 69/2003 on ЗМСМА; "след думите „български граждани и“ думите „лични регистрационни
+    # картони“ се заличават", ЗГР чл. 31)
+    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+" + _WORDS + r"\s+(?P<old>" + _Q
+    + r")\s+се\s+заличава(?:т)?(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
 )  # fmt: skip
+#: not, for words other than a conjunction, when more is done there: "предлогът „на“ се
+#: заличава, поставя се запетая и се добавя …" (ДВ бр. 88/2005 on ЗБР чл. 100) is no deletion
+#: alone
+_MORE_THERE_RE = regex.compile(
+    r"\s*,?\s*(?:и\s+)?(?:поставя\s+се|се\s+поставя|се\s+добавя|добавя\s+се)"
+)
 #: "абревиатурата „БНБ“ след думата „финансиране“ се заменя с „…“" (ДВ бр. 70/2024, § 6, ЗКИ
 #: чл. 14, ал. 2): the words after the anchor are replaced, not the anchor.
 RE_REPLACE_WORDS_AFTER = _rx(
@@ -303,7 +312,7 @@ RE_INSERT_WORDS = _rx(
     # "се добавя текстът „за срок от 3 години“" (ДВ бр. 123/1997, § 9, ЗННД)
     # "след думите „Чужди държави“ се добавя съюзът „и“" (ДВ бр. 98/1997, § 2, ЗСПЗЗ чл. 3)
     + r"се\s+добавя(?:т)?\s+(?:(?:думите|думата|текстът|текста|съюзът|съюза|предлогът|"
-    r"предлога)\s+)?(?P<new>" + _Q + ")"
+    r"предлога|цифрата|числото|изразът)\s+)?(?P<new>" + _Q + ")"
 )
 #: Fallback for collapsed nested quotes ("след думите „управление „Банково“ се …").
 RE_INSERT_WORDS_LOOSE = _rx(
@@ -327,18 +336,22 @@ _END = (
 #: добавя: „и ангажименти …“" (ДВ бр. 72/2024, § 7, ЗСч): a colon may stand before them
 #: "В чл. 30, ал. 2 накрая се добавя числото „112“." (ДВ бр. 80/2011, ЗЗБ): a number too
 _APPEND = (
-    r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата|числото|числата|текстът|текста)\s+)?"
+    r"се\s+добавя(?:т)?\s*:?\s+(?:(?:думите|думата|числото|числата|текстът|текста|съюзът|"
+    r"съюза|предлогът|изразът)\s+)?"
     r"(?P<new>"
 )
 RE_APPEND_WORDS = _rx(_END + r"\s+" + _PUNCT + _APPEND + _Q + ")")
 #: "В чл. 127, ал. 5 се добавя „както и нейните временни или извънредни управители“." (ДВ бр.
 #: 62/2015, § 6, ЗКИ): words added with no place named go at the end of the unit
-RE_APPEND_BARE = _rx(r"(?<=^|\s)се\s+добавя(?:т)?\s+(?P<new>" + _Q + r")\s*[.;]?\s*$")
+RE_APPEND_BARE = _rx(
+    r"(?<=^|\s)се\s+добавя(?:т)?\s+(?:(?:думите|думата|текстът|текста)\s+)?"
+    r"(?P<new>" + _Q + r")\s*[.;]?\s*$"
+)
 #: "В т. 2 в началото се добавят думите „справедливата цена …“ и се поставя запетая;" (ДВ
 #: бр. 61/2002, § 60, т. 2, ЗППЦК чл. 122, ал. 5): "думите", and a comma after them
 RE_PREPEND_WORDS = _rx(
     r"в\s+началото(?:\s+на\s+(?:изречението|текста))?\s+се\s+добавя(?:т)?\s+"
-    r"(?:(?:думите|думата|текстът|текста)\s+)?(?P<new>"
+    r"(?:(?:думите|думата|текстът|текста|предлогът|предлога|съюзът|съюза)\s+)?(?P<new>"
     + _Q
     + r")(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
 )
@@ -347,10 +360,29 @@ RE_PREPEND_WORDS = _rx(
 #: put ("В т. 1 след думите „Гражданска отговорност“ текстът до края се заличава;", ДВ бр.
 #: 43/2002, § 71: the unit's own final mark stays; "В т. 10 след думите „Регламент (ЕС) №
 #: 345/2013“ текстът се заличава.", ДВ бр. 95/2017, § 7, ЗКФН чл. 12, ал. 1, without "до края").
+#: Also (precision round 11): "се поставя точка, а текстът до края се заличава", "думите
+#: (изразът) до края на изречението се заличават", "запетаята се заменя с точка и текстът
+#: докрая се заличава", "запетаята се заличава и текстът до края …", "запетаята и текстът
+#: докрая се заличават", and "запетаята след думата „X“ се заменя с точка и текстът до края
+#: се заличава" (ДВ бр. 59/2007 on ЗКВНВП, бр. 75/2006 on ЗЧРБ, бр. 36/2008 on ЗПСК, …).
+_MARK = r"точка\s+и\s+запетая|точка|запетая|двоеточие"
+_TRUNC_TAIL = (
+    r"(?:(?:се\s+поставя\s+(?P<p>" + _MARK + r")"
+    r"|(?:точката|запетаята)\s+се\s+заменя\s+(?:с|със)\s+(?P<p2>" + _MARK + r")"
+    r"|(?:точката|запетаята)\s+се\s+заличава)\s*,?\s+(?:и|а)\s+|запетаята\s+и\s+)?"
+    r"(?:текстът|текста|думите|изразът)\s+(?:(?:докрая|до\s+края)(?P<sent>\s+на\s+изречението)?\s+)?"
+    r"(?:с[еа]\s+заличава(?:т)?|се\s+заличават)"
+)
 RE_TRUNCATE = _rx(
-    r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+(?:се\s+поставя\s+"
-    r"(?P<p>точка\s+и\s+запетая|точка|запетая|двоеточие)\s+и\s+)?текстът\s+"
-    r"(?:(?:докрая|до\s+края)\s+)?се\s+заличава"
+    r"(?:(?<!запетаята\s)след\s+(?:думите|думата|цифрата|числото)\s+(?P<anchor>"
+    + _Q
+    + r")\s+"
+    + _TRUNC_TAIL
+    + r"|запетаята\s+след\s+(?:думите|думата)\s+(?P<anchor2>"
+    + _Q
+    + r")\s+се\s+заменя\s+"
+    r"(?:с|със)\s+(?P<p3>" + _MARK + r")\s*,?\s+(?:и|а)\s+(?:текстът|думите|изразът)\s+"
+    r"(?:(?:докрая|до\s+края)(?P<sent2>\s+на\s+изречението)?\s+)?се\s+заличава(?:т)?)"
 )
 _TRUNCATE_MARK = {"точка": ".", "точка и запетая": ";", "запетая": ",", "двоеточие": ":"}
 _MARK_OF = {"точката": ".", "точката и запетаята": ";", "запетаята": ",", "двоеточието": ":"}
@@ -359,6 +391,7 @@ _MARK_OF = {"точката": ".", "точката и запетаята": ";", 
 RE_FINAL_MARK = _rx(
     r"накрая\s+(?P<old>точката\s+и\s+запетаята|точката|запетаята|двоеточието)\s+се\s+"
     r"заменя(?:т)?\s+(?:с|със)\s+(?P<new>точка\s+и\s+запетая|точка|запетая|двоеточие)\b"
+    r"(?:\s+и\s+се\s+добавя\s+съюзът\s+„(?P<conj>и|или|както\s+и)“)?"
 )
 #: "В ал. 1 изречение второ се заличава" (a whole sentence, no quoted words).
 RE_DELETE_SENTENCE = _rx(
@@ -1140,7 +1173,9 @@ def extract_in_force(act: ParsedAct) -> list[AmendOp]:
 
 #: Punctuation edits spelled out around quoted words, rewritten as plain word edits
 #: (Council of Ministers' decrees, ДВ бр. 17/2019, 29/2020, 35/2021).
-_PUNCT_REWRITES: list[tuple[regex.Pattern[str], str]] = [
+#: A conjunction put after a list item's new comma: the item no longer ends the list
+_CONJ_ONLY = regex.compile(r"и|или|както\s+и")
+_PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
     # "думата „информация“ и запетаята след нея се заменят с „информацията в нея, както и“"
     (
         regex.compile(
@@ -1165,6 +1200,18 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], str]] = [
         ),
         r"думите „\g<x> \g<c>“ се заменят с „\g<x>, \g<y>“",
     ),
+    # "в ал. 2 след думите „т. 1 и 3“ съюзът „и“ се заличава, поставя се запетая и се добавя
+    # „данни за използваните огнестрелни оръжия …“" (ДВ бр. 37/2019, § 34 on ЗОБВВПИ чл. 95а):
+    # the conjunction gives way to a comma and the words; before, the deletion alone was made
+    # (precision round 11)
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+(?:съюзът|съюза)\s+„(?P<c>[^„“]+)“\s+се\s+"
+            r"заличава\s*,?\s+(?:и\s+)?(?:се\s+поставя|поставя\s+се)\s+запетая\s+и\s+се\s+добавя\s+"
+            r"„(?P<y>[^„“]+)“"
+        ),
+        r"думите „\g<x> \g<c>“ се заменят с „\g<x>, \g<y>“",
+    ),
     # "след думите „ограничена процедура“ запетаята се заменя със съюза „и“"
     (
         regex.compile(
@@ -1172,6 +1219,119 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], str]] = [
             r"„(?P<c>[^„“]+)“"
         ),
         r"думите „\g<x>,“ се заменят с „\g<x> \g<c>“",
+    ),
+    # precision round 11. "ал. 1 второто изречение са заличава" (ЗМСМА), "след думата „кмет“
+    # са добавя „на общината“": "са" for "се"
+    (
+        regex.compile(
+            r"\bса(?=\s+(?:заличава|заличават|добавя|добавят|заменя|заменят|създава|"
+            r"създават|отменя|отменят|изменя)\b)"
+        ),
+        "се",
+    ),
+    # "В чл. 40 първото изречение се заличава." (ДВ бр. 69/2003 on ЗМСМА)
+    (
+        # (not „последното изречение“: ДВ бр. 84/2023, § 47 on ЗМИП чл. 108, ал. 6 means the
+        # last sentence of the алинея with its points)
+        regex.compile(r"\b(първото|второто|третото|четвъртото|петото)\s+изречение\b"),
+        lambda m: "изречение " + m[1][:-2],
+    ),
+    # "се добавя “ - за физическите лица …“" (ДВ бр. 92/2002 on ЗМ (1998)), "се заменя
+    # със“Sabanejewia“": a closing quote opens the words
+    (
+        regex.compile(r"(се\s+(?:добавя|добавят|заменя|заменят)\s+(?:със?\s*)?)“(?=\s*[-–\w])"),
+        r"\1„",
+    ),
+    # "в ал. 1, т. 2 след думите „допитване до населението“ се заличава думата „от“ и се добавя
+    # „чрез референдум или подписка на населението в“" (ДВ бр. 154/1998, § 7 on ЗАТУРБ чл. 17):
+    # the word after the anchor gives way to the words; main deleted the anchor itself
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+заличава(?:т)?\s+"
+            r"(?:думите|думата|предлогът|съюзът)\s+„(?P<y>[^„“]+)“\s+и\s+се\s+добавя(?:т)?\s+"
+            r"(?:думите\s+)?„(?P<z>[^„“]+)“"
+        ),
+        r"думите „\g<x> \g<y>“ се заменят с „\g<x> \g<z>“",
+    ),
+    # "думите „и временни/ те удостоверения …“, думите „или удостоверения …“ и думите
+    # „удостоверения …“ се заличават" (ДВ бр. 25/2001 on ЗОСОИ): one list of quotes
+    (
+        regex.compile(
+            r"(?<=(?:думите|думата)\s+„[^„“]+“(?:,\s*„[^„“]+“)*),\s+(?:думите|думата)\s+"
+            r"(?=„[^„“]+“(?:,\s*(?:(?:думите|думата)\s+)?„[^„“]+“)*\s+и\s+(?:думите\s+|"
+            r"думата\s+)?„[^„“]+“\s+се\s+(?:заличава|заменя))"
+        ),
+        ", ",
+    ),
+    (
+        regex.compile(
+            r"(?<=(?:думите|думата)\s+„[^„“]+“(?:,\s*„[^„“]+“)+)\s+и\s+(?:думите|думата)\s+"
+            r"(?=„[^„“]+“\s+се\s+(?:заличава|заменя))"
+        ),
+        " и ",
+    ),
+    # "думите „наричано по-нататък „Решение за приемане на еврото“ и запетаята пред и след тях
+    # се заличават" (ДВ бр. 48/2025 on ЗВЕРБ чл. 3): the words with both their commas
+    (
+        # (only where the inner quote closed the outer: the engine reads the plain wording,
+        # „думите „които не са български граждани“ и запетаята пред и след тях“, ДВ бр. 34/2019
+        # on ЗДПУ чл. 20, т. 8, as it did)
+        regex.compile(
+            r"(?:думите|думата)\s+„(?P<x>[^„“]*„[^„“]*)“\s+и\s+"
+            r"запетаята\s+пред\s+и\s+след\s+(?:тях|нея|него)\s+се\s+заличава(?:т)?"
+        ),
+        lambda m: "думите „" + m["x"] + "““ и запетаята пред и след тях се заличават",
+    ),
+    # "думите„чл. 24б …“" (ДВ бр. 9/2011 on ЗЧРБ): the space before the quote left out
+    (regex.compile(r"\b(думите|думата)„"), r"\1 „"),
+    # "след думите „ал. 1“ се добавя и „и 2“" (ДВ бр. 99/2002 on ЗЛОД): "and also" — the words
+    (regex.compile(r"\b(се\s+добавя(?:т)?)\s+и\s+(?=„)"), r"\1 "),
+    # "след думата „други“ се заличава думата „финансови“" (ДВ бр. 44/2009 on ЗМСФТРОМУ): the
+    # verb before its words
+    (
+        regex.compile(
+            r"(?P<p>след|пред)\s+(?P<w>думите|думата)\s+„(?P<a>[^„“]+)“\s+се\s+"
+            r"заличава(?:т)?\s+(?:думите|думата|предлогът|съюзът)\s+„(?P<b>[^„“]+)“"
+        ),
+        r"\g<p> \g<w> „\g<a>“ думите „\g<b>“ се заличават",
+    ),
+    # "думите „обратна разписка“ се поставят в скоби" (ДВ бр. 112/2001 on ЗПУ)
+    (
+        regex.compile(r"(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+се\s+поставя(?:т)?\s+в\s+скоби"),
+        r"думите „\g<x>“ се заменят с „(\g<x>)“",
+    ),
+    # "думите „Българската народна банка“ и думата „банката“ се заменят с „БНБ“" (ВЗ), "думите
+    # „и т. 8 – 12“, както и думите „административни или съдебни“ се заличават" (ЗЕ): one list
+    (
+        regex.compile(
+            r"(?<!(?:пред|след|преди)\s)(?P<w>думите|думата)\s+„(?P<x>[^„“]+)“(?:,\s*както\s+и|\s+и)\s+"
+            r"(?:думите|думата)\s+„(?P<y>[^„“]+)“\s+(?P<v>се\s+(?:заменя|заличава))"
+        ),
+        r"думите „\g<x>“ и „\g<y>“ \g<v>",
+    ),
+    # "в т. 4 след думите „по МКСУ“ точката се заменя със запетая и се добавя съюзът „и“"
+    # (ДВ бр. 92/2008 on ЗУО): the words end the unit, which goes on
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+точката\s+се\s+заменя\s+"
+            r"със?\s+запетая\s+и\s+се\s+добавя\s+(?:съюзът\s+|думите\s+|думата\s+)?"
+            r"„(?P<y>[^„“]+)“"
+        ),
+        lambda m: (
+            f"думите „{m['x']}.“ се заменят с „{m['x']}, {m['y']}"
+            f"{'' if _CONJ_ONLY.fullmatch(m['y']) else '.'}“"
+        ),
+    ),
+    # "в т. 2 точката и запетаята се заменят със запетая и се добавя съюзът „и“" (ДВ бр.
+    # 61/2005 on ЗЕДЕУУ): the final mark, then the words at the end
+    (
+        regex.compile(
+            r"(?<!след\s+(?:думите|думата)\s+„[^„“]+“\s+)(?:накрая\s+)?"
+            r"(?P<o>точката\s+и\s+запетаята|точката|запетаята)\s+се\s+заменя(?:т)?\s+"
+            r"със?\s+(?P<n>запетая|точка\s+и\s+запетая)\s+и\s+се\s+добавя\s+"
+            r"(?:съюзът\s+|думите\s+|думата\s+)?„(?P<y>и|или|както\s+и)“"
+        ),
+        r"накрая \g<o> се заменя с \g<n> и се добавя съюзът „\g<y>“",
     ),
     # "запетаята след думата „преподавателски“ се заличава" (ДВ бр. 101/2010, § 51, ЗОВСРБ
     # чл. 97, ал. 4): the comma only, not the word
@@ -1187,7 +1347,9 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], str]] = [
 #: "след думите „Електронен подател“ се поставя запетая, добавя се „предоставена от
 #: платформата“ и се поставя запетая" (ДВ бр. 29/2020, § 16)
 _COMMA_ADD_COMMA_RE = regex.compile(
-    r"се\s+поставя\s+запетая,\s+добавя\s+се\s+„(?P<y>[^„“]+)“"
+    # (precision round 11: also "се поставя тире, добавя се „радиочестотен спектър“ и се поставя
+    # запетая", ДВ бр. 105/2011 on ЗЕС чл. 48, ал. 1 and 2)
+    r"се\s+поставя\s+(?P<m>запетая|тире),\s+добавя\s+се\s+„(?P<y>[^„“]+)“"
     r"(?P<c>\s+и\s+се\s+поставя\s+запетая)?"
 )
 
@@ -1241,7 +1403,12 @@ def _punctuation_as_words(text: str) -> str:
     )
     text = _REPLACE_THEN_COMMA_RE.sub(r"\g<head>,“", text)
     text = _COMMA_ADD_COMMA_RE.sub(
-        lambda m: f"се поставя запетая и се добавя „{m['y']}{',' if m['c'] else ''}“", text
+        lambda m: (
+            f"се поставя запетая и се добавя „{m['y']}{',' if m['c'] else ''}“"
+            if m["m"] == "запетая"
+            else f"се добавя „– {m['y']}{',' if m['c'] else ''}“"
+        ),
+        text,
     )
     text = _CONJ_TO_COMMA_RE.sub(r"думата „\g<c>“ се заменя с „,“", text)
     for rx, repl in _PUNCT_REWRITES:
@@ -1372,7 +1539,7 @@ _HEADING_RENUMBER_RE = regex.compile(
     r"[Дд]осегашн(?:ата|ият)\s+(?P<a>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
     r"(?:\s+(?:на|от)\s+(?P<of>(?:част|глава)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?))?"
     r"\s+става\s+(?P<b>(?:глава|дял|раздел)\s+[^\s,.]+(?:\s+и\s+[^\s,.]+)?)"
-    r"(?:\s+и\s+наименованието\s+му\s+се\s+изменя\s+така\s*:\s*(?P<title>„.*“)"
+    r"(?:\s+и\s+наименованието\s+му\s+се\s+изменя\s+така\s*:\s*(?P<title>„.*“)?"
     # "Досегашната глава шеста става глава седма и в нея се правят следните изменения и
     # допълнения:" (ДВ бр. 27/2000, § 18, ЗЧАВ): its points below amend its articles
     r"|\s+и\s+в\s+нея\s+се\s+правят\s+следните\s+(?:изменения|допълнения)"
@@ -1501,8 +1668,8 @@ def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
             outer = (o[0],)
         else:
             outer = tuple(x for x in ctx.path if x.t == want)[:1]
-            if not outer:
-                return None
+            if not outer and a[0].t != "section":
+                return None  # (a раздел with no глава named: the engine finds its глава)
     return (*outer, a[0]), (*outer, b[0])
 
 
@@ -1535,9 +1702,25 @@ _SOLE_ZONE_RE = regex.compile(r"^(?:допълнителната|преходн�
 _SOLE_PAR_RE = regex.compile(r"(?<!\w)параграф\s+единствен(?!\w)", regex.I)
 
 
+#: "Досегашният раздел IV „Пристанищна администрация“ с чл. 113 - 115 става раздел V."
+#: and "Досегашният раздел V „Пристанищни дейности …“ става раздел VII „Пристанищни дейности
+#: … за обществен транспорт“." (ДВ бр. 24/2004, §§ 44, 55 on ЗМПВВППРБ)
+_RENUMBER_NAMED_RE = regex.compile(
+    r"^(?P<a>[Дд]осегашн(?:ата|ият)\s+(?:глава|раздел)\s+[^\s,.„]+)\s+„[^“]*(?:„[^“]*“[^“]*)?“"
+    r"(?:\s+с\s+чл\.\s*[\dа-я]+(?:\s*(?:–|-|и|,)\s*[\dа-я]+)*)?"
+    r"\s+става\s+(?P<b>(?:глава|раздел)\s+[^\s,.„]+)(?:\s+(?P<t>„.*“))?\s*\.?\s*$"
+)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
+    if (rn := _RENUMBER_NAMED_RE.match(text.strip())) is not None:
+        text = (
+            f"{rn['a']} става {rn['b']}"
+            + (f" и наименованието му се изменя така: {rn['t']}" if rn["t"] else "")
+            + "."
+        )
     if "„" not in text:
         # "думите “и на органите …” се заличават" (ДВ бр. 55/2007, § 37, ЗКВНВП чл. 63): the
         # words in curly quotes, as if in „…“ (AI review round 4)
@@ -1840,8 +2023,21 @@ def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | 
         src_h, dst_h = hr
         hops = [AmendOp(kind="renumber", unit=unit, raw=text, act=ctx.act, targets=[src_h],
                         to=[dst_h])]  # fmt: skip
-        if (mt := _HEADING_RENUMBER_RE.match(text.strip())) is not None and mt["title"]:
-            title = mt["title"][1:-1].strip()
+        mt = _HEADING_RENUMBER_RE.match(text.strip())
+        if (
+            mt is not None
+            and not mt["title"]
+            and payload
+            and regex.search(r"наименованието\s+му\s+се\s+изменя\s+така\s*:\s*$", text)
+        ):
+            # "Досегашният раздел II става раздел III и наименованието му се изменя така:" +
+            # „Лицензиране …“ on the line below (ДВ бр. 107/2002, § 57 on ЗЗО; precision round 11)
+            joined = " ".join(x.strip() for x in payload).strip()
+            title_ = joined if joined.startswith("„") and joined.endswith("“") else None
+        else:
+            title_ = mt["title"] if mt is not None else None
+        if mt is not None and title_:
+            title = title_[1:-1].strip()
             if (ph := parse_heading(title)) is not None and ph[1]:
                 title = ph[1]  # „Раздел III Помирителни комисии …“: the words after the number
             hops.append(AmendOp(kind="replace", unit=unit, raw=text, act=ctx.act,
@@ -1959,10 +2155,86 @@ def _words_then_points(
     return [*ops, points], out
 
 
+#: "В чл. 8, ал. 2 т. 1 и 3 се заличават." (ЗАРПОДМ), "Буква „б“ се заличава." (ЗБСППМН), "В
+#: приложение № 2 т. 18, 25 и 28 се заличават." (ЗМПВВППРБ): units struck out are repealed
+#: (precision round 11)
+_UNITS_STRUCK_RE = regex.compile(
+    r"(?<![„\w])(?P<u>(?:[Тт]\.|[Тт]очки|[Тт]очка|[Бб]уква|[Бб]укви|[Аа]л\.|"
+    r"[Аа]линея|[Аа]линеи)\s*(?:„[а-я]“|\d+[а-я]?)(?:\s*(?:,|и)\s*"
+    r"(?:„[а-я]“|\d+[а-я]?))*)\s+се\s+заличава(?P<t>т)?\b(?!\s+(?:думите|думата))"
+)
+
+
+_COMMAS_QUOTE_RE = regex.compile(r"(?<=^|[\s:]),,(?=[(\w§])")
+_NAMED_HEADING_RE = regex.compile(
+    r"^(?P<pre>.*?)се\s+създава\s+(?:нов\s+|нова\s+)?(?P<k>раздел|глава)\s+"
+    r"(?P<n>[IVXLІ]+[а-я]?|[а-я]+(?:\s+„[а-я]“)?)\s+(?:с\s+наименование\s+)?„(?P<name>.+)“\s*\.?\s*$"
+)
+
+
 def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                    in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
     payload = payload or []
+    # (not inside quoted words: "думите „за целите на чл. 24, ал. 2, т. 1, буква „в“ се
+    # заличават", ДВ бр. 32/2009, § 4 on ЗДДФЛ, are words)
+    text = _UNITS_STRUCK_RE.sub(
+        lambda m: (
+            m.group(0)
+            if m.string[: m.start()].count("„") != m.string[: m.start()].count("“")
+            or regex.search(r"(?:думите|думата)\s+„[^“]*$", m.string[: m.start()])
+            else f"{m['u']} се отменя{m['t'] or ''}"
+        ),
+        text,
+    )
+    # "В чл. 49д се създава заглавие: „Съхраняване на документацията …“" (ДВ бр. 92/2018 on
+    # ЗПОО), "Създава се заглавие: „Правомощия на кметовете на общини“." (бр. 47/2019 on
+    # ЗАПСМП, under „В чл. 94р:“): an article's heading, put where it had none
+    text = regex.sub(
+        r"^(?P<a>(?:В|Във)\s+чл\.\s*\d+[а-я]*\s+)?(?:се\s+създава|[Сс]ъздава\s+се)\s+"
+        r"заглавие\s*:?\s*(?=„(?![^“]*разпоредб))",
+        lambda m: (
+            f"{m['a'] or ''}заглавието се изменя така: "
+            if m["a"]
+            else "Заглавието се изменя така: "
+        ),
+        text,
+    )
+    # "В чл. 67 текстът става ал. 1." (ДВ бр. 96/2001 on ЗРТ): the article's text, as
+    # "Досегашният текст става ал. 1"
+    text = regex.sub(
+        r"^((?:В|Във)\s+чл\.\s*\d+[а-я]*\s+)текстът\s+(?=става\s+ал\.\s*1\b)",
+        r"\1досегашният текст ",
+        text,
+    )
+    # "накрая се поставя запетайка" (ДВ бр. 101/2000 on ЗЗТ); "Точка 4 изменя така:" (ЗЗП)
+    text = regex.sub(r"\bзапетайка\b", "запетая", text)
+    text = regex.sub(r"(?<!\bсе\s)(?<=\S\s)изменя(т)?\s+така\b", r"се изменя\1 така", text)
+    # "думите “ 300 до 1000“ се заменят" (ДВ бр. 61/2006 on ЗТИП); "думите „чл. 37, ал. 1 „се
+    # заменят с" (бр. 92/2014 on ЗВД): a quote typed the wrong way round
+    text = regex.sub(r"\b(думите|думата)\s+“\s*", r"\1 „", text)
+    text = regex.sub(r"(?<=„[^„“]+)\s+„(?=се\s+(?:заменя|заличава))", "“ ", text)
+    # "думите „§ 1, т. 4“ се заменят с § 1, т. 12“." (ДВ бр. 94/2005 on ЗТИП): the opening
+    # quote of the new words left out
+    text = regex.sub(
+        r"(се\s+заменя(?:т)?\s+(?:с|със)\s+)(?=[^„“\s][^„“]{0,80}“\s*[.;]?\s*$)", r"\1„", text
+    )
+    # "В чл. 190г, т. 1 се създава буква „o“:" (ДВ бр. 23/2021 on ЗЗП), "Буква „e“ се изменя
+    # така:" (бр. 102/2015 on ЗЗВВХВС): a Latin look-alike for the Cyrillic letter
+    text = regex.sub(
+        r"(?<=\b[Бб]укв[аи]\s+„)[aeopcxyk](?=“)", lambda m: "аеорсхук"["aeopcxyk".index(m[0])], text
+    )
+    # "Създава се нова ал. 3: ,,(3) В срока по ал. 1 …“" (ДВ бр. 24/2018 on ЗБЛД, бр. 97/2017
+    # on ЗТМТМ): two commas typed for the opening quote
+    text = _COMMAS_QUOTE_RE.sub("„", text)
+    payload = [_COMMAS_QUOTE_RE.sub("„", x) for x in payload]
+    if not payload and (mh := _NAMED_HEADING_RE.match(text)) is not None:
+        # "След чл. 107з се създава раздел II с наименование „Административни наказания“."
+        # (ДВ бр. 95/2009 on ЗАДС), "След чл. 112 се създава нов раздел IV „Изграждане на нови
+        # пристанища …“." (ДВ бр. 24/2004 on ЗМПВВППРБ): the heading's new text is its name
+        kind_ = mh["k"].lower()
+        text = f"{mh['pre']}се създава {kind_} {mh['n']}:"
+        payload = [f"„{kind_.capitalize()} {mh['n']}", f"{mh['name']}“"]
     row_name = ctx.row  # a row of an annex's table named by its words above this point
     if (
         len(payload) == 1
@@ -2113,9 +2385,10 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
     found: list[tuple[int, int, OpKind, dict[str, Any]]] = []
     for m in RE_TRUNCATE.finditer(rest):
         consumed.append(m.span())
-        mark = _TRUNCATE_MARK[" ".join(m.group("p").split())] if m.group("p") else None
+        p = m.group("p") or m.group("p2") or m.group("p3")
+        mark = _TRUNCATE_MARK[" ".join(p.split())] if p else None
         kw_end: dict[str, Any] = {
-            "anchor": _unquote(m.group("anchor")),
+            "anchor": _unquote(m.group("anchor") or m.group("anchor2")),
             "new": mark,
             "note": "to end",
         }
@@ -2124,6 +2397,9 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         consumed.append(m.span())
         marks = {"old": _MARK_OF[" ".join(m.group("old").split())],
                  "new": _TRUNCATE_MARK[" ".join(m.group("new").split())]}  # fmt: skip
+        if m.group("conj"):
+            # "т. 1 точката и запетаята се заменят със запетая и се добавя съюзът „и“"
+            marks["new"] += f" {m.group('conj')}"
         found.append((m.start(), m.end(), "replace-words", {**marks, "note": "final mark"}))
     for m in RE_CONJ_COMMA.finditer(rest):
         if not free(m):
@@ -2134,6 +2410,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                       {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
     for m in RE_CONJ_DELETE.finditer(rest):
         if not free(m):
+            continue
+        if not regex.search(r"\sсъюз", m.group(0)) and _MORE_THERE_RE.match(rest, m.end()):
             continue
         consumed.append(m.span())
         a = _unquote(m.group("anchor"))
@@ -2471,7 +2749,14 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
             # the clause places it by ("След чл. 187", "преди чл. 307")
             place = regex.search(r"(?:след|преди)\s+чл\.\s*(\d+[а-я]?)", rest[: mi.start()],
                                  regex.I)  # fmt: skip
-            if named is not None and paths and paths[0][0].t == "section" and place is not None:
+            # (precision round 11: also "След чл. 107з се създава раздел II …", ЗАДС)
+            alone = bool(headings) and len(paths) == len(headings)  # no articles with it
+            if (
+                (named is not None or alone)
+                and paths
+                and paths[0][0].t == "section"
+                and (place is not None)
+            ):
                 kw["anchor"] = f"чл. {place.group(1)}"
             if paths:
                 kw["targets"] = paths
@@ -2834,6 +3119,19 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
         for o in ops:
             if o.kind == "replace":
                 o.note = "; ".join(x for x in (o.note, "main text") if x)
+    elif (
+        mt := regex.match(r"\s*(?:\d+\.\s*)?Текстът\s+се\s+изменя\s+така\s*:?\s*", text)
+    ) is not None:
+        # "§ 3. В чл. 2 се правят следните изменения: 1. Текстът се изменя така: „Опасни химични
+        # вещества и препарати са … категории:“ 2. В т. 4 …" (ДВ бр. 114/2003 on ЗЗВВХВС): a new
+        # lead-in that ends in a colon and brings no points of its own keeps the unit's points
+        new = " ".join([text[mt.end() :], *payload]).strip()
+        if regex.search(r":[“\s.]*$", new) and not any(
+            regex.match(r"\s*„?\s*(?:\d+[а-я]?\.|[а-я]\))\s", x) for x in payload[1:]
+        ):
+            for o in ops:
+                if o.kind == "replace" and not o.sentence:
+                    o.note = "; ".join(x for x in (o.note, "main text") if x)
     if not ops:
         is_context_only = text.rstrip().endswith(":") and (
             rest != text or regex.search(r"се\s+правят\s+следните", text) is not None

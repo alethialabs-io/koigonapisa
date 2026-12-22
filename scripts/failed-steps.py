@@ -29,11 +29,14 @@ def main() -> None:
     ap.add_argument("--prep", type=Path, required=True)
     ap.add_argument("--slugs", default="")
     ap.add_argument("--held", action="store_true")
+    ap.add_argument("--automatic", action="store_true",
+                    help="every automatic act with a failed step, and a ranking by count and share")
     ap.add_argument("--raw", action="store_true", help="the ДВ text of every failed step")
     ap.add_argument("--unit", default="", help="also every step on units under this slug")
     a = ap.parse_args()
     want = set(filter(None, a.slugs.split(",")))
     reasons: Counter[str] = Counter()
+    ranking: list[tuple[int, int, int, str, str]] = []
     for pk in sorted(a.prep.glob("*.pkl")):
         with pk.open("rb") as fh:
             for p in pickle.load(fh):  # our own pickles, from our own run
@@ -43,6 +46,11 @@ def main() -> None:
                 share = len(bad) / len(log) if log else 0.0
                 if want and c.slug not in want:
                     continue
+                if a.automatic:
+                    if p.summary.curation != "automatic" or not bad:
+                        continue
+                    sup = sum(1 for s in bad if s.get("superseded"))
+                    ranking.append((len(bad), sup, len(log), c.slug, c.short))
                 if not want and a.held and share <= 0.10:
                     continue
                 if not want and not a.held and not bad:
@@ -96,6 +104,13 @@ def main() -> None:
                         seen_raw.add(raw)
                         print(f"    > {_short(raw, 700)} ({s['url']})")
                     reasons[re.sub(r"\d+|„[^“]*“|\S+/\S+", "#", str(s["reason"]))[:90]] += 1
+    if ranking:
+        print(f"\n## ranking: {sum(r[0] for r in ranking)} failed steps "
+              f"({sum(r[1] for r in ranking)} superseded) in {len(ranking)} automatic acts")
+        print("| act | failed | superseded | steps | share |")
+        print("|---|---|---|---|---|")
+        for n, sup, tot, slug, short in sorted(ranking, reverse=True):
+            print(f"| {short} ({slug}) | {n} | {sup} | {tot} | {100 * n / tot:.1f} % |")
     print("\n## reasons")
     for r, n in reasons.most_common(60):
         print(f"{n:5} {r}")

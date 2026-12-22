@@ -112,11 +112,11 @@ That is the **reading**, and it is checked by:
 
 | Tier | Mark | Requirements |
 |---|---|---|
-| **Доказано / Proven** | solid dot | Kernel-checked, **and** every fact is read verbatim from an official ДВ or КС text, **and** the defect kind's human-reviewed precision is ≥ 98% (Wilson 95% lower bound ≥ 95%) |
+| **Потвърдено от юрист / Proven** | solid dot | Kernel-checked, **and** two independent lawyers, each checked against a public register, confirmed this finding against ДВ, with no dissent left unsettled (docs/REVIEW-LAWYERS.md). Their check covers what the kernel cannot: that the facts were read right |
 | **Вероятно / Probable** | haloed dot | Kernel-checked, but at least one fact is derived by our consolidation, or the kind's precision has not yet met the bar |
 | **Сигнал / Signal** | ring | Heuristic, not kernel-checked (e.g. the cited act could not be identified), or a defect strictly inside a range (below). A range member's state is kernel-checked like any finding's; the tier records that the range still works |
 
-Until the first human review round is complete, **no finding is shown as Доказано**, however strong the kernel proof.
+No finding is „Потвърдено от юрист“ on the strength of the kernel proof or an AI review alone. Lawyers confirm findings one by one on /za-yuristi; the export applies the rule (`pipeline/src/murtvi/export/lawyerreview.py`). A range member and a finding that rests on an AI-applied step stay where they are, whatever the lawyers say. The blind rounds of review/README.md measure precision per kind and κ; they inform the engine and the methodology, and do not promote findings by themselves.
 
 **Tier × basis.** The tier says how far the *reading* is confirmed; the basis says how the *verdict* is known, following Lexifina's STANDARDS §3. They are recorded apart (`tier`, `basis`):
 

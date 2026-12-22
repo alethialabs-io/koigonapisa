@@ -52,7 +52,7 @@ from murtvi.amend.instructions import (
 )
 from murtvi.certify import lean
 from murtvi.certify import semantics as sem
-from murtvi.export import aireview
+from murtvi.export import aireview, lawyerreview
 from murtvi.export.spent import spent_refs
 from murtvi.legal.alphabet import index_letter, letter_index, transliterate
 from murtvi.legal.ordinals import from_roman
@@ -2720,7 +2720,7 @@ KIND_BG = {
 }
 
 _UNREVIEWED_BG = (
-    "Непрегледано от юрист: до първия кръг човешки преглед находката е най-много „Вероятно“."
+    "Непрегледано от юрист: до първия кръг човешки преглед проблемът е най-много „Вероятно“."
 )
 _UNREVIEWED_EN = (
     "Not yet reviewed by a lawyer: capped at Probable until the first human review round."
@@ -3989,7 +3989,8 @@ def timeline(c: Consolidated) -> list[TimelineEntry]:
 
 
 def tier(c: Consolidated, facts: list[str | None]) -> Literal["proven", "probable", "signal"]:
-    """METHODOLOGY §4. Nothing is ``proven`` before the first human review round; a
+    """METHODOLOGY §4. Nothing is ``proven`` here: only two lawyers' confirmations make a
+    finding so, later in the export (:mod:`murtvi.export.lawyerreview`); a
     seeded act, or a partial fact, can never be (its facts are not all read from ДВ). A
     finding that rests on a unit of an act whose earliest text is not available, partly
     rebuilt, is a signal (``unknown``, #138)."""
@@ -4539,7 +4540,7 @@ def touched_by_failed_steps(steps: list[dict[str, Any]]) -> tuple[bool, set[str]
 AUTOMATIC_PROBABLE = False
 
 _AUTOMATIC_BG = (
-    "Препратката засяга автоматично сглобен акт, затова находката е най-много „За проверка“."
+    "Препратката засяга автоматично сглобен акт, затова проблемът е най-много „За проверка“."
 )
 _AUTOMATIC_EN = (
     "The reference involves an automatically assembled act, so this is at most a signal."
@@ -4783,13 +4784,15 @@ def judge_all(
     only: set[str] | None = None,
     write_index: bool = True,
     verdicts: aireview.Verdicts | None = None,
+    lawyer_store: lawyerreview.Store | None = None,
 ) -> ExportResult:
     """Judge every act's references against all the prepared acts (#112) and write the
     export: acts, consolidation logs, index and graph. Automatic acts with too many failed
     steps are held back (``hold_back``); ``extra_held`` lists laws not built at all. With
     ``only``, just those acts are judged and written (one shard of the judging; every act is
     still in the corpus); ``write_index=False`` leaves the index and graph to the last shard.
-    ``verdicts``: the AI review's (default: ``data/review/ai``, :mod:`murtvi.export.aireview`)."""
+    ``verdicts``: the AI review's (default: ``data/review/ai``, :mod:`murtvi.export.aireview`);
+    ``lawyer_store``: the lawyers' (default: ``data/reviews``, docs/REVIEW-LAWYERS.md)."""
     acts: list[Act] = []
     cons: list[Consolidated] = []
     ai_log = Counter(
@@ -4811,6 +4814,7 @@ def judge_all(
     targets = {p.c.slug: (p.c, p.units) for p in prepared}
     by_slug = {p.c.slug: p for p in prepared}
     verdicts = aireview.load() if verdicts is None else verdicts
+    lawyer_store = lawyerreview.load() if lawyer_store is None else lawyer_store
     auto = {s for s, p in by_slug.items() if p.summary.curation == "automatic"}
     # docs/AI-STEPS.md: the units AI-applied steps wrote, per act
     ai_units = {s: u for s in auto if (u := provenance.ai_units(by_slug[s].c.step_log()))}
@@ -4830,6 +4834,7 @@ def judge_all(
         changed = cap_automatic(a, by_slug)
         changed += provenance.cap(a, ai_units)  # at most „За проверка“, never lifted
         changed += aireview.apply(a, verdicts, units_of, auto)  # docs/REVIEW-AI.md
+        changed += lawyerreview.apply(a, lawyer_store, units_of)  # docs/REVIEW-LAWYERS.md
         if changed:
             a.summary.health = health(sum(1 for r in p.refs if _live_at(r, as_of)), a.findings)
             if a.summary.coverage is not None:

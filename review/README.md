@@ -151,3 +151,11 @@ lawyers on its findings; these rules make our rounds measurable and hard to game
   90% is reported as a count only, until it is fixed and re-measured.
 - **AI rounds** (rounds 0 and 1) run first, to remove errors before lawyers' time is spent. They
   never count towards Доказано.
+
+## 10. Lawyers verifying single findings
+
+Outside the rounds, verified lawyers confirm or dispute single findings on `/za-yuristi`. Two
+confirmations with no dissent left unsettled make a finding „Потвърдено от юрист“; a dissent goes
+to a third lawyer as in §5. Their κ and per-kind precision are computed from the stored
+verdicts (`murtvi review lawyers`, `review/rounds/lawyers/score.json`). See
+[docs/REVIEW-LAWYERS.md](../docs/REVIEW-LAWYERS.md).

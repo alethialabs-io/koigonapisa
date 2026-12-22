@@ -37,6 +37,7 @@ from murtvi.legal.paths import (
 )
 from murtvi.model import DvIssue, Path, Segment, Zone
 from murtvi.parse.amending import EXCEPTED_NOTE, NAMED_ROW, AmendOp
+from murtvi.parse.dvpdf import denominate_leva
 from murtvi.parse.structure import (
     _SUBSECTION_RE,
     SUBLETTER_RE,
@@ -357,6 +358,34 @@ def _dotless_points(body: list[str]) -> list[str]:
     return out
 
 
+_PARA_OPENS_RE = re.compile(r"^(?:(?:Чл\.|§)\s*\d+[а-я]?\.\s*)?\((\d+)\)\s")
+_PARA_NEXT_RE = re.compile(r"(?<=[.;])\s+\((\d+)\)\s+(?=[А-Я„])")
+
+
+def _paras_run_on(body: list[str]) -> list[str]:
+    """„§ 4в. (1) Ремонтите … определено от Министерския съвет. (2) Министерският съвет …
+    (3) … (4) …“ (ДВ бр. 55/2018, § 26 on ЗВ): the new text's алинеи run on in one line;
+    each goes on a line of its own, at a place outside any quote (precision round 11)."""
+    out: list[str] = []
+    for line in body:
+        m = _PARA_OPENS_RE.match(line)
+        if m is None:
+            out.append(line)
+            continue
+        want, pos = int(m.group(1)) + 1, 0
+        for x in _PARA_NEXT_RE.finditer(line):
+            if int(x.group(1)) != want:
+                continue
+            head = line[pos : x.start()]
+            if line[: x.start()].count("„") != line[: x.start()].count("“"):
+                continue
+            out.append(head.strip())
+            pos = x.start()
+            want += 1
+        out.append(line[pos:].strip())
+    return out
+
+
 def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> list[PNode]:
     """Parse quoted new text into units placed under ``anchor``.
 
@@ -364,7 +393,7 @@ def parse_payload(lines: list[str], anchor: Path, zone: Zone | None = None) -> l
     Text without a leading designator becomes a node with an empty path: the new
     wording of the target itself.
     """
-    body = _dotless_points(_drop_subsections(strip_outer_quotes(lines)))
+    body = _paras_run_on(_dotless_points(_drop_subsections(strip_outer_quotes(lines))))
     # "„Правомощия на председателя на Държавната агенция за закрила на детето Чл. 17а. …"
     # (ДВ бр. 36/2003, § 12, ЗЗДет): the new article's heading and its first line run into
     # one paragraph in the material; the heading goes on a line of its own
@@ -489,6 +518,21 @@ _SENTENCE_ORD = {"първо": 1, "второ": 2, "трето": 3, "четвъ�
 _SPLIT_RE = re.compile(
     r"(?<![\s(]гр\.)(?<![\s(]ж\.к\.)(?<![\s(]бул\.)(?<![\s(]ул\.)(?<=[.!?])\s+(?=[А-Я„(])"
 )
+
+
+def _last_clause(text: str, which: str) -> tuple[int, int, str] | None:
+    """The last sentence of ``text`` as ДВ may count it, the part after a semicolon („…
+    животните; в случаите, когато … .“), when ``which`` is one past the sentences the text
+    has: (where the semicolon is, where the text ends, its final mark)."""
+    starts = [0, *(m.end() for m in _SPLIT_RE.finditer(text))]
+    k = _SENTENCE_ORD.get(which, 0)
+    if k != len(starts) + 1:
+        return None
+    semis = [m.start() for m in re.finditer(r";\s+(?=\S)", text) if m.start() > starts[-1]]
+    if len(semis) != 1:
+        return None
+    mark = re.search(r"[.;:]\s*$", text)
+    return semis[0], len(text), mark.group(0).strip() if mark else ""
 
 
 def _sentence_span(text: str, which: str) -> tuple[int, int] | None:
@@ -930,6 +974,8 @@ class ActState:
             elif zoned.kind == "insert" and zoned.note == "table row":
                 handler = ActState._table_row
             zoned = self._zoned(zoned, change)
+            zoned = self._parted(zoned)
+            zoned = self._sectioned(zoned)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -956,6 +1002,83 @@ class ActState:
                 and n.change.type in ("inserted", "renumbered")
             )  # fmt: skip
         return step
+
+    def _sectioned(self, op: AmendOp) -> AmendOp:
+        """„Досегашният раздел IV … става раздел V.“ with no глава named (ДВ бр. 24/2004, § 44
+        on ЗМПВВППРБ): the раздел of the one глава that has it (precision round 11)."""
+        if (
+            op.kind not in ("renumber", "replace", "repeal")
+            or not op.targets
+            or len(op.targets[0]) != 1
+            or op.targets[0][0].t != "section"
+            or self.get(op.targets[0]) is not None
+        ):
+            return op
+        seg = op.targets[0][0]
+        cands = {n.path[:-1] for n in self.nodes.values()
+                 if n.status == "live" and len(n.path) >= 2 and n.path[-1] == seg
+                 and n.path[-2].t == "chapter"}  # fmt: skip
+        if len(cands) > 1:
+            # „Наименованието на раздел V се изменя така: „Държавен надзор върху дейността по
+            # доброволно здравно осигуряване““ (ДВ бр. 8/2003, § 12 on ЗЗО): of the глави with a
+            # раздел V, the one an amending law created (бр. 107/2002, § 77, in глава трета);
+            # main renamed глава втора's раздел V „Здравноосигурителни вноски“ instead
+            made = {n.path[:-1] for n in self.nodes.values()
+                    if n.status == "live" and len(n.path) >= 2 and n.path[-1] == seg
+                    and n.path[:-1] in cands and n.change is not None
+                    and n.change.type == "inserted"}  # fmt: skip
+            cands = made if len(made) == 1 else cands
+        if len(cands) != 1:
+            return op
+        pre = cands.pop()
+
+        def put(ts: list[Path]) -> list[Path]:
+            return [(*pre, *t) if len(t) == 1 and t[0].t == "section" else t for t in ts]
+
+        return replace(op, targets=put(list(op.targets)), to=put(list(op.to)))
+
+    def _parted(self, op: AmendOp) -> AmendOp:
+        """An act whose parts each number their chapters from „Глава първа“ (ЗПБ): a chapter
+        or a раздел named without its part („Наименованието на раздел II от глава втора на
+        Част втора“, ДВ бр. 70/2008, § 37; „В част втора, глава първа наименованието на раздел
+        II“, бр. 100/2010, § 33) is read in the part and chapter the instruction names
+        (precision round 11)."""
+        if not op.targets:
+            return op
+        # only an act whose parts number their chapters anew: one chapter number under two
+        # parts (not КЗ, whose chapters run on through its parts, some of them nested)
+        seen: dict[tuple[int, int], set[int]] = {}
+        for n in self.nodes.values():
+            if len(n.path) == 2 and n.path[0].t == "part" and n.path[1].t == "chapter":
+                seen.setdefault((n.path[1].n, n.path[1].s), set()).add(n.path[0].n)
+        if not any(len(v) > 1 for v in seen.values()):
+            return op
+        part = chap = None
+        if (mp := _PART_NAMED_RE.search(op.raw)) is not None:
+            part = parse_heading(f"част {mp.group(1)}")
+        for mc in _CHAPTER_NAMED_RE.finditer(op.raw):
+            chap = parse_heading(f"глава {mc.group(1)}")
+            break
+        out: list[Path] = []
+        for t in op.targets:
+            if not t or t[0].t not in ("part", "chapter", "section") or self.get(t) is not None:
+                out.append(t)
+                continue
+            segs = [x for x in t if x.t not in ("part", "chapter", "section")]
+            heads = [x for x in t if x.t in ("part", "chapter", "section")]
+            p_ = next((x for x in heads if x.t == "part"), part[0] if part else None)
+            c_ = next((x for x in heads if x.t == "chapter"), None)
+            r_ = next((x for x in heads if x.t == "section"), None)
+            if c_ is None and r_ is not None and chap is not None:
+                c_ = chap[0]
+            if p_ is None or c_ is None:
+                out.append(t)
+                continue
+            cand = (p_, c_, *((r_,) if r_ is not None else ()), *segs)
+            parent_ok = self.get(cand[:-1]) is not None if op.kind == "insert" else True
+            out.append(cand if (self.get(cand) is not None or (op.kind == "insert" and
+                                                                parent_ok)) else t)  # fmt: skip
+        return replace(op, targets=out) if out != list(op.targets) else op
 
     def _zoned(self, op: AmendOp, change: Change | None = None) -> AmendOp:
         """ "В § 1 се правят …" in an amending правилник (ДВ бр. 3/2007, § 11, ППЗДДС): a §
@@ -1866,6 +1989,18 @@ class ActState:
                     op = replace(op, old=spaced)
                 else:
                     op = replace(op, anchor=spaced)
+        if not hits and not op.heading and (got := _spaced_otherwise(scope, needle, op)):
+            # "в занаятчийско предприятие" in "… изучават занаят взанаятчийско предприятие"
+            # (ЗЗ (2001) чл. 45, ал. 1, a scan, ДВ бр. 28/2011, § 34), "Резолюция A.974(24)"
+            # in "Резолюция A.974 (24)" (КТК, бр. 108/2020, § 17): the words with their
+            # spaces set otherwise, once in the unit
+            step.warnings.append(f"„{needle}“ read as „{got}“ (spaced otherwise)")
+            hits = self._occurrences(scope, got, op)
+            needle = got
+            if op.kind == "insert-words" or to_end:
+                op = replace(op, anchor=got)
+            else:
+                op = replace(op, old=got)
         if not hits:
             raise StepError(f"text not found: „{needle}“")
         if op.kind == "insert-words" and len(hits) > 1:
@@ -2022,12 +2157,30 @@ class ActState:
                 own = re.search(r"[.;:,!?]\s*$", text[j : sp[1]])
                 mark = op.new or (own.group(0).strip() if own else ".")
                 return text[:j] + mark + " " + text[sp[1] :].lstrip()
+            if re.search(r"(?:докрая|до\s+края)\s+на\s+изречението", op.raw) and (
+                nxt := re.search(r"[.;!?](?=\s+[А-ЯA-Z„(])", text[j:])
+            ):
+                # "след думите „ал. 1“ се поставя точка, а думите до края на изречението се
+                # заличават" (ДВ бр. 9/2011 on ЗЛОД): the sentence the words are in ends;
+                # the next ones stay
+                end = j + nxt.end()
+                return text[:j] + (op.new or nxt.group(0)) + text[end:]
             own = re.search(r"[.;:,]\s*$", text[j:])
             return text[:j] + (op.new or (own.group(0).strip() if own else ""))
         if op.kind == "delete-words" and text[i - 1 : i] == "/" and text[j : j + 1] == "/":
             # "съкращението „ДЕЛК“ се заличава" in "ТЕЛК/ДЕЛК/НЕЛК" (ДВ бр. 40/2012, § 20,
             # ЗДДФЛ): one of the slashes goes with it
             return text[: i - 1] + text[j:]
+        if (
+            op.kind == "delete-words"
+            and re.search(r"запетаята\s+пред\s+и\s+след\s+(?:тях|нея|него)", op.raw)
+            and (mb := re.search(r",\s*$", text[:i])) is not None
+            and (ma := re.match(r"\s*,", text[j:])) is not None
+        ):
+            # "думите „които не са български граждани“ и запетаята пред и след тях се
+            # заличават" (ДВ бр. 34/2019 on ЗДПУ чл. 20, т. 8): both commas go (precision
+            # round 11)
+            return text[: mb.start()] + text[j + ma.end() :]
         if op.kind == "delete-words":
             start = i
             pron = re.search(r"запетаята\s+пред\s+(?:тях|нея|него)\b", op.raw)
@@ -2172,6 +2325,11 @@ class ActState:
                 trail = m.group(0) if m else ""
                 core = seg[: -len(trail)] if trail else seg
                 sep = ", " if re.search(r"поставя\s+запетая", op.raw) else " "
+                if sep == ", " and re.fullmatch(r"и|или|както\s+и", new):
+                    # "В т. 3 накрая се поставя запетая и се добавя съюзът „или“" (ДВ бр.
+                    # 105/2014 on ЗКПО чл. 182, ал. 1): the list goes on after the
+                    # conjunction; the point's final mark goes (precision round 11)
+                    trail = ""
                 out = core + sep + new + ("" if re.search(r"[.;:,]$", new) else trail)
                 if (
                     re.search(r"добавя\s+следният\s+текст", op.raw)
@@ -2626,6 +2784,14 @@ class ActState:
             raise StepError(f"target {path_slug(op.targets[0])} does not exist")
         assert op.sentence is not None
         span = _sentence_span(n.text, op.sentence)
+        if span is None and (cl := _last_clause(n.text, op.sentence)) is not None:
+            # "В чл. 55е, т. 6 изречение второ се заличава." (ДВ бр. 17/2018 on ЗФ) in "…
+            # животните; в случаите, когато …": ДВ counts the part after the semicolon as a
+            # sentence; the unit keeps its own final mark (precision round 11)
+            step.warnings.append(f"sentence {op.sentence} read as the part after „;“")
+            n.text = _tidy(n.text[: cl[0]] + cl[2])
+            self._touch(n, change, step)
+            return
         if span is None:
             raise StepError(f"sentence '{op.sentence}' not found in {n.slug}")
         lo, hi = span
@@ -2887,7 +3053,7 @@ class ActState:
         if (
             not op.targets[0][:-1]
             and RANK[op.targets[0][0].t] > 0
-            and (zm := re.search(r"\b[Вв]\s+(\w+\s+разпоредба)\s+се\s+създава", op.raw))
+            and (zm := re.search(r"\b[Вв]\s+(\w+\s+разпоредб[аи])\s+се\s+създава", op.raw))
         ):
             # "В допълнителната разпоредба се създава т. 13" (ДВ бр. 108/2023, § 10): the
             # one § of that zone
@@ -2895,6 +3061,15 @@ class ActState:
             secs = [n.path for n in self.nodes.values()
                     if len(n.path) == 1 and n.path[0].t == "sec" and n.path[0].zone == z
                     and n.status == "live"]  # fmt: skip
+            if z is not None and len(secs) > 1 and op.targets[0][0].t == "item":
+                # "В допълнителните разпоредби се създава т. 28:" (ДВ бр. 54/2012, § 203, ЗЕВИ;
+                # бр. 22/2009, § 9, ЗЗХТ): the § whose points end just before it (precision
+                # round 11)
+                first = op.targets[0][0]
+                secs = [x for x in secs
+                        if self.live((*x, first.model_copy(update={"n": first.n - 1, "s": 0})))
+                        is not None
+                        and self.live((*x, first)) is None]  # fmt: skip
             if z is not None and len(secs) == 1:
                 op = replace(op, targets=[(*secs[0], *t) for t in op.targets])
         if (
@@ -3073,6 +3248,8 @@ class ActState:
         n = self.live(art)
         head = parse_slug(n.parent) if n is not None and n.parent else ()
         if not head or head[0].t != "chapter":
+            if n is not None and not head:
+                return section  # an act of раздели with no глави: the раздел stands alone
             raise StepError(f"раздел placed by {article}: its глава is not known")
         return (head[0], *section)
 
@@ -3585,6 +3762,35 @@ _IN_ACT_TITLE_RE = re.compile(
 _DESIG_RE = re.compile(r"(?:глава|глави|раздел|раздели|чл\.|ал\.|т\.|§)\s")
 
 
+_ORD_WORD = r"([а-я]+(?:\s+и\s+[а-я]+)?(?:\s+„[а-я]“)?|[IVXLІ]+[а-я]?)"
+#: "от част първа", "на Част втора", "в част трета": the part an instruction names
+_PART_NAMED_RE = re.compile(r"\b[Чч]аст\s+" + _ORD_WORD)
+_CHAPTER_NAMED_RE = re.compile(r"\b[Гг]лава\s+" + _ORD_WORD)
+
+
+def _spaced_otherwise(scope: list[Node], needle: str, op: AmendOp) -> str | None:
+    """The words of ``needle`` where the text sets its spaces otherwise: a scan that ran two
+    words together ("взанаятчийско предприятие") or a text that spaces what the quote does
+    not ("A.974 (24)", "125/ 255"). Only a quote of some length, found once in the unit, and
+    not cut out of a longer word or number; the text's own spelling is returned."""
+    bare = re.sub(r"\s+", "", _fold(needle))
+    if op.sentence or op.everywhere or len(bare) < 8:
+        return None
+    pat = re.compile(r"\s*".join(re.escape(c) for c in bare))
+    found: list[str] = []
+    for n in scope:
+        text = _fold(n.text)
+        for m in pat.finditer(text):
+            if (m.start() > 0 and text[m.start() - 1].isalnum() and bare[0].isalnum()) or (
+                m.end() < len(text) and text[m.end()].isalnum() and bare[-1].isalnum()
+            ):
+                continue
+            found.append(n.text[m.start() : m.end()])
+    if len(found) != 1 or found[0] == needle:
+        return None
+    return found[0]
+
+
 def _comma_to_conj(text: str, i: int, needle: str, op: AmendOp) -> bool:
     """A list keeps no comma before its conjunction. "думите „младшият прокурор и младшият
     следовател“ се заменят с „и младшият прокурор“" in "Младшият съдия, младшият прокурор
@@ -3796,6 +4002,26 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # types as a hyphen
     if " - " in needle:
         out.append((needle.replace(" - ", " – "), op.new, "a dash typed as a hyphen"))
+    # "думите „глоба от 250 000 до 500 000 лв.“ се заменят с „глоба от 250 до 500 лв.“" (ДВ бр.
+    # 68/1999, § 15 on ЗСПЗЗ чл. 38, a law of July 1999 that quotes the old leva of 1991) in a
+    # text read as denominated ("глоба от 250 до 500 лв."): the quoted amounts in new leva;
+    # the new words are the law's own (precision round 11)
+    if (
+        re.search(r"\d(?:\s?\d{3})+\s+(?:лв\.|лева)", needle)
+        and (den := denominate_leva(needle)) != needle
+    ):
+        out.append((den, op.new, "an amount of old leva, denominated (ДВ бр. 20/1999)"))
+    # "думите „100 000 лв.“ се заменят с „400 000 лв.“" (ДВ бр. 108/2023, § 18 on ЗХ чл. 30,
+    # ал. 4) in "… 100 хил. лв.": thousands written as „хил.“ in the text, or the other way
+    # (precision round 11)
+    for rx, repl in (
+        (r"(?<![\d ])(\d{1,3}) 000 000(?= (?:лв|евро)\b)", r"\1 млн."),
+        (r"(?<![\d ])(\d{1,3}) 000(?= (?:лв|евро)\b)", r"\1 хил."),
+        (r"(?<![\d ])(\d{1,3}) млн\.(?= (?:лв|евро)\b)", r"\1 000 000"),
+        (r"(?<![\d ])(\d{1,3}) хил\.(?= (?:лв|евро)\b)", r"\1 000"),
+    ):
+        if (alt := re.sub(rx, repl, needle)) != needle:
+            out.append((alt, op.new, "thousands written in words or in figures"))
     cents = re.sub(r"(?<=\d,\d)0(?=\s+лв\.)", "", needle)
     if cents != needle:
         out.append((cents, op.new, "стотинки written without the trailing zero"))

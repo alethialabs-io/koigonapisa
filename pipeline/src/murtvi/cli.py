@@ -20,7 +20,7 @@ from typing import Annotated, Any
 
 import typer
 
-from murtvi import blast, config, review, watch
+from murtvi import blast, config, lawyers, review, watch
 from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
@@ -281,12 +281,17 @@ def refs_cmd(
 def export_cmd(
     acts: Annotated[list[str], typer.Argument(help="Act slugs with a consolidation recipe.")],
     as_of: Annotated[
-        str | None, typer.Option("--as-of", help="Judge references on this day.")
+        str | None,
+        typer.Option(
+            "--as-of",
+            help="Judge references on this day; default the published export's "
+            "(data/export.json asOf), else today.",
+        ),
     ] = None,
     out: Annotated[Path | None, typer.Option(help="Export dir; default <data>/export.")] = None,
 ) -> None:
     """Rebuild acts from ДВ, extract references, judge them, write schema-valid JSON."""
-    res = export(acts, out=out, as_of=as_of)
+    res = export(acts, out=out, as_of=as_of or config.default_as_of())
     for a, c in zip(res.acts, res.consolidated, strict=True):
         steps = c.step_log()
         kinds: dict[str, int] = {}
@@ -305,15 +310,23 @@ def export_cmd(
 def watch_cmd(
     out: Annotated[Path | None, typer.Option(help="Write the report JSON here.")] = None,
     md: Annotated[Path | None, typer.Option(help="Write the report Markdown here.")] = None,
-    max_materials: Annotated[int, typer.Option(help="Laws read per issue at most.")] = 8,
+    max_materials: Annotated[int, typer.Option(help="Laws read per issue at most.")] = 40,
+    days: Annotated[
+        int,
+        typer.Option(help="Also read every issue of the ДВ issue list of the last N days."),
+    ] = 14,
     issue: Annotated[
         list[int] | None,
         typer.Option(help="Scan this ДВ issue (idObj) instead of the RSS; repeatable."),
     ] = None,
 ) -> None:
-    """Read the ДВ RSS; report which materials of new issues amend an act of the corpus.
+    """Read the ДВ RSS and the issue list's last ``days`` days; report which materials of
+    issues no recipe uses amend an act of the corpus.
 
-    Exit status 3 when an amendment is missing from the recipes (for CI alerts)."""
+    Exit status 3 when an amendment is missing from the recipes, or a law could not be read
+    (for CI alerts)."""
+    from murtvi.bulk import issues as issues_mod  # noqa: PLC0415
+
     reg = load_registry()
     recipes = load_recipes()
     acts = [watch.Tracked(a.slug, a.short, a.genitive) for a in reg.acts if a.slug in recipes]
@@ -324,9 +337,15 @@ def watch_cmd(
     if issue:
         todo: list[tuple[int, str | None]] = [(i, None) for i in issue]
     else:
-        _, items = dv.fetch_rss(_fetcher(refresh=True))
-        new = watch.new_issues(items, watch.known_issues(raw))
-        todo = [(i, its[0].pub_date) for i, its in new.items()]
+        fresh = _fetcher(refresh=True)
+        _, items = dv.fetch_rss(fresh)
+        since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+        try:
+            listed = issues_mod.recent(fresh, since) if days > 0 else []
+        except Exception as exc:  # the RSS still covers the latest issue
+            typer.echo(f"ДВ issue list not read: {exc}")
+            listed = []
+        todo = watch.to_scan(items, listed, watch.known_issues(raw))
     reports = [
         watch.scan_issue(fetcher, id_obj, pub, acts, max_materials=max_materials)
         for id_obj, pub in todo
@@ -337,7 +356,7 @@ def watch_cmd(
     if md:
         md.write_text(text + "\n")
     typer.echo(text)
-    if any(r.hits for r in reports):
+    if watch.alerts(reports):
         raise typer.Exit(3)
 
 
@@ -527,6 +546,17 @@ def review_score(
     items = [review.Item(**json.loads(x)) for x in sample_file.read_text().splitlines() if x]
     ans = [review.Answer(**json.loads(x)) for x in answers.read_text().splitlines() if x]
     _emit(review.score(items, ans))
+
+
+@review_app.command("lawyers")
+def review_lawyers(
+    reviews: Annotated[
+        Path, typer.Argument(help="data/reviews: lawyers.json and lawyer-verdicts.json.")
+    ] = Path("data/reviews"),
+) -> None:
+    """κ, per-kind precision and statuses from the lawyers' verdicts (docs/REVIEW-LAWYERS.md)."""
+    registry = lawyers.load_registry(reviews / "lawyers.json")
+    _emit(lawyers.report(lawyers.load_verdicts(reviews / "lawyer-verdicts.json"), registry))
 
 
 if __name__ == "__main__":  # pragma: no cover

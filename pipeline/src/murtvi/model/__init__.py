@@ -248,6 +248,21 @@ class Review(_Model):
     reason: str | None = None
 
 
+class LawyerReview(_Model):
+    """Lawyers' verdicts on the finding (data/reviews, docs/REVIEW-LAWYERS.md): only verified
+    lawyers without a declared conflict count. ``confirmed``: at least two confirmed it and no
+    dissent is left unsettled; that, on a kernel-checked finding, is „Потвърдено от юрист“.
+    ``reviewers`` are pseudonymous ids; ``names`` only those who opted in to be named."""
+
+    status: Literal["open", "confirmed", "contested", "disputed"]
+    confirm: int = Field(ge=0)
+    dispute: int = Field(ge=0)
+    unclear: int = Field(ge=0)
+    reviewers: list[str]
+    names: list[str] | None = None
+    date: Date | None = None
+
+
 class Finding(_Model):
     id: str
     act: ActSlug
@@ -267,6 +282,7 @@ class Finding(_Model):
     #: A member inside a range („чл. 164, ал. 1 – 7“): the range's key, shared by its members
     range: str | None = None
     review: Review | None = None
+    lawyers: LawyerReview | None = None
 
 
 class Deliberate(_Model):
@@ -537,6 +553,7 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "Proof": Proof,
     "Finding": Finding,
     "Review": Review,
+    "LawyerReview": LawyerReview,
     "Timing": Timing,
     "Deliberate": Deliberate,
     "Coverage": Coverage,
@@ -573,6 +590,7 @@ __all__ = [
     "HeldBack",
     "Index",
     "Interval",
+    "LawyerReview",
     "Path",
     "Proof",
     "RefKernel",

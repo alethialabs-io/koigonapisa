@@ -87,13 +87,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </label>
         <button type="submit" className="ui-btn ui-btn--primary ui-btn--lg">{ts("submit")}</button>
       </form>
-      <p className="mt-2 t-meta text-text-tertiary">
+      <p className="mt-2 hidden t-meta text-text-tertiary sm:block">
         {t("searchHint")} <kbd>⌘K</kbd>
       </p>
 
-      <dl className="mt-8 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
-        {figures.map(([v, l, href]) => (
-          <div key={l} className="flex flex-col-reverse justify-end bg-surface p-4">
+      <dl className="mt-8 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-5">
+        {figures.map(([v, l, href], i) => (
+          <div key={l} className={`flex flex-col-reverse justify-end bg-surface p-4 ${i === 0 && figures.length % 2 ? "col-span-2 lg:col-span-1" : ""}`}>
             <dt className="mt-1.5 t-label text-text-secondary">{l}</dt>
             <dd className="t-figure-lg">
               {href ? <Link href={href} className="hover:underline decoration-1 underline-offset-4">{v}</Link> : v}
@@ -106,7 +106,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </p>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[3fr_2fr]">
-        <section aria-labelledby="lb-h">
+        <section aria-labelledby="lb-h" className="min-w-0">
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="lb-h" className="t-heading">{t("leaderboard")}</h2>
             <Link href="/aktove" className="t-label text-text-secondary hover:text-text-primary">{t("leaderboardAll")} →</Link>
@@ -141,7 +141,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
 
-        <section aria-labelledby="lt-h">
+        <section aria-labelledby="lt-h" className="min-w-0">
           <h2 id="lt-h" className="t-heading">{t("latest")}</h2>
           <ol className="mt-2 divide-y divide-border-faint border-t border-border">
             {breaks.map((f) => (

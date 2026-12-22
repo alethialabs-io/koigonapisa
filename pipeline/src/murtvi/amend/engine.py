@@ -4011,6 +4011,20 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
         and (den := denominate_leva(needle)) != needle
     ):
         out.append((den, op.new, "an amount of old leva, denominated (ДВ бр. 20/1999)"))
+    # "думите „от 50 до 300 лв.“ се заменят с „от 100 до 500 лв.“" (ДВ бр. 39/2011, § 73 on
+    # ЗГР чл. 116, ал. 1) in "глоба от 50 000 до 300 000 лв." (ДВ бр. 67/1999, typeset in old
+    # leva, promulgated after 5 July 1999): the quoted amounts of new leva, in the old leva
+    # the text still prints (ДВ бр. 20/1999, чл. 2); the new words are the law's own
+    # (precision round 12)
+    if (m_old := re.fullmatch(
+        r"(от\s+)?([1-9]\d{0,2})(\s+до\s+)([1-9]\d{0,2})(\s+лв\.)|([1-9]\d{0,2})(\s+лв\.)",
+        needle.strip(),
+    )) is not None:
+        if m_old[2]:
+            old_lv = f"{m_old[1] or ''}{m_old[2]} 000{m_old[3]}{m_old[4]} 000{m_old[5]}"
+        else:
+            old_lv = f"{m_old[6]} 000{m_old[7]}"
+        out.append((old_lv, op.new, "an amount of new leva in a text of old leva (ДВ бр. 20/1999)"))
     # "думите „100 000 лв.“ се заменят с „400 000 лв.“" (ДВ бр. 108/2023, § 18 on ЗХ чл. 30,
     # ал. 4) in "… 100 хил. лв.": thousands written as „хил.“ in the text, or the other way
     # (precision round 11)

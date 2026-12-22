@@ -94,3 +94,46 @@ def test_a_latin_b_for_the_preposition() -> None:
     live = _live(st)
     assert live["chl-1/al-1/t-2"] == "две."
     assert live["dr/par-1/t-1"] == "„Едно“ е началото."
+
+
+def test_the_points_of_a_sole_dr_section_named_in_a_context() -> None:
+    """ДВ бр. 87/2009, § 108 on ЗПУ: „В допълнителната разпоредба се правят следните
+    изменения …: 1. Точка 4 се изменя така: … 2. В т. 5 думите …“ — „Точка 4“ was read as
+    § 1, т. 4, „В т. 5“ as a т. 5 of nothing."""
+    st, steps = _run(
+        ["Чл. 1. Текст.", "Допълнителна разпоредба",
+         "§ 1. По смисъла на този закон:", "1. „Едно“ е първото.", "2. „Две“ е второто."],
+        ["§ 1. В допълнителната разпоредба се правят следните изменения:",
+         "1. Точка 1 се изменя така:", "„1. „Едно“ е началото.“",
+         "2. В т. 2 думата „второто“ се заменя с „следващото“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["dr/par-1/t-2"] == "„Две“ е следващото."
+
+
+def test_new_leva_quoted_against_a_text_of_old_leva() -> None:
+    """ДВ бр. 39/2011, § 73 on ЗГР чл. 116: „думите „от 50 до 300 лв.“ се заменят с „от 100
+    до 500 лв.““ in „глоба от 50 000 до 300 000 лв.“ (ДВ бр. 67/1999, set in old leva after
+    the denomination of 5 July 1999); then бр. 85/2024's „числото „100“ се заменя с „500“, а
+    числото „500“ се заменя с „1000““."""
+    st, steps = _run(
+        ["Чл. 1. (1) Налага се глоба от 50 000 до 300 000 лв.", "(2) Глобата е 20 000 лв."],
+        ["§ 1. В чл. 1 се правят следните изменения:",
+         "1. В ал. 1 думите „от 50 до 300 лв.“ се заменят с „от 100 до 500 лв.“.",
+         "2. В ал. 2 думите „20 лв.“ се заменят с „50 лв.“."],
+    )  # fmt: skip
+    _ok(steps)
+    live = _live(st)
+    assert live["chl-1/al-1"] == "Налага се глоба от 100 до 500 лв."
+    assert live["chl-1/al-2"] == "Глобата е 50 лв."
+
+
+def test_a_superscript_suffix_after_the_article_dot() -> None:
+    """ДВ бр. 103/2016, § 10 on ЗЕС: „Създава се чл. 251г1: „Чл. 251г.<sup>1</sup> (1) …“: the
+    superscript after the dot is the article's suffix."""
+    from murtvi.sources.dv import parse_material
+
+    page = ('<html><body><div style="width: 100%"><p>3. Създава се чл. 251г<sup>1</sup>:</p>'
+            '<p>„Чл. 251г.<sup>1</sup> (1) Текст.</p><p>(2) Друг.“</p></div></body></html>')
+    lines = parse_material(page).lines
+    assert lines[1] == "„Чл. 251г1. (1) Текст."

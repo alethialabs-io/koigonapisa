@@ -194,6 +194,17 @@ def _element_lines(el: lhtml.HtmlElement) -> list[str]:
                 # stays a superscript; flattened it would read чл. 14311. After a letter
                 # („143я<sup>8</sup>“) the plain digits are the stacked-suffix convention.
                 text = text.strip().translate(_SUP)
+            elif (
+                node.tag.lower() == "sup"
+                and text.strip().isdigit()
+                and buf
+                and buf[-1].endswith(".")
+                and re.search(r"(?:Чл\.|чл\.)\s*\d+[а-я]\.$", "".join(buf)[-16:])
+            ):
+                # „Чл. 251г.<sup>1</sup> (1) …“ (ДВ бр. 103/2016, § 10 on ЗЕС): the superscript
+                # set after the article's dot is its suffix, „Чл. 251г1.“
+                buf[-1] = buf[-1][:-1]
+                text = text.strip() + "."
             buf.append(text)
         for child in node:
             if isinstance(child.tag, str) and child.tag.lower() in _BLOCK_TAGS:

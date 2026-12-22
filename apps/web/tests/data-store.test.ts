@@ -3,7 +3,7 @@
 
 /** The bounded loader (#137): light layer always in memory, full acts on demand in an LRU. */
 
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Act } from "@murtvi/schema";
@@ -113,6 +113,28 @@ describe("store", () => {
     const queries = [...words].filter((_, i) => i % 7 === 0).slice(0, 40);
     queries.push("чл. 7 от ЗПП", `${queries[0]} ${queries[1]}`, `${queries[2]} несъществуващадума`, "  ");
     for (const q of queries) expect(search(disk, q, 50), q).toEqual(search(mem, q, 50));
+  });
+
+  it("serves a copy of the export elsewhere from the cache the first copy built (the image ships it)", () => {
+    const cacheDir = path.join(scratch, "cache-moved");
+    createStore({ dir: exportCopy("moved-a"), cacheDir });
+    const first = readdirSync(cacheDir);
+    const b = exportCopy("moved-b");
+    createStore({ dir: b, cacheDir });
+    expect(readdirSync(cacheDir)).toEqual(first);
+  });
+
+  it("keeps how each act was rebuilt in the catalog, the step log reduced to its length", () => {
+    const dir = exportCopy("consolidation");
+    mkdirSync(path.join(dir, "consolidation"));
+    const steps = [{ issue: 1 }, { issue: 2 }];
+    writeFileSync(
+      path.join(dir, "consolidation", "zpp.json"),
+      JSON.stringify({ act: "zpp", asOf: "2026-01-01", seed: { publisher: "НАП" }, baseInForce: "2020-01-01", annexes: "not-modelled", steps }),
+    );
+    const s = createStore({ dir, cacheDir: path.join(scratch, "cache-consolidation") });
+    expect(s.consolidation("zpp")).toEqual({ act: "zpp", asOf: "2026-01-01", seed: { publisher: "НАП" }, baseInForce: "2020-01-01", annexes: "not-modelled", steps: 2 });
+    expect(s.consolidation("kdp")).toBeUndefined();
   });
 
   it("builds the cache once per export, and again when the export changes", () => {

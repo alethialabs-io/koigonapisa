@@ -58,6 +58,13 @@ export function MultiSelect({
     const d = ref.current;
     if (!d) return;
     if (d.open) {
+      // Keep the panel on the screen: a trigger near the right edge opens it leftwards.
+      const panel = d.querySelector<HTMLElement>("[role=group]");
+      if (panel) {
+        panel.style.left = "0px";
+        const over = panel.getBoundingClientRect().right - (window.innerWidth - 8);
+        if (over > 0) panel.style.left = `${-over}px`;
+      }
       requestAnimationFrame(() => d.querySelector<HTMLInputElement>("input[type=search], input[type=checkbox]")?.focus());
     } else if (dirty.current) {
       dirty.current = false;

@@ -2219,6 +2219,22 @@ rebuilt); ЗСПЗЗ ПЗР § 3, ал. 3 → чл. 15, ал. 2 back as „misdi
 false); ЗВ чл. 48, ал. 1, т. 12 → ЗООС чл. 125, ал. 1, т. 5 up to „Вероятно“ (its `holds`, now
 under the finer rule).
 
+The final batch's `unreviewed` dossiers (run 51067773247): 4 findings, read against ДВ: **3
+hold, 1 false**, committed; they lift with the next batch. Hold: ЗПУ чл. 74 → чл. 73 (repealed by
+ДВ бр. 102/2010, § 50; чл. 74 in its 2023 wording still names it); ЗЗП ПЗР § 34 → чл. 186, ал. 2,
+т. 9 (a spent entry-into-force §; ДВ бр. 13/2026 gives чл. 186 a new text whose ал. 2 has no
+points); ЗЗР чл. 115 → ЗЗВВХВС чл. 7е, ал. 9 (gone with ДВ бр. 53/2018's new чл. 7е, now dated
+26.06.2018 since чл. 7е is rebuilt). False: ЗСПЗЗ ПЗР § 3, ал. 3 → чл. 15, ал. 2 (the reduction of
+land it means is today's ал. 2). Left `unsettled` from earlier rounds: ЗЧРБ чл. 33к, ал. 23 (the
+coordinator's call), ЗЕС чл. 251г, ал. 3 → НК чл. 320, ал. 2 (ДВ бр. 84/2023's ЗИД на НК was not
+found on dv.parliament.bg) and ЗВЕРБ чл. 43 → ЗКПО ДР § 1, т. 36 — read now: ДВ бр. 26/2025, §
+27, т. 50, б. „в“ („точка 36 се отменя“, idMat 233694) repeals the point ЗВЕРБ чл. 43 still cites
+(„ваучери за храна по § 1, т. 36 …“); it holds, for the next round's dossiers. The 106 curated
+„За проверка“ all carried a current `holds` verdict already (rounds 5 – 10), and still do.
+
+Precision sample (seed 20261241, sample run 51067835024, 40 of the finer pool's 111, 20 of the
+signal pool): **40 of 40 and 20 of 20 carry a current „holds“ verdict.**
+
 Read and left: ЗПБ ДР § 1, т. 35 – 53 (бр. 70/2008, § 83: „Създават се т. 35 - 53:“, its new
 text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 – 86“ fails on a т. 2 read inside the new
 text; the annex's points 1.1 – 4.12), ЗБР's and ЗЛОД's annex lists of species, the annexes no automatic

@@ -1017,6 +1017,16 @@ class ActState:
         cands = {n.path[:-1] for n in self.nodes.values()
                  if n.status == "live" and len(n.path) >= 2 and n.path[-1] == seg
                  and n.path[-2].t == "chapter"}  # fmt: skip
+        if len(cands) > 1:
+            # „Наименованието на раздел V се изменя така: „Държавен надзор върху дейността по
+            # доброволно здравно осигуряване““ (ДВ бр. 8/2003, § 12 on ЗЗО): of the глави with a
+            # раздел V, the one an amending law created (бр. 107/2002, § 77, in глава трета);
+            # main renamed глава втора's раздел V „Здравноосигурителни вноски“ instead
+            made = {n.path[:-1] for n in self.nodes.values()
+                    if n.status == "live" and len(n.path) >= 2 and n.path[-1] == seg
+                    and n.path[:-1] in cands and n.change is not None
+                    and n.change.type == "inserted"}  # fmt: skip
+            cands = made if len(made) == 1 else cands
         if len(cands) != 1:
             return op
         pre = cands.pop()
@@ -2157,6 +2167,16 @@ class ActState:
             # "съкращението „ДЕЛК“ се заличава" in "ТЕЛК/ДЕЛК/НЕЛК" (ДВ бр. 40/2012, § 20,
             # ЗДДФЛ): one of the slashes goes with it
             return text[: i - 1] + text[j:]
+        if (
+            op.kind == "delete-words"
+            and re.search(r"запетаята\s+пред\s+и\s+след\s+(?:тях|нея|него)", op.raw)
+            and (mb := re.search(r",\s*$", text[:i])) is not None
+            and (ma := re.match(r"\s*,", text[j:])) is not None
+        ):
+            # "думите „които не са български граждани“ и запетаята пред и след тях се
+            # заличават" (ДВ бр. 34/2019 on ЗДПУ чл. 20, т. 8): both commas go (precision
+            # round 11)
+            return text[: mb.start()] + text[j + ma.end() :]
         if op.kind == "delete-words":
             start = i
             pron = re.search(r"запетаята\s+пред\s+(?:тях|нея|него)\b", op.raw)

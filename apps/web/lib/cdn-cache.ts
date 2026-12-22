@@ -14,6 +14,9 @@ export const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800"
 /** The list pages: rendered per query, but every query's answer changes only with a deploy. */
 const LISTS = new Set(["/aktove", "/komisii", "/pokritie"]);
 
+/** An act's page, drawn per day (`?den=`) since the redo's speed work. */
+const ACT = /^(\/en)?\/akt\/[^/.]+$/;
+
 export function cdnCacheable(pathname: string): boolean {
-  return UNIT.test(pathname) || pathname.endsWith(".md") || LISTS.has(pathname);
+  return UNIT.test(pathname) || ACT.test(pathname) || pathname.endsWith(".md") || LISTS.has(pathname);
 }

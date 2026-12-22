@@ -4,26 +4,28 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ActFindings, ActTree, TimelineStrip } from "@/components/act-client";
+import { ActFindings, ActTree, TimelineStrip } from "@/components/act-server";
 import { DayLink, DayScope } from "@/components/day";
 import { DayPicker } from "@/components/day-picker";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
-import { WhenVisible } from "@/components/when-visible";
 import { Link } from "@/i18n/navigation";
 import { DELIBERATE_RULE, actHeadline } from "@/lib/buckets";
-import { actSlugs, getAct, getConsolidation, getIndex } from "@/lib/data";
+import { getAct, getConsolidation, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import { pageMeta } from "@/lib/meta";
+import { resolveDay } from "@/lib/legal/timeline";
+import { one } from "@/lib/list-query";
 import type { Lang } from "@/lib/trust";
 import { effectiveDays, slimAct } from "@/lib/slim";
 import { actTitle, scrubberLabels, stopsForAct, targetsFor } from "@/lib/view";
 
-export function generateStaticParams() {
-  return actSlugs().map((slug) => ({ slug }));
-}
-
-export const dynamicParams = false;
+/**
+ * Drawn per request for the chosen day (`?den=`), so the problems, the tree and the timeline arrive
+ * as HTML and the browser gets no copy of the act (docs/DESIGN.md „Performance budget“). The CDN
+ * caches every day's page (lib/cdn-cache.ts): it changes only with a deploy.
+ */
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -42,8 +44,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default async function ActPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export default async function ActPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, slug } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const act = getAct(slug);
   if (!act) notFound();
@@ -56,6 +59,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const tr = await getTranslations("review");
   const tread = await getTranslations("reader");
   const index = getIndex();
+  const day = resolveDay(one(sp.den) || one(sp.day), index.asOf);
   const s = act.summary;
   const h = s.health;
   const k = s.kernel;
@@ -89,7 +93,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   };
 
   return (
-    <DayScope asOf={index.asOf}>
+    <DayScope asOf={index.asOf} day={day}>
       <JsonLd data={jsonLd} />
       <Container className="pt-4 pb-16 md:pt-6">
         <nav aria-label={t("breadcrumb")} className="t-label text-text-secondary">
@@ -157,15 +161,13 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         </section>
 
         <div className="mt-8 max-w-4xl">
-          <ActFindings act={slim} targets={targets} lang={lang} />
+          <ActFindings act={slim} targets={targets} lang={lang} day={day} asOf={index.asOf} />
         </div>
 
         <section aria-labelledby="structure-h" className="mt-12 max-w-4xl">
           <h2 id="structure-h" className="t-heading">{t("structure")}</h2>
           <div className="mt-3">
-            <WhenVisible minHeight={Math.min(1200, 40 * slim.units.filter((u) => !u.parent).length)} fallback={<DayLink href={`/akt/${slug}/tekst`} className="mc-link t-label">{tread("read")}</DayLink>}>
-              <ActTree act={slim} targets={targets} />
-            </WhenVisible>
+            <ActTree act={slim} targets={targets} day={day} asOf={index.asOf} />
           </div>
         </section>
 
@@ -197,7 +199,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
         ) : null}
 
         <div className="mt-12">
-          <TimelineStrip act={slim} effective={effectiveDays(act)} lang={lang} />
+          <TimelineStrip act={slim} effective={effectiveDays(act)} lang={lang} day={day} asOf={index.asOf} />
         </div>
         <p className="mt-10 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 t-meta text-text-secondary">
           <a className="inline-flex min-h-6 items-center hover:text-text-primary" href={`/api/v1/acts/${slug}.json`}>JSON</a>

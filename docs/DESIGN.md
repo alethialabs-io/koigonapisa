@@ -300,7 +300,8 @@ carried along.
 - Total blocking time under 150 ms on the home and act pages (Lighthouse, mobile; was ~300 ms).
 - Client JavaScript only where a page is interactive: the multi-select (one small island per
   filter bar), the palette (its code loads on the first ⌘K or click, its act list on first
-  open), the act page's findings and tree, the scrubber. Everything else is a server component.
+  open), the day picker and the scrubber. The act page's problems, tree and timeline are server
+  components drawn for the chosen day.
 - No client-side data that the server could render: lists, figures and tables arrive as HTML.
 
 ## Shareability
@@ -342,8 +343,10 @@ without touching its logic or server actions.
    above the bar on every page was one of the „headers everywhere“.
 10. **On a phone the filters fold** behind „Филтри · n“ (a CSS checkbox: it works without
     JavaScript); the name field stays out.
-11. **The act page draws its structure tree when it nears the screen**, and the checkers' copy
-    is sent only by their pages: the two largest blocking costs.
+11. **The act page is drawn on the server for its day** (`?den=`): problems, structure tree and
+    timeline arrive as HTML and the browser gets no copy of the act; choosing another day asks
+    the server again (the CDN caches each day's page). The checkers' copy is sent only by their
+    pages. These were the two largest blocking costs.
 12. **Committees of an earlier assembly are marked, not hidden** (#192): „(51-во НС)“ after the
     name, listed last, with a badge when chosen. The registry's evidence still names them as the
     lead; hiding them would orphan their acts. `lib/committees.ts` holds the list until the

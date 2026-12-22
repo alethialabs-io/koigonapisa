@@ -1080,8 +1080,21 @@ def _read_context(text: str, inherited: _Ctx) -> tuple[_Ctx, str]:
     km = _KW_START.match(body)
     if km is not None and (cm := parse_citation(body, 0)) is not None and cm.targets:
         zone = cm.zone or ctx.zone
-        many = tuple(_merge(ctx.path, _apply_zone(p, zone)) for p in _expand(list(cm.targets)))
-        path = _merge(ctx.path, _apply_zone(cm.targets[-1].start, zone))
+        within = ctx.path
+        if (
+            ctx.sole
+            and not ctx.path
+            and ctx.zone is not None
+            and cm.zone is None
+            and cm.targets[-1].start
+            and cm.targets[-1].start[0].t in ("para", "item")
+        ):
+            # "§ 108. В допълнителната разпоредба се правят следните изменения …: 2. В т. 5
+            # думите …" (ДВ бр. 87/2009 on ЗПУ): the points of the sole § of that zone, as
+            # „Точка 16 се отменя.“ of the same § already reads
+            within = (Segment(t="sec", n=1, zone=ctx.zone),)
+        many = tuple(_merge(within, _apply_zone(p, zone)) for p in _expand(list(cm.targets)))
+        path = _merge(within, _apply_zone(cm.targets[-1].start, zone))
         ctx = _Ctx(ctx.act, path, zone, ctx.stacked, many if len(many) > 1 else ())
         rest = body[cm.end :].strip(" ,")
         # "В чл. 536 от Гражданския процесуален кодекс (обн., …) се създава ал. 3" (ДВ бр.

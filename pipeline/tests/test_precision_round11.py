@@ -403,3 +403,16 @@ def test_old_leva_quoted_in_a_denominated_text() -> None:
     live = _live(st)
     assert live["chl-39/al-1"] == "Наказва се с глоба от 500 до 2000 лв."
     assert live["chl-39/al-2"] == "Наказва се с глоба от 250 до 500 лв."
+
+
+def test_a_conjunction_gives_way_to_a_comma_and_words() -> None:
+    """ДВ бр. 37/2019, § 34 on ЗОБВВПИ чл. 95а, ал. 2: „след думите „т. 1 и 3“ съюзът „и“ се
+    заличава, поставя се запетая и се добавя „данни за използваните огнестрелни оръжия …““.
+    Before, the conjunction was deleted and the comma and words silently left out."""
+    st, steps = _run(
+        ["Чл. 95а. (1) Едно.", "(2) Записват се данните по т. 1 и 3 и други."],
+        ["§ 1. В чл. 95а, ал. 2 след думите „т. 1 и 3“ съюзът „и“ се заличава, поставя се "
+         "запетая и се добавя „данни за оръжията и“."],
+    )  # fmt: skip
+    _ok(steps)
+    assert _live(st)["chl-95a/al-2"] == "Записват се данните по т. 1 и 3, данни за оръжията и други."

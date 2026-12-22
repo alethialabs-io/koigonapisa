@@ -168,10 +168,11 @@ RE_CONJ_DELETE = _rx(
     # картони“ се заличават", ЗГР чл. 31)
     r"след\s+(?:думите|думата)\s+(?P<anchor>" + _Q + r")\s+" + _WORDS + r"\s+(?P<old>" + _Q
     + r")\s+се\s+заличава(?:т)?(?P<comma>\s+и\s+се\s+поставя\s+запетая)?"
-    # not when more is done there: "предлогът „на“ се заличава, поставя се запетая и се
-    # добавя …" (ДВ бр. 88/2005 on ЗБР чл. 100) is no deletion alone
-    r"(?!\s*,?\s*(?:и\s+)?(?:поставя\s+се|се\s+поставя|се\s+добавя|добавя\s+се))"
 )  # fmt: skip
+#: not, for words other than a conjunction, when more is done there: "предлогът „на“ се
+#: заличава, поставя се запетая и се добавя …" (ДВ бр. 88/2005 on ЗБР чл. 100) is no deletion
+#: alone
+_MORE_THERE_RE = regex.compile(r"\s*,?\s*(?:и\s+)?(?:поставя\s+се|се\s+поставя|се\s+добавя|добавя\s+се)")
 #: "абревиатурата „БНБ“ след думата „финансиране“ се заменя с „…“" (ДВ бр. 70/2024, § 6, ЗКИ
 #: чл. 14, ал. 2): the words after the anchor are replaced, not the anchor.
 RE_REPLACE_WORDS_AFTER = _rx(
@@ -1187,6 +1188,18 @@ _PUNCT_REWRITES: list[tuple[regex.Pattern[str], Any]] = [
         regex.compile(
             r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+съюзът\s+„(?P<c>[^„“]+)“\s+се\s+заменя\s+"
             r"със?\s+запетая\s+и\s+се\s+добавя\s+„(?P<y>[^„“]+)“"
+        ),
+        r"думите „\g<x> \g<c>“ се заменят с „\g<x>, \g<y>“",
+    ),
+    # "в ал. 2 след думите „т. 1 и 3“ съюзът „и“ се заличава, поставя се запетая и се добавя
+    # „данни за използваните огнестрелни оръжия …“" (ДВ бр. 37/2019, § 34 on ЗОБВВПИ чл. 95а):
+    # the conjunction gives way to a comma and the words; before, the deletion alone was made
+    # (precision round 11)
+    (
+        regex.compile(
+            r"след\s+(?:думите|думата)\s+„(?P<x>[^„“]+)“\s+(?:съюзът|съюза)\s+„(?P<c>[^„“]+)“\s+се\s+"
+            r"заличава\s*,?\s+(?:и\s+)?(?:се\s+поставя|поставя\s+се)\s+запетая\s+и\s+се\s+добавя\s+"
+            r"„(?P<y>[^„“]+)“"
         ),
         r"думите „\g<x> \g<c>“ се заменят с „\g<x>, \g<y>“",
     ),
@@ -2319,6 +2332,8 @@ def _classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] |
                       {"old": f"{a} {_unquote(m.group('old'))}", "new": f"{a},"}))  # fmt: skip
     for m in RE_CONJ_DELETE.finditer(rest):
         if not free(m):
+            continue
+        if not regex.search(r"\sсъюз", m.group(0)) and _MORE_THERE_RE.match(rest, m.end()):
             continue
         consumed.append(m.span())
         a = _unquote(m.group("anchor"))

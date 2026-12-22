@@ -4434,22 +4434,56 @@ def complete_seeded(prepared: list[Prepared]) -> None:
                                 parent=anc.slug, versions=versions))  # fmt: skip
 
 
-def place_zoneless_secs(prepared: list[Prepared]) -> tuple[int, int]:
+def exported_secs(out: FsPath) -> Callable[[str], tuple[str, list[Segment]] | None]:
+    """The short name and the §§ (each unit's first segment) of an act already in the export
+    at ``out`` that this run does not rebuild; None when the export lacks it."""
+    cache: dict[str, tuple[str, list[Segment]] | None] = {}
+
+    def get(slug: str) -> tuple[str, list[Segment]] | None:
+        if slug not in cache:
+            f = out / "acts" / f"{slug}.json"
+            if not f.is_file():
+                cache[slug] = None
+            else:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                secs = [Segment.model_validate(u["path"][0]) for u in d.get("units") or []
+                        if u.get("path") and u["path"][0].get("t") == "sec"]  # fmt: skip
+                cache[slug] = (d["summary"].get("short") or slug, secs)
+        return cache[slug]
+
+    return get
+
+
+def place_zoneless_secs(
+    prepared: list[Prepared],
+    others: Callable[[str], tuple[str, list[Segment]] | None] | None = None,
+) -> tuple[int, int]:
     """A § cited without its zone ("по § 4", from an article) is the cited act's § in the
     one zone (ДР, ПР, ЗР, ПЗР, ПДР) that has it, or in the act's only zone. When several
     zones have it, or the act has several zones and none has it, the citation does not say
     which § it means: it is left unresolved, never judged (the kernel, like the law, knows
-    a § only in its zone). Returns how many were placed and how many left."""
+    a § only in its zone). Returns how many were placed and how many left.
+
+    ``others``: the §§ of an act of the corpus this run does not rebuild (an export of some
+    acts only, :func:`exported_secs`), so that a citation of it is placed as in the full
+    export ("по смисъла на § 1, т. 12 от Кодекса за застраховането", ЗЗО чл. 95, ал. 2,
+    т. 6, exported without КЗ) and never reaches certification without its zone."""
     by_act = {p.c.slug: p for p in prepared}
     placed = left = 0
     for p in prepared:
         for i, r in enumerate(p.refs):
             path = tuple(r.tgt.path)
+            if not path or path[0].t != "sec" or path[0].zone is not None:
+                continue
             t = by_act.get(r.tgt.act)
-            if t is None or not path or path[0].t != "sec" or path[0].zone is not None:
+            if t is not None:
+                short = t.c.short
+                secs = [u.path[0] for u in t.units if u.path and u.path[0].t == "sec"]
+            elif others is not None and (o := others(r.tgt.act)) is not None:
+                short, secs = o
+            else:
                 continue
             head = path[0]
-            secs = [u.path[0] for u in t.units if u.path and u.path[0].t == "sec"]
             num = (head.n, head.s, head.sup)
             zones = sorted({x.zone for x in secs if x.zone and (x.n, x.s, x.sup) == num})
             if not zones and len(every := {x.zone for x in secs if x.zone}) == 1:
@@ -4458,10 +4492,10 @@ def place_zoneless_secs(prepared: list[Prepared]) -> tuple[int, int]:
                 placed += 1
                 to = (head.model_copy(update={"zone": zones[0]}), *path[1:])
                 tgt = UnitRef(act=r.tgt.act, path=list(to), slug=path_slug(to),
-                              label=unit_label(to, t.c.short))  # fmt: skip
+                              label=unit_label(to, short))  # fmt: skip
             else:
                 left += 1
-                label = f"{format_path(path)} от {t.c.short} (без посочен раздел)"
+                label = f"{format_path(path)} от {short} (без посочен раздел)"
                 tgt = UnitRef(act=UNRESOLVED, path=list(path), slug=path_slug(path), label=label)
             p.refs[i] = r.model_copy(update={"tgt": tgt, "intended": None})
     return placed, left
@@ -4803,7 +4837,7 @@ def judge_all(
         print("export: AI step applier (docs/AI-STEPS.md): "
               + ", ".join(f"{k} {v}" for k, v in sorted(ai_log.items())))  # fmt: skip
     prepared, held = hold_back(prepared)
-    placed, left = place_zoneless_secs(prepared)
+    placed, left = place_zoneless_secs(prepared, exported_secs(out))
     if placed or left:
         print(f"export: a § cited without its zone: {placed} placed, {left} left unresolved")
     complete_seeded(prepared)

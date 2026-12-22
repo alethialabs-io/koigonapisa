@@ -2432,6 +2432,48 @@ that a curated recipe lacks makes false findings in every act that cites the new
 Not fixed (known limits): a repeal promulgated before D but in force after it removes the law
 from the census on D; the bulk artifacts last 30 days (crawl 51014638294 until 21.1.2027).
 
+### Step 1 for бр. 115/2026 (`dv-115`, #197)
+
+The watcher's ingest (run 51049152256) took the five hits but stopped in certify (`§ segment
+without a valid zone`): an export of some acts only left ЗЗО чл. 95, ал. 2, т. 6 → „§ 1, т. 12
+от Кодекса за застраховането“ without its zone, КЗ not being rebuilt. Fixed
+(`exported_secs`: the cited act's §§ from the export already there). The ingest still cannot
+certify an export of a few acts: references into acts it does not rebuild are judged only by
+certify (5 „neither found nor kept“ in heavy probe 51105639841), so the recipes were edited by
+hand and checked with a batch.
+
+Read against ДВ, every step applied, no override: ЗЗО § 17 (ЗБНЗОК 2027; „в изречение първо и
+второ“ now gives one op per sentence), ЗЗ § 18, КСО § 5 (ЗБДОО 2027; т. 4 on 31.12.2027), СК
+§ 14, т. 1 (ЗДБРБ 2027; т. 2 amends the ЗИД на СК of 2023: no step), ЗКПО § 77 (ЗИД на ЗХазарта,
+its text published on 22.12). бр. 112 – 114 amend none of them.
+
+Dry batch on 5.1.2027, scale run 51105658854 (compare 51140188661), against main's
+export-2026-12-19-51041086629. The 9 findings the preview blamed on бр. 115:
+
+- ЗЛПХМ чл. 266б, ал. 7 → ЗЗО чл. 45, ал. 1б and 1в: gone (§ 17 creates them).
+- КСО чл. 123ч, ал. 2, т. 3 (×4): false, an extractor slip. ДВ бр. 27/2026 writes „по 123р,
+  ал. 17, чл. 123с, ал. 8, чл. 170, ал. 9, т. 1 и 3 и чл. 245, ал. 3“; the article read for
+  the bare „123р“ was put before every target. Fixed: it holds its own алинея only.
+- КСО чл. 351, ал. 1, т. 2 → „чл. 1233“ (ДВ бр. 27/2026, § 170): ДВ's print, most likely чл.
+  123и3; stays „За проверка“.
+- КСО чл. 339б, ал. 1 → чл. 324, ал. 2, т. 1: real; чл. 324 has points, no алинеи.
+- КСО чл. 213в, ал. 1, т. 1 → чл. 251в, ал. 2: real ambiguity; бр. 25/2026 created an ал. 2
+  in force 10.3.2026, and § 149 of бр. 27/2026 creates another from 1.1.2027.
+
+None of these comes from бр. 115. бр. 115 brings five new ЗЗО findings (batch 51141767666,
+compare 51164310676; both ЗЗО false findings are gone in batch 51165924373, compare 51188434926):
+
+- ЗЗО чл. 45, ал. 2 → „ал. 1, ал. 1а“ and „ал. 1, ал. 1г“ (×2): false, an extractor slip. The
+  new text reads „по ал. 1, с изключение на т. 11, 12, 15 и 16 и ал. 1а – 1г“, and ал. 1 was put
+  before the алинеи as well as before the points. Fixed: ал. 1а – 1г are the article's.
+- ЗЗО чл. 80а, ал. 4 → ЗЗ чл. 82, ал. 1а, 3 and 6 (×3, repealed): real. § 18 of the ЗБНЗОК 2027
+  repeals them from 1.1.2027, and ЗЗО чл. 80а is not amended.
+
+The other changes against main are the ones the preview listed (ППЗДДС ×8, ЗДДС чл. 93, ЗКПО
+чл. 260о1, ЗПФ ПЗР § 18, ЗАДС ПЗР § 12; healed in КСО, ЗЕВИ, ЗПФ). Also, main's code (not this
+branch) moves ЗПУ чл. 74, ЗЗП ПЗР § 34 and ЗЗР чл. 115 from „За проверка“ to „Вероятно“, and
+heals ЗСПЗЗ ПЗР § 3, ал. 3.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

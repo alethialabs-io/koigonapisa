@@ -116,6 +116,7 @@ jobs:
             // The interactive parts: a multi-select open, the command palette open.
             try {
               await page.goto(site + "/aktove", { waitUntil: "networkidle" });
+              if (size === "phone") { await page.locator("main form label.ui-btn").first().click({ timeout: 5000 }); await page.waitForTimeout(200); }
               await page.locator("main details.ui-ms summary").nth(1).click({ timeout: 5000 });
               await page.waitForTimeout(300);
               await page.screenshot({ path: `90-multiselect-${size}-top.png` });

@@ -618,6 +618,59 @@
         },
         "review": {
           "$ref": "#/$defs/Review"
+        },
+        "lawyers": {
+          "$ref": "#/$defs/LawyerReview"
+        }
+      }
+    },
+    "LawyerReview": {
+      "type": "object",
+      "description": "Lawyers' verdicts on the finding (data/reviews, docs/REVIEW-LAWYERS.md). Only verified lawyers without a declared conflict count. 'confirmed': at least two confirmed it and no dissent is left unsettled; on a kernel-checked finding that is Потвърдено от юрист. 'reviewers' are pseudonymous ids; 'names' only those who opted in.",
+      "required": [
+        "status",
+        "confirm",
+        "dispute",
+        "unclear",
+        "reviewers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "confirmed",
+            "contested",
+            "disputed"
+          ]
+        },
+        "confirm": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dispute": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclear": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "date": {
+          "$ref": "#/$defs/Date"
         }
       }
     },

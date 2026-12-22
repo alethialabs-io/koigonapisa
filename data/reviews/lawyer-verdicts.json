@@ -1,0 +1,4 @@
+{
+  "about": "Lawyers' verdicts on single findings from /za-yuristi (docs/REVIEW-LAWYERS.md), by pseudonymous reviewer id. Written by scripts/collect-reviews.py from the site's GitHub issues labelled lawyer-verdict. Only verified lawyers' verdicts count.",
+  "verdicts": []
+}

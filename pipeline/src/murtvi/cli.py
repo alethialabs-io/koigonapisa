@@ -20,7 +20,7 @@ from typing import Annotated, Any
 
 import typer
 
-from murtvi import blast, config, review, watch
+from murtvi import blast, config, lawyers, review, watch
 from murtvi.certify.run import CertifyError, certify
 from murtvi.export.build import export, load_recipes
 from murtvi.model import DvIssue, Interval, dump
@@ -527,6 +527,17 @@ def review_score(
     items = [review.Item(**json.loads(x)) for x in sample_file.read_text().splitlines() if x]
     ans = [review.Answer(**json.loads(x)) for x in answers.read_text().splitlines() if x]
     _emit(review.score(items, ans))
+
+
+@review_app.command("lawyers")
+def review_lawyers(
+    reviews: Annotated[
+        Path, typer.Argument(help="data/reviews: lawyers.json and lawyer-verdicts.json.")
+    ] = Path("data/reviews"),
+) -> None:
+    """κ, per-kind precision and statuses from the lawyers' verdicts (docs/REVIEW-LAWYERS.md)."""
+    registry = lawyers.load_registry(reviews / "lawyers.json")
+    _emit(lawyers.report(lawyers.load_verdicts(reviews / "lawyer-verdicts.json"), registry))
 
 
 if __name__ == "__main__":  # pragma: no cover

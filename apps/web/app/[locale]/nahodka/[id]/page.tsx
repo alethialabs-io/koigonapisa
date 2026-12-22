@@ -9,6 +9,7 @@ import { DayLink, DayScope } from "@/components/day";
 import { FindingDayNote } from "@/components/finding-day";
 import { FindingOpinionsSection } from "@/components/finding-opinions";
 import { FindingPanel } from "@/components/inspector";
+import { FindingLawyers } from "@/components/lawyer/finding-lawyers";
 import { Container, JsonLd, TierMark } from "@/components/marks";
 import { Scrubber } from "@/components/scrubber";
 import { Link } from "@/i18n/navigation";
@@ -117,6 +118,9 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
             {tr("action")}
           </Link>
           <CopyButton text={citation} label={t("copyCitation")} done={t("copied")} failed={t("copyFailed")} />
+        </div>
+        <div className="mt-3">
+          <FindingLawyers f={f} />
         </div>
 
         <h2 className="mt-12 text-xl tracking-tight">{t("details")}</h2>

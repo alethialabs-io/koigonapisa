@@ -1,0 +1,406 @@
+{
+ "fingerprints": [
+  {
+   "finding": {
+    "asOf": "2026-12-15",
+    "kind": "repealed",
+    "tgt": {
+     "act": "zpp",
+     "slug": "chl-9/al-2"
+    },
+    "src": {
+     "act": "zpp",
+     "slug": "chl-6/al-1"
+    }
+   },
+   "src": {
+    "slug": "chl-6/al-1",
+    "versions": [
+     {
+      "span": {
+       "from": "2010-01-01",
+       "to": "2020-01-01"
+      },
+      "status": "live",
+      "text": "по чл. 9, ал. 2 – „старо“"
+     },
+     {
+      "span": {
+       "from": "2020-01-01"
+      },
+      "status": "live",
+      "text": "по чл. 9 „ново“ № 5"
+     }
+    ]
+   },
+   "tgt": {
+    "slug": "chl-9",
+    "versions": [
+     {
+      "span": {
+       "from": "2010-01-01",
+       "to": "2019-05-01"
+      },
+      "status": "live",
+      "text": "Текст"
+     },
+     {
+      "span": {
+       "from": "2019-05-01"
+      },
+      "status": "repealed",
+      "textSha256": "abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "fingerprint": "1062413d8c172b37"
+  },
+  {
+   "finding": {
+    "asOf": "2015-03-01",
+    "kind": "dangling",
+    "tgt": {
+     "act": "zpp",
+     "slug": "chl-9/al-2"
+    },
+    "src": {
+     "act": "zpp",
+     "slug": "chl-6/al-1"
+    }
+   },
+   "src": {
+    "slug": "chl-6/al-1",
+    "versions": [
+     {
+      "span": {
+       "from": "2010-01-01",
+       "to": "2020-01-01"
+      },
+      "status": "live",
+      "text": "по чл. 9, ал. 2 – „старо“"
+     },
+     {
+      "span": {
+       "from": "2020-01-01"
+      },
+      "status": "live",
+      "text": "по чл. 9 „ново“ № 5"
+     }
+    ]
+   },
+   "tgt": null,
+   "fingerprint": "461cbc7bb4b39358"
+  }
+ ],
+ "decide": [
+  {
+   "name": "two confirm",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "confirm",
+     "adjudicates": false
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "name": "one confirm",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "name": "same twice",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "name": "unclear ignored",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "unclear",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "c",
+     "verdict": "confirm",
+     "adjudicates": false
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "name": "dissent waits",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "c",
+     "verdict": "confirm",
+     "adjudicates": false
+    }
+   ],
+   "status": "contested"
+  },
+  {
+   "name": "third upholds",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "c",
+     "verdict": "confirm",
+     "adjudicates": true
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "name": "third disputes",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "c",
+     "verdict": "dispute",
+     "adjudicates": true
+    }
+   ],
+   "status": "disputed"
+  },
+  {
+   "name": "old hand adjudicates",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": true
+    }
+   ],
+   "status": "contested"
+  },
+  {
+   "name": "reopened",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "c",
+     "verdict": "confirm",
+     "adjudicates": true
+    },
+    {
+     "issue": 4,
+     "finding": "f1",
+     "reviewer": "d",
+     "verdict": "dispute",
+     "adjudicates": false
+    }
+   ],
+   "status": "contested"
+  },
+  {
+   "name": "two disputes",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    }
+   ],
+   "status": "disputed"
+  },
+  {
+   "name": "one dispute",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "dispute",
+     "adjudicates": false
+    }
+   ],
+   "status": "contested"
+  },
+  {
+   "name": "changed mind",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "name": "adjudicator unclear",
+   "lines": [
+    {
+     "issue": 1,
+     "finding": "f1",
+     "reviewer": "a",
+     "verdict": "confirm",
+     "adjudicates": false
+    },
+    {
+     "issue": 2,
+     "finding": "f1",
+     "reviewer": "b",
+     "verdict": "dispute",
+     "adjudicates": false
+    },
+    {
+     "issue": 3,
+     "finding": "f1",
+     "reviewer": "c",
+     "verdict": "unclear",
+     "adjudicates": true
+    }
+   ],
+   "status": "contested"
+  }
+ ]
+}

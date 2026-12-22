@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: CC0-1.0
+#
+# A lawyer who agreed to be named and gave a „личен номер“ in the Единен регистър на адвокатите
+# gets a public issue labelled lawyer-registry with `"by": "register"` (docs/REVIEW-LAWYERS.md).
+# This job looks that one number up in the public register (one search, scripts/check-bar-register.py)
+# and labels the issue register-ok or register-mismatch. collect-reviews counts the lawyer once
+# register-ok is on. Nobody else's data is read; nothing is stored but the label and a comment.
+name: verify-lawyers
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Issue number of a lawyer-registry issue to check again"
+        required: true
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: verify-lawyers-${{ github.event.issue.number || inputs.issue }}
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'lawyer-registry') &&
+       !contains(github.event.issue.labels.*.name, 'register-ok') &&
+       !contains(github.event.issue.labels.*.name, 'register-mismatch') &&
+       (github.event.action == 'opened' || github.event.label.name == 'lawyer-registry'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the register
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          TRUSTED: ${{ vars.REVIEW_BOT_LOGIN || 'bobikenobi12' }}
+        run: |
+          gh issue view "$ISSUE" --json body,author > issue.json
+          python3 - <<'PY' > check.env
+          import importlib.util, json, os
+          spec = importlib.util.spec_from_file_location("collect", "scripts/collect-reviews.py")
+          c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+          i = json.load(open("issue.json"))
+          trusted = {x.strip() for x in os.environ["TRUSTED"].split(",")}
+          rec = c.json_block(i.get("body") or "", c.LAWYER_REGISTRY) or {}
+          ok = (i.get("author") or {}).get("login") in trusted and rec.get("by") == "register" \
+              and rec.get("route") == "advocate" and rec.get("number") and rec.get("name")
+          print(f"RUN={'yes' if ok else 'no'}")
+          if ok:
+              open("args.json", "w").write(json.dumps([str(rec["number"]), str(rec["name"])]))
+          PY
+          cat check.env
+          . ./check.env
+          if [ "$RUN" != yes ]; then echo "not a register check by the site: skipped"; exit 0; fi
+          set +e
+          python3 -c 'import json,subprocess,sys; n,m=json.load(open("args.json")); sys.exit(subprocess.call(["python3","scripts/check-bar-register.py","--number",n,"--name",m]))'
+          code=$?
+          set -e
+          if [ $code = 0 ]; then
+            gh issue edit "$ISSUE" --add-label register-ok
+            gh issue comment "$ISSUE" --body "Проверено в Единния регистър на адвокатите (bar-register.bg): номерът е вписан на това име."
+          elif [ $code = 1 ]; then
+            gh issue edit "$ISSUE" --add-label register-mismatch
+            gh issue comment "$ISSUE" --body "Номерът не е вписан на това име в Единния регистър на адвокатите. Поддържащ ще провери ръчно."
+          else
+            echo "register not read; run again later"; exit 1
+          fi

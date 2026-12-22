@@ -3,7 +3,11 @@
 #
 # Lawyers' opinions from /pregled arrive as public issues labelled legal-review. Once a day
 # collect them into review/rounds/public/answers.jsonl and data/reviews/opinions.json, so each
-# finding page shows its opinions after the next deploy. Nothing is committed when nothing changed.
+# finding page shows its opinions after the next deploy. The lawyers' verdicts from /za-yuristi
+# (labels lawyer-verdict, lawyer-registry; docs/REVIEW-LAWYERS.md) go to data/reviews and
+# review/rounds/lawyers/score.json; only issues the site filed count (repository variable
+# REVIEW_BOT_LOGIN: the login of the site's GITHUB_REVIEW_TOKEN). Nothing is committed when
+# nothing changed.
 name: collect-reviews
 on:
   schedule:
@@ -22,10 +26,11 @@ jobs:
       - name: Collect
         env:
           GH_TOKEN: ${{ github.token }}
+          REVIEW_BOT_LOGIN: ${{ vars.REVIEW_BOT_LOGIN || 'bobikenobi12' }}
         run: python3 scripts/collect-reviews.py
       - name: Commit if changed
         run: |
-          git add review/rounds/public data/reviews
+          git add review/rounds/public review/rounds/lawyers data/reviews
           if git diff --cached --quiet; then echo "no new opinions"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

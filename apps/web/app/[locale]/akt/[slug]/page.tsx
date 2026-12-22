@@ -15,7 +15,7 @@ import { actSlugs, getAct, getConsolidation, getIndex } from "@/lib/data";
 import { SITE_URL, formatDate, formatDv, localePath } from "@/lib/format";
 import type { Lang } from "@/lib/trust";
 import { effectiveDays, slimAct } from "@/lib/slim";
-import { actTitle, relatedActs, scrubberLabels, stopsForActs, targetsFor } from "@/lib/view";
+import { actTitle, scrubberLabels, stopsForAct, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
   return actSlugs().map((slug) => ({ slug }));
@@ -58,7 +58,7 @@ export default async function ActPage({ params }: { params: Promise<{ locale: st
   const head = actHeadline(s);
   const deliberate = act.deliberate ?? [];
   const tk = await getTranslations("kind");
-  const stops = stopsForActs(relatedActs(act));
+  const stops = stopsForAct(act);
   const statusLabel = s.status === "repealed" ? t("repealed") : s.status === "pending" ? t("pendingAct") : t("inForce");
 
   const jsonLd = {

@@ -6,7 +6,7 @@
  * made ЗДвП's page 7.5 MB. The tree shows the act down to its articles (and §§): their
  * paragraphs and points are on the article's own page, and a finding in one of them still
  * marks its article (the tree matches by slug prefix). A version keeps its span, its
- * status and a one-character stand-in for its text, so "has text" reads as before; the
+ * status and a one-character stand-in for its text (no cause), so "has text" reads as before; the
  * timeline gets, per ДВ issue, the day its changes took effect, computed here.
  */
 
@@ -26,12 +26,16 @@ export function slimAct(act: Act): SlimAct {
         label: u.label,
         ...(u.heading ? { heading: u.heading } : {}),
         ...(u.parent ? { parent: u.parent } : {}),
-        versions: u.versions.map((v) => ({
-          span: v.span,
-          status: v.status,
-          cause: { type: v.cause.type } as Unit["versions"][number]["cause"],
-          ...(v.text ? { text: "·" } : {}),
-        })),
+        // No cause: the tree reads only span, status and whether there is text (the stops and
+        // the effective days are computed on the server).
+        versions: u.versions.map(
+          (v) =>
+            ({
+              span: v.span,
+              status: v.status,
+              ...(v.text ? { text: "·" } : {}),
+            }) as Unit["versions"][number],
+        ),
       }),
     );
   const cited = new Set(act.findings.map((f) => f.reference));

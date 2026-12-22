@@ -21,7 +21,7 @@ import { findingMarkdown, findingUrl } from "@/lib/markdown";
 import { opinionsFor } from "@/lib/opinions";
 import { plainFinding } from "@/lib/plain";
 import { TIER_LABEL, kernelVerdictWord, type Lang } from "@/lib/trust";
-import { relatedActs, scrubberLabels, stopsForActs, targetHrefs, targetsFor } from "@/lib/view";
+import { scrubberLabels, stopsForAct, targetHrefs, targetsFor } from "@/lib/view";
 
 export function generateStaticParams() {
   return prerenderedFindings(getAllFindings()).map((f) => ({ id: f.id }));
@@ -218,7 +218,7 @@ export default async function FindingPage({ params }: { params: Promise<{ locale
           }}
         />
       </Container>
-      <Scrubber stops={stopsForActs(relatedActs(act))} lang={lang} labels={scrubberLabels(ts)} />
+      <Scrubber stops={stopsForAct(act)} lang={lang} labels={scrubberLabels(ts)} />
     </DayScope>
   );
 }

@@ -1,0 +1,499 @@
+# SPDX-FileCopyrightText: 2026 Alethia Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Подзаконови нормативни актове in Държавен вестник: their census (docs/research-regulations.md).
+
+The law index (:mod:`murtvi.bulk.scan`) reads only the Народно събрание. Every other issuer's
+materials are listed in the same issue contents (``materiali.faces``), with their issuer and
+title, and the bulk crawl stores those pages. This module reads them in three steps:
+
+1. **Titles** (:func:`classify`, no fetching). Each material of the Council of Ministers, a
+   ministry or another body is a *base* (it adopts or issues an act: „Постановление № 73 от
+   5 април 2016 г. за приемане на Правилник за …“, „Наредба № 5 от 12 май 2005 г. за …“), an
+   *amendment* („… за изменение и допълнение на Наредба № 5 от 2005 г. за …“, „… на
+   Правилника за …, приет с Постановление № 73 на Министерския съвет от 2016 г.“), a *repeal*
+   („Наредба за отменяне на …“), or neither (budget transfers, individual decrees). An act is
+   keyed by the decree that adopted it (``pms``), by its number and year (``num``), or by its
+   subject (``subj``); an amendment names its act the same way.
+2. **Texts** (:func:`read_material`). A base or repeal material is read for what the titles
+   cannot say: the acts a decree adopts („Приема Правилник за …“, also under the title „за
+   приемане на нормативни актове“), every act it repeals with its ДВ note („Отменя се Наредба
+   № 3 от 2004 г. … (обн., ДВ, бр. 18 от 2004 г.; …)“) and its legal basis („на основание чл.
+   10 от Закона за …“).
+3. **Census** (:func:`census`). An act is in force when no repeal names it, by title or by
+   text, and no later act of the same issuer, kind and subject replaced it.
+
+As for laws, an act promulgated before 2003 is seen only when an amendment or a repeal since
+then names it: the count is a lower bound for those.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Iterator
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from murtvi.bulk.issues import Issue
+from murtvi.parse.normalize import normalize_inline
+from murtvi.sources import dv
+from murtvi.sources.fetcher import Fetcher
+
+_MONTHS = "януари|февруари|март|април|май|юни|юли|август|септември|октомври|ноември|декември"
+_DATE = rf"(?:\d{{1,2}}(?:\.\d{{1,2}}\.|\s+(?:{_MONTHS})\s+)(?:\S+\s+)?)?"
+
+#: kind of act by the words that open its name (the first that matches wins)
+KINDS: list[tuple[str, re.Pattern[str]]] = [
+    ("правилник за прилагане", re.compile(r"Правилник(?:а|ът)?\s+за\s+прилагане", re.I)),
+    (
+        "устройствен правилник",
+        re.compile(
+            r"Устройствени?(?:я|ят)?\s+правилник|Правилник(?:а|ът)?\s+за\s+(?:устройството|"
+            r"организацията|структурата|дейността)",
+            re.I,
+        ),
+    ),
+    ("правилник", re.compile(r"Правилник(?:а|ът)?\b", re.I)),
+    ("тарифа", re.compile(r"Тарифа(?:та)?\b", re.I)),
+    ("наредба", re.compile(r"Наредб(?:а|ата|и|ите)\b", re.I)),
+    ("инструкция", re.compile(r"Инструкци(?:я|ята|и)\b", re.I)),
+    (
+        "правила и други",
+        re.compile(
+            r"(?:Правила|Методика|Условия\s+и\s+ред|Процедура|Списък|Изисквания|Норми|"
+            r"Номенклатура|Класификатор)(?:та|те|а)?\b",
+            re.I,
+        ),
+    ),
+]
+
+#: issuers whose materials are not подзаконови нормативни актове
+_NOT_REGS = (
+    "Народно събрание",
+    "Президент",
+    "Конституционен съд",
+    "Върховен",
+    "Централна избирателна",
+)
+_AMEND = (
+    r"за\s+(?:изменение\s+и\s+допълнение|изменения\s+и\s+допълнения|изменение|допълнение|"
+    r"изменения)\s+(?:на\s+)?"
+)
+_REPEAL = r"за\s+(?:отменяне|отмяна)\s+(?:на\s+)?"
+_PMS_TITLE = re.compile(rf"^Постановление\s+№\s*(\d+)\s+от\s+{_DATE}(\d{{4}})\s*г\.?\s*(.*)$", re.S)
+_PMS_REF = re.compile(
+    rf"Постановление\s+№\s*(\d+)\s+(?:на\s+Министерския\s+съвет\s+)?от\s+{_DATE}(\d{{4}})"
+)
+_ADOPTED_BY = re.compile(
+    rf"(?:приет[аио]?|утвърден[аио]?|издаден[аио]?|одобрен[аио]?)\s+с\s+(?:Постановление|ПМС)\s+"
+    rf"№\s*(\d+)\s+(?:на\s+Министерския\s+съвет\s+)?от\s+{_DATE}(\d{{4}})"
+)
+_NUMBERED = re.compile(rf"№\s*([^\s,]+?)\s+(?:на\s+[^,]{{0,80}}?\s+)?от\s+{_DATE}(\d{{4}})\s*г?")
+#: one-off decrees: money, budgets, transfers (not normative)
+_BUDGET = re.compile(
+    r"^за\s+(?:одобряване|предоставяне|осигуряване|разрешаване|извършване|възстановяване|"
+    r"отпускане|увеличаване|намаляване|разходване|финансиране|одобряване\s+на\s+промени)\b.*"
+    r"(?:средств|разход|бюджет|трансфер|кредит)"
+    r"|бюджет\w*\s+(?:на|за)\s+\d{4}|\bза\s+\d{4}\s*г\.$",
+    re.S,
+)
+
+
+def kind_of(name: str) -> str | None:
+    for kind, rx in KINDS:
+        if rx.match(name):
+            return kind
+    return None
+
+
+def issuer_group(issuer: str) -> str:
+    if issuer.startswith("Министерски съвет"):
+        return "Министерски съвет"
+    if issuer.startswith(("Министерств", "Министър")):
+        return "министерства"
+    return "други органи"
+
+
+def subject(name: str) -> str:
+    """The act's subject, lowercased, its first 8 words: „Наредба № 5 от 2005 г. за
+    условията и реда …, приета с …“ → „условията и реда …“."""
+    s = re.sub(r"[„“\"”]", "", name.lower())
+    s = re.sub(_ADOPTED_BY.pattern.lower(), "", s)
+    s = re.sub(r",?\s*(?:приет[аио]?|утвърден[аио]?|издаден[аио]?)\s+с\s+.*$", "", s, flags=re.S)
+    s = re.sub(r"\s*\(.*$", "", s, flags=re.S)
+    m = re.search(r"\bза\s+(.*)", s, re.S)
+    s = m.group(1) if m else s
+    return " ".join(s.strip(" .,").split()[:8])
+
+
+def act_key(group: str, kind: str, name: str) -> tuple[str, ...]:
+    """How an act is named in titles: by its adopting decree, its number and year, or its
+    subject."""
+    if m := _ADOPTED_BY.search(name):
+        return ("pms", m.group(1), m.group(2))
+    if kind != "постановление" and (m := _NUMBERED.search(name.split(" за ", maxsplit=1)[0] + " ")):
+        return ("num", m.group(1).rstrip("."), m.group(2), " ".join(subject(name).split()[:3]))
+    if kind == "постановление" and (m := _PMS_REF.search(name)):
+        return ("pms", m.group(1), m.group(2))
+    return ("subj", group, kind, subject(name))
+
+
+@dataclass(frozen=True)
+class RegTitle:
+    op: str  # base | amend | repeal | omnibus | other | budget
+    kind: str | None
+    group: str
+    key: tuple[str, ...] | None
+    subject: str | None = None
+
+
+def classify(issuer: str, title: str) -> RegTitle | None:
+    """What a material of the contents is, by its issuer and title; ``None``: not a
+    подзаконов акт (a law, a decree of the President, a court decision, a treaty …)."""
+    if issuer.startswith(_NOT_REGS):
+        return None
+    t = normalize_inline(title)
+    g = issuer_group(issuer)
+    if m := _PMS_TITLE.match(t):
+        n, y, rest = m.groups()
+        own = ("pms", n, y)
+        if mm := re.match(r"за\s+приемане\s+на\s+(.*)", rest, re.S):
+            k = kind_of(mm.group(1))
+            if k:
+                return RegTitle("base", k, g, own, subject(mm.group(1)))
+            if re.match(r"нормативни\s+актове", mm.group(1)):
+                return RegTitle("omnibus", None, g, own)
+        if mm := re.match(_AMEND + r"(.*)", rest, re.S):
+            tgt = mm.group(1)
+            if re.match(r"(?:и\s+)?(?:отменяне\s+на\s+)?нормативни\s+актове", tgt):
+                return RegTitle("omnibus", None, g, own)
+            if tgt.startswith("Постановление"):
+                return RegTitle("amend", "постановление", g, act_key(g, "постановление", tgt))
+            k = kind_of(tgt)
+            return RegTitle("amend", k, g, act_key(g, k, tgt) if k else None, subject(tgt))
+        if mm := re.match(_REPEAL + r"(.*)", rest, re.S):
+            tgt = mm.group(1)
+            if re.match(r"нормативни\s+актове", tgt):
+                return RegTitle("omnibus", None, g, own)
+            k = "постановление" if tgt.startswith("Постановление") else kind_of(tgt)
+            return RegTitle("repeal", k, g, act_key(g, k, tgt) if k else None, subject(tgt))
+        if _BUDGET.search(rest):
+            return RegTitle("budget", None, g, own)
+        return RegTitle("other", "постановление", g, own, subject(rest))
+    k = kind_of(t)
+    if k is None:
+        return None
+    head = rf"^\S+(?:\s+№\s*\S+\s+от\s+{_DATE}\d{{4}}\s*г\.)?\s+"
+    if mm := re.match(head + _AMEND + r"(.*)", t, re.S):
+        tgt = mm.group(1)
+        k2 = kind_of(tgt) or k
+        return RegTitle("amend", k2, g, act_key(g, k2, tgt), subject(tgt))
+    if mm := re.match(head + _REPEAL + r"(.*)", t, re.S):
+        tgt = mm.group(1)
+        k2 = kind_of(tgt) or k
+        return RegTitle("repeal", k2, g, act_key(g, k2, tgt), subject(tgt))
+    return RegTitle("base", k, g, act_key(g, k, t), subject(t))
+
+
+# --------------------------------------------------------------------------- contents
+
+
+def contents(
+    fetcher: Fetcher, issues: Iterable[Issue], log: Any = print
+) -> Iterator[dict[str, Any]]:
+    """Every material of every issue's contents with its classification (only what
+    :func:`classify` keeps). Cache-first: on the bulk crawl's stored bytes nothing is sent."""
+    for issue in issues:
+        try:
+            _, toc = dv.fetch_issue_all(fetcher, issue.id_obj)
+        except Exception as exc:
+            log(f"issue {issue.number}/{issue.year} idObj={issue.id_obj}: {exc}")
+            continue
+        for m in toc.materials:
+            c = classify(m.issuer, m.title)
+            if c is None:
+                continue
+            yield {
+                "id_mat": m.id_mat,
+                "id_obj": issue.id_obj,
+                "number": issue.number,
+                "year": issue.year,
+                "date": issue.date,
+                "issuer": m.issuer,
+                "title": normalize_inline(m.title),
+                **{k: v for k, v in asdict(c).items()},
+            }
+
+
+# --------------------------------------------------------------------------- texts
+
+_NAME = (
+    r"(?:Устройствени?(?:я|ят)?\s+правилник|Правилник(?:а|ът)?|Наредб(?:а|ата|ите|и)|"
+    r"Тарифа(?:та)?|Инструкци(?:я|ята|и)|Постановление(?:то)?|Методика(?:та)?|Правила(?:та)?)"
+)
+_NOTE = re.compile(
+    r"\(\s*(?:обн\.?,?\s*)?ДВ,?\s*бр\.\s*(\d+)(?:\s*(?:,|и)\s*\d+)*\s+от\s+(?:\d{1,2}\.\d{1,2}\.)?(\d{4})"
+)
+_REPEAL_LEAD = re.compile(r"(?:Отменя(?:т)?\s+се|се\s+отменя(?:т)?|отменя\s+)", re.I)
+_ADOPT = re.compile(
+    rf"(?:^|\.\s+|:\s+)(?:Приема|Утвърждава|Одобрява)(?:т)?(?:\s+се)?\s+({_NAME}[^.;]*?)(?:\.|;|$)"
+)
+_BASIS = re.compile(
+    r"(?:^На|(?:издава|издадена|издаден|приема|приет[аи]?|утвърждава)\s+(?:се\s+)?на)\s+основание\s+((?:чл\.|§)\s*\d[^;()]{0,100}?)\s+(?:от|на)\s+((?:Закона|Кодекса|[А-Я][а-я]+(?:ия|ния|ски|ен)\s+"
+    r"(?:[а-я-]+\s+){0,3}?(?:закон|кодекс))(?:\s+за\s+[^,.;(]{2,150})?)"
+)
+
+
+@dataclass
+class Read:
+    """What one material's text says about other acts."""
+
+    adopted: list[str] = field(default_factory=list)
+    #: (the repealed act's name as written, its base issue number, year) from its ДВ note
+    repealed: list[tuple[str, int | None, int | None]] = field(default_factory=list)
+    #: (provision, law) the act is issued on
+    basis: list[tuple[str, str]] = field(default_factory=list)
+
+
+def read_material(lines: list[str]) -> Read:
+    out = Read()
+    repeal_list = False
+    for ln in lines:
+        for m in _ADOPT.finditer(ln):
+            name = normalize_inline(m.group(1))
+            if kind_of(name) and name not in out.adopted:
+                out.adopted.append(name)
+        for m in _BASIS.finditer(ln):
+            b = (normalize_inline(m.group(1)), normalize_inline(m.group(2)))
+            if b not in out.basis:
+                out.basis.append(b)
+        is_point = bool(re.match(r"^\s*\d+\.\s", ln))
+        lead = _REPEAL_LEAD.search(ln)
+        if lead or (repeal_list and is_point):
+            text = ln[lead.end() :] if lead else ln
+            for nm in re.finditer(rf"({_NAME}.*?)\s*(\([^()]*(?:\([^()]*\)[^()]*)*\))", text):
+                name = normalize_inline(nm.group(1))
+                note = _NOTE.match(nm.group(2))
+                out.repealed.append(
+                    (
+                        name,
+                        int(note.group(1)) if note else None,
+                        int(note.group(2)) if note else None,
+                    )
+                )
+            if not re.search(_NAME, text) and lead and not text.strip(" :"):
+                repeal_list = True
+                continue
+        if lead and ln.rstrip().endswith(":"):
+            repeal_list = True
+        elif not is_point and not lead:
+            repeal_list = False
+    return out
+
+
+#: what :func:`scan` reads the text of
+READ_OPS = ("base", "repeal", "omnibus", "other")
+
+
+def scan(
+    fetcher: Fetcher,
+    rows: Iterable[dict[str, Any]],
+    out: Path,
+    *,
+    also: set[int] | None = None,
+    budget_s: float | None = None,
+    log: Any = print,
+) -> dict[str, int]:
+    """Append each material's :class:`Read` to ``out`` (JSON Lines), skipping those already
+    there; ``also``: more idMats to read (the amendments of wave 1)."""
+    t0 = time.monotonic()
+    done: set[int] = set()
+    if out.exists():
+        done = {json.loads(x)["id_mat"] for x in out.read_text(encoding="utf-8").splitlines() if x}
+    stats = {"read": 0, "skipped": 0, "errors": 0}
+    with out.open("a", encoding="utf-8") as fh:
+        for r in rows:
+            if r["op"] not in READ_OPS and r["id_mat"] not in (also or set()):
+                continue
+            if r["id_mat"] in done:
+                stats["skipped"] += 1
+                continue
+            if budget_s is not None and time.monotonic() - t0 > budget_s:
+                stats["stopped"] = 1
+                break
+            try:
+                f, mat = dv.fetch_material(fetcher, r["id_mat"])
+            except Exception as exc:
+                log(f"idMat={r['id_mat']}: {exc}")
+                stats["errors"] += 1
+                continue
+            rd = read_material(mat.lines)
+            rec = {
+                "id_mat": r["id_mat"],
+                "sha256": f.sha256,
+                "lines": len(mat.lines),
+                "heading": mat.lines[:6],
+                **asdict(rd),
+            }
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fh.flush()
+            done.add(r["id_mat"])
+            stats["read"] += 1
+            if stats["read"] % 100 == 0:
+                log(f"{stats}, {time.monotonic() - t0:.0f}s")
+    return stats
+
+
+# --------------------------------------------------------------------------- census
+
+
+@dataclass
+class RegAct:
+    key: tuple[str, ...]
+    kind: str
+    group: str
+    issuer: str
+    title: str | None = None
+    subject: str | None = None
+    #: its own base material (since 2003), or None: seen only through later materials
+    base: dict[str, Any] | None = None
+    amendments: list[dict[str, Any]] = field(default_factory=list)
+    repealed_by: dict[str, Any] | None = None
+    superseded_by: dict[str, Any] | None = None
+    basis: list[tuple[str, str]] = field(default_factory=list)
+
+    @property
+    def in_force(self) -> bool:
+        return self.repealed_by is None and self.superseded_by is None
+
+    @property
+    def era(self) -> str:
+        return "2003+" if self.base else "до 2003"
+
+
+def _coord(r: dict[str, Any]) -> dict[str, Any]:
+    return {k: r[k] for k in ("id_mat", "id_obj", "number", "year", "date", "title")}
+
+
+def _tuple(k: Any) -> tuple[str, ...] | None:
+    return tuple(k) if k else None
+
+
+def census(rows: list[dict[str, Any]], reads: dict[int, dict[str, Any]]) -> list[RegAct]:
+    """The подзаконови актове of the contents, with what repealed or replaced them."""
+    acts: dict[tuple[str, ...], RegAct] = {}
+    by_issue: dict[tuple[int, int], list[RegAct]] = defaultdict(list)
+
+    def add_base(r: dict[str, Any], key: tuple[str, ...], kind: str, name: str) -> None:
+        if key in acts and acts[key].base:
+            return
+        a = acts.get(key) or RegAct(key, kind, r["group"], r["issuer"])
+        a.title, a.subject, a.base = name, subject(name), _coord(r)
+        a.basis = [tuple(b) for b in reads.get(r["id_mat"], {}).get("basis", [])]
+        acts[key] = a
+        by_issue[(r["number"], r["year"])].append(a)
+
+    for r in sorted(rows, key=lambda r: r["date"]):
+        rd = reads.get(r["id_mat"], {})
+        if r["op"] == "base":
+            add_base(r, _tuple(r["key"]) or ("mat", str(r["id_mat"])), r["kind"], r["title"])
+        elif r["op"] in ("omnibus", "other") and rd.get("adopted"):
+            for i, name in enumerate(rd["adopted"]):
+                k = kind_of(name) or "постановление"
+                add_base(
+                    r, (*r["key"], str(i)) if len(rd["adopted"]) > 1 else tuple(r["key"]), k, name
+                )
+        elif r["op"] == "other":
+            add_base(r, tuple(r["key"]), "постановление", r["title"])
+
+    def find(key: tuple[str, ...] | None, kind: str | None, subj: str | None) -> RegAct | None:
+        if key is None:
+            return None
+        if key in acts:
+            return acts[key]
+        if key[0] == "pms":  # one decree that adopted several acts: the one of that kind
+            same = [a for k, a in acts.items() if k[:3] == key and (kind is None or a.kind == kind)]
+            if len(same) == 1:
+                return same[0]
+        if key[0] == "num":  # a ministry renamed since: number, year, subject
+            same = [a for k, a in acts.items() if k[0] == "num" and k[1:] == key[1:]]
+            if len(same) == 1:
+                return same[0]
+        if key[0] == "subj":
+            same = [a for a in acts.values() if a.subject == key[3] and a.kind == key[2]]
+            if len(same) == 1:
+                return same[0]
+        return None
+
+    for r in sorted(rows, key=lambda r: r["date"]):
+        if r["op"] not in ("amend", "repeal"):
+            continue
+        key = _tuple(r["key"])
+        a = find(key, r["kind"], r.get("subject"))
+        if a is None and key is not None:
+            a = acts[key] = RegAct(key, r["kind"] or "постановление", r["group"], r["issuer"],
+                                   subject=r.get("subject"))  # fmt: skip
+        if a is None:
+            continue
+        if r["op"] == "amend":
+            a.amendments.append(_coord(r))
+        else:
+            a.repealed_by = {**_coord(r), "how": "title"}
+
+    # repeals written in a text: matched by the repealed act's base issue, then its kind and
+    # subject or number
+    for r in rows:
+        for name, n, y in reads.get(r["id_mat"], {}).get("repealed", []):
+            rk = kind_of(name)
+            cands: list[RegAct] = []
+            if n and y:
+                cands = [a for a in by_issue.get((n, y), []) if rk is None or a.kind == rk]
+                if len(cands) > 1:
+                    s = subject(name)
+                    cands = [a for a in cands if a.subject == s] or cands[:0]
+            if not cands and rk:
+                cands = [x for x in [find(act_key(r["group"], rk, name), rk, subject(name))] if x]
+            if len(cands) == 1 and cands[0].repealed_by is None:
+                cands[0].repealed_by = {**_coord(r), "how": "text"}
+
+    # replaced: a later base act of the same issuer group, kind and subject
+    same: dict[tuple[str, str, str], list[RegAct]] = defaultdict(list)
+    for a in acts.values():
+        if a.base and a.subject and a.kind != "постановление":
+            same[(a.group, a.kind, a.subject)].append(a)
+    for xs in same.values():
+        xs.sort(key=lambda a: a.base["date"] if a.base else "")
+        for old in xs[:-1]:
+            if old.repealed_by is None:
+                old.superseded_by = dict(xs[-1].base or {})
+    return list(acts.values())
+
+
+def counts(acts: list[RegAct]) -> Counter[tuple[str, str, str, str]]:
+    c: Counter[tuple[str, str, str, str]] = Counter()
+    for a in acts:
+        st = "в сила" if a.in_force else ("отменен" if a.repealed_by else "заменен")
+        c[(a.kind, a.group, a.era, st)] += 1
+    return c
+
+
+__all__ = [
+    "KINDS",
+    "READ_OPS",
+    "Read",
+    "RegAct",
+    "RegTitle",
+    "act_key",
+    "census",
+    "classify",
+    "contents",
+    "counts",
+    "issuer_group",
+    "kind_of",
+    "read_material",
+    "scan",
+    "subject",
+]

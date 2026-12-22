@@ -15,6 +15,11 @@
 # dryrun   — export the <n> most cited laws from generated recipes with the curated acts,
 #            nothing hand-fixed; optionally certify with Lean (certify=true)
 #   gh workflow run bulk.yml -f ref=bulk-ingest -f job=dryrun -f from_run=<id>
+# regs     — the подзаконови актове (docs/research-regulations.md): classify every material of
+#            the issue contents the crawl <from_run> stored (nothing sent), read the texts of
+#            the base, repeal and omnibus materials at the crawl's rate, and count those in
+#            force. Continue with regs_run=<run id of an earlier regs job>.
+#   gh workflow run bulk.yml -f ref=regs-census -f job=regs -f from_run=<crawl run id>
 #
 # workflow_dispatch needs the file on the default branch. Until it is merged, a run on the
 # bulk-ingest branch is requested by committing .github/bulk-request.json there, with the
@@ -35,7 +40,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [crawl, analyse, dryrun]
+        options: [crawl, analyse, dryrun, regs]
       from_run:
         description: "Run id whose bulk-index and bulk-raw artifacts to start from"
         required: false
@@ -56,6 +61,10 @@ on:
         description: "dryrun: laws in the batch"
         required: false
         default: "20"
+      regs_run:
+        description: "regs: run id whose bulk-regs artifacts to continue from"
+        required: false
+        default: ""
       certify:
         description: "dryrun: certify the export with Lean too"
         required: false
@@ -79,6 +88,7 @@ jobs:
       n: ${{ steps.p.outputs.n }}
       certify: ${{ steps.p.outputs.certify }}
       fresh: ${{ steps.p.outputs.fresh }}
+      regs_run: ${{ steps.p.outputs.regs_run }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -93,7 +103,8 @@ jobs:
           jq -r --arg ref "$REF" '
             {ref: (.ref // $ref), job: .job, from_run: (.from_run // ""), since: (.since // "2003"),
              budget: (.budget // "320"), interval: (.interval // "2.5"), n: (.n // "20"),
-             certify: ((.certify // false) | tostring), fresh: ((.fresh // false) | tostring)}
+             certify: ((.certify // false) | tostring), fresh: ((.fresh // false) | tostring),
+             regs_run: (.regs_run // "")}
             | to_entries[] | "\(.key)=\(.value)"' "$src" | tee -a "$GITHUB_OUTPUT"
 
   crawl:
@@ -166,6 +177,82 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bulk-raw
+          path: bulkwork/data
+          retention-days: 30
+
+  regs:
+    needs: params
+    if: needs.params.outputs.job == 'regs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: bulk-crawl
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.params.outputs.ref }}
+          sparse-checkout: |
+            pipeline
+            data/registry
+            packages/schema
+      - uses: astral-sh/setup-uv@v5
+      - name: The crawl's index (issue list)
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-index
+          path: bulkwork/index
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: The crawl's stored contents pages
+        if: needs.params.outputs.regs_run == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-raw
+          path: bulkwork/data
+          run-id: ${{ needs.params.outputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: An earlier regs run (its bytes include the crawl's)
+        if: needs.params.outputs.regs_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-regs-raw
+          path: bulkwork/data
+          run-id: ${{ needs.params.outputs.regs_run }}
+          github-token: ${{ github.token }}
+      - name: An earlier regs run's texts read
+        if: needs.params.outputs.regs_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: bulk-regs
+          path: bulkwork/regs
+          run-id: ${{ needs.params.outputs.regs_run }}
+          github-token: ${{ github.token }}
+      - name: Classify, read, count
+        working-directory: pipeline
+        run: |
+          set -o pipefail
+          mkdir -p "$W/regs"
+          uv run python -m murtvi.bulk regs-contents --issues "$W/index/issues.jsonl" --out "$W/regs/contents.jsonl" \
+            --data "$W/data" --interval "${{ needs.params.outputs.interval }}" 2>&1 | tail -5 | tee -a "$W/regs/regs.log"
+          uv run python -m murtvi.bulk regs-scan --contents "$W/regs/contents.jsonl" --out "$W/regs/reads.jsonl" \
+            --data "$W/data" --budget-min "${{ needs.params.outputs.budget }}" \
+            --interval "${{ needs.params.outputs.interval }}" 2>&1 | tee -a "$W/regs/regs.log"
+          uv run python -m murtvi.bulk regs-census --contents "$W/regs/contents.jsonl" --reads "$W/regs/reads.jsonl" \
+            --out "$W/regs/census.jsonl" 2>&1 | tee "$W/regs/census.log"
+          { echo '```'; tail -3 "$W/regs/regs.log"; cat "$W/regs/census.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the texts read and the census
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-regs
+          path: bulkwork/regs
+          retention-days: 30
+      - name: Save the fetched bytes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-regs-raw
           path: bulkwork/data
           retention-days: 30
 

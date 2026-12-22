@@ -504,6 +504,85 @@ def pre2003(
                f"{rd.fx.client.requests_sent} requests, {time.monotonic() - t0:.0f} s")  # fmt: skip
 
 
+@app.command("regs-contents")
+def regs_contents(
+    *,
+    issues_file: Annotated[Path, typer.Option("--issues")],
+    out: Annotated[Path, typer.Option()],
+    data: Data = Path("data"),
+    since: Annotated[int, typer.Option()] = 2003,
+    interval: Annotated[float, typer.Option()] = 2.5,
+) -> None:
+    """Every подзаконов акт material of the issue contents, classified by its title
+    (:mod:`murtvi.bulk.regs`). Cache-first: on the crawl's stored contents nothing is sent."""
+    from murtvi.bulk import regs  # noqa: PLC0415
+
+    fx = _fetcher(data, interval)
+    xs = [i for i in issues_mod.load(issues_file) if i.year >= since]
+    n = 0
+    with out.open("w", encoding="utf-8") as fh:
+        for r in regs.contents(fx, xs, log=typer.echo):
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            n += 1
+    typer.echo(f"{n} materials; {fx.client.requests_sent} requests")
+
+
+@app.command("regs-scan")
+def regs_scan(
+    *,
+    contents: Annotated[Path, typer.Option()],
+    out: Annotated[Path, typer.Option()],
+    data: Data = Path("data"),
+    budget_min: Annotated[float, typer.Option()] = 300,
+    interval: Annotated[float, typer.Option()] = 2.5,
+    wave1: Annotated[
+        bool, typer.Option(help="Also read the amendments of правилници за прилагане.")
+    ] = True,
+) -> None:
+    """Read the texts of the base, repeal and omnibus materials (and, with ``--wave1``, the
+    amendments of the правилници за прилагане), newest first."""
+    from murtvi.bulk import regs  # noqa: PLC0415
+
+    fx = _fetcher(data, interval)
+    rows = [json.loads(x) for x in contents.read_text(encoding="utf-8").splitlines() if x]
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    also = {
+        r["id_mat"] for r in rows if r["op"] == "amend" and r["kind"] == "правилник за прилагане"
+    }
+    t0 = time.monotonic()
+    stats = regs.scan(fx, rows, out, also=also if wave1 else None, budget_s=budget_min * 60,
+                      log=typer.echo)  # fmt: skip
+    typer.echo(f"{stats}; {fx.client.requests_sent} requests in {time.monotonic() - t0:.0f}s")
+
+
+@app.command("regs-census")
+def regs_census(
+    *,
+    contents: Annotated[Path, typer.Option()],
+    reads: Annotated[Path | None, typer.Option()] = None,
+    out: Annotated[Path, typer.Option()],
+) -> None:
+    """The подзаконови актове in force, by kind, issuer and era (JSON Lines, one act a line)."""
+    from murtvi.bulk import regs  # noqa: PLC0415
+
+    rows = [json.loads(x) for x in contents.read_text(encoding="utf-8").splitlines() if x]
+    rd: dict[int, dict[str, Any]] = {}
+    if reads and reads.exists():
+        for x in reads.read_text(encoding="utf-8").splitlines():
+            if x:
+                d = json.loads(x)
+                rd[d["id_mat"]] = d
+    acts = regs.census(rows, rd)
+    with out.open("w", encoding="utf-8") as fh:
+        for a in acts:
+            fh.write(json.dumps({**asdict(a), "in_force": a.in_force, "era": a.era},
+                                ensure_ascii=False) + "\n")  # fmt: skip
+    c = regs.counts(acts)
+    for k, v in sorted(c.items()):
+        typer.echo(f"{v:5} {' | '.join(k)}")
+    typer.echo(f"{len(acts)} acts, {sum(a.in_force for a in acts)} in force; {len(rd)} texts read")
+
+
 def _curated_keys(reg: list[dict[str, Any]]) -> set[str]:
     keys = {scan_mod.name_key(a["title"]) for a in reg}
     for a in reg:

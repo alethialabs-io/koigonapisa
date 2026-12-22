@@ -10,13 +10,15 @@
  *   CONC=1 DELAY=500 node scripts/crawl.mjs https://…        # the live site, gently
  *
  * MAX (pages to fetch, default 3000), CONC (parallel requests, default 6), DELAY (ms after each
- * request, per worker, default 0). Exits 1 if a link is broken. Prints Markdown.
+ * request, per worker, default 0), LIMIT (requests in all, default none). Exits 1 if a link is broken. Prints Markdown.
  */
 
 const site = (process.argv[2] ?? "http://localhost:3020").replace(/\/$/, "");
 const MAX = Number(process.env.MAX ?? 3000);
 const CONC = Number(process.env.CONC ?? 6);
 const DELAY = Number(process.env.DELAY ?? 0);
+/** Stop after this many requests in all (for a gentle pass over the live site). */
+const LIMIT = Number(process.env.LIMIT ?? Infinity);
 const UNITS_PER_ACT = 4;
 const VARIANTS_PER_PATH = 4;
 
@@ -108,6 +110,7 @@ async function visit(path) {
 
 async function worker() {
   for (;;) {
+    if (fetched >= LIMIT) return;
     const path = queue.shift();
     if (path === undefined) return;
     await visit(path);
@@ -117,9 +120,9 @@ async function worker() {
 
 for (const s of SEEDS) add(s, "(seed)", true);
 // Workers end when the queue is momentarily empty; restart them until it stays empty.
-while (queue.length) await Promise.all(Array.from({ length: CONC }, worker));
+while (queue.length && fetched < LIMIT) await Promise.all(Array.from({ length: CONC }, worker));
 
-const broken = [...seen].filter(([, e]) => e.status === 0 || e.status >= 400);
+const broken = [...seen].filter(([, e]) => e.status !== undefined && (e.status === 0 || e.status >= 400));
 const redirected = [...seen].filter(([, e]) => e.status >= 300 && e.status < 400 && e.from !== "(seed)");
 console.log(`### Link check: ${site}\n`);
 console.log(`${seen.size} links found, ${fetched} requests; ${broken.length} broken, ${redirected.length} internal links that redirect.\n`);

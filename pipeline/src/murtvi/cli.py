@@ -281,12 +281,17 @@ def refs_cmd(
 def export_cmd(
     acts: Annotated[list[str], typer.Argument(help="Act slugs with a consolidation recipe.")],
     as_of: Annotated[
-        str | None, typer.Option("--as-of", help="Judge references on this day.")
+        str | None,
+        typer.Option(
+            "--as-of",
+            help="Judge references on this day; default the published export's "
+            "(data/export.json asOf), else today.",
+        ),
     ] = None,
     out: Annotated[Path | None, typer.Option(help="Export dir; default <data>/export.")] = None,
 ) -> None:
     """Rebuild acts from ДВ, extract references, judge them, write schema-valid JSON."""
-    res = export(acts, out=out, as_of=as_of)
+    res = export(acts, out=out, as_of=as_of or config.default_as_of())
     for a, c in zip(res.acts, res.consolidated, strict=True):
         steps = c.step_log()
         kinds: dict[str, int] = {}

@@ -216,3 +216,16 @@ def test_a_decree_that_names_a_curated_act_is_no_amendment(tmp_path: Path, monke
     zsch = watch.Tracked("zsch", "ЗСч", "Закона за счетоводството")
     rep = watch.scan_issue(fx, 12765, "2026-12-22", [zsch])
     assert [h.id_mat for h in rep.hits] == [248600] and not sent
+
+
+def test_a_run_that_names_no_day_keeps_the_published_one(tmp_path: Path, monkeypatch) -> None:
+    """The day moves once, on purpose; a later export (the watcher's ingest, heavy, a batch
+    without as_of) used to take today's date and move it silently."""
+    from murtvi import config
+
+    (tmp_path / "export.json").write_text(json.dumps({"release": "x", "asOf": "2027-01-05"}))
+    monkeypatch.setenv("MURTVI_DATA", str(tmp_path))
+    assert config.pinned_as_of() == config.default_as_of() == "2027-01-05"
+    monkeypatch.setattr(config, "repo_root", lambda: tmp_path / "none")
+    (tmp_path / "export.json").unlink()
+    assert config.pinned_as_of() is None and len(config.default_as_of()) == 10

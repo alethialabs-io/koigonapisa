@@ -68,9 +68,8 @@ def plan(
     shards: Annotated[int, typer.Option()] = 16,
     as_of: Annotated[str | None, typer.Option("--as-of")] = None,
 ) -> None:
-    """Cut the act list into shards; weight = amending sources in the recipe."""
-    import datetime as dt  # noqa: PLC0415
-
+    """Cut the act list into shards; weight = amending sources in the recipe. ``as_of``:
+    the day to judge on; default the published export's (``config.default_as_of``)."""
     recipes = load_recipes()
     missing = [s for s in slugs if s not in recipes]
     if missing:
@@ -78,7 +77,7 @@ def plan(
     weights = {s: 4 + len(recipes[s].amendments) for s in slugs}
     parts = cut(slugs, load_registry(), weights, shards)
     doc = {
-        "asOf": as_of or dt.date.today().isoformat(),
+        "asOf": as_of or config.default_as_of(),
         "order": slugs,
         "shards": parts,
         "weights": [sum(weights[s] for s in p) for p in parts],

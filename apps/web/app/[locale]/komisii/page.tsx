@@ -141,6 +141,7 @@ export default async function CommitteesPage({ params, searchParams }: { params:
         </div>
       ) : null}
 
+      {!chosen && !filtered ? <h2 className="mt-10 t-heading">{t("problems")}</h2> : null}
       <div className="mt-4 overflow-x-auto">
         <table className="ui-table min-w-[760px]">
           <thead>

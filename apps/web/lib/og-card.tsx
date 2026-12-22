@@ -64,7 +64,7 @@ export function cardContent(f: Finding, demo: boolean) {
   // Keep „чл. 19“, „ал. 1“, „§ 9“ on one line.
   const claim = plainFinding(f, "bg").what.replace(/(^|\s)(чл\.|ал\.|т\.|б\.|§) /g, "$1$2\u00a0");
   const dv = f.brokenSince?.cause?.dv;
-  const blame = dv ? `Счупено от ${formatDv(dv, "bg")}` : f.brokenSince ? `Счупено от ${formatDate(f.brokenSince.date, "bg")}` : undefined;
+  const blame = dv ? `Не работи от ${formatDv(dv, "bg")}` : f.brokenSince ? `Не работи от ${formatDate(f.brokenSince.date, "bg")}` : undefined;
   const kind = bg.kind[f.kind];
   const permalink = `${SITE_URL.replace(/^https?:\/\//, "")}/nahodka/${f.id}`;
   return { claim, blame, kind, tier: f.tier, tierLabel: TIER_LABEL[f.tier].bg, permalink, demo };
@@ -162,7 +162,7 @@ export function actCardContent(slug: string, lang: Lang) {
   const dead = h.findings.proven + h.findings.probable;
   const refs = lang === "en" ? `${n(h.references, lang)} references checked` : `${n(h.references, lang)} проверени препратки`;
   return {
-    eyebrow: a.short,
+    eyebrow: a.curation === "automatic" ? `${a.short} · ${lang === "en" ? "automatic" : "автоматично"}` : a.short,
     title: lang === "en" ? (a.titleEn ?? a.title) : a.title,
     text: [deadRefs(dead, lang), refs].join(" · "),
     path: `/akt/${slug}`,

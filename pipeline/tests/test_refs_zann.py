@@ -122,3 +122,12 @@ def test_kz_readings(registry: Registry) -> None:
     got = _refs("прилагат се разпоредбите на Търговския закон, с изключение на чл. 607, 608 и 743.",
                 "chl-47/al-1", registry)  # fmt: skip
     assert got[1:] == [("tz", "chl-607"), ("tz", "chl-608"), ("tz", "chl-743")]
+
+
+def test_points_after_a_number_are_a_quantity(registry: Registry) -> None:
+    # ППЗНСО чл. 78, ал. 1: a table of scores, „I група 30 – 36 точки 33– 40 точки“
+    got = _refs("I група 30 – 36 точки 33– 40 точки 36 – 44 точки", "chl-47/al-2", registry)
+    assert got == []
+    # a designator still: „чл. 47 точки 1 и 2“, „по точки 1 и 2“
+    assert _refs("по чл. 47, точки 1 и 2", "chl-31", registry)
+    assert _refs("по точки 1 и 2 от ал. 1", "chl-47/al-2", registry)

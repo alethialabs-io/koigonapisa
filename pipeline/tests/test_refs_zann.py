@@ -131,3 +131,11 @@ def test_points_after_a_number_are_a_quantity(registry: Registry) -> None:
     # a designator still: „чл. 47 точки 1 и 2“, „по точки 1 и 2“
     assert _refs("по чл. 47, точки 1 и 2", "chl-31", registry)
     assert _refs("по точки 1 и 2 от ал. 1", "chl-47/al-2", registry)
+
+
+def test_a_tariff_is_another_act(registry: Registry) -> None:
+    # ППЗЧРБ чл. 28: „документ за платена държавна такса по чл. 10, ал. 3 от Тарифа № 4 за
+    # таксите, които се събират в системата на МВР“
+    got = _refs("такса по чл. 10, ал. 3 от Тарифа № 4 за таксите, които се събират в системата "
+                "на МВР", "chl-31", registry)  # fmt: skip
+    assert got == [(UNRESOLVED, "chl-10/al-3")]

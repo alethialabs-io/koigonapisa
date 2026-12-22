@@ -3945,6 +3945,15 @@ def _respelled(needle: str, op: AmendOp) -> list[tuple[str, str | None, str]]:
     # types as a hyphen
     if " - " in needle:
         out.append((needle.replace(" - ", " – "), op.new, "a dash typed as a hyphen"))
+    # "думите „глоба от 250 000 до 500 000 лв.“ се заменят с „глоба от 250 до 500 лв.“" (ДВ бр.
+    # 68/1999, § 15 on ЗСПЗЗ чл. 38, a law of July 1999 that quotes the old leva of 1991) in a
+    # text read as denominated ("глоба от 250 до 500 лв."): the quoted amounts in new leva;
+    # the new words are the law's own (precision round 11)
+    if re.search(r"\d(?:\s?\d{3})+\s+(?:лв\.|лева)", needle):
+        from murtvi.parse.dvpdf import denominate_leva
+
+        if (den := denominate_leva(needle)) != needle:
+            out.append((den, op.new, "an amount of old leva, denominated (ДВ бр. 20/1999)"))
     # "думите „100 000 лв.“ се заменят с „400 000 лв.“" (ДВ бр. 108/2023, § 18 on ЗХ чл. 30,
     # ал. 4) in "… 100 хил. лв.": thousands written as „хил.“ in the text, or the other way
     # (precision round 11)

@@ -6,27 +6,17 @@ import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FilterForm } from "@/components/filter-form";
 import { HashToQuery } from "@/components/hash-to-query";
-import { FilterSelect, FilterText, ListTitle, Pagination, SectionTabs } from "@/components/list-ui";
+import { EmptyState, FilterChips, FilterMulti, FilterText, FilterYears, ListTitle, Pagination } from "@/components/list-ui";
 import { Container } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { DELIBERATE_RULE, allDeliberate, indexHeadline, totalsHeadline } from "@/lib/buckets";
 import { DCOLS, coveredRow, denominatorRow, FINE_QUEUE, heldBackRows, notBuilt } from "@/lib/coverage";
 import { getActsLight, getConsolidation, getIndex } from "@/lib/data";
 import { formatDate, localePath } from "@/lib/format";
-import {
-  PROBLEMS,
-  actFilterQuery,
-  committeeOptions,
-  filterActsBy,
-  hrefWith,
-  isFiltered,
-  one,
-  pageParam,
-  paginate,
-  parseActFilter,
-  promulgationYears,
-  type RawQuery,
-} from "@/lib/list-query";
+import { actFacts } from "@/lib/act-facets";
+import { actFilterUi } from "@/lib/act-filter-ui";
+import { actFilterQuery, filterActsBy, hrefWith, isFiltered, one, pageParam, paginate, parseActFilter, promulgationYears, type RawQuery } from "@/lib/list-query";
+import { pageMeta } from "@/lib/meta";
 import type { Lang } from "@/lib/trust";
 
 type Params = Promise<{ locale: string }>;
@@ -40,7 +30,7 @@ const stepsOf = (slug: string) => getConsolidation(slug)?.steps ?? 0;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "coverage" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/pokritie") } };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/pokritie" });
 }
 
 /**
@@ -56,7 +46,6 @@ export default async function CoveragePage({ params, searchParams }: { params: P
   const t = await getTranslations("coverage");
   const tk = await getTranslations("kind");
   const tl = await getTranslations("list");
-  const tn = await getTranslations("nav");
   const index = getIndex();
   const all = index.acts;
 
@@ -65,12 +54,14 @@ export default async function CoveragePage({ params, searchParams }: { params: P
   const filter = parseActFilter(raw);
   const viewQ = view === "izvor" ? {} : { izgled: view };
   const query = { ...actFilterQuery(filter), ...viewQ };
-  const matched = filterActsBy(all, filter).sort((x, y) => x.short.localeCompare(y.short, "bg"));
+  const facts = actFacts();
+  const matched = filterActsBy(all, filter, facts).sort((x, y) => x.short.localeCompare(y.short, "bg"));
   const matchedSlugs = new Set(matched.map((a) => a.slug));
   const page = pageParam(raw);
   const path = localePath(lang, "/pokritie");
-  const proven = all.some((a) => a.health.findings.proven > 0);
-  const problemOptions = PROBLEMS.filter((p) => proven || p !== "yurist").map((p) => ({ value: p, label: tl(p) }));
+  const ui = await actFilterUi(all, filter, facts, "/pokritie", query);
+  const clearHref = hrefWith("/pokritie", viewQ, {});
+  const mixed = matched.some((a) => a.curation === "automatic") && matched.some((a) => a.curation !== "automatic");
   const pageHref = (p: number) => hrefWith("/pokritie", query, { str: p });
   const labels = (paged: { page: number; pages: number; from: number; to: number; total: number }) => ({
     nav: tl("pages"),
@@ -98,11 +89,11 @@ export default async function CoveragePage({ params, searchParams }: { params: P
     body = (
       <>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
-            <thead className="sticky top-0 bg-background">
-              <tr className="border-b border-border">
+          <table className="ui-table min-w-[720px]">
+            <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+              <tr>
                 {(["act", "source", "complete", "steps", "findings"] as const).map((h) => (
-                  <th key={h} scope="col" className={`vx-eyebrow py-2 pr-4 font-normal ${h === "steps" || h === "findings" ? "text-right" : ""}`}>
+                  <th key={h} scope="col" className={h === "steps" || h === "findings" ? "!text-right" : ""}>
                     {t(`col.${h}`)}
                   </th>
                 ))}
@@ -110,13 +101,13 @@ export default async function CoveragePage({ params, searchParams }: { params: P
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.slug} className="border-b border-border-faint align-top">
-                  <td className="py-2.5 pr-4">
+                <tr key={r.slug} className="align-top">
+                  <td>
                     <Link href={`/akt/${r.slug}`} className="mc-link font-medium">{r.short}</Link>
                     <span className="block text-[12.5px] text-text-secondary">{r.title}</span>
                     {r.annexesNotModelled ? <span className="mt-1 block text-[12px] text-text-tertiary">{t("annexesNotModelled")}</span> : null}
                   </td>
-                  <td className="py-2.5 pr-4">
+                  <td>
                     {r.source === "dv" ? (
                       t("fromDv", { issue: dv(r.promulgated) })
                     ) : r.source === "unknown" ? (
@@ -131,25 +122,21 @@ export default async function CoveragePage({ params, searchParams }: { params: P
                       </>
                     )}
                   </td>
-                  <td className="py-2.5 pr-4 font-mono text-[12.5px] tabular">{r.completeThrough ? formatDate(r.completeThrough, lang) : "—"}</td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-[12.5px] tabular">{r.steps.toLocaleString("bg-BG")}</td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-[12.5px] tabular">
+                  <td className="font-mono text-[12.5px] tabular">{r.completeThrough ? formatDate(r.completeThrough, lang) : "—"}</td>
+                  <td className="num text-[12.5px]">{r.steps.toLocaleString("bg-BG")}</td>
+                  <td className="num text-[12.5px]">
                     {r.findings > 0 ? <Link href={`/akt/${r.slug}#findings`} className="mc-link">{r.findings}</Link> : <span className="text-text-tertiary">0</span>}
                   </td>
                 </tr>
               ))}
-              {rows.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-6 text-center text-text-secondary">{tl("empty")}</td>
-                </tr>
-              ) : null}
+              {rows.length === 0 ? <EmptyState colSpan={5} clearHref={clearHref} /> : null}
             </tbody>
             {matched.length > 1 ? (
               <tfoot>
-                <tr className="border-t border-border font-mono text-[12.5px] tabular">
-                  <th scope="row" colSpan={3} className="py-2.5 pr-4 text-left font-sans text-[13px] font-medium">{t("total", { count: matched.length })}</th>
-                  <td className="py-2.5 pr-4 text-right">{matched.reduce((s, a) => s + stepsOf(a.slug), 0).toLocaleString("bg-BG")}</td>
-                  <td className="py-2.5 pr-4 text-right">{matched.reduce((s, a) => s + a.health.findings.proven + a.health.findings.probable + a.health.findings.signal, 0)}</td>
+                <tr className="border-t border-border text-text-secondary">
+                  <th scope="row" colSpan={3} className="t-label !text-left">{t(mixed ? "totalMixed" : "total", { count: matched.length })}</th>
+                  <td className="num text-[12.5px]">{matched.reduce((s, a) => s + stepsOf(a.slug), 0).toLocaleString("bg-BG")}</td>
+                  <td className="num text-[12.5px]">{matched.reduce((s, a) => s + a.health.findings.proven + a.health.findings.probable + a.health.findings.signal, 0)}</td>
                 </tr>
               </tfoot>
             ) : null}
@@ -165,61 +152,57 @@ export default async function CoveragePage({ params, searchParams }: { params: P
     body = (
       <>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[880px] border-collapse text-left text-[13px]" data-denominators>
-            <thead className="sticky top-0 bg-background">
-              <tr className="border-b border-border">
+          <table className="ui-table min-w-[880px] !text-[13px]" data-denominators>
+            <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+              <tr>
                 {DCOLS.map((h) => (
-                  <th key={h} scope="col" className={`vx-eyebrow py-2 pr-3 font-normal ${h === "act" ? "" : "text-right"}`}>{t(`dcol.${h}`)}</th>
+                  <th key={h} scope="col" className={h === "act" ? "" : "!text-right"}>{t(`dcol.${h}`)}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {dens.map((d) => (
-                <tr key={d.slug} className="border-b border-border-faint font-mono tabular">
-                  <td className="py-2 pr-3 font-sans"><Link href={`/akt/${d.slug}`} className="mc-link">{d.short}</Link></td>
-                  <td className="py-2 pr-3 text-right">{n(d.extracted)}</td>
-                  <td className="py-2 pr-3 text-right">{n(d.inScope)}</td>
-                  <td className="py-2 pr-3 text-right">{n(d.checked)}</td>
-                  <td className="py-2 pr-3 text-right">{n(d.outside)}</td>
-                  <td className="py-2 pr-3 text-right">{n(d.wholeAct)}</td>
-                  <td className="py-2 pr-3 text-right">{d.steps === undefined ? "—" : t("failedOf", { failed: n(d.failedSteps), steps: n(d.steps) })}</td>
-                  <td className="py-2 pr-3 text-right">{d.defects}</td>
-                  <td className="py-2 pr-3 text-right">{d.signals}</td>
-                  <td className="py-2 pr-3 text-right">{d.deliberate ? <Link href={hrefWith("/pokritie", { q: d.short }, { izgled: "umishleni" })} className="mc-link">{d.deliberate}</Link> : 0}</td>
+                <tr key={d.slug} className="font-mono tabular">
+                  <td className="font-sans"><Link href={`/akt/${d.slug}`} className="mc-link">{d.short}</Link></td>
+                  <td className="num">{n(d.extracted)}</td>
+                  <td className="num">{n(d.inScope)}</td>
+                  <td className="num">{n(d.checked)}</td>
+                  <td className="num">{n(d.outside)}</td>
+                  <td className="num">{n(d.wholeAct)}</td>
+                  <td className="num">{d.steps === undefined ? "—" : t("failedOf", { failed: n(d.failedSteps), steps: n(d.steps) })}</td>
+                  <td className="num">{d.defects}</td>
+                  <td className="num">{d.signals}</td>
+                  <td className="num">{d.deliberate ? <Link href={hrefWith("/pokritie", { q: d.short }, { izgled: "umishleni" })} className="mc-link">{d.deliberate}</Link> : 0}</td>
                 </tr>
               ))}
-              {dens.length === 0 ? (
-                <tr>
-                  <td colSpan={DCOLS.length} className="py-6 text-center font-sans text-text-secondary">{tl("empty")}</td>
-                </tr>
-              ) : null}
+              {dens.length === 0 ? <EmptyState colSpan={DCOLS.length} clearHref={clearHref} /> : null}
             </tbody>
             {/* The corpus totals, whatever the filters: curated acts, then automatic acts apart. */}
             <tfoot>
               <tr className="border-t border-border font-mono tabular">
-                <th scope="row" className="py-2 pr-3 text-left font-sans font-medium">{t(auto ? "totalCurated" : "total", { count: tot.acts })}</th>
-                <td className="py-2 pr-3 text-right">{n(tot.extracted)}</td>
-                <td className="py-2 pr-3 text-right">{n(tot.inScope)}</td>
-                <td className="py-2 pr-3 text-right">{n(tot.checked)}</td>
-                <td className="py-2 pr-3 text-right">{n(tot.outside)}</td>
-                <td className="py-2 pr-3 text-right">{n(tot.wholeAct)}</td>
-                <td className="py-2 pr-3 text-right">{tot.steps === undefined ? "—" : t("failedOf", { failed: n(tot.failedSteps), steps: n(tot.steps) })}</td>
-                <td className="py-2 pr-3 text-right">{head.defects}</td>
-                <td className="py-2 pr-3 text-right">{head.signals}</td>
-                <td className="py-2 pr-3 text-right">{head.deliberate}</td>
+                <th scope="row" className="!text-left font-sans t-label font-medium">{t(auto ? "totalCurated" : "total", { count: tot.acts })}</th>
+                <td className="num">{n(tot.extracted)}</td>
+                <td className="num">{n(tot.inScope)}</td>
+                <td className="num">{n(tot.checked)}</td>
+                <td className="num">{n(tot.outside)}</td>
+                <td className="num">{n(tot.wholeAct)}</td>
+                <td className="num">{tot.steps === undefined ? "—" : t("failedOf", { failed: n(tot.failedSteps), steps: n(tot.steps) })}</td>
+                <td className="num">{head.defects}</td>
+                <td className="num">{head.signals}</td>
+                <td className="num">{head.deliberate}</td>
               </tr>
               {auto && autoHead ? (
                 <tr className="font-mono tabular">
-                  <th scope="row" className="py-2 pr-3 text-left font-sans font-medium">{t("totalAutomatic", { count: auto.acts })}</th>
-                  <td className="py-2 pr-3 text-right">{n(auto.extracted)}</td>
-                  <td className="py-2 pr-3 text-right">{n(auto.inScope)}</td>
-                  <td className="py-2 pr-3 text-right">{n(auto.checked)}</td>
-                  <td className="py-2 pr-3 text-right">{n(auto.outside)}</td>
-                  <td className="py-2 pr-3 text-right">{n(auto.wholeAct)}</td>
-                  <td className="py-2 pr-3 text-right">{auto.steps === undefined ? "—" : t("failedOf", { failed: n(auto.failedSteps), steps: n(auto.steps) })}</td>
-                  <td className="py-2 pr-3 text-right">{autoHead.defects}</td>
-                  <td className="py-2 pr-3 text-right">{autoHead.signals}</td>
-                  <td className="py-2 pr-3 text-right">{autoHead.deliberate}</td>
+                  <th scope="row" className="!text-left font-sans t-label font-medium">{t("totalAutomatic", { count: auto.acts })}</th>
+                  <td className="num">{n(auto.extracted)}</td>
+                  <td className="num">{n(auto.inScope)}</td>
+                  <td className="num">{n(auto.checked)}</td>
+                  <td className="num">{n(auto.outside)}</td>
+                  <td className="num">{n(auto.wholeAct)}</td>
+                  <td className="num">{auto.steps === undefined ? "—" : t("failedOf", { failed: n(auto.failedSteps), steps: n(auto.steps) })}</td>
+                  <td className="num">{autoHead.defects}</td>
+                  <td className="num">{autoHead.signals}</td>
+                  <td className="num">{autoHead.deliberate}</td>
                 </tr>
               ) : null}
             </tfoot>
@@ -250,7 +233,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
             ))}
           </ol>
         ) : (
-          <p className="text-[13px] text-text-tertiary">{isFiltered(actFilterQuery(filter)) ? tl("empty") : t("deliberateNone")}</p>
+          isFiltered(actFilterQuery(filter)) ? <EmptyState clearHref={clearHref} /> : <p className="t-label text-text-tertiary">{t("deliberateNone")}</p>
         )}
         <Pagination paged={paged} href={pageHref} labels={labels(paged)} />
         <p className="mt-3 max-w-3xl text-[12.5px] text-text-tertiary">{t("deliberateText")}</p>
@@ -259,7 +242,7 @@ export default async function CoveragePage({ params, searchParams }: { params: P
   }
 
   return (
-    <Container className="py-8">
+    <Container className="pt-4 pb-16 md:pt-6">
       <HashToQuery
         rules={[
           { hash: "denominators", param: "izgled", value: "znamenateli" },
@@ -267,7 +250,6 @@ export default async function CoveragePage({ params, searchParams }: { params: P
         ]}
         path={path}
       />
-      <SectionTabs current="/pokritie" label={tl("sections")} names={{ acts: tn("acts"), committees: tn("committees"), coverage: tn("coverage") }} />
       <ListTitle
         count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}
         after={<span className="font-mono text-[12px] tabular text-text-tertiary">{formatDate(index.asOf, lang)}</span>}
@@ -275,15 +257,9 @@ export default async function CoveragePage({ params, searchParams }: { params: P
         {t("title")}
       </ListTitle>
 
-      <nav aria-label={t("title")} className="mt-4 inline-flex rounded-md border border-border p-0.5 text-[13px]">
+      <nav aria-label={t("views")} className="ui-tabs mt-2">
         {VIEWS.map((v) => (
-          <Link
-            key={v}
-            href={hrefWith("/pokritie", actFilterQuery(filter), v === "izvor" ? {} : { izgled: v })}
-            aria-current={v === view ? "page" : undefined}
-            scroll={false}
-            className={`rounded-[5px] px-3 py-1.5 ${v === view ? "bg-surface-muted text-text-primary" : "text-text-secondary hover:text-text-primary"}`}
-          >
+          <Link key={v} href={hrefWith("/pokritie", actFilterQuery(filter), v === "izvor" ? {} : { izgled: v })} aria-current={v === view ? "page" : undefined} scroll={false}>
             {t(`view.${v}`)}
           </Link>
         ))}
@@ -291,48 +267,50 @@ export default async function CoveragePage({ params, searchParams }: { params: P
 
       <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3">
         <FilterText name="q" label={tl("name")} value={filter.q} placeholder={tl("namePlaceholder")} />
-        <FilterSelect name="vid" label={tl("vid")} value={filter.vid} all={tl("all")} options={[{ value: "kurirani", label: tl("kurirani") }, { value: "avtomatichni", label: tl("avtomatichni") }]} />
-        <FilterSelect name="problemi" label={tl("problemi")} value={filter.problemi} all={tl("all")} options={problemOptions} />
-        <FilterSelect name="komisia" label={tl("komisia")} value={filter.komisia} all={tl("all")} options={committeeOptions(all.map((a) => a.slug)).map((c) => ({ value: c.id, label: c.name }))} />
-        <FilterSelect name="godina" label={tl("godina")} value={filter.godina} all={tl("all")} options={promulgationYears(all).map((y) => ({ value: y, label: String(y) }))} />
+        {ui.facets.map((x) => (
+          <FilterMulti key={x.name} name={x.name} label={x.label} options={x.options} selected={x.selected} />
+        ))}
+        <FilterYears label={tl("godina")} years={promulgationYears(all)} ot={filter.ot} to={filter.do} />
         {view === "izvor" ? null : <input type="hidden" name="izgled" value={view} />}
-        <button type="submit" className="h-9 rounded-md border border-border px-3 text-[13px] hover:bg-surface-muted">{tl("apply")}</button>
-        {isFiltered(actFilterQuery(filter)) ? <Link href={hrefWith("/pokritie", viewQ, {})} className="mc-link ml-1 text-[13px] text-text-secondary">{tl("clear")}</Link> : null}
+        <noscript>
+          <button type="submit" className="ui-btn ui-btn--primary">{tl("apply")}</button>
+        </noscript>
       </FilterForm>
+      <FilterChips chips={ui.chips} clearHref={clearHref} count={tl("actsCount", { count: matched.length })} />
 
-      <div className="mt-5">{body}</div>
+      <div className="mt-3">{body}</div>
 
       {held.length || never.beforeHtml || never.noBase ? (
         <>
-          <h2 id="held-back" className="mt-14 scroll-mt-20 text-[17px] font-medium tracking-tight">{t("heldBack")}</h2>
+          <h2 id="held-back" className="t-heading mt-12 scroll-mt-20">{t("heldBack")}</h2>
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full max-w-4xl border-collapse text-left text-[13.5px]" data-held-back={held.length}>
+            <table className="ui-table max-w-4xl" data-held-back={held.length}>
               <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className="vx-eyebrow py-2 pr-4 font-normal">{t("col.act")}</th>
-                  <th scope="col" className="vx-eyebrow py-2 pr-4 font-normal">{t("heldReason")}</th>
+                <tr>
+                  <th scope="col">{t("col.act")}</th>
+                  <th scope="col">{t("heldReason")}</th>
                 </tr>
               </thead>
               <tbody>
                 {held.map((h) => (
-                  <tr key={h.short + h.title} className="border-b border-border-faint align-top">
-                    <td className="py-2.5 pr-4">
+                  <tr key={h.short + h.title} className="align-top">
+                    <td>
                       <span className="font-medium">{h.short}</span>
                       <span className="block text-[12.5px] text-text-secondary">{h.title}</span>
                     </td>
-                    <td className="py-2.5 pr-4">{h.reason[lang]}</td>
+                    <td>{h.reason[lang]}</td>
                   </tr>
                 ))}
                 {never.beforeHtml ? (
-                  <tr className="border-b border-border-faint">
-                    <td className="py-2.5 pr-4 font-medium">{t("lawsCount", { count: never.beforeHtml })}</td>
-                    <td className="py-2.5 pr-4">{t("beforeHtml")}</td>
+                  <tr>
+                    <td className="font-medium">{t("lawsCount", { count: never.beforeHtml })}</td>
+                    <td>{t("beforeHtml")}</td>
                   </tr>
                 ) : null}
                 {never.noBase ? (
-                  <tr className="border-b border-border-faint">
-                    <td className="py-2.5 pr-4 font-medium">{t("lawsCount", { count: never.noBase })}</td>
-                    <td className="py-2.5 pr-4">{t("noBase")}</td>
+                  <tr>
+                    <td className="font-medium">{t("lawsCount", { count: never.noBase })}</td>
+                    <td>{t("noBase")}</td>
                   </tr>
                 ) : null}
               </tbody>
@@ -341,10 +319,10 @@ export default async function CoveragePage({ params, searchParams }: { params: P
         </>
       ) : null}
 
-      <h2 className="mt-14 text-[17px] font-medium tracking-tight">{t("outside")}</h2>
+      <h2 className="t-heading mt-12">{t("outside")}</h2>
       <p className="mt-2 max-w-2xl text-[14px] text-text-secondary">{t("outsideText")}</p>
 
-      <h2 className="mt-14 text-[17px] font-medium tracking-tight">{t("next")}</h2>
+      <h2 className="t-heading mt-12">{t("next")}</h2>
       <p className="mt-2 max-w-2xl text-[14px] text-text-secondary">{t("nextText")}</p>
       <ol className="mt-4 max-w-3xl divide-y divide-border-faint border-y border-border text-[13.5px]">
         {queue.map((q, i) => (

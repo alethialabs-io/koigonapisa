@@ -6,14 +6,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CopyButton } from "@/components/copy-button";
 import { FilterForm } from "@/components/filter-form";
 import { HashToQuery } from "@/components/hash-to-query";
-import { FilterSelect, ListTitle, Pagination, SectionTabs } from "@/components/list-ui";
+import { EmptyState, FilterChips, FilterMulti, FilterYears, ListTitle, Pagination, type Chip } from "@/components/list-ui";
 import { Container, TierMark } from "@/components/marks";
 import { Link } from "@/i18n/navigation";
 import { COMMITTEES } from "@/lib/committees";
-import { committeeLists, committeeMarkdown, committeeRows, filterCommitteeRows, type CommitteeRowFilter } from "@/lib/committee-list";
+import { committeeLists, committeeMarkdown, committeeRows, filterCommitteeRows, type CommitteeFacet, type CommitteeRow, type CommitteeRowFilter } from "@/lib/committee-list";
 import { getActsLight, getIndex } from "@/lib/data";
 import { formatDate, formatDv, localePath } from "@/lib/format";
-import { hrefWith, isFiltered, one, pageParam, paginate, yearParam, type RawQuery } from "@/lib/list-query";
+import { DEFECT_KINDS, hrefWith, hrefWithout, isFiltered, many, pageParam, paginate, yearRange, type Query, type RawQuery } from "@/lib/list-query";
+import { pageMeta } from "@/lib/meta";
 import type { Lang } from "@/lib/trust";
 
 type Params = Promise<{ locale: string }>;
@@ -21,13 +22,17 @@ type Params = Promise<{ locale: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "committees" });
-  return { title: t("title"), description: t("lede"), alternates: { canonical: localePath(locale as Lang, "/komisii") } };
+  return pageMeta({ title: t("title"), description: t("lede"), path: "/komisii" });
 }
 
+const TIER_PARAM = { yurist: "proven", veroyatno: "probable" } as const;
+type TierParam = keyof typeof TIER_PARAM;
+
 /**
- * „По комисии“ (#70, #146): every problem in the acts each committee of the National Assembly
- * leads, oldest first, as one filtered, paged table. With a committee chosen, its list can be copied
- * as Markdown or fetched as a digest.
+ * „Комисии“ (#70, #146, the redo): every problem in the acts each committee of the National
+ * Assembly leads, oldest first, as one table filtered by committee, act, tier, kind and years.
+ * Unfiltered, the committees and their figures lead; with one committee chosen, its list can be
+ * copied as Markdown or fetched as a digest.
  */
 export default async function CommitteesPage({ params, searchParams }: { params: Params; searchParams: Promise<RawQuery> }) {
   const { locale } = await params;
@@ -43,74 +48,91 @@ export default async function CommitteesPage({ params, searchParams }: { params:
   const lists = committeeLists(getActsLight());
   const all = committeeRows(lists);
 
-  const komisia = one(raw.komisia, 80);
-  const chosen = lists.find((l) => l.id === komisia);
-  const akt = one(raw.akt, 80);
-  const actChoices = (chosen ? chosen.acts : lists.flatMap((l) => l.acts)).filter((a) => a.breaks.length).sort((x, y) => x.short.localeCompare(y.short, "bg"));
-  const actOk = actChoices.some((a) => a.slug === akt);
-  const tiers = [...new Set(all.map((r) => r.finding.tier))];
-  const problemi = one(raw.problemi);
-  const tier = problemi === "yurist" ? "proven" : problemi === "veroyatno" ? "probable" : undefined;
-  const filter: CommitteeRowFilter = { komisia: chosen?.id, akt: actOk ? akt : undefined, tier: tier && tiers.includes(tier) ? tier : undefined, godina: yearParam(raw) };
-  const query = { komisia: filter.komisia, akt: filter.akt, problemi: filter.tier ? problemi : undefined, godina: filter.godina };
+  const komisia = many(raw.komisia, lists.map((l) => l.id));
+  const actsAll = lists.flatMap((l) => l.acts).filter((a) => a.breaks.length);
+  const akt = many(raw.akt, (s) => actsAll.some((a) => a.slug === s));
+  const tierParams = many(raw.problemi, Object.keys(TIER_PARAM) as TierParam[]);
+  const defekt = many(raw.defekt, DEFECT_KINDS);
+  const years = yearRange(raw);
+  const filter: CommitteeRowFilter = { komisia, akt, tier: tierParams.map((p) => TIER_PARAM[p]), defekt, ...years };
+  const query: Query = { komisia, akt, problemi: tierParams, defekt, ot: years.ot, do: years.do };
   const matched = filterCommitteeRows(all, filter);
   const paged = paginate(matched, pageParam(raw));
-  const years = [...new Set(all.map((r) => r.finding.brokenSince?.date.slice(0, 4)).filter((y): y is string => Boolean(y)))].sort().reverse();
   const path = localePath(lang, "/komisii");
-  const cell = "px-3 py-2.5 first:pl-0 last:pr-0";
+  const chosen = komisia.length === 1 ? lists.find((l) => l.id === komisia[0]) : undefined;
+  const filtered = isFiltered(query);
+
+  const counts = <T extends string>(facet: CommitteeFacet, values: readonly T[], key: (r: CommitteeRow) => string) => {
+    const base = filterCommitteeRows(all, filter, facet);
+    const n = new Map<string, number>();
+    for (const r of base) n.set(key(r), (n.get(key(r)) ?? 0) + 1);
+    return (v: T) => n.get(v) ?? 0;
+  };
+  const cK = counts("komisia", lists.map((l) => l.id), (r) => r.committee);
+  const cA = counts("akt", actsAll.map((a) => a.slug), (r) => r.act);
+  const cT = counts("tier", ["proven", "probable"], (r) => r.finding.tier);
+  const cD = counts("defekt", DEFECT_KINDS, (r) => r.finding.kind);
+  const tiersPresent = (Object.keys(TIER_PARAM) as TierParam[]).filter((p) => all.some((r) => r.finding.tier === TIER_PARAM[p]));
+  const kindsPresent = DEFECT_KINDS.filter((k) => all.some((r) => r.finding.kind === k));
+  const actChoices = (komisia.length ? lists.filter((l) => komisia.includes(l.id)).flatMap((l) => l.acts) : actsAll)
+    .filter((a) => a.breaks.length)
+    .sort((x, y) => x.short.localeCompare(y.short, "bg"));
+
+  const facets = [
+    { name: "komisia", label: tl("komisia"), selected: komisia, options: lists.map((l) => ({ value: l.id, label: l.name, count: cK(l.id) })) },
+    { name: "akt", label: tl("akt"), selected: akt, options: actChoices.map((a) => ({ value: a.slug, label: a.short, count: cA(a.slug) })) },
+    { name: "problemi", label: tl("tier"), selected: tierParams, options: tiersPresent.map((p) => ({ value: p, label: tt(TIER_PARAM[p]), count: cT(TIER_PARAM[p]) })) },
+    { name: "defekt", label: tl("defekt"), selected: defekt, options: kindsPresent.map((k) => ({ value: k, label: tk(k), count: cD(k) })) },
+  ].filter((x) => x.options.length > 1 || x.selected.length);
+
+  const chips: Chip[] = facets.flatMap((x) =>
+    x.selected.map((v) => ({ key: `${x.name}=${v}`, facet: x.label, label: x.options.find((o) => o.value === v)?.label ?? v, href: hrefWithout("/komisii", query, x.name, v) })),
+  );
+  if (years.ot !== undefined || years.do !== undefined)
+    chips.push({ key: "years", facet: tl("godinaBroken"), label: years.ot === years.do ? String(years.ot) : `${years.ot ?? "…"}–${years.do ?? "…"}`, href: hrefWith("/komisii", query, { ot: undefined, do: undefined }) });
+  const brokenYears = [...new Set(all.map((r) => r.finding.brokenSince?.date.slice(0, 4)).filter((y): y is string => Boolean(y)))].map(Number).sort((a, b) => b - a);
 
   return (
-    <Container className="py-8">
+    <Container className="pt-4 pb-16 md:pt-6">
       <HashToQuery rules={[{ hash: "k-", param: "komisia" }]} path={path} />
-      <SectionTabs current="/komisii" label={tl("sections")} names={{ acts: tn("acts"), committees: tn("committees"), coverage: tn("coverage") }} />
       <ListTitle count={matched.length === all.length ? all.length : `${matched.length} / ${all.length}`}>{chosen ? chosen.name : t("title")}</ListTitle>
 
-      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-4">
-        <FilterSelect name="komisia" label={tl("komisia")} value={filter.komisia} all={tl("all")} options={lists.map((l) => ({ value: l.id, label: l.name }))} />
-        <FilterSelect name="akt" label={tl("akt")} value={filter.akt} all={tl("all")} options={actChoices.map((a) => ({ value: a.slug, label: a.short }))} />
-        {tiers.length > 1 ? (
-          <FilterSelect
-            name="problemi"
-            label={tl("tier")}
-            value={filter.tier ? problemi : undefined}
-            all={tl("all")}
-            options={[...(tiers.includes("proven") ? [{ value: "yurist", label: tt("proven") }] : []), { value: "veroyatno", label: tt("probable") }]}
-          />
-        ) : null}
-        <FilterSelect name="godina" label={tl("godinaBroken")} value={filter.godina} all={tl("all")} options={years.map((y) => ({ value: y, label: y }))} />
+      <FilterForm key={JSON.stringify(query)} action={path} label={tl("filters")} className="mt-3">
+        {facets.map((x) => (
+          <FilterMulti key={x.name} name={x.name} label={x.label} options={x.options} selected={x.selected} />
+        ))}
+        <FilterYears label={tl("godinaBroken")} years={brokenYears} ot={years.ot} to={years.do} />
         <noscript>
-          <button type="submit" className="h-9 rounded-md border border-border px-3 text-[13px]">{tl("apply")}</button>
+          <button type="submit" className="ui-btn ui-btn--primary">{tl("apply")}</button>
         </noscript>
-        {isFiltered(query) ? <Link href="/komisii" className="mc-link ml-1 text-[13px] text-text-secondary">{tl("clear")}</Link> : null}
       </FilterForm>
+      <FilterChips chips={chips} clearHref="/komisii" count={tl("problemsCount", { count: matched.length })} />
 
       {chosen ? (
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-[13px] text-text-secondary">
-          <span>{t("summary", { breaks: chosen.total, acts: chosen.acts.length })}</span>
-          <a href={chosen.url} className="mc-link" rel="noopener">parliament.bg</a>
+        <div className="mt-3 flex flex-wrap items-center gap-2 t-label text-text-secondary">
+          <span className="mr-2">{t("summary", { breaks: chosen.total, acts: chosen.acts.length })}</span>
           <CopyButton text={committeeMarkdown(chosen, lang, asOf, (k) => tk(k))} label={t("copy")} done={t("copied")} failed={t("copyFailed")} />
-          <a href={`/api/v1/digest?committee=${chosen.id}&lang=${lang}`} className="vx-clamp inline-flex h-9 items-center border border-input px-3.5 text-[13px] font-medium text-text-primary hover:bg-surface-muted">
-            {t("digest")}
-          </a>
+          <a href={`/api/v1/digest?committee=${chosen.id}&lang=${lang}`} className="ui-btn">{t("digest")}</a>
+          <a href={chosen.url} className="ui-btn ui-btn--ghost" rel="noopener">parliament.bg</a>
         </div>
-      ) : !isFiltered(query) ? (
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full max-w-3xl border-collapse text-[13.5px]" data-committees={lists.length}>
+      ) : !filtered ? (
+        <div className="mt-4 overflow-x-auto">
+          <table className="ui-table max-w-3xl" data-committees={lists.length}>
             <thead>
-              <tr className="border-b border-border">
-                <th scope="col" className={`${cell} vx-eyebrow text-left font-normal`}>{tl("komisia")}</th>
-                <th scope="col" className={`${cell} vx-eyebrow text-right font-normal`}>{tn("acts")}</th>
-                <th scope="col" className={`${cell} vx-eyebrow text-right font-normal`}>{tt("probable")}</th>
-                <th scope="col" className={`${cell} vx-eyebrow text-right font-normal`}>{tt("signal")}</th>
+              <tr>
+                <th scope="col">{tl("komisia")}</th>
+                <th scope="col" className="!text-right">{tn("acts")}</th>
+                <th scope="col" className="!text-right">{tt("probable")}</th>
+                <th scope="col" className="!text-right">{tt("signal")}</th>
               </tr>
             </thead>
             <tbody>
               {lists.map((l) => (
-                <tr key={l.id} className="border-b border-border-faint">
-                  <td className={cell}><Link href={`/komisii?komisia=${l.id}`} className="hover:underline">{l.name}</Link></td>
-                  <td className={`${cell} text-right font-mono tabular`}>{l.acts.length}</td>
-                  <td className={`${cell} text-right font-mono tabular ${l.total ? "" : "text-text-tertiary"}`}>{l.total}</td>
-                  <td className={`${cell} text-right font-mono tabular text-text-secondary`}>{l.acts.reduce((n, a) => n + a.signals, 0)}</td>
+                <tr key={l.id}>
+                  <td><Link href={`/komisii?komisia=${l.id}`} className="hover:underline">{l.name}</Link></td>
+                  <td className="num">{l.acts.length}</td>
+                  <td className={`num ${l.total ? "" : "zero"}`}>{l.total}</td>
+                  <td className="num text-text-secondary">{l.acts.reduce((n, a) => n + a.signals, 0)}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,39 +140,35 @@ export default async function CommitteesPage({ params, searchParams }: { params:
         </div>
       ) : null}
 
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[760px] border-collapse text-[14px]">
-          <thead className="sticky top-0 z-10 bg-background">
-            <tr className="border-b border-border">
+      <div className="mt-4 overflow-x-auto">
+        <table className="ui-table min-w-[760px]">
+          <thead className="sticky top-12 z-[var(--z-sticky-head)] bg-background">
+            <tr>
               {(["reference", "kind", "tier", "since", "dv", ...(chosen ? [] : ["committee"])] as const).map((c) => (
-                <th key={c} scope="col" className={`${cell} vx-eyebrow whitespace-nowrap text-left font-normal`}>{t(`col.${c}`)}</th>
+                <th key={c} scope="col">{t(`col.${c}`)}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {paged.rows.map((r) => (
-              <tr key={r.finding.id} className="border-b border-border-faint align-baseline hover:bg-surface-muted">
-                <td className={cell}>
+              <tr key={r.finding.id} className="align-baseline">
+                <td>
                   <Link href={`/nahodka/${r.finding.id}`} className="hover:underline">{r.finding.src.label} → {r.finding.tgt.label}</Link>
                 </td>
-                <td className={`${cell} text-[13px] text-text-secondary`}>{tk(r.finding.kind)}</td>
-                <td className={`${cell} whitespace-nowrap`}><TierMark tier={r.finding.tier} label={tt(r.finding.tier)} /></td>
-                <td className={`${cell} whitespace-nowrap font-mono text-[12px] tabular text-text-secondary`}>{r.finding.brokenSince ? formatDate(r.finding.brokenSince.date, lang) : "–"}</td>
-                <td className={`${cell} whitespace-nowrap font-mono text-[12px] tabular text-text-secondary`} title={r.finding.brokenSince?.cause?.dv ? formatDv(r.finding.brokenSince.cause.dv, lang) : undefined}>
+                <td className="t-label text-text-secondary">{tk(r.finding.kind)}</td>
+                <td className="whitespace-nowrap"><TierMark tier={r.finding.tier} label={tt(r.finding.tier)} /></td>
+                <td className="whitespace-nowrap font-mono text-[12px] tabular text-text-secondary">{r.finding.brokenSince ? formatDate(r.finding.brokenSince.date, lang) : "–"}</td>
+                <td className="whitespace-nowrap font-mono text-[12px] tabular text-text-secondary" title={r.finding.brokenSince?.cause?.dv ? formatDv(r.finding.brokenSince.cause.dv, lang) : undefined}>
                   {r.finding.brokenSince?.cause?.dv ? `бр. ${r.finding.brokenSince.cause.dv.number}/${r.finding.brokenSince.cause.dv.year}` : "–"}
                 </td>
                 {chosen ? null : (
-                  <td className={`${cell} text-[13px] text-text-secondary`}>
-                    <Link href={hrefWith("/komisii", query, { komisia: r.committee, akt: undefined })} className="hover:underline">{r.committeeName}</Link>
+                  <td className="t-label text-text-secondary">
+                    <Link href={hrefWith("/komisii", query, { komisia: [r.committee], akt: undefined })} className="hover:underline">{r.committeeName}</Link>
                   </td>
                 )}
               </tr>
             ))}
-            {paged.rows.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="py-6 text-center text-text-secondary">{tl("empty")}</td>
-              </tr>
-            ) : null}
+            {paged.rows.length === 0 ? <EmptyState colSpan={6} clearHref="/komisii" /> : null}
           </tbody>
         </table>
       </div>
@@ -165,7 +183,7 @@ export default async function CommitteesPage({ params, searchParams }: { params:
           range: tl("range", { from: paged.from, to: paged.to, total: paged.total }),
         }}
       />
-      <p className="mt-10 max-w-2xl text-[12.5px] text-text-tertiary">
+      <p className="mt-10 max-w-2xl t-meta text-text-tertiary">
         {t("basis", { assembly: COMMITTEES.assembly, date: formatDate(asOf, lang) })} {t("footer")}
       </p>
     </Container>

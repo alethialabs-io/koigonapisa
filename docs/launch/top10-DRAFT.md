@@ -3,6 +3,13 @@
 
 # „Топ 10 правни бъга“ — ЧЕРНОВА (#66)
 
+> **Status 22.12.2026 (export of 19.12.2026).** Items 3 (`zdvp-chl-183-al-1-t-5--r1`) and 9
+> (`gpk-chl-329-al-2--r3`) are no longer in the data: replace them. The other eight are live at
+> „Вероятно“, and each was checked against ДВ on 16.12.2026 with verdict `holds`
+> (`data/review/ai/*.jsonl`). None has a lawyer confirmation yet. The kind labels below predate the
+> fixed terms of the `bulgarian-copy` skill; use those terms in the final text. Timeline:
+> `docs/outreach/plan.md`; right-of-reply letter: `docs/outreach/templates/08-right-of-reply.bg.md`.
+
 > **Не е за публикуване.** Всяка точка се нуждае от потвърждение от двама юристи и от право на отговор
 > на отговорната институция, преди да излезе (#66, #62). Текстовете „Какво е“ са генерирани от данните;
 > „Защо е важно“ се попълва от юрист. Данни: корпус с 10 акта (след ЗСВ).

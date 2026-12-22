@@ -277,3 +277,19 @@ def test_a_heading_created_for_an_article() -> None:
     assert st.nodes["chl-1"].heading == "Съхраняване"
     assert st.nodes["chl-2"].heading == "Правомощия на кметовете"
     assert _live(st)["chl-2"] == "Правомощия на кметовете" and st.nodes["chl-2"].text == "Три."
+
+
+def test_a_section_renumbered_by_its_name() -> None:
+    """ДВ бр. 24/2004 on ЗМПВВППРБ: „§ 44. Досегашният раздел IV „Пристанищна администрация“
+    с чл. 113 - 115 става раздел V.“, „§ 55. Досегашният раздел V „…“ става раздел VII „…“.“ —
+    no глава named: the раздел of the one глава that has it; a new name goes with it."""
+    st, steps = _run(
+        ["Глава първа", "ОБЩИ", "Раздел I", "А", "Чл. 1. Едно.", "Раздел II", "Б",
+         "Чл. 2. Две.", "Раздел III", "В", "Чл. 3. Три."],
+        ["§ 1. Досегашният раздел III „В“ с чл. 3 става раздел IV.",
+         "§ 2. Досегашният раздел II „Б“ става раздел III „Бб“."],
+    )  # fmt: skip
+    _ok(steps)
+    h = {n.slug: n.heading for n in st.ordered() if n.status == "live"}
+    assert h["glava-1/razdel-4"] == "В" and h["glava-1/razdel-3"] == "Бб"
+    assert st.nodes["chl-2"].parent == "glava-1/razdel-3"

@@ -1590,8 +1590,8 @@ def _heading_renumber(text: str, ctx: _Ctx) -> tuple[Path, Path] | None:
             outer = (o[0],)
         else:
             outer = tuple(x for x in ctx.path if x.t == want)[:1]
-            if not outer:
-                return None
+            if not outer and a[0].t != "section":
+                return None  # (a раздел with no глава named: the engine finds its глава)
     return (*outer, a[0]), (*outer, b[0])
 
 
@@ -1624,9 +1624,22 @@ _SOLE_ZONE_RE = regex.compile(r"^(?:допълнителната|преходн�
 _SOLE_PAR_RE = regex.compile(r"(?<!\w)параграф\s+единствен(?!\w)", regex.I)
 
 
+#: "Досегашният раздел IV „Пристанищна администрация“ с чл. 113 - 115 става раздел V."
+#: and "Досегашният раздел V „Пристанищни дейности …“ става раздел VII „Пристанищни дейности
+#: … за обществен транспорт“." (ДВ бр. 24/2004, §§ 44, 55 on ЗМПВВППРБ)
+_RENUMBER_NAMED_RE = regex.compile(
+    r"^(?P<a>[Дд]осегашн(?:ата|ият)\s+(?:глава|раздел)\s+[^\s,.„]+)\s+„[^“]*(?:„[^“]*“[^“]*)?“"
+    r"(?:\s+с\s+чл\.\s*[\dа-я]+(?:\s*(?:–|-|и|,)\s*[\dа-я]+)*)?"
+    r"\s+става\s+(?P<b>(?:глава|раздел)\s+[^\s,.„]+)(?:\s+(?P<t>„.*“))?\s*\.?\s*$"
+)
+
+
 def classify_text(text: str, ctx: _Ctx, *, unit: str = "", payload: list[str] | None = None,
                   in_supplementary: bool = False) -> tuple[list[AmendOp], _Ctx]:  # fmt: skip
     """Classify one § / точка / буква of an amending act."""
+    if (rn := _RENUMBER_NAMED_RE.match(text.strip())) is not None:
+        text = f"{rn['a']} става {rn['b']}" + (
+            f" и наименованието му се изменя така: {rn['t']}" if rn["t"] else "") + "."
     if "„" not in text:
         # "думите “и на органите …” се заличават" (ДВ бр. 55/2007, § 37, ЗКВНВП чл. 63): the
         # words in curly quotes, as if in „…“ (AI review round 4)

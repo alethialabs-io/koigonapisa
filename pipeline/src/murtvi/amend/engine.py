@@ -931,6 +931,7 @@ class ActState:
                 handler = ActState._table_row
             zoned = self._zoned(zoned, change)
             zoned = self._parted(zoned)
+            zoned = self._sectioned(zoned)
             if self.unknown_base:
                 if self.assume:
                     self._assume(zoned)
@@ -957,6 +958,32 @@ class ActState:
                 and n.change.type in ("inserted", "renumbered")
             )  # fmt: skip
         return step
+
+    def _sectioned(self, op: AmendOp) -> AmendOp:
+        """„Досегашният раздел IV … става раздел V.“ with no глава named (ДВ бр. 24/2004, § 44
+        on ЗМПВВППРБ): the раздел of the one глава that has it (precision round 11)."""
+        if (
+            op.kind not in ("renumber", "replace", "repeal")
+            or not op.targets
+            or len(op.targets[0]) != 1
+            or op.targets[0][0].t != "section"
+            or self.get(op.targets[0]) is not None
+        ):
+            return op
+        seg = op.targets[0][0]
+        cands = {n.path[:-1] for n in self.nodes.values()
+                 if n.status == "live" and len(n.path) >= 2 and n.path[-1] == seg
+                 and n.path[-2].t == "chapter"}  # fmt: skip
+        if len(cands) != 1:
+            return op
+        pre = cands.pop()
+
+        def put(ts: list[Path] | None) -> list[Path] | None:
+            if ts is None:
+                return None
+            return [(*pre, *t) if len(t) == 1 and t[0].t == "section" else t for t in ts]
+
+        return replace(op, targets=put(list(op.targets)), to=put(list(op.to)) if op.to else op.to)
 
     def _parted(self, op: AmendOp) -> AmendOp:
         """An act whose parts each number their chapters from „Глава първа“ (ЗПБ): a chapter

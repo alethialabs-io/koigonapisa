@@ -2233,7 +2233,7 @@ found on dv.parliament.bg) and ЗВЕРБ чл. 43 → ЗКПО ДР § 1, т. 3
 „За проверка“ all carried a current `holds` verdict already (rounds 5 – 10), and still do.
 
 Precision sample (seed 20261241, sample run 51067835024, 40 of the finer pool's 111, 20 of the
-signal pool): **40 of 40 and 20 of 20 carry a current „holds“ verdict.**
+382 signals): **40 of 40 and 20 of 20 carry a current „holds“ verdict.**
 
 Read and left: ЗПБ ДР § 1, т. 35 – 53 (бр. 70/2008, § 83: „Създават се т. 35 - 53:“, its new
 text not read), ЗОИК бр. 81/2025, § 64 („Създават се т. 69 – 86“ fails on a т. 2 read inside the new

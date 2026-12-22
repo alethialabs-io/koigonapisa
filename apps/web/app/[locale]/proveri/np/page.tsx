@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckTabs } from "@/components/check-tabs";
+import { ScopedMessages } from "@/components/scoped-messages";
 import { DecreeBox } from "@/components/decree-box";
 import { Container } from "@/components/marks";
 import { getActsLight, getIndex, knownFrom } from "@/lib/data";
@@ -35,6 +36,7 @@ export default async function DecreePage({ params }: { params: Params }) {
       <CheckTabs current="/proveri/np" />
       <p className="mt-4 max-w-3xl t-label text-text-secondary print:hidden">{t("lede")}</p>
       <div className="mt-3 max-w-3xl">
+        <ScopedMessages namespaces={["check", "decree"]}>
         <DecreeBox
           lang={locale as Lang}
           demo={getIndex().demo}
@@ -46,6 +48,7 @@ export default async function DecreePage({ params }: { params: Params }) {
             }),
           )}
         />
+        </ScopedMessages>
       </div>
     </Container>
   );

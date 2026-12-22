@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckBox } from "@/components/check-box";
 import { CheckTabs } from "@/components/check-tabs";
+import { ScopedMessages } from "@/components/scoped-messages";
 import { Container } from "@/components/marks";
 import { getDataset, getIndex } from "@/lib/data";
 import { checkCitation, todayInSofia } from "@/lib/legal/check";
@@ -42,7 +43,9 @@ export default async function CheckPage({ params, searchParams }: { params: Para
       <CheckTabs current="/proveri" />
       <p className="mt-4 max-w-3xl t-label text-text-secondary">{t("lede")}</p>
       <div className="mt-3 max-w-3xl">
-        <CheckBox lang={lang} demo={index.demo} initialQuery={q} initialDate={den} initialResult={result} headingId="check-h" example={checkExample()} />
+        <ScopedMessages namespaces={["check"]}>
+          <CheckBox lang={lang} demo={index.demo} initialQuery={q} initialDate={den} initialResult={result} headingId="check-h" example={checkExample()} />
+        </ScopedMessages>
       </div>
     </Container>
   );

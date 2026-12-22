@@ -27,7 +27,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
   return (
     <Container className="pt-4 pb-16 md:pt-6">
       <h1 className="t-title">{t("title")}</h1>
-      <div className="vx-prose mt-8 max-w-3xl">
+      <div className="vx-prose mt-3 max-w-3xl">
         <p>{t("p1")}</p>
         <p>{t("p2")}</p>
         <p>{t("p3")}</p>
@@ -40,14 +40,14 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             ["/vklyuchete-se", "helpCode"],
             ["/podkrepa", "helpMoney"],
           ] as const).map(([href, k]) => (
-            <Link key={href} href={href} className="mc-panel block p-6 hover:bg-surface-muted">
-              <h3 className="text-[16px] font-medium tracking-tight">{t(k)}</h3>
+            <Link key={href} href={href} className="block rounded-lg border border-border bg-surface p-4 hover:bg-surface-muted">
+              <h3 className="t-body font-medium">{t(k)}</h3>
               <p className="mt-2 text-[14px] text-text-secondary">{t(`${k}Text`)}</p>
             </Link>
           ))}
         </div>
       </section>
-      <section className="mc-panel mt-12 max-w-3xl p-8" aria-labelledby="alethia-h">
+      <section className="mt-10 max-w-3xl rounded-lg border border-border bg-surface p-5" aria-labelledby="alethia-h">
         <h2 id="alethia-h" className="text-[15px] font-medium">{t("builtBy")}</h2>
         <a href="https://alethialabs.io" className="mt-5 inline-block text-text-primary hover:opacity-80" aria-label="Alethia Labs">
           <AlethiaLockup tag="labs" size={40} />
@@ -60,7 +60,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
           </a>
         </p>
       </section>
-      <section id="press" className="mc-panel mt-8 max-w-3xl p-8" aria-labelledby="press-h">
+      <section id="press" className="mt-6 max-w-3xl rounded-lg border border-border bg-surface p-5" aria-labelledby="press-h">
         <h2 id="press-h" className="text-[15px] font-medium">{t("press")}</h2>
         <p className="mt-4 text-text-secondary">{t("pressText")}</p>
         <h3 className="mt-6 text-[14px] font-medium">{t("pressLogos")}</h3>

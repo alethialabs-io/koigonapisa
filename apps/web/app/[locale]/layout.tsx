@@ -12,10 +12,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
 import { getIndex } from "@/lib/data";
+import { CLIENT_NAMESPACES } from "@/lib/client-messages";
 import { fontVariables } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/format";
 
-const CLIENT_NAMESPACES = ["nav", "status", "tier", "kind", "act", "acts", "inspector", "finding", "review", "scrubber", "check", "decree", "changes"] as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

@@ -205,13 +205,19 @@ jobs:
           echo "| page | status | first (s) | warm median (s) | bytes |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
           for p in / /aktove "/aktove?problemi=da&str=2" /komisii "/komisii?komisia=3621" /pokritie "/pokritie?izgled=znamenateli" "/pokritie?izgled=umishleni&q=%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD" \
-                   /akt/zsv "/akt/zsv?den=2020-01-01" /akt/zsv/tekst "/akt/zsv/tekst?den=2015-01-01" /akt/zsv/izmenenia /akt/zsv/chl-201 \
+                   /akt/zdvp /akt/zsv "/akt/zsv?den=2020-01-01" "/akt/zsv?den=2015-01-01" /akt/zsv/tekst "/akt/zsv/tekst?den=2015-01-01" /akt/zsv/izmenenia /akt/zsv/chl-201 /akt/zdvp/chl-5 \
                    /nahodka/zsv-chl-201-al-2--r1 "/tarsene?q=%D1%81%D1%80%D0%BE%D0%BA" /proveri/np /metodologia /sitemap.xml; do
             first=$(curl -s -o /dev/null -w "%{http_code} %{time_starttransfer} %{size_download}" "http://localhost:3020$p")
             warm=$(for i in 1 2 3 4 5; do curl -s -o /dev/null -w "%{time_starttransfer}\n" "http://localhost:3020$p"; done | sort -n | sed -n 3p)
             set -- $first
             echo "| \`$p\` | $1 | $2 | $warm | $3 |" | tee -a "$GITHUB_STEP_SUMMARY"
           done
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          for p in /akt/zsv "/akt/zsv?den=2015-01-01" /akt/zsv/chl-201; do
+            echo "$p" | tee -a "$GITHUB_STEP_SUMMARY"
+            curl -s -o /dev/null -D - "http://localhost:3020$p" | grep -iE '^(cache-control|cdn-cache-control|x-nextjs-cache|etag):' | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Link check (internal links, provisions sampled)
         continue-on-error: true
         run: |

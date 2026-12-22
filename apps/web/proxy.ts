@@ -3,7 +3,8 @@
 
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
-import { CDN_CACHE, cdnCacheable } from "./lib/cdn-cache";
+import { actDayRedirect, actDayRewrite } from "./lib/act-day";
+import { BROWSER_CACHE, CDN_CACHE, cdnCacheable } from "./lib/cdn-cache";
 import { isLocaleImage } from "./lib/locale-image";
 import { englishRedirect } from "./lib/single-locale";
 import { removedPageRedirect } from "./lib/redirects";
@@ -15,12 +16,17 @@ const intl = createMiddleware(routing);
 /**
  * 1. Markdown twins: `/akt/zpp.md`, `/en/nahodka/{id}.md` … are rewritten to the `/md/{locale}/…`
  *    route handler (a `.md` suffix would otherwise be swallowed by the `[slug]` page segment).
- * 2. Everything else that is a page goes through next-intl (bg unprefixed, en under /en).
+ * 2. An act on a chosen day (`/akt/{slug}?den=…`) is rewritten to its day route (lib/act-day.ts),
+ *    so Next caches each day's page.
+ * 3. Everything else that is a page goes through next-intl (bg unprefixed, en under /en).
  */
 export default function proxy(request: NextRequest) {
   const res = route(request);
-  // 3. Per-request pages that only change with a deploy are cached at the CDN (no ISR writes).
-  if (res.status === 200 && cdnCacheable(request.nextUrl.pathname)) res.headers.set("CDN-Cache-Control", CDN_CACHE);
+  // 4. Pages that only change with a deploy may be kept by a CDN and revalidated by the browser.
+  if (res.status === 200 && cdnCacheable(request.nextUrl.pathname)) {
+    res.headers.set("CDN-Cache-Control", CDN_CACHE);
+    res.headers.set("Cache-Control", BROWSER_CACHE);
+  }
   return res;
 }
 
@@ -33,6 +39,16 @@ function route(request: NextRequest): NextResponse {
   }
   const moved = removedPageRedirect(request.nextUrl.pathname, request.nextUrl.searchParams);
   if (moved !== null) return NextResponse.redirect(new URL(moved, request.nextUrl), 308);
+  const internal = actDayRedirect(request.nextUrl.pathname);
+  if (internal !== null) return NextResponse.redirect(new URL(internal, request.nextUrl), 308);
+  const dayRoute = actDayRewrite(request.nextUrl.pathname, request.nextUrl.searchParams);
+  if (dayRoute) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${routing.defaultLocale}${dayRoute}`;
+    url.searchParams.delete("den");
+    url.searchParams.delete("day");
+    return NextResponse.rewrite(url);
+  }
   const target = markdownRewrite(request.nextUrl.pathname);
   if (target) {
     const url = request.nextUrl.clone();

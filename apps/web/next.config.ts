@@ -13,7 +13,13 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // This repo is edited by several agents and people; do not let `next dev` write AGENTS.md.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  // The page cache (docs/RENDERING.md „The page cache“): act and unit pages are rendered on their
+  // first request and then served from memory until the next deploy. Memory only, bounded: the
+  // LRU holds MURTVI_PAGE_CACHE_MB (default 160) of HTML and RSC, and nothing is written to disk,
+  // where every day of every act and every unit would pile up. Build-time pages are still read
+  // from the image.
+  cacheMaxMemorySize: (Number(process.env.MURTVI_PAGE_CACHE_MB) || 160) * 2 ** 20,
+  experimental: { agentUpgrade: false, isrFlushToDisk: false },
   // The static export lives in <repo>/data; trace from the repo root so the MCP and API route
   // handlers (which read it at request time) ship with it.
   outputFileTracingRoot: path.join(import.meta.dirname, "../../"),

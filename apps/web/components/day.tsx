@@ -17,23 +17,25 @@ interface DayState {
 
 const DayContext = createContext<DayState>({ day: "", asOf: "" });
 
-function DayFromUrl({ asOf, server, children }: { asOf: string; server?: boolean; children: ReactNode }) {
+function DayFromUrl({ asOf, children }: { asOf: string; children: ReactNode }) {
   const params = useSearchParams();
   // `?day=` is accepted too, for links written in English (/labirint?from=…&day=…).
   const day = resolveDay(params.get("den") ?? params.get("day"), asOf);
-  return <DayContext.Provider value={{ day, asOf, server }}>{children}</DayContext.Provider>;
+  return <DayContext.Provider value={{ day, asOf }}>{children}</DayContext.Provider>;
 }
 
 /**
- * Provides the `?den=` day to its subtree. The page stays statically generated: the prerendered
- * HTML is the fallback, rendered at the dataset's evaluation date; in the browser the day is
- * read from the URL.
+ * Provides the `?den=` day to its subtree. A page drawn on the server for its day passes the day:
+ * it is the day, and a new one is a navigation. Otherwise the page stays statically generated: the
+ * prerendered HTML is the fallback, rendered at the dataset's evaluation date, and in the browser
+ * the day is read from the URL (which renders the subtree again in the browser).
  */
 export function DayScope({ asOf, day, children }: { asOf: string; /** Set when the server drew the page for this day. */ day?: string; children: ReactNode }) {
-  const server = day !== undefined;
+  // No useSearchParams here: in a cached page it would hand the whole subtree to the browser to draw.
+  if (day !== undefined) return <DayContext.Provider value={{ day, asOf, server: true }}>{children}</DayContext.Provider>;
   return (
-    <Suspense fallback={<DayContext.Provider value={{ day: day ?? asOf, asOf, server }}>{children}</DayContext.Provider>}>
-      <DayFromUrl asOf={asOf} server={server}>{children}</DayFromUrl>
+    <Suspense fallback={<DayContext.Provider value={{ day: asOf, asOf }}>{children}</DayContext.Provider>}>
+      <DayFromUrl asOf={asOf}>{children}</DayFromUrl>
     </Suspense>
   );
 }

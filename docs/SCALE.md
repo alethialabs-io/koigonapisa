@@ -2460,8 +2460,19 @@ export-2026-12-19-51041086629. The 9 findings the preview blamed on бр. 115:
 - КСО чл. 213в, ал. 1, т. 1 → чл. 251в, ал. 2: real ambiguity; бр. 25/2026 created an ал. 2
   in force 10.3.2026, and § 149 of бр. 27/2026 creates another from 1.1.2027.
 
-None comes from бр. 115. The other changes against main are the ones the preview listed
-(ППЗДДС ×8, ЗДДС чл. 93, ЗКПО чл. 260о1, ЗПФ ПЗР § 18, ЗАДС ПЗР § 12; healed in КСО, ЗЕВИ, ЗПФ).
+None of these comes from бр. 115. бр. 115 brings five new ЗЗО findings (batch 51141767666,
+compare 51164310676):
+
+- ЗЗО чл. 45, ал. 2 → „ал. 1, ал. 1а“ and „ал. 1, ал. 1г“ (×2): false, an extractor slip. The
+  new text reads „по ал. 1, с изключение на т. 11, 12, 15 и 16 и ал. 1а – 1г“, and ал. 1 was put
+  before the алинеи as well as before the points. Fixed: ал. 1а – 1г are the article's.
+- ЗЗО чл. 80а, ал. 4 → ЗЗ чл. 82, ал. 1а, 3 and 6 (×3, repealed): real. § 18 of the ЗБНЗОК 2027
+  repeals them from 1.1.2027, and ЗЗО чл. 80а is not amended.
+
+The other changes against main are the ones the preview listed (ППЗДДС ×8, ЗДДС чл. 93, ЗКПО
+чл. 260о1, ЗПФ ПЗР § 18, ЗАДС ПЗР § 12; healed in КСО, ЗЕВИ, ЗПФ). Also, main's code (not this
+branch) moves ЗПУ чл. 74, ЗЗП ПЗР § 34 and ЗЗР чл. 115 from „За проверка“ to „Вероятно“, and
+heals ЗСПЗЗ ПЗР § 3, ал. 3.
 
 ## Decisions
 

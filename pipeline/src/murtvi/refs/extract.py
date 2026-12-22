@@ -947,8 +947,15 @@ def extract_refs(
             # "по чл. 18, ал. 4, т. 4, с изключение на буква „б“, подбукви „аа“ и „бб“"
             # (ЗПООПЗПЕС чл. 64, ал. 3, т. 1): the буква of the point just cited
             up = tuple(x for x in last_path if seg_rank(x) < seg_rank(cm.targets[0].start[0]))
+
+            # only the units below it: "по ал. 1, с изключение на т. 11, 12, 15 и 16 и ал. 1а –
+            # 1г" (ЗЗО чл. 45, ал. 2, ДВ бр. 115/2026): ал. 1а – 1г are the article's
+            def above(t: Target, up: Path = up) -> Path:
+                return tuple(x for x in up if seg_rank(x) < seg_rank(t.start[0]))
+
             cm = replace(cm, targets=tuple(
-                Target((*up, *t.start), (*up, *t.end) if t.end else None) for t in cm.targets
+                Target((*above(t), *t.start), (*above(t), *t.end) if t.end else None)
+                for t in cm.targets
             ))  # fmt: skip
         elif (mb := _BARE_ART_RE.search(text[: k.start()])) and cm.targets[0].start[0].t == "para":
             # "съгласно 143я10, ал. 9 и 10": an article number without "чл." (a drafting

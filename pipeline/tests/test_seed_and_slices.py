@@ -152,6 +152,24 @@ def test_extractor_foreign_instruments_same_act_and_bare_article() -> None:
     ]
 
 
+def test_except_points_keep_the_alineas_after_them_out_of_the_alinea() -> None:
+    """ "по ал. 1, с изключение на т. 11, 12, 15 и 16 и ал. 1а – 1г" (ЗЗО чл. 45, ал. 2, as ДВ
+    бр. 115/2026 words it): the points are ал. 1's, the алинеи the article's."""
+    reg = load_registry()
+    text = "Помощта по ал. 1, с изключение на т. 11 и 16 и ал. 1а – 1г, е пакет."
+    got = [
+        path_slug(m.path)
+        for m in extract_refs(text, act="zzo", src=parse_slug("chl-45/al-2"), registry=reg)
+    ]
+    assert got == [
+        "chl-45/al-1",
+        "chl-45/al-1/t-11",
+        "chl-45/al-1/t-16",
+        "chl-45/al-1a",
+        "chl-45/al-1g",
+    ]
+
+
 def test_in_force_most_specific_clause_wins() -> None:
     ops, _ = classify_text(
         "Законът влиза в сила от 1 януари 2023 г., с изключение на параграфи 4 и 12, "

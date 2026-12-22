@@ -334,6 +334,8 @@ carried along.
 5. **No section tabs** between the three act lists: they are three places in the top bar.
 6. **/prinos merges into /vklyuchete-se**: both answer „how do I help“.
 7. **The film stays**, below the lists on the home page, never autoplaying.
+8. **Ministry is still not a filter**: the export has no issuing ministry yet. When it does, it
+   joins `komisia` as one „Отговорен орган“ filter.
 9. **The not-official notice (#99) moves into the footer**, first line, on every page: a strip
    above the bar on every page was one of the „headers everywhere“.
 10. **On a phone the filters fold** behind „Филтри · n“ (a CSS checkbox: it works without
@@ -346,5 +348,3 @@ carried along.
     registry records each committee's assembly.
 13. **Two list endpoints join the API**, `/api/v1/acts` and `/api/v1/findings`, reading the same
     query parameters as the pages, so a filtered URL and its API call match.
-8. **Ministry is still not a filter**: the export has no issuing ministry yet. When it does, it
-   joins `komisia` as one „Отговорен орган“ filter.

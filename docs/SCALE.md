@@ -2058,6 +2058,31 @@ parser reads as чл. 10а, ал. 1, т. 1 and чл. 10б — a lettered article
 number, as „чл. 38г, ал. 1, 38д“; the reading is right, so the generator keeps such a number
 out of lists of точки as it did of алинеи; the case is a test of its own.
 
+**Final batch** on main 2b8f20a8 (scale run 50956072191, `export-2026-12-19-50956072191`, as of
+19.12.2026; compare run 51012507349 against main's `export-2026-12-19-50881489132`): **340
+published, held back 1** (ЗДЛ: no base on dv.parliament.bg); main 339 and 2. **ЗМДТ is
+published: 30 of 949 steps not applied (3.2 %; 15 more superseded)**, 0 findings; its 539
+references all resolve. Curated **190 „Вероятно“ and 106 „За проверка“, as main**; no curated
+finding new, healed or changed. Automatic „Вероятно“ 369 → 371, „За проверка“ 116 → 114: ЗУЗСО
+ПЗР § 7, ал. 3 and ЗВСВОНИ ДР § 2, ал. 1 lifted by AI review round 10's holds; no finding new or
+healed. ЗАПСМП's three rejected findings → чл. 50 are gone (the text reads чл. 56). Failed
+steps (not superseded) of the automatic acts 1437 → 1474 (+30 ЗМДТ, now counted; ЗТТСТИ 36 →
+32, ЗС 0 of 222 even counting superseded, was 2 of 221). Texts changed with no finding
+changed: ЗТТСТИ чл. 19 (25 provisions, бр. 33/2000, § 17), ЗАПСМП чл. 57, ТЗ, ЗПРПМ, ЗСН, ЗСП,
+ЗЗ (2001) (a provision or three each: the rules above). The first try (scale run 50916175826)
+failed in certify (elan's download, 502) and showed ЗМДТ's two false findings on its annex,
+fixed before the final batch. No new automatic finding, so no AI review this round.
+
+Precision sample (seed 20261240, sample run 51012550101, 40 of the finer pool's 111 and 20 of
+the 382 signals): **40 of 40 and 20 of 20 carry a current „holds“ verdict** (rounds 5 – 10). In
+acts this round changed: ЗС ПЗР § 3, ал. 2 → чл. 32, т. 8 and § 7 → чл. 42, ал. 3 (both
+repealed with раздели II и III of глава седма by ДВ бр. 39/2005, § 9, т. 3; ЗС's text this
+round changed is чл. 14, ал. 2 only), read again: hold.
+
+Left: ЗМДТ's 30 (бр. 103/1999, § 10, a list of units under one replacement not read; бр. 109/2001,
+§ 23, „текстът до края се заменя с“; бр. 56/2002, § 6, a раздел of a глава replaced; бр.
+94/2005 and later, words of the 2003 – 2005 tourism rules); ЗДЛ.
+
 ## Decisions
 
 - **Curation.** `curation: curated | automatic` per act in the registry; the export writes

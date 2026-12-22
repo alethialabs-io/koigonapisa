@@ -1,1 +1,1 @@
-{"job": "pre2003", "from_run": "49656831806", "publish": true, "ocr": true, "only": "1997-117:закон за местните данъци и такси", "try": 2}
+{"job": "sample", "from_run": "50956072191", "data_run": "50956072191", "seed": "20261240", "n": "40", "pool": "finer", "n_signal": "20"}
